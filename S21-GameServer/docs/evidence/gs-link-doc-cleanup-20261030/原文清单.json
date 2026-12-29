@@ -1,0 +1,372 @@
+[
+  {
+    "path": "Common/CrossServer.Tests/README.md",
+    "bytes": 2452,
+    "sha256": "80f0e3d0093b5254f2a016f18873c2043e2281b406858d87f42001a9d71d8551"
+  },
+  {
+    "path": "README.md",
+    "bytes": 26976,
+    "sha256": "cae7cf343d5d85841a1e3a72248cdb1e3c32b8e2d0fcadcdab10ab4c967ae94e"
+  },
+  {
+    "path": "S21-GameServer/docs/2026-10-25-S21组队经验与金币种子原生取证.md",
+    "bytes": 12732,
+    "sha256": "10559a72647aaea42abab6def6691ce2b828c98ed292e37133e3899ecd6425f5"
+  },
+  {
+    "path": "S21-GameServer/docs/BF族_35子码取证_2026-10-18.md",
+    "bytes": 37956,
+    "sha256": "4e3b8664f9ed2ec263780c208780ef499e0ef2c9d6094286b05ff1500358709e"
+  },
+  {
+    "path": "S21-GameServer/docs/CG BF20 入口与Effect表定界_2026-09-20.md",
+    "bytes": 22199,
+    "sha256": "2fa5fdd81a9e54cadbc8e5f9c75a5b38a4541f35fa186e46b2d7f51ed5f0c482"
+  },
+  {
+    "path": "S21-GameServer/docs/CGItemGet_0x22_CGItemDrop_0x23取证_2026-09-18.md",
+    "bytes": 4883,
+    "sha256": "350b05fdb4901659e787c3feab608c8ad60cebf4721965c2efc5000490cf1426"
+  },
+  {
+    "path": "S21-GameServer/docs/CGItemUse_0x26取证_2026-09-18.md",
+    "bytes": 14405,
+    "sha256": "56fdfa82bae0cfb5f31d97af9a783fc574b4ac5e8f35630648f80deb68ca50e9"
+  },
+  {
+    "path": "S21-GameServer/docs/EC族_29子码取证_2026-10-18.md",
+    "bytes": 65661,
+    "sha256": "9c47093b834639b90dee2eaa4557aa18300392ee9a81e041808852dd2384206f"
+  },
+  {
+    "path": "S21-GameServer/docs/evidence/gs-doc-consolidation-20261030/README.md",
+    "bytes": 1234,
+    "sha256": "e3f26e470c4cd7daedd99bd14bd9c3f0fd24fe29c7c421336f327e3e03357d50"
+  },
+  {
+    "path": "S21-GameServer/docs/evidence/gs-doc-consolidation-20261030/台账技术补遗.md",
+    "bytes": 4615,
+    "sha256": "b0de73a1279c9b0c255bb3e54859163955e78fed081d510b6a9cb2b061afc5b7"
+  },
+  {
+    "path": "S21-GameServer/docs/GameServer_代码地图_2026-09-20.md",
+    "bytes": 72028,
+    "sha256": "7fabac5fdb6948d0e44f256f89cc6c1a1e78461b079f5859d891085658ab6dcb"
+  },
+  {
+    "path": "S21-GameServer/docs/GameServer_修复归档_2026-10-30.md",
+    "bytes": 3905,
+    "sha256": "e20e7e5881ee0d40597849610d3e26c1e939c655a372d3f983c5931834ec9e7e"
+  },
+  {
+    "path": "S21-GameServer/docs/GameServer_协议与取证手册.md",
+    "bytes": 43071,
+    "sha256": "b91510293256ee7a4b9a99abf228f2e733a0017c3004a4289fa4b5d4c83eeae9"
+  },
+  {
+    "path": "S21-GameServer/docs/GameServer_流水归档_2026-09-27.md",
+    "bytes": 121670,
+    "sha256": "d65a7c74ccb6046318846c07c0d1d669749929e7603930529d4994018ae5cb3e"
+  },
+  {
+    "path": "S21-GameServer/docs/GameServer_现状总账_2026-09-15.md",
+    "bytes": 1784,
+    "sha256": "e4f411ddc88b481fe9be433edd9d3ad717a86bfe25df883b6688d40dd3f1f49c"
+  },
+  {
+    "path": "S21-GameServer/docs/GS缺口总账_2026-10-25.md",
+    "bytes": 13505,
+    "sha256": "bbabe8be946bd2d706fef1f8e969b95a9362d844b2d32ec33bd7ab92293b6291"
+  },
+  {
+    "path": "S21-GameServer/docs/IGCN-S12源码对照_2026-09-21.md",
+    "bytes": 36724,
+    "sha256": "7de3250c709c1304874ff4e2c3b6df846b4bd3aca26241d31d0c8766fa2b7de9"
+  },
+  {
+    "path": "S21-GameServer/docs/L0_空实现终态_2026-10-18.md",
+    "bytes": 11822,
+    "sha256": "e3d3cef0688ff7bfdd754105a7dae14d23cbfe6c3d9809f9a8c4b5ffe8007da3"
+  },
+  {
+    "path": "S21-GameServer/docs/L6采集_2026-10-17.md",
+    "bytes": 18596,
+    "sha256": "431a32428bb9cab277d8702bc15f6e4001c085ed27bf96aea75674f78f2de209"
+  },
+  {
+    "path": "S21-GameServer/docs/Lua_SendPacket_出站帧取证_2026-10-28.md",
+    "bytes": 1404,
+    "sha256": "9685c266551baaa7cc9a4a11b6118d60900efa12be63932eb8d121492cd04476"
+  },
+  {
+    "path": "S21-GameServer/docs/Lua对象成员覆盖_2026-10-28.md",
+    "bytes": 5615,
+    "sha256": "74ba3ff5fd52bf70d7c38f9ba6698e4c32a59a547defa588a9af8526565de45a"
+  },
+  {
+    "path": "S21-GameServer/docs/Lua桥接层规格_2026-09-19.md",
+    "bytes": 174216,
+    "sha256": "db0d07f4bfb426264c7813963f76e6905743b521fecee5d6cb9d2e0222bf89ea"
+  },
+  {
+    "path": "S21-GameServer/docs/Module11物品族_2026-09-18.md",
+    "bytes": 11029,
+    "sha256": "a3100a248510fdab70de2fe62df56526f2e2d8c6af78a38dc6cded613aa277df"
+  },
+  {
+    "path": "S21-GameServer/docs/Module9复核_2026-09-18.md",
+    "bytes": 6868,
+    "sha256": "6bb0903a142a59a8444325b98af8f1985f30efc1b128a135fc78bc49eeb96e8c"
+  },
+  {
+    "path": "S21-GameServer/docs/MonsterSetBase_地图配置地形数量清单_2026-10-25.md",
+    "bytes": 29554,
+    "sha256": "85025f50dc1442ac2e8bede9a24d03053168240bb2cfaeea1d4d988a03ab5d34"
+  },
+  {
+    "path": "S21-GameServer/docs/Quest状态位图_0xA0_0xA2取证_2026-09-26.md",
+    "bytes": 45524,
+    "sha256": "a48986d1ac675194e5bc458c9719a38809f4fb4f18caecb39881f9373238bf30"
+  },
+  {
+    "path": "S21-GameServer/docs/Quest脚本加载链取证_2026-09-23.md",
+    "bytes": 13874,
+    "sha256": "d5b10ed5a6252500aee6211f2d45b496ad78d319a71bbd87adbfb7254bd9be69"
+  },
+  {
+    "path": "S21-GameServer/docs/R-05-D1-EB-subcode-evidence.md",
+    "bytes": 4664,
+    "sha256": "03fcb310f4724334552bd9d3cc3cc8f6626b5991239bdf537cfb5a09017f067c"
+  },
+  {
+    "path": "S21-GameServer/docs/sol2总注册器_0x14002E120取证_2026-10-12.md",
+    "bytes": 44076,
+    "sha256": "b6be76a8626d4d6338333a6127922ee1589443dcc670a277ad2df7f2cbedbfb0"
+  },
+  {
+    "path": "S21-GameServer/docs/U-T2_原版不回帧_2026-10-19.md",
+    "bytes": 6055,
+    "sha256": "6168be4000986a3bbee250af023e73af9c79b98aca5ffe393bce7ae1003cfaab"
+  },
+  {
+    "path": "S21-GameServer/docs/UL2批量抬档_2026-10-19.md",
+    "bytes": 11689,
+    "sha256": "b7e300338cb40ce28a273b814cb612408b5b70823391fb1b749748a83a5f0d9c"
+  },
+  {
+    "path": "S21-GameServer/docs/UL2跟层与指针普查_2026-10-19.md",
+    "bytes": 10289,
+    "sha256": "b090140112a80e197e86a1e6ff20ab7b4efde9bc96af1cd5d9e1b4255f76d984"
+  },
+  {
+    "path": "S21-GameServer/docs/vtable导出与间接调用解析_2026-10-19.md",
+    "bytes": 15262,
+    "sha256": "33d305f18879a819042fbd47d9de27c558b61c0c97da1bb74f8984383c1f5ddf"
+  },
+  {
+    "path": "S21-GameServer/docs/九码共享handler定性_2026-10-18.md",
+    "bytes": 7843,
+    "sha256": "62a14f4f798ab506e0af15b5e165f509666ed930c80f27908954fc50ea29805f"
+  },
+  {
+    "path": "S21-GameServer/docs/交易组队族_地址簇首批取证_2026-09-28.md",
+    "bytes": 15121,
+    "sha256": "4c7aeb43b397079d74652b9a22dcf938d58a5aa80a7c1151aba799810252d4b4"
+  },
+  {
+    "path": "S21-GameServer/docs/会话effect实例数组取证_2026-09-20.md",
+    "bytes": 8382,
+    "sha256": "11e7b2c24f2b6f6252c4999daab9fbdd0eea9d2513f08de583a32d0b98e358dd"
+  },
+  {
+    "path": "S21-GameServer/docs/会话引用三元组_1360_取证_2026-09-20.md",
+    "bytes": 9269,
+    "sha256": "4512832e9b08684f9c23f3fefea31de0c6517890ec833b120f4396b5cf56ddd5"
+  },
+  {
+    "path": "S21-GameServer/docs/会话状态机_2026-09-18.md",
+    "bytes": 31194,
+    "sha256": "bfd8b63ca2d2bac4590a772b5d814936f513e5ea54d0c020acd1812c2f81b6d3"
+  },
+  {
+    "path": "S21-GameServer/docs/入包网格系统取证_2026-09-20.md",
+    "bytes": 5414,
+    "sha256": "83aca12350d903a8edf9da87f6201b7c89863e8943108388f9896c1485fe4a68"
+  },
+  {
+    "path": "S21-GameServer/docs/全族回帧横扫_2026-10-19.md",
+    "bytes": 44384,
+    "sha256": "38ff8744b370650df84f71807dfe8f8258c82124cbe9acca3a6c8c51609fa8fd"
+  },
+  {
+    "path": "S21-GameServer/docs/公会码族_地址簇取证_2026-09-29.md",
+    "bytes": 11211,
+    "sha256": "98df6d38dd32effe421eaf9f66ada22d2e4ac0dc99a4c249addfd3f70dc743b7"
+  },
+  {
+    "path": "S21-GameServer/docs/地图移动引擎取证_2026-09-22.md",
+    "bytes": 15595,
+    "sha256": "24d52477502c9420b81c585f7431660ff19d2c724d10e93e24761458cd3b6d49"
+  },
+  {
+    "path": "S21-GameServer/docs/地面物品模型取证_2026-09-20.md",
+    "bytes": 14688,
+    "sha256": "1acd7df7e4a720bae97b21a8336bad2d6313ebb27c74f22ce964855f11ab81c4"
+  },
+  {
+    "path": "S21-GameServer/docs/好友系统族_地址簇取证_2026-10-18.md",
+    "bytes": 12465,
+    "sha256": "f267d38ea02a27a5c51001873352da8e8c1b10eee9638f53cde7277187bc2b6b"
+  },
+  {
+    "path": "S21-GameServer/docs/宠物结构翻案_obj0x498身份定案_2026-09-23.md",
+    "bytes": 28095,
+    "sha256": "f0b115d74401cb5c6ecdeb09a1a903f6aa8382e2219ea365611b7b55ee165444"
+  },
+  {
+    "path": "S21-GameServer/docs/客户端上行码可达集实测_2026-09-28.md",
+    "bytes": 11961,
+    "sha256": "45b103103431ccebcb4e19f6298b4b2dc68f65a4ef8ead7e07dcc8cc9770d8ec"
+  },
+  {
+    "path": "S21-GameServer/docs/宿主API缺口取证_2026-09-21.md",
+    "bytes": 21142,
+    "sha256": "62d1248ec930e6ebe9bbe62a9d04c9ad55be98007a51ef324e6cb2cce6163033"
+  },
+  {
+    "path": "S21-GameServer/docs/战斗引擎产品决策_2026-09-25.md",
+    "bytes": 6009,
+    "sha256": "9b403f3092c250d5fa2c91dd9de976282ee2735e832bac635ae59580396051fe"
+  },
+  {
+    "path": "S21-GameServer/docs/技能攻击族_地址簇取证_2026-10-18.md",
+    "bytes": 12573,
+    "sha256": "aafef55cc060c603d6b6b523cee384cfa54acb8563945467fc461cf3b9429ce5"
+  },
+  {
+    "path": "S21-GameServer/docs/技能表生产数据源取证_2026-09-21.md",
+    "bytes": 54797,
+    "sha256": "6f3830855a3951d4da055e9f3a01e080df0af8c20ae8ad2450f86658c0f23e6c"
+  },
+  {
+    "path": "S21-GameServer/docs/数据面审计_2026-10-18.md",
+    "bytes": 9081,
+    "sha256": "13783014757031dec225b210afc630c39da16251b646ce23fc39f285acb30c1c"
+  },
+  {
+    "path": "S21-GameServer/docs/施加侧三函数取证准备_2026-09-27.md",
+    "bytes": 6813,
+    "sha256": "f8eedde72f977562c9bef3d5140f4d436fd1fedca0fa52368d49d51849cae57b"
+  },
+  {
+    "path": "S21-GameServer/docs/槽+220耐久系数分段取证_2026-09-23.md",
+    "bytes": 14509,
+    "sha256": "123ecf46647b916d6f9b6b62c2c060d8335f3906a6f92879d590ae8388cd5e51"
+  },
+  {
+    "path": "S21-GameServer/docs/洗点链路方向订正_2026-09-18.md",
+    "bytes": 7035,
+    "sha256": "e94ca70b0c440efea990f4b56c1cb18451e1af35082fe0098452cf62ec37bac2"
+  },
+  {
+    "path": "S21-GameServer/docs/活动奖励族_地址簇取证_2026-10-18.md",
+    "bytes": 4944,
+    "sha256": "341be069d850124ab011ca40ca91795cc9a61365e6deb5a94bdb576e475f9c7e"
+  },
+  {
+    "path": "S21-GameServer/docs/物品修理_0x34计价取证_2026-09-27.md",
+    "bytes": 35935,
+    "sha256": "1cff64b17e20e6ad72d4252087f65e628f3ebca31b726ce2ac29ae51843ac79a"
+  },
+  {
+    "path": "S21-GameServer/docs/物品族回帧常量_2026-09-18.md",
+    "bytes": 14365,
+    "sha256": "6d7b512f26e05269eb1066ff142c1dfa4ae6ffedb13ff17d36e969aa156851fd"
+  },
+  {
+    "path": "S21-GameServer/docs/目标槽写入者取证_2026-09-22.md",
+    "bytes": 7411,
+    "sha256": "21bb3a8c9be4eeb64e6f365398182b1e30fc2cf23fa849cc082d6753da002861"
+  },
+  {
+    "path": "S21-GameServer/docs/碰撞位图数据源取证_2026-09-22.md",
+    "bytes": 7243,
+    "sha256": "72f92ac40dbc6f41df9f306c2d0b0bf1033eac55363349720d361cbb18b4f62c"
+  },
+  {
+    "path": "S21-GameServer/docs/背包槽312B权威布局_2026-09-18.md",
+    "bytes": 17367,
+    "sha256": "3d8895e5a86c91f8f2b281dcbb27c5960be7a7772fc34a8c758031376a794d1d"
+  },
+  {
+    "path": "S21-GameServer/docs/装载器编排器全量展开_2026-09-28.md",
+    "bytes": 18794,
+    "sha256": "c7ae83b8f245db48a7275696bb24e7664b776f0b6dfc2348be06bc8ab230023c"
+  },
+  {
+    "path": "S21-GameServer/docs/覆盖对账与Lua资源_2026-09-18.md",
+    "bytes": 25972,
+    "sha256": "712ad130fd4ab26e683f2a6924a1d2e95af90f6a5db4bfbef7d2a38150f5dda9"
+  },
+  {
+    "path": "S21-GameServer/docs/视口子系统取证_2026-09-22.md",
+    "bytes": 10229,
+    "sha256": "2f96cf9ebfcf18f17b404ec49aec2a252ceea5c145c949d9a487fd626ef47616"
+  },
+  {
+    "path": "S21-GameServer/docs/视口玩家出现帧取证_2026-09-22.md",
+    "bytes": 18531,
+    "sha256": "c44737610479be35d2e1129a8737c9143abf66f8ce59df697fde2496d1918612"
+  },
+  {
+    "path": "S21-GameServer/docs/走路与心跳_0x10_0x0E取证_2026-09-25.md",
+    "bytes": 10086,
+    "sha256": "c49aac758ebbbb0a2c8091e81d42cbdfc4c3962184cc85d7da73f04f2bd98dd7"
+  },
+  {
+    "path": "S21-GameServer/docs/运行期数据采集清单_2026-09-21.md",
+    "bytes": 12955,
+    "sha256": "dee842eaba32d6ea063390d0b12703046038cd792e25588db398d4d5efa47142"
+  },
+  {
+    "path": "S21-GameServer/docs/选角回帧_140B权威布局.md",
+    "bytes": 51227,
+    "sha256": "8fc30a64a4a6b320144717bcf0baa62a059ccca61674450986c768309e69e6a5"
+  },
+  {
+    "path": "S21-GameServer/docs/金标对拍作业手册_2026-09-25.md",
+    "bytes": 6276,
+    "sha256": "d7b8bbd26bd5ae22c0a09941fb2485c6b838c53d8bdd2899849ac5d59b53c3b5"
+  },
+  {
+    "path": "文档/README.md",
+    "bytes": 226845,
+    "sha256": "0819a78da1195b377f7c7352d3f09479bfc5ad7471ddbef5dc13addb3d3e3f43"
+  },
+  {
+    "path": "文档/S21GameServer跨服续修与验收_2026-10-26.md",
+    "bytes": 10393,
+    "sha256": "77ff46f698f766601200807e63cde4e261a7d1a95c5d56552dd77fb53f886f4a"
+  },
+  {
+    "path": "文档/S21跨服联动修复与验收_2026-10-26.md",
+    "bytes": 10500,
+    "sha256": "5458fb0640976efa51514eccd0aff5f76e7e020a3e557adc7a1dc8617cf1bf9f"
+  },
+  {
+    "path": "文档/代码索引_2026-10-17.md",
+    "bytes": 16327,
+    "sha256": "6382aa1140e5f27a19a29aec3f2cc78aa9fd022d0f0d6f70de0c8855cb14d7be"
+  },
+  {
+    "path": "文档/现在做到哪.md",
+    "bytes": 20519,
+    "sha256": "ed7ab3c4a16723e56aa0d8918fad66eccdb2d06795fa641f7e5722e55576c8d3"
+  },
+  {
+    "path": "文档/跨服联动缺陷台账_2026-10-26.md",
+    "bytes": 23481,
+    "sha256": "1142318f91f573154f5fd28825ea04ffdbdd7e2d549073ea9e77b2d281279603"
+  }
+]

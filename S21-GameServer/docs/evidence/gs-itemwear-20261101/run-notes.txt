@@ -1,0 +1,137 @@
+GS 装备自然衰减腿（R141 · 2026-11-01）—— 本轮证据与判定过程
+================================================================
+
+1. 一手底稿（离线伪码快照，不依赖 IDA 通道）
+   .ida-mcp/_r140_consumers/sub_1404011B0.c   派发器（obj+112 整十分频 + 五条腿 + 2241/0x2A 帧 + 地图 57/58 特支）
+   .ida-mcp/_r140_consumers/sub_1404AF910 的调用块  gObjSecondProc 每对象每 1 s 调派发器（无额外门）
+   .ida-mcp/_r140_consumers/sub_14037EDE0.c   护甲槽 2..6 腿（命中 i_34 才扣，上限取 node+44）
+   .ida-mcp/_r140_consumers/sub_14037EAB0.c   槽 7 腿（要求未命中，上限 = obj+3308 × 564*dword_1444D469C/100/100）
+   .ida-mcp/_r140_consumers/sub_14037EBC0.c   槽 9 腿（同形，obj+3316）
+   .ida-mcp/_r140_consumers/sub_14037ECD0.c   槽 10..11 腿（同形，obj+3320；步长来自 unk_14A07C0E0）
+   .ida-mcp/_r140_consumers/sub_14037EF00.c   耐久分档系数（+220 六档 + 变化才调 sub_14037A450）
+   .ida-mcp/_r140_bodies/13_sub_1403AB6A0.c   i_34 装载器（记录装配 + 16 列名匹配循环 :1091..1128）
+   ida_pseudo/GameServer_pseudo/shard_015.json['0x1403ade70']  插入件（列位落盘序列的唯一硬证）
+
+2. i_34 节点列位（本轮订正，旧记「+32 起 16 职业列」错一格）
+   node+28   dword0  键 = Category<<9|Index
+   node+32   dword1  键副本
+   node+36   dword2  装载期列（__PAIR64__ 低半 v194）
+   node+40   dword3  装载期列（高半 v81）
+   node+44   dword4  **Decay** ← 全库唯一被消费的列（sub_14037EDE0 的磨损上限）
+   node+48..+72  Option0..Option6
+   node+76..+136 16 职业列 DW DK FE MG DL SU RF GL RW SL GC KM LM IK AL CS（sub_1404B5130(0..15) 取列名）
+   证据链：装载器写 LODWORD(v202)=键 → *(&v202+4)=PAIR → HIDWORD(v202)=Decay → v203=Opt0..3 →
+           v204=Opt4/5/6 → 16 列写 (_DWORD*)v204+n+3；插入件按 +28=dword0 / +32..47=dword1..4 / … 落盘。
+
+3. dword_14083F860 = 1.0f 的反推（不是猜）
+   sub_14037EF00 的分档支：`if (v2 != *(float*)&dword_14083F860) { *(float*)(a1+220) = 1065353216; }`
+   ⇒ 比较对象与被写字面量同值 ⇒ 该全局 = 1.0f（0x3F800000）。
+   同函数另三支字面量 1061997773 / 1060320051 / 1058642330 = 0.8f / 0.7f / 0.6f，
+   对应 qword_14083F8A8 / 8A0 / 898；+216/+212/+208/+204 = 上限的 0.2/0.3/0.4/0.5 倍
+   ⇒ 六档 0 / 0.5 / 0.6 / 0.7 / 0.8 / 1.0，与本仓 ItemDurability.Coefficient 逐档吻合。
+   ⇒ 磨损腿的 `v5 = dword_14083F860` 即「每次事件扣 1 点耐久」，且耐久 < 1 时整腿早退。
+
+4. 全库消费面扫描（离线路，IDA 通道当时不可用）
+   脚本 .ida-mcp/_r141_scan_i34.py → 输出 .ida-mcp/_r141_i34_readers.txt
+   快照函数数 15,934；触及 i_34 的函数 29 个；除 sub_14037EDE0 读 node+44 外全部只读 +25/+28 ⇒ 成员判定。
+   新增发现的消费者（本仓尚未接线，登记用）：
+     sub_1403BF970  CGOverlapItemSplitRecv —— 命中 i_34 ⇒ 拒拆（"Item Not Valid for Split"）
+     sub_140395740  仓库禁存（已接）      sub_140393F00 修理门③（已接）
+     sub_1402448D0  个人商店上架（该写链走 EXDS）
+     sub_14037D100 / sub_14037A450 / sub_1403AC8D0 / sub_1403AD470 / sub_1402EFF60 等：成员判定或同名变量混淆
+
+5. 台架与变异
+   --self-test      10,790 断言全绿（本轮 +14 条，SelfTestNumericConsumers 的磨损块）
+   --integration-test  退出 0（WarehouseIntegrationSelfTest 末尾新增 TickCalls > 0 接线钉）
+   --golden-test       31/32（1 条为既有已登记偏差）
+   变异实测：删掉 GameServerHost.cs 里 `TickItemWear();` 一行 ⇒
+     [WarehouseIntegrationSelfTest] 1 s 地拍确实在驱动 TickItemWear（… 实得 TickCalls=0）当场红；改回后复绿。
+   preflight：G1 / G10 需随本轮补 ItemWearFlow.cs 的规模档行与三套合计外的 376 个文件口径（已补）。
+
+6. 未实装（如实登记，不做近似）
+   槽 7 / 9 腿：步长 = 脚下地格字节 &1 的异或（sub_1402A52E0 取地图对象）；上限 = obj+3308/+3316 ×
+   564 * dword_1444D469C / 100 / 100（配置倍率装载器未定位，同 G-07 前置①；两个对象列的 sol2 名未认定）。
+   槽 10..11 腿：步长逐物品查 unk_14A07C0E0（9 字节步长 + 6924 / 0x19D1..0x1A7A 一族特判）= RingDurabilityDecrease 表，
+   装载器列义未认定；成功支还挂 sub_140469800 / sub_1404AA840 / 地图 57-58 的帧。
+   sub_14037EF00 变化后的 sub_1404018B0(&off_144340B10, userIdx) 物品标脏未建模 ⇒ 只计 TierChanged，不追发刷新帧。
+   8 号槽：原码就是 break（故意不磨损）⇒ 本仓同样不给它腿。
+   节拍差异：本仓无独立秒拍线程，磨损拍复用 GroundTick 的 1 s 拍（与 DispatchTimerThreadHook 同口径）。
+
+7. IDA 通道本轮结论（写进 文档/IDA_MCP新通道使用要点_2026-09-24.md §六 与 §二）
+   ida_db/s21/unpacked_GameServer.exe.i64（509 MB）：会话 metadata 指向已删除的副本 ⇒ idb_exists:false ⇒
+   error 4 / lifecycle_state:error；force_new=true 同样失败（新会话目录里无副本文件）。
+   排他证据：ChatServerU.exe.i64 带 .id0/.id1/.id2/.nam/.til 残留仍能 ready ⇒ 旧「分体件致错」假设证伪；
+   内存 19.1 GB 空闲 / pagefile 25.6 GB / C: 余 61 GB ⇒ 不是资源；runtime_leases 空、无孤儿 idat。
+   dump/unpacked_GameServer.exe.i64（382 MB）可开会话（ready / safe_mode false），但从零重分析，
+   40 次 ida_auto_wait（14 s/次）后仍停在 8,475 / 19,507 函数、队列 ~280 ⇒ 单次客户端进程内取不到 xref。
+
+== R146 追加（2026-11-01，同一条缺口的续刀：7 / 9 / 10..11 号腿口径全齐 + 待机条件改指上限列）==
+
+1. 一手依据（本轮全部读自离线伪码，未起进程）
+   派发器 .ida-mcp/_r140_consumers/sub_1404011B0.c 第 24~36 行（地格位）与 118~176 行（10..11 号步长 switch）；
+   三条腿本体 sub_14037EAB0.c（上限列 +3308 / 倍率 1444D469C）· sub_14037EBC0.c（+3316 / 46A4）·
+   sub_14037ECD0.c（+3320 / 46A8）—— 三者同形，只差「上限列 + 步长来源」，且都要求 **i_34 未命中**
+   （与已实装的 2..6 号腿反向 ⇒ 同一件不会被两条腿重复扣）。
+
+2. 三条新认定
+   ① 地格位 v10 = tile[x + 宽*y] & 1，x=obj+352 / y=obj+354 / 地图号=obj+358；越界 ⇒ 字面量 4 ⇒ bit0=0
+      ⇒ 视作**非安全区**（不是"未知"）。托管位 = MapCollisionTables.MaskSafeZone（同一个 &1 位），
+      故新增 ItemWearFlow.PlayerInSafeZone。
+   ② unk_14A07C0E0 的 9 字节记录列义 = +0 Index（自索引，初值 -1）/ +4 DecDur / +8 CheckSafeZone
+      —— 与已入库的 RingDurabilityDecreaseTable（Index/DecDur/CheckSafeZone）逐列同名 ⇒ 原「列义未认定」作废。
+   ③ 步长选择整支复刻为 ItemWearFlow.RingWearStep：
+      有记录 ⇒ (CheckSafeZone ∧ 安全区) ? 0 : DecDur
+      无记录 ⇒ {6924, 0x19D1, 0x19D2, 0x1A0A, 0x1A27, 0x1A28, 0x1A29, 0x1A44, 0x1A4C, 0x1A7A} ⇒ 113；
+               0x1A14 ⇒ 安全区 0 否则 70；0x1A26 ⇒ 0/63；0x1A2A ⇒ 0；
+               其余（原码把 >6924 单列一支，取值与默认支同为 v10^1 ⇒ 行为等价，本仓合并）⇒ v10^1。
+
+3. 上限算式与待机理由（本轮最重要的判断，不是偷懒）
+   cap = obj列 × (564 × 倍率 / 100) / 100，倍率三枚 live 实测 = 100 ⇒ 中项恒 564（WearCapFactor）。
+   但 +3308/+3316/+3320 三列在 19,496 函数快照里**只有读者、零写者**（`+ 3308` 与
+   `*(_DWORD*)p + 827` 两种 IDA 写法都查过；全镜像 RIP-relative xref 由 R145 的两支脚本做）。
+   ⇒ 「列值 0」与「列值未知」不可区分。照 0 落码的后果：上限恒 0 ⇒ 非安全区每 10 s 扣 1 点耐久
+     （255 耐久 ≈ 42 分钟归零）；而列值若为 100 的原版口径 ≈ 94 分钟才扣 1 点 ⇒ 差两个量级。
+   ⇒ 决定：落码 + 列值 ≤ 0 时**待机**（计 ItemWearFlow.RateColumnMissing），生产者补上即生效，无需改码。
+     这不是"近似实现"，而是把唯一未知项显式化并计数。
+
+4. 台架 / 变异 / 门
+   build 0 警 0 错；--self-test 10,830 断言（本轮 +11）；--integration-test、--golden-test 见本轮尾 attestation。
+   变异：cap 算式 `/100` 改 `/1000` ⇒ 当场红在「列值 100 ⇒ cap = 100*564/100 = 564」（还原后全绿）。
+   新增判据清单：反向清单门（命中不扣）· 步长 0 支（0 ≤ 0 不扣）· cap=564 两档（564 不扣 / 565 扣）·
+   RingWearStep 七支 · PlayerInSafeZone 无地形支 · 待机计数 ≥4。
+   承载面：总账 §1.4 装备自然衰减条（三条腿从「未实装」改写成「口径齐备 + 待机于上限列生产者」）、
+   §1.8 B 档 RingDurabilityDecrease 段（两条前置作废、换成列生产者一条）、代码地图 §二 行数。
+
+== R146 收尾订正（同轮，与并行轮的合流 —— 保留上面的原判断过程，结论以本段为准）==
+
+1. 撞刀事实（如实登记）
+   本刀把三条腿写成「落码 + 列值 ≤ 0 时待机（RateColumnMissing）」之后，**同一工作树里的并行轮**
+   对 `src/ItemWearFlow.cs` 做了更完整的版本（334 → 332 行，符号改名并新增两项取证）。
+   按「文档与代码不一致时以代码为准」的铁律，本刀不再坚持自己的版本，改为：
+   ① 采纳并行轮的 API；② 把本刀写进总账 §1.4 / §1.8 的「待机」结论**就地订正**；
+   ③ 把 `SelfTestNumericConsumers` 里被并行轮改名打断的调用点补回（`ApplyWearStep` →
+      `ApplyArmorWearStep` 共 6 处 + `TickPlayer` 新增第三参 `onSafeTile`），
+      并把本刀的 11 条判据重写成并行轮 API 下的等价 12 条。
+   ⇒ 期间树一度编译不过（30 个错误，全在自检文件），现已 0 警 0 错、自检 10,831 断言全绿。
+
+2. 并行轮多出来的两条一手取证（本刀未拿到，如实记名）
+   ① 上限列的生产者 = 对象清初始化块 `sub_1404A79C0`：把 `p[825..830]`（`obj+3300..+3320`
+      六列 Weapon/Armor/Wing/Guardian/Pendant/Ring）**初值一律写 100** ⇒
+      托管 `GameObject.cs:181..190` + `GameObjectProperties.DurabilityRateDefault = 100`。
+      这条正是本刀 §3 里判定「快照内零写者 ⇒ 只能待机」的那个未知项 ——
+      本刀只查了 `+ 3308` / `*(_DWORD*)p + 827` 两种**直接**写法，漏了「按 p[825..830] 批量清初始化」
+      这种**数组式**写法 ⇒ 教训入档：查写者时要连同 `p[k]` 与 `*(base + 4*k)` 两种口径一起查。
+   ② 三枚配置倍率的 ini 键 = `Common.dat [GameServerInfo]` 的 `WingDurabilityRate /
+      PendantDurabilityRate / RingDurabilityRate`，装载器 `sub_14044FB10` ⇒
+      `GameServerConfig.cs:934..936` 同名三键读取，宿主启动 `ItemWearFlow.InstallRates(config)`。
+      ⇒ 总账 G-07 前置①里「这三枚键名未定位」的账可以销（其余配置族仍开）。
+
+3. 最终态（以代码为准）
+   三条腿**已在生产**：2..6 命中 i_34 / 上限 node+44 / 步长 10；7 与 9 未命中 i_34 / 上限
+   `WearCap(obj+3308|3316, 倍率)` / 步长 `地格&1 ^ 1`；10..11 未命中 i_34 / 上限 `obj+3320` 列 /
+   步长 `RingWearStep`（表内 DecDur + CheckSafeZone，未登记走 113 / 70 / 63 / 0 / 地格位一族硬编码）。
+   派发器两环的门不同：第一环 `+230 == 0`，第二环 `+230 != 1` ⇒ `+230 = 2` 只走第二环。
+   `WearCap(100, 100) = 564` ⇒ 非安全区约 94 分钟掉 1 点耐久（本刀原判断「照 0 落码会差两个量级」成立，
+   现在由 ① 把 0 换成 100 ⇒ 不再是猜）。
+   未复刻仍是：`sub_1404018B0` 标脏、`sub_140469800` + `sub_1404AA840` + 地图 57/58 那条帧。
+   台架 12 条 + 一次变异（`WearCap` 的 `/100` 改 `/1000` ⇒ 当场红）。

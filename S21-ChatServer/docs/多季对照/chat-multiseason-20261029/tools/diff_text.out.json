@@ -1,0 +1,785 @@
+{
+ "files": {
+  "S21U": {
+   "size": 10435072,
+   "timestamp": 1767752913,
+   "checksum": "0x9f967f",
+   "size_of_image": "0xe9c000",
+   "entry": "0x29fb8",
+   "sections": [
+    {
+     "name": ".text",
+     "va": "0x1000",
+     "vsize": 176128,
+     "rawptr": "0x600",
+     "rawsize": 172544
+    },
+    {
+     "name": "        ",
+     "va": "0x2c000",
+     "vsize": 65536,
+     "rawptr": "0x2a800",
+     "rawsize": 59904
+    },
+    {
+     "name": "        ",
+     "va": "0x3c000",
+     "vsize": 4857856,
+     "rawptr": "0x39200",
+     "rawsize": 6656
+    },
+    {
+     "name": "        ",
+     "va": "0x4de000",
+     "vsize": 8192,
+     "rawptr": "0x3ac00",
+     "rawsize": 7168
+    },
+    {
+     "name": "        ",
+     "va": "0x4e0000",
+     "vsize": 307200,
+     "rawptr": "0x3c800",
+     "rawsize": 306688
+    },
+    {
+     "name": "        ",
+     "va": "0x52b000",
+     "vsize": 4096,
+     "rawptr": "0x87600",
+     "rawsize": 1536
+    },
+    {
+     "name": ".idata",
+     "va": "0x52c000",
+     "vsize": 4096,
+     "rawptr": "0x87c00",
+     "rawsize": 1536
+    },
+    {
+     "name": ".tls",
+     "va": "0x52d000",
+     "vsize": 4096,
+     "rawptr": "0x88200",
+     "rawsize": 512
+    },
+    {
+     "name": ".rsrc",
+     "va": "0x52e000",
+     "vsize": 155648,
+     "rawptr": "0x88400",
+     "rawsize": 153088
+    },
+    {
+     "name": ".themida",
+     "va": "0x554000",
+     "vsize": 6144000,
+     "rawptr": "0xada00",
+     "rawsize": 6144000
+    },
+    {
+     "name": ".boot",
+     "va": "0xb30000",
+     "vsize": 3575808,
+     "rawptr": "0x689a00",
+     "rawsize": 3574272
+    },
+    {
+     "name": ".reloc",
+     "va": "0xe99000",
+     "vsize": 4096,
+     "rawptr": "0x9f2400",
+     "rawsize": 1024
+    },
+    {
+     "name": ".SCY",
+     "va": "0xe9a000",
+     "vsize": 8192,
+     "rawptr": "0x9f2800",
+     "rawsize": 4608
+    }
+   ]
+  },
+  "S20U": {
+   "size": 10586624,
+   "timestamp": 1767219090,
+   "checksum": "0x3fb9ad",
+   "size_of_image": "0xeb9000",
+   "entry": "0x29aa0",
+   "sections": [
+    {
+     "name": "        ",
+     "va": "0x1000",
+     "vsize": 172279,
+     "rawptr": "0x1000",
+     "rawsize": 172279
+    },
+    {
+     "name": "        ",
+     "va": "0x2c000",
+     "vsize": 62546,
+     "rawptr": "0x2c000",
+     "rawsize": 62546
+    },
+    {
+     "name": "        ",
+     "va": "0x3c000",
+     "vsize": 4854888,
+     "rawptr": "0x3c000",
+     "rawsize": 6656
+    },
+    {
+     "name": "        ",
+     "va": "0x4de000",
+     "vsize": 7092,
+     "rawptr": "0x3da00",
+     "rawsize": 7092
+    },
+    {
+     "name": "        ",
+     "va": "0x4e0000",
+     "vsize": 306368,
+     "rawptr": "0x3fa00",
+     "rawsize": 306368
+    },
+    {
+     "name": "        ",
+     "va": "0x52b000",
+     "vsize": 1412,
+     "rawptr": "0x8aa00",
+     "rawsize": 1412
+    },
+    {
+     "name": ".idata",
+     "va": "0x52c000",
+     "vsize": 4096,
+     "rawptr": "0x8ba00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".tls",
+     "va": "0x52d000",
+     "vsize": 4096,
+     "rawptr": "0x8ca00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".rsrc",
+     "va": "0x52e000",
+     "vsize": 153088,
+     "rawptr": "0x8da00",
+     "rawsize": 153088
+    },
+    {
+     "name": ".themida",
+     "va": "0x554000",
+     "vsize": 6144000,
+     "rawptr": "0xb3a00",
+     "rawsize": 6144000
+    },
+    {
+     "name": ".boot",
+     "va": "0xb30000",
+     "vsize": 3698176,
+     "rawptr": "0x68fa00",
+     "rawsize": 3698176
+    },
+    {
+     "name": ".reloc",
+     "va": "0xeb7000",
+     "vsize": 4096,
+     "rawptr": "0xa16a00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".import",
+     "va": "0xeb8000",
+     "vsize": 4096,
+     "rawptr": "0xa17a00",
+     "rawsize": 4096
+    }
+   ]
+  },
+  "S21A": {
+   "size": 10463744,
+   "timestamp": 1767752913,
+   "checksum": "0x3e66b9",
+   "size_of_image": "0xe9b000",
+   "entry": "0x29aa0",
+   "sections": [
+    {
+     "name": "        ",
+     "va": "0x1000",
+     "vsize": 172279,
+     "rawptr": "0x1000",
+     "rawsize": 172279
+    },
+    {
+     "name": "        ",
+     "va": "0x2c000",
+     "vsize": 62546,
+     "rawptr": "0x2c000",
+     "rawsize": 62546
+    },
+    {
+     "name": "        ",
+     "va": "0x3c000",
+     "vsize": 4854888,
+     "rawptr": "0x3c000",
+     "rawsize": 6656
+    },
+    {
+     "name": "        ",
+     "va": "0x4de000",
+     "vsize": 7092,
+     "rawptr": "0x3da00",
+     "rawsize": 7092
+    },
+    {
+     "name": "        ",
+     "va": "0x4e0000",
+     "vsize": 306368,
+     "rawptr": "0x3fa00",
+     "rawsize": 306368
+    },
+    {
+     "name": "        ",
+     "va": "0x52b000",
+     "vsize": 1412,
+     "rawptr": "0x8aa00",
+     "rawsize": 1412
+    },
+    {
+     "name": ".idata",
+     "va": "0x52c000",
+     "vsize": 4096,
+     "rawptr": "0x8ba00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".tls",
+     "va": "0x52d000",
+     "vsize": 4096,
+     "rawptr": "0x8ca00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".rsrc",
+     "va": "0x52e000",
+     "vsize": 153088,
+     "rawptr": "0x8da00",
+     "rawsize": 153088
+    },
+    {
+     "name": ".themida",
+     "va": "0x554000",
+     "vsize": 6144000,
+     "rawptr": "0xb3a00",
+     "rawsize": 6144000
+    },
+    {
+     "name": ".boot",
+     "va": "0xb30000",
+     "vsize": 3574272,
+     "rawptr": "0x68fa00",
+     "rawsize": 3574272
+    },
+    {
+     "name": ".reloc",
+     "va": "0xe99000",
+     "vsize": 4096,
+     "rawptr": "0x9f8a00",
+     "rawsize": 4096
+    },
+    {
+     "name": ".import",
+     "va": "0xe9a000",
+     "vsize": 4096,
+     "rawptr": "0x9f9a00",
+     "rawsize": 4096
+    }
+   ]
+  }
+ },
+ "text": {
+  "base": "0x140001000",
+  "length": 172279,
+  "diff_bytes_21_vs_20": 18,
+  "diff_ranges": [
+   {
+    "rva": "0x140029aa0",
+    "len": 18,
+    "s21": "E9CEC5AC0050B7E94846AB451F66C2322350",
+    "s20": "4883EC28E80F0500004883C428E97AFEFFFF"
+   }
+  ],
+  "sha21": "7261df737f45df29",
+  "sha20": "c080f0e0746c9078",
+  "sha21a": "c080f0e0746c9078",
+  "diff_bytes_21a_vs_20": 0
+ },
+ "chains": [
+  {
+   "start": "0x14000f9c0",
+   "end": "0x14000fdd0",
+   "size": 1040,
+   "label": "DESX key load + Xor32 init",
+   "sha21": "eaf2a6e92fa59cd1",
+   "sha20": "eaf2a6e92fa59cd1",
+   "sha21a": "eaf2a6e92fa59cd1",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000f5e0",
+   "end": "0x14000f6b0",
+   "size": 208,
+   "label": "DESX decrypt wrapper",
+   "sha21": "8e67a123d130e6ab",
+   "sha20": "8e67a123d130e6ab",
+   "sha21a": "8e67a123d130e6ab",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140014870",
+   "end": "0x140015240",
+   "size": 2512,
+   "label": "C1..C4 framing / rate",
+   "sha21": "24d4c042954974e2",
+   "sha20": "24d4c042954974e2",
+   "sha21a": "24d4c042954974e2",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000b300",
+   "end": "0x14000b6b0",
+   "size": 944,
+   "label": "client dispatcher",
+   "sha21": "a43363b7fdc4878e",
+   "sha20": "a43363b7fdc4878e",
+   "sha21a": "a43363b7fdc4878e",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000a660",
+   "end": "0x14000ac20",
+   "size": 1472,
+   "label": "chat + A2 reinvite",
+   "sha21": "80ecb5929d3cd3bf",
+   "sha20": "80ecb5929d3cd3bf",
+   "sha21a": "80ecb5929d3cd3bf",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000ac20",
+   "end": "0x14000af70",
+   "size": 848,
+   "label": "auth handler",
+   "sha21": "6c82d88f4a2d50dc",
+   "sha20": "6c82d88f4a2d50dc",
+   "sha21a": "6c82d88f4a2d50dc",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140013930",
+   "end": "0x1400139a0",
+   "size": 112,
+   "label": "log thread",
+   "sha21": "de6229469dbb0088",
+   "sha20": "de6229469dbb0088",
+   "sha21a": "de6229469dbb0088",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000c140",
+   "end": "0x14000c370",
+   "size": 560,
+   "label": "log write",
+   "sha21": "87b3c14cb6215eba",
+   "sha20": "87b3c14cb6215eba",
+   "sha21a": "87b3c14cb6215eba",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140009540",
+   "end": "0x1400099b0",
+   "size": 1136,
+   "label": "config loader",
+   "sha21": "8a23e0e0e6e01f93",
+   "sha20": "8a23e0e0e6e01f93",
+   "sha21a": "8a23e0e0e6e01f93",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140016860",
+   "end": "0x140016950",
+   "size": 240,
+   "label": "listen",
+   "sha21": "d503f42a6830e50b",
+   "sha20": "d503f42a6830e50b",
+   "sha21a": "d503f42a6830e50b",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000f180",
+   "end": "0x14000f1e0",
+   "size": 96,
+   "label": "dispatch 2048 cap",
+   "sha21": "b90d450ebcddd1f6",
+   "sha20": "b90d450ebcddd1f6",
+   "sha21a": "b90d450ebcddd1f6",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140013550",
+   "end": "0x140013610",
+   "size": 192,
+   "label": "empty room 10s",
+   "sha21": "7abfbae42491e123",
+   "sha20": "7abfbae42491e123",
+   "sha21a": "7abfbae42491e123",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x1400067c0",
+   "end": "0x1400069e0",
+   "size": 544,
+   "label": "30s idle reaper",
+   "sha21": "4ddbf61701641f52",
+   "sha20": "4ddbf61701641f52",
+   "sha21a": "4ddbf61701641f52",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140015240",
+   "end": "0x1400158c0",
+   "size": 1664,
+   "label": "send failure branch",
+   "sha21": "210867d409ab46fd",
+   "sha20": "210867d409ab46fd",
+   "sha21a": "210867d409ab46fd",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14001b0e0",
+   "end": "0x14001b210",
+   "size": 304,
+   "label": "DESX direction swap",
+   "sha21": "cdae6f1a3f028c6f",
+   "sha20": "cdae6f1a3f028c6f",
+   "sha21a": "cdae6f1a3f028c6f",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x1400165a0",
+   "end": "0x1400166d0",
+   "size": 304,
+   "label": "queue consumer",
+   "sha21": "e789ac4509a4fae9",
+   "sha20": "e789ac4509a4fae9",
+   "sha21a": "e789ac4509a4fae9",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140009c70",
+   "end": "0x140009ff0",
+   "size": 896,
+   "label": "upstream read",
+   "sha21": "4a8c8eab4e3af7bc",
+   "sha20": "4a8c8eab4e3af7bc",
+   "sha21a": "4a8c8eab4e3af7bc",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140009ff0",
+   "end": "0x14000a2e0",
+   "size": 752,
+   "label": "send wrapper",
+   "sha21": "3c3daa671cc04fe3",
+   "sha20": "3c3daa671cc04fe3",
+   "sha21a": "3c3daa671cc04fe3",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000b6b0",
+   "end": "0x14000b740",
+   "size": 144,
+   "label": "EX register frame",
+   "sha21": "6de85eb1dfbc5fc8",
+   "sha20": "6de85eb1dfbc5fc8",
+   "sha21a": "6de85eb1dfbc5fc8",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000bf80",
+   "end": "0x14000c010",
+   "size": 144,
+   "label": "Join register frame",
+   "sha21": "47b0829b1734adee",
+   "sha20": "47b0829b1734adee",
+   "sha21a": "47b0829b1734adee",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140012e30",
+   "end": "0x140012ee0",
+   "size": 176,
+   "label": "room slot cleanup",
+   "sha21": "362a878efdec162a",
+   "sha20": "362a878efdec162a",
+   "sha21a": "362a878efdec162a",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000f6f0",
+   "end": "0x14000f7c0",
+   "size": 208,
+   "label": "DESX encrypt wrapper",
+   "sha21": "88e02a07181457fb",
+   "sha20": "88e02a07181457fb",
+   "sha21a": "88e02a07181457fb",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000f7c0",
+   "end": "0x14000f8d0",
+   "size": 272,
+   "label": "Xor32 decode wrapper",
+   "sha21": "f29055ef36374f6e",
+   "sha20": "f29055ef36374f6e",
+   "sha21a": "f29055ef36374f6e",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140016130",
+   "end": "0x1400161a0",
+   "size": 112,
+   "label": "WSAAccept condition (ControlIPActive)",
+   "sha21": "68e097c274128f34",
+   "sha20": "68e097c274128f34",
+   "sha21a": "68e097c274128f34",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x1400161a0",
+   "end": "0x1400165a0",
+   "size": 1024,
+   "label": "accept thread",
+   "sha21": "051892aa4baf37c4",
+   "sha20": "051892aa4baf37c4",
+   "sha21a": "051892aa4baf37c4",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140012bd0",
+   "end": "0x140012df0",
+   "size": 544,
+   "label": "RoomManager AddUser (10 cap / slot0 overwrite)",
+   "sha21": "7d6273f897feeb02",
+   "sha20": "7d6273f897feeb02",
+   "sha21a": "7d6273f897feeb02",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140012ff0",
+   "end": "0x140013070",
+   "size": 128,
+   "label": "FindByName strcmp",
+   "sha21": "bcc88a6735f19790",
+   "sha20": "bcc88a6735f19790",
+   "sha21a": "bcc88a6735f19790",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140013610",
+   "end": "0x140013700",
+   "size": 240,
+   "label": "LogoutUser",
+   "sha21": "ed0b527c47f45462",
+   "sha20": "ed0b527c47f45462",
+   "sha21a": "ed0b527c47f45462",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140006370",
+   "end": "0x140006490",
+   "size": 288,
+   "label": "AuthGet",
+   "sha21": "970d8c5a82948a21",
+   "sha20": "970d8c5a82948a21",
+   "sha21a": "970d8c5a82948a21",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140006490",
+   "end": "0x140006570",
+   "size": 224,
+   "label": "auth 30s expiry sweep",
+   "sha21": "bd92492cd17f43d7",
+   "sha20": "bd92492cd17f43d7",
+   "sha21a": "bd92492cd17f43d7",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140006010",
+   "end": "0x140006200",
+   "size": 496,
+   "label": "AuthAdd / pending store",
+   "sha21": "3573acb32e2c3307",
+   "sha20": "3573acb32e2c3307",
+   "sha21a": "3573acb32e2c3307",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000bf20",
+   "end": "0x14000bf80",
+   "size": 96,
+   "label": "upstream dispatcher 0x50/0xA0/0xA1",
+   "sha21": "15fe3797015a6362",
+   "sha20": "15fe3797015a6362",
+   "sha21a": "15fe3797015a6362",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000b980",
+   "end": "0x14000bcb0",
+   "size": 816,
+   "label": "A0 create room (double answer)",
+   "sha21": "1d84c078f9a5b9f3",
+   "sha20": "1d84c078f9a5b9f3",
+   "sha21a": "1d84c078f9a5b9f3",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000bcb0",
+   "end": "0x14000bf20",
+   "size": 624,
+   "label": "A1 invitation",
+   "sha21": "151cb6bdaa7f2f94",
+   "sha20": "151cb6bdaa7f2f94",
+   "sha21a": "151cb6bdaa7f2f94",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000c010",
+   "end": "0x14000c050",
+   "size": 64,
+   "label": "0x50 ip allow",
+   "sha21": "e4f038d352d721ea",
+   "sha20": "e4f038d352d721ea",
+   "sha21a": "e4f038d352d721ea",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000c370",
+   "end": "0x14000c6f0",
+   "size": 896,
+   "label": "log write HH:MM:SS + slot file",
+   "sha21": "d6f941562b3af574",
+   "sha20": "d6f941562b3af574",
+   "sha21a": "d6f941562b3af574",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000c140",
+   "end": "0x14000c370",
+   "size": 560,
+   "label": "log slot register (<2 gate)",
+   "sha21": "87b3c14cb6215eba",
+   "sha20": "87b3c14cb6215eba",
+   "sha21a": "87b3c14cb6215eba",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x1400139a0",
+   "end": "0x140013ae0",
+   "size": 320,
+   "label": "log ring enqueue",
+   "sha21": "3cf144d90b4fd5f1",
+   "sha20": "3cf144d90b4fd5f1",
+   "sha21a": "3cf144d90b4fd5f1",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140017240",
+   "end": "0x1400173c0",
+   "size": 384,
+   "label": "main-log formatter",
+   "sha21": "1174b58a3b41136d",
+   "sha20": "1174b58a3b41136d",
+   "sha21a": "1174b58a3b41136d",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140016a90",
+   "end": "0x140016b80",
+   "size": 240,
+   "label": "client slot alloc (0..9999 + 10s)",
+   "sha21": "5e143cb23557edea",
+   "sha20": "5e143cb23557edea",
+   "sha21a": "5e143cb23557edea",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x140016ec0",
+   "end": "0x1400170c0",
+   "size": 512,
+   "label": "DelClient",
+   "sha21": "928f3dc4f7d89600",
+   "sha20": "928f3dc4f7d89600",
+   "sha21a": "928f3dc4f7d89600",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  },
+  {
+   "start": "0x14000ccf0",
+   "end": "0x14000ce50",
+   "size": 352,
+   "label": "TopLevelExceptionFilter (minidump)",
+   "sha21": "00627a776ca898ef",
+   "sha20": "00627a776ca898ef",
+   "sha21a": "00627a776ca898ef",
+   "diff_21_vs_20": 0,
+   "diff_21a_vs_20": 0
+  }
+ ]
+}

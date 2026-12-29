@@ -1,0 +1,306 @@
+============================================================================
+### 0x1403edc30   (shard: shard_016.json)   长度 11849
+============================================================================
+void __fastcall sub_1403EDC30(__int64 a1, __int64 a2, unsigned int n0x6590)
+{
+  int *p_n0x658F; // rbx
+  __int16 n6; // ax
+  __int64 n0x6590_1; // rcx
+  char *v7; // rdi
+  __int64 v8; // rbp
+  __int64 n0x658F; // rdi
+  __int64 v10; // rbx
+  __int64 v11; // rcx
+  SOCKET s; // rcx
+  __int64 v13; // rax
+  char *CNpcTalk::CGNpcTalkRecv; // rdx
+  __int64 n2023; // r8
+  __int64 n0x658F_1; // rcx
+  __int64 v17; // rax
+  _BYTE *v18; // rax
+  __int64 n0x658F_2; // rbx
+  __int64 v20; // rdi
+  __int64 v21; // rcx
+  SOCKET s_1; // rcx
+  int Error; // eax
+  int v24; // ecx
+  int v25; // edx
+  int v26; // ecx
+  int v27; // edx
+  int v28; // edx
+  _BYTE *i_1; // rcx
+  _QWORD *i; // rax
+  __int64 n0xF5; // rax
+  int v32; // ecx
+  char v33; // al
+  __int64 *v34; // rax
+  int v35; // eax
+  __int64 *v36; // rax
+  int v37; // eax
+  __int64 *v38; // rax
+  unsigned int v39; // eax
+  int v40; // edx
+  _BYTE *i_2; // rcx
+  _QWORD *j; // rax
+  int v43; // eax
+  int v44; // edx
+  _BYTE *i_3; // rcx
+  _QWORD *k; // rax
+  __int64 v47; // rcx
+  __int64 *v48; // rax
+  int n11668675; // [rsp+30h] [rbp-38h] BYREF
+  char v50; // [rsp+3Bh] [rbp-2Dh]
+  __int64 v51; // [rsp+70h] [rbp+8h] BYREF
+
+  v51 = a1;
+  if ( n0x6590 <= 0x658F )
+  {
+    p_n0x658F = (int *)n0x658F_30[n0x6590];
+    if ( p_n0x658F[6] == 3 )
+    {
+      n6 = *((_WORD *)p_n0x658F + 64);
+      if ( (n6 == 1 || n6 == 6)
+        && *((char *)p_n0x658F + 30) <= 0
+        && !*((_BYTE *)p_n0x658F + 3432)
+        && (p_n0x658F[291] & 3) == 0 )
+      {
+        if ( *((_BYTE *)p_n0x658F + 130) )
+        {
+          n0x6590_1 = *(unsigned __int8 *)(a2 + 4) | (*(unsigned __int8 *)(a2 + 3) << 8);
+          if ( (unsigned int)n0x6590_1 < 0x6590 )
+          {
+            v7 = (char *)n0x658F_30[n0x6590_1];
+            if ( *((_WORD *)v7 + 64) == 3 && *((_WORD *)p_n0x658F + 179) == *((_WORD *)v7 + 179) )
+            {
+              v8 = *((_QWORD *)p_n0x658F + 712);
+              if ( !v8 )
+                goto LABEL_16;
+              EnterCriticalSection((LPCRITICAL_SECTION)(v8 + 32));
+              if ( *(_BYTE *)v8 == 1 )
+              {
+                if ( v8 != -24 )
+                  LeaveCriticalSection((LPCRITICAL_SECTION)(v8 + 32));
+LABEL_16:
+                sub_1404B48B0(
+                  1,
+                  "[AntiDup][Error Code 7][NPCName:%s][Account:%s][Name:%s][HWID:%s]",
+                  v7 + 142,
+                  (const char *)p_n0x658F + 131,
+                  (const char *)p_n0x658F + 142,
+                  (const char *)p_n0x658F + 3778);
+                n0x658F = *p_n0x658F;
+                sub_1404B48B0(
+                  0,
+                  "[CloseClient] [fName:%s,line:%d]",
+                  aCnpctalkCgnpct,              // "CNpcTalk::CGNpcTalkRecv"
+                  2023);
+                if ( (unsigned int)(n0x658F - 23000) > 0xBB7 )
+                  return;
+                EnterCriticalSection(&lpCriticalSection__11);
+                v10 = 8 * n0x658F + 168799800;
+                v11 = *(_QWORD *)(v10 + 0x140000000LL);
+                if ( !*(_DWORD *)(v11 + 24) )
+                  goto LABEL_23;
+                s = *(_QWORD *)(v11 + 48);
+                if ( s == -1 )
+                  goto LABEL_23;
+                if ( closesocket(s) != -1 || WSAGetLastError() == 10038 )
+                {
+                  v13 = *(_QWORD *)(v10 + 0x140000000LL);
+                  CNpcTalk::CGNpcTalkRecv = aCnpctalkCgnpct;// "CNpcTalk::CGNpcTalkRecv"
+                  n2023 = 2023;
+                  n0x658F_1 = (unsigned int)n0x658F;
+LABEL_22:
+                  *(_QWORD *)(v13 + 48) = -1;
+                  sub_1404A8540(n0x658F_1, CNpcTalk::CGNpcTalkRecv, n2023);
+LABEL_23:
+                  LeaveCriticalSection(&lpCriticalSection__11);
+                  return;
+                }
+                goto LABEL_36;
+              }
+              if ( v8 != -24 )
+                LeaveCriticalSection((LPCRITICAL_SECTION)(v8 + 32));
+              v17 = *((_QWORD *)p_n0x658F + 649);
+              if ( v17 )
+              {
+                if ( *(_BYTE *)(v17 + 1) != 1 )
+                {
+                  v18 = *((_BYTE **)p_n0x658F + 670);
+                  if ( v18 && *v18 == 1 )
+                  {
+                    sub_1404B48B0(
+                      1,
+                      "[AntiDup][rev:6699662814][Account:%s][Name:%s][HWID:%s]",
+                      (const char *)p_n0x658F + 131,
+                      (const char *)p_n0x658F + 142,
+                      (const char *)p_n0x658F + 3778);
+                    n0x658F_2 = *p_n0x658F;
+                    sub_1404B48B0(
+                      0,
+                      "[CloseClient] [fName:%s,line:%d]",
+                      aCnpctalkCgnpct_0,        // "CNpcTalk::CGNpcTalkRecv"
+                      2047);
+                    if ( (unsigned int)(n0x658F_2 - 23000) > 0xBB7 )
+                      return;
+                    EnterCriticalSection(&lpCriticalSection__11);
+                    v20 = 8 * n0x658F_2 + 168799800;
+                    v21 = *(_QWORD *)(v20 + 0x140000000LL);
+                    if ( !*(_DWORD *)(v21 + 24) )
+                      goto LABEL_23;
+                    s_1 = *(_QWORD *)(v21 + 48);
+                    if ( s_1 == -1 )
+                      goto LABEL_23;
+                    if ( closesocket(s_1) != -1 || WSAGetLastError() == 10038 )
+                    {
+                      v13 = *(_QWORD *)(v20 + 0x140000000LL);
+                      CNpcTalk::CGNpcTalkRecv = aCnpctalkCgnpct_0;// "CNpcTalk::CGNpcTalkRecv"
+                      n2023 = 2047;
+                      n0x658F_1 = (unsigned int)n0x658F_2;
+                      goto LABEL_22;
+                    }
+LABEL_36:
+                    Error = WSAGetLastError();
+                    sub_1403AA500(
+                      (__int64)&off_143263C20,
+                      4,
+                      "[SocketManager] closesocket() failed with error: %d",
+                      Error);
+                    goto LABEL_23;
+                  }
+                  v24 = *((__int16 *)v7 + 176);
+                  v25 = *((__int16 *)p_n0x658F + 176);
+                  if ( v25 >= v24 - 5 && v25 <= v24 + 5 )
+                  {
+                    v26 = *((__int16 *)v7 + 177);
+                    v27 = *((__int16 *)p_n0x658F + 177);
+                    if ( *((_WORD *)v7 + 90) == 367 )
+                    {
+                      if ( v27 < v26 - 10 || v27 > v26 + 5 )
+                        return;
+                    }
+                    else if ( v27 < v26 - 5 || v27 > v26 + 5 )
+                    {
+                      return;
+                    }
+                    if ( sub_1403EBE70((__int64)off_144340B08, (unsigned int *)v7, (unsigned int *)p_n0x658F)
+                      || *((_WORD *)v7 + 402) > 0x31u )
+                    {
+                      return;
+                    }
+                    v28 = *((__int16 *)v7 + 402);
+                    i_1 = i_72;
+                    for ( i = *((_QWORD **)i_72 + 1); !*((_BYTE *)i + 25); i = (_QWORD *)*i )
+                    {
+                      if ( *((_DWORD *)i + 8) >= v28 )
+                        i_1 = i;
+                      else
+                        i += 2;
+                    }
+                    if ( i_1[25] || v28 < *((_DWORD *)i_1 + 8) )
+                      i_1 = i_72;
+                    if ( i_1 == i_72 || !*((_DWORD *)i_1 + 20) )
+                    {
+                      v48 = sub_1403BBE00((__int64)&off_14421A090, *((unsigned __int8 *)p_n0x658F + 3776), 247);
+                      sub_14041F670(p_n0x658F, *(unsigned int *)v7, v48);
+                      return;
+                    }
+                    if ( dword_1444D449C != 1 )
+                    {
+                      n0xF5 = *((unsigned __int16 *)p_n0x658F + 179);
+                      if ( (unsigned __int16)n0xF5 >= 0xF5u
+                        || (unsigned int)dword_143265588[17 * n0xF5] > 0xF4
+                        || (unsigned int)(*((_DWORD *)&unk_1432655C0 + 17 * n0xF5) + 1) <= 1 )
+                      {
+                        if ( dword_1444D44A0
+                          || (unsigned __int8)sub_1404E6E90(&unk_14478EC40, (unsigned int)p_n0x658F[173]) != 1 )
+                        {
+                          v32 = dword_1444D44A8;
+                        }
+                        else
+                        {
+                          v32 = dword_1444D44A8;
+                          if ( byte_146DA3375[140 * p_n0x658F[173]] > dword_1444D44A8 )
+                          {
+LABEL_68:
+                            v33 = rand();
+                            v34 = sub_1403BBE00(
+                                    (__int64)&off_14421A090,
+                                    *((unsigned __int8 *)p_n0x658F + 3776),
+                                    (unsigned int)!(v33 & 1) + 501);
+                            sub_14041F670(p_n0x658F, *(unsigned int *)v7, v34);
+                            return;
+                          }
+                        }
+                        if ( p_n0x658F[86] >= v32 )
+                          goto LABEL_68;
+                      }
+                    }
+                    if ( dword_1444D446C == 1 )
+                    {
+                      v35 = rand();
+                      if ( v35 == 6 * (v35 / 6) )
+                      {
+                        v36 = sub_1403BBE00((__int64)&off_14421A090, *((unsigned __int8 *)p_n0x658F + 3776), 500);
+                        sub_14041F670(p_n0x658F, *(unsigned int *)v7, v36);
+                      }
+                    }
+                    if ( dword_1444D4468 == 1 )
+                    {
+                      v37 = rand();
+                      if ( v37 == 6 * (v37 / 6) )
+                      {
+                        v38 = sub_1403BBE00((__int64)&off_14421A090, *((unsigned __int8 *)p_n0x658F + 3776), 499);
+                        sub_14041F670(p_n0x658F, *(unsigned int *)v7, v38);
+                      }
+                    }
+                    v39 = p_n0x658F[291] & 0xFFFF00C1;
+                    n11668675 = 11668675;
+                    p_n0x658F[291] = v39 | 0xC1;
+                    v40 = *((__int16 *)v7 + 402);
+                    i_2 = i_72;
+                    for ( j = *((_QWORD **)i_72 + 1); !*((_BYTE *)j + 25); j = (_QWORD *)*j )
+                    {
+                      if ( *((_DWORD *)j + 8) >= v40 )
+                        i_2 = j;
+                      else
+                        j += 2;
+                    }
+                    if ( i_2[25] || v40 < *((_DWORD *)i_2 + 8) )
+                      i_2 = i_72;
+                    if ( i_2 == i_72 )
+                      LOBYTE(v43) = 0;
+                    else
+                      v43 = *((_DWORD *)i_2 + 20);
+                    v50 = v43;
+                    sub_14048E280(i_2, n0x6590, &n11668675, 12);
+                    *((_WORD *)p_n0x658F + 400) = *((_WORD *)v7 + 402);
+                    *((_WORD *)p_n0x658F + 403) = v50 != 0;
+                    v44 = *((__int16 *)v7 + 402);
+                    i_3 = i_72;
+                    for ( k = *((_QWORD **)i_72 + 1); !*((_BYTE *)k + 25); k = (_QWORD *)*k )
+                    {
+                      if ( *((_DWORD *)k + 8) >= v44 )
+                        i_3 = k;
+                      else
+                        k += 2;
+                    }
+                    if ( i_3[25] || v44 < *((_DWORD *)i_3 + 8) )
+                      i_3 = i_72;
+                    if ( i_3 != i_72 )
+                      sub_14045C320(i_3 + 64, n0x6590);
+                    LODWORD(v51) = 122881729;
+                    BYTE4(v51) = 2;
+                    BYTE5(v51) = sub_1401B5070((__int64)i_3, n0x6590);
+                    sub_14048E280(v47, n0x6590, &v51, 6);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

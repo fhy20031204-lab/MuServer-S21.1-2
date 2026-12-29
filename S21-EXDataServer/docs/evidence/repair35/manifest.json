@@ -1,0 +1,16 @@
+{
+  "binary": "dump/EXDataServerU.exe",
+  "sha256": "f2bc0011ce87ff738901f683e6bd748b8b0f6b00363d12f574e6ed7ef7054f1c",
+  "excerpts": {
+    "party-create-callsite.asm": {
+      "start": "0x1400121c8",
+      "end": "0x14001226f",
+      "sha256": "073829d6bd663f2c8f0383bec4c5663c4a683505ada738912e74b07fb2d11f08"
+    },
+    "party-dispatch.asm": {
+      "start": "0x140004350",
+      "end": "0x140004757",
+      "sha256": "b1a03a892a9eb66484f4c98dba0d15ec802f2009f0f6b75b18b6c7d503a3f055"
+    }
+  }
+}

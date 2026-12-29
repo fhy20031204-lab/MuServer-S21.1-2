@@ -1,0 +1,804 @@
+{
+ "batch": "DSM11",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CLuckyCoinHandler.cs",
+   "lines": 276,
+   "heads_locate_only": [
+    "1A"
+   ],
+   "sp": [],
+   "tables": [
+    "luckycoin"
+   ],
+   "candidates": {
+    "s95": [
+     {
+      "path": "DataServer/Eprotocol.cpp",
+      "abs": "E:\\IGCN S21\\IGCN-S9.5-完整版\\zSources\\DataServer\\Eprotocol.cpp",
+      "score": 3.2,
+      "why": "同业务词 luckycoin",
+      "head_cases_hint": [
+       "01",
+       "02",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19"
+      ],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/Eprotocol.cpp::::EGAnsEventChipInfo",
+        "line": 85,
+        "end_line": 136,
+        "owner": "",
+        "func": "EGAnsEventChipInfo",
+        "sig": "void EGAnsEventChipInfo(int aIndex,PMSG_REQ_VIEW_EC_MN * lpMsg)",
+        "body_lines": 52
+       },
+       {
+        "key": "DataServer/Eprotocol.cpp::::EProtocolCore",
+        "line": 34,
+        "end_line": 83,
+        "owner": "",
+        "func": "EProtocolCore",
+        "sig": "void EProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 50
+       },
+       {
+        "key": "DataServer/Eprotocol.cpp::::EGAnsEventStoneInfo",
+        "line": 202,
+        "end_line": 246,
+        "owner": "",
+        "func": "EGAnsEventStoneInfo",
+        "sig": "void EGAnsEventStoneInfo(int aIndex,PMSG_REQ_VIEW_EC_MN * lpMsg)",
+        "body_lines": 45
+       },
+       {
+        "key": "DataServer/Eprotocol.cpp::::EGAnsRegEventStoneInfo",
+        "line": 248,
+        "end_line": 288,
+        "owner": "",
+        "func": "EGAnsRegEventStoneInfo",
+        "sig": "void EGAnsRegEventStoneInfo(int aIndex,PMSG_REQ_REGISTER_STONES * lpMsg)",
+        "body_lines": 41
+       },
+       {
+        "key": "DataServer/Eprotocol.cpp::::EGAnsDeleteStones",
+        "line": 290,
+        "end_line": 330,
+        "owner": "",
+        "func": "EGAnsDeleteStones",
+        "sig": "void EGAnsDeleteStones(int aIndex,PMSG_REQ_DELETE_STONES * lpMsg)",
+        "body_lines": 41
+       },
+       {
+        "key": "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo",
+        "line": 495,
+        "end_line": 534,
+        "owner": "",
+        "func": "EGAnsLuckyCoinInfo",
+        "sig": "void EGAnsLuckyCoinInfo(int aIndex,PMSG_REQ_LUCKYCOIN * lpMsg)",
+        "body_lines": 40
+       }
+      ]
+     },
+     {
+      "path": "DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\IGCN-S9.5-完整版\\zSources\\DataServer\\DSprotocol.cpp",
+      "score": 3.1,
+      "why": "同业务词 luckycoin",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 609,
+        "end_line": 1308,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 700
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 371,
+        "end_line": 607,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 237
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1679,
+        "end_line": 1903,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 225
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6362,
+        "end_line": 6572,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1326,
+        "end_line": 1527,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 202
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5162,
+        "end_line": 5262,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s12": [
+     {
+      "path": "DataServer/DataServer/Eprotocol.cpp",
+      "abs": "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\Eprotocol.cpp",
+      "score": 3.2,
+      "why": "同业务词 luckycoin",
+      "head_cases_hint": [
+       "01",
+       "02",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19"
+      ],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EGAnsEventChipInfo",
+        "line": 88,
+        "end_line": 139,
+        "owner": "",
+        "func": "EGAnsEventChipInfo",
+        "sig": "void EGAnsEventChipInfo(int aIndex,PMSG_REQ_VIEW_EC_MN * lpMsg)",
+        "body_lines": 52
+       },
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EProtocolCore",
+        "line": 37,
+        "end_line": 86,
+        "owner": "",
+        "func": "EProtocolCore",
+        "sig": "void EProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 50
+       },
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EGAnsEventStoneInfo",
+        "line": 205,
+        "end_line": 249,
+        "owner": "",
+        "func": "EGAnsEventStoneInfo",
+        "sig": "void EGAnsEventStoneInfo(int aIndex,PMSG_REQ_VIEW_EC_MN * lpMsg)",
+        "body_lines": 45
+       },
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EGAnsRegEventStoneInfo",
+        "line": 251,
+        "end_line": 291,
+        "owner": "",
+        "func": "EGAnsRegEventStoneInfo",
+        "sig": "void EGAnsRegEventStoneInfo(int aIndex,PMSG_REQ_REGISTER_STONES * lpMsg)",
+        "body_lines": 41
+       },
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EGAnsDeleteStones",
+        "line": 293,
+        "end_line": 333,
+        "owner": "",
+        "func": "EGAnsDeleteStones",
+        "sig": "void EGAnsDeleteStones(int aIndex,PMSG_REQ_DELETE_STONES * lpMsg)",
+        "body_lines": 41
+       },
+       {
+        "key": "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo",
+        "line": 498,
+        "end_line": 537,
+        "owner": "",
+        "func": "EGAnsLuckyCoinInfo",
+        "sig": "void EGAnsLuckyCoinInfo(int aIndex,PMSG_REQ_LUCKYCOIN * lpMsg)",
+        "body_lines": 40
+       }
+      ]
+     },
+     {
+      "path": "DataServer/DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\DSprotocol.cpp",
+      "score": 3.1,
+      "why": "同业务词 luckycoin",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 618,
+        "end_line": 1345,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 728
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 372,
+        "end_line": 616,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 245
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1718,
+        "end_line": 1947,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 230
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6456,
+        "end_line": 6666,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1363,
+        "end_line": 1565,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 203
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5217,
+        "end_line": 5317,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/LuckyCoin.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\LuckyCoin.cpp",
+      "score": 18.0,
+      "why": "同表 luckycoin",
+      "head_cases_hint": [],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25",
+        "line": 25,
+        "end_line": 62,
+        "owner": "CLuckyCoin",
+        "func": "GDLuckyCoinCountRecv",
+        "sig": "void CLuckyCoin::GDLuckyCoinCountRecv(SDHP_LUCKY_COIN_COUNT_RECV* lpMsg,int index)",
+        "body_lines": 38
+       },
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinRegisterRecv@64",
+        "line": 64,
+        "end_line": 92,
+        "owner": "CLuckyCoin",
+        "func": "GDLuckyCoinRegisterRecv",
+        "sig": "void CLuckyCoin::GDLuckyCoinRegisterRecv(SDHP_LUCKY_COIN_REGISTER_RECV* lpMsg,int index)",
+        "body_lines": 29
+       },
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinExchangeRecv@94",
+        "line": 94,
+        "end_line": 122,
+        "owner": "CLuckyCoin",
+        "func": "GDLuckyCoinExchangeRecv",
+        "sig": "void CLuckyCoin::GDLuckyCoinExchangeRecv(SDHP_LUCKY_COIN_EXCHANGE_RECV* lpMsg,int index)",
+        "body_lines": 29
+       },
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinAddCountSaveRecv@124",
+        "line": 124,
+        "end_line": 139,
+        "owner": "CLuckyCoin",
+        "func": "GDLuckyCoinAddCountSaveRecv",
+        "sig": "void CLuckyCoin::GDLuckyCoinAddCountSaveRecv(SDHP_LUCKY_COIN_ADD_COUNT_SAVE_RECV* lpMsg)",
+        "body_lines": 16
+       },
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinSubCountSaveRecv@141",
+        "line": 141,
+        "end_line": 156,
+        "owner": "CLuckyCoin",
+        "func": "GDLuckyCoinSubCountSaveRecv",
+        "sig": "void CLuckyCoin::GDLuckyCoinSubCountSaveRecv(SDHP_LUCKY_COIN_SUB_COUNT_SAVE_RECV* lpMsg)",
+        "body_lines": 16
+       },
+       {
+        "key": "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::CLuckyCoin@15",
+        "line": 15,
+        "end_line": 18,
+        "owner": "CLuckyCoin",
+        "func": "CLuckyCoin",
+        "sig": "CLuckyCoin::CLuckyCoin()",
+        "body_lines": 4
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x1a",
+     "sub": "-",
+     "calls": [
+      "sub_140056580",
+      "sub_140061E40"
+     ],
+     "sql": [
+      "SELECT * FROM LuckyCoin WHERE AccountID='%s'"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::HandleReadAsync@86",
+     "line": 86,
+     "end_line": 144,
+     "owner": "CLuckyCoinHandler",
+     "func": "HandleReadAsync",
+     "kind": "def",
+     "sig": "private async Task HandleReadAsync(ReadOnlyMemory<byte> packet, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 58,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::HandleWriteAsync@146",
+     "line": 146,
+     "end_line": 196,
+     "owner": "CLuckyCoinHandler",
+     "func": "HandleWriteAsync",
+     "kind": "def",
+     "sig": "private async Task HandleWriteAsync(ReadOnlyMemory<byte> packet, CancellationToken cancellationToken)",
+     "body_lines": 50,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ParseAccountId@199",
+     "line": 199,
+     "end_line": 200,
+     "owner": "CLuckyCoinHandler",
+     "func": "ParseAccountId",
+     "kind": "def",
+     "sig": "internal static string ParseAccountId(ReadOnlySpan<byte> packet)",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler.WriteRequest::WriteRequest@202",
+     "line": 202,
+     "end_line": 202,
+     "owner": "CLuckyCoinHandler.WriteRequest",
+     "func": "WriteRequest",
+     "kind": "decl",
+     "sig": "internal readonly WriteRequest(string AccountId, int Amount)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ParseWriteRequest@205",
+     "line": 205,
+     "end_line": 206,
+     "owner": "CLuckyCoinHandler",
+     "func": "ParseWriteRequest",
+     "kind": "def",
+     "sig": "internal static WriteRequest ParseWriteRequest(ReadOnlySpan<byte> packet)",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ComputeNext@212",
+     "line": 212,
+     "end_line": 218,
+     "owner": "CLuckyCoinHandler",
+     "func": "ComputeNext",
+     "kind": "def",
+     "sig": "internal static int ComputeNext(byte sub, int current, int amount)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ReadLuckyCoin@221",
+     "line": 221,
+     "end_line": 227,
+     "owner": "CLuckyCoinHandler",
+     "func": "ReadLuckyCoin",
+     "kind": "def",
+     "sig": "private static int ReadLuckyCoin(System.Data.Common.DbDataReader reader)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::BuildReadFrame@233",
+     "line": 233,
+     "end_line": 269,
+     "owner": "CLuckyCoinHandler",
+     "func": "BuildReadFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadFrame(byte sub, ReadOnlySpan<byte> request, int coins, bool found, bool insertFailed = false)",
+     "body_lines": 36,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::WriteI32@271",
+     "line": 271,
+     "end_line": 272,
+     "owner": "CLuckyCoinHandler",
+     "func": "WriteI32",
+     "kind": "def",
+     "sig": "private static void WriteI32(byte[] frame, int offset, int value)",
+     "body_lines": 2,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\ItemDropLimitTable.cs",
+   "lines": 454,
+   "heads_locate_only": [],
+   "sp": [],
+   "tables": [
+    "itemdroplimit"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::FoldRulesFirstWins@169",
+     "line": 169,
+     "end_line": 181,
+     "owner": "ItemDropLimitTable",
+     "func": "FoldRulesFirstWins",
+     "kind": "def",
+     "sig": "internal static IEnumerable<KeyValuePair<int, ItemDropRule>> FoldRulesFirstWins(IEnumerable<ItemDropRule> parsed)",
+     "body_lines": 12,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::ShouldDiscardDuplicateRule@184",
+     "line": 184,
+     "end_line": 184,
+     "owner": "ItemDropLimitTable",
+     "func": "ShouldDiscardDuplicateRule",
+     "kind": "def",
+     "sig": "internal static bool ShouldDiscardDuplicateRule(bool dropTypeAlreadyPresent)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsBlockedCoreAsync@236",
+     "line": 236,
+     "end_line": 347,
+     "owner": "ItemDropLimitTable",
+     "func": "IsBlockedCoreAsync",
+     "kind": "def",
+     "sig": "private async Task<bool> IsBlockedCoreAsync(IDbConnection connection, int dropType, int index, int level, bool isLuck, bool isSkill, bool isSetItem, bool isExeItem, byte[] socket, ServerLog log, Cance",
+     "body_lines": 108,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::FallsIntoFirstCountBranch@356",
+     "line": 356,
+     "end_line": 356,
+     "owner": "ItemDropLimitTable",
+     "func": "FallsIntoFirstCountBranch",
+     "kind": "def",
+     "sig": "internal static bool FallsIntoFirstCountBranch(bool selectFailed, bool hasRow)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsHardBlock@363",
+     "line": 363,
+     "end_line": 363,
+     "owner": "ItemDropLimitTable",
+     "func": "IsHardBlock",
+     "kind": "def",
+     "sig": "internal static bool IsHardBlock(int maxDrop)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::AllowsDropAndIncrements@370",
+     "line": 370,
+     "end_line": 370,
+     "owner": "ItemDropLimitTable",
+     "func": "AllowsDropAndIncrements",
+     "kind": "def",
+     "sig": "internal static bool AllowsDropAndIncrements(int maxDrop, int dropCount)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsDueForReset@405",
+     "line": 405,
+     "end_line": 405,
+     "owner": "ItemDropLimitTable",
+     "func": "IsDueForReset",
+     "kind": "def",
+     "sig": "internal static bool IsDueForReset(bool resetDone)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::ShouldKeepResetDone@415",
+     "line": 415,
+     "end_line": 415,
+     "owner": "ItemDropLimitTable",
+     "func": "ShouldKeepResetDone",
+     "kind": "def",
+     "sig": "internal static bool ShouldKeepResetDone(bool updateSucceeded)",
+     "body_lines": 1,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CEventEntryLimitHandler.cs",
+   "lines": 289,
+   "heads_locate_only": [
+    "EC"
+   ],
+   "sp": [],
+   "tables": [
+    "evententrylimit"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xec",
+     "sub": "-",
+     "calls": [
+      "sub_140045170",
+      "sub_140045650"
+     ],
+     "sql": [
+      "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+      "SELECT Name FROM EventEntryLimit WHERE CharacterIndex=%I64d"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::HandleReadAsync@96",
+     "line": 96,
+     "end_line": 137,
+     "owner": "CEventEntryLimitHandler",
+     "func": "HandleReadAsync",
+     "kind": "def",
+     "sig": "private async Task HandleReadAsync(ReadOnlyMemory<byte> packet, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 41,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::DecideReadOutcome@165",
+     "line": 165,
+     "end_line": 170,
+     "owner": "CEventEntryLimitHandler",
+     "func": "DecideReadOutcome",
+     "kind": "def",
+     "sig": "internal static (bool Found, byte[] Entries) DecideReadOutcome(bool found, byte[]? rowEntries)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::HandleSaveAsync@172",
+     "line": 172,
+     "end_line": 225,
+     "owner": "CEventEntryLimitHandler",
+     "func": "HandleSaveAsync",
+     "kind": "def",
+     "sig": "private async Task HandleSaveAsync(ReadOnlyMemory<byte> packet, CancellationToken cancellationToken)",
+     "body_lines": 53,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::ReadEntry@236",
+     "line": 236,
+     "end_line": 253,
+     "owner": "CEventEntryLimitHandler",
+     "func": "ReadEntry",
+     "kind": "def",
+     "sig": "internal static byte ReadEntry(System.Data.Common.DbDataReader reader, string column)",
+     "body_lines": 17,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler.SaveRequest::SaveRequest@255",
+     "line": 255,
+     "end_line": 255,
+     "owner": "CEventEntryLimitHandler.SaveRequest",
+     "func": "SaveRequest",
+     "kind": "decl",
+     "sig": "internal readonly SaveRequest(string Name, byte EventType, byte Count, long CharacterIndex)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::ParseSaveRequest@261",
+     "line": 261,
+     "end_line": 265,
+     "owner": "CEventEntryLimitHandler",
+     "func": "ParseSaveRequest",
+     "kind": "def",
+     "sig": "internal static SaveRequest ParseSaveRequest(ReadOnlySpan<byte> packet)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::BuildReadFrame@274",
+     "line": 274,
+     "end_line": 285,
+     "owner": "CEventEntryLimitHandler",
+     "func": "BuildReadFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadFrame(ReadOnlySpan<byte> request, ReadOnlySpan<byte> entries, bool found)",
+     "body_lines": 11,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 24
+}

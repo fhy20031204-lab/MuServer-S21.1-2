@@ -1,0 +1,104 @@
+# 走路反外挂两门 —— 一手证据清单（2026-10-29 · P1-14 / D8）
+
+伪码源：`ida_pseudo/GameServer_pseudo/shard_016.json`（`sub_14041CED0`）、`shard_017.json`（`sub_14044FB10`）、
+`shard_012.json`（`sub_1402BCD80` / `sub_1402BD260`）
+
+## 1. 配置槽位（sub_14044FB10，Common.dat 六连 dword）
+
+```
+*(_DWORD *)(a1 + 61116) = GetPrivateProfileIntA("GameServerInfo", "AntihackOnMoveDistanceX", 15, Common.dat);
+*(_DWORD *)(a1 + 61120) = GetPrivateProfileIntA("GameServerInfo", "AntihackOnMoveDistanceY", 15, Common.dat);
+*(_DWORD *)(a1 + 61124) = GetPrivateProfileIntA("GameServerInfo", "AntihackMoveDistanceOnWalk", 3, Common.dat);
+*(_DWORD *)(a1 + 61128) = GetPrivateProfileIntA("GameServerInfo", "AntihackMoveDistanceOnWalkTolerance", 2, Common.dat);
+*(_DWORD *)(a1 + 61132) = GetPrivateProfileIntA("GameServerInfo", "AntihackOnTeleportDistanceX", 15, Common.dat);
+*(_DWORD *)(a1 + 61136) = GetPrivateProfileIntA("GameServerInfo", "AntihackOnTeleportDistanceY", 15, Common.dat);
+```
+
+全局 `dword_1444D43AC..43C0` 恰为连续六个 dword，且消费面逐位对应：
+
+| 全局 | 偏移 | 键 | 消费函数 |
+|---|---|---|---|
+| `dword_1444D43AC` | +61116 | AntihackOnMoveDistanceX | `sub_14041CED0` 门①（双轴）/ 门② X |
+| `dword_1444D43B0` | +61120 | AntihackOnMoveDistanceY | `sub_14041CED0` 门② Y |
+| `dword_1444D43B4` | +61124 | AntihackMoveDistanceOnWalk | `sub_1402BD260` 路径连续性阈值 |
+| `dword_1444D43B8` | +61128 | AntihackMoveDistanceOnWalkTolerance | `sub_1402BD260` 允许超限步数 |
+| `dword_1444D43BC` | +61132 | AntihackOnTeleportDistanceX | `sub_14041C0E0`（技能跳跃） |
+| `dword_1444D43C0` | +61136 | AntihackOnTeleportDistanceY | `sub_14041C0E0`（技能跳跃） |
+
+## 2. 走路门①/②（sub_14041CED0）
+
+```
+if ( v9 == 1 ) {
+  v12 = *((__int16 *)v4 + 176) - *((unsigned __int8 *)p_n3521 + 3);     // X − 帧[3]
+  if ( v12 < -dword_1444D43AC || v12 > dword_1444D43AC
+    || (v13 = *((__int16 *)v4 + 177) - *((unsigned __int8 *)p_n3521 + 4),   // Y − 帧[4]
+        v13 < -dword_1444D43AC) || v13 > dword_1444D43AC ) {
+    sub_1404B48B0(1, "[AntiHack] Map Move Distance over config tiles, User Name : %s(%s)", ...);
+    goto LABEL_10;   // 弹回
+  }
+  ...
+}
+...
+// 门②（LABEL_97 前）：
+if ( v22 < p[176] - dword_1444D43AC || v22 > p[176] + dword_1444D43AC ) goto LABEL_97;
+if ( v23 < p[177] - dword_1444D43B0 || v23 > p[177] + dword_1444D43B0 ) goto LABEL_97;
+```
+
+⇒ 门① **双轴同用 OnMoveDistanceX**（原生如此，Y 键不参与）；门② X=OnMoveX / Y=OnMoveY。
+
+## 3. 路径连续性（sub_1402BD260，仅 sub_14041CED0 调用）
+
+```
+v5 = *(_DWORD *)(a2 + 396) - 1;                    // 步数-1
+v7 = dword_1444D43B4;                              // OnWalk
+for (i = 0; i < v5; ++i) {
+  d = (int)sqrt((arrA[i].X - arrB[i].X)^2 + (arrA[i].Y - arrB[i].Y)^2);   // +436/+438 vs +466/+468
+  if (d > v7) ++v4;
+}
+if (v4 > dword_1444D43B8) return 0;                // 超限步数 > Tolerance ⇒ 拒
+```
+
+⇒ 两套坐标数组（方向表展开 vs 累加）逐索引比对。重写版只有**一套**展开（方向表），两数组恒等
+⇒ 该检查结构上恒过（不伪造第二套数组）。
+
+## 4. CheckJuper（sub_1402BCD80，仅 sub_14041C0E0 技能跳跃调用）
+
+```
+if (currentX == targetX && currentY == targetY) return 0;            // 原地 ⇒ 非跳跃
+distance = (int)sqrt((currentX-targetX)^2 + (currentY-targetY)^2);   // n651==651 支
+switch (skill) { case 0x13..0x18, 0x104, 0x106..0x109, 0x10D, 631, 651, 813, 2028, 2082: 白名单 }
+if (distance > *(skillRecord + 272))                                 // 技能 Range
+    return 0;                                                        // "position distance is to long"
+```
+
+⇒ 阈值 = **技能记录 +272 Range**，不是 AntihackOnMoveDistance*。★ 2026-10-30 订正：原稿把白名单
+写成 `0x104..0x109`（含 0x105）；伪码 `switch` 只列 `0x104` 与 `0x106..0x109`，**0x105 不在内**。
+技能跳跃执行器 `sub_14041C0E0` 的跳跃支已实装（见 §6）。
+
+## 5. 本仓接线
+
+- `GameServerHost.HandleWalkInsideActionGate` 门① → `AntiHackManager.CheckMapMoveDistance`
+  （`AntihackOnMoveDistanceX` 双轴）；门② → `MovementProtocol.IsWithinWalkEndDelta(..., OnMoveX, OnMoveY)`。
+- `AntiHackManager.CheckMapMoveDistance` 旧实现误用 `OnWalk+Tolerance` ⇒ 已按上表订正。
+- ★ 2026-10-30：旧的 `CheckJumper(account,name,skill,dist,range)` 已由
+  `AntiHackManager.CheckJuper(...)` 全门序取代；`0x10` 的 `CheckJuper` 只在该对象
+  `+5040 != 0`（跳跃支）时调用，普通走路支仍跳过（帧[8..9] 合法值静态死结）。
+
+## 6. 2026-10-30 跳跃支实装与验收
+
+- **生产写点**：`GameServerHost.HandleSkillAttack` 在门链通过后，对跳类白名单技能写
+  `obj+5032 = 目标槽`、`obj+5040 = 技能号`（对应 `sub_140465C00:243..245` 的施法入口写点）。
+- **消费点**：`GameServerHost.PassesPositionJumperGate`（0x10）：
+  `MovementProtocol.TryParseJumpPositionFrame` 解析 `[4]<<8|[6]` 技能号与 `[8..9]` 目标槽 ⇒
+  `AntiHackManager.CheckJuper`（原地拒 / 651 欧氏距离 / 目标对象门 / 白名单 / `+5040` 一致 /
+  技能记录自身 / `+272` Range / `+5032` 一致）⇒ 成功写坐标并清 `+5032=-1`、`+5040=0`。
+- **距离门**：0x10 改用 `AntihackOnTeleportDistanceX/Y`（`dword_1444D43BC/43C0`），不再复用
+  0xD7 的 `AntihackOnMoveDistanceX/Y`。
+- **特殊点豁免**：`MovementProtocol.IsJumpExemptPoint`（地图 123..127 的 `(0xBE,65)` / `(0xA7,62)`）。
+- **验收**：
+  - `--self-test` 10350 断言（含 `CheckJuper` 全门序 27 条、白名单 0x105 拒绝、651 目标豁免）；
+  - `--movement-test` 真 socket：预置 `+5040=651` 的 10B 帧跳跃 ⇒ `C1 07 4C` 回显新坐标，
+    且 `+5040/+5032` 清零；
+  - 回归锁 `gs_doc_claims.tsv` R66/R81..R84。
+- **仍开**：普通走路（`+5040==0`）的 CheckJuper 目标门（静态死结）；`+2236` 未建模；
+  原生技能结束 `sub_1402CACE0` 清态链未建模（以「帧技能号不一致即清态放行」兜底，登记偏差）。

@@ -1,0 +1,148 @@
+table	kinds	subsystem	n_sql	n_heads	heads	rewritten	rw_files
+ArtifactSystem	delete+insert+select+update		7	1	0x75/0x00	YES	Handlers/CArtifactSystemHandler.cs;Handlers/CBTierMiscHandlers.cs;Handlers/SqlTemplateHandler.cs
+BanChatInfo	delete+insert+select+update		6	2	0x04/-,0xfd/0x08	YES	Handlers/CBanChatPostHandler.cs;Handlers/CCharacterSelectHandler.cs
+BanPostInfo	delete+insert+select+update		6	2	0x04/-,0xfd/0x09	YES	Handlers/CBanChatPostHandler.cs;Handlers/CCharacterSelectHandler.cs
+BattleCore	delete+insert+select+update	BattleCore	24	0		YES	Handlers/CBattleCoreE7Handler.cs;Handlers/CEventInventoryHandler.cs;SelfTest.BatchS.cs
+BattlePassDailyMissionInfo	delete+insert+select+update	EventEntryLimit	9	0		YES	DataServerHost.cs;Handlers/CBattlePassHandler.cs;WeeklyRollLoops.cs
+EventEntryLimit	delete+insert+select+update	GDEventEntryLimitSaveRecv	13	1	0xec/-	YES	Handlers/CEventEntryLimitHandler.cs;WeeklyRollLoops.cs
+Gens_Rank	delete+insert+select+update		6	3	0x11/0x00,0x11/0x02,0x11/0x03	YES	Handlers/CGensRankHandler.cs;Handlers/CGensSubHandlers.cs
+GuildMember	delete+insert+select+update		8	2	0x01/-,0xe0/-	YES	Handlers/CCharacterListHandler.cs;Handlers/CGuildE0Handler.cs;Handlers/CGuildPeriodBuffHandler.cs
+MuunPeriodItem	delete+insert+select+update		6	1	0x27/0x01	YES	Handlers/CBTierMiscHandlers.cs;Handlers/CMuunSystemHandler.cs;Handlers/SqlTemplateHandler.cs
+PentagramJewel	delete+insert+select+update	BattleCore	12	1	0x23/-	YES	Handlers/CEventInventoryHandler.cs;Handlers/CPentagramSystemHandler.cs
+RestoreOffline	delete+insert+select+update		7	0		YES	Handlers/CLoginChainHandlers.cs;Handlers/CRestoreOfflineListHandler.cs
+WingCoreItem	delete+insert+select+update		7	4	0x01/-,0x75/0x05,0x75/0x06,0x75/0x08	YES	Handlers/CCharacterListHandler.cs;Handlers/CWingCoreHandler.cs;Handlers/SqlTemplateHandler.cs
+AMSData	insert+select+update		4	2	0xf8/0x00,0xf8/0x01	YES	Handlers/CAMSDataHandler.cs
+AbilityEnhancementCore	insert+select+update		3	2	0x75/0x10,0x75/0x11	YES	Handlers/CAbilityEnhancementCoreHandler.cs;Repositories/AbilityEnhancementCoreRepository.cs
+AccountCharacter	insert+select+update	CharacterDelete	11	7	0x01/-,0x02/-,0x03/-,0x04/-,0x30/-,0x4b/-...	YES	Handlers/CCharacterCreateHandler.cs;Handlers/CCharacterDeleteHandler.cs;Handlers/CCharacterListHandler.cs
+AccountLockout	insert+select+update		4	2	0xfd/0x10,0xfd/0x11	YES	Handlers/CAccountLockoutHandler.cs;Repositories/AccountLockoutRepository.cs;SelfTest.BatchT.cs
+AnniversaryEvent	insert+select+update		4	1	0x10/0x50	YES	Handlers/CAnniversaryFamilyHandler.cs;Handlers/CAnniversarySaveHandlers.cs
+AnniversaryEventReward	insert+select+update		4	1	0x10/0x55	YES	Handlers/CAnniversaryFamilyHandler.cs;Handlers/CAnniversarySaveHandlers.cs
+BanMacInfo	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+BattlePassInfo	insert+select+update		3	1	0x90/-	YES	Handlers/CBattlePassHandler.cs
+BlockChat	delete+insert+select		4	1	0xe9/-	YES	Handlers/CBlockChatHandler.cs
+CashShopData	insert+select+update	AntiHack	10	10	0x0f/0x03,0x0f/0x04,0x0f/0x13,0x18/0x00,0x18/0x01,0x18/0x06...	YES	Handlers/CCashShop0FHandler.cs;Handlers/CCashShop18Handler.cs;Handlers/CCharacterAccountQueryHandler.cs
+CashShopInventory	delete+insert+select		6	3	0x18/0x03,0x18/0x04,0x18/0x10	YES	Handlers/CBTierMiscHandlers.cs;Handlers/CCashShop18Handler.cs;Handlers/CCashShopInventoryHandler.cs
+CashShopPeriodicItem	insert+select+update		4	1	0x18/0x05	YES	Handlers/CBTierMiscHandlers.cs;Handlers/CCashShopPeriodicHandler.cs
+CreacteCharacterLimit	insert+select+update	CharacterCreate	5	2	0x01/-,0x02/-	YES	Handlers/CCharacterCreateHandler.cs;Handlers/CCharacterListHandler.cs;WeeklyRollLoops.cs
+DeathExpRecovery	insert+select+update		3	0		YES	Handlers/CDeathPenaltyEXPRecoveryHandler.cs;Handlers/CMonsterSoulConverterHandler.cs
+DeathRecords	insert+select+update		5	2	0xfd/0x17,0xfd/0x18	YES	Handlers/CDeathRecordsHandler.cs
+DngPvP	insert+select+update		3	2	0x04/-,0xfd/0x07	YES	Handlers/CCharacterSelectHandler.cs;Handlers/CDngPvPPointHandler.cs
+EnhanceSkillTree	insert+select+update	BattleCore	5	1	0x0d/-	YES	Handlers/CEnhanceSkillTreeHandler.cs
+EventInventory	insert+select+update	BattleCore	6	0		YES	Handlers/CCharacterListV2Handler.cs;Handlers/CLoginChainHandlers.cs;Repositories/EventInventoryRepository.cs
+EventLeoTheHelper	insert+select+update		5	0		YES	Handlers/CharacterHandler.cs
+EventSantaClaus	insert+select+update		6	1	0x0e/0x01	YES	Handlers/CEventSantaClausHandler.cs;Handlers/CharacterHandler.cs
+ExtWarehouse	insert+select+update		6	0		YES	Handlers/CCharacterListV2Handler.cs;Handlers/WarehouseHandler.cs;SelfTest.CrossServerStorage.cs
+FavoriteWarpList	delete+insert+select		4	0		YES	Handlers/CGsWriteHandlers.cs;Handlers/CLoginChainHandlers.cs
+Gens_Reward	insert+select+update		4	1	0x11/0x04	YES	Handlers/CGensSubHandlers.cs
+Guild	delete+select+update		13	1	0xe0/-	YES	Handlers/CGuildE0Handler.cs;Handlers/GuildRegistry.cs;SelfTest.BatchL.cs
+HelperData	insert+select+update		4	0		YES	Handlers/CLoginChainHandlers.cs;Handlers/SqlTemplateHandler.cs
+ImperialGuardianRenewalWeeklyInfo	delete+insert+select	ImperialGuardianRenewal	4	0		YES	Handlers/RegistrationPushFrames.cs;WeeklyRollLoops.cs
+ItemDropLimit	insert+select+update	ItemDropLimit	4	1	0x07/-	YES	Handlers/ItemDropLimitTable.cs
+LuckyCoin	insert+select+update		5	1	0x1a/-	YES	Handlers/CLuckyCoinHandler.cs
+LuckyItem	insert+select+update		4	0		YES	Handlers/CLuckyItemHandler.cs
+MasterSkillTree	insert+select+update	BattleCore	6	3	0x01/-,0x04/-,0x0d/-	YES	Handlers/CCharacterListHandler.cs;Handlers/CCharacterSelectHandler.cs;Handlers/CMasterSkillTreeD0Handler.cs
+MasterSkillTreeBack	insert+select+update		4	2	0x0f/0x07,0x0f/0x08	YES	Handlers/CFamily0FHandlers2.cs;Handlers/CMasterSkillTreeHandler.cs
+MonsterSoulConverterItem	delete+insert+select		4	0		YES	Handlers/CMonsterSoulConverterHandler.cs
+MonsterSoulConverterWeeklyInfo	delete+insert+select	MainProc	4	0		YES	Handlers/RegistrationPushFrames.cs;WeeklyRollLoops.cs
+MonsterSoulConverterWeeklyPurchases	insert+select+update	MainProc	4	1	0xf2/-	YES	Handlers/CMonsterSoulConverterHandler.cs;WeeklyRollLoops.cs
+MuAds	insert+select+update		5	3	0xfd/0x00,0xfd/0x01,0xfd/0x02	YES	Handlers/CMuAdsHandler.cs
+MuHelperPlus	insert+select+update		3	1	0x17/0x31	YES	Handlers/CMuHelperPlusHandler.cs;Handlers/CMuHelperPlusSaveHandler.cs
+MuQuestInfo	insert+select+update		4	1	0x10/0x40	YES	Handlers/CMUQuestHandler.cs;Handlers/CQuestSaveHandlers.cs
+MuRummyCard	insert+select+update		3	0		YES	Handlers/CBTierMiscHandlers.cs;Handlers/CMuRummyHandlers.cs;Handlers/CMuRummyMngHandler.cs
+MuRummyData	insert+select+update		4	3	0x12/0x00,0x12/0x32,0x12/0x35	YES	Handlers/CMuRummyHandlers.cs;Handlers/CMuRummyMngHandler.cs
+MultiPostList	insert+select+update		4	2	0xfd/0x22,0xfd/0x23	YES	Handlers/CMultiPostListHandler.cs
+MuunInventory	insert+select+update	BattleCore	5	0		YES	Handlers/CLoginChainHandlers.cs;Handlers/CMuunInventorySaveHandler.cs
+OfflineHelper	insert+select+update		3	2	0xfd/0x26,0xfd/0x27	YES	Handlers/CHelperHandler.cs
+OptionData	insert+select+update	BattleCore	5	2	0x08/-,0x33/-	YES	Handlers/COptionDataHandler.cs;Handlers/COptionDataSaveHandler.cs
+PersonalShopRenewalList	insert+select+update	PersonalShopRenewalDeleteItem	5	1	0x7c/-	YES	Handlers/CCharacterListV2Handler.cs;Handlers/CPersonalShopHandler.cs
+PlayTimeEvent	insert+select+update		5	2	0x10/0x52,0x10/0x54	YES	Handlers/CPlayTimeEventHandler.cs;Handlers/CPlayTimeEventSaveHandler.cs
+QuestGuide	insert+select+update		3	1	0x10/0x80	YES	Handlers/CQuestGuideHandler.cs;Handlers/CQuestSaveHandlers.cs
+QuestKillCount	insert+select+update		4	1	0x0c/-	YES	Handlers/CQuestHandler.cs;Handlers/CQuestKillCountSaveHandler.cs;SelfTest.CrossServerQuest.cs
+QuestWindows	insert+select+update	EventEntryLimit	4	2	0xfd/0x59,0xfd/0x60	YES	Handlers/CQuestWindowsHandler.cs;Repositories/QuestWindowsRepository.cs;WeeklyRollLoops.cs
+QuestWorld	insert+select+update		4	0		YES	Handlers/CQuestWorldHandlers.cs
+RankingBloodCastle	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+RankingChaosCastle	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+RankingDevilSquare	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+RankingDuel	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+RankingIllusionTemple	insert+select+update		3	0		YES	Handlers/SqlTemplateHandler.cs
+SNSData	insert+select+update		4	0		YES	Handlers/CLoginChainHandlers.cs;Handlers/SqlTemplateHandler.cs
+T_LabyrinthLeague	insert+select+update	Labyrinth	10	3	0x77/0x00,0x77/0x01,0x77/0x08	YES	Handlers/CLabyrinthHandler.cs;Handlers/LabyrinthSettlement.cs;WeeklyRollLoops.cs
+T_LabyrinthLeagueReward	insert+select+update		3	0		YES	Handlers/LabyrinthRewardClaim.cs;Handlers/LabyrinthSettlement.cs
+T_LabyrinthLeagueState	insert+select+update		3	1	0x77/0x09	YES	Handlers/CLabyrinthHandler.cs;Handlers/LabyrinthSettlement.cs
+T_MU2003_EVENT	insert+select+update		5	1	0xee/-	YES	Handlers/CEventChipsHandler.cs
+T_PetItem_Info	insert+select+update		7	3	0x07/-,0x09/-,0xe7/0x03	YES	Handlers/CBattleCoreE7Handler.cs;Handlers/CGremoryCaseAddItemHandler.cs;Handlers/CItemSerialHandler.cs
+T_RestoreItem_Inventory	insert+select+update		4	0		YES	Handlers/CCharacterListV2Handler.cs;Handlers/CGsWriteHandlers.cs;Handlers/CLoginChainHandlers.cs
+WingExchangeItem	insert+select+update		3	1	0x90/-	YES	Handlers/CWingExchangeHandler.cs
+WossPvPBattleReward	insert+select+update		3	1	0xfd/0x52	YES	Handlers/CWossPvPHandler.cs
+warehouse	insert+select+update		10	1	0x05/-	YES	Handlers/CCharacterListV2Handler.cs;Handlers/WarehouseHandler.cs;SelfTest.CrossServerStorage.cs
+BattlePassSchedule	insert+select	BattlePass	2	0		YES	DataServerHost.cs
+Character	select+update	BattleCore	19	9	0x01/-,0x02/-,0x04/-,0x18/0x02,0x30/-,0xfd/0x28...	YES	Handlers/CBTierMiscHandlers.cs;Handlers/CCharacterAccountQueryHandler.cs;Handlers/CCharacterCreateHandler.cs
+CustomRewardEveryday	insert+select		2	1	0xfd/0x55	YES	Handlers/CCustomRewardHandler.cs
+GameServerInfo	insert+select	ServerManager	2	1	0x00/-	YES	Handlers/RegistrationPushFrames.cs
+ItemCompensationLevel	insert+select		2	2	0xfd/0x56,0xfd/0x57	YES	Handlers/CItemCompensationLevelHandler.cs
+MEMB_INFO	select+update		4	3	0x0f/0x11,0xfd/0x05,0xfd/0x06	YES	Handlers/CFamily0FHandlers2.cs;Handlers/CRestoreItemBatchHandler.cs;Handlers/CRestoreItemCheckHandler.cs
+T_BLOOD_CASTLE	select+update		2	0		YES	Handlers/CEventChipsHandler.cs
+WossPvPRegistrationInfo	delete+select		3	1	0xfd/0x51	YES	Handlers/CWossPvPHandler.cs
+ChaosCastleFinal_Ranking	select		1	1	0xe4/0x00	YES	Handlers/CChaosCastleFinalHandler.cs
+DungeonLeagueEventRanking	insert		1	0		YES	Handlers/SqlTemplateHandler.cs
+GremoryCase	select		2	0		YES	Handlers/CCharacterListV2Handler.cs;Handlers/LabyrinthRewardClaim.cs
+GuildWarLog	insert		1	1	0xfd/0x50	YES	Handlers/CGuildWarLogHandler.cs
+T_ARCA_BATTLE_GUILDMARK_REG	update		1	1	0xf8/0xfd	YES	Handlers/CMiscGapHandlers.cs
+T_QUEST_EXP_INFO	select		1	1	0xf7/-	YES	Handlers/CQuestExpHandler.cs
+WZ_BombHuntLogSetSave	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_BombHuntSetDelete	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_BombHuntSetSave	proc		1	0		YES	Handlers/CBombHuntSetSaveHandler.cs
+WZ_BombHuntSetSelect	proc		1	1	0x12/0x20	YES	Handlers/CLoginChainHandlers.cs
+WZ_CS_GetAllGuildMarkRegInfo	proc		1	1	0x83/-	YES	Handlers/CSiegeInfoHandlers.cs
+WZ_CS_GetCalcRegGuildList	proc		1	1	0x85/-	YES	Handlers/CSiegeInfoHandlers.cs
+WZ_CS_GetCastleNpcInfo	proc		1	2	0x81/-,0x82/-	YES	Handlers/CSiege81Handler.cs;Handlers/CSiegeInfoHandlers.cs
+WZ_CS_GetCastleTaxInfo	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_GetCastleTotalInfo	proc		1	2	0x80/0x00,0x81/-	YES	Handlers/CSiege80Handlers.cs;Handlers/CSiege81Handler.cs
+WZ_CS_GetCsGuildUnionInfo	proc		1	0		YES	Handlers/CFinalGapHandlers.cs
+WZ_CS_GetGuildMarkRegInfo	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_GetOwnerGuildMaster	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_GetSiegeGuildInfo	proc		1	1	0x88/-	YES	Handlers/CSiegeInfoHandlers.cs
+WZ_CS_ModifyCastleOwnerInfo	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_ModifyCastleSchedule	proc		1	1	0x80/0x09	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ModifyGuildGiveUp	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_ModifyGuildMarkReset	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_ModifyMoney	proc		1	0		YES	Handlers/CSiege80Handlers.cs;Handlers/CSiege80Handlers2.cs
+WZ_CS_ModifySiegeEnd	proc		1	1	0x80/0x0b	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ModifyTaxRate	proc		1	1	0x80/0x07	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ReqNpcBuy	proc		1	1	0x80/0x03	YES	Handlers/CCastleNpcHandler.cs;Handlers/CSiege80Handlers.cs
+WZ_CS_ReqNpcRemove	proc		1	1	0x80/0x16	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ReqNpcRepair	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_ReqNpcUpdate	proc		1	0		YES	Handlers/CCastleNpcHandler.cs
+WZ_CS_ReqNpcUpgrade	proc		1	1	0x80/0x05	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ReqRegAttackGuild	proc		1	0		YES	Handlers/CSiege80Handlers2.cs
+WZ_CS_ReqRegGuildMark	proc		1	0		YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ResetCastleSiege	proc		1	1	0x80/0x0e	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ResetCastleTaxInfo	proc		1	1	0x80/0x19	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ResetRegSiegeInfo	proc		1	1	0x80/0x1b	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_ResetSiegeGuildInfo	proc		1	1	0x80/0x1a	YES	Handlers/CSiege80Handlers.cs
+WZ_CS_SetSiegeGuildInfo	proc		1	1	0x87/-	YES	Handlers/CSiegeMiscHandlers.cs
+WZ_CS_SetSiegeGuildOK	proc		1	1	0x87/-	YES	Handlers/CSiegeMiscHandlers.cs
+WZ_CW_InfoLoad	proc		1	1	0x1f/-	YES	Handlers/CSiegeMiscHandlers.cs
+WZ_CW_InfoSave	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_CreateCharacter	proc	CharacterCreate	1	1	0x02/-	YES	Handlers/CCharacterCreateHandler.cs
+WZ_CustomArenaRanking	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_CustomMonsterReward	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_DeleteCharacter	proc	CharacterDelete	1	1	0x03/-	YES	Handlers/CCharacterDeleteHandler.cs
+WZ_EvolutionMonsterInfoLoad	proc		1	1	0xf1/-	YES	Handlers/CLoginChainHandlers.cs
+WZ_EvolutionMonsterInfoSave	proc		1	0		YES	Handlers/CGsWriteHandlers.cs
+WZ_GetCharacterGensInfo	proc		1	0		YES	Handlers/CGensRankHandler.cs;Handlers/CGensSubHandlers.cs
+WZ_GetEnhanceResetInfo	proc		1	2	0x04/-,0x0f/0x10	YES	DataServerHost.cs;Handlers/CCharacterSelectHandler.cs
+WZ_GetItemSerial	proc		1	1	0x07/-	YES	Handlers/CGremoryCaseAddItemHandler.cs;Handlers/CItemSerialHandler.cs;SelfTest.CrossServerSerial.cs
+WZ_GetMasterResetInfo	proc		1	2	0x04/-,0x0f/0x01	YES	DataServerHost.cs;Handlers/CCharacterSelectHandler.cs
+WZ_GetResetInfo	proc		1	2	0x04/-,0x0f/0x00	YES	DataServerHost.cs;Handlers/CCharacterSelectHandler.cs
+WZ_GuildMemberBuffDelete	proc		1	0		YES	Handlers/CFinalGapHandlers.cs
+WZ_LabyrinthClearLogSetSave	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_PeriodBuffInsert	proc		1	0		YES	Handlers/CGuildPeriodBuffHandler.cs;Handlers/SqlTemplateHandler.cs
+WZ_PeriodBuffSelect	proc	CPeriodBuff	1	1	0xe8/0x03	YES	Handlers/CPeriodBuffSelectHandler.cs
+WZ_QuestExpUserInfoSave	proc		1	1	0xf6/-	YES	Handlers/CMiscGapHandlers.cs
+WZ_RenameCharacter	proc		1	0		YES	Handlers/CFamily0FHandlers2.cs;Handlers/CRenameHandler.cs
+WZ_SetEnhanceResetInfo	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_SetMasterResetInfo	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WZ_SetResetInfo	proc		1	0		YES	Handlers/SqlTemplateHandler.cs
+WossPvPBattleLog	insert		1	0		YES	Handlers/CWossPvPHandler.cs
+character	select		1	0		YES	Handlers/CBTierMiscHandlers.cs

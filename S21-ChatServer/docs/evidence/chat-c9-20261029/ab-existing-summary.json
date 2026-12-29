@@ -1,0 +1,27 @@
+{
+  "originalState": "completed",
+  "rewriteState": "completed",
+  "originalCount": 52,
+  "rewriteCount": 52,
+  "identical": 37,
+  "different": 15,
+  "onlyOriginal": [],
+  "onlyRewrite": [],
+  "differentKeys": [
+    "data_registration",
+    "join_registration",
+    "authentication_response_1",
+    "authentication_response_2",
+    "alice_auth_request_standard_xor3_xor32",
+    "bob_auth_request",
+    "room_reinvitation",
+    "bob_rejoin_auth_request",
+    "a0_empty_name_1",
+    "a0_empty_name_2",
+    "a0_flood_failure_1",
+    "a0_flood_failure_2",
+    "a0_parity_wake_reinvitation",
+    "a0_flood_room_full_1",
+    "a0_flood_room_full_2"
+  ]
+}

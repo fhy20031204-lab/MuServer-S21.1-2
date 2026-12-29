@@ -1,0 +1,369 @@
+{
+  "lane": "D",
+  "domain": "ServerList解析/F4回帧/UDP心跳/JS门/定时器/热重载",
+  "items": [
+    {
+      "id": "D-01",
+      "title": "ServerList.dat 六 token 记录解析与 end 终止符",
+      "native_refs": [
+        "0x140016000.c:62-92",
+        "0x14000f250.c:3-5",
+        "0x14000f260.c:3-6",
+        "0x14000f290.c:3-6"
+      ],
+      "main_refs": [
+        "ServerListEntry.cs:55-99",
+        "ServerListEntry.cs:37"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原版循环每轮恰好消耗 6 个 token（while 条件取第 1 个即 code，随后 F260/F290/F290/F260/F290 各取一个）：code=(int)atof(token1)、pasive 与 port=(int)atof、name/address/SHOW=取串；'end' 在 code token 上以 j_strcmp 大小写敏感比较后 break（0x140016000.c:65-66）。主侧 Parse 同构：codeToken.Equals(\"end\", Ordinal) 断裂（ServerListEntry.cs:71），六字段同序同源，TryParseNativeNumber 复刻 (int)atof 截断（\"1.5\"→1，:230）。样本 ServerList.dat 实测 11 行：8 行 // 注释 + 2 条 6-token 记录 + end，解析得 2 条（19/HIDE、20/SHOW），与 od 字节复核一致。",
+      "note": "病态 token 对齐有边角差：原生把 '12abc' 切成 '12'+'abc'、指数记数 '1e5' 只取 1（数字字符集={0-9,-,.,*}，无 e/E）、'+'/'.'/裸 '/' 起头走 type-3 或 stale-float；主侧按最长浮点前缀且整串为一个 token。仅病态 .dat 可达，格式良好的文件逐 token 一致。"
+    },
+    {
+      "id": "D-02",
+      "title": "MemScript 词法（token 流：空白/注释/引号串）",
+      "native_refs": [
+        "0x14000ee90:36-176",
+        "0x14000f280.c:3-5"
+      ],
+      "main_refs": [
+        "ServerListEntry.cs:121-166"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 GetToken：跳过 isspace（含 \\n）；'/'+'/' 起行注释消费至 '\\n'（0x14000ee90:74-93）；'\"' 引号串至下一个 '\"' 去引号存入 token 缓冲（:136-160）；数字 token 起讫字符集 {0-9,-,.,*}（:106-135，位掩码 0x3FF640000000000 已用 Python 复核={42,45,46,48..57}）；标识符 [isalpha][isalnum._]*（:161-176）；0xFF  EOF 返回 type 2 跳出。主侧 Tokenize 同构（空白跳过、// 注释、引号串去引号、裸 token 至空白），记录可跨行。",
+      "note": "原生另有 1s 解析超时抛出守卫（0x14000ee90:36-43，超时走 catch 留半张表）与 type-3 杂字 token，主侧未复刻（小文件不可达，D-06 已注半张表后果）。"
+    },
+    {
+      "id": "D-03",
+      "title": "PasiveServer 列语义（opaque number）",
+      "native_refs": [
+        "0x140016000.c:68",
+        "CS-槽位与热重载取证.md:446-465"
+      ],
+      "main_refs": [
+        "ServerListEntry.cs:20-22",
+        "ServerListEntry.cs:90"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生仅以 GetNumber 读入落记录 +53（u8），加载器无分支读者（CS-槽位与热重载取证 §2.6 字段表）。但 2026-10-31 换位探针（.probe_cs/probe_f406_flag.py）证明 F4 06 构造器（VM）把 +53 原值带进条目第 4 字节——「无任何消费点」的旧 evidence 已被活体否证。主侧已落码消费：ClientSession.TryBuildServerListPacket 写 (byte)entry.PasiveServer（A-5，2026-11-04 闭合，含 ServerListEntryTypeByte 换位断言 + 重写侧 wire 复跑）。",
+      "note": ".dat 头注释的 0 PVP/1 Non-PVP 名义语义=客户端服型显示位（IGCN btPlayType 同位）。加载器侧 opaque 判定维持；wire 侧消费已定案并落码，见总账 §二 A-5 行。"
+    },
+    {
+      "id": "D-04",
+      "title": "重复 server code 的首行胜出",
+      "native_refs": [
+        "0x140014d10.c:63-75"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:153-154",
+        "ServerListEntry.cs:87-95",
+        "ConnectServerHost.cs:99"
+      ],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生 map insert-unique：树降命中已存在键时直接返回旧节点（0x140014d10.c:73-75，!(*v14 < *(v13+28)) ⇒ inserted=false），首行胜出且表中仅一条。主侧 Parse 用 List 不去重：GetServer=FirstOrDefault 使 F4 03 单服查找与原生一致，但 VisibleServers 遍历全表（ConnectServerHost.cs:99）⇒ 同 code 两行都 SHOW+online 时 F4 06 会重复列出该 code（原生只出一条）。",
+      "note": "仅病态配置（重复 code）可达。修法：Parse 或 VisibleServers 按 code 去重（首行胜出）即对齐。"
+    },
+    {
+      "id": "D-05",
+      "title": "ServerList.dat 编码（BOM/UTF-8/CP936 回退）",
+      "native_refs": [
+        "0x140016000.c:52",
+        "0x14000ed70(CreateFileA+ReadFile 整文件)"
+      ],
+      "main_refs": [
+        "ServerListEntry.cs:243-272",
+        "ServerList.dat"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生按原始字节整文件读入，name/address 原样落记录。主侧 ReadAllTextNative：BOM（UTF-8/LE/BE）优先，否则严格 UTF-8、失败回退 CP936（936）。样本文件 od 实测：UTF-8 无 BOM、LF、制表符分隔，\"一个人的世界\" 为 UTF-8 字节序列（e4 b8 96 e7 95 8c…）；功能字段（code/pasive/port/address/SHOW）全 ASCII，两编码解码一致。",
+      "note": "唯一字节级差异面：非 ASCII address（病态）时原生发文件原字节、主侧发 UTF-8 字节；name 仅进日志不影响协议。"
+    },
+    {
+      "id": "D-06",
+      "title": "加载失败保留旧表与成功日志",
+      "native_refs": [
+        "0x140016000.c:52-59",
+        "0x140016000.c:99",
+        "0x14000f1b0.c:9-13"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:103-146"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 SetBuffer（文件装载）失败 ⇒ 经 sub_14000F240 取错误串打 '[ServerList.dat] Could not open file' 后直接返回；清表动作在装载成功之后（0x140016000.c:52-59）⇒ 旧表保留、不清空。成功时仅一条 level-3 '[ServerList] ServerList loaded successfully'（:99）。主侧 File.Exists 失败/IOException 均 keep-old 并 Warn（:106-127），成功日志同文本（:138），另附 Packet 明细行（诊断性追加，不计差异）。",
+      "note": "边角：原生解析中抛异常（仅 1s 超时守卫可达）会留半张表（清表先于循环），主侧临时表整体替换则保留旧表；原生 ReadFile 无'写到一半'保护，主侧 IOException 分支属健壮性加成。"
+    },
+    {
+      "id": "D-07",
+      "title": "F4 06 服务器列表帧布局",
+      "native_refs": [
+        "0x1400047c0.c:135-138",
+        "0x140015a80.c:3-5",
+        "CS-运行期抓帧.md:157-193"
+      ],
+      "main_refs": [
+        "ClientSession.cs:441-481"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生构造器 sub_140015A80 是无体 thunk 链入 .themida（CS-回帧布局取证 §2.2，.text 侧 6 条指令），布局由运行期抓帧钉死：C2 + 总长 u16BE + F4 06 + count u16BE + 每项 {code u16LE, load u8, 0x00}，条目不含名称/IP/端口（§3.2 四种形态实测）。主侧 SendServerListAsync 逐字节同构：payloadLen=count*4+7（:448）、C2 长度=总长 BE（:451-454）、count BE（:457）、项 4B code LE/load/pad0（:462-464）；1/2/3 条形态与抓包 00 0B / 00 0F / 00 13 一一对应。load 来源=GS 心跳 packet[6]（记录 +60），主侧 GetLoad 同（ConnectServerHost.cs:171-175）。",
+      "note": "原生出站上界 2048B（sub_140010740 'Max msg size'，CS-回帧布局取证 §2.3）≈510 条上限，主侧无此帽（>510 台 SHOW 才可达，病态）。"
+    },
+    {
+      "id": "D-08",
+      "title": "F4 06 四道门（与 F4 03 gate-for-gate）",
+      "native_refs": [
+        "CS-运行期抓帧.md:282-315",
+        "0x140015950.c:3-8"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:89-101",
+        "ConnectServerHost.cs:582-594",
+        "ClientSession.cs:445-446"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "运行期 T1-T4 + load 扫掠（0x10/0x400 放行，0x401/0xFFFF 拦截并记 busy）实证两帧四门同构：① JS UDP 心跳 10s 内；② ::s≠-1；③ JS load≤0x400；④ 条目 SHOW && 心跳在线。主侧 VisibleServers：RequireJoinServerForList（默认 true）&& JS online && load≤0x400，再 s.Visible（Ordinal \"SHOW\"，ServerListEntry.cs:37）&& IsServerOnline（10s，ConnectServerHost.cs:159-161）；SendServerListAsync 先调 LogJoinServerBusy 与原生 sub_140015950 的 busy 日志同款。",
+      "note": "门② ::s 在主侧恒真（无 CS→JS TCP 链，见 D-19）；默认配置下'JS down ⇒ 列表空'原生怪癖在主侧成立（D-18 开关可关）。"
+    },
+    {
+      "id": "D-09",
+      "title": "F4 06 伴随帧 C2 00 08 FF 01 00 00 00",
+      "native_refs": [
+        "CS-运行期抓帧.md:195-211"
+      ],
+      "main_refs": [
+        "ClientSession.cs:471-480"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "抓帧五点交叉验证：仅 F4 06 且 count>0 后必跟（同会话连发两次两次都跟）；idle 3s / 只发 F4 03 / 发 0x05 / count==0 均不出现。主侧严格复刻触发条件（count>0 才发，:471-480），帧字节 8B 全同。",
+      "note": "语义未证（.text 无构造点，构造器在 .themida）⇒ 主侧'因原版发而发'的处置正确，不算未复刻；前期抓帧文档 §3.3/§4'重写版目前不发'已过期（见订正 #1）。"
+    },
+    {
+      "id": "D-10",
+      "title": "F4 03 连接信息帧布局（C1 16 + 16B 地址 + u16LE 端口）",
+      "native_refs": [
+        "0x1400047c0.c:126-129",
+        "CS-运行期抓帧.md:213-237"
+      ],
+      "main_refs": [
+        "ClientSession.cs:516-534",
+        "ClientSession.cs:505-513"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生：立即数 66328257=0x03F416C1 ⇒ C1 16 F4 03，v38=record+34 的 16B 地址，v39=record+50 端口 u16，sub_140010740 发 22B（0x1400047c0.c:126-129）；抓包 22B 复核（C1 16 F4 03 + \"127.0.0.1\\0\" + 残留 + 5D DA=55901；code=19 时 6F DA=55919）。主侧 BuildConnectionInfoPacket 同布局（22B、地址@4..19、端口 u16LE@20..21，:518-532），ASCII 地址逐字节一致。",
+      "note": "两处主侧加严/边界：① 原生地址尾部是栈残留（FE FF FF FF E8 00，客户端按 C 串读），主侧补 0——抓帧文档已判可接受；② 地址为空或 >16B 时主侧静默 withhold（:506-510），原生空地址会照发全 0 区、>15B 在装载期 strcpy_s 即已失败/未定义——仅病态 .dat 可达。"
+    },
+    {
+      "id": "D-11",
+      "title": "F4 03 门禁与静默丢弃",
+      "native_refs": [
+        "0x1400047c0.c:114-133",
+        "0x140015950.c:3-8",
+        "0x140015e60.c:9-15",
+        "CS-运行期抓帧.md:213-237"
+      ],
+      "main_refs": [
+        "ClientSession.cs:483-514"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生顺序：sub_140015950（JS online && load≤0x400，否则 busy 日志/静默）→ ::s≠-1 → 按 frame[4]（u8）查 record（sub_140015E60 map 查找，未命中返回 0）→ SHOW(+52) && online(+54) 才回 22B；未知 code / HIDE / 无心跳三种负路径均静默（抓帧 §3.4 实测）。主侧五条件齐备（entry 非空、Visible、IsServerOnline、JS online、load≤0x400，:493-497），失败静默 return 仅记 Packet 日志；serverId 取 Body[1]=raw[4]（字节宽）与原生 u8 同。",
+      "note": "主侧先查 entry 再调 LogJoinServerBusy，与原生'先 JS 门'的次序在可观测输出上无差（均无客户端可见响应）；::s 门恒真（D-19）。"
+    },
+    {
+      "id": "D-12",
+      "title": "UDP 心跳接入（帧模型与字段）",
+      "native_refs": [
+        "0x140011670.c:26-67",
+        "0x140016900.c:6-10",
+        "0x1400159a0.c:6-19",
+        "0x140015fa0.c:3-8"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:353-433"
+      ],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生 UDP 线程 = 4096B 累积缓冲 + 帧循环：C1/C2 都收（C2 头在 [3]、长度 BE@[1..2]），单数据报可含多帧顺序处理，声明长度须 ∈[3,0x1000] 否则 '[SocketManagerUdp] Protocol size error' 并清空缓冲；head 0x01/0x02 经 sub_140016900 分发到 sub_1400159A0/sub_140015FA0，只收不回。主侧 = 单数据报单帧、仅 C1（:385-389 非 C1 记 header error）、head 0x01 要求 ≥16B / 0x02 要求 ≥8B（:393,:414）。心跳字段两版完全一致：0x01=code u16LE@4 + load@6 + 4×u16@8..15；0x02=load u32LE@4..7；均只写状态不回包。",
+      "note": "差异仅在两种输入形态：C2 包裹的心跳（无任何证据表明 GS/JS 会发）与单数据报多帧（第二帧的 load 更新丢失）；主侧 16B/8B 长度下限相对原生'按声明长度分发、越界读缓冲'是加严（原生怪癖不复刻）。4×u16 stats 两版都只存不读。"
+    },
+    {
+      "id": "D-13",
+      "title": "上/下线日志语义（online 复燃与未知 code）",
+      "native_refs": [
+        "0x1400159a0.c:10-11",
+        "0x140015fa0.c:3-4",
+        "0x140016510.c:40-45",
+        "0x140016510.c:100-104",
+        "CS-槽位与热重载取证.md:560"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:400-409",
+        "ConnectServerHost.cs:414-425",
+        "ConnectServerHost.cs:480-494"
+      ],
+      "verdict": "有差",
+      "severity": "P3",
+      "evidence": "原生 'GameServer online' 仅在 record 存在（sub_140015E60 命中）且 online 标志原为 0 时打印；该标志由 0x64 巡检超时清零、由热重载清零 ⇒ 每次超时恢复后/重载后首条心跳都会重打（槽位取证 §3.2 明示'重载后 online 会再打一遍'）。主侧以 !_gsHeartbeats.ContainsKey(code) 判首见（:400）且字典条目永不清除 ⇒ 超时恢复/重载后不再重打。离线日志（'[ServerList] GameServer offline (%s) (%d)' / '[ServerList] JoinServer offline'）两侧均只报一次、10s 阈值一致。另：原生对不在 .dat 的 code 完全静默，主侧会以 code 代名打 online/offline。",
+      "note": "纯日志口径差，不影响任何客户端可见行为（列表/回帧不经过日志路径）。"
+    },
+    {
+      "id": "D-14",
+      "title": "CheckJoinServerState busy 日志与 0x400 阈值",
+      "native_refs": [
+        "0x140015950.c:3-8"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:582-594",
+        "ConnectServerHost.cs:589-593"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生：JS 在线标志为 0 ⇒ 静默 return 0；load≤0x400 ⇒ return 1；否则打 '[ServerList][CheckJoinServerState] joinserver is busy [%d/%d]'(load,1024) 并 return 0。主侧 LogJoinServerBusy 同结构（JS 不在线静默；load>0x400 打同款 [load/1024]）；阈值判定落在 VisibleServers（:94）与 SendConnectionInfoAsync（:496）的 load>0x400，边界 1024 放行/1025 拦截与抓帧扫掠一致。",
+      "note": "抓帧 0x401→[1025/1024]、0xFFFF→[65535/1024] 与主侧 uint 口径一致。"
+    },
+    {
+      "id": "D-15",
+      "title": "定时器 0x64 健康巡检（10s 离线判定、只报一次）",
+      "native_refs": [
+        "0x140016510.c:40-45",
+        "0x140016510.c:69-105",
+        "0x140003e20.c:131-133"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:473-500",
+        "ConnectServerHost.cs:159-165",
+        "ConnectServerHost.cs:23"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 WM_TIMER id=100 → sub_140016510：JS 标志在且 now-tick>0x2710 ⇒ 清零 + '[ServerList] JoinServer offline'；遍历 record 表，online 标志在且 now-tick>0x2710 ⇒ 清零 + '[ServerList] GameServer offline (%s) (%d)'（name/code），标志清零保证只报一次。主侧 HeartbeatSweepAsync 同语义（_serverReportedOnline/_joinServerReportedOnline 门 + IsServerOnline/IsJoinServerOnline；<=10000ms 判在线与原生 >0x2710 判离线互补等价）。",
+      "note": "轮询粒度：主侧 2s；原生 timer 100 周期不在伪码库内（槽位取证 §五.2：无 SetTimer 语料）。绝对判定一致，上报延迟有界。"
+    },
+    {
+      "id": "D-16",
+      "title": "定时器 'f' ConnectServerTimeoutProc（绝对连接寿命 0x493E0）",
+      "native_refs": [
+        "0x140003e20.c:137-152",
+        "0x1400047c0.c:54"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:502-533",
+        "ClientSession.cs:43",
+        "ClientSession.cs:65-66"
+      ],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生：10000 槽扫描，槽在册 && socket≠-1 && GetTickCount()-slot+88 > 0x493E0(300s) ⇒ sub_140010900(..., \"ConnectServerTimeoutProc\", 84) 断开；+88 建连时只写一次（每帧刷新的是 +92，timeout 从不读）。主侧 IdleSweepAsync：TickCount64 - ConnectTicks > 0x493E0 ⇒ LogDisconnect(\"ConnectServerTimeoutProc\", 84) + Dispose；ConnectTicks 构造时只写一次（ClientSession.cs:66），LastActivityTicks 每帧维护但不参与判定——注释与实现一致（均用 ConnectTicks）。",
+      "note": "轮询粒度 30s vs 原生周期未证（同 D-15）；原生槽门（+8≤0x270F、+12≠0）对应主侧'活跃会话'集合，等价。"
+    },
+    {
+      "id": "D-17",
+      "title": "热重载（触发方式与重载保留面）",
+      "native_refs": [
+        "0x140003e20.c:51-54",
+        "0x140016000.c:52-59",
+        "CS-槽位与热重载取证.md:533-560"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:321-351",
+        "ConnectServerHost.cs:129-136"
+      ],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "触发：原生 = GUI 菜单命令 32771 → sub_140016000 重解析（0x140003e20.c:51-54）；主侧无头化，2s 轮询文件 timestamp 变更触发同一 LoadServerList（:321-351）。保留面：原生保留 mgr+8/+12/+16（JS 状态）与全部槽/socket，重置表内 +54/+56/+60/+62..68 ⇒ 重载后所有 GS 立即转离线直到下条心跳且 online 日志重打；主侧 JS 状态同样跨重载存活，但 _gsHeartbeats 按 code 独立于文件 ⇒ 重载后条目保持在线（代码注释 :129-134 已承认，差异以一个心跳间隔为界）。",
+      "note": "原生清表重灌非原子（读者可能见空表，故原生需要 reload guard）；主侧整体替换不可变快照更安全。边角：timestamp 轮询依赖 mtime 变化，保留 mtime 的原地保存会被漏检。"
+    },
+    {
+      "id": "D-18",
+      "title": "RequireJoinServerForList 开关（JS 门可关，有意分歧）",
+      "native_refs": [
+        "CS-运行期抓帧.md:282-315"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:93-97",
+        "ConnectServerOptions.cs:72",
+        "ConnectServerOptions.cs:205"
+      ],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生 JS 门在 VM 内固化、不可关。主侧 ini RequireJoinServerForList 默认 true ⇒ 默认行为与原生一致；置 false 时 VisibleServers 跳过 JS online/load 门 ⇒ 'JS down ⇒ 列表空'的原生怪癖被关闭。且开关只作用于列表：F4 03 仍恒定要求 JS online/load（ClientSession.cs:491-496）⇒ 关开关后会出现原生永不出现的'看得见服但点不进去'状态（抓帧 §3.6 明示原生不会出现该状态）。",
+      "note": "登记为有意分歧；默认值保持原生口径，仅显式改配置才偏离。"
+    },
+    {
+      "id": "D-19",
+      "title": "F4 门② ::s≠-1（CS→JS TCP 链）缺失",
+      "native_refs": [
+        "0x1400047c0.c:119",
+        "0x140003e20.c:154-158",
+        "0x140003e20.c:122-126",
+        "CS-运行期抓帧.md:316-325"
+      ],
+      "main_refs": [
+        "ConnectServerHost.cs:84-86",
+        "ConnectServerHost.cs:163-167"
+      ],
+      "verdict": "缺失",
+      "severity": "P1",
+      "evidence": "原生维护全局 CS→JS 单 socket ::s：timer 'g' 在 ::s==-1 时重拨（实测重拨间隔 4s/7s 非固定），FD_CLOSE 置 -1；F4 03/06 四门之二是 ::s≠-1（T4 实验：掐断 JS TCP 但 UDP 心跳仍在 ⇒ count=0、F4 03 静默）。主侧完全没有 CS→JS TCP 链路（不拨、不收、不发），JS 在线态仅来自 UDP 心跳 ⇒ 门②恒真，'TCP 断但心跳在'这一原生场景不可复现。",
+      "note": "单机回包架构下的有意分歧（拨号/重拨机制属宿主网络面，cs-a lane）；本项只登记门禁后果：原生第二道门在主侧无对应物，JS 状态源从'TCP+UDP 双门'退化为'仅 UDP'。"
+    },
+    {
+      "id": "D-20",
+      "title": "F4 06 条目顺序（文件序 vs map 键序）",
+      "native_refs": [
+        "0x140015e60.c:9-15",
+        "0x140014d10.c:29-58",
+        "CS-运行期抓帧.md:177-184"
+      ],
+      "main_refs": [
+        "ServerListEntry.cs:87-95",
+        "ConnectServerHost.cs:99",
+        "ClientSession.cs:460-466"
+      ],
+      "verdict": "证据不足",
+      "severity": "P3",
+      "evidence": "原版容器是 std::map<u16, 72B record>（键=code，插入/查找均按 code 比较，0x140014d10.c:29-58），自然遍历序为 code 升序；但 F4 06 构造器在 VM 内，实际迭代序无静态证据。运行期四种形态的样本（19/20/21）恰好文件序==键序，无法区分。主侧按文件序输出（List 保序，:87-95 → :99 → :460-466）。",
+      "note": "若原生确为 map 键序，则'.dat 中 code 乱序'时两版条目顺序不同（仅影响客户端展示序，不影响集合）；需一份乱序 .dat 的活体抓包定案。"
+    }
+  ],
+  "stats": {
+    "total": 20,
+    "by_verdict": {
+      "一致": 13,
+      "有差": 5,
+      "缺失": 1,
+      "加严": 0,
+      "未复刻": 0,
+      "证据不足": 1
+    },
+    "by_severity": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 4,
+      "P3": 2
+    },
+    "p_ids": [
+      "D-19"
+    ],
+    "p2_ids": [
+      "D-04",
+      "D-12",
+      "D-17",
+      "D-18"
+    ],
+    "p3_ids": [
+      "D-13",
+      "D-20"
+    ]
+  }
+}

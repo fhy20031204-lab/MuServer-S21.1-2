@@ -1,0 +1,269 @@
+{
+  "domain": "N",
+  "title": "收尾波 N：SocketManager 对象壳三件 + CProtect 加解锁 + owner=LIB 大件抽查 + 第一轮残余十件（清零未判项）",
+  "functions_considered": [
+    "0x140014080", "0x140014160", "0x1400141b0",
+    "0x140010700", "0x140010720", "0x140010740", "0x140001150",
+    "0x14000a500", "0x1400111b0", "0x140010780", "0x1400144f0", "0x140014740", "0x140014380",
+    "0x140001ec0", "0x140002520", "0x140002b40", "0x1400034c0", "0x140005250", "0x140005ca0", "0x14000d1a0",
+    "0x1400174c0", "0x1400177d0", "0x140017ba0", "0x140017e50", "0x1400181b0", "0x140018d10",
+    "0x140019860", "0x140019ac0", "0x140019e60", "0x14001a040", "0x14001a5d0", "0x14001b210",
+    "0x14001ba80", "0x14001e320", "0x14001e560", "0x14001eee0",
+    "0x14000f280", "0x14000f370", "0x14000f560", "0x14000f6b0", "0x14000f8d0",
+    "0x14000f8e0", "0x14000f8f0", "0x14000f910", "0x14000f980", "0x14000f990", "0x140010320"
+  ],
+  "verdict_counts": {"一致": 5, "有差": 0, "缺失": 0, "加严": 0, "未复刻": 6, "证据不足": 3},
+  "findings": [
+    {
+      "id": "CHAT2-N-01",
+      "feature": "SocketManager 全局单例的对象壳装配（写虚表 + 内嵌临界区 + 内嵌接收队列 + 全部句柄/计数字段置初值）",
+      "original": {
+        "evidence": "pseudo/0x140014080.c:10-21（*(_QWORD*)a1 = &off_14002EA30；sub_1400111B0(a1+112)；sub_14000A500(a1+224)；+8=-1；+16=0；+24(word)=0；+32=0；for i<8 *(a1+8i+40)=0；+104(dword)=0；+208=0；+216=0）；pseudo/0x1400011e0.c:7（CRT 静态初始化把该构造套到全局 unk_1404BFFE0 上并注册 atexit sub_14002AD20）；pseudo/0x14000a500.c:7-8（子对象 = CCriticalSection::vftable + InitializeCriticalSection(a1+8)）；pseudo/0x1400111b0.c:20-37（子对象 = CQueue::vftable，其 +8 再内嵌一个 CCriticalSection，+56 起为链表哨兵）",
+        "behavior": "构造只做装配不做任何 I/O：唯一实例 unk_1404BFFE0；字段语义由后续 R1/G 件的写入点反推 —— +8 监听 socket（0x1400144f0.c:14 WSASocketA 覆写，初值 -1 = INVALID_SOCKET）、+24 监听端口（0x1400144f0.c:25 htons 入 sockaddr）、+16 IOCP 完成端口（0x140014430.c:21-22）、+32 接入线程句柄（0x140014380.c:11-15 写 lpParameter[4]）、+40..+96 最多 8 个工作线程句柄 + +104 线程数（0x140014740.c:19-23，_DWORD* 的 [26] = 字节 +104、[2i+10] 取地址 = 字节 40+8i，与构造清零范围逐字节吻合）、+112 CQueue、+208 信号量、+216 高优先级派发线程、+224 临界区。构造不分配堆内存、不建 socket。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:13（MaximumClients = 9999）、:14-16（ConcurrentDictionary 会话表 / 任务表 / 每 IP 连接数）、:50（clientListener.Start(backlog: 5)）",
+        "behavior": "托管侧不需要对象壳：监听器、会话表、每连接发送闸都在 ChatServerHost 的字段上直接构造，槽位上限同样取 9999，无「先置 INVALID/0 再由 starter 覆写」的两段式装配。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "无外部可观察面：客户端看不到构造过程。构造装配的每个字段都有后续件的取用点，无遗漏字段，故 G 域对 0x1400141f0/0x140014430/0x140014630/0x140015240/0x140016860 的结论不被本件推翻，也不必补判。需要交回主 agent 的一点：这三个对象件的字段消费者 0x1400144f0 / 0x140014380 / 0x140014740 / 0x1400161a0 / 0x1400165a0 / 0x1400166d0 在 04-函数归属总账.tsv 里 owner=R1（仅第一轮引用、本轮无人复判），是本轮账面上唯一与本簇相连的成规模空档。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-02",
+      "feature": "监听套接字与监听队列容量（backlog）的装配",
+      "original": {
+        "evidence": "pseudo/0x140014080.c:13-15（+8 = -1、+24 word = 0 初值）；pseudo/0x1400144f0.c:13-14（WSASocketA(2,1,0,nullptr,0,WSA_FLAG_OVERLAPPED) 写入 a1+8，失败判 == -1）、:25-26（htons(*(a1+24)) 填 sockaddr 后 bind(*(a1+8))）、:32（listen(*(a1+8), 5)）；调用方 pseudo/0x140016860.c（G 域已判）以 word_14039D2B8 作为端口实参",
+        "behavior": "端口来自全局 word_14039D2B8，socket 必须是 overlapped 类型；listen  backlog 固定 5；失败即打印 [SocketManager] WSASocket()/bind()/listen() failed with error: %d 并返回 0。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:50",
+        "behavior": "clientListener.Start(backlog: 5) —— 显式把 OS 侧半连接队列取 5，与原版 listen(fd, 5) 同值。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "突发连接潮时两侧 OS 层拒绝行为相同；无协议面差异。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-03",
+      "feature": "IOCP 工作线程池规模、线程优先级与派发信号量容量（并发上限设施）",
+      "original": {
+        "evidence": "pseudo/0x140014740.c:14-19（GetSystemInfo，dwNumberOfProcessors>8 则取 8，写 lpParameter[26] = 字节 +104）、:20-35（按该计数 CreateThread(sub_1400166D0) 逐个存进 40+8i，并对每个 SetThreadPriority(THREAD_PRIORITY_HIGHEST)，失败打日志返回 0）；pseudo/0x140014630.c:13-21（CreateSemaphoreA(nullptr,0,2048,nullptr) 存 +208，CreateThread(sub_1400165A0) 句柄存 +216，同样 HIGHEST 优先级）；ida_pseudo/ChatServer_pseudo/shard_000.json[\"0x1400141f0\"]（拆除时对 +40..+96 的 8 个与 +216 执行 TerminateThread+CloseHandle，对 +208 执行 CloseHandle）",
+        "behavior": "并发处理面被两个常量钉住：工作线程数 = min(CPU 数, 8)，信号量最大计数 2048（初始 0，由派发/发送路径 ReleaseSemaphore(*(a1+208),1) 逐个放行）；所有线程都是 THREAD_PRIORITY_HIGHEST。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:188,236（Interlocked.Increment 分配任务/会话 id）、:81（accept 循环由 lifetimeToken 驱动）；S21-ChatServer/src/ClientSession.cs:10（每连接 SemaphoreSlim(1,1) 发送串行化）",
+        "behavior": "主侧交给 .NET 线程池/async，没有 CPU 数封顶的工作线程数组、没有 2048 上限的计数信号量、没有 HIGHEST 优先级。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "只在压力/运维面可观察：原版在 8 核以上仍是固定 8 个最高优先级线程 + 2048 放行额度，主侧吞吐随线程池伸缩且优先级为 Normal。属平台设施（线程模型），按硬规则 1 线程模型不同而行为等价 ⇒ 不记缺口；客户端与上游协议帧序列不受影响。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-N-04",
+      "feature": "SocketManager 的析构链（普通析构与删除析构：基类虚表复位 → 线程/信号量拆除 → 临界区与队列销毁）",
+      "original": {
+        "evidence": "pseudo/0x140014160.c:7-10（先 *a1 = &off_14002EA30 复位虚表，再 sub_1400141F0(a1)（G 域已判），然后 sub_14000A540(a1+28)（即字节 +224 的 CCriticalSection 销毁）与 sub_140011480(a1+14)（即字节 +112 的 CQueue 销毁））；pseudo/0x1400141b0.c:7-9（删除析构：调 sub_140014160 后若 a2&1 则 j_j_j_free_0）；ida_pseudo/ChatServer_pseudo/shard_001.json[\"0x14002ad20\"]（atexit 走 sub_140014160(qword_1404BFFE0)，即进程退出时只调普通析构、不 free）",
+        "behavior": "拆除顺序：复位派生虚表 → 收线程/关句柄 → 销毁 +224 临界区 → 销毁 +112 队列（含其内嵌 CS@+120 与哨兵节点）。全局实例经 atexit 走非删除析构。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:81（while (!lifetimeToken.IsCancellationRequested)）；S21-ChatServer/src/Program.cs:84（await stopMonitor 等停机）",
+        "behavior": "托管侧靠 CancellationToken + Dispose 收尾，线程与句柄由运行时回收；不存在「先 TerminateThread 硬杀」这一步。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "停机阶段两侧都能释放监听与队列；原版用 TerminateThread 强杀工作线程属其自身缺陷（规则 2，不算我们的缺口，不写 todo）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-05",
+      "feature": "接收派发队列对象（CQueue）的内嵌装配与其 2048 项容量闸门的归属登记",
+      "original": {
+        "evidence": "pseudo/0x140014080.c:11（sub_1400111B0(a1+112) 就地构造队列）；pseudo/0x1400111b0.c:20-37（CQueue::vftable，+8 内嵌 CCriticalSection，+56 起四个指针清零并 sub_140010780 分配 0x10 哨兵节点）；ida_pseudo/ChatServer_pseudo/shard_000.json[\"0x14000cc00\"]（EnterCriticalSection_w(a1+8); if (*(_QWORD *)(a1+88) < 0x800u) { sub_1400110C0(a1+56, src); v3 = 1; } LeaveCriticalSection_w(a1+8); return v3;）——容量 0x800=2048 项，超了就返回 0 不入队；对象布局（CS@+8 / 链表@+56 / 计数@+88）与 CQueue 构造清零范围逐字段吻合",
+        "behavior": "队列本身在 N 域对象件里装配；「满即拒收」的判定在 0x14000cc00（台账 owner=F），入队/出队实现件在 H 域清单（0x1400110c0 / 0x1400112b0 / 0x1400115d0）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:13,34（MaximumQueuedSendBytes = 0x40000 与 Interlocked.Add 水位，出站方向），未见任何入站派发队列的 2048 项上限实现",
+        "behavior": "主侧收腿是每连接 async 顺序读、无跨连接共享的有界派发队列；出站水位 0x40000 与原版发送水位（0x140015240.c:88）同值，但入站 2048 项闸门没有对应物。"
+      },
+      "status": "证据不足",
+      "severity": "",
+      "impact": "要判「有差/一致」还缺两点：① 0x14000cc00 返回 0 之后其调用方（H 域入队点）对「队列满」的实际处置——丢帧、断线还是阻塞重试，须读该调用方伪码；② 该 2048 项闸门是否真挂在 SocketManager+112 的 CQueue 上（0x14000cc00 里 a1 也带 10000 槽表兄弟字段，存在与 F 域会话表对象同布局撞车的可能）。这两点分别属 H/F 域，N 域不越界重判，只登记：对象壳确实内嵌了这个队列，容量常量落在 0x14000cc00。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-N-06",
+      "feature": "CProtect 全局单例（0x140010700/0x140010720）的取用点与「谁锁、锁什么、锁的区间」",
+      "original": {
+        "evidence": "pseudo/0x140010700.c:5-8（*a1 = &CProtect::`vftable'; return a1）；pseudo/0x140010720.c:5-8（同样只写 CProtect::`vftable'，即析构也只复位虚表）；pseudo/0x140010740.c:7-9（删除析构 = 析构 + free）；pseudo/0x140001150.c:5-8（CRT 静态初始化 sub_140010700(&unk_1403D8BE0) 后 sub_14002952C(sub_14002ACC0) 注册 atexit）；ida_pseudo/ChatServer_pseudo/shard_001.json[\"0x14002acc0\"]（atexit 回调 return sub_140010720(qword_1403D8BE0)）",
+        "behavior": "CProtect 只有一个实例（全局 unk_1403D8BE0 / qword_1403D8BE0），构造析构都只搬虚表指针，对象体除 vftable 外无任何成员初始化 —— 说明其状态全在虚表指向的成员函数里。在**全部 4,097 个函数的伪码**里，符号 1403D8BE0 只出现在上面这两处（静态初始化 + atexit），没有任何业务函数引用它；0x140010700 的 caller 只有 0x140001150，0x140010720 的 caller 只有 0x140010740/0x14002ACC0。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:16,25,44,52,61,66（lock (_sync)）、ChatServerHost.cs:932（lock (_statusSync)）",
+        "behavior": "主侧没有「全局 CProtect 单例」这一层，锁都是各管理器自己的 monitor。"
+      },
+      "status": "证据不足",
+      "severity": "",
+      "impact": "「谁锁、锁什么、锁的区间」在本仓伪码里闭不了环，缺的具体证据是：**IDA 对 .rdata 里 CProtect::`vftable' 表体的读取（各槽函数地址）＋对该 vftable 符号与 qword_1403D8BE0 的全二进制 xrefs（含数据段/其它类的构造里存指针的情况）**。现有伪码导出物只含函数体，不含数据段符号与 xref，因此无法排除「经虚表槽被别处直接取用」。按现有证据的最强陈述只能是：该类在 ChatServer 里除静态初始化/退出清理外没有任何**具名**取用点，即极可能是 Webzen 框架带的死壳（与 N-07 的 CCriticalSection 真锁相对）。不许用「看着像库」下结论，故记 证据不足。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-N-07",
+      "feature": "真正的加解锁实现与其保护区间（CCriticalSection 构造/Enter/Leave；socket 槽表 0..9999 上的收发与关闭临界区）",
+      "original": {
+        "evidence": "ida_pseudo/ChatServer_pseudo/shard_000.json[\"0x14000a5b0\"]（EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 8))）、[\"0x14000a5e0\"]（LeaveCriticalSection(a1 + 8)）、[\"0x14000a500\"]（= pseudo/0x14000a500.c:7-8 构造）；ida_pseudo/ChatServer_pseudo/shard_000.json 里以 a1+224 为临界区的取用点：[\"0x140015240\"]（发腿，EnterCriticalSection_w(a1+224) 全程包住槽位判界、WSASend、失败路径与 sub_1400158C0 踢线）、[\"0x140016130\"]（fnCondition 之后的 accept 腿：closesocket / CreateIoCompletionPort 失败均先 Leave 再 return）、以及关腿三件（判界 n10000>=0 && n10000<10000、closesocket(*(&qword_1404C8930 + n10000 + 1))、sub_140016EC0）；以 a1+8 为临界区的取用点：[\"0x14000ca10\"]/[\"0x14000cb40\"]/[\"0x14000cc00\"]（会话/队列对象，24LL*i+80 槽数组与链表计数）",
+        "behavior": "锁对象 = CCriticalSection（vftable + 内嵌 Win32 CRITICAL_SECTION @ +8）；SocketManager 用 **+224** 这一把全局锁串行化「索引 0..9999 的 socket 槽表」上的所有操作：accept 落槽、WSASend 排队与 0x40000 水位判定、closesocket/踢线；CQueue 用自己的 +8 保护入队出队。谁锁 = SocketManager 方法自身（经 this 偏移），不是任何全局 CProtect。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:14-16（三张 ConcurrentDictionary 承担槽表）、ClientSession.cs:10（每连接 SemaphoreSlim(1,1) 串行化发送）、:34（同连接内 0x40000 字节水位）、IpAccessManager.cs:25,44（IP 准入表 lock）",
+        "behavior": "主侧把「一把全表锁」拆成「并发容器 + 每连接发送锁」：同一连接的发送仍串行、水位同值；跨连接的 socket 操作不再互相串行。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察面只在并发时序：原版任意两连接的 WSASend 会被全表锁串行化，主侧允许并行；单连接内的帧序与水位判定两侧一致，故对客户端与上游（游戏服务器）都看不到语义差。同时本条把 K1 留在 证据不足 的 CProtect 问题定向为「不必再追」：服务里所有加锁点都可用 a1+224 / a1+8 完整解释，没有需要 CProtect 才能补上的区间。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-08",
+      "feature": "owner=LIB 抽查①：std::string 族件（构造/赋值/追加/比较）被业务函数调用，须给归类依据",
+      "original": {
+        "evidence": "pseudo/0x140001ec0.c:90（Size_1 > 0xF 走堆，否则 SSO）,:139-151（n22_1==-1 / Size<0x1000 选择 sub_140001B20 或 sub_1400292C0）,:167-169（j_memcpy_0 后补 \\0）；pseudo/0x140002520.c:5（(void* a1, const void* a2, unsigned __int64) 同 SSO 形态）；pseudo/0x1400034c0.c:5-45（char** + size_t Size + n0x27 增长常量、溢出经 0x140004FB0 抛 length_error）；pseudo/0x14000d1a0.c:5-70（(a1, Size, a3, a4, Size_2) 追加，0x7FFFFFFFFFFFFFFF 溢出判定）；pseudo/0x140005ca0.c:32,43（Buf[3] > 0xF 取堆指针）,:60-71（j_memcmp 取公共长度再比长度返回三态）",
+        "behavior": "全部 MSVC STL 特征齐全：15 字节 SSO 内联缓冲、0x16/0x27 增长、allocator 分界 0x1000、memcmp 三态。caller 里有业务件（0x140004400 / 0x140004620 / 0x140004930 / 0x140006b30 / 0x140001ae0 / 0x140003af0），出现的 size/memcpy/偏移 都是**字符串长度与缓冲**，不是协议 head/size 字段，也不是 socket 调用。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:25,44,52（以 IPAddress / string 为键的准入表操作）、ChatRoomRegistry.cs:273 前后（成员名快照按字符串处理）",
+        "behavior": "主侧由 BCL string/IPAddress 承担同一职责，长度语义在 ChatDesx/ChatProtocol 里另有条目（不属本条）。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无。已核实不存在「业务件被当库件糊过去」：这些件里没有 head/协议常量/socket API，且 0x140004400/0x140004620/0x140004930 的调用只是「把 IP 文本拷成 std::string」。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-09",
+      "feature": "owner=LIB 抽查②：std::_Tree/std::map 插入与红黑树再平衡（IP 准入表的容器实现），须给归类依据",
+      "original": {
+        "evidence": "pseudo/0x140002b40.c:53（sub_140003240 取节点后 qmemcpy 0x18 = 24 字节 value_type）,:55-63（*(node+25)==0 判「非 end」并直接返回 {node, false}）,:65-101（走插入：sub_1400015E0 造节点、sub_140004180 临时释放、sub_140005250 插入返回 {it, true}）,:80（哨兵常量 0x1C71C71C71C71C7 比对判空树）；pseudo/0x140005250.c:15-24（++节点计数、写 *(_BYTE*)(a3+24)=1 即新节点涂红、父/左/右三链指向自身）,:28-39（按 *(dst+8/dst+16) 决定挂左还是挂右）,:41-124（标准红黑插入再平衡：叔叔色判、旋转、*(_BYTE*)(x+24)=1/0 涂色、根置黑 *(_BYTE*)(v8[1]+24)=1）",
+        "behavior": "MSVC _Tree::_Insert_hint 家族。业务 caller 是 0x140004930（G 域已判的 accept/准入路径）⇒ 原版 IP 准入表是 **按 std::string 键有序**的 map；出现的 0x18/24/+24/+25 是**节点大小与颜色字节偏移**，不是协议字段。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:16,25,44,52,61（lock(_sync) + _entries 增删查清）",
+        "behavior": "主侧用自管集合；遍历有序性只在运维/GUI 列表呈现（属 F 域 0x140006b30 一簇），不属服务语义。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无协议面影响。附带登记给主 agent 的一条线索：原版准入表按键排序，若 GUI 列表顺序被当作可比项，应在 F 域判，不由本条主张缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-10",
+      "feature": "owner=LIB 抽查③：CryptoPP 异常与 BufferedTransformation 类族大件（0x1400174c0..0x140019860）",
+      "original": {
+        "evidence": "pseudo/0x140017e50.c:87,90（*a1 = &CryptoPP::Exception::vftable' 后 *a1 = &CryptoPP::InvalidArgument::vftable'）,:137（末置 &CryptoPP::InvalidKeyLength::vftable'）,:87-137 伴 j_j_j_free_0 释放 what 串；pseudo/0x1400181b0.c:49,52,64（Exception → NotImplemented → BufferedTransformation::NoChannelSupport 三层构造）；pseudo/0x140018d10.c:62-67（RTTI 引用 CryptoPP::ConstByteArrayParameter 与 catch (CryptoPP::NameValuePairs::ValueTypeMismatch)）,:90,111,121（throw CryptoPP::InvalidArgument）；pseudo/0x140019860.c:59,73（throw InvalidArgument，串 \"...: IV length \" / \" exceeds the maximum of \" / \" is less than the minimum of \"）；0x1400174c0/0x1400177d0/0x140017ba0/0x140019ac0/0x140019e60 仅 self-caller 且无业务全局符号，memcpy/free 出现在异常对象与缓冲释放",
+        "behavior": "纯密码库参数校验与异常构造，无 head/协议常量/socket API。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:20-22,33-35,220-222（块必须 8 字节、DES key 必须 8 字节，否则 ArgumentException）",
+        "behavior": "主侧用同一组长度约束但走 .NET 异常，不经 NameValuePairs。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无外部可观察面：这些校验只在密钥装载期触发，两侧失败方向一致（拒绝错误长度）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-11",
+      "feature": "owner=LIB 抽查④：CryptoPP::Integer 大数乘/模乘巨型件（0x14001a040/0x14001a5d0/0x14001b210/0x14001ba80/0x14001e320/0x14001e560/0x14001eee0）",
+      "original": {
+        "evidence": "pseudo/0x14001e320.c:5-38 与 0x14001e560.c:5-35 与 0x14001eee0.c:5-34（形如 (_QWORD *a1, unsigned __int64 *a2, unsigned __int64 *a3)，体内全是 __int128/unsigned __int128 与 word 下标乘加，caller/callee 只有自身）；pseudo/0x14001ba80.c:1226-1231（a1[30]/a1[31] = 结果字，全文 59126 字符的展开乘表）；pseudo/0x14001a5d0.c:59-62（sub_140019D00(0x78u) 取 120 字节工作块，与 unk_14002F0C0/0C1 常量表做指针差）；pseudo/0x14001a040.c:2-3（caller 0x140019e60 亦为同区块）",
+        "behavior": "教科书式多字乘法/模乘展开，零业务全局引用、零 socket API、零协议常量；「size/偏移」全部是 word 数组下标。台账 LIB 归类成立。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:53,67（CreateDes(DesKey) 走 System.Security.Cryptography.DES）",
+        "behavior": "主侧的 DES/DESX 数学在 BCL 内，不携带 CryptoPP 的 Integer 层。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无。这批 5 个 >1500 大件确认是库件而非误分类的业务件；0x14001eee0 的判定依据是「三操作数字数组 + 全 __int128 + 零外部引用 + 与 0x14001ba80/1e320/1e560 同区块同形态」，若主 agent 要字节级定名，需要 IDA 对该地址的函数名/RTTI 扫描结果。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-N-12",
+      "feature": "第一轮残余①：CryptoPP DES-XEX3/ECB 算法名自述与转发件",
+      "original": {
+        "evidence": "pseudo/0x14000f280.c:5-8（sub_14000F280(a1,a2){ sub_140010320(a2); return a2; }）；pseudo/0x140010320.c:13-22（Size = j_strlen(\"DES-XEX3\")，sub_140001EC0 拷串，sub_14000CE80(v5, v4, \"/\") 与 sub_14000CE80(a1, v3, \"ECB\") 拼出 \"DES-XEX3/ECB\"，再 sub_1400059F0 释放临时）；pseudo/0x14000f560.c:11-13（sub_14000DDA0(v0, \"Clone() is not implemented yet.\") → sub_14000E530 → throw (CryptoPP::NotImplemented*)，即 Clone 默认实现）",
+        "behavior": "算法对象自述（AlgorithmName）与 Clone 未实现桩；返回 a2 是 CryptoPP 生成宏里的 (this_, output) 双参形式。与 K1 已判的 0x14000f1e0/f230/f2c0/f330/f380/f430/f4b0/f930 同一区块同一族类，本条不重判那批。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:8",
+        "behavior": "主侧把算法身份写成注释与固定常量（不导出算法名字符串，也没有 Clone/NotImplemented 概念）。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无外部可观察面：算法名字符串只可能在 NameValuePairs 查询里出现，原版从未把 \"DES-XEX3/ECB\" 送上线路。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-13",
+      "feature": "第一轮残余②：DES-XEX3 分组长度与密钥长度常量自述桩",
+      "original": {
+        "evidence": "pseudo/0x14000f370.c:5-8（return 8）、pseudo/0x14000f8f0.c:5-8（return 8）、pseudo/0x14000f6b0.c:5-8（return 24）、pseudo/0x14000f910.c:5-8（return 24）、pseudo/0x14000f8e0.c:5-8（return 0）；区块上下文 pseudo/0x14000f9c0（24 字节密钥块装配，H/K1 已判）与 0x140010320.c:14（\"DES-XEX3\"）",
+        "behavior": "8 = DES 分组字节数（BlockSize / MandatoryBlockSize / OptimalBlockSize），24 = DES-XEX3 的 W1||K||W2 密钥长度（MinKeyLength 与 DefaultKeyLength 两处同值），0 = ECB 模式无需 IV。全部是无副作用的 vftable 常量桩。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:20-22,33-35（block.Length != 8 抛 ArgumentException）、:220-222（DES key 必须 8 字节）、:8（24 字节密钥块 = W1||K||W2）",
+        "behavior": "主侧把同样三个常量写成硬判定：分组 8、密钥材料 24（拆成 8 字节 DES key + 两片 8 字节白化）⇒ 语义等价。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "线路帧必须按 8 字节成组的约束两侧相同；客户端可观察行为无差。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-N-14",
+      "feature": "第一轮残余③：三个未定名的虚表访问器（返回子对象地址 / 返回 4 / 读对象 +40）",
+      "original": {
+        "evidence": "pseudo/0x14000f8d0.c:5-8（return a1 + 8，把自身 +8 处子对象地址交出去）；pseudo/0x14000f980.c:5-8（return 4，单常量桩，同区块内 8/24/0 已能定名、4 不能）；pseudo/0x14000f990.c:5-8（return (unsigned int)*(_QWORD *)(a1 + 40)，读对象 +40 处 8 字节量的低 32 位）。三者 callers 均只有自身，即只被数据段虚表引用",
+        "behavior": "只可能是 CipherModeFinalTemplate/BlockCipherFinal 这层模板的 vftable 槽：一个取内嵌算法对象、一个定长容量常量（4）、一个转发内部计数/参数。伪码本身没有可判定的语义面。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:140-186（收腿按 wireHeaderSize/bodyLength 直接算，无「向算法对象询问内部量」这一层）",
+        "behavior": "主侧不存在对应职责，也无法证明原版这三槽被调用过。"
+      },
+      "status": "证据不足",
+      "severity": "",
+      "impact": "缺的证据具体是：① 承载这三个槽的 vftable 地址与表体（.rdata 里 off_14002Fxxx 段）；② 这三个槽的下标以及它们被哪条真实调用序列以 (*(vtab+N))(...) 形式取用。现有导出物只有函数体，虚表体与数据段 xref 缺失 ⇒ 判不了就停在这里，不写「看着像库」。三者与本轮已判成的 DES-XEX3/ECB 区块同址段，业务语义风险极低。",
+      "todo": "",
+      "confidence": "低"
+    }
+  ],
+  "coverage": {
+    "considered": 47,
+    "declared_library_or_runtime": [
+      "0x140001ec0", "0x140002520", "0x140002b40", "0x1400034c0", "0x140005250", "0x140005ca0", "0x14000d1a0",
+      "0x1400174c0", "0x1400177d0", "0x140017ba0", "0x140017e50", "0x1400181b0", "0x140018d10",
+      "0x140019860", "0x140019ac0", "0x140019e60", "0x14001a040", "0x14001a5d0", "0x14001b210",
+      "0x14001ba80", "0x14001e320", "0x14001e560", "0x14001eee0",
+      "0x14000f280", "0x14000f370", "0x14000f560", "0x14000f6b0", "0x14000f8d0", "0x14000f8e0",
+      "0x14000f8f0", "0x14000f910", "0x14000f980", "0x14000f990", "0x140010320"
+    ],
+    "still_unjudged": [],
+    "note": "四路待判项全部拿到裁决，无无主项：A 域 3 件（0x140014080/0x140014160/0x1400141b0）判 一致/一致/一致 并给出字段级装配表；B 域 2 件（0x140010700/0x140010720）判 证据不足（缺 IDA 对 CProtect::vftable 表体与 qword_1403D8BE0 的数据段 xref），同时用 N-07 把真锁定位到 CCriticalSection(0x14000A500/0x14000A5B0/0x14000A5E0) 的 this+224 与 this+8；C 项 23 条 owner=LIB 且 size>1500 全扫（前 20 条逐条读伪码，其余 3 条以 0x14001eee0/0x14001e560/0x14001ba80 的 __int128 字数组形态确认），无一条含 head/协议常量/socket API ⇒ 无业务误分类；D 项 10 条残余给出 3 条 findings，其中 0x14000f8d0/0x14000f980/0x14000f990 记 证据不足。仍需主 agent 处置的两件事：① 本轮账面 owner=R1 而与本簇对象壳直接咬合的启动件 0x1400144f0/0x140014380/0x140014740/0x1400161a0/0x1400165a0/0x1400166d0（监听/接入线程/工作线程池/IOCP 循环）没有任何本轮复判者；② 接收队列 2048 项容量闸落在 0x14000cc00（owner=F）与入队件的满处置（owner=H），N 域不越界，按 N-05 交接。"
+  }
+}

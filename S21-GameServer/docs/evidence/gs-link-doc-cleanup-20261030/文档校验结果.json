@@ -1,0 +1,28 @@
+{
+  "changed_markdown": [
+    "README.md",
+    "Common\\CrossServer.Tests\\README.md",
+    "S21-EXDataServer\\docs\\EXDataServer_现状总账_2026-10-25.md",
+    "S21-GameServer\\docs\\GameServer_代码地图_2026-09-20.md",
+    "S21-GameServer\\docs\\GameServer_修复归档_2026-10-30.md",
+    "S21-GameServer\\docs\\GameServer_协议与取证手册.md",
+    "S21-GameServer\\docs\\GameServer_现状总账_2026-09-15.md",
+    "S21-GameServer\\docs\\GS缺口总账_2026-10-25.md",
+    "S21-GameServer\\docs\\Lua桥接层规格_2026-09-19.md",
+    "文档\\README.md",
+    "文档\\S21GameServer跨服续修与验收_2026-10-26.md",
+    "文档\\S21跨服联动修复与验收_2026-10-26.md",
+    "文档\\代码索引_2026-10-17.md",
+    "文档\\现在做到哪.md",
+    "文档\\跨服联动缺陷台账_2026-10-26.md"
+  ],
+  "before_bytes": 679454,
+  "after_bytes": 478416,
+  "new_broken_links": [],
+  "inherited_broken_links": [],
+  "source_drift": [
+    "E:\\MU单机\\S20S21服务端逆向\\S21-GameServer\\src\\IntegrationSelfTest.ShopPurchase.cs"
+  ],
+  "archive_members": 74,
+  "archive_errors": []
+}

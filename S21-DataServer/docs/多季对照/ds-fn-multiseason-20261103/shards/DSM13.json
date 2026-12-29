@@ -1,0 +1,160 @@
+{
+  "batch": "DSM13",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::IsPetSerialType@79": {
+      "s95": {"keys": ["DataServer/ItemSerial.cpp", "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "S9.5 在同一建物品链路里按 index 判宠物类并补 T_PetItem_Info 行；类型常量的写法不同不作判据（本轮未逐值对表）", "evidence": "DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": ["DataServer/DataServer/ItemSerial.cpp", "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "与 S9.5 同族同职责", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265"], "verdict": "一致", "diff": "S13 走 WZ_GETITEMSERIAL + T_PetItem_Info（卡片 why 亦记同过程同表）；判据落在同一 ItemIndex 语义上", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1265"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无物品序列号/宠物补行职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:24008", "diff": "原版 FUN_140022d60 用无符号区间测式 `1<idx-0x1a04 && (3<idx-0x28f7 && idx!=0x2900)` 反推集合恰为 {6660,6661,10487,10488,10489,10490,10496}，与我方白名单逐值相同；入参为 ItemIndex 而非信封回显"},
+      "overall": "一致",
+      "note": "判该 ItemIndex 是否属需补宠物行的宠物类。原版无符号区间式展开后与我方常量集逐值等价，四季同职责、S16 无。"
+    },
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldBlockOnDbFailure@86": {
+      "s95": {"keys": ["DataServer/ItemSerial.cpp"], "verdict": "旧季无对应", "diff": "取号失败即不回号、由调用点沿用 0，无「DB 异常→拦截帧」这层策略", "evidence": "DataServer/ItemSerial.cpp"},
+      "s12": {"keys": ["DataServer/DataServer/ItemSerial.cpp"], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "DataServer/DataServer/ItemSerial.cpp"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265"], "verdict": "旧季无对应", "diff": "S13 由 QueryManager 返回值走 result=1 的旧封套，无独立异常决策", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1265"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:24002", "diff": "原版 DB 执行失败只把 param_3 留 0 照发原帧（⇒ 0 号脏物品）；我方回 [78]=1 拦截帧 = 更严的 fail-closed，属已接受口径，不判差"},
+      "overall": "一致",
+      "note": "决定取号链路抛异常时是否发拦截帧。原版静默留 0，我方拒绝建物品；方向更严、无数据一致性损失，按已接受口径登记。"
+    },
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::TryTakeSerial@96": {
+      "s95": {"keys": ["DataServer/ItemSerial.cpp"], "verdict": "一致", "diff": "同门（取到行才认号）；代际过程名换代：S9.5 从 WZ_GetItemSerial2 批量领号，我方逐次 EXEC WZ_GetItemSerial，名字不同职责相同", "evidence": "DataServer/ItemSerial.cpp"},
+      "s12": {"keys": ["DataServer/DataServer/ItemSerial.cpp"], "verdict": "一致", "diff": "S12 同族，亦为 WZ_GetItemSerial2 批量领号；不因过程名差异判差", "evidence": "DataServer/DataServer/ItemSerial.cpp"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265"], "verdict": "一致", "diff": "S13 的 `ExecQuery(...)==0 || Fetch()==SQL_NO_DATA` 与我方 null/DBNull 判定同门", "evidence": "DataServer/DataServer/CashShop.cpp:210"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 不分配物品序列号", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:24002-24005", "diff": "`cVar2 != 0 && SQLFetch != 100` 之内才写 `*param_3 = (longlong)iVar4`；失败/无行不写 ⇒ 调用点预置 0 保持，与我方 serial=0+false 同形"},
+      "overall": "一致",
+      "note": "把 ExecuteScalar 结果折成「真取到号」。原版把写号整段包在成功且有行支内，我方逐字还原该门，无行不再把 0 当有效号。"
+    },
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldCreatePetRow@123": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "S9.5 亦在取到号之后补 T_PetItem_Info；先查重再补行的形态由 SP 侧承担", "evidence": "DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同族同职责", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265"], "verdict": "一致", "diff": "同表 t_petitem_info（卡片 why 已记），补行动作等价", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1265"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无宠物行初始化职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:24008-24019", "diff": "原版 INSERT 外还包一层 `SELECT ItemSerial FROM T_PetItem_Info WHERE ItemSerial=*param_3` 的无行支（先查重后补行）；我方号来自全局唯一 SP，省掉查重等价，已登记"},
+      "overall": "一致",
+      "note": "宠物行只在「真取到号且属宠物类型」时补。原版两层门都在取号成功支内，0 号绝不会被写入；我方同形，查重腿按唯一号语义豁免。"
+    },
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::AllocateFrameAsync@194": {
+      "s95": {"keys": ["DataServer/ItemSerial.cpp", "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "四季 DS 只有「领号+宠物补行」腿，无 ItemDropLimit 掉率闸门（该闸门为原版 S21 新增，我方按原版还原）", "evidence": "DataServer/ItemSerial.cpp"},
+      "s12": {"keys": ["DataServer/DataServer/ItemSerial.cpp"], "verdict": "一致", "diff": "同 S9.5；代际过程名 WZ_GetItemSerial2 差异不判差", "evidence": "DataServer/DataServer/ItemSerial.cpp"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265"], "verdict": "一致", "diff": "S13 同过程名 WZ_GETITEMSERIAL，流程同为「领号→宠物行→回帧」；无掉率闸门", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1265"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无序列号分配职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:24001", "diff": "顺序与门控同原版：先 sub_1400506C0 掉率闸门（SELECT DropCount FROM ItemDropLimit）再 EXEC WZ_GetItemSerial，取到号才补宠物行；我方额外加 32 位线上位型钳（越界抛⇒回拦截帧）与 fail-closed，属更严的已接受漂移"},
+      "overall": "一致",
+      "note": "0x07 前半段编排：掉率闸门→领号→宠物行→80B 回帧。腿序、门控方向、宠物行条件均与原版一致，多出的位型钳与 fail-closed 更严。"
+    },
+    "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::RootEnabled@101": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 全文零 BattlePass 命中（S21 新增玩法）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "零命中（ServerLink 亦无）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:11786-11801", "diff": "原版装载时按属性文本首字符判 `== '1'`（后接一张位图判据）写 `*param_1`，调度器 :12042 `if (*param_1 == '\\0') return;` 一次性停摆 ⇒ 与我方 RootEnabled 同职责同方向；我方先 TrimStart 再判 '1'（略宽），且属性名 Enabled 系按部署文件推断（卡片 G5 已登记证据不足），不据此判差"},
+      "overall": "一致",
+      "note": "BattlePass 根开关：装载时读一次、false 时调度器静默停摆。原版装载点与调度器读点双向对上。"
+    },
+    "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::TryGetActive@135": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季零命中", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:12063-12066", "diff": "原版判据 `difftime(end, now) > 0 && difftime(now, start) > 0` = 两侧严格不含，与我方 `start < now < end` 逐字等价；未证项：原版条目循环在命中后是否 break（12107 之后未复核），重叠排期下原版可能连判多条而我方取首条——不据此判差"},
+      "overall": "一致",
+      "note": "严格激活窗口判定。窗口开闭与原版完全一致；重叠排期的取首/取尾差异属未证的配置异常路径，登记不升格。"
+    },
+    "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::Decide@163": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季零命中", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:12068-12105", "diff": "已复核开季腿：ID 与 a1+0x20 不同才走「UPDATE 旧季任务→置三字段→INSERT BattlePassSchedule→20 槽广播且 local_a8=1」；ID 相同不写库不广播。空闲腿（事件 2 + a1+0x7C 已发哨兵）位于 12110 之后本轮未复核，按既有 D 轮一手取证采信"},
+      "overall": "一致",
+      "note": "10s 扫描的纯判决：开季=1、无激活季且未发=2、其余=0。开季腿逐行对上原版，字段来源与写库时序一致。"
+    },
+    "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::ScheduleRow@193": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季零命中", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "零命中", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:12093", "diff": "原版 `INSERT INTO BattlePassSchedule (BattlePassID,tStartDate,tEndDate) VALUES (%d,%d,%d)` 的三列顺序与我方元组一致；ID 以 int 传（unchecked 截 32 位）、日期以 Unix 秒整型传，均同原版（:12094 取 a1+0x20/+0x48）"},
+      "overall": "一致",
+      "note": "把状态折成 BattlePassSchedule 行的三列值。列序、整数化方向与原版 INSERT 一致，另供 INSERT/WHERE 共用。"
+    },
+    "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::InsertFreshLockoutAsync@145": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 无 AccountLockout 表与该职责（0xFD 族为后期新增）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:6131-6142", "diff": "原版 SELECT 执行失败与 SQLFetch==100（无行）同路 ⇒ 关游标后 INSERT（Account=a2+16、LastAddress 传 0、HWID 取 &DAT_14008efb0 即 'None'、十一开关全 0、AccountIndex=a2+32）并置 local_38=1；我方参数化写 NULL 且 INSERT 失败只 WARN 仍发 28B ⇒ 同路且更稳，已接受口径"},
+      "overall": "一致",
+      "note": "0xFD/0x10 无行/失败时的新鲜行建表腿。Account 取 a2+16（与写支 a2+10 不同槽）、开关全 0、失败不吞回帧，三点均与原版对上。"
+    },
+    "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::SubWrite@164": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 无读写二分", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:6090", "diff": "原版把读支（FUN_140008130：SELECT+无行 INSERT+发 28B）与写支（FUN_140008870：SELECT+UPDATE/INSERT 的 upsert，不回帧）拆成两个 helper；我方用一个 handler + 一个 bool 承担同一二分 ⇒ 组织形态差，非缺口（判据§一.2）"},
+      "overall": "一致",
+      "note": "区分 0xFD/0x10 读支与 0x11 写支。两支的方向、回帧有无、请求最小长度均随该布尔切换，与原版两 helper 的职责划分一致。"
+    },
+    "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::AccountIndexOffset@194": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该请求结构", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:6366", "diff": "读支 :6130 取 `*(param_2+0x20)`=+32，写支 :6366/:6385/:6405 三处取 `*(param_2+0x80)`=+128 —— 我方 `sub==0x11 ? 128 : 32` 逐字对上；写支其余字段（Account a2+10、LastAddress a2+21、HWID a2+37 绑参长 0x4a、开关 a2+0x6f..0x79）亦与我方读法一致"},
+      "overall": "一致",
+      "note": "两支的 AccountIndex 请求内偏移不同（读 32 / 写 128）。本仓 2026-10-25 的订正与原版两 helper 的取址完全吻合，可避免写错账号。"
+    },
+    "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::BuildReadFrame@215": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 28B 锁表回帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:6123-6130", "diff": "栈基 -0x48 起逐格换算：local_48=0x38→[0]、local_47=0x1c→[1..4] 长度 28、local_43=0xf9→[5]、local_42=0xfd0010→[6]=0x10/[8]=0xFD、local_3c=req[12..15]→[12..15]、local_38 行标志→[16]、local_37..local_2d 十一开关→[17..27]；缺列时原版逐列默认 0xff，与我方 -1 落帧 0xFF 同形；无行支的原版栈垃圾我方按约定清 0（已接受口径）"},
+      "overall": "一致",
+      "note": "0xFD/0x10 的 28B 回帧装配。八个落点（信封、长度、sub/head、回显、行标志、11 开关）与原版栈布局逐格对齐。"
+    },
+    "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryPageAsync@310": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "S9.5/S12 的 0x18 族在 DSprotocol.cpp 的 ReqInGameShop* 分派支（:965-1005 区间），分页与行装配在同族商城代码内；本轮只坐实分派与同表族，未逐行对表，不据此判差", "evidence": "DataServer/DSprotocol.cpp:965"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同 S9.5（同族同名，行号整体后移）", "evidence": "DataServer/DataServer/DSprotocol.cpp:974"},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190"], "verdict": "一致", "diff": "S13 该支 header.set(0x18,0x03)：同表同过滤条件、分页公式 `((ItemCount++)/12)+1 == InventoryPage`、ExecQuery 失败 ⇒ result=1、遍历数与落帧数两计数 —— 与我方逐点同构；我方 SELECT 显式列名而非 `*`（载体差）", "evidence": "DataServer/DataServer/CashShop.cpp:210"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 商城职责在 GameServer（CashShop.cpp/PlayerCashShop.cpp），ServerLink 无 0x18/0x03 分页落库腿", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_headmap_full.json#0x18/0x03->sub_1400149C0", "diff": "回帧 1112B、行区 [56..] 12 行/页、[32] SQL 标志、[36..39] 页号回显、[40] InventoryType、[44..47] 已遍历行数、[48..51] 写入行数均按 D 轮一手取证；我方把请求内 AccountID 用 GBK 解出（原版 ASCII 解中文会失配）属更正确"},
+      "overall": "一致",
+      "note": "0x18/0x03 商城背包普通分页。S13 与原版在同表、同分页公式、同两计数上逐点对上；我方列名显式化不改变语义。"
+    },
+    "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryWhitelistPageAsync@370": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "S9.5/S12 的 0x18 族六支里没有带 MainItemCode 白名单的分页支", "evidence": "DataServer/DSprotocol.cpp:965"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:974"},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190"], "verdict": "旧季无对应", "diff": "S13 只有无白名单的 0x18/0x03 分页（近亲），0x18/0x10 这支按 MainItemCode 过滤的形态未见于旧季", "evidence": "DataServer/DataServer/CashShop.cpp:190"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_headmap_full.json#0x18/0x10->sub_140015EE0", "diff": "原版登记 SQL 即 `SELECT * FROM CashShopInventory WHERE AccountID AND InventoryType`，与我方查询同表同过滤；1160B 帧、行区 [104..]、[83] SQL 标志、[92..99] i64（高 32=落帧行/低 32=命中数）按 V 轮一手取证（FUN_140015EE0 :15992/:16160）还原，本轮未再复核该区间；白名单列表越界我方按 `96+4*(i+1)<=len` 夹住，比原版更稳"},
+      "overall": "一致",
+      "note": "0x18/0x10 白名单分页：按请求内 MainItemCode 集合过滤后再按 12 行/页切页，命中数与落帧数打包回帧。旧季无此支，由原版撑起。"
+    },
+    "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::BuildInventoryRowAsync@445": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同族商城行字段取自同列集；本轮未在 S9.5 侧逐格复核 88B 行布局（不据此判差）", "evidence": "DataServer/DSprotocol.cpp:965"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:974"},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190"], "verdict": "一致", "diff": "S13 逐列取 BaseItemCode/MainItemCode/PackageMainIndex/ProductBaseIndex/ProductMainIndex/CoinValue(GetAsFloat)/ProductType/GiftName/GiftText —— 与我方九列顺序完全一致；CoinValue 同为浮点读入后按 double 落槽", "evidence": "DataServer/DataServer/CashShop.cpp:222"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该装配", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_headmap_full.json#0x18/0x03->sub_1400149C0", "diff": "88B 定宽行、GiftName 10B@33、GiftText 槽@44；我方 GiftText 只搬 39B 留末位 NUL、GBK 原文落槽（原版 strncpy 亦搬原文），缺列哨兵按 -1/0xFF 与我方约定同形 ⇒ 载体与更稳的收口，属已接受口径"},
+      "overall": "一致",
+      "note": "商城行 88B 装配（0x03 与 0x10 共用）。九列取序与 S13 逐点对上，宽度与编码收口不比原版少信息。"
+    },
+    "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::WriteEcho85@487": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5/S12 无 0x18/0x85 这 120B 混合帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 CashShop.cpp 无对应回帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:16547", "diff": "纯载体：按原版 FUN_140016EC0 栈格把请求 [10..11]/[12..19]/[19..22]/[24..31]/[32..35]/[36]/[40..55]/[56..59]/[60..68]/[69..84] 搬到帧的 [10..11]/[12..22]/[24..31]/[64..67]/[68]/[72..87]/[88..91]/[92..100]/[101..116]（三币由调用方另写）。卡片 native_refs 未登记 0x18/0x85 helper（坑①：可能内联在主分发器），本条按既有 D 轮一手行号采信，本轮未复核整段"},
+      "overall": "一致",
+      "note": "0x18/0x85 的请求回显区搬运。跨偏移落点照原版栈格复原，越界逐段夹住；旧季无该帧，判据由原版给。"
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 17, "一致": 17, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

@@ -1,0 +1,1040 @@
+{
+ "S21U": {
+  "30 second checked": {
+   "count": 1,
+   "vas": [
+    "0x14002c848"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #4": {
+   "count": 1,
+   "vas": [
+    "0x14002d1ef"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #5": {
+   "count": 1,
+   "vas": [
+    "0x14002d1b8"
+   ],
+   "section": "        "
+  },
+  "room no used": {
+   "count": 1,
+   "vas": [
+    "0x14002d170"
+   ],
+   "section": "        "
+  },
+  "room out of range": {
+   "count": 6,
+   "vas": [
+    "0x14002d0ef",
+    "0x14002d324",
+    "0x14002e058",
+    "0x14002e119"
+   ],
+   "section": "        "
+  },
+  "Max Invitation req": {
+   "count": 1,
+   "vas": [
+    "0x14002d4a6"
+   ],
+   "section": "        "
+  },
+  "Max msg size": {
+   "count": 5,
+   "vas": [
+    "0x14002ce85",
+    "0x14002ceb5",
+    "0x14002e780",
+    "0x14002e7c0"
+   ],
+   "section": "        "
+  },
+  "[PacketNormalUnk][Head:%X]": {
+   "count": 1,
+   "vas": [
+    "0x14002cf60"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond] Max Packet Rechazed PacketCount[": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "[CSRoomChatMsg]": {
+   "count": 1,
+   "vas": [
+    "0x14002d160"
+   ],
+   "section": "        "
+  },
+  "[Name:%s][Room:%d][MSG:%s]": {
+   "count": 1,
+   "vas": [
+    "0x14002d288"
+   ],
+   "section": "        "
+  },
+  "[DCRoomInvitationReq]": {
+   "count": 4,
+   "vas": [
+    "0x14002d490",
+    "0x14002d540",
+    "0x14002d5d8",
+    "0x14002d658"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] Join Successfully": {
+   "count": 1,
+   "vas": [
+    "0x14002ded0"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] UserCount Overflow": {
+   "count": 1,
+   "vas": [
+    "0x14002de20"
+   ],
+   "section": "        "
+  },
+  "deleted correctly": {
+   "count": 1,
+   "vas": [
+    "0x14002e1a2"
+   ],
+   "section": "        "
+  },
+  "room Del User.": {
+   "count": 1,
+   "vas": [
+    "0x14002e0e0"
+   ],
+   "section": "        "
+  },
+  "ChatServerPortTCP": {
+   "count": 1,
+   "vas": [
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "ChatServerPort": {
+   "count": 2,
+   "vas": [
+    "0x14002c9d0",
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "MaxPacketPerSecond": {
+   "count": 1,
+   "vas": [
+    "0x14002ca48"
+   ],
+   "section": "        "
+  },
+  "ControlIPActive": {
+   "count": 1,
+   "vas": [
+    "0x14002ca88"
+   ],
+   "section": "        "
+  },
+  "MaxIpConnection": {
+   "count": 0,
+   "vas": []
+  },
+  "CustomerName": {
+   "count": 0,
+   "vas": []
+  },
+  "EuropeLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cb70"
+   ],
+   "section": "        "
+  },
+  "NewLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cbb0"
+   ],
+   "section": "        "
+  },
+  "MESSAGE_LOG": {
+   "count": 1,
+   "vas": [
+    "0x14002e2b8"
+   ],
+   "section": "        "
+  },
+  "BANNED_IP": {
+   "count": 1,
+   "vas": [
+    "0x14002e2c8"
+   ],
+   "section": "        "
+  },
+  "PACKET_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerInfo": {
+   "count": 10,
+   "vas": [
+    "0x14002c8f8",
+    "0x14002c930",
+    "0x14002c970",
+    "0x14002c9a8"
+   ],
+   "section": "        "
+  },
+  "DSProtocol.cpp": {
+   "count": 3,
+   "vas": [
+    "0x14002d525",
+    "0x14002d5c5",
+    "0x14002d645"
+   ],
+   "section": "        "
+  },
+  "[CSRoomJoinUser]": {
+   "count": 5,
+   "vas": [
+    "0x14002d018",
+    "0x14002d040",
+    "0x14002d090",
+    "0x14002d0d0"
+   ],
+   "section": "        "
+  },
+  "[AuthIndex:": {
+   "count": 6,
+   "vas": [
+    "0x14002d0b3",
+    "0x14002d1a9",
+    "0x14002d1e0",
+    "0x14002def6"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond]": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "LogoutUser": {
+   "count": 3,
+   "vas": [
+    "0x14002e03e",
+    "0x14002e07e",
+    "0x14002e0be"
+   ],
+   "section": "        "
+  },
+  "gRoomManager.JoinUser": {
+   "count": 1,
+   "vas": [
+    "0x14002d128"
+   ],
+   "section": "        "
+  }
+ },
+ "S20U": {
+  "30 second checked": {
+   "count": 1,
+   "vas": [
+    "0x14002c848"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #4": {
+   "count": 1,
+   "vas": [
+    "0x14002d1ef"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #5": {
+   "count": 1,
+   "vas": [
+    "0x14002d1b8"
+   ],
+   "section": "        "
+  },
+  "room no used": {
+   "count": 1,
+   "vas": [
+    "0x14002d170"
+   ],
+   "section": "        "
+  },
+  "room out of range": {
+   "count": 6,
+   "vas": [
+    "0x14002d0ef",
+    "0x14002d324",
+    "0x14002e058",
+    "0x14002e119"
+   ],
+   "section": "        "
+  },
+  "Max Invitation req": {
+   "count": 1,
+   "vas": [
+    "0x14002d4a6"
+   ],
+   "section": "        "
+  },
+  "Max msg size": {
+   "count": 5,
+   "vas": [
+    "0x14002ce85",
+    "0x14002ceb5",
+    "0x14002e780",
+    "0x14002e7c0"
+   ],
+   "section": "        "
+  },
+  "[PacketNormalUnk][Head:%X]": {
+   "count": 1,
+   "vas": [
+    "0x14002cf60"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond] Max Packet Rechazed PacketCount[": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "[CSRoomChatMsg]": {
+   "count": 1,
+   "vas": [
+    "0x14002d160"
+   ],
+   "section": "        "
+  },
+  "[Name:%s][Room:%d][MSG:%s]": {
+   "count": 1,
+   "vas": [
+    "0x14002d288"
+   ],
+   "section": "        "
+  },
+  "[DCRoomInvitationReq]": {
+   "count": 4,
+   "vas": [
+    "0x14002d490",
+    "0x14002d540",
+    "0x14002d5d8",
+    "0x14002d658"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] Join Successfully": {
+   "count": 1,
+   "vas": [
+    "0x14002ded0"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] UserCount Overflow": {
+   "count": 1,
+   "vas": [
+    "0x14002de20"
+   ],
+   "section": "        "
+  },
+  "deleted correctly": {
+   "count": 1,
+   "vas": [
+    "0x14002e1a2"
+   ],
+   "section": "        "
+  },
+  "room Del User.": {
+   "count": 1,
+   "vas": [
+    "0x14002e0e0"
+   ],
+   "section": "        "
+  },
+  "ChatServerPortTCP": {
+   "count": 1,
+   "vas": [
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "ChatServerPort": {
+   "count": 2,
+   "vas": [
+    "0x14002c9d0",
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "MaxPacketPerSecond": {
+   "count": 1,
+   "vas": [
+    "0x14002ca48"
+   ],
+   "section": "        "
+  },
+  "ControlIPActive": {
+   "count": 1,
+   "vas": [
+    "0x14002ca88"
+   ],
+   "section": "        "
+  },
+  "MaxIpConnection": {
+   "count": 0,
+   "vas": []
+  },
+  "CustomerName": {
+   "count": 0,
+   "vas": []
+  },
+  "EuropeLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cb70"
+   ],
+   "section": "        "
+  },
+  "NewLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cbb0"
+   ],
+   "section": "        "
+  },
+  "MESSAGE_LOG": {
+   "count": 1,
+   "vas": [
+    "0x14002e2b8"
+   ],
+   "section": "        "
+  },
+  "BANNED_IP": {
+   "count": 1,
+   "vas": [
+    "0x14002e2c8"
+   ],
+   "section": "        "
+  },
+  "PACKET_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerInfo": {
+   "count": 10,
+   "vas": [
+    "0x14002c8f8",
+    "0x14002c930",
+    "0x14002c970",
+    "0x14002c9a8"
+   ],
+   "section": "        "
+  },
+  "DSProtocol.cpp": {
+   "count": 3,
+   "vas": [
+    "0x14002d525",
+    "0x14002d5c5",
+    "0x14002d645"
+   ],
+   "section": "        "
+  },
+  "[CSRoomJoinUser]": {
+   "count": 5,
+   "vas": [
+    "0x14002d018",
+    "0x14002d040",
+    "0x14002d090",
+    "0x14002d0d0"
+   ],
+   "section": "        "
+  },
+  "[AuthIndex:": {
+   "count": 6,
+   "vas": [
+    "0x14002d0b3",
+    "0x14002d1a9",
+    "0x14002d1e0",
+    "0x14002def6"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond]": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "LogoutUser": {
+   "count": 3,
+   "vas": [
+    "0x14002e03e",
+    "0x14002e07e",
+    "0x14002e0be"
+   ],
+   "section": "        "
+  },
+  "gRoomManager.JoinUser": {
+   "count": 1,
+   "vas": [
+    "0x14002d128"
+   ],
+   "section": "        "
+  }
+ },
+ "S21A": {
+  "30 second checked": {
+   "count": 1,
+   "vas": [
+    "0x14002c848"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #4": {
+   "count": 1,
+   "vas": [
+    "0x14002d1ef"
+   ],
+   "section": "        "
+  },
+  "issue a ticket #5": {
+   "count": 1,
+   "vas": [
+    "0x14002d1b8"
+   ],
+   "section": "        "
+  },
+  "room no used": {
+   "count": 1,
+   "vas": [
+    "0x14002d170"
+   ],
+   "section": "        "
+  },
+  "room out of range": {
+   "count": 6,
+   "vas": [
+    "0x14002d0ef",
+    "0x14002d324",
+    "0x14002e058",
+    "0x14002e119"
+   ],
+   "section": "        "
+  },
+  "Max Invitation req": {
+   "count": 1,
+   "vas": [
+    "0x14002d4a6"
+   ],
+   "section": "        "
+  },
+  "Max msg size": {
+   "count": 5,
+   "vas": [
+    "0x14002ce85",
+    "0x14002ceb5",
+    "0x14002e780",
+    "0x14002e7c0"
+   ],
+   "section": "        "
+  },
+  "[PacketNormalUnk][Head:%X]": {
+   "count": 1,
+   "vas": [
+    "0x14002cf60"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond] Max Packet Rechazed PacketCount[": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "[CSRoomChatMsg]": {
+   "count": 1,
+   "vas": [
+    "0x14002d160"
+   ],
+   "section": "        "
+  },
+  "[Name:%s][Room:%d][MSG:%s]": {
+   "count": 1,
+   "vas": [
+    "0x14002d288"
+   ],
+   "section": "        "
+  },
+  "[DCRoomInvitationReq]": {
+   "count": 4,
+   "vas": [
+    "0x14002d490",
+    "0x14002d540",
+    "0x14002d5d8",
+    "0x14002d658"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] Join Successfully": {
+   "count": 1,
+   "vas": [
+    "0x14002ded0"
+   ],
+   "section": "        "
+  },
+  "[RoomInfo][AddUser] UserCount Overflow": {
+   "count": 1,
+   "vas": [
+    "0x14002de20"
+   ],
+   "section": "        "
+  },
+  "deleted correctly": {
+   "count": 1,
+   "vas": [
+    "0x14002e1a2"
+   ],
+   "section": "        "
+  },
+  "room Del User.": {
+   "count": 1,
+   "vas": [
+    "0x14002e0e0"
+   ],
+   "section": "        "
+  },
+  "ChatServerPortTCP": {
+   "count": 1,
+   "vas": [
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "ChatServerPort": {
+   "count": 2,
+   "vas": [
+    "0x14002c9d0",
+    "0x14002ca08"
+   ],
+   "section": "        "
+  },
+  "MaxPacketPerSecond": {
+   "count": 1,
+   "vas": [
+    "0x14002ca48"
+   ],
+   "section": "        "
+  },
+  "ControlIPActive": {
+   "count": 1,
+   "vas": [
+    "0x14002ca88"
+   ],
+   "section": "        "
+  },
+  "MaxIpConnection": {
+   "count": 0,
+   "vas": []
+  },
+  "CustomerName": {
+   "count": 0,
+   "vas": []
+  },
+  "EuropeLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cb70"
+   ],
+   "section": "        "
+  },
+  "NewLicenseServer": {
+   "count": 1,
+   "vas": [
+    "0x14002cbb0"
+   ],
+   "section": "        "
+  },
+  "MESSAGE_LOG": {
+   "count": 1,
+   "vas": [
+    "0x14002e2b8"
+   ],
+   "section": "        "
+  },
+  "BANNED_IP": {
+   "count": 1,
+   "vas": [
+    "0x14002e2c8"
+   ],
+   "section": "        "
+  },
+  "PACKET_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerInfo": {
+   "count": 10,
+   "vas": [
+    "0x14002c8f8",
+    "0x14002c930",
+    "0x14002c970",
+    "0x14002c9a8"
+   ],
+   "section": "        "
+  },
+  "DSProtocol.cpp": {
+   "count": 3,
+   "vas": [
+    "0x14002d525",
+    "0x14002d5c5",
+    "0x14002d645"
+   ],
+   "section": "        "
+  },
+  "[CSRoomJoinUser]": {
+   "count": 5,
+   "vas": [
+    "0x14002d018",
+    "0x14002d040",
+    "0x14002d090",
+    "0x14002d0d0"
+   ],
+   "section": "        "
+  },
+  "[AuthIndex:": {
+   "count": 6,
+   "vas": [
+    "0x14002d0b3",
+    "0x14002d1a9",
+    "0x14002d1e0",
+    "0x14002def6"
+   ],
+   "section": "        "
+  },
+  "[PacketPerSecond]": {
+   "count": 1,
+   "vas": [
+    "0x14002e720"
+   ],
+   "section": "        "
+  },
+  "LogoutUser": {
+   "count": 3,
+   "vas": [
+    "0x14002e03e",
+    "0x14002e07e",
+    "0x14002e0be"
+   ],
+   "section": "        "
+  },
+  "gRoomManager.JoinUser": {
+   "count": 1,
+   "vas": [
+    "0x14002d128"
+   ],
+   "section": "        "
+  }
+ },
+ "S21P": {
+  "30 second checked": {
+   "count": 0,
+   "vas": []
+  },
+  "issue a ticket #4": {
+   "count": 0,
+   "vas": []
+  },
+  "issue a ticket #5": {
+   "count": 0,
+   "vas": []
+  },
+  "room no used": {
+   "count": 0,
+   "vas": []
+  },
+  "room out of range": {
+   "count": 0,
+   "vas": []
+  },
+  "Max Invitation req": {
+   "count": 0,
+   "vas": []
+  },
+  "Max msg size": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketNormalUnk][Head:%X]": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketPerSecond] Max Packet Rechazed PacketCount[": {
+   "count": 0,
+   "vas": []
+  },
+  "[CSRoomChatMsg]": {
+   "count": 0,
+   "vas": []
+  },
+  "[Name:%s][Room:%d][MSG:%s]": {
+   "count": 0,
+   "vas": []
+  },
+  "[DCRoomInvitationReq]": {
+   "count": 0,
+   "vas": []
+  },
+  "[RoomInfo][AddUser] Join Successfully": {
+   "count": 0,
+   "vas": []
+  },
+  "[RoomInfo][AddUser] UserCount Overflow": {
+   "count": 0,
+   "vas": []
+  },
+  "deleted correctly": {
+   "count": 0,
+   "vas": []
+  },
+  "room Del User.": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerPortTCP": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerPort": {
+   "count": 0,
+   "vas": []
+  },
+  "MaxPacketPerSecond": {
+   "count": 0,
+   "vas": []
+  },
+  "ControlIPActive": {
+   "count": 0,
+   "vas": []
+  },
+  "MaxIpConnection": {
+   "count": 0,
+   "vas": []
+  },
+  "CustomerName": {
+   "count": 0,
+   "vas": []
+  },
+  "EuropeLicenseServer": {
+   "count": 0,
+   "vas": []
+  },
+  "NewLicenseServer": {
+   "count": 0,
+   "vas": []
+  },
+  "MESSAGE_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "BANNED_IP": {
+   "count": 0,
+   "vas": []
+  },
+  "PACKET_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerInfo": {
+   "count": 0,
+   "vas": []
+  },
+  "DSProtocol.cpp": {
+   "count": 0,
+   "vas": []
+  },
+  "[CSRoomJoinUser]": {
+   "count": 0,
+   "vas": []
+  },
+  "[AuthIndex:": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketPerSecond]": {
+   "count": 0,
+   "vas": []
+  },
+  "LogoutUser": {
+   "count": 0,
+   "vas": []
+  },
+  "gRoomManager.JoinUser": {
+   "count": 0,
+   "vas": []
+  }
+ },
+ "S20P": {
+  "30 second checked": {
+   "count": 0,
+   "vas": []
+  },
+  "issue a ticket #4": {
+   "count": 0,
+   "vas": []
+  },
+  "issue a ticket #5": {
+   "count": 0,
+   "vas": []
+  },
+  "room no used": {
+   "count": 0,
+   "vas": []
+  },
+  "room out of range": {
+   "count": 0,
+   "vas": []
+  },
+  "Max Invitation req": {
+   "count": 0,
+   "vas": []
+  },
+  "Max msg size": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketNormalUnk][Head:%X]": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketPerSecond] Max Packet Rechazed PacketCount[": {
+   "count": 0,
+   "vas": []
+  },
+  "[CSRoomChatMsg]": {
+   "count": 0,
+   "vas": []
+  },
+  "[Name:%s][Room:%d][MSG:%s]": {
+   "count": 0,
+   "vas": []
+  },
+  "[DCRoomInvitationReq]": {
+   "count": 0,
+   "vas": []
+  },
+  "[RoomInfo][AddUser] Join Successfully": {
+   "count": 0,
+   "vas": []
+  },
+  "[RoomInfo][AddUser] UserCount Overflow": {
+   "count": 0,
+   "vas": []
+  },
+  "deleted correctly": {
+   "count": 0,
+   "vas": []
+  },
+  "room Del User.": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerPortTCP": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerPort": {
+   "count": 0,
+   "vas": []
+  },
+  "MaxPacketPerSecond": {
+   "count": 0,
+   "vas": []
+  },
+  "ControlIPActive": {
+   "count": 0,
+   "vas": []
+  },
+  "MaxIpConnection": {
+   "count": 0,
+   "vas": []
+  },
+  "CustomerName": {
+   "count": 0,
+   "vas": []
+  },
+  "EuropeLicenseServer": {
+   "count": 0,
+   "vas": []
+  },
+  "NewLicenseServer": {
+   "count": 0,
+   "vas": []
+  },
+  "MESSAGE_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "BANNED_IP": {
+   "count": 0,
+   "vas": []
+  },
+  "PACKET_LOG": {
+   "count": 0,
+   "vas": []
+  },
+  "ChatServerInfo": {
+   "count": 0,
+   "vas": []
+  },
+  "DSProtocol.cpp": {
+   "count": 0,
+   "vas": []
+  },
+  "[CSRoomJoinUser]": {
+   "count": 0,
+   "vas": []
+  },
+  "[AuthIndex:": {
+   "count": 0,
+   "vas": []
+  },
+  "[PacketPerSecond]": {
+   "count": 0,
+   "vas": []
+  },
+  "LogoutUser": {
+   "count": 0,
+   "vas": []
+  },
+  "gRoomManager.JoinUser": {
+   "count": 0,
+   "vas": []
+  }
+ }
+}

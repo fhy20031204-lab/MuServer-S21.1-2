@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 公开仓不含 MUDevs 发行包数据（Data/ 不随仓库分发）。
+       把发行包的 Data/ 放到本项目同级目录即自动进入构建；缺数据时相关 None 项跳过，编译照常通过。 -->
+  <PropertyGroup>
+    <HasVendorData Condition="'$(HasVendorData)' == '' AND Exists('..\..\S21-GameServer\Data')">true</HasVendorData>
+    <HasVendorData Condition="'$(HasVendorData)' == ''">false</HasVendorData>
+  </PropertyGroup>
+
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EXDataServer.Rewrite</AssemblyName>
+    <RootNamespace>MuServer.EXDataServer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Protocol\src\MuServer.Protocol.csproj" />
+  </ItemGroup>
+
+  <!-- Keep the cross-server test contract available when a checkout lacks the
+       historical untracked AssemblyInfo.CrossServer.cs companion. -->
+  <ItemGroup Condition="!Exists('AssemblyInfo.CrossServer.cs')">
+    <InternalsVisibleTo Include="MuServer.CrossServer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\S21-GameServer\Data\Item\Item.xml" Link="Item\item.xml" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Update="EXDataServer.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "gate-minus1",
+    "iniGate": -1,
+    "iniPort": 0,
+    "exitCode": 0,
+    "state": "stopped",
+    "effectiveControlIpActive": true,
+    "error": null
+  },
+  {
+    "name": "gate-zero",
+    "iniGate": 0,
+    "iniPort": 0,
+    "exitCode": 0,
+    "state": "stopped",
+    "effectiveControlIpActive": false,
+    "error": null
+  },
+  {
+    "name": "gate-one",
+    "iniGate": 1,
+    "iniPort": 0,
+    "exitCode": 0,
+    "state": "stopped",
+    "effectiveControlIpActive": true,
+    "error": null
+  },
+  {
+    "name": "gate-two",
+    "iniGate": 2,
+    "iniPort": 0,
+    "exitCode": 0,
+    "state": "stopped",
+    "effectiveControlIpActive": true,
+    "error": null
+  },
+  {
+    "name": "ini-port70000",
+    "iniGate": 1,
+    "iniPort": 70000,
+    "exitCode": 1,
+    "state": "exited",
+    "effectiveControlIpActive": null,
+    "error": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values. (Parameter 'port')"
+  },
+  {
+    "name": "cli-port-invalid",
+    "iniGate": 1,
+    "iniPort": 0,
+    "exitCode": 0,
+    "state": "stopped",
+    "effectiveControlIpActive": true,
+    "error": null
+  }
+]

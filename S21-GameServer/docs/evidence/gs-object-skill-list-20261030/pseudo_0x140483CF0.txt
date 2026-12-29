@@ -1,0 +1,110 @@
+============================================================================
+### 0x140483cf0   (shard: shard_017.json)   ���� 3723
+============================================================================
+void __fastcall sub_140483CF0(__int64 a1, __int64 a2, unsigned int n65000, int a4)
+{
+  __int64 p_n0x658F; // rbx
+  __int16 v7; // di
+  __int64 v8; // rax
+  __int64 v9; // r11
+  __int64 v10; // rsi
+  int v11; // ebp
+  int v12; // r15d
+  __int64 v13; // rcx
+  __int16 n2036; // ax
+  __int64 n517; // rdi
+  __int64 n10; // rbp
+  __int64 n395; // r8
+  __int64 n11263; // rcx
+  __int64 n11263_1; // rcx
+  unsigned int n0x6590; // r9d
+
+  if ( n65000 <= 0x658F )
+  {
+    p_n0x658F = (__int64)*(&qword_14A0FAE30 + (int)n65000 + 1);
+    if ( *(_DWORD *)(p_n0x658F + 24) == 3 )
+    {
+      v7 = *(_WORD *)(p_n0x658F + 128);
+      if ( v7 != 1 || *(char *)(p_n0x658F + 30) <= 0 && !*(_BYTE *)(p_n0x658F + 3432) )
+      {
+        if ( *(_BYTE *)(p_n0x658F + 130) )
+        {
+          if ( !*(_BYTE *)(p_n0x658F + 560) && !*(_BYTE *)(p_n0x658F + 4660) )
+          {
+            v8 = sub_140464860(a1, p_n0x658F, *(unsigned __int8 *)(a2 + 6) | (*(unsigned __int8 *)(a2 + 4) << 8));
+            v10 = v8;
+            if ( v8 )
+            {
+              v11 = *(unsigned __int8 *)(v9 + 3);
+              v12 = *(unsigned __int8 *)(v9 + 5);
+              *(_WORD *)(p_n0x658F + 1074) = *(_WORD *)(v8 + 10);
+              if ( v7 != 1
+                || (v13 = *(_QWORD *)(p_n0x658F + 3768)) != 0
+                && sub_1402BC810(v13)
+                && sub_1402BBC70(
+                     *(_QWORD *)(p_n0x658F + 3768),
+                     p_n0x658F,
+                     *(_WORD *)(v10 + 10),
+                     *(_WORD *)(v10 + 12),
+                     4u,
+                     a4) )
+              {
+                *(_WORD *)(p_n0x658F + 1020) = *(_WORD *)(v10 + 12);
+                *(_WORD *)(p_n0x658F + 1028) = 0;
+                n2036 = *(_WORD *)(v10 + 10);
+                if ( n2036 == 263 )
+                {
+                  sub_140484F00(
+                    263,
+                    p_n0x658F,
+                    *(unsigned __int16 *)(v10 + 12),
+                    *(unsigned __int16 *)(p_n0x658F + 1030),
+                    1);
+                  if ( *(_BYTE *)(p_n0x658F + 1032) != 1 )
+                  {
+                    n517 = 517;
+                    *(_DWORD *)(p_n0x658F + 1016) = 0;
+                    n10 = 10;
+                    do
+                    {
+                      n395 = *(unsigned __int16 *)(p_n0x658F + 2 * n517);
+                      if ( (unsigned int)n395 < 0x6590 )
+                      {
+                        n11263 = (__int64)*(&qword_14A0FAE30 + n395 + 1);
+                        if ( *(_DWORD *)(n11263 + 24) == 3
+                          && (*(_WORD *)(n11263 + 128) != 1 || *(char *)(n11263 + 30) <= 0 && !*(_BYTE *)(n11263 + 3432)) )
+                        {
+                          sub_1404653D0(n11263, n65000, n395, v10);
+                          sub_1404653D0(n11263_1, n65000, *(unsigned __int16 *)(p_n0x658F + 2 * n517), v10);
+                          *(_WORD *)(p_n0x658F + 2 * n517) = -1;
+                        }
+                      }
+                      ++n517;
+                      --n10;
+                    }
+                    while ( n10 );
+                  }
+                }
+                else
+                {
+                  if ( n2036 == 2036 )
+                  {
+                    n0x6590 = *(unsigned __int16 *)(p_n0x658F + 1030);
+                  }
+                  else
+                  {
+                    n0x6590 = v12 | (v11 << 8);
+                    if ( n0x6590 >= 0x6590 )
+                      return;
+                  }
+                  sub_140484F00(2036, p_n0x658F, *(unsigned __int16 *)(v10 + 12), n0x6590, 1);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

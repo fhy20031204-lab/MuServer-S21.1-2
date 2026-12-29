@@ -1,0 +1,210 @@
+evidence_file	line	head	sub	delivery	staticity	expression	sink
+S21-DataServer/src/DataServerHost.cs	55	0xE0	0x00	broadcast	static	head=0xE0;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	84			broadcast	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	124			broadcast/tagged	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	151			targeted by ServerCode	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	169			targeted by ServerCode	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	190			targeted by slot	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	218			group multicast	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendFrameAsDevsAsync
+S21-DataServer/src/DataServerHost.cs	780			targeted by ServerCode	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendToServerCodeAsync
+S21-DataServer/src/DataServerHost.cs	783			targeted by slot	transport/forwarded	head=head;sub=sub; direction=outbound; opcode arguments forwarded from classified callers	SendToSlotAsync
+S21-DataServer/src/DataServerHost.cs	1200	0x90	0x02	broadcast	static	head=0x90;sub=0x02	BroadcastDevsFrameAsync
+S21-DataServer/src/Handlers/CAbilityEnhancementCoreHandler.cs	121	0x75	0x11	unicast	static	head=0x75;sub=0x11	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CAccountLockoutHandler.cs	114	0xFD	0x10|0x11	unicast	classified/registered-candidates	head=0xFD;sub=_sub; outbound candidate sets=0xFD/0x10|0x11; _sub<-CAccountLockoutHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CAccountLockoutHandler.cs	128	0xFD	0x10|0x11	unicast	classified/registered-candidates	head=0xFD;sub=_sub; outbound candidate sets=0xFD/0x10|0x11; _sub<-CAccountLockoutHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CAMSDataHandler.cs	67	0xF8	0x00	unicast	resolved/constant	head=Head;sub=0x00; outbound candidate sets=0xF8/0x00; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CAnniversaryFamilyHandler.cs	120	0x10	0x50|0x55	unicast	classified/registered-candidates	head=0x10;sub=_sub; outbound candidate sets=0x10/0x50|0x55; _sub<-CAnniversaryFamilyHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	186	0xF8	0x2B	unicast	static	head=0xF8;sub=0x2B	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	251	0xF8	0x31	unicast	static	head=0xF8;sub=0x31	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	316	0xF8	0x33	unicast	static	head=0xF8;sub=0x33	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	378	0xF8	0x35	unicast	static	head=0xF8;sub=0x35	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	458	0xF8	0x3A	delegated send	static	head=0xF8;sub=0x3A; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	527	0xF8	0x3C	unicast	static	head=0xF8;sub=0x3C	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	654	0xF8	0x42	delegated send	static	head=0xF8;sub=0x42; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	756	0xF8	0x44	delegated send	static	head=0xF8;sub=0x44; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	817	0xF8	0x46	unicast	static	head=0xF8;sub=0x46	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	856	0xF8	0x48	delegated send	static	head=0xF8;sub=0x48; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	893	0xF8	0x4C	delegated send	static	head=0xF8;sub=0x4C; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	955	0xF8	0x4E	unicast	static	head=0xF8;sub=0x4E	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1016	0xF8	0x50	unicast	static	head=0xF8;sub=0x50	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1027	0xF8	0x50	unicast	static	head=0xF8;sub=0x50	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1124	0xF8	0x52	unicast	static	head=0xF8;sub=0x52	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1131	0xF8	0x52	unicast	static	head=0xF8;sub=0x52	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1243	0xF8	0x2B	unicast	static	head=0xF8;sub=0x2B	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1335	0xF8	0xFC	unicast	static	head=0xF8;sub=0xFC	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1345	0xF8	0xFC	unicast	static	head=0xF8;sub=0xFC	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs	1405	0xF8	0xE5	unicast	static	head=0xF8;sub=0xE5	SendFrameAsync
+S21-DataServer/src/Handlers/CArcaBattleHandler.cs	72	0xF8	0x40	delegated send	static	head=0xF8;sub=0x40; direction=outbound	delegate
+S21-DataServer/src/Handlers/CArcaBattleHandler.cs	76	0xF8	0x40	unicast	static	head=0xF8;sub=0x40	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CArtifactSystemHandler.cs	74	0x75	0x00	unicast	static	head=0x75;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattleCoreE7Handler.cs	219	0xE7	0x04	unicast	static	head=0xE7;sub=0x04	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattleCoreE7Handler.cs	263	0xE7	0x05	unicast	static	head=0xE7;sub=0x05	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattleCoreE7Handler.cs	360	0xE7	0x06	unicast	static	head=0xE7;sub=0x06	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattleCoreE7Handler.cs	411	0xE7	0x07	unicast	static	head=0xE7;sub=0x07	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattleCoreHandler.cs	166	0xE7	0x00|0x01	unicast	classified/registered-candidates	head=0xE7;sub=_sub; outbound candidate sets=0xE7/0x00|0x01; _sub<-CBattleCoreHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBattlePassHandler.cs	201	0x90	0x00	unicast	static	head=0x90;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBlockChatHandler.cs	125	0xE9	0x00	unicast	static	head=0xE9;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBTierMiscHandlers.cs	67	0x0F	0x02	unicast	static	head=0x0F;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CBTierMiscHandlers.cs	119	0xFD	0x31	unicast	static	head=0xFD;sub=0x31	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	125	0x18	0x00	unicast	resolved/constant	head=0x18;sub=_sub; outbound candidate sets=0x18/0x00; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	197	0x18	0x01	unicast	resolved/constant	head=0x18;sub=_sub; outbound candidate sets=0x18/0x01; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	237	0x18	0x06|0x08	unicast	classified/registered-candidates	head=0x18;sub=_sub; outbound candidate sets=0x18/0x06|0x08; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	284	0x18	0x85	unicast	resolved/constant	head=0x18;sub=_sub; outbound candidate sets=0x18/0x85; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	359	0x18	0x03	unicast	static	head=0x18;sub=0x03	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShop18Handler.cs	434	0x18	0x10	unicast	static	head=0x18;sub=0x10	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShopInventoryHandler.cs	94	0x18	0x04	unicast	static	head=0x18;sub=0x04	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCashShopPeriodicHandler.cs	85	0x18	0x05	unicast	static	head=0x18;sub=0x05	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCastleNpcHandler.cs	96	0x84|0x89	0x00	unicast	classified/registered-candidates	head=_head;sub=0x00; outbound candidate sets=0x84|0x89/0x00; _head<-CCastleNpcHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CChaosCastleFinalHandler.cs	107	0xE4	0x00	unicast	static	head=0xE4;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CChaosCastleFinalHandler.cs	173	0xE4	0x02	unicast	static	head=0xE4;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterAccountQueryHandler.cs	144	0x18	0x02	unicast	static	head=0x18;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterCreateHandler.cs	216	0x02	0x00	unicast	static	head=0x02;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterDeleteHandler.cs	130	0x03	0x00	unicast	static	head=0x03;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterListHandler.cs	228	0x01	0x00	unicast	static	head=0x01;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterListV2Handler.cs	160	0x4B	0x00	unicast	static	head=0x4B;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterSelectHandler.cs	136	0x04	0x00	unicast	static	head=0x04;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterSelectHandler.cs	197	0x04	0x00	unicast	static	head=0x04;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCharacterSelectHandler.cs	276	0xFD	0x08|0x09	unicast	classified/registered-candidates	head=0xFD;sub=sub; outbound candidate sets=0xFD/0x08|0x09; sub = parameter 2 of SendBanFrame; call-site literals	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CCustomRewardHandler.cs	58	0xFD	0x55	unicast	static	head=0xFD;sub=0x55	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDeathPenaltyEXPRecoveryHandler.cs	81	0xF1	0x00	unicast	static	head=0xF1;sub=0x00	SendFrameAsync
+S21-DataServer/src/Handlers/CDeathRecordsHandler.cs	216	0xFD	0x17	unicast	static	head=0xFD;sub=0x17	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	58	0xFD	0x20	delegated send	static	head=0xFD;sub=0x20; direction=outbound	delegate
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	105	0xFD	0x21	delegated send	static	head=0xFD;sub=0x21; direction=outbound	delegate
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	158	0x17	0x34	unicast	static	head=0x17;sub=0x34	SendFrameAsync
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	236	0x0A	0x00	unicast	static	head=0x0A;sub=0x00	SendFrameAsync
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	313	0x73	0x00	delegated send	static	head=0x73;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	318	0x73	0x00	delegated send	static	head=0x73;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/Handlers/CDeepDiveHandlers.cs	327	0x72	0x00	unicast	static	head=0x72;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs	61	0xFC	0x03	unicast	resolved/constant	head=0xFC;sub=resp[6]; outbound candidate sets=0xFC/0x03; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs	75	0xFC	0x05	unicast	static	head=0xFC;sub=0x05	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs	166	0xFC	0x05	unicast	static	head=0xFC;sub=0x05	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDngPvPPointHandler.cs	90	0xFD	0x07	unicast	static	head=0xFD;sub=0x07	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CDSFGapHandlers.cs	76	0xFC	0x00	unicast	static	head=0xFC;sub=0x00	SendFrameAsync
+S21-DataServer/src/Handlers/CDSFGapHandlers.cs	190	0xFC	0x07	unicast	static	head=0xFC;sub=0x07	SendFrameAsync
+S21-DataServer/src/Handlers/CEnhanceSkillTreeHandler.cs	101	0x0D	0x31	unicast	static	head=0x0D;sub=0x31	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventChipsHandler.cs	137	0xEE	0x01	unicast	static	head=0xEE;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventChipsHandler.cs	181	0xEE	0x02	unicast	static	head=0xEE;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventChipsHandler.cs	225	0xEE	0x06	unicast	static	head=0xEE;sub=0x06	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs	135	0xEC	0x00	unicast	static	head=0xEC;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventInventoryHandler.cs	89	0xE7	0x02	unicast	static	head=0xE7;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CEventSantaClausHandler.cs	187	0x0E	0x01	unicast	static	head=0x0E;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers.cs	222	0x0F	0x00|0x01|0x10	unicast	classified/registered-candidates	head=0x0F;sub=_sub; outbound candidate sets=0x0F/0x00|0x01|0x10; _sub<-CResetInfoHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers.cs	314	0x0F	0x04	unicast	static	head=0x0F;sub=0x04	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers2.cs	124	0x0F	0x03	unicast	static	head=0x0F;sub=0x03	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers2.cs	270	0xFD	0x33	unicast	static	head=0xFD;sub=0x33	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers2.cs	371	0x0F	0x11	unicast	static	head=0x0F;sub=0x11	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFamily0FHandlers2.cs	464	0x0F	0x12	unicast	static	head=0x0F;sub=0x12	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs	42	0xF0	0x30	delegated send	static	head=0xF0;sub=0x30; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs	87	0xF0	0x31	delegated send	static	head=0xF0;sub=0x31; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs	132	0xF0	0x32	delegated send	static	head=0xF0;sub=0x32; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFinalGapHandlers.cs	45	0x1E	0x00	delegated send	static	head=0x1E;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFinalGapHandlers.cs	77	0x20	0x00	delegated send	static	head=0x20;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFinalGapHandlers.cs	123	0x21	0x00	delegated send	static	head=0x21;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/Handlers/CFinalGapHandlers.cs	209	0x86	0x00	unicast	static	head=0x86;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGap26Handlers.cs	78	0x18	0x07	unicast	static	head=0x18;sub=0x07	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGap26Handlers.cs	237	0x17	0x33	delegated send	static	head=0x17;sub=0x33; direction=outbound	delegate
+S21-DataServer/src/Handlers/CGap26Handlers.cs	243	0x17	0x33	unicast	static	head=0x17;sub=0x33	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensRankHandler.cs	111	0x11	0x02	unicast	static	head=0x11;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	253	0x11	0x00	unicast	static	head=0x11;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	368	0x11	0x70	delegated send	static	head=0x11;sub=0x70; direction=outbound	delegate
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	374	0x11	0x03	unicast	static	head=0x11;sub=0x03	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	449	0x11	0x04	unicast	static	head=0x11;sub=0x04	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	519	0x11	0x01	unicast	static	head=0x11;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGensSubHandlers.cs	524	0x11	0x70	delegated send	static	head=0x11;sub=0x70; direction=outbound	delegate
+S21-DataServer/src/Handlers/CGremoryCaseAddItemHandler.cs	123	0xE5	0x03	unicast	static	head=0xE5;sub=0x03	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs	102	0xE5	0x00	unicast	static	head=0xE5;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	209	0xE0	0x00	delegated send	static	full-frame delegate; head=0xE0;sub=0x00; evidence=GuildFrames frame contract	delegate
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	216	0xE0	0x00	unicast	static	head=0xE0;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	294	0xE0	0x00	delegated send	static	full-frame delegate; head=0xE0;sub=0x00; evidence=GuildFrames.BuildBroadcast31	delegate
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	368	0xE0	0x00	unicast	static	head=0xE0;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	443	0xE0	0x00	delegated send	static	full-frame delegate; head=0xE0;sub=0x00; evidence=GuildFrames.BuildCreateFrame	delegate
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	446	0xE0	0x00	delegated send	static	full-frame delegate; head=0xE0;sub=0x00; evidence=GuildFrames.BuildCreateFrame	delegate
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	1113	0xE0	0x00	unicast	static	head=0xE0;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CGuildE0Handler.cs	1474	0xE0	0x01	unicast	static	head=0xE0;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CharacterHandler.cs	112	0x0E	0x00	unicast	static	head=0x0E;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CHeartbeatHandler.cs	104	0xF8	0x3A	unicast	static	head=0xF8;sub=0x3A	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CHeartbeatHandler.cs	129	0xF8	0xF0	delegated send	static	head=0xF8;sub=0xF0; direction=outbound	delegate
+S21-DataServer/src/Handlers/CHeartbeatHandler.cs	148	0xF8	0xF0	unicast	static	head=0xF8;sub=0xF0	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CHelperHandler.cs	112	0xFD	0x26	unicast	static	head=0xFD;sub=0x26	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs	97	0xBC	0x10	unicast	static	head=0xBC;sub=0x10	SendFrameAsync
+S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs	239	0xBC	0x14	unicast	static	head=0xBC;sub=0x14	SendFrameAsync
+S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs	323	0xE7	0x08	unicast	static	head=0xE7;sub=0x08	SendFrameAsync
+S21-DataServer/src/Handlers/CItemCompensationLevelHandler.cs	109	0xFD	0x57	unicast	resolved/constant	head=0xFD;sub=_sub; outbound candidate sets=0xFD/0x57; _sub<-CItemCompensationLevelHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CItemSerialHandler.cs	191	0x07	0x00	unicast	static	head=0x07;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CITLHandlers.cs	263	0x7D	0x01	unicast	static	head=0x7D;sub=0x01	SendFrameAsync
+S21-DataServer/src/Handlers/CITLHandlers.cs	327	0x7D	0x02	unicast	static	head=0x7D;sub=0x02	SendFrameAsync
+S21-DataServer/src/Handlers/CITLHandlers.cs	428	0x7D	0x09	unicast	static	head=0x7D;sub=0x09	SendFrameAsync
+S21-DataServer/src/Handlers/CITLHandlers.cs	540	0x7D	0x04	unicast	static	head=0x7D;sub=0x04	SendFrameAsync
+S21-DataServer/src/Handlers/CITLHandlers.cs	595	0x7D	0x05	unicast	static	head=0x7D;sub=0x05	SendFrameAsync
+S21-DataServer/src/Handlers/CLabyrinthHandler.cs	122	0x77	0x00	unicast	static	head=0x77;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLabyrinthHandler.cs	271	0x77	0x08	unicast	static	head=0x77;sub=0x08	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	116	0x17	0x00	unicast	static	head=0x17;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	173	0x24	0x00	unicast	static	head=0x24;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	225	0x26	0x00	unicast	static	head=0x26;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	352	0x27	0x00	unicast	static	head=0x27;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	427	0x6F	0x00	unicast	static	head=0x6F;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	506	0xE5	0x02	unicast	static	head=0xE5;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	593	0xF0	0x00	unicast	static	head=0xF0;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	667	0xF1	0x00	unicast	static	head=0xF1;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	750	0x12	0x20	unicast	static	head=0x12;sub=0x20	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	814	0xE0	0x00	delegated send	static	full-frame delegate; head=0xE0;sub=0x00; evidence=31-byte frame [8..9] via BroadcastFrameAsync	delegate
+S21-DataServer/src/Handlers/CLoginChainHandlers.cs	980	0xBC	0x12	unicast	static	head=0xBC;sub=0x12	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLuckyCoinHandler.cs	137	0x1A	0x00|0x01|0x02	unicast	classified/registered-candidates	head=0x1A;sub=_sub; outbound candidate sets=0x1A/0x00|0x01|0x02; _sub<-CLuckyCoinHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CLuckyItemHandler.cs	128	0x22	0x00	unicast	static	head=0x22;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMasterSkillTreeD0Handler.cs	104	0x0D	0x00	unicast	static	head=0x0D;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMonsterSoulConverterHandler.cs	145	0xF2	0x01	unicast	static	head=0xF2;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMonsterSoulConverterHandler.cs	274	0xF2	0x05	unicast	static	head=0xF2;sub=0x05	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMuAdsHandler.cs	113	0xFD	0x01	unicast	static	head=0xFD;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMuHelperPlusHandler.cs	78	0x17	0x31	unicast	resolved/constant	head=0x17;sub=_sub; outbound candidate sets=0x17/0x31; _sub<-CMuHelperPlusHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMultiPostListHandler.cs	95	0xFD	0x22	unicast	resolved/constant	head=0xFD;sub=_sub; outbound candidate sets=0xFD/0x22; _sub<-CMultiPostListHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMUQuestHandler.cs	87	0x10	0x40	unicast	static	head=0x10;sub=0x40	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMuRummyMngHandler.cs	140	0x12	0x00	unicast	resolved/constant	head=0x12;sub=_sub; outbound candidate sets=0x12/0x00; _sub<-CMuRummyMngHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CMuunSystemHandler.cs	64	0x27	0x01	unicast	static	head=0x27;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/COptionDataHandler.cs	97	0x08	0x00	unicast	static	head=0x08;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPentagramSystemHandler.cs	197	0x23	0x00	unicast	static	head=0x23;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPeriodBuffSelectHandler.cs	118	0xE8	0x03	unicast	static	head=0xE8;sub=0x03	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPersonalShopHandler.cs	173	0x7C	0x00	unicast	static	head=0x7C;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPersonalShopHandler.cs	345	0x7C	0x02	unicast	static	head=0x7C;sub=0x02	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPetItemHandler.cs	97	0x09	0x00	unicast	static	head=0x09;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPkLimitHandler.cs	78	0xFD	0x30	unicast	static	head=0xFD;sub=0x30	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs	95	0x10	0x54	unicast	static	head=0x10;sub=0x54	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs	120	0x10	0x52	unicast	resolved/constant	head=0x10;sub=_sub; outbound candidate sets=0x10/0x52; _sub<-CPlayTimeEventHandler constructor arg 0; production new sites	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	375	0x28	0x00|0x01	unicast	classified/registered-candidates	head=0x28;sub=sub; outbound candidate sets=0x28/0x00|0x01; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	426	0x28	0x02	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x02; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	484	0x28	0x03	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x03; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	549	0x28	0x04	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x04; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	566	0x28	0x0A	delegated send	static	head=0x28;sub=0x0A; direction=outbound	delegate
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	585	0x28	0x05	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x05; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	627	0x28	0x06	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x06; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	654	0x28	0x09	delegated send	static	head=0x28;sub=0x09; direction=outbound	delegate
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	689	0x28	0x07	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x07; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQueryManagerHandler.cs	713	0x28	0x08	unicast	resolved/constant	head=0x28;sub=sub; outbound candidate sets=0x28/0x08; switch case -> helper argument	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQuestExpHandler.cs	98	0xF6	0x00	unicast	static	head=0xF6;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQuestGuideHandler.cs	73	0x10	0x80	unicast	static	head=0x10;sub=0x80	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQuestHandler.cs	102	0x0C	0x00	unicast	static	head=0x0C;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQuestWindowsHandler.cs	130	0xFD	0x59	unicast	static	head=0xFD;sub=0x59	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CQuestWorldHandlers.cs	101	0x10	0x00	unicast	static	head=0x10;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CRenameHandler.cs	145	0x0B	0x00	unicast	static	head=0x0B;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CRestoreItemBatchHandler.cs	150	0xFD	0x29	unicast	static	head=0xFD;sub=0x29	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CRestoreItemCheckHandler.cs	102	0xFD	0x28	unicast	static	head=0xFD;sub=0x28	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs	137	0xFE	0x01	unicast	static	head=0xFE;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CSiege80Handlers.cs	657	0x80	0x0F	delegated send	static	head=0x80;sub=0x0F; direction=outbound	delegate
+S21-DataServer/src/Handlers/CSiege80Handlers2.cs	545	0x80	0x17	delegated send	static	head=0x80;sub=0x17; direction=outbound	delegate
+S21-DataServer/src/Handlers/CSiege80Handlers2.cs	625	0x80	0x1C	delegated send	static	head=0x80;sub=0x1C; direction=outbound	delegate
+S21-DataServer/src/Handlers/CSiege81Handler.cs	215	0x81	0x00	unicast	resolved/constant	head=Head;sub=0x00; outbound candidate sets=0x81/0x00; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CSiegeInfoHandlers.cs	104	0x82|0x83|0x85|0x88	0x00	unicast	classified/registered-candidates	head=Head;sub=0x00; outbound candidate sets=0x82|0x83|0x85|0x88/0x00; registered concrete property overrides	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs	69	0x87	0x00	unicast	static	head=0x87;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs	160	0x1F	0x00	unicast	static	head=0x1F;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs	249	0x80	0x00|0x01|0x03|0x04|0x05|0x06|0x07|0x08|0x09|0x0A|0x0B|0x0C|0x0D|0x0E|0x10|0x11|0x12|0x16|0x18|0x19|0x1A|0x1B	unicast	classified/registered-candidates	head=0x80;sub=SubCode; outbound candidate sets=0x80/0x00|0x01|0x03|0x04|0x05|0x06|0x07|0x08|0x09|0x0A|0x0B|0x0C|0x0D|0x0E|0x10|0x11|0x12|0x16|0x18|0x19|0x1A|0x1B; registered concrete property overrides	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CWebBankHandler.cs	74	0xFD	0x05	unicast	resolved/constant	head=0xFD;sub=_sub; outbound candidate sets=0xFD/0x05; 	SendFrameAsync
+S21-DataServer/src/Handlers/CWingCoreHandler.cs	121	0x75	0x05	unicast	resolved/constant	head=0x75;sub=_sub; outbound candidate sets=0x75/0x05; 	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CWingExchangeHandler.cs	104	0x90	0x20	unicast	static	head=0x90;sub=0x20	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/CWossPvPHandler.cs	92	0xFD	0x51	unicast	static	head=0xFD;sub=0x51	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs	250	0x77	0x10	unicast	static	head=0x77;sub=0x10	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/RegistrationHandler.cs	89	0x00	0x00	unicast	static	head=0x00;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/WarehouseHandler.cs	179	0x05	0x01	unicast	static	head=0x05;sub=0x01	SendFrameAsDevsAsync
+S21-DataServer/src/Handlers/WarehouseHandler.cs	252	0x05	0x00	unicast	static	head=0x05;sub=0x00	SendFrameAsDevsAsync
+S21-DataServer/src/WeeklyRollLoops.cs	334	0xF2	0x00	delegated send	static	head=0xF2;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/WeeklyRollLoops.cs	513	0xF3	0x00	delegated send	static	head=0xF3;sub=0x00; direction=outbound	delegate
+S21-DataServer/src/WeeklyRollLoops.cs	550	0xEC	0x01	delegated send	static	head=0xEC;sub=0x01; direction=outbound	delegate
+S21-DataServer/src/WeeklyRollLoops.cs	623	0x77	0x09	delegated send	static	head=0x77;sub=0x09; direction=outbound	delegate

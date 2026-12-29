@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>MuServer.CrossServer.Tests</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../S21-GameServer/src/MuServer.GameServer.csproj" />
+    <ProjectReference Include="../../S21-DataServer/src/MuServer.DataServer.csproj" />
+    <ProjectReference Include="../../S21-EXDataServer/src/MuServer.EXDataServer.csproj" />
+    <ProjectReference Include="../../S21-ConnectServer/src/MuServer.ConnectServer.csproj" />
+    <ProjectReference Include="../../S21-JoinServer/src/MuServer.JoinServer.csproj" />
+  </ItemGroup>
+</Project>

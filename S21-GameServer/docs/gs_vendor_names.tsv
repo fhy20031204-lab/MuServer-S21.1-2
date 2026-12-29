@@ -1,0 +1,63 @@
+# 厂商自带名映射器 sub_140280270 全量反解（2026-10-18 刀2 立）
+# 结构：外层 switch(a2) = 一级码（内码）；部分 case 内再 switch(a3+3 / a3+4) = 二级子码。
+# `0xNN - Unk` = **原版自己认的无名**（不是我们没查）；`-` = 映射器无此 case。
+# 用法：命名取证的第一顺位；与台账冲突时以本表为准，冲突逐条记在 gs_name_src.tsv。
+code	vendor_lvl1	sub_count	vendor_subs	unk
+0x00	CGChatRecv	0		
+0x02	CGChatWhisperRecv	0		
+0x03	CGMainCheckRecv	0		
+0x0E	CGLiveClientRecv	0		
+0x10	CGPositionRecv	0		
+0x18	CGActionRecv	0		
+0x19	CGSkillAttackRecv	0		
+0x1B	CGSkillCancelRecv	0		
+0x1C	CGTeleportRecv	0		
+0x1E	CGDurationSkillAttackRecv	0		
+0x22	CGItemGetRecv	0		
+0x23	CGItemDropRecv	0		
+0x24	CGItemMoveRecv	0		
+0x26	CGItemUseRecv	0		
+0x29	CGNpcTalkTabChangeRecv	0		
+0x30	CGNpcTalkRecv	0		
+0x31	CGNpcTalkCloseRecv	0		
+0x32	CGItemBuyRecv	0		
+0x33	CGItemSellRecv	0		
+0x34	CGItemRepairRecv	0		
+0x35	CGDisassembleSystemDisassemblingRecv	0		
+0x36	CGTradeRequestRecv	0		
+0x37	CGTradeResponseRecv	0		
+0x3A	CGTradeMoneyRecv	0		
+0x3C	CGTradeOkButtonRecv	0		
+0x3D	CGTradeCancelButtonRecv	0		
+0x3E	-	14	8=CGReqSelectRewardBoxRecv;9=CGReqCloseRewardBox;32=CGQuest4ThMoveQuestZoneRecv;33=CGQuest4ThStartMissionRecv;34=CGQuest4ThMoveInstanceZoneRecv;49=CGHarmonyRefinementRefineRecv;50=CGElpisMixRefineGemStoneRecv;52=CGHarmonyRefinementGiveOptionRecv;53=CGHarmonyRefinementConfirmOptionRecv;58=CGHarmonyRefinementSelectItemRecv;60=GCHarmonyRefinementRestoreRecv;167=Req Harmony Item Option List;169=Req Harmony Item Options Personal s;175=Req View Harmony Perosnal	
+0x3F	0x3F - Unk	0		yes
+0x40	CGPartyRequestRecv	0		
+0x41	CGPartyRequestResultRecv	0		
+0x42	CGPartyListRecv	0		
+0x43	CGPartyDelMemberRecv	0		
+0x4A	CGRageFighterSkillAttackRecv	0		
+0x4B	CGSkillDarkSideRecv	0		
+0x4C	-	7	0=CGMiningStartRecv;1=CGMiningSuccessRecv;3=CGMiningFailureRecv;16=CGGuardianSystemResurrectionRecv;17=CGGuardianSystemChangeOptionRecv;32=CGChangeCharacterOrderListChangeRecv;33=CGGuardianSystemRepairRecv	
+0x4D	-	26	0=CGEventItemGetRecv;1=CGEventItemDropRecv;15=CGEventInventoryOpenRecv;16=CGReqMuRummyStart;17=CGReqCardReveal;18=CGReqCardMove;19=CGReqCardReMove;20=CGReqCardMatch;21=CGReqMuRummyEnd;25=CGReqCardMatch4Slot;35=CGReqBombHuntStartRecv;36=CGReqLBClickRecv;37=CGReqRBClickRecv;39=CGReqBombHuntBannerRecv;40=CGReqRewardRecv;42=CGJewelBingoGameStateRecv;43=CGJewelBingoGameInfoRecv;44=CGJewelBingoSelectGameBoxRecv;45=CGJewelBingoGamePlayRecv;46=CGJewelBingoGamePlaySocreRecv;48=CGBallsAndCowsGameStartRecv;49=CGBallsAndCowsPlayBallNumberRecv;75=CGQuestReqRewardStatusRecv;76=CGQuestReqGetReward;80=CGBlessingBoxBannerOpenRecv;82=CGBlessingBoxSkillUseRecv	
+0x4E	-	6	0=CGMuunItemGetRecv;8=CGMuunItemUseRecv;9=CGMuunItemSellRecv;17=CGReqRideSelectRecv;19=CGMuunExchangeRecv;35=CGMuunViewSlotRecv	
+0x4F	CGGremoryCaseReqGetItemRecv	0		
+0x50	CGGuildRequestRecv	0		
+0x51	CGGuildResultRecv	0		
+0x52	CGGuildListRecv	0		
+0x53	CGGuildDeleteRecv	0		
+0x54	CGGuildMasterAnswerRecv	0		
+0x55	CGGuildMasterInfoSave	0		
+0x57	CGGuildMasterCreateCancel	0		
+0x59	-	3	1=GCSkillActionRecv;3=CGPlayGuideActiveRecv;4=CGFavoriteWarpListRecv	
+0x61	GCGuildWarRequestSendRecv	0		
+0x66	GCGuildViewportInfo	0		
+0x6E	CGBlockChatRegisterUser	0		
+0x6F	CGReqQuitRestoreItemInterfaceRecv	0		
+0x70	CGLuckyItemRefineRecv	0		
+0x75	-	8	0=CGEffectBondAttackRecv;1=EffectPacketRecv;2=CGArtifactSystemInsertArtifactRecv;3=CGArtifactSystemRemoveArtifactRecv;4=CGArtifactSystemMoveArtifactRecv;5=CGArtifactSystemCheckShapeArtifactCompleteRecv;6=CGArtifactSystemArtifactLevelUpRecv;8=CGBossBattleEnterRecv	
+0x76	-	5	1=RecvReqChkEnterBossZone;2=RecvReqEnterBossZone;3=RecvReqEnterBossZoneByInvite;16=RecvSendIceBreathAttack;33=CGSwampOfDarknessMoveToBossZoneRecv	
+0x77	-	5	0=CGReqCheckLabyrinthEntering;1=CGReqEnterLabyrinth;5=CGReqMoveLabyrinthZone;24=CGReqLeagueInfoRecv;32=CGReqLabyrinthLeaveRecv	
+0x78	-	7	1=CGSocketSystemCombinationItemUpgradeRecv;2=CGSocketSystemCombinationExtractSeedRecv;3=CGSocketSystemCombinationSetSeedSphearRecv;4=CGSocketSystemCombinationRemoveSeedSphearRecv;5=CGSocketSystemCombinationCompositeSeedSphearRecv;6=CGSocketSystemCombinationUpgradeSeedSphearRecv;7=CGSocketSystemCombinationDeleteSocketRecv	
+0x79	GCPlayTimeEventReqBannerRecv	0		
+0x7C	-	11	0=CGPersonalShopRenewalShopListRecv;1=CGPersonalShopRenewalShopListByItemRecv;2=CGPersonalShopRenewalShopItemListRecv;3=CGPersonalShopRenewalShopListByNameRecv;4=CGPersonalShopRenewalShopBuyBundledItemInfoRecv;5=CGPersonalShopRenewalShopBuyItemRecv;6=CGPersonalShopRenewalStoreSalesItemListRecv;7=CGPersonalShopRenewalShopBundledItemInfoRecv;8=CGPersonalShopRenewalRegisterItemRecv;9=CGPersonalShopRenewalWithdrawalItemRecv;10=CGPersonalShopRenewalInterfaceOpenRecv	
+0x7E	-	3	1=CGEnhanceSkillTreeRecv;5=CGEnhanceSkillTreePassiveRecv;7=CGEnhanceSkillTreePassiveStatsRecv	

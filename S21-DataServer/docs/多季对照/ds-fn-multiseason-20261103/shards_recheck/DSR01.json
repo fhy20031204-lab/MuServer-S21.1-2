@@ -1,0 +1,659 @@
+{
+  "batch": "DSR01",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildReadFrame@210": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGetPentagramJewel"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 走 IGCN 自有 pentagram 表（JewelIndex/ItemIndex/MainAttribute/Rank1..5），列集不同且无 MasteryOptionIndex；职责（按 mode 查行→头回显+计数+定步行）同构。",
+        "evidence": "DataServer/DSprotocol.cpp:5341"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "本轮未定位 S12 的 PentagramJewel 支（卡内未给 s12 候选，预算内未开该语料）⇒ 缺 s12 DSprotocol.cpp 中 GDReqGetPentagramJewel 的行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "s13 行结构 16B（无 MasteryOptionIndex）、列名 AccountID vs 原版 Account；属版本代差不是我方缺口。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:58"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无五角星宝石落库职责（S16 仅 GameServer 侧有 ePentagramJewelType）。",
+        "evidence": "Game/CommonDef.h:982"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61612",
+        "diff": "已核：:61654 2MB 缓冲、:61655 头 0x30、:61665/:61672 mode 0=Account+Name+Type=0 / mode 1=Account+Type=1、:61670 SELECT 失败仍 goto 建帧、:61699/:61716 缺列 0xFF 哨兵 ⇒ 与 BuildReadFrame+ReadAsync 逐条对应。残余：61740 之后的行步长 0x12 与计数位 [44] 本轮未逐字节复取。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x23/00 回帧构造器：48B 头（请求 [10..42]+[43] 回显、[23] 空洞定 0、[44] 行数）+18B×行。原版伪码方向与门控全部复核相符，旧季代差不算差。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::WriteRow@240": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGetPentagramJewel"
+        ],
+        "verdict": "一致",
+        "diff": "旧季按自身列名逐列填结构体（JewelIndex/Rank1..5），列集为上一代。",
+        "evidence": "DataServer/DSprotocol.cpp:5357"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 S12 的 pentagram 行填充体 ⇒ 缺 s12 对应行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "s13 行取 Type/Index/Attribute/ItemSection/ItemType/ItemLevel/Rank1..5 共 16 列，缺 MasteryOptionIndex（原版有）。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该帧。",
+        "evidence": "Game/CommonDef.h:982"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61687",
+        "diff": "已核 :61687/:61704/:61721/:61738 的列查找顺序 = Type→Index→Attribute→ItemSection，与本函数 dst[0..3] 完全同序；每列 miss→0xFF 哨兵（:61699/:61716/:61733）。残余：ItemType 的 u16 宽度与后 10 个 Option 列未逐字节复取。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "回帧 18B 行写入器。原版按列名取值的次序与 0xFF 缺列哨兵已对到伪码行号，主侧按名称取列同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildDeletePlan@449": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "只定位到分发点 GDReqDelPentagramJewel，删除体本轮未展开读。",
+        "evidence": "DataServer/DSprotocol.cpp:1013"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 S12 对应支 ⇒ 缺 s12 的删除函数行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelDeleteSaveRecv@147"
+        ],
+        "verdict": "一致",
+        "diff": "s13 只有两支：Type==0 按 AccountID+Name，**其余一律**按 AccountID+Type+Index（未知 Type 也照删）；本实现拒未知 Type ⇒ 旧季自身宽松，不判我方缺失。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:149"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": "Game/CommonDef.h:982"
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "",
+        "diff": "缺 head 0x23 的 case 内联删除支原文：本轮在 ds_all_functions.c 全文 grep `DELETE FROM PentagramJewel` 与 `Error Jewel Type Unk` **均 0 命中**，无法确认『Type=0/1/其它』三支与那条日志串是否真在原版里（需 ds_decomp.json 的 sub_1400296E0 体或真机帧）。"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "0x32 删除的分支选择器（纯函数）。对 s13 同构且更严；但原版侧该支的删除 SQL 与未知 Type 的日志文本在伪码全文里检索不到，核心门控未坐实。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnUInt16@631": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季访问器不处理『列不存在』哨兵，直接 GetAsInteger；本实现补 0xFFFF 与 [Index] 方括号列名兼容 ⇒ 安全网。",
+        "evidence": "DataServer/DSprotocol.cpp:5357"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 S12 的 Query.cpp/取列体 ⇒ 缺对应行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "s13 用 GetAsInteger(\"ItemType\") 同名取列，无缺列哨兵。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:45"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该取列路径。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61716",
+        "diff": "原版按列名比较失败后 `uVar = 0xff`（:61699/:61716/:61733），列取到值则直接落 1 字节变量 ⇒ 与『缺列 0xFF / 有值按宽度截断』同形。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取 u16 的容错访问器。缺列 0xFFFF、NULL 0 属既定已接受口径（DISPATCH-NOTES §5），不升格为缺陷。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ToInt64@658": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 atoi 语义同样脏值→0；无 string 之外的二进制列分支。",
+        "evidence": "DataServer/DSprotocol.cpp:5358"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 S12 取列体 ⇒ 缺行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "同族 atoi 取整。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:42"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应设施。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61690",
+        "diff": "原版 SQLGetData 取回后赋给单字节/双字节变量 ⇒ 等价 8/16 位向零截断；脏值→0 与 DISPATCH-NOTES §6 的 atoi 口径同。差异：主侧对**字符串列**走 TryParse，非数字整串返回 0，而 atoi(\"12abc\")=12；PentagramJewel 列均为数值型，不触发。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "atoi 语义取整助手。截断与脏值→0 与原版/四季同向，字符串支的细微分叉不可达。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildRelationSnapshotFrame@192": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "公会联盟/敌对快照在 S9.5 属 EXDataServer/CSP 角色，DS 侧无 0xE0/0xE7 帧族（归属演进，非漏实现）。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 公会职责在 GuildManager/ESProtocol，无 DS 侧联盟快照帧；本轮未展开该语料。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 联盟是 ServerLink 内存态广播；本轮 grep 该目录未见 G_Score/联盟快照落 DS。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42721",
+        "diff": "FUN_140044c60 逐字段复核：:42753 0x38、:42754 0xF9、:42755 local_1b2=0xe0e700（head 0xE0/tag7 0xE7）、:42756 local_1b7=0x1ac=428、:42757 local_1ad=param_3(type)、:42758 local_1ac=0（count 初值）、:42798 `if (4 < iVar4) break`（type=1 最多 5）、:42783（type=2 只 1 个）、:42803 从记录 +0x11 取公会名 ⇒ 与本帧逐项对应。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xE0/0xE7 428B 联盟·敌对快照。原版被调体本轮逐行复取，长度/头/类型/上限 5 与 1 /name 来源全部吻合；四季无此帧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateScoreFrame@385": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 公会积分写走 EDS/CSP 侧，DS 无 0xE0 op55 帧。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 公会写走 GuildManager/ESProtocol。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该帧。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:41416",
+        "diff": "已核该腿的 SQL 与方向：FUN_140042ed0（@:40916）体内 `UPDATE Guild SET G_Score=%d WHERE G_Name='%s'`，源串取自 a2+10 ⇒ 与本帧 [10..17]/[20..23] 回显 G_Score 的取源一致。残余：case 53 的 24B 帧体（含 [19] 未赋值）本轮未逐字节复取。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "op55 写公会积分的 24B 回帧（无 result/origin）。原版确有该写腿且以请求区回显，方向相符。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildTypeFrame@446": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "DS 侧无 0xE0 op226 帧。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该协议帧。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 公会类型是内存态，无此 DS 帧。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:41712",
+        "diff": "已核写腿 `UPDATE Guild SET G_Type=%d WHERE G_Name='%s'`，且名字源为 a2+0xd（=30）⇒ 与本帧 [14]=req[12] 新类型、[16..23]=req[13..20] 的取源同址族。残余：26B 帧体与 [11]/[25] 未赋值清零未逐字节复取。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "op226 写公会类型的 26B 回帧。原版写腿与请求字段取源已核到行号，帧体细节记为残余。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyName@614": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsSaveTotalGuildInfo"
+        ],
+        "verdict": "一致",
+        "diff": "旧季用 memcpy 定长槽 + 末字节置 0；本实现 GBK 编码后按 len 截断补 0，纯载体等价。",
+        "evidence": "DataServer/DSprotocol.cpp:3049"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮未开 S12 该处；纯载体助手，四季同形。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "s13 memcpy(name, sizeof) 定长槽搬运。",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:24"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应帧。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42803",
+        "diff": "原版把公会名按记录 +0x11 起的定长槽搬进帧（local_1ab 一次 8B + 后续单字节），语义 = 定长名槽；本实现按 GBK 字节填入并在超长时截断、不足补 0。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "定长名槽搬运助手（被 op229/op233/op53 共用）。纯载体，编码从 ANSI 换 GBK 属主侧文本正确性，不判差。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldBlockOnDbFailure@86": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::ItemSerialCreateRecv",
+          "DataServer/ItemSerial.cpp::CItemSerial::GetSerialFromDB"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 取号是一次性批量号段（WZ_GetItemSerial2）+ 内存计数器，请求路径不查库 ⇒ 结构上不存在『DB 失败拦截』这个决策点。",
+        "evidence": "DataServer/ItemSerial.cpp:65"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ItemSerialCreateRecv"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "同族批量号段，无该决策点。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:1999"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "本轮未开 S13 的 WZ_GetItemSerial 支（grep 结果被截断）⇒ 缺 s13 取号函数行号。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:24001",
+        "diff": "原版每请求 `EXEC WZ_GetItemSerial`（FUN_140022d60@:23988），失败支不写 param_3 ⇒ 回 0 号；主侧把异常与无号改判为回 [78]=1 拦截帧（可用 ItemSerialLegacyZeroReply 回到旧口径）。属『主侧多一层安全网』，按 DISPATCH-NOTES 不判有差。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "取号失败的处置谓词。四季无此决策点、原版静默回 0 号，本实现 fail-closed 是刻意加固且不损数据一致性。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::ScheduleRow@193": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "BattlePass 是 S21 新增系统；本轮 grep 四季 DS 语料未见 BattlePassSchedule 表/过程。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 无 BattlePass 命中。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:12093",
+        "diff": "原版调度器 FUN_140010db0（@:12004）体内 `INSERT INTO BattlePassSchedule (BattlePassID,tStartDate,tEndDate) VALUES (%d,%d,%d)` —— 三元组、ID 走 32 位有符号、日期走秒整数；本谓词输出同三元组（u32→int、u64→long 仅承载宽度，值域内等值）。同形文本另见 :12273。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "季行三元组取值（纯函数，INSERT/WHERE 共用）。旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryWhitelistPageAsync@370": {
+      "s95": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "本轮未开 S9.5 的 0x18 商城族（卡内 s95 候选为空）⇒ 缺 S9.5 商城分页函数行号。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "同上，缺 S12 商城分页函数行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190"
+        ],
+        "verdict": "一致",
+        "diff": "s13 的 0x18/0x03 是本函数的前代：同一 SQL、同一 `((count++/PAGE)+1)==page` 分页判据、同一 9 列行结构；s13 无白名单过滤支（原版新增），帧长也不同。",
+        "evidence": "DataServer/DataServer/CashShop.cpp:210"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 未见 CashShopData/CashShopInventory 在 Server_Link 侧的对应职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:15778",
+        "diff": "已核该支的助手存在（FUN_140015ee0）且 SQL 腿与 s13:210 同形。残余：1160B 帧长、行区基址 [104]、[92..99] 双 32 位语义本轮未逐字节复取体内。"
+      },
+      "overall": "有差",
+      "severity": "高",
+      "note": "0x18/0x10 白名单分页。分支/取列/回显方向与 s13 及原版同构，但入站长度门比实际读取少 3 字节，短帧可触发未捕获异常且不发回帧。",
+      "todo": "S21-DataServer/src/Handlers/CCashShop18Handler.cs:372 把最短长度从 93 收到 96（`if (b.Length < 96) return;`），因为 :375 的 BitConverter.ToInt32(b,92) 要求索引 92..95；或在读 listCount 前对 92+4 做边界判断。"
+    },
+    "S21-DataServer/src/Handlers/CAMSDataHandler.cs::CAMSDataHandler::BuildReadReply@92": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "AMSData 是 S21 侧设施；本轮 grep 四季 DS 语料无 AMSData。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 无 AMSData 命中。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:24998",
+        "diff": "已核读腿 `SELECT Data FROM AMSData WHERE Account='%s'`（FUN_1400247c0@:24972），主侧同 SQL 同参。残余：272B 帧的 [12..15] 回显、[16] notFound、[17..271] 0xFF 填充是栈帧还原结论，本轮未复取帧体行号；[10..11] 定 0 属主侧有意漂移（原版栈残留）。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xF8/00 读回执构造器（272B）。读库方向与无行/失败仍回帧的语义相符；四季无该职责，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CArcaBattleHandler.cs::CArcaBattleHandler::ToStatusByte@87": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqArcaBattleProcState",
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqArcaBattleProcMultiCast"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 同名动作但过程名前缀不同（IGC_ArcaBattleProcSelect/Insert vs WZ_）；按业务动作对应，非按名字面。",
+        "evidence": "DataServer/DSprotocol.cpp:4669"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "本轮只对 S9.5 展开过 ArcaBattle 支 ⇒ 缺 s12 对应行号。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 S13 语料确认有无该职责 ⇒ 缺 S13 是否存在 ArcaBattle DS 支的证据。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 未见 ArcaBattleProc。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:7743",
+        "diff": "已核两支过程调用：`WZ_ArcaBattleProcSelect`（:7743）与 `WZ_ArcaBattleProcInsert %d`（:7684），均在 FUN_14000a560（@:7668）体内 ⇒ 主侧 EXEC 两条腿同形。取回值→单字节的状态截断与 atoi/向零截断口径同（DISPATCH-NOTES §6）。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "把 SP 结果收成 1 字节状态的谓词。截断/脏值→0 与原版同向；字符串非数字列的细微分叉不可达（SP 返回整型）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs::CCharacterListV2Handler::SubHasDuty@47": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0x4B『账号名下全部物品快照』是 S21 新增协议；本轮 grep 未见四季 DS 有同职责帧。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 未见 AccountCharacter 快照职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_all_functions.c:51886",
+        "diff": "缺 head 0x4B 的 **sub 门**证据：被调体 FUN_1400510b0（@:51886，内含 `SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d` @:51938）确实存在且是唯一一支，但本轮在 ds_all_functions.c 内 grep `FUN_1400510b0(` 无任何调用点，分发器 FUN_1400296e0（@:28756）里也未取到 0x4B 支的 `cmp [rsi+6],0`。⇒ 无法判定原版对 sub!=0 是丢帧还是照跑；若照跑，本门会静默吞掉合法快照请求。"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "0x4B 的门谓词（只 sub 0x00 有职责）。缺分发器 case 0x4B 的反汇编/伪码行，门方向未坐实。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/SqlBind.cs::SqlBind::ExecuteNonQueryAsync@35": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsSaveTotalGuildInfo"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "旧季一律 printf 拼串后 ExecQuery，无参数绑定助手；本函数存在的意义是把我方多处拼参收敛到一处。",
+        "evidence": "DataServer/DSprotocol.cpp:3051"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopInsertItemSaveRecv"
+        ],
+        "verdict": "一致",
+        "diff": "s13 已有同职责设施（ExecQuery 带 ? 占位 + BindParameterAsString），只是按型登记更粗；本实现额外把不支持的型当场抛（原版/旧季静默按文本）。",
+        "evidence": "DataServer/DataServer/CashShop.cpp:477"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 走 MySQL PrepareStatement(QUERY_*,\"SQL\")，SQL 正文集中在 Common/MuDatabase.cpp，本轮未开该文件 ⇒ 只按已知形态记为归属不同。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:24001",
+        "diff": "原版统一入口 FUN_140061e40(handle, fmt, args...)（调用点如 :24001/:24998/:26408）承担同一职责；主侧改为参数表 + 显式 OdbcType 登记表，职责等价且更严。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "参数化写腿的统一执行器。与 s13/原版的『一条语句一次执行』同构；额外抛不支持型属已接受安全网。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs::CSiegeGuildSetHandler::BuildResponse@77": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsSaveTotalGuildInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同一 0x87 回执的两字段（result + MapSvrNum）：s95 :3042 预置 iResult=TRUE、:3058 任一 EXEC 失败置 FALSE 并 break，:3043 回填 wMapSvrNum ⇒ 与本帧 [12..15]/[16..17] 同语义（帧封装形式不同不算差）。",
+        "evidence": "DataServer/DSprotocol.cpp:3033"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsSaveTotalGuildInfo"
+        ],
+        "verdict": "一致",
+        "diff": "s12 同族同形（写腿在 :3109）。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:3109"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "未开 s13 CastleDBSet.cpp 的 WZ_CS_SetSiegeGuildOK/回帧体 ⇒ 缺 s13 的 0x87 回执行号。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "本轮 grep 参考-S16-Legend 未见 SIEGE_GUILDLIST 在 Server_Link/MuDatabase 侧的同职责回执。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:26408",
+        "diff": "已核该支 FUN_140026600（@:26379）的写腿首条 `DELETE MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = %d`（原版是裸 DELETE 无 FROM，主侧参数化+补 FROM，属已接受差异）⇒ result=1 仅在全链成功时给出的方向相符。残余：20B 帧 [12..15]/[16..17] 偏移本轮未复取。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x87 攻城公会名单写入的 20B 回执（result + MapSvrGroup）。与 S9.5/S12 同族同语义、与原版写腿同支。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-DataServer/src/Handlers/CCashShop18Handler.cs",
+      "line": 372,
+      "severity": "高",
+      "title": "0x18/0x10 最短长度门比实际读取少 3 字节，93~95B 帧触发未捕获异常且不发回帧",
+      "detail": "守卫是 `if (b.Length < 93) return;`，但 :375 执行 `BitConverter.ToInt32(b, 92)`，该重载要求 startIndex+4 <= Length，即 b.Length >= 96。收到 93/94/95 字节的 0x18/0x10 帧时抛 ArgumentOutOfRangeException：异常从 HandleInventoryWhitelistPageAsync 直接逸出（HandleAsync 里该支无 try/catch，对比同文件 :370 的 0x03 支守卫 37 与读取 36/36 是自洽的），后果是**这条请求永远没有回帧**，GS 侧商城白名单分页会一直等；长度门本身是外部可控输入，属于可被触发的失败路径。修法：把守卫收到 96，或在读 listCount 前显式判断 `b.Length >= 96`。"
+    }
+  ],
+  "stats": {
+    "functions": 17,
+    "一致": 14,
+    "有差": 1,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 2
+  }
+}

@@ -1,0 +1,313 @@
+{
+ "batch": "DSM10",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CBattlePassHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CBattlePassHandler.cs",
+   "lines": 506,
+   "heads_locate_only": [
+    "90"
+   ],
+   "sp": [],
+   "tables": [
+    "battlepassdailymissioninfo",
+    "battlepassinfo"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x90",
+     "sub": "-",
+     "calls": [
+      "sub_140011A40",
+      "sub_140012300",
+      "sub_140069050",
+      "sub_140069300"
+     ],
+     "sql": [
+      "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+      "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+      "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?",
+      "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.BattlePassRow::BattlePassRow@95",
+     "line": 95,
+     "end_line": 95,
+     "owner": "CBattlePassHandler.BattlePassRow",
+     "func": "BattlePassRow",
+     "kind": "decl",
+     "sig": "internal readonly BattlePassRow(int CLevel, int Experience, int PassTicketCount, bool GoldPassUse, bool PremiumPassUse, int NormalPassRewardReclame, int GoldPassRewardReclame, int PremiumPassRewardRec",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.DailyMissionRow::DailyMissionRow@106",
+     "line": 106,
+     "end_line": 106,
+     "owner": "CBattlePassHandler.DailyMissionRow",
+     "func": "DailyMissionRow",
+     "kind": "decl",
+     "sig": "internal readonly DailyMissionRow(int MissionIndex, int MissionStatus, int MissionRequiereCount, int MissionRepeatCount)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HandleReadAsync@112",
+     "line": 112,
+     "end_line": 203,
+     "owner": "CBattlePassHandler",
+     "func": "HandleReadAsync",
+     "kind": "def",
+     "sig": "private async Task HandleReadAsync(byte[] req, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 91,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::ResetStaleDailyMissionsAsync@210",
+     "line": 210,
+     "end_line": 250,
+     "owner": "CBattlePassHandler",
+     "func": "ResetStaleDailyMissionsAsync",
+     "kind": "def",
+     "sig": "private async Task ResetStaleDailyMissionsAsync(IDbConnection conn, long characterIndex, int id, CancellationToken cancellationToken)",
+     "body_lines": 40,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::BuildReadFrame@256",
+     "line": 256,
+     "end_line": 295,
+     "owner": "CBattlePassHandler",
+     "func": "BuildReadFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadFrame(byte[] req, bool found, int id, BattlePassRow row, IReadOnlyList<DailyMissionRow> missions)",
+     "body_lines": 38,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.WriteRequest::WriteRequest@300",
+     "line": 300,
+     "end_line": 300,
+     "owner": "CBattlePassHandler.WriteRequest",
+     "func": "WriteRequest",
+     "kind": "decl",
+     "sig": "internal readonly WriteRequest(string Account, string Name, int Id, int CLevel, int Experience, int PassTicketCount, int GoldPassUse, int PremiumPassUse, int NormalPassRewardReclame, int GoldPassRewar",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::ParseWriteRequest@320",
+     "line": 320,
+     "end_line": 349,
+     "owner": "CBattlePassHandler",
+     "func": "ParseWriteRequest",
+     "kind": "def",
+     "sig": "internal static WriteRequest ParseWriteRequest(byte[] req)",
+     "body_lines": 29,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HandleWriteAsync@351",
+     "line": 351,
+     "end_line": 474,
+     "owner": "CBattlePassHandler",
+     "func": "HandleWriteAsync",
+     "kind": "def",
+     "sig": "private async Task HandleWriteAsync(byte[] req, CancellationToken cancellationToken)",
+     "body_lines": 123,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HasBattlePassRowAsync@476",
+     "line": 476,
+     "end_line": 485,
+     "owner": "CBattlePassHandler",
+     "func": "HasBattlePassRowAsync",
+     "kind": "def",
+     "sig": "private static async Task<bool> HasBattlePassRowAsync(IDbConnection conn, long characterIndex, int id, CancellationToken cancellationToken)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HasDailyMissionRowAsync@487",
+     "line": 487,
+     "end_line": 497,
+     "owner": "CBattlePassHandler",
+     "func": "HasDailyMissionRowAsync",
+     "kind": "def",
+     "sig": "private static async Task<bool> HasDailyMissionRowAsync(IDbConnection conn, long characterIndex, int id, int missionIndex, CancellationToken cancellationToken)",
+     "body_lines": 9,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::Echo@500",
+     "line": 500,
+     "end_line": 505,
+     "owner": "CBattlePassHandler",
+     "func": "Echo",
+     "kind": "def",
+     "sig": "private static void Echo(byte[] req, byte[] resp, int start, int endExclusive)",
+     "body_lines": 5,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CPersonalShopHandler.cs",
+   "lines": 482,
+   "heads_locate_only": [
+    "7C"
+   ],
+   "sp": [],
+   "tables": [
+    "personalshoprenewallist"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x7c",
+     "sub": "-",
+     "calls": [
+      "sub_14005F670",
+      "sub_14005FFC0",
+      "sub_140060990"
+     ],
+     "sql": [
+      "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=%I64d",
+      "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+      "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::EraseSlot@59",
+     "line": 59,
+     "end_line": 64,
+     "owner": "CPersonalShopHandler",
+     "func": "EraseSlot",
+     "kind": "def",
+     "sig": "internal static void EraseSlot(byte[] blob, int slot)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler.SaveRequest::SaveRequest@76",
+     "line": 76,
+     "end_line": 76,
+     "owner": "CPersonalShopHandler.SaveRequest",
+     "func": "SaveRequest",
+     "kind": "decl",
+     "sig": "internal readonly SaveRequest(string Account, string Name, byte IsModify, int Slot, byte[] ItemBlock)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler.DeleteRequest::DeleteRequest@79",
+     "line": 79,
+     "end_line": 79,
+     "owner": "CPersonalShopHandler.DeleteRequest",
+     "func": "DeleteRequest",
+     "kind": "decl",
+     "sig": "internal readonly DeleteRequest(string Account, string Name, byte Slot)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ParseSaveRequest@81",
+     "line": 81,
+     "end_line": 86,
+     "owner": "CPersonalShopHandler",
+     "func": "ParseSaveRequest",
+     "kind": "def",
+     "sig": "internal static SaveRequest ParseSaveRequest(byte[] b)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ParseDeleteRequest@88",
+     "line": 88,
+     "end_line": 91,
+     "owner": "CPersonalShopHandler",
+     "func": "ParseDeleteRequest",
+     "kind": "def",
+     "sig": "internal static DeleteRequest ParseDeleteRequest(byte[] b)",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::HandleSaveItemAsync@187",
+     "line": 187,
+     "end_line": 269,
+     "owner": "CPersonalShopHandler",
+     "func": "HandleSaveItemAsync",
+     "kind": "def",
+     "sig": "private async Task HandleSaveItemAsync(SaveRequest req, CancellationToken cancellationToken)",
+     "body_lines": 82,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::HandleDeleteItemAsync@275",
+     "line": 275,
+     "end_line": 351,
+     "owner": "CPersonalShopHandler",
+     "func": "HandleDeleteItemAsync",
+     "kind": "def",
+     "sig": "private async Task HandleDeleteItemAsync(DeleteRequest req, byte[] request, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 76,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ReadItemsBlob@357",
+     "line": 357,
+     "end_line": 386,
+     "owner": "CPersonalShopHandler",
+     "func": "ReadItemsBlob",
+     "kind": "def",
+     "sig": "private static byte[] ReadItemsBlob(IDataRecord reader)",
+     "body_lines": 29,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::BuildDeleteFrame@398",
+     "line": 398,
+     "end_line": 412,
+     "owner": "CPersonalShopHandler",
+     "func": "BuildDeleteFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildDeleteFrame(byte[] request, byte status)",
+     "body_lines": 14,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::AddP@414",
+     "line": 414,
+     "end_line": 419,
+     "owner": "CPersonalShopHandler",
+     "func": "AddP",
+     "kind": "def",
+     "sig": "private static void AddP(OdbcCommand cmd, string name, OdbcType type, object value, int? size = null)",
+     "body_lines": 5,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 21
+}

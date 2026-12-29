@@ -1,0 +1,5 @@
+--numeric-consumer-test EXIT:0
+--self-test EXIT:0
+--warehouse-link-test EXIT:0
+--item-serial-test EXIT:0
+--integration-test EXIT:0

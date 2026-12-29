@@ -1,0 +1,198 @@
+{
+  "lane": "E",
+  "domain": "AntiDDos/准入门/断连审计/HWID语义/每IP并发",
+  "generated": "2026-10-24",
+  "basis": [
+    "原生伪码一手复核（本轮新增全量 grep/callers 扫描，4643 函数全覆盖）：0x140001920.c（全文）、0x1400013F0.c（248 行）、0x140001B10.c（全文）、0x140001cb0.c（全文）、0x140010C20.c（fnCondition 全文）、0x140010900.c（全文）、0x14000DC40.c（并发表 ++）、0x14000DF50.c（并发表 --/erase）、0x140001090.c（::Block init）、0x140001000.c（封禁表 init）、0x140002050.c（梯子插入助手）、0x1400043A0.c（GUI DialogFunc 全文）、0x140003E20.c:139-150（超时清扫）、0x140010280.c:37-160（DataRecv 违规/限速）、0x14000E910.c/0x14000EA60.c（日志文件管理器）",
+    "team-lead 已独立验证并嘱直接采信：fnCondition 三结论（UseControlIP=0 放开非收紧、MaxIpConnection=0 全拒、并发严格 <）、梯子首见自插直接放行",
+    "前期取证（已逐条复核）：_功能面对照/connect/CS-AntiDDos取证.md、CS-准入门取证.md",
+    "主侧：S21-ConnectServer/src/{AntiDdosGuard.cs,ConnectServerHost.cs,ClientSession.cs,ConnectServerOptions.cs,SelfTest.cs,ConnectServer.ini}"
+  ],
+  "items": [
+    {
+      "id": "E-01",
+      "title": "AntiDDos 双层表结构：封禁表（qword_14062BBE8，0x88B 节点，key=完整 IPv4 串）与并发表（::Block，0x58B 节点）互不同源",
+      "native_refs": ["0x1400013F0.c:36-58", "0x140001000.c（封禁表 init）", "0x140001090.c（::Block init）", "0x1400043A0.c:48-55（GUI 字段显示）"],
+      "main_refs": ["AntiDdosGuard.cs:12-41", "ConnectServerHost.cs:36"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "封禁表 init 0x140001000：sub_140016E18(0x88) 头节点 color=257、自环，qword_14062BBE8=头，qword_14062BBF0=0（map size），atexit sub_140017F50。::Block init 0x140001090：同构 0x58B 头 + atexit sub_140017F80。两 init 均无伪码内调用者（VM 启动器调用）。节点字段经 GUI DialogFunc 显示串反向钉死：+64 char[16] IPAddr / +80 u16 ConetCnt / +88 std::string HWID / +120 Tick / +128 enabledType；梯子写点 +124 Strike。并发表 0x58B：+32 key / +64 ip[16] / +80 u16 并发数（(__int16*)node+40 = 字节+80）。",
+      "note": "::i（DialogFunc 遍历名）与 qword_14062BBE8 为同一张封禁表（IDA 双标签）：无函数同时使用两名、::i 无写点，但字段布局与 1920/13F0/CB0/B10/2050 读写点完全互证——高置信同一，非直接地址证据。键=完整点分 IPv4（inet_ntoa→strcpy_s 16B）；主侧 IPAddress 作 key 等价。"
+    },
+    {
+      "id": "E-02",
+      "title": "准入判定链 fnCondition：UseControlIP 总开关（0=CF_ACCEPT 全放行）→ 封禁表 type==4 拒 → 并发 count < MaxIpConnection（严格 <）",
+      "native_refs": ["0x140010C20.c:19-71（fnCondition 全文）"],
+      "main_refs": ["ConnectServerHost.cs:243-262"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "team-lead 复核+本轮全文确认：if (!dword_14062BA7C) return 0（CF_ACCEPT，闸门整体放开非收紧）；sub_1400013F0(ip)==1 → return 1；::Block lower_bound：命中 *(WORD*)(node+80) < dword_14062BA80，未命中 (limit!=0)；return !v14。主侧顺序同构：Admit 先、UseControlIp && TryAdmitIp 后；净上限一致（原生 count<limit 后置 ++，主侧先 ++ 判 >limit，均放行 limit 个）。",
+      "note": "MaxIpConnection=0 语义见 E-09；并发 map 维护差异见 E-10 note。"
+    },
+    {
+      "id": "E-03",
+      "title": "自动封禁梯子 sub_1400013F0：首见自插 count=1 直接放行（不耗 strike）；type==4 拒；(count<5||type!=0) 且 (type!=0||++strike<5) → count++ 放行；否则 type=4 拒（第 6 次连接）",
+      "native_refs": ["0x1400013F0.c:64-90（插入路径，经 sub_140002050 完整字段插入）", "0x1400013F0.c:180-248（梯子路径）"],
+      "main_refs": ["AntiDdosGuard.cs:191-250", "AntiDdosGuard.cs:313-331", "SelfTest.cs:240-272"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "插入路径细节（本轮补）：sub_140002050(a1,a2,a3) 按 100B 字面量建 0x88B 节点——a3+32 IP[16]→节点+64、a3+48 WORD→节点+80(count=1)、a3+56..87 HWID string→节点+88、a3+88 tick→+120、a3+92 strike→+124、a3+96 type→+128，唯一调用者是 sub_1400013F0 首见插入（非外部加载器，证伪'名单灌入'猜想）。梯子判定与主侧 EvaluateLadder 逐条件同构（含 type!=0 跳过 strike 检查但 count 仍 ++）。SelfTest.cs:247-255 钉死第 6 次封。",
+      "note": "阈值 5/状态码 4 原生硬编码无配置键；主侧 LadderLimit=5 + AntiDdosAutoBan 开关（主侧运营扩展）。"
+    },
+    {
+      "id": "E-04",
+      "title": "enabledType 语义集合 {0,1,2,3,4} 与 sub_140001920 全语义：无条件覆盖 type@128 + 内嵌断连 sub_140010900 + BA990 日志；未命中 IP=no-op；3=软封/4=硬封差别全在下游梯子",
+      "native_refs": ["0x140001920.c:117-121", "0x1400013F0.c:180-248", "0x140001B10.c:104-106"],
+      "main_refs": ["AntiDdosGuard.cs:76-83", "AntiDdosGuard.cs:284-294", "ConnectServerHost.cs:601-607"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "本轮全文闭合 sub_140001920(SocketMgr*, idx, IP, type, file, line)：①封禁表命中 ⇒ *(DWORD*)(node+128)=a4 无条件覆盖（1/2/3→4 或 4→3 均可，可升可降）；②⇒ sub_140010900(&off_140125100, idx, file, line) 断连——type 3/4 一视同仁断当次连接；③⇒ BA990==1 打 [AntiDDos][BannedManualIP][Type:%d][ip:%s][file:%s][line:%d]；④未命中 ⇒ 完全 no-op（不插节点/不断连/不打日志）。3 vs 4 真实差别：sub_1400013F0 见 type==4 直接 return 1（accept 层 CF_REJECT 硬封）；type==3 走梯子（count<5&&++strike<5 放行、触顶升 4）=软封。主侧 NoteViolation 无条件写 type+BanSource+日志，调用方负责断连（注释明示原生同形状）。",
+      "note": "主侧 GetOrAdd 会为未命中 IP 建记录（原生 no-op）——实际调用点 IP 必已在表（已连接），不可观测；UseControlIP=0 场景并入 E-08。type=2=手动解封（sub_140001B10：命中即写 2，不断连不清计数，未命中 no-op）。"
+    },
+    {
+      "id": "E-05",
+      "title": "违规写入点五处：DataRecv 301(剩<3,type4) / 333(头非 C1C2,type4) / 353(非法 head/sub,type3) / 368(超速,type3) + CGHardwareIdRecv 354(HWID 正则败,type4)",
+      "native_refs": ["0x140010280.c:42-48", "0x140010280.c:67-73", "0x140010280.c:134-140", "0x140010280.c:153-159", "0x1400047C0.c:87-93"],
+      "main_refs": ["ClientSession.cs:100-105", "ClientSession.cs:202-203", "ClientSession.cs:228-229", "ClientSession.cs:239-240", "ClientSession.cs:306-309"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "本轮复核：五点调用点除 sub_140001920 外均无其他断连动作——断连完全内嵌于 1920（未命中 IP 时不断连，见 E-04）。主侧六处调用点（333 出现两次：137/202）逐一对齐，行号十进制换算全部吻合。",
+      "note": "type 写的是槽 +16 的 15 字符截断 IP 串；主侧传 IPAddress（IPv4 最长 15 字符无截断差）。"
+    },
+    {
+      "id": "E-06",
+      "title": "DataRecv 白名单 + 每连接 1s 定窗限速：窗口 >0x3E8 重置，++count >= word_14062BA78（MaxPacketPerSecond，实机 15）→ type3+断",
+      "native_refs": ["0x140010280.c:112-142", "0x140010280.c:146-159"],
+      "main_refs": ["ClientSession.cs:213-232", "ClientSession.cs:234-243", "ClientSession.cs:413-439", "ConnectServerOptions.cs:29"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生：head 1 要求 sub 0xFF、5 任意、F4 要求 sub 3/6、FE 要求 sub 0，否则 [SocketManager] invalid packet 日志 + type3@0x161；限速窗槽 +100/+104，GetTickCount()-tick>1000 重置，++count >= (u16)word_14062BA78 → type3@0x170（+104=GetTickCount 刷新）。主侧 whitelist switch 同构，EvaluateRateWindow 语义等价，MaxPacketPerSecond 默认 15。",
+      "note": "帧解析本体已在 CS-C/CS-D 判过，此处只取 AntiDDos 落点。"
+    },
+    {
+      "id": "E-07",
+      "title": "断连审计 sub_140010900 本体：加锁→边界(idx<=9999)→closesocket→并发表 --→清槽→HWID←\"none\"→+88/+104=GetTickCount→BA998(DisconnectLog) 日志；不碰封禁表",
+      "native_refs": ["0x140010900.c:19-60（全文）"],
+      "main_refs": ["ConnectServerHost.cs:458-466", "ConnectServerHost.cs:609-624"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "本轮全文逐行复核：EnterCriticalSection(+4211024) → idx<=0x270F 且槽 +12 已连接且 socket(+64)!=-1 → closesocket（失败且 WSAENOTSOCK(10038) 之外则打 closesocket() failed 不断连）→ sub_14000DF50(IP) 并发-- → +8=-1/+12=0/IP(+16) 清零/+64=-1 → +88=GetTickCount/+92..103=0/+104=GetTickCount → HWID(byte_14062BC10+16)←\"none\"（sub_1400021F0 4B）→ BA998==1 打 [SocketManager][Disconnect] (%s,%d)。调用点全表见 E-17。",
+      "note": "主侧 LogDisconnect：DisconnectLog 时打同格式行 + 一条自有 packet 诊断行（未冒原生标签）。+88 是连接建立时刻（绝对生命周期，连接期间不刷新），超时清扫依赖它。"
+    },
+    {
+      "id": "E-08",
+      "title": "UseControlIP=0 时原生 fnCondition 整体短路（梯子不插不判、1920 对未命中 IP no-op ⇒ 违规也不断连）；主侧 ban 表仍 armed",
+      "native_refs": ["0x140010C20.c:19-20", "0x140001920.c:117-121"],
+      "main_refs": ["ConnectServerHost.cs:243-249", "ConnectServerHost.cs:250", "ConnectServerHost.cs:257"],
+      "verdict": "有差",
+      "severity": "P3",
+      "evidence": "本轮补证：BA7C=0 时 fnCondition 首行 return 0 ⇒ sub_1400013F0 不被调 ⇒ 封禁表永不插节点 ⇒ 后续 DataRecv 违规调 sub_140001920 查无记录 ⇒ no-op ⇒ 连接不断、日志不打。即原生'关管控=同时关封禁与违规断连'。主侧 Admit 无条件执行（建记录/跑梯子/NoteViolation 照写/调用方照断），仅并发门看 UseControlIp。",
+      "note": "有意差异（ConnectServerHost.cs:247-249 注释 'that shape is deliberately not copied'）：关闸不关封禁记忆。运行时 ini 实测 AntiDDosLogs=0/UseControlIP=1，默认路径不受影响。"
+    },
+    {
+      "id": "E-09",
+      "title": "MaxIpConnection=0 的反向语义：原生=新 IP 一律拒（未命中 v14=(limit!=0)=false → return 1 REJECT）；主侧 clamp [1,10000]，0→1",
+      "native_refs": ["0x140010C20.c:67-70", "CS-准入门取证.md §2.1"],
+      "main_refs": ["ConnectServerOptions.cs:17-27", "ConnectServerOptions.cs:196"],
+      "verdict": "有差",
+      "severity": "P3",
+      "evidence": "team-lead 复核确认：::Block 未命中时 v14=(BA80!=0)，limit=0 ⇒ return !v14=1=CF_REJECT（连首连也拒）；命中分支 count<0 恒假同样全拒。主侧 Math.Clamp(ini,1,10000) 防呆。",
+      "note": "有意差异；ini/Options 注释均已标明，不得按原生'0=全拒'修正。"
+    },
+    {
+      "id": "E-10",
+      "title": "每 IP 并发计数生命周期：::Block init（0x140001090）→握手 ++（sub_14000DC40 ← sub_140002CF0）→断线 --/erase（sub_14000DF50 ← sub_140010900，归零摘树）",
+      "native_refs": ["0x140001090.c", "0x14000DC40.c:76-160", "0x14000DF50.c:46-79", "0x140002CF0.c:57-58", "0x140010900.c:29"],
+      "main_refs": ["ConnectServerHost.cs:301-311", "ConnectServerHost.cs:618-623"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "本轮全库 grep 闭环（仅两处接触 ::Block 语义字段）：++ 函数 sub_14000DC40(IP)：查找命中 ⇒ ++*(WORD*)(node+80)；未命中 ⇒ 插 0x58B 节点（+32 key string、+64 ip[16]（strcpy_s Destination 16B）、+80 count=1（v32=1））。唯一调用者 sub_140002CF0（连接握手，参数 slot+16）。--函数 sub_14000DF50(IP)：命中 ⇒ --*(WORD*)(node+80)，后置递减旧值==1（减到 0）⇒ sub_14000E1D0 摘红黑树 + 析构 string + free 节点。唯一调用者 sub_140010900。主侧 TryAdmitIp AddOrUpdate(+1)（超限回滚）；OnClientDisconnected AddOrUpdate(-1) 且 <=0 TryRemove——与'归零删节点'逐条件同构。",
+      "note": "维护条件差异：原生无条件维护（BA7C=0 时 sub_140002CF0/断连照 ++/--，只是无人查）；主侧仅 UseControlIp 时维护 _ipCounts。无人读时计数不可观测，P3 内部态差异。"
+    },
+    {
+      "id": "E-11",
+      "title": "HWID 登记语义 sub_140001CB0：守卫 节点存在 && type@128==0 && HWID size@104==0 ⇒ 写 HWID（槽+32/节点+88）+ type=1 + 93B 授权帧 + BA990 日志；不动 count/strike/tick",
+      "native_refs": ["0x140001cb0.c:134-167（全文）"],
+      "main_refs": ["ConnectServerHost.cs:569-574", "AntiDdosGuard.cs:257-277"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "本轮全文闭合：命中节点 && !*(DWORD*)(node+128) && !*(QWORD*)(node+104)（HWID string 长度 0）⇒ sub_1400021F0 写槽 +32 与节点 +88、type=1、93B 帧（sub_1400032F0→off_1400230E0）、BA990==1 打 [AntiDDos][SetHWIDInfo] HardwareId:%s - Ip:%s。**关键：全文无任何 +80/+124/+120 写入 ⇒ 注册 HWID 不重置、不洗白连接计数与 strike**。type=1 的真实效果是 sub_1400013F0 的 (type!=0) 分支跳过 strike 检查（count 仍 ++、可无限放行）=免 strike 消耗，非完全豁免。并发 map（::Block）与 HWID 登记完全无关（无接触点）。",
+      "note": "主侧 RegisterHardwareId 逐条件同构；但 AntiDdosGuard.cs:253-255 注释 'exempts it from the auto-ban ladder' 措辞不精确——建议订正为 'skips strike accounting (ConnectionCount still increments)'，行为无差。主侧 else 分支的 GUI dump 行是 _verbose 调试扩展（原生无对应调用）。"
+    },
+    {
+      "id": "E-12",
+      "title": "HWID 登记成功后的 93B 授权链帧 C1 5D 50 + ip[16] + hwid[74]（sub_1400032F0 → off_1400230E0）未复刻",
+      "native_refs": ["0x140001CB0.c:148-162"],
+      "main_refs": ["ConnectServerHost.cs:561-567"],
+      "verdict": "未复刻",
+      "severity": "P3",
+      "evidence": "原生构造 n24001=24001(0x5DC1→C1 5D)、n80=80(0x50)、ip[16]、hwid[74] 共 93B 经 sub_1400032F0(&off_1400230E0,...) 发出；off_1400230E0 是授权链连接管理器（MuDevs 许可协议）非客户端会话 socket。",
+      "note": "有意不复刻（主侧注释明示 dialer Themida 虚拟化、对端是 MuDevs 许可链，私服无此对端）。"
+    },
+    {
+      "id": "E-13",
+      "title": "0x05 版本路径的 IP 放行副作用：dword_14062B994==1 时 sub_140001B10(ip) 置 type=2（在版本比较之前，仅 raw[1]==6 帧）",
+      "native_refs": ["0x140004B90.c:44-45", "0x140001B10.c:104-106"],
+      "main_refs": ["ClientSession.cs:341-402（无 IP 放行调用）"],
+      "verdict": "未复刻",
+      "severity": "P2",
+      "evidence": "本轮补证 sub_140001B10 全文（解封函数）：封禁表查找 IP；命中 ⇒ *(DWORD*)(node+128)=2；未命中/无副作用；不断连、不清 count/strike、不删节点。其两个调用者：GUI Allow IP 按钮（0x1400043A0）+ 0x140004B90 内 BA994==1 分支（传 slot IP 串）。",
+      "note": "BA994 只读无写、取值与 ini 键名均未证（VM 初始化器）。若实测为 1，客户端发一次 0x05 即永久豁免梯子；主侧无此路径。保真建议：先抓运行期值，若为 1 再在 0x05 门内比较前补 type=2。"
+    },
+    {
+      "id": "E-14",
+      "title": "手动封禁表加载面：原版无 ban 文件、无加载器、无 AllowableIpList（唯一文件读=ServerList.dat；Save IPS=写日志通道；重启即清空）；主侧 BannedIpList.txt 为运营扩展",
+      "native_refs": ["0x14000E910.c（日志文件 init）", "0x14000EA60.c:95-115（写日志/按天切分）", "0x1400043A0.c:118-135（Save IPS 按钮）", "0x14000ED70.c（CMemScript 读）← 唯一调用者 0x140016000（ServerList.dat）"],
+      "main_refs": ["AntiDdosGuard.cs:148-185", "AntiDdosGuard.cs:105-145", "ConnectServerOptions.cs:47-54"],
+      "verdict": "有差",
+      "severity": "P3",
+      "evidence": "本轮全库扫描闭合：①CS 伪码无 .txt 串、无 IpList/Allow 串（仅 GUI 文案 'Allow IP sucefully'/'Save IPS sucefully'）；②CreateFileA 业务点仅 4 个：0x14000E910（日志通道初始化，536B/通道，按天 .\\%s\\%04d-%02d-%02d.txt）、0x14000EA60（写日志，跨天自动切文件，时间戳 %02d:%02d:%02d %s\\r\\n）、0x14000ED70（CMemScript::Load）、0x14000F2B0；③CMemScript 唯一使用=ServerList.dat（0x140016000，CS-D 域）；④0x140002050（完整字段 map 插入）唯一调用者=梯子 sub_1400013F0，非外部灌入；⑤GUI 按钮 1006 遍历封禁表把 enabledType∈{3,4} 的节点以 '*IP' 写日志通道 1（导出即日志、不可回灌）；⑥两表 init（0x140001000/0x140001090）均在 VM 启动器调用。⇒ 'BannedIpList/AllowableIpList 加载器'在原版不存在。",
+      "note": "有意扩展（functional-comparison 15a §G5 运营面）：主侧 AntiDdosGuard.Load 读 BannedIpList.txt（MemScript 序 Type IP / 裸 IP 默认 type4 / 兼容 *IP 导出形），启动日志明标 'extension: the native CS has no ban file'。Type 字段语义=enabledType（0/1/2/3/4 同 E-04）。"
+    },
+    {
+      "id": "E-15",
+      "title": "GUI 面板面（DialogFunc 0x1400043A0）：列表 dump 格式串 / Save IPS *%s（type∈{3,4}）/ Allow IP 置 type2 / MessageBox 文案——主侧无 GUI",
+      "native_refs": ["0x1400043A0.c:48-55（LB_ADDSTRING 行）", "0x1400043A0.c:118-135（Save/Allow）"],
+      "main_refs": ["AntiDdosGuard.cs:296-309", "AntiDdosGuard.cs:270-276"],
+      "verdict": "未复刻",
+      "severity": "P3",
+      "evidence": "本轮全文复核：v4==0（WM_INITDIALOG 272）分支逐节点 wsprintfA 'IPAddr:%s | HWID:%s | ConetCnt:%d | enabledType:%d | Tick:%d'（Tick 列=GetTickCount()-node+120 即已存在时长）；按钮 1005 刷新列表、1006 存盘（(type-3)<=1 筛选）、1004 关窗、另一支取选中项文本传 sub_140001B10 解封后 MessageBox 'Allow IP sucefully'。",
+      "note": "有意不复刻：GUI 是运维面板非协议面；错拼 'ConetCnt'/'suceful' 按原生保留在主侧 dump 日志格式里。"
+    },
+    {
+      "id": "E-16",
+      "title": "10000 槽池（112B/槽）与偷槽逻辑：原生先找断开>10s 的最旧槽、再找空槽、都没有才 close 新连接",
+      "native_refs": ["0x140010DD0（accept 线程偷槽）", "0x140002CF0.c:19-27"],
+      "main_refs": ["ConnectServerHost.cs:27", "ConnectServerHost.cs:293-299", "ConnectServerHost.cs:287-292"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生槽数组 unk_14062BC00 = 112B × 10000，accept 优先复用断开超 10s 最旧槽、否则空槽、全扫完都没有则 closesocket 静默丢。主侧 ConnectionSlotCount=10_000，TryReserveSlot = _sessions.Count < 10000，满则打 accept: slot pool exhausted 后丢。",
+      "note": "净效果一致（满池丢新连接不踢旧）；主侧无'偷断开槽索引'中间态，注释已说明等价性。"
+    },
+    {
+      "id": "E-17",
+      "title": "断连调用点全表 7 处（全部经 sub_140010900，日志门 BA998）：AntiDDos 封禁/超时清扫 300s/DataSend 积压>4096/OnSend 失败/AcceptThread Recv 失败/WorkerThread 0 字节/OnRecv 失败",
+      "native_refs": ["0x140001920.c:118", "0x140003E20.c:145-149", "0x140010740.c:63-67", "0x140010A50.c:74-78", "0x140010DD0.c:111-115", "0x140011050.c:39-43", "0x140011050.c:91-95"],
+      "main_refs": ["ConnectServerHost.cs:31", "ConnectServerHost.cs:502-533（IdleSweepAsync）", "ClientSession.cs:549-574"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "全库 --callers 0x140010900 得 7 处调用（去重 6 函数）：①0x140001920（file/line 由调用方传入，封禁后）；②0x140003E20 'ConnectServerTimeoutProc':84（超时清扫：槽活 && socket 有效 && GetTickCount()-(+88) > 0x493E0=300000ms）；③0x140010740 'CSocketManager::DataSend':450（发送积压 v13+n4_1>4096，n480=450）；④0x140010A50 'CSocketManager::OnSend':632（WSASend 失败）；⑤0x140010DD0 'CSocketManager::ServerAcceptThread':715（WSARecv 失败）；⑥0x140011050 'CSocketManager::ServerWorkerThread':754（NumberOfBytesTransferred==0，n754=754）；⑦0x140011050 'CSocketManager::OnRecv':555（WSARecv 失败，n537=555）。审计行统一 [SocketManager][Disconnect] (%s,%d) 且 BA998 门。主侧 IdleSweepAsync：IdleKickMilliseconds=0x493E0（ConnectServerHost.cs:31，与原版阈值逐位一致）+ ConnectTicks（连接建立时刻，不刷新）+ 30s 周期扫描 + LogDisconnect(session, \"ConnectServerTimeoutProc\", 84) 同标签同行号。",
+      "note": "超时是'连接绝对寿命'非 idle 计时（+88 连接期间不刷新，断连时顺手写 now 但槽已清不影响）。DataSend 积压断连/WSASend/WSARecv 失败等 IO 面断连在主侧由 socket 异常/会话 Dispose 路径承载（CS-A/CS-B lane 域），审计标签与行号已在 IdleSweep 一处逐位对齐。"
+    }
+  ],
+  "stats": {
+    "total": 17,
+    "一致": 11,
+    "有差": 3,
+    "缺失": 0,
+    "加严": 0,
+    "未复刻": 3,
+    "证据不足": 0,
+    "P0": 0,
+    "P1": 0,
+    "P2": 1,
+    "P3": 5,
+    "corrections_to_prior_forensics": 4,
+    "main_side_comment_fixes": 1
+  }
+}

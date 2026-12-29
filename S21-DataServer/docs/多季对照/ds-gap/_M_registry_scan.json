@@ -1,0 +1,306 @@
+{
+ "register_calls": 320,
+ "distinct_keys": 320,
+ "wildcard_count": 59,
+ "wildcard_list": [
+  {
+   "head": "0x00",
+   "handler": "RegistrationHandler",
+   "host_line": 218
+  },
+  {
+   "head": "0x01",
+   "handler": "CCharacterListHandler",
+   "host_line": 418
+  },
+  {
+   "head": "0x02",
+   "handler": "CCharacterCreateHandler",
+   "host_line": 412
+  },
+  {
+   "head": "0x03",
+   "handler": "CCharacterDeleteHandler",
+   "host_line": 413
+  },
+  {
+   "head": "0x04",
+   "handler": "CCharacterSelectHandler",
+   "host_line": 419
+  },
+  {
+   "head": "0x07",
+   "handler": "CItemSerialHandler",
+   "host_line": 400
+  },
+  {
+   "head": "0x08",
+   "handler": "COptionDataHandler",
+   "host_line": 401
+  },
+  {
+   "head": "0x09",
+   "handler": "CPetItemHandler",
+   "host_line": 402
+  },
+  {
+   "head": "0x0A",
+   "handler": "CCheckTextSyntaxHandler",
+   "host_line": 646
+  },
+  {
+   "head": "0x0B",
+   "handler": "CRenameHandler",
+   "host_line": 552
+  },
+  {
+   "head": "0x0E",
+   "handler": "CharacterHandler",
+   "host_line": 219
+  },
+  {
+   "head": "0x1E",
+   "handler": "CGlobalBroadcast1EHandler",
+   "host_line": 650
+  },
+  {
+   "head": "0x1F",
+   "handler": "CCryWolfInfoHandler",
+   "host_line": 442
+  },
+  {
+   "head": "0x20",
+   "handler": "CGlobalBroadcast20Handler",
+   "host_line": 651
+  },
+  {
+   "head": "0x21",
+   "handler": "CGlobalNoticeHandler",
+   "host_line": 652
+  },
+  {
+   "head": "0x22",
+   "handler": "CLuckyItemHandler",
+   "host_line": 553
+  },
+  {
+   "head": "0x28",
+   "handler": "CQueryManagerHandler",
+   "host_line": 648
+  },
+  {
+   "head": "0x30",
+   "handler": "CCharacterSaveHandler",
+   "host_line": 414
+  },
+  {
+   "head": "0x31",
+   "handler": "CInventorySaveHandler",
+   "host_line": 555
+  },
+  {
+   "head": "0x33",
+   "handler": "COptionDataSaveHandler",
+   "host_line": 415
+  },
+  {
+   "head": "0x34",
+   "handler": "CPetItemSaveHandler",
+   "host_line": 554
+  },
+  {
+   "head": "0x39",
+   "handler": "SqlTemplateHandler",
+   "host_line": 534
+  },
+  {
+   "head": "0x3A",
+   "handler": "SqlTemplateHandler",
+   "host_line": 535
+  },
+  {
+   "head": "0x3B",
+   "handler": "SqlTemplateHandler",
+   "host_line": 536
+  },
+  {
+   "head": "0x3C",
+   "handler": "SqlTemplateHandler",
+   "host_line": 537
+  },
+  {
+   "head": "0x3D",
+   "handler": "SqlTemplateHandler",
+   "host_line": 538
+  },
+  {
+   "head": "0x3E",
+   "handler": "SqlTemplateHandler",
+   "host_line": 539
+  },
+  {
+   "head": "0x3F",
+   "handler": "SqlTemplateHandler",
+   "host_line": 540
+  },
+  {
+   "head": "0x40",
+   "handler": "SqlTemplateHandler",
+   "host_line": 541
+  },
+  {
+   "head": "0x42",
+   "handler": "SqlTemplateHandler",
+   "host_line": 542
+  },
+  {
+   "head": "0x49",
+   "handler": "SqlTemplateHandler",
+   "host_line": 543
+  },
+  {
+   "head": "0x4A",
+   "handler": "SqlTemplateHandler",
+   "host_line": 544
+  },
+  {
+   "head": "0x4B",
+   "handler": "CCharacterListV2Handler",
+   "host_line": 420
+  },
+  {
+   "head": "0x4C",
+   "handler": "CGameIdReorderHandler",
+   "host_line": 416
+  },
+  {
+   "head": "0x4E",
+   "handler": "SqlTemplateHandler",
+   "host_line": 545
+  },
+  {
+   "head": "0x52",
+   "handler": "SqlTemplateHandler",
+   "host_line": 546
+  },
+  {
+   "head": "0x55",
+   "handler": "SqlTemplateHandler",
+   "host_line": 547
+  },
+  {
+   "head": "0x70",
+   "handler": "CLoginNotifyHandler",
+   "host_line": 513
+  },
+  {
+   "head": "0x71",
+   "handler": "COfflineDataMapHandler",
+   "host_line": 634
+  },
+  {
+   "head": "0x72",
+   "handler": "COfflineDataQueryHandler",
+   "host_line": 647
+  },
+  {
+   "head": "0x81",
+   "handler": "CSiege81Handler",
+   "host_line": 382
+  },
+  {
+   "head": "0x82",
+   "handler": "CSiegeNpcInfoHandler",
+   "host_line": 437
+  },
+  {
+   "head": "0x83",
+   "handler": "CSiegeGuildMarkHandler",
+   "host_line": 438
+  },
+  {
+   "head": "0x84",
+   "handler": "CCastleNpcHandler",
+   "host_line": 556
+  },
+  {
+   "head": "0x85",
+   "handler": "CSiegeCalcGuildHandler",
+   "host_line": 439
+  },
+  {
+   "head": "0x86",
+   "handler": "CSiegeGuildUnionInfoHandler",
+   "host_line": 653
+  },
+  {
+   "head": "0x87",
+   "handler": "CSiegeGuildSetHandler",
+   "host_line": 440
+  },
+  {
+   "head": "0x88",
+   "handler": "CSiegeGuildInfoHandler",
+   "host_line": 441
+  },
+  {
+   "head": "0x89",
+   "handler": "CCastleNpcHandler",
+   "host_line": 557
+  },
+  {
+   "head": "0xE0",
+   "handler": "CGuildE0Handler",
+   "host_line": 518
+  },
+  {
+   "head": "0xE2",
+   "handler": "CLoginNotifyHandler",
+   "host_line": 519
+  },
+  {
+   "head": "0xE3",
+   "handler": "SqlTemplateHandler",
+   "host_line": 548
+  },
+  {
+   "head": "0xEA",
+   "handler": "SqlTemplateHandler",
+   "host_line": 549
+  },
+  {
+   "head": "0xED",
+   "handler": "SqlTemplateHandler",
+   "host_line": 550
+  },
+  {
+   "head": "0xEE",
+   "handler": "CEventChipsHandler",
+   "host_line": 558
+  },
+  {
+   "head": "0xF2",
+   "handler": "CMonsterSoulConverterHandler",
+   "host_line": 559
+  },
+  {
+   "head": "0xF6",
+   "handler": "CQuestExpUserInfoSaveHandler",
+   "host_line": 489
+  },
+  {
+   "head": "0xF7",
+   "handler": "CQuestExpHandler",
+   "host_line": 348
+  },
+  {
+   "head": "0xFE",
+   "handler": "CGenericStubHandler",
+   "host_line": 258
+  }
+ ],
+ "conflict_keys": 0,
+ "overwritten_events": 0,
+ "conflict_detail": [],
+ "unresolved": 0
+}

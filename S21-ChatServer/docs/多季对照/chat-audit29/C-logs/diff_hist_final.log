@@ -1,0 +1,45 @@
+
+Key                                    Status    OrigLen RewLen OrigHead RewHead Diffs Ranges                                                                                           Sample
+---                                    ------    ------- ------ -------- ------- ----- ------                                                                                           ------
+alice_auth_request_standard_xor3_xor32 BYTE_DIFF      16     16 0x00     0x00        7 7..9,12..15                                                                                      7:9E->9F 8:CD->CE 9:30->36 12:FF->FC 13:61->60 14:EB->EA 15:E4->E5
+alice_c3_chat_echo                     IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+alice_c3_chat_echo_wire                IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+alice_c3_chat_request                  IDENTICAL      19     19 0x92     0x92        0                                                                                                  
+alice_chat_echo                        IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+alice_chat_echo_wire                   IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+alice_chat_request                     IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+alice_join_update                      IDENTICAL      15     15 0x01     0x01        0                                                                                                  
+alice_join_update_wire                 IDENTICAL      15     15 0x01     0x01        0                                                                                                  
+alice_member_list                      IDENTICAL      19     19 0x02     0x02        0                                                                                                  
+alice_member_list_wire                 IDENTICAL      19     19 0x02     0x02        0                                                                                                  
+alice_rejoin_update                    IDENTICAL      15     15 0x01     0x01        0                                                                                                  
+alice_rejoin_update_wire               IDENTICAL      15     15 0x01     0x01        0                                                                                                  
+alice_wake_echo                        IDENTICAL      13     13 0x04     0x04        0                                                                                                  
+alice_wake_echo_wire                   IDENTICAL      13     13 0x04     0x04        0                                                                                                  
+alice_wake_request                     IDENTICAL      13     13 0x04     0x04        0                                                                                                  
+authentication_response_1              BYTE_DIFF      45     45 0xE1     0xE1        3 35..35,42..43                                                                                    35:11->1E 42:F8->00 43:14->00
+authentication_response_2              BYTE_DIFF      45     45 0xE1     0xE1        4 35..36,42..43                                                                                    35:BB->45 36:05->04 42:F8->00 43:14->00
+bob_auth_request                       BYTE_DIFF      16     16 0x00     0x00       10 6..15                                                                                            6:C5->CB 7:9F->96 8:CF->C1 9:34->3D 10:0B->03 11:5F->5C 12:F4->F2 13:6F->63 14:E5->E9 15:EA->E6
+bob_c3_chat_delivery                   IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+bob_c3_chat_delivery_wire              IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+bob_chat_delivery                      IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+bob_chat_delivery_wire                 IDENTICAL      14     14 0x04     0x04        0                                                                                                  
+bob_member_list                        IDENTICAL      30     30 0x02     0x02        0                                                                                                  
+bob_member_list_wire                   IDENTICAL      30     30 0x02     0x02        0                                                                                                  
+bob_pending_chat                       IDENTICAL      13     13 0x04     0x04        0                                                                                                  
+bob_pending_chat_wire                  IDENTICAL      13     13 0x04     0x04        0                                                                                                  
+bob_rejoin_auth_request                BYTE_DIFF      16     16 0x00     0x00       10 6..15                                                                                            6:CA->CD 7:9E->91 8:CD->C9 9:30->37 10:0C->01 11:52->54 12:FF->F7 13:60->68 14:EA->D5 15:E5->DA
+bob_rejoined_member_list               IDENTICAL      30     30 0x02     0x02        0                                                                                                  
+bob_rejoined_member_list_wire          IDENTICAL      30     30 0x02     0x02        0                                                                                                  
+data_registration                      BYTE_DIFF      58     58 0x00     0x00       10 25..28,32..36,48..48                                                                             25:40->00 26:55->00 27:40->00 28:01->00 32:12->00 33:35->00 34:57->00 35:40->00 36:01->00 48:0A->00
+ip_authorization                       IDENTICAL      35     35 0x50     0x50        0                                                                                                  
+join_registration                      BYTE_DIFF      58     58 0x00     0x00       10 25..28,32..36,48..48                                                                             25:40->00 26:55->00 27:40->00 28:01->00 32:12->00 33:35->00 34:57->00 35:40->00 36:01->00 48:0A->00
+room_creation                          IDENTICAL      32     32 0xA0     0xA0        0                                                                                                  
+room_reinvitation                      BYTE_DIFF     121    121 0xE1     0xE1       42 19..21,29..29,33..36,41..41,57..61,65..69,73..77,81..81,89..91,93..96,105..110,113..114,116..117 19:11->82 20:04->06 21:01->00 29:01->00 33:38->00 34:FC->00 35:6C->00 36:05->00 41:0F->00 57:2F->00 58:35->00 59:01-
+                                                                                                                                                                                        >00
+
+
+
+SUMMARY: keys orig=35 rewrite=35 union=35 identical=27 diff=8 onlyOrig=0 onlyRew=0
+PROBE STATE: orig state=completed success=True ; rewrite state=completed success=True
+VARIANT: orig=standard-xor3-xor32 rewrite=standard-xor3-xor32

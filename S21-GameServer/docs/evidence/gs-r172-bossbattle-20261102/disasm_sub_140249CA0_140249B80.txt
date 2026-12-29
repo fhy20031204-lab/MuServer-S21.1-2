@@ -1,0 +1,282 @@
+FLOAT 0x14083f938 raw=0000a0400000c040 f32=5.0
+FLOAT 0x14083f9bc raw=0000c8420000f042 f32=100.0
+FLOAT 0x14083fa50 raw=0000a0c00000c8c2 f32=-5.0
+=== FUNC 0x140249ca0 0x14024a032
+0x140249ca0	cmp     [rsp+arg_28], 0
+0x140249ca5	mov     ecx, [rsp+arg_20]
+0x140249ca9	movd    xmm1, ecx
+0x140249cad	pshufd  xmm1, xmm1, 0
+0x140249cb2	jnz     short loc_140249D28
+0x140249cb4	cmp     r8d, 1
+0x140249cb8	jnz     short loc_140249CC3
+0x140249cba	cmp     r9d, r8d
+0x140249cbd	jz      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249cc3	lea     eax, [r9-2]
+0x140249cc7	cmp     eax, 1
+0x140249cca	jbe     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249cd0	cmp     r8d, 2
+0x140249cd4	jnz     short loc_140249CE0
+0x140249cd6	cmp     r9d, 1
+0x140249cda	jz      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249ce0	cmp     r8d, 4
+0x140249ce4	jnz     short loc_140249CF0
+0x140249ce6	cmp     r9d, 1
+0x140249cea	jz      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249cf0	cmp     r8d, 3
+0x140249cf4	jnz     loc_140249DA0
+0x140249cfa	cmp     r9d, 1
+0x140249cfe	jz      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249d04	dec     r9d; switch 13 cases
+0x140249d07	cmp     r9d, 0Ch
+0x140249d0b	ja      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249d11	lea     r8, cs:140000000h
+0x140249d18	movsxd  rax, r9d
+0x140249d1b	mov     eax, (jpt_140249D26 - 140000000h)[r8+rax*4]
+0x140249d23	add     rax, r8
+0x140249d26	jmp     rax; switch jump
+0x140249d28	cmp     r8d, 1
+0x140249d2c	jnz     short loc_140249D4D
+0x140249d2e	lea     eax, [r9-1]
+0x140249d32	cmp     eax, r8d
+0x140249d35	jbe     loc_140249F78
+0x140249d3b	cmp     r9d, 3
+0x140249d3f	jnz     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249d45	dec     r9d
+0x140249d48	jmp     loc_140249F85
+0x140249d4d	cmp     r8d, 2
+0x140249d51	jnz     short loc_140249D72
+0x140249d53	lea     eax, [r9-1]
+0x140249d57	cmp     eax, 1
+0x140249d5a	jbe     loc_140249F07
+0x140249d60	cmp     r9d, 3
+0x140249d64	jnz     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249d6a	dec     r9d
+0x140249d6d	jmp     loc_140249F14
+0x140249d72	cmp     r8d, 4
+0x140249d76	jnz     short loc_140249D90
+0x140249d78	lea     eax, [r9-1]
+0x140249d7c	cmp     eax, 1
+0x140249d7f	jbe     short loc_140249DC8
+0x140249d81	cmp     r9d, 3
+0x140249d85	jnz     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249d8b	dec     r9d
+0x140249d8e	jmp     short loc_140249DD5
+0x140249d90	cmp     r8d, 3
+0x140249d94	jnz     short loc_140249DA0
+0x140249d96	cmp     r9d, 1
+0x140249d9a	jnz     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249da0	sub     r8d, 1
+0x140249da4	jz      loc_140249F78
+0x140249daa	sub     r8d, 1
+0x140249dae	jz      loc_140249F07
+0x140249db4	sub     r8d, 1
+0x140249db8	jz      loc_140249D04
+0x140249dbe	cmp     r8d, 1
+0x140249dc2	jnz     def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249dc8	dec     r9d; switch 11 cases
+0x140249dcb	cmp     r9d, 0Ah
+0x140249dcf	ja      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249dd5	lea     r8, cs:140000000h
+0x140249ddc	movsxd  rax, r9d
+0x140249ddf	mov     eax, (jpt_140249DEA - 140000000h)[r8+rax*4]
+0x140249de7	add     rax, r8
+0x140249dea	jmp     rax; switch jump
+0x140249dec	add     [rdx+11Ch], ecx; jumptable 0000000140249DEA case 2
+0x140249df2	retn
+0x140249df3	add     [rdx+340h], ecx; jumptable 0000000140249DEA case 5
+0x140249df9	add     [rdx+344h], ecx
+0x140249dff	retn
+0x140249e00	movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249DEA case 11
+0x140249e08	cvtdq2ps xmm1, xmm1
+0x140249e0b	movd    xmm0, ecx
+0x140249e0f	addss   xmm1, dword ptr [rdx+10Ch]
+0x140249e17	cvtdq2ps xmm0, xmm0
+0x140249e1a	mulss   xmm1, cs:dword_14083F938
+0x140249e22	divss   xmm1, cs:dword_14083F9BC
+0x140249e2a	addss   xmm1, xmm0
+0x140249e2e	cvttss2si eax, xmm1
+0x140249e32	add     [rdx+338h], eax
+0x140249e38	add     [rdx+33Ch], eax
+0x140249e3e	add     [rdx+340h], eax
+0x140249e44	add     [rdx+344h], eax
+0x140249e4a	retn
+0x140249e4b	add     [rdx+120h], ecx; jumptable 0000000140249D26 case 1
+0x140249e51	retn
+0x140249e52	add     [rdx+3A4h], ecx; jumptable 0000000140249D26 case 2
+0x140249e58	retn
+0x140249e59	lea     rdx, aHarmonyrefinem; jumptable 0000000140249D26 case 3
+0x140249e60	mov     ecx, 1
+0x140249e65	jmp     sub_1404B48B0
+0x140249e6a	add     [rdx+148h], ecx; jumptable 0000000140249D26 case 4
+0x140249e70	retn
+0x140249e71	add     [rdx+168h], ecx; jumptable 0000000140249D26 case 5
+0x140249e77	retn
+0x140249e78	add     [rdx+16Ch], ecx; jumptable 0000000140249D26 case 6
+0x140249e7e	retn
+0x140249e7f	movd    xmm0, ecx; jumptable 0000000140249D26 case 7
+0x140249e83	cvtdq2ps xmm0, xmm0
+0x140249e86	addss   xmm0, dword ptr [rdx+0C48h]
+0x140249e8e	movss   dword ptr [rdx+0C48h], xmm0
+0x140249e96	retn
+0x140249e97	movd    xmm0, ecx; jumptable 0000000140249D26 case 8
+0x140249e9b	cvtdq2ps xmm0, xmm0
+0x140249e9e	addss   xmm0, dword ptr [rdx+0C4Ch]
+0x140249ea6	movss   dword ptr [rdx+0C4Ch], xmm0
+0x140249eae	retn
+0x140249eaf	add     [rdx+0CC0h], ecx; jumptable 0000000140249D26 case 9
+0x140249eb5	retn
+0x140249eb6	add     [rdx+0C88h], ecx; jumptable 0000000140249D26 case 11
+0x140249ebc	retn
+0x140249ebd	lea     rdx, aHarmonyrefinem_0; jumptable 0000000140249D26 case 12
+0x140249ec4	mov     ecx, 1
+0x140249ec9	jmp     sub_1404B48B0
+0x140249ece	movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249D26 case 13
+0x140249ed6	cvtdq2ps xmm1, xmm1
+0x140249ed9	movd    xmm0, ecx
+0x140249edd	addss   xmm1, dword ptr [rdx+10Ch]
+0x140249ee5	cvtdq2ps xmm0, xmm0
+0x140249ee8	mulss   xmm1, cs:dword_14083F938
+0x140249ef0	divss   xmm1, cs:dword_14083F9BC
+0x140249ef8	addss   xmm1, xmm0
+0x140249efc	cvttss2si eax, xmm1
+0x140249f00	add     [rdx+168h], eax
+0x140249f06	retn
+0x140249f07	dec     r9d; switch 11 cases
+0x140249f0a	cmp     r9d, 0Ah
+0x140249f0e	ja      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249f14	lea     r8, cs:140000000h
+0x140249f1b	movsxd  rax, r9d
+0x140249f1e	mov     eax, (jpt_140249F29 - 140000000h)[r8+rax*4]
+0x140249f26	add     rax, r8
+0x140249f29	jmp     rax; switch jump
+0x140249f2b	add     [rdx+338h], ecx; jumptable 0000000140249F29 case 5
+0x140249f31	add     [rdx+33Ch], ecx
+0x140249f37	retn
+0x140249f38	movd    xmm0, dword ptr [rdx+16Ch]; jumptable 0000000140249F29 case 11
+0x140249f40	cvtdq2ps xmm0, xmm0
+0x140249f43	addss   xmm0, dword ptr [rdx+10Ch]
+0x140249f4b	mulss   xmm0, cs:dword_14083FA50
+0x140249f53	divss   xmm0, cs:dword_14083F9BC
+0x140249f5b	cvttss2si eax, xmm0
+0x140249f5f	sub     [rdx+338h], eax
+0x140249f65	sub     [rdx+33Ch], eax
+0x140249f6b	sub     [rdx+340h], eax
+0x140249f71	sub     [rdx+344h], eax
+0x140249f77	retn
+0x140249f78	dec     r9d; switch 11 cases
+0x140249f7b	cmp     r9d, 0Ah
+0x140249f7f	ja      def_140249D26; jumptable 0000000140249D26 default case, case 10
+0x140249f85	lea     r8, cs:140000000h
+0x140249f8c	movsxd  rax, r9d
+0x140249f8f	mov     eax, (jpt_140249F9A - 140000000h)[r8+rax*4]
+0x140249f97	add     rax, r8
+0x140249f9a	jmp     rax; switch jump
+0x140249f9c	add     [rdx+118h], ecx; jumptable 0000000140249DEA case 1
+0x140249fa2	retn
+0x140249fa3	add     [rdx+124h], ecx; jumptable 0000000140249DEA case 3
+0x140249fa9	retn
+0x140249faa	add     [rdx+398h], ecx; jumptable 0000000140249DEA case 4
+0x140249fb0	retn
+0x140249fb1	movdqu  xmm0, xmmword ptr [rdx+348h]; jumptable 0000000140249F9A case 5
+0x140249fb9	paddd   xmm0, xmm1
+0x140249fbd	movdqu  xmmword ptr [rdx+348h], xmm0
+0x140249fc5	retn
+0x140249fc6	add     [rdx+0C10h], ecx; jumptable 0000000140249DEA case 6
+0x140249fcc	retn
+0x140249fcd	add     [rdx+0C18h], ecx; jumptable 0000000140249DEA case 7
+0x140249fd3	retn
+0x140249fd4	add     [rdx+0BF8h], ecx; jumptable 0000000140249DEA case 8
+0x140249fda	retn
+0x140249fdb	add     [rdx+0C8Ch], ecx; jumptable 0000000140249DEA case 10
+0x140249fe1	retn
+0x140249fe2	movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249F9A case 11
+0x140249fea	cvtdq2ps xmm1, xmm1
+0x140249fed	movd    xmm0, ecx
+0x140249ff1	addss   xmm1, dword ptr [rdx+10Ch]
+0x140249ff9	cvtdq2ps xmm0, xmm0
+0x140249ffc	mulss   xmm1, cs:dword_14083F938
+0x14024a004	divss   xmm1, cs:dword_14083F9BC
+0x14024a00c	addss   xmm1, xmm0
+0x14024a010	movdqu  xmm0, xmmword ptr [rdx+348h]
+0x14024a018	cvttss2si eax, xmm1
+0x14024a01c	movd    xmm1, eax
+0x14024a020	pshufd  xmm1, xmm1, 0
+0x14024a025	paddd   xmm1, xmm0
+0x14024a029	movdqu  xmmword ptr [rdx+348h], xmm1
+0x14024a031	retn; jumptable 0000000140249D26 default case, case 10
+=== FUNC 0x140249b80 0x140249c99
+0x140249b80	push    rbx
+0x140249b82	push    rbp
+0x140249b83	push    rsi
+0x140249b84	push    rdi
+0x140249b85	push    r12
+0x140249b87	push    r13
+0x140249b89	push    r14
+0x140249b8b	push    r15
+0x140249b8d	sub     rsp, 38h
+0x140249b91	movzx   r15d, r8b
+0x140249b95	mov     rsi, rdx
+0x140249b98	xor     ebp, ebp
+0x140249b9a	mov     r13d, 2BFFh
+0x140249ba0	mov     r12d, 0FFFFh
+0x140249ba6	nop     word ptr [rax+rax+00000000h]
+0x140249bb0	mov     rax, [rsi+498h]
+0x140249bb7	imul    rcx, rbp, 138h
+0x140249bbe	movsx   r8d, word ptr [rcx+rax+6]
+0x140249bc4	cmp     r8w, r13w
+0x140249bc8	ja      loc_140249C7B
+0x140249bce	cmp     byte ptr [rcx+rax+0E4h], 0
+0x140249bd6	jz      loc_140249C7B
+0x140249bdc	movzx   edx, word ptr [rcx+rax+114h]
+0x140249be4	cmp     dx, r12w
+0x140249be8	jz      short loc_140249BEF
+0x140249bea	test    dl, 0Fh
+0x140249bed	jnz     short loc_140249C15
+0x140249bef	movzx   edx, word ptr [rcx+rax+116h]
+0x140249bf7	cmp     dx, r12w
+0x140249bfb	jz      short loc_140249C02
+0x140249bfd	test    dl, 0Fh
+0x140249c00	jnz     short loc_140249C15
+0x140249c02	movzx   edx, word ptr [rcx+rax+118h]
+0x140249c0a	cmp     dx, r12w
+0x140249c0e	jz      short loc_140249C7B
+0x140249c10	test    dl, 0Fh
+0x140249c13	jz      short loc_140249C7B
+0x140249c15	mov     edx, r8d
+0x140249c18	call    sub_1402499C0
+0x140249c1d	mov     r14d, eax
+0x140249c20	test    eax, eax
+0x140249c22	jz      short loc_140249C7B
+0x140249c24	imul    rdi, rbp, 138h
+0x140249c2b	xor     ebx, ebx
+0x140249c2d	add     rdi, 114h
+0x140249c34	nop     dword ptr [rax+00h]
+0x140249c38	nop     dword ptr [rax+rax+00000000h]
+0x140249c40	mov     rcx, [rsi+498h]
+0x140249c47	lea     rdx, [rdi+rbx*2]
+0x140249c4b	movzx   r8d, word ptr [rdx+rcx]
+0x140249c50	mov     r9d, r8d
+0x140249c53	and     r9d, 0Fh
+0x140249c57	jz      short loc_140249C72
+0x140249c59	shr     r8d, 5
+0x140249c5d	mov     rdx, rsi
+0x140249c60	mov     [rsp+78h+var_50], r15b
+0x140249c65	mov     [rsp+78h+var_58], r8d
+0x140249c6a	mov     r8d, r14d
+0x140249c6d	call    sub_140249CA0
+0x140249c72	inc     rbx
+0x140249c75	cmp     rbx, 3
+0x140249c79	jnz     short loc_140249C40
+0x140249c7b	inc     rbp
+0x140249c7e	cmp     rbp, 0Ch
+0x140249c82	jnz     loc_140249BB0
+0x140249c88	add     rsp, 38h
+0x140249c8c	pop     r15
+0x140249c8e	pop     r14
+0x140249c90	pop     r13
+0x140249c92	pop     r12
+0x140249c94	pop     rdi
+0x140249c95	pop     rsi
+0x140249c96	pop     rbp
+0x140249c97	pop     rbx
+0x140249c98	retn

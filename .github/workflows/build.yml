@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # 服务端为非托管互操作优化过，且文档/路径含中文，统一在 Windows 上验证
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Verify unpacked binaries (SHA256)
+        # artifacts/unpacked-s21/ 是入库的 S21 脱壳件（版权归 MUDevs，见 NOTICE.md）。
+        # 每次推送复验：清单与实际文件必须逐字节一致。
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = 'artifacts/unpacked-s21'
+          Get-Content "$dir/SHA256SUMS.txt" | ForEach-Object {
+            if ($_ -match '^\s*$') { return }
+            $parts = $_ -split '\s+', 2
+            $expect = $parts[0].Trim().ToLower()
+            $file = $parts[1].Trim() -replace '^\*', ''
+            $actual = (Get-FileHash -Algorithm SHA256 "$dir/$file").Hash.ToLower()
+            if ($actual -ne $expect) { throw "SHA256 mismatch: $file" }
+            Write-Host "OK  $file"
+          }
+
+      - name: Restore
+        run: dotnet restore MU.Server.sln
+
+      - name: Build
+        # 仓库开了 TreatWarningsAsErrors：警告即失败，这是有意的
+        run: dotnet build MU.Server.sln -c Release --no-restore
+
+      - name: Self-test (DataServer)
+        # 公开仓不含 MUDevs 数据表；DataServer 的自检不依赖库、也不依赖这些表
+        run: dotnet S21-DataServer/src/bin/Release/net8.0/DataServer.Rewrite.dll --self-test

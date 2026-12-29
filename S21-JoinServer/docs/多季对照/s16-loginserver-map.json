@@ -1,0 +1,154 @@
+{
+  "server": "S16",
+  "peer": "参考-S16-Legend/LoginServer（承担 JoinServer 角色）",
+  "s21": "S21-JoinServer/src",
+  "date": "2026-11-03",
+  "criteria": "19-DS多赛季功能与结构对照-2026-11-03.md §0：内码/头码不作依据，按业务动作与结构判；S16 5字节自研头与 C1 不通约，语义映射",
+  "rows": [
+    {
+      "domain": "D1 登录认证",
+      "old": "ACCOUNT_LOGIN(3) 入队→出队后 7 表 LEFT JOIN 一次取全（账号+密码 / guid / 账号+master_pc 设备三分支），sha256(账号:小写密码) 在 WHERE 比较；门序：封号(banned/blocked/warning)→同组在线→服禁用→名单服→golden 服→三张 block 表复核；结果码 0-8；成功回帧带 security_code/facebook_status/golden_channel/authorized",
+      "s21": "head 0x01 分步门序：字符集双检查→BanMacInfo HWID 封禁→WZMD5 或明文 raw-byte 比较→[0x76] 重复支门→回 [46]（0/1/2/3/97）；restore(0x40) 才建记录、默认不写 WZ_CONNECT_MEMB",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "参考-S16-Legend/LoginServer/LoginQueue.cpp:95-113,117-297; Common/LoginDatabase.cpp:27-36; Common/Common.h:266-274",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1040-1210; src/JoinProtocol.cs:37-56",
+      "note": "取数形态（一次 JOIN vs 分步）、哈希族（sha256 vs WZMD5/明文）、门集与结果码集三者皆差；S16 的 BANNED/MAX_USER/golden 门在 S21 登录面无承载，封禁判定归 restore bloc_code→25 与 BanMacInfo→97"
+    },
+    {
+      "domain": "D2 登录排队",
+      "old": "LockedQueue + 主循环 100ms 闸，每轮 >100 条即停，每 500ms 清离线/超时 moving",
+      "s21": "无登录排队：帧内联派发（_pendingDispatch 仅是已收未派发计数）；1 秒清扫只动 move 置位 ≥30s 的记录",
+      "verdict": "旧季无对应",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/LoginServer/Main.cpp:64,100-105; LoginQueue.cpp:27-85",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:87-89,2427; docs/JoinServer_总览_2026-10-27.md §二",
+      "note": "S16 独有，S21 原版 12 类入口无排队 → 判代际删减，不要求我方补（口径 3）"
+    },
+    {
+      "domain": "D3 换服/迁移",
+      "old": "SERVER_MOVE(5)：生成 auth[4] 一次性令牌；门：记录存在→cur_server 匹配→未在迁移→目标在线/未禁用→percent<100；CheckDestServer 按 world_server 表做 world→server 回退重定向；SERVER_AUTH(6)：auth[4] 全等+dest==本服，成功回 start_server/world/x/y 等；令牌落库 accounts_status.warp_auth_1..4；Account.MovingTime 超时清扫",
+      "s21": "head 0x03 换服：TryValidateMove 门序→目标 Cur<Max 严格→三表限流→先回帧后写库→CommitMove 写 16B 戳；head 0x04 重连=16B 戳全等门；30 秒换服窗清扫",
+      "verdict": "一致",
+      "severity": "",
+      "evidence_old": "参考-S16-Legend/LoginServer/AuthSocket.cpp:150-198,222-294; ServerList.cpp:128-198; Common/LoginDatabase.cpp:39-40; LoginQueue.cpp:50-59",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:2140-2333,1467-1481,2427; src/AccountRegistry.cs:452-455",
+      "note": "职责级一致：一次性令牌(4×i32+落库)与 16B 戳(内存记录)是同职责两种代际形态；S16 独有 world→server 重定向与 percent 容量语义，S21 容量判 Cur<Max，记备注"
+    },
+    {
+      "domain": "D4 顶号/重复登录",
+      "old": "登录成功即按组广播 ACCOUNT_KICK(type=1) 踢旧会话；组内已登录→result ONLINE(3)+ACCOUNT_ONLINE 广播；成功后 SL_ACCOUNT_DUPLICATE 组广播；ACCOUNT_RECONNECT(2) 供 GS 重连上报",
+      "s21": "重复登录→result 3，先回帧后向旧记录归属服定向推 C1 20 30；[0x76] 置位=跳过重复支、照常验证回帧；HonorLoginBlockedFlag 双取值都回码",
+      "verdict": "一致",
+      "severity": "",
+      "evidence_old": "参考-S16-Legend/LoginServer/LoginQueue.cpp:247-294; AuthSocket.cpp:112-117",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1195-1258,1063-1074",
+      "note": "职责级一致：都做重复登录回码+促使旧会话下线；机制差记备注：S16 组广播 vs S21 定向单服推送，S16 无 [0x76] 等价门"
+    },
+    {
+      "domain": "D5 封禁",
+      "old": "COMPLETE_BAN(9)：连坐自动 INSERT IGNORE 三表 block_diskserial/block_mac/block_ip 并组广播；登录成功后复核三张 block 表→WRONG_ACCOUNT；accounts_banned+blocked 封号门；accounts_security 连接审计表为连坐数据源",
+      "s21": "bloc_code==1→restore 25；BanMacInfo HWID 封禁→登录 97；HWID 例外名单豁免；无 IP/MAC/盘序运行中连坐写黑名单面",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "参考-S16-Legend/LoginServer/LoginQueue.cpp:519-553,210-245,507-513; AuthSocket.cpp:305-312; Common/LoginDatabase.cpp:70-72",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1992-1997,1270-1288; src/SqlAccountRepository.cs:31,70; src/HardwareIdExceptionList.cs",
+      "note": "封禁双侧都有，但 S16 运行中连坐自动拉黑在 S21 原版 12 类入口无承载 → 该子职责代际删减（归属外部封禁工具/网页，见手册 §协议速查入口表）"
+    },
+    {
+      "domain": "D6 设备/HWID 语义",
+      "old": "disk_serial+mac 三用途：登录凭据分支（master_pc autologin）、连坐封禁键 block_diskserial、安全码授权键 accounts_validation/warning(account_id,disk_serial)",
+      "s21": "HWID 三用途：容量约束（同 HWID 名额原子预占，FreeServer/例外/短 HWID 不预占）、封禁键 BanMacInfo、MEMB_STAT.HardwareID 落库",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "参考-S16-Legend/Common/LoginDatabase.cpp:32-36; LoginServer/LoginQueue.cpp:160-168,327-358",
+      "evidence_s21": "S21-JoinServer/src/AllowConnectionManager.cs:384-404; src/SqlAccountRepository.cs:31,221",
+      "note": "设备指纹同源但职责分叉非演化：S16 认证增强(autologin)+封禁 vs S21 容量治理(名额预占)+封禁；封禁用途同构（block_mac≈BanMacInfo）"
+    },
+    {
+      "domain": "D7 踢线",
+      "old": "ACCOUNT_KICK(7) 协议入口：KickAccount 标记 offline+按组广播全员；GS 断链→ServerClose→该服全部账号标记下线",
+      "s21": "无 head 级踢人入口：-5=原版管理 GUI 踢语义（重写无 GUI 无对等物，status.json 代窗口）；顶号 C1 20 30；清扫推 C1 28 02；断链清理走 TearDown+DB 失败延迟重试",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/LoginServer/LoginQueue.cpp:380-391; AuthSocket.cpp:296-303; ServerList.cpp:72-79",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:687-738,2636-2660,2769; docs/JoinServer_总览_2026-10-27.md §二",
+      "note": "S16 踢人是 GS 可请求的协议入口，S21 原版踢人是进程内 GUI 动作（-5）；S16 断链即全服下线标记 vs S21 按记录清理+延后重试"
+    },
+    {
+      "domain": "D8 在线状态/人数",
+      "old": "PERCENT(1) 上报 percent/flag/type 更新服务态；账号级自动广播 ACCOUNT_ONLINE/SL_ACCOUNT_DUPLICATE；online 落库 accounts_status + 启动全量清零 QUERY_LOGIN_ACCOUNT_CLEAN",
+      "s21": "head 0x20 人数上报 + C1 0C 40 广播（含上报者，≥6000ms 限频）；在线落库=WZ_CONNECT_MEMB/WZ_DISCONNECT_MEMB；无启动清零（下线写库→回帧→摘记录）",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/LoginServer/AuthSocket.cpp:105-110; ServerList.cpp:81-93; Main.cpp:59; Common/LoginDatabase.cpp:44",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1712-1749; src/SqlAccountRepository.cs:221,240",
+      "note": "人数/负载上报双侧等价（percent 同在）；S16 有账号级自动广播、S21 是查询驱动 head 0x30→C1 28 42；落库表不同（accounts_status vs MEMB_STAT）"
+    },
+    {
+      "domain": "D9 黄金通道 TYPE（golden_channel）",
+      "old": "SL_ACCOUNT_CONNECT_TYPE(11)→UPDATE accounts_status.type；登录门：golden 服 + current_time>golden_channel → ERROR(7)",
+      "s21": "grep golden 在 S21-JoinServer/src 零命中；手册明示计费/VIP 类无 S21 原版承载证据的分支不移植",
+      "verdict": "旧季无对应",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/LoginServer/AuthSocket.cpp:364-377; LoginQueue.cpp:199-202; Common/LoginDatabase.cpp:46,80-81",
+      "evidence_s21": "S21-JoinServer/src（grep golden=0 命中）; docs/JoinServer_协议与取证手册.md §多赛季参照",
+      "note": "S16 独有，S21 原版无承载 → 判代际删减（已删）"
+    },
+    {
+      "domain": "D10 服务注册与心跳",
+      "old": "CONNECT(0)：ServerOpen 记 port/ip/flag/type+回帧；断链即 ServerClose 下线；1s 定时重载 world_server 表；无 UDP",
+      "s21": "head 0x00 注册 ack 先行+已有清单只向新注册者回放 C1 5D 50（零 blob 不合成）；head 0x50 服务信息 16B IP insert-only；UDP 心跳 8B C1 08 02 每秒发 CS",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "参考-S16-Legend/LoginServer/AuthSocket.cpp:93-103; ServerList.cpp:20-29,61-70; Main.cpp:107-112",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:842-945,946,2896-2937",
+      "note": "注册/状态上报职责双侧等价；承载差：S16 存活性=TCP 存活+断链摘除 vs S21 注册表 insert-only 不随断链摘除+独立 UDP 心跳；world_server 周期重载 S21 无对应"
+    },
+    {
+      "domain": "D11 结构面（不记缺口）",
+      "old": "5B CUSTOM_PACKET_HEAD{headcode,size,server}+unordered_map 表驱动+定长切帧；MySQL PrepareStatement 宏表驱动数据面（LoginServer 用 26 条 QUERY_LOGIN_*）；boost 网络线程池+主循环定时器；组=code/20",
+      "s21": "C1 头 (head,sub) 两级+switch 派发；SqlClient 参数化+WZ_* 过程/直查（9 接口）分步取数；.NET 双监听共享准入门；1s 清扫/UDP 定时器",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/Common/PacketDefine.h:4-19; LoginServer/AuthSocket.cpp:21-42,54-81; Common/LoginDatabase.cpp:18-88; Common/Common.h:232",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:779-841,391-586; src/JoinProtocol.cs; src/SqlAccountRepository.cs:31-254; src/JoinServerOptions.cs:174,419",
+      "note": "组织形态代际差，不是功能缺口（口径 1/4）；组(server/20)概念仅 S16 有"
+    },
+    {
+      "domain": "D12 我方独有入口（等级/账号查询）",
+      "old": "S16 LoginServer 12 opcode 全枚举查无：等级、写等级、账号查询不在协议面",
+      "s21": "head 0x05 等级查询 / 0x11 写等级 / 0x30 账号查询→C1 28 42，均为 S21 原版 12 类入口",
+      "verdict": "我方多实现",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/Common/LoginServerPacket.h:16-34（全枚举）",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1616,1690,1753-1806; src/JoinProtocol.cs:838,1024",
+      "note": "按 S21 原版还原的代际新增，不记 rewrite 漏实现（口径 3）"
+    },
+    {
+      "domain": "D13 我方独有运维/台架",
+      "old": "对应物仅控制台+4 日志文件；无热重载/抓包/状态窗",
+      "s21": "三名单热重载、JoinCapture 捕获回放、MiniDump、status.json 代原生窗口、六类自检台架、UDP 心跳",
+      "verdict": "我方多实现",
+      "severity": "低",
+      "evidence_old": "参考-S16-Legend/LoginServer/Main.cpp:20-29",
+      "evidence_s21": "S21-JoinServer/src/ListReloadWatcher.cs; src/JoinCapture.cs; src/SelfTest.cs; docs/JoinServer_总览_2026-10-27.md §二",
+      "note": "台架与运维强化；原版 UDP/窗口有承载，重写以 status.json/捕获工具等价承载（记台架）"
+    }
+  ],
+  "stats": {
+    "rows": 13,
+    "verdicts": { "一致": 2, "有差": 7, "我方多实现": 2, "旧季无对应": 2, "证据不足": 0 },
+    "severity_within_有差": { "高": 0, "中": 4, "低": 3 }
+  },
+  "positioning": "S13 MuEmu（独立 JoinServer 工程、C1/MEMB_STAT/WZ_* 血统）比 S16 更接近 S21 原版形态；S16 是 Dudusiao 自研 5B 头协议，只作职责参照与独有增强蓝本。证据：docs/JoinServer_协议与取证手册.md §多赛季参照表；emulador-muemu-s13/source-files/JoinServer/",
+  "known_old_defects": [
+    "LOGIN_RESULT_WRONG_PASSWORD(0) 永不产生：密码在 JOIN WHERE，错密码=无行=WRONG_ACCOUNT(2)（LoginQueue.cpp:90,107-115; Common.h:266）",
+    "LOGIN_RESULT_THREE_TIMES(8) 实际语义=目标服不在 server_map（疑似非法连接），与名称无关（LoginQueue.cpp:204-207）",
+    "LoginQueue::Update 的 30s VerifyTick 分支为死代码（LoginQueue.cpp:67-70）",
+    "启动全量 UPDATE accounts_status SET online=0，LS 重启误清全部在线态（Main.cpp:59; LoginDatabase.cpp:44）",
+    "Process 内 ACCOUNT_KICK pMsg 遮蔽外层回帧变量（LoginQueue.cpp:253）",
+    "CompleteAccountBan 注释掉 accounts 级封号 UPDATE，连坐只写三张 block 表（LoginQueue.cpp:525-535）",
+    "安全码错误计数为内存态，重启归零，仅靠 accounts_warning 行做过期（LoginQueue.h:198; LoginQueue.cpp:160-164）"
+  ]
+}

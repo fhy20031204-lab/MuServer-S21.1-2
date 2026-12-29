@@ -1,0 +1,103 @@
+功能域	子项	证据(file:line)	职责一句话	关键细节(长度/字段/过程名/常量)	备注
+协议-帧头	PBMSG_HEAD	JoinServerProtocol.h:18-37	单字节长度帧头 C1，含 set/setE 两个构造	3 字节: type(0xC1/0xC3) size head	实际全项目只用 C1 版本
+协议-帧头	PSBMSG_HEAD	JoinServerProtocol.h:39-61	带 subh 的单字节长度帧头	4 字节: type size head subh	未接线（无使用点）
+协议-帧头	PWMSG_HEAD	JoinServerProtocol.h:63-84	双字节长度帧头 C2	4 字节: type size[2] head；set 内 size[0]=高字节 size[1]=低字节(h:68-69)	未接线
+协议-帧头	PSWMSG_HEAD	JoinServerProtocol.h:86-110	带 subh 的双字节长度帧头	5 字节: type size[2] head subh	未接线
+协议-字节序	SET_NUMBER*/MAKE_NUMBER*	JoinServerProtocol.h:3-12	大小端拆字节/拼字宏，共 9 个	SET_NUMBERHB/LB/HW/LW/HDW/LDW + MAKE_NUMBERW/DW/QW	仅 PWMSG_HEAD.set 用到 HB/LB
+协议-分派	JoinServerProtocolCore	JoinServerProtocol.cpp:11-51	按 head 分发 11 个入站处理函数，并刷新该 GS 心跳	首行 gServerManager[index].m_PacketTime=GetTickCount()(cpp:13)；case 0x00/01/02/03/04/05/10/11/12/20/30	无 default 分支，未知 head 静默丢弃
+协议-分帧	DataRecv	SocketManager.cpp:245-321	从 TCP 字节流切包并投递到协议队列	C1 取 lpMsg[count+1] 为长度；C2 取 MAKEWORD(buff[c+2],buff[c+1])；size<3 或 >8192 → 断链(cpp:277)	只认 C1/C2；遇到 C3/C4 走 else 报 header error 并断链(cpp:271-275)
+协议-0x00	SDHP_SERVER_INFO GS 注册	JoinServerProtocol.h:116-123；JoinServerProtocol.cpp:53-66	GS 上线登记，回 C1:00 result=1 ItemCount=0	recv 计算 58B: 3+type(1)+ServerPort(2)+ServerName[50]+ServerCode(2)；send 8B: 3+result(1)+对齐+DWORD ItemCount	顺序特殊: 先回包(cpp:63)再 SetServerInfo(cpp:65)；ItemCount 恒 0，字段存在但永无数据
+协议-0x01	SDHP_CONNECT_ACCOUNT 登录	JoinServerProtocol.h:125-132,215-226；JoinServerProtocol.cpp:95-245	核心登录校验：账号语法→容量→密码(明文/MD5)→已在线→封号→等级→写在线表	recv 计算 54B: 3+index(2)+account[11]+password[21]+IpAddress[16]；send 计算 70B: 3+index(2)+account[11]+password[21]+PersonalCode[8]+result(1)+BlockCode(1)+pad+AccountLevel(2)+AccountExpireDate[20]	password[21] 字段在 send 结构里但从头到尾未赋值(cpp:99-105 只设 header/index/account/result) → 每次回包带走 21B 未初始化栈内容；result 语义: 0=密码错(cpp:147) 1=成功 2=语法非法或查无账号 3=已在线(cpp:184) 4=超容量(cpp:126)；result=2 被两种不同原因共用(cpp:109 与 cpp:136)
+协议-0x02	SDHP_DISCONNECT_ACCOUNT 下线	JoinServerProtocol.h:134-140,228-234；JoinServerProtocol.cpp:247-293	四道校验后落库 WZ_DISCONNECT_MEMB、回包、删内存记录	recv 计算 32B: 3+index(2)+account[11]+IpAddress[16]；send 计算 18B: 3+index(2)+account[11]+result(1)+pad；换服保护 30000ms(cpp:277)	IpAddress 收到但从未参与校验；校验顺序: 表内存在→UserIndex 相等→ServerCode 相等→非换服中
+协议-0x03	SDHP_MAP_SERVER_MOVE 换服申请	JoinServerProtocol.h:142-153,236-252；JoinServerProtocol.cpp:295-388	校验目标服在线且未满员后生成 4 个 AuthCode 并置换服态	recv 计算 36B: 3+index(2)+account[11]+name[11]+GameServerCode(2)+NextServerCode(2)+map(2)+x(1)+y(1)；send 计算 52B(尾部 4×DWORD)	AuthCode1=GetTickCount() AuthCode2=%10000 AuthCode3=%777 AuthCode4=%8911(cpp:365-371)；容量门 cpp:348 用 m_CurUserCount>=m_MaxUserCount；map/x/y 原样回传
+协议-0x04	SDHP_MAP_SERVER_MOVE_AUTH 换服核销	JoinServerProtocol.h:155-166,254-269；JoinServerProtocol.cpp:390-480	目标服持 4 个 AuthCode 回来核销，返回封号/等级/上一服坐标	recv 计算 48B: 3+index(2)+account[11]+name[11]+LastServerCode(2)+4×DWORD AuthCode；send 计算 66B	四码必须全等(cpp:420)，失败统一 result=4(cpp:408/415/422)；成功后才清零换服态(cpp:465-479)；不校验 AuthCode 是否过期，只靠 30s 清道夫
+协议-0x05	SDHP_ACCOUNT_LEVEL 查等级	JoinServerProtocol.h:168-173,271-278；JoinServerProtocol.cpp:482-513	按账号取 AccountLevel/AccountExpireDate 单发回包	recv 计算 16B: 3+index(2)+account[11]；send 计算 38B: 3+index(2)+account[11]+AccountLevel(2)+AccountExpireDate[20]	账号不在内存表则直接 return 不发包(cpp:486-489)；查询失败也直接 return(cpp:502)，该路径 pMsg.AccountLevel 未初始化
+协议-0x10	SDHP_MAP_SERVER_MOVE_CANCEL 取消换服	JoinServerProtocol.h:175-180；JoinServerProtocol.cpp:515-537	仅按 account 清空换服态与坐标/AuthCode	recv 计算 16B: 3+index(2)+account[11]；无回包	不校验 index、不校验 GameServerCode：任意已连接 GS 可取消他人换服
+协议-0x11	SDHP_ACCOUNT_LEVEL_SAVE 等级保存	JoinServerProtocol.h:182-189；JoinServerProtocol.cpp:539-544	直接执行 WZ_SetAccountLevel 落库	recv 计算 24B: 3+index(2)+account[11]+AccountLevel(2)+pad+AccountExpireTime(DWORD)	无回包、无存在性校验、无 ServerCode 校验；唯一一条"写"SQL 由协议直接触发
+协议-0x12	SDHP_CONNECT_ACCOUNT 预占账号(GJConfirmAccountRecv)	JoinServerProtocol.cpp:41-43,68-93	登录前把账号写入内存表，无密码校验、无回包	复用 SDHP_CONNECT_ACCOUNT_RECV 强转(cpp:42)；写 GameServerCode=gServerManager[index].m_ServerCode(cpp:78)	头文件里没有 0x12 的结构体、也没有 "// C1:12" 注释（唯一无注释的 head）；仅当账号不存在时插入，已存在则整段跳过
+协议-0x20	SDHP_SERVER_USER_INFO 人数上报	JoinServerProtocol.h:191-196；JoinServerProtocol.cpp:546-551	把 GS 的当前/最大人数存入注册表	recv 计算 8B: 3+CurUserCount(2)+MaxUserCount(2)；无回包	是换服容量门(cpp:348)的唯一数据来源
+协议-0x30	SDHP_EXTERNAL_DISCONNECT_ACCOUNT 外部踢人	JoinServerProtocol.h:198-202；JoinServerProtocol.cpp:553-563	按账号查所属服，向该服发 C1:02 result=0	recv 计算 14B: 3+account[11]；转发 index 取内存表 UserIndex 而非包内值	踢人后不删内存记录，等该服回 0x02 才真删
+协议-下行0x30	JGAccountAlreadyConnectedSend	JoinServerProtocol.h:280-285；JoinServerProtocol.cpp:587-605	告知旧服"同账号在别处登录"	C1:30，计算 16B: 3+index(2)+account[11]	唯一触发点 cpp:186（0x01 result=3 分支）；FindServerByCode 失败则静默丢弃
+协议-下行0x02	JGExternalDisconnectAccountSend	JoinServerProtocol.h:228-234；JoinServerProtocol.cpp:565-585	向指定服下发下线指令	result 恒 0；计算 18B	三个调用点: cpp:562(0x30)、AccountManager.cpp:38(超时清道夫)、AccountManager.cpp:178(未接线)
+协议-安全	S13 无 GS↔JS 鉴权握手	SocketManager.cpp:565-577；AllowableIpList.cpp:85-99	仅靠 IP 白名单挡非授权 GS，而该白名单恒放行	CheckAllowableIp 首行 return 1	任何可达 55970 的进程都能发 0x01 伪造登录
+SQL	连接	QueryManager.cpp:27-53	ODBC 直连（SQLConnect），单连接单 STMT 串行	ExecQuery 缓冲 4096B(cpp:97)；列上限 MAX_COLUMNS=100(h:7)；单列取值缓冲 8192B(h:41)	全局单例 gQueryManager，无连接池
+SQL	断线自愈	QueryManager.cpp:76-93	诊断时若 SqlState=="08S01" 则原地重连	仅处理 08S01 一种错误码(cpp:89)	其它连接错误只打日志，不重连
+SQL	SELECT memb__pwd（明文分支）	JoinServerProtocol.cpp:133	取密码做 strcmp	SELECT memb__pwd FROM MEMB_INFO WHERE memb___id='%s'	MD5Encryption==0 时走此路(cpp:131)
+SQL	SELECT memb__pwd（MD5 分支）	JoinServerProtocol.cpp:157	取二进制密码做 MD5_CheckValue	同句 SQL，改 GetAsBinary + MD5_CheckValue(pwd,stored,MakeAccountKey(account))(cpp:167-171)	存储值按 hex 字符串转二进制(cpp:248-272)
+SQL	SELECT sno__numb,bloc_code	JoinServerProtocol.cpp:190	取个人码与封号标记	SELECT sno__numb,bloc_code FROM MEMB_INFO WHERE memb___id='%s'；sno__numb→PersonalCode[8]（按字符串读）(cpp:198)，bloc_code→BlockCode(BYTE)(cpp:200)	只透传给 GS，JS 自身不用 BlockCode 拦人
+SQL	SELECT sno__numb,bloc_code（换服）	JoinServerProtocol.cpp:427	换服核销时重取封号信息	同上；失败 result=2(cpp:430)	换服不复核密码，只复用 0x03 阶段留下的 AuthCode
+SQL	EXEC WZ_GetAccountLevel	JoinServerProtocol.cpp:204	取账号等级与到期时间	EXEC WZ_GetAccountLevel '%s'；读列 AccountLevel(int)、AccountExpireDate(string)	三个调用点: cpp:204(登录)、cpp:449(换服)、cpp:499(0x05)
+SQL	EXEC WZ_CONNECT_MEMB	JoinServerProtocol.cpp:218	登录成功写在线表	EXEC WZ_CONNECT_MEMB '%s','%s','%s' = account, gServerManager[index].m_ServerName, IpAddress	传的是服名而非 ServerCode
+SQL	EXEC WZ_DISCONNECT_MEMB	JoinServerProtocol.cpp:284	下线写在线表	EXEC WZ_DISCONNECT_MEMB '%s'	三处: cpp:284、AccountManager.cpp:34、AccountManager.cpp:60
+SQL	EXEC WZ_SetAccountLevel	JoinServerProtocol.cpp:541	由 GS 触发落库等级	EXEC WZ_SetAccountLevel '%s','%d','%d' = account,AccountLevel,AccountExpireTime	无返回值检查，ExecQuery 后无条件 Fetch+Close(cpp:542-543)
+SQL	SELECT MEMB_STAT 掉线队列	AccountManager.cpp:150	批量拉待踢账号（最多 10 个）	SELECT TOP 10 memb___id FROM MEMB_STAT WHERE Disconnect = 1	未接线: 调用点被注释(JoinServer.cpp:205)
+SQL	SQL 语句分布事实	QueryManager.cpp 全文 1-293	QueryManager.cpp 内不含任何 SQL 文本或存储过程名	只有 ExecQuery/Fetch/GetAs* 执行机制；SQL 全部散落在 JoinServerProtocol.cpp 与 AccountManager.cpp	本表 SQL 来源已被此事实修正
+会话	ACCOUNT_INFO 结构	AccountManager.h:11-28	内存账号记录 15 字段	Account[11] IpAddress[16] UserIndex WORD GameServerCode WORD MapServerMove bool MapServerMoveTime DWORD LastServerCode WORD NextServerCode WORD Map WORD X BYTE Y BYTE AuthCode1..4 DWORD	MapServerMove 是 bool，置 1 后必须由 0x04 或 0x10 或清道夫复位
+会话	容器与并发	AccountManager.h:44-45	std::map<string,ACCOUNT_INFO> + CCriticalSection	键=账号字符串；每次读写都加锁(cpp:72,93,115,136)	无上限预分配，靠 MAX_ACCOUNT 计数门
+会话	账号大小写归一	AccountManager.cpp:76,97,119；Util.cpp:106-116	键统一大小写	CaseSensitive==0 时 tolower 全串	CaseSensitive 来自 ini(JoinServer.cpp:76)，运行期不可改
+会话	创建点 1（0x12 预占）	JoinServerProtocol.cpp:68-93	登录前占位，防止并发重复登录	GetAccountInfo 失败(不存在)才插入(cpp:72)	写入的 GameServerCode 取连接槽当前 m_ServerCode，可能仍是 0xFFFF（未注册前）
+会话	创建点 2（0x01 成功）	JoinServerProtocol.cpp:224-242	登录成功后完整写入	13 个字段全部显式赋值后 InsertAccountInfo(cpp:224-242)	先发包(cpp:222)后写表，中间无锁窗口
+会话	更新语义	AccountManager.cpp:91-111	Insert 已存在则整条覆盖	it->second = AccountInfo(cpp:107)	换服、改 UserIndex、清 flag 全靠覆盖，无字段级更新
+会话	删除点 1（0x02 成功）	JoinServerProtocol.cpp:290	正常下线	RemoveAccountInfo 按账号删	先发包、落库、再删除
+会话	删除点 2（换服超时清道夫）	AccountManager.cpp:20-44	超过 30s 未完成换服的账号被强制踢出+落库+删表	条件: MapServerMove!=0 且 (now-MapServerMoveTime)>=30000(cpp:26)；每条都打 LOG_ACCOUNT(cpp:32)	由 1s 定时器驱动(JoinServer.cpp:201)；这是清理 AuthCode 的唯一时效机制
+会话	删除点 3（GS 掉线清服）	AccountManager.cpp:46-68	按 ServerCode 批量清空该服全部账号	GameServerCode==ServerCode(cpp:52)；逐条 WZ_DISCONNECT_MEMB(cpp:60)	由 DelServer 触发(ServerManager.cpp:139)；注意此处不踢 GS（GS 已死）
+会话	容量门	JoinServerProtocol.cpp:124-129；AccountManager.h:9	账号总数上限	MAX_ACCOUNT 400000；GetAccountCount 取 map.size()	分级容量表 gJoinServerMaxAccount 存在但未接线(AccountManager.h:50)
+会话	状态机边界（换服中）	JoinServerProtocol.cpp:332-337,413-418,277-282	换服中互斥：不可再次申请换服、必须有 MapServerMove 才能核销、30s 内不可下线	三处判据分别落在 0x03/0x04/0x02	换服态没有"目标服主动拒绝回滚"路径，只能等 30s 超时
+服务器注册表	槽位规模	ServerManager.h:9-11	固定 400 槽，SERVER_RANGE 做边界校验	MAX_SERVER 400；SOCKET 级 index 直接当数组下标	槽位在进程生命周期内复用
+服务器注册表	上线	ServerManager.cpp:61-109	分配槽、建 IO 上下文、进入 ONLINE	AddServer 置 m_state=SERVER_ONLINE(cpp:65)；gServerCount 自增且到 400 归零(cpp:71)；IO 上下文只在首次 new(cpp:73-75)	注册信息(名字/端口/码)不在 AddServer 里给，要等 0x00(SetServerInfo)
+服务器注册表	槽位选择	Util.cpp:118-141,143-161	优先复用"离线超过 10s 且已分配过 IO"的旧槽，否则线性找空槽	SearchFreeServerIndex(...,10000)(cpp:123)；条件 CheckState()==0 && CheckAlloc()!=0(cpp:150)	10s 迟滞是为了让旧连接的残留包不会落到新服上
+服务器注册表	下线	ServerManager.cpp:111-140	清空槽并清该服账号	先保存 ServerCode(cpp:115) → 复位全部字段 → ClearServerAccountInfo(ServerCode)(cpp:139)	DelServer 不清 IO 上下文（保留给下次复用）
+服务器注册表	在线判定	ServerManager.cpp:37-47	三条件与：index 合法、state!=OFFLINE、socket 有效	CheckState()	发包前必判(SocketManager.cpp:335)，否则 DataSend 静默返回 0
+服务器注册表	注册信息	ServerManager.cpp:142-151	写 ServerName[50]/ServerPort/ServerCode 并打日志	strcpy_s 到 m_ServerName	ServerCode 允许重复，FindServerByCode 返回第一个匹配(Util.cpp:163-174)
+服务器注册表	容量门（换服）	JoinServerProtocol.cpp:339-353	目标服必须存在且未满	FindServerByCode(NextServerCode)；m_CurUserCount >= m_MaxUserCount	人数完全信任 GS 的 0x20 上报，JS 不自己计数
+服务器注册表	存活探测（显示层）	ServerDisplayer.cpp:76-88	60s 内有包即视为活动	GetTickCount()-m_PacketTime <= 60000	只影响界面 ACTIVE/STANDBY，不影响业务放行
+原生-UDP	心跳发送	Util.cpp:62-72；SocketManagerUdp.cpp:177-215	每秒向 ConnectServer 报一次队列长度	SDHP_JOIN_SERVER_LIVE_SEND: C1:02 size=8 QueueSize(DWORD)(Util.h:7-11)；sendto 目标 ConnectServerAddress:55557	周期由 TIMER_1000 驱动(JoinServer.cpp:199-200)
+原生-UDP	连接方式	SocketManagerUdp.cpp:60-92；JoinServer.cpp:95	只做 Connect（记目标地址），不做 Start（不 bind 不收包）	socket(AF_INET,SOCK_DGRAM)；解析失败走 gethostbyname	Start()(cpp:26-58) 无任何调用点 → 收线程不存在 → DataRecv 永不执行
+原生-UDP	发送缓冲语义	SocketManagerUdp.cpp:184-214	把两段数据拼进同一 datagram 再发	MAX_UDP_PACKET_SIZE 4096(SocketManagerUdp.h:7)；发完按实际发出字节 memmove 剩余(cpp:211-213)	每次调用都 sendto，未发完的残留留在缓冲里等下次拼包
+原生-日志	两路日志	Log.h:7-13；ServerDisplayer.cpp:38-40	LOG_GENERAL 与 LOG_ACCOUNT 两路	MAX_LOG 2；AddLog(1,"LOG")(cpp:38)、AddLog(1,"LOG_ACCOUNT")(cpp:40)	两路都 Active=1；enum 与目录名一一对应
+原生-日志	文件与编码	Log.cpp:56,103,130,134	按天分文件，ANSI 单字节写	路径 .\%s\%04d-%02d-%02d.txt；行格式 "%02d:%02d:%02d %s\r\n"；CreateFile OPEN_ALWAYS + FILE_SHARE_READ	无 BOM、无 UTF-8 转换；无大小轮转
+原生-日志	跨日切档	Log.cpp:93-119	写日志时发现日期变化即关旧开新	比较 wDay/wMonth/wYear	切档失败则 Active=0 永久关闭该路（cpp:109）
+原生-日志	UI 环形缓冲+落盘	Util.cpp:30-60；ServerDisplayer.cpp:156-169	LogAdd 先入 30 行内存环，再落 LOG_GENERAL	MAX_LOG_TEXT_LINE 30、MAX_LOG_TEXT_SIZE 80(h:7-8)；落盘时跳过前 9 字节时间戳 &text[9](cpp:168)	所有 LogAdd 都会同时进 LOG\ 目录，不论颜色
+原生-显示	窗口标题	ServerDisplayer.cpp:50-57	实时显示队列长度与账号数	"[%s] JoinServer (QueueSize : %d) (AccountCount : %d/%d)"，版本 "1.0.0"(stdafx.h:8)，上限 MAX_ACCOUNT	初始由 JoinServer.cpp:46 写成 0/0/0 占位
+原生-显示	状态条	ServerDisplayer.cpp:59-106	窗口上部 0-80px 画 STANDBY MODE / ACTIVE MODE 大横幅	字体 Times 50 FW_THIN(cpp:18)；STANDBY 灰 RGB(105,105,105)、ACTIVE 绿 RGB(110,240,120)；ACTIVE 判定 60s(cpp:83)	纯视觉，不影响任何准入/放行
+原生-显示	日志区	ServerDisplayer.cpp:108-154	下部 30 行 × 15px 逐行回卷	起始 y=65+line*15；四色 LOG_BLACK/RED/GREEN/BLUE → 黑/红/绿/蓝(cpp:126-140)	从 m_count-1 倒序画，最新在最下
+原生-显示	刷新周期	JoinServer.cpp:117,203-205	2s 一次 Run()：改标题+重画状态条+重画日志	SetTimer(hWnd,TIMER_2000,2000,0)	即使初始化失败也照样设(JoinServer.cpp:117)
+原生-崩溃	MiniDump	MiniDump.cpp:13-57	未处理异常写 dump 并结束	文件名 "%d-%d-%d_%dh%dm%ds.dmp"（当前工作目录）；类型 MiniDumpScanMemory+MiniDumpWithIndirectlyReferencedMemory(cpp:35)；SetErrorMode(SEM_FAILCRITICALERRORS)(cpp:49)	启动即挂钩(JoinServer.cpp:28)，退出时还原(cpp:132)
+原生-队列	协议队列	Queue.h:9-17；Queue.cpp:44-80	收包线程入队、单线程出队执行	MAX_QUEUE_SIZE 2048；QUEUE_INFO = index(2)+head(1)+buff[8192]+size(4)；满则 AddToQueue 返回 0、包被丢弃(cpp:50-55)	GetFromQueue 恒返回 1（cpp:79），空队列也返回 1，靠 *lpInfo 旧值风险由上层 CheckState 兜住
+原生-队列	消费线程	SocketManager.cpp:683-705	唯一协议执行线程	WaitForSingleObject(semaphore,INFINITE) → GetFromQueue → JoinServerProtocolCore(cpp:699)	所有业务逻辑（含 SQL）都在此单线程内串行，天然免锁
+原生-并发	IOCP worker	SocketManager.cpp:638-681,196-220	worker 数 = min(CPU 核数, 8)，全部高优先级	MAX_SERVER_WORKER_THREAD 8(cpp:202)	但收发全程持全局 m_critical(cpp:657,677)，实质仍是串行
+原生-并发	监听	SocketManager.cpp:129-156	bind 0.0.0.0 + listen backlog 5	WSA_FLAG_OVERLAPPED；listen(...,5)(cpp:149)	backlog 只有 5，冷启动同时上线的 GS 多于 5 个会排队
+原生-发送	双缓冲	SocketManager.cpp:323-393,475-563	主缓冲 8192 + 侧缓冲 65536，发送中再发包进侧缓冲	MAX_MAIN_PACKET_SIZE 8192 / MAX_SIDE_PACKET_SIZE 65536(SocketManager.h:10-11)；侧缓冲超限直接断链(cpp:352-358)	侧缓冲是 JS 端唯一的"背压"手段
+原生-准入	WSAAccept 条件回调	SocketManager.cpp:565-577	accept 前问 IP 白名单	返回 CF_REJECT / CF_ACCEPT(cpp:571/575)	实际恒 CF_ACCEPT（见 AllowableIpList）
+原生-准入	白名单判定被短路	AllowableIpList.cpp:85-99	函数首行 return 1，后续 map 查找是死代码	第 87 行 return 1；查找逻辑 89-98 永不执行	净效果: fail-open，但文件仍被解析(JoinServer.cpp:103)
+原生-名单	名单文件解析	AllowableIpList.cpp:25-83	按"节号 0"读 IP 行直到 "end"	section 用 GetNumber 取(cpp:53)，非 0 直接跳出内层(cpp:70-73)；每行 strcpy_s 到 IpAddr[32](cpp:66)；键=IP 原文	路径字面量 "AllowableIpList.txt"，相对工作目录(JoinServer.cpp:103)
+原生-名单	词法规则	MemScript.cpp:113-183	// 行注释、空白跳过、数字/浮点/字符串三种 token	'-' '.' '*' 数字开头→number；'"'→string；字母开头→common(遇 . _ 字母数字继续)；"*" 解析为 -1(cpp:196-199)	单行注释无块注释；字符串必须带双引号
+原生-名单	解析超时保护	MemScript.cpp:136-142	单个 token 获取超过 1000ms 抛异常	(GetTickCount()-m_tick) > 1000 → SetLastError(4) → throw 1	异常在 AllowableIpList.cpp:77 catch 后 ErrorMessageBox → ExitProcess(0)
+原生-名单	热重载	AllowableIpList.cpp 全文	无热重载入口	Load 只在启动调一次(JoinServer.cpp:103)	不支持热重载；改名单须重启进程
+原生-定时器	1s 定时器	JoinServer.cpp:105,199-202	发 UDP 心跳 + 跑换服超时清道夫	TIMER_1000=100(JoinServer.h:5)；JoinServerLiveProc + gAccountManager.DisconnectProc	只在初始化全链路成功时才设(cpp:105)，DB/端口/UDP 任一失败则 1s 定时器不存在
+原生-定时器	2s 定时器	JoinServer.cpp:117	刷界面	TIMER_2000=101(JoinServer.h:6)	无条件设置，即使前面失败
+原生-配置	ini 读取	JoinServer.cpp:40-81	读 .\JoinServer.ini [JoinServerInfo] 共 12 项	CustomerName(40)/CustomerHardwareId(42)/JoinServerODBC(62)/JoinServerUSER(64)/JoinServerPASS(66)/JoinServerPort 默认 55970(68)/ConnectServerAddress 默认 127.0.0.1(72)/ConnectServerPort 默认 55557(74)/CaseSensitive(76)/MD5Encryption(78)/AutoRegistration(80)/AutoRegistrationMinLength(81)	配置仅在启动读取一次，无重载
+原生-配置	授权用字段	JoinServer.cpp:40-42	CustomerName[32] / CustomerHardwareId[36] 仅给 Protect 用	GetPrivateProfileString 两项	随 Protect 一起未接线
+原生-进程	命令行参数	JoinServer.cpp:24	WinMain 接收 lpCmdLine 但从未解析	无任何参数解析代码	零命令行参数
+原生-进程	错误即退出	Util.cpp:10-28	任何 ErrorMessageBox 都 MessageBox 后 ExitProcess(0)	vsprintf_s 到 256B 缓冲	名单文件损坏/ODBC 连不上都会直接退出
+原生-进程	退出确认	JoinServer.cpp:186-191	菜单退出需 MessageBox 二次确认	IDM_EXIT → DestroyWindow	无 Ctrl+C/服务化退出路径
+原生-业务	账号语法门	Util.cpp:74-104	账号只允许 [0-9A-Za-z]，禁空格/双引号/单引号	两趟循环: 先查 0x20/0x22/0x27(cpp:82)，再查字符集(cpp:93)	不满足即 0x01 result=2(cpp:109)；本质是防 SQL 注入
+原生-业务	账号 MD5 密钥	Util.cpp:176-188	按账号生成 MD5 校验附加 key	key=Σ(account[n]+17)+(10-strlen)*17，再 %256	长度参与计算，故账号补零差异会影响校验
+原生-业务	密码明文比较	JoinServerProtocol.cpp:141-151	MD5Encryption==0 时 strcmp 明文密码	password[21] 缓冲，GetAsString	大小写敏感（strcmp）
+原生-业务	密码 MD5 比较	JoinServerProtocol.cpp:165-179	MD5Encryption==1 时比对账号绑定 MD5	GetAsBinary → ConvertStringToBinary(hex→bin)(QueryManager.cpp:248-272) → MD5_CheckValue	存储列存的是 hex 字符串，不是原始二进制
+原生-业务	在线表写入	JoinServerProtocol.cpp:218-220	登录成功即写 MEMB_STAT 侧	WZ_CONNECT_MEMB，第三个参数是客户端 IpAddress（来自 GS 转发，非 socket 对端）	IP 可被 GS 伪造，JS 不校验
+Protect	定性结论	Protect.cpp:1-741；Protect.h:1-105	商业授权(HWID)反盗版 + 代码段内存加密壳，不是反外挂、不是封包完整性、不是客户端版本校验	14 个成员函数全部围绕"连 AuthServer 校验机器码 → 解密自身代码段"	与服务器业务零耦合
+Protect	主要函数清单	Protect.cpp:44,90,147,200,346,397,448,470,492,510,528,549,591,633,675,717	16 个实现: GetComputerHardwareId / ConnectToAuthServer / AuthServerDataSend / StartAuth / ProtectBlock / ReleaseBlock / DecryptBlock / EncryptBlock / InsertMemoryMacro / RemoveMemoryMacro / VerifyMemoryMacro / GetInsertStartBlock / GetInsertFinalBlock / GetRemoveStartBlock / GetRemoveFinalBlock / GetEncryptedString	共 741 行，全部为授权/自解密服务	无任何一个函数与账号、服务器注册、SQL 相关
+Protect	判定依据-无调用点	Protect.cpp 全文 + 全目录 grep	StartAuth / ProtectBlock / ReleaseBlock 无任何外部调用点	引用只出现在 Protect.cpp 与 Protect.h	未接线（主因）
+Protect	判定依据-编译期关闭	Protect.cpp:16 起 19 处 #if(PROTECT_STATE==1)	全目录无 #define PROTECT_STATE，宏未定义按 0 处理	19 处条件全部为假 → 函数体被剔除，只剩 return 0 桩	即源码层面这些函数只剩空壳，即便被调用也无行为
+Protect	判定依据-授权语义	Protect.cpp:275-297,318-331	校验 CustomerName 与本机 HWID 双因子，失败即 MessageBox + TerminateProcess	失败文案 "Authorization failed.\n\nVisit: ltp-team.ru"(cpp:326)；SafeExitProcess 死循环 TerminateProcess(cpp:337-341)	ltp-team.ru 即作者授权站，进一步印证是计费授权
+Protect	判定依据-代码段自解密	Protect.cpp:346-395,470-490	运行时用 HWID 异或整段代码，靠 16 字节 marker 定位加密区间	EncryptBlock: data[n]=(data[n]+(0xAF^(HWID[n]^AuthHWID[n])))^gProtectTable[n]；marker 见 Protect.h:96-99；表 gProtectTable[16] 见 Protect.h:95	典型"授权成功才解密自身"的壳，非业务校验
+Protect	HWID 组成	Protect.cpp:52-75	卷序列号 + UUID + CPU 信息四段揉成 32 字符	VolSerial^0x12B586FE、uuid.Data4[2]^0x5D78A569、uuid.Data4[6]|arch^0xF45BC123、procLevel|revision^0xB542D8E1；格式 "%08X-%08X-%08X-%08X"	CustomerHardwareId[36] 正好容纳 32+3 分隔符
+Protect	协议外形（若启用）	Protect.h:38-61；Protect.cpp:157-185,261-265	连 AuthServer 的 C1:00 单包	C1:00 + EncKey + ServerType + Status + PackageType + PlanType + CustomerName[32] + CustomerHardwareId[36]；发送前 [4,size) 逐字节 ^(EncKey+0x1A) 再 -0x69，接收 +0xDA 再 ^(EncKey+0x25)	默认端口 PROTECT_PORT（未定义于本目录，靠外部宏）
+未接线	AutoRegistration	JoinServer.cpp:80-81；stdafx.h:46-47	读了 ini 两项但全项目无消费	AutoRegistration / AutoRegistrationMinLength	未接线（自动注册功能未实现）
+未接线	gJoinServerMaxAccount	AccountManager.h:50	分级账号容量表 4×6	{{0,0,0,0,0,0},{0,100,150,200,200,200},{0,250,350,450,450,450},{0,500,1000,400000,400000,400000}}	未接线；实际容量门用 MAX_ACCOUNT(JoinServerProtocol.cpp:124)
+未接线	GetAccountsToDisconnect	AccountManager.cpp:146-187	从 MEMB_STAT 拉 Disconnect=1 的账号并逐服踢下线	SELECT TOP 10 ...(cpp:150)；双重循环遍历 MAX_SERVER(cpp:173-180)	未接线: 调用点被注释(JoinServer.cpp:205)
+未接线	DisconnectProcedure	AccountManager.h:42	仅声明，无定义无调用	—	未接线（头文件残留）
+未接线	CSocketManagerUdp::Start / DataRecv	SocketManagerUdp.cpp:26-58,110-175	UDP 服务端模式（bind + 收线程 + 分帧）	MAX_UDP_PACKET_SIZE 4096	未接线: 只调 Connect(JoinServer.cpp:95)，收线程从未创建
+未接线	PSBMSG_HEAD/PSWMSG_HEAD	JoinServerProtocol.h:39-61,86-110	带 subh 的帧头	4/5 字节	未接线: 全项目未使用
+未接线	CProtect 全部	Protect.cpp 全文	见 Protect 段	—	未接线

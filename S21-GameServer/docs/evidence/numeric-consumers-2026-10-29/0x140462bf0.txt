@@ -1,0 +1,28 @@
+shard_017.json 0x140462bf0
+body sha256=465d77e8985b674e0f3e5c0313b1ef7b8e2b50c5aec98db3205f15158f46b07a
+
+13:   if ( (unsigned int)n0xBB7 > 0xBB7 )
+14:     return 0;
+15:   v9 = *(_QWORD *)(a1 + 8);
+16:   if ( *(_DWORD *)(2584LL * n0xBB7 + v9) > 0xBB7u )
+17:     return 0;
+18:   v10 = *(_DWORD *)(2584LL * n0xBB7 + v9 + 276);
+19:   if ( !v10 )
+20:     return 0;
+21:   if ( sub_1403536B0(a1, a2, 0x12Du) )
+22:     v10 += dword_1444D7370;
+23:   if ( *(_WORD *)(a2 + 128) == 1 )
+24:   {
+25:     LOBYTE(v12) = -1;
+26:     v14 = sub_140465260(v11, a2, v13, v12);
+27:     if ( v14 )
+28:       v10 += sub_14028B820((__int64)qword_147122940, a2, 1009, *(unsigned __int8 *)(v14 + 14));
+29:   }
+30:   v15 = j_pow((float)((float)a4 - (float)a6), ::X);
+31:   X = v15 + j_pow((float)((float)a5 - (float)a7), ::X);
+32:   if ( X < 0.0 )
+33:     v17 = j_sqrt(X);
+34:   else
+35:     v17 = sqrt(X);
+36:   return (double)v10 >= v17;
+37: }

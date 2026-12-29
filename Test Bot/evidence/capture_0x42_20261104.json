@@ -1,0 +1,40 @@
+{
+  "case": "★ 真机抓包：攻击走 0x42 + C3 信封，不是 0x32",
+  "when": "2026-11-04 21:0x",
+  "method": "真客户端（amon/1111）手动打死猎犬怪 + 捡金币，gs_wire_proxy 55902→55901 全程抓包",
+  "capture": {
+    "raw": "build/wire-20261104/cap_s2 (127 KB)",
+    "plain": "build/wire-20261104/plain_s2.json (351 帧)",
+    "top_up_heads": {"0x3D": 85, "0xA2": 36, "0xA0": 22, "0x55": 21, "0x01": 18, "0x14": 18, "0xA7": 17, "0x13": 14}
+  },
+  "findings": {
+    "attack": {
+      "frames": 5,
+      "shape": "C3 信封 + DESX；解密后明文 = 42 <5B>",
+      "samples": ["42 ba d8 fb c5 a3", "42 bf dd fe c5 a3", "42 bc de fd c5 a3", "42 bf dd fe c5 a3", "42 bf dd fe c5 a3"],
+      "counters": [3, 5, 7, 9, 11],
+      "observation": "后 2 字节 c5 a3 恒定，前 3 字节随每次攻击变化"
+    },
+    "pickup": {
+      "frames": 1,
+      "shape": "C3 信封 + DESX；明文 = 00 fe e6",
+      "counter": 10
+    },
+    "absent": "**没有任何 0x32 帧**"
+  },
+  "correction": {
+    "previous_claim": "技能攻击 = wire 0x32 → 内码 0x19 → sub_140483370（CGSkillAttackRecv）",
+    "reality": "真客户端打怪用的是 **0x42**，且**用 C3 信封加密**；0x32 一次都没出现",
+    "why_static_misled": "0x42 → 内码 0x18 → sub_14041C490 在伪码里只看到『写 obj+356/obj+536 + 广播』，因此被判成『纯动作广播，无伤害』。但真帧证明它就是攻击入口 —— 伤害发生在它下游（sub_14041C490 之后的调用链），不在这个函数体里。",
+    "caveat": "0x42 的 5 字节 payload 语义仍未拆开；后 2 字节恒定说明至少有一个固定字段（类型/序列？）"
+  },
+  "side_effect": {
+    "bot1_stats": "已按 amon 对齐（cLevel 19 / Str 33342 / Dex 33333 / Vit 33333 / Ene 33333 / Life·MaxLife 100128 / Shield·MaxShield 169912 / Mana 33362 / BP 35001）",
+    "reason": "bot1 原本 1 级 80 血，出城会被怪打死"
+  },
+  "next": [
+    "确认 0x42 的明文是否必须走 C3（用 C1 明文的 0x42 之前只验证了 obj+536 写点，没验证伤害）",
+    "拆 payload 5 字节：拿两次不同位置/不同目标的攻击帧对比",
+    "若 0x42 就是攻击，则 sub_140483370（0x32）可能对应客户端的另一条 UI 路径（技能栏？），当前 bot 用不到"
+  ]
+}

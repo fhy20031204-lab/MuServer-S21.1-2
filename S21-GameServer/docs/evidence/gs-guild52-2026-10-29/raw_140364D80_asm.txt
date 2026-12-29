@@ -1,0 +1,353 @@
+=== func 140364D80 .. 14036538C ===
+0000000140364D80  test    edx, edx
+0000000140364D82  js      locret_14036538B
+0000000140364D88  push    rbp
+0000000140364D89  push    rdi
+0000000140364D8A  lea     rbp, [rsp-788h]
+0000000140364D92  sub     rsp, 888h
+0000000140364D99  mov     rax, cs:__security_cookie
+0000000140364DA0  xor     rax, rsp
+0000000140364DA3  mov     [rbp+790h+var_30], rax
+0000000140364DAA  movsxd  rdi, edx
+0000000140364DAD  cmp     edi, 6590h
+0000000140364DB3  jge     loc_140365373
+0000000140364DB9  lea     rcx, qword_14A0FAE38
+0000000140364DC0  mov     rax, [rcx+rdi*8]
+0000000140364DC4  cmp     dword ptr [rax+18h], 3
+0000000140364DC8  jnz     loc_140365373
+0000000140364DCE  movzx   ecx, word ptr [rax+80h]
+0000000140364DD5  cmp     cx, 1
+0000000140364DD9  jz      short loc_140364DE5
+0000000140364DDB  cmp     cx, 6
+0000000140364DDF  jnz     loc_140365373
+0000000140364DE5  cmp     byte ptr [rax+1Eh], 0
+0000000140364DE9  jg      loc_140365373
+0000000140364DEF  cmp     byte ptr [rax+0D68h], 0
+0000000140364DF6  jnz     loc_140365373
+0000000140364DFC  cmp     dword ptr [rax+2BCh], 0
+0000000140364E03  jz      loc_140365373
+0000000140364E09  mov     rax, [rax+2C0h]
+0000000140364E10  xor     r11b, r11b
+0000000140364E13  mov     r9, cs:qword_140AD7D30
+0000000140364E1A  mov     r10d, 38h ; '8'
+0000000140364E20  mov     [rsp+890h+arg_0], rbx
+0000000140364E28  mov     rdx, r9
+0000000140364E2B  mov     [rsp+890h+var_10], r12
+0000000140364E33  movzx   r12d, byte ptr [rax+59Dh]
+0000000140364E3B  mov     rcx, [r9+8]
+0000000140364E3F  mov     r8d, [rax+72Ch]
+0000000140364E46  mov     [rsp+890h+var_20], r15
+0000000140364E4E  mov     r15d, [rax+5A0h]
+0000000140364E55  cmp     [rcx+19h], r11b
+0000000140364E59  jnz     short loc_140364E78
+0000000140364E5B  nop     dword ptr [rax+rax+00h]
+0000000140364E60  cmp     [rcx+20h], r8d
+0000000140364E64  jge     short loc_140364E6C
+0000000140364E66  add     rcx, 10h
+0000000140364E6A  jmp     short loc_140364E6F
+0000000140364E6C  mov     rdx, rcx
+0000000140364E6F  mov     rcx, [rcx]
+0000000140364E72  cmp     [rcx+19h], r11b
+0000000140364E76  jz      short loc_140364E60
+0000000140364E78  cmp     [rdx+19h], r11b
+0000000140364E7C  jnz     short loc_140364E84
+0000000140364E7E  cmp     r8d, [rdx+20h]
+0000000140364E82  jge     short loc_140364E87
+0000000140364E84  mov     rdx, r9
+0000000140364E87  mov     [rsp+890h+arg_10], rsi
+0000000140364E8F  mov     [rsp+890h+var_18], r14
+0000000140364E97  cmp     rdx, r9
+0000000140364E9A  jz      short loc_140364EBD
+0000000140364E9C  mov     rcx, [rdx+28h]
+0000000140364EA0  test    rcx, rcx
+0000000140364EA3  jz      short loc_140364EBD
+0000000140364EA5  movsd   xmm2, qword ptr [rcx+4]
+0000000140364EAA  movzx   esi, byte ptr [rcx+0Ch]
+0000000140364EAE  movzx   r14d, byte ptr [rcx+2Dh]
+0000000140364EB3  movups  xmm1, xmmword ptr [rcx+0Dh]
+0000000140364EB7  movups  xmm3, xmmword ptr [rcx+1Dh]
+0000000140364EBB  jmp     short loc_140364ECD
+0000000140364EBD  xor     esi, esi
+0000000140364EBF  xorps   xmm1, xmm1
+0000000140364EC2  xor     r14b, r14b
+0000000140364EC5  xorps   xmm3, xmm3
+0000000140364EC8  movq    xmm2, rsi
+0000000140364ECD  xor     r9d, r9d
+0000000140364ED0  cmp     byte ptr [rax+r9+440h], 0
+0000000140364ED9  jz      short loc_140364F35
+0000000140364EDB  movzx   edx, byte ptr [rax+r9+490h]
+0000000140364EE4  lea     r8, [rsp+890h+var_830]
+0000000140364EE9  movsxd  rcx, r10d
+0000000140364EEC  add     r10d, 0Dh
+0000000140364EF0  add     r8, rcx
+0000000140364EF3  imul    rcx, r9, 0Bh
+0000000140364EF7  mov     [r8+0Ah], dl
+0000000140364EFB  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140364F01  movzx   ecx, word ptr [rcx+rax+37h]
+0000000140364F06  movsd   qword ptr [r8], xmm0
+0000000140364F0B  mov     [r8+8], cx
+0000000140364F10  movzx   ecx, dl
+0000000140364F13  sar     cl, 7
+0000000140364F16  and     dl, 7Fh
+0000000140364F19  and     cl, 80h
+0000000140364F1C  add     cl, 80h
+0000000140364F1F  or      cl, dl
+0000000140364F21  mov     [r8+0Bh], cl
+0000000140364F25  inc     r11b
+0000000140364F28  movzx   ecx, byte ptr [rax+r9*4+5E4h]
+0000000140364F31  mov     [r8+0Ch], cl
+0000000140364F35  cmp     byte ptr [rax+r9+441h], 0
+0000000140364F3E  lea     rbx, [r9+1]
+0000000140364F42  jz      short loc_140364F9C
+0000000140364F44  movzx   edx, byte ptr [rax+rbx+490h]
+0000000140364F4C  lea     r8, [rsp+890h+var_830]
+0000000140364F51  movsxd  rcx, r10d
+0000000140364F54  add     r10d, 0Dh
+0000000140364F58  add     r8, rcx
+0000000140364F5B  imul    rcx, rbx, 0Bh
+0000000140364F5F  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140364F65  movzx   ecx, word ptr [rcx+rax+37h]
+0000000140364F6A  movsd   qword ptr [r8], xmm0
+0000000140364F6F  mov     [r8+8], cx
+0000000140364F74  movzx   ecx, dl
+0000000140364F77  sar     cl, 7
+0000000140364F7A  and     cl, 80h
+0000000140364F7D  mov     [r8+0Ah], dl
+0000000140364F81  add     cl, 80h
+0000000140364F84  and     dl, 7Fh
+0000000140364F87  or      cl, dl
+0000000140364F89  mov     [r8+0Bh], cl
+0000000140364F8D  inc     r11b
+0000000140364F90  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140364F98  mov     [r8+0Ch], cl
+0000000140364F9C  cmp     byte ptr [rax+r9+442h], 0
+0000000140364FA5  lea     rbx, [r9+2]
+0000000140364FA9  jz      short loc_140365003
+0000000140364FAB  movzx   edx, byte ptr [rax+rbx+490h]
+0000000140364FB3  lea     r8, [rsp+890h+var_830]
+0000000140364FB8  movsxd  rcx, r10d
+0000000140364FBB  add     r10d, 0Dh
+0000000140364FBF  add     r8, rcx
+0000000140364FC2  imul    rcx, rbx, 0Bh
+0000000140364FC6  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140364FCC  movzx   ecx, word ptr [rcx+rax+37h]
+0000000140364FD1  movsd   qword ptr [r8], xmm0
+0000000140364FD6  mov     [r8+8], cx
+0000000140364FDB  movzx   ecx, dl
+0000000140364FDE  sar     cl, 7
+0000000140364FE1  and     cl, 80h
+0000000140364FE4  mov     [r8+0Ah], dl
+0000000140364FE8  add     cl, 80h
+0000000140364FEB  and     dl, 7Fh
+0000000140364FEE  or      cl, dl
+0000000140364FF0  mov     [r8+0Bh], cl
+0000000140364FF4  inc     r11b
+0000000140364FF7  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140364FFF  mov     [r8+0Ch], cl
+0000000140365003  cmp     byte ptr [rax+r9+443h], 0
+000000014036500C  lea     rbx, [r9+3]
+0000000140365010  jz      short loc_14036506A
+0000000140365012  movzx   edx, byte ptr [rax+rbx+490h]
+000000014036501A  lea     r8, [rsp+890h+var_830]
+000000014036501F  movsxd  rcx, r10d
+0000000140365022  add     r10d, 0Dh
+0000000140365026  add     r8, rcx
+0000000140365029  imul    rcx, rbx, 0Bh
+000000014036502D  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140365033  movzx   ecx, word ptr [rcx+rax+37h]
+0000000140365038  movsd   qword ptr [r8], xmm0
+000000014036503D  mov     [r8+8], cx
+0000000140365042  movzx   ecx, dl
+0000000140365045  sar     cl, 7
+0000000140365048  and     cl, 80h
+000000014036504B  mov     [r8+0Ah], dl
+000000014036504F  add     cl, 80h
+0000000140365052  and     dl, 7Fh
+0000000140365055  or      cl, dl
+0000000140365057  mov     [r8+0Bh], cl
+000000014036505B  inc     r11b
+000000014036505E  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140365066  mov     [r8+0Ch], cl
+000000014036506A  cmp     byte ptr [rax+r9+444h], 0
+0000000140365073  lea     rbx, [r9+4]
+0000000140365077  jz      short loc_1403650D1
+0000000140365079  movzx   edx, byte ptr [rax+rbx+490h]
+0000000140365081  lea     r8, [rsp+890h+var_830]
+0000000140365086  movsxd  rcx, r10d
+0000000140365089  add     r10d, 0Dh
+000000014036508D  add     r8, rcx
+0000000140365090  imul    rcx, rbx, 0Bh
+0000000140365094  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+000000014036509A  movzx   ecx, word ptr [rcx+rax+37h]
+000000014036509F  movsd   qword ptr [r8], xmm0
+00000001403650A4  mov     [r8+8], cx
+00000001403650A9  movzx   ecx, dl
+00000001403650AC  sar     cl, 7
+00000001403650AF  and     cl, 80h
+00000001403650B2  mov     [r8+0Ah], dl
+00000001403650B6  add     cl, 80h
+00000001403650B9  and     dl, 7Fh
+00000001403650BC  or      cl, dl
+00000001403650BE  mov     [r8+0Bh], cl
+00000001403650C2  inc     r11b
+00000001403650C5  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+00000001403650CD  mov     [r8+0Ch], cl
+00000001403650D1  cmp     byte ptr [rax+r9+445h], 0
+00000001403650DA  lea     rbx, [r9+5]
+00000001403650DE  jz      short loc_140365138
+00000001403650E0  movzx   edx, byte ptr [rax+rbx+490h]
+00000001403650E8  lea     r8, [rsp+890h+var_830]
+00000001403650ED  movsxd  rcx, r10d
+00000001403650F0  add     r10d, 0Dh
+00000001403650F4  add     r8, rcx
+00000001403650F7  imul    rcx, rbx, 0Bh
+00000001403650FB  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140365101  movzx   ecx, word ptr [rcx+rax+37h]
+0000000140365106  movsd   qword ptr [r8], xmm0
+000000014036510B  mov     [r8+8], cx
+0000000140365110  movzx   ecx, dl
+0000000140365113  sar     cl, 7
+0000000140365116  and     cl, 80h
+0000000140365119  mov     [r8+0Ah], dl
+000000014036511D  add     cl, 80h
+0000000140365120  and     dl, 7Fh
+0000000140365123  or      cl, dl
+0000000140365125  mov     [r8+0Bh], cl
+0000000140365129  inc     r11b
+000000014036512C  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140365134  mov     [r8+0Ch], cl
+0000000140365138  cmp     byte ptr [rax+r9+446h], 0
+0000000140365141  lea     rbx, [r9+6]
+0000000140365145  jz      short loc_14036519F
+0000000140365147  movzx   edx, byte ptr [rax+rbx+490h]
+000000014036514F  lea     r8, [rsp+890h+var_830]
+0000000140365154  movsxd  rcx, r10d
+0000000140365157  add     r10d, 0Dh
+000000014036515B  add     r8, rcx
+000000014036515E  imul    rcx, rbx, 0Bh
+0000000140365162  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140365168  movzx   ecx, word ptr [rcx+rax+37h]
+000000014036516D  movsd   qword ptr [r8], xmm0
+0000000140365172  mov     [r8+8], cx
+0000000140365177  movzx   ecx, dl
+000000014036517A  sar     cl, 7
+000000014036517D  and     cl, 80h
+0000000140365180  mov     [r8+0Ah], dl
+0000000140365184  add     cl, 80h
+0000000140365187  and     dl, 7Fh
+000000014036518A  or      cl, dl
+000000014036518C  mov     [r8+0Bh], cl
+0000000140365190  inc     r11b
+0000000140365193  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+000000014036519B  mov     [r8+0Ch], cl
+000000014036519F  cmp     byte ptr [rax+r9+447h], 0
+00000001403651A8  lea     rbx, [r9+7]
+00000001403651AC  jz      short loc_140365206
+00000001403651AE  movzx   edx, byte ptr [rax+rbx+490h]
+00000001403651B6  lea     r8, [rsp+890h+var_830]
+00000001403651BB  movsxd  rcx, r10d
+00000001403651BE  add     r10d, 0Dh
+00000001403651C2  add     r8, rcx
+00000001403651C5  imul    rcx, rbx, 0Bh
+00000001403651C9  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+00000001403651CF  movzx   ecx, word ptr [rcx+rax+37h]
+00000001403651D4  movsd   qword ptr [r8], xmm0
+00000001403651D9  mov     [r8+8], cx
+00000001403651DE  movzx   ecx, dl
+00000001403651E1  sar     cl, 7
+00000001403651E4  and     cl, 80h
+00000001403651E7  mov     [r8+0Ah], dl
+00000001403651EB  add     cl, 80h
+00000001403651EE  and     dl, 7Fh
+00000001403651F1  or      cl, dl
+00000001403651F3  mov     [r8+0Bh], cl
+00000001403651F7  inc     r11b
+00000001403651FA  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140365202  mov     [r8+0Ch], cl
+0000000140365206  cmp     byte ptr [rax+r9+448h], 0
+000000014036520F  lea     rbx, [r9+8]
+0000000140365213  jz      short loc_14036526D
+0000000140365215  movzx   edx, byte ptr [rax+rbx+490h]
+000000014036521D  lea     r8, [rsp+890h+var_830]
+0000000140365222  movsxd  rcx, r10d
+0000000140365225  add     r10d, 0Dh
+0000000140365229  add     r8, rcx
+000000014036522C  imul    rcx, rbx, 0Bh
+0000000140365230  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+0000000140365236  movzx   ecx, word ptr [rcx+rax+37h]
+000000014036523B  movsd   qword ptr [r8], xmm0
+0000000140365240  mov     [r8+8], cx
+0000000140365245  movzx   ecx, dl
+0000000140365248  sar     cl, 7
+000000014036524B  and     cl, 80h
+000000014036524E  mov     [r8+0Ah], dl
+0000000140365252  add     cl, 80h
+0000000140365255  and     dl, 7Fh
+0000000140365258  or      cl, dl
+000000014036525A  mov     [r8+0Bh], cl
+000000014036525E  inc     r11b
+0000000140365261  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+0000000140365269  mov     [r8+0Ch], cl
+000000014036526D  cmp     byte ptr [rax+r9+449h], 0
+0000000140365276  lea     rbx, [r9+9]
+000000014036527A  jz      short loc_1403652D4
+000000014036527C  movzx   edx, byte ptr [rax+rbx+490h]
+0000000140365284  lea     r8, [rsp+890h+var_830]
+0000000140365289  movsxd  rcx, r10d
+000000014036528C  add     r10d, 0Dh
+0000000140365290  add     r8, rcx
+0000000140365293  imul    rcx, rbx, 0Bh
+0000000140365297  movsd   xmm0, qword ptr [rcx+rax+2Fh]
+000000014036529D  movzx   ecx, word ptr [rcx+rax+37h]
+00000001403652A2  movsd   qword ptr [r8], xmm0
+00000001403652A7  mov     [r8+8], cx
+00000001403652AC  movzx   ecx, dl
+00000001403652AF  sar     cl, 7
+00000001403652B2  and     cl, 80h
+00000001403652B5  mov     [r8+0Ah], dl
+00000001403652B9  add     cl, 80h
+00000001403652BC  and     dl, 7Fh
+00000001403652BF  or      cl, dl
+00000001403652C1  mov     [r8+0Bh], cl
+00000001403652C5  inc     r11b
+00000001403652C8  movzx   ecx, byte ptr [rax+rbx*4+5E4h]
+00000001403652D0  mov     [r8+0Ch], cl
+00000001403652D4  add     r9, 0Ah
+00000001403652D8  cmp     r9, 50h ; 'P'
+00000001403652DC  jnz     loc_140364ED0
+00000001403652E2  mov     rbx, [rsp+890h+arg_0]
+00000001403652EA  test    r11b, r11b
+00000001403652ED  jz      short loc_140365353
+00000001403652EF  mov     eax, r10d
+00000001403652F2  mov     [rsp+890h+var_830], 0C2h
+00000001403652F7  shr     eax, 8
+00000001403652FA  lea     r8, [rsp+890h+var_830]
+00000001403652FF  mov     [rsp+890h+var_82F], al
+0000000140365303  mov     r9d, r10d
+0000000140365306  movzx   eax, [rsp+890h+var_86A]
+000000014036530B  mov     edx, edi
+000000014036530D  mov     [rsp+890h+var_82A], ax
+0000000140365312  movzx   eax, [rsp+890h+var_839]
+0000000140365317  mov     [rbp+790h+var_7F9], al
+000000014036531A  mov     [rsp+890h+var_82E], r10b
+000000014036531F  mov     [rsp+890h+var_82D], 1E5h
+0000000140365326  mov     [rsp+890h+var_82B], r11b
+000000014036532B  mov     [rsp+890h+var_828], r15d
+0000000140365330  mov     [rsp+890h+var_824], r12b
+0000000140365335  movsd   [rsp+890h+var_823], xmm2
+000000014036533B  mov     [rsp+890h+var_81B], sil
+0000000140365340  mov     [rsp+890h+var_81A], r14b
+0000000140365345  movups  [rsp+890h+var_819], xmm1
+000000014036534A  movups  [rbp+790h+var_809], xmm3
+000000014036534E  call    sub_14048E280
+0000000140365353  mov     r14, [rsp+890h+var_18]
+000000014036535B  mov     rsi, [rsp+890h+arg_10]
+0000000140365363  mov     r12, [rsp+890h+var_10]
+000000014036536B  mov     r15, [rsp+890h+var_20]
+0000000140365373  mov     rcx, [rbp+790h+var_30]
+000000014036537A  xor     rcx, rsp; StackCookie
+000000014036537D  call    __security_check_cookie
+0000000140365382  add     rsp, 888h
+0000000140365389  pop     rdi
+000000014036538A  pop     rbp
+000000014036538B  retn

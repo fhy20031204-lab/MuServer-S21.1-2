@@ -1,0 +1,160 @@
+{
+  "batch": "DSM24",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CGameIdReorderHandler.cs::CGameIdReorderHandler::SubHasDuty@35": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "四季 DS 目录 grep `GameIdReorder|ReorderGameId|UpdateGameIdWorld|SetGameIDWorld` 均 0 命中；`AccountCharacter` 表本身四季都有，但 GameID 重排这一支在本族不存在",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x4C → sub_14001A750（SELECT * FROM AccountCharacter WHERE Id='%s'）",
+        "diff": "该成员只判定\"本 sub 是否有实际职责\"，不读写数据、无副作用 ⇒ 按规范直接判一致，不因码号集合与旧季不同而判差"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "sub 是否有职责的判定成员，纯码号集合。原版有该支、四季无；主侧分区与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CITLHandlers.cs::ItlUtil::ReadI32OrZero@22": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "幻殿 ITL 族在四季 DS 无对应；旧季取请求字段是结构体直读，不存在越界问题",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "index/dataface_evidence.json：WZ_ITL_* 属\"旧季无 + 原版有\"（B 类）",
+        "diff": "短帧缺字节读 0，是原版越界读栈残留在托管侧的确定性等价写法；主侧注释已如此声明，且该类别属总账\"未初始化窗口\"已接受口径"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按偏移取 i32、越界按 0。ITL 族四季无而原版有；读法等价，不判差。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CMuRummyMngHandler.cs::CMuRummyMngHandler::ReadIntCol@150": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqMuRummyInfoUpdate"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 MuRummy 卡面取列即 `m_RummyDB.GetAsInteger(\"mColor\")`/`(\"mNumber\")`（`:5612-5613`），空值缓冲经 atoi 得 0 ⇒ 主侧 NULL→0 同判据；缺列→fallback 是本侧多出的显式容错",
+        "evidence": "DataServer/DSprotocol.cpp:5612"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqMuRummyInfoUpdate"
+        ],
+        "verdict": "一致",
+        "diff": "同族函数同取列判据",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/MuRummy.cpp"
+        ],
+        "verdict": "一致",
+        "diff": "S13 有独立 `MuRummy.cpp`，列绑定取整，职责等价",
+        "evidence": "DataServer/DataServer/MuRummy.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无纸牌(Rummy)职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x12 族（SELECT * FROM MuRummyData…）",
+        "diff": "NULL→0 与原版空值缓冲 atoi 一致；缺列 fallback 属更严"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取 int（NULL→0、缺列→fallback）。S9.5 取列原文命中，四季同职责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs::CPlayTimeEventHandler::Build52Frame@135": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "四季 DS 目录 grep `PlayTimeEvent` 0 命中 ⇒ 在线时长事件是本季新增职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "dump/unpacked_dataserver.exe 串级：PlayTimeEvent 5 命中、roundComplete 4、accumulateTime 4、rewardState 11；主侧类注释记本支 helper 为 sub_140061560",
+        "diff": "56B 定长帧，四列 roundPlay/roundComplete/accumulateTime/rewardState 全部落在原版串级可见的列集内；[36]=notFound 取反极性、未命中即早退 ⇒ 与原版形态一致。类注释另记 0x54 已从本构帧拆出（40B + 四态状态机），避免两支共用 56B"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "在线时长事件 56B 查询回帧。四季无该职责、原版列级可见 ⇒ 属忠实还原。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 4,
+    "一致": 4,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

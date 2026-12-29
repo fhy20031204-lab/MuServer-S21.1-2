@@ -1,0 +1,83 @@
+void __fastcall sub_14029C8E0(__int64 a1, unsigned int n0x658F)
+{
+  __int64 v3; // rdx
+  int v4; // eax
+  __int64 v5; // rcx
+  int v6; // eax
+  __int64 v7; // xmm0_8
+  int v8; // eax
+  __int64 v9; // rax
+  char n56; // [rsp+40h] [rbp-48h] BYREF
+  int n56_1; // [rsp+41h] [rbp-47h]
+  char v12; // [rsp+45h] [rbp-43h]
+  int n7798792; // [rsp+46h] [rbp-42h]
+  _BYTE v14[11]; // [rsp+4Ah] [rbp-3Eh]
+  _BYTE v15[11]; // [rsp+55h] [rbp-33h]
+  unsigned int n0x658F_1; // [rsp+60h] [rbp-28h]
+  int v17; // [rsp+64h] [rbp-24h]
+  int v18; // [rsp+68h] [rbp-20h]
+  __int64 v19; // [rsp+70h] [rbp-18h]
+
+  if ( dword_1444D4E0C || dword_1444D42C0 != 1 )
+  {
+    if ( n0x658F <= 0x658F && (v3 = qword_14A0FAE38[n0x658F], *(_DWORD *)(v3 + 24) == 3) )
+    {
+      v4 = *(unsigned __int16 *)(v3 + 128);
+      if ( v4 == 1 )
+      {
+        v5 = *(_QWORD *)(v3 + 4456);
+        if ( *(_BYTE *)v5 == 1 )
+        {
+          sub_1404B48B0(
+            1,
+            "[LABYRINTH][ERROR] %s, is playing user. [%s][%s](%d)",
+            aClabyrinthCgre_10,                 // "CLabyrinth::CGReqLeagueInfoRecv"
+            (const char *)(v3 + 131),
+            (const char *)(v3 + 142),
+            *(unsigned __int16 *)(v3 + 358));
+        }
+        else if ( *(char *)(v3 + 563) <= 0 )
+        {
+          v6 = *(_DWORD *)(v3 + 138);
+          *(_QWORD *)v14 = *(_QWORD *)(v3 + 131);
+          v7 = *(_QWORD *)(v3 + 142);
+          *(_DWORD *)&v14[7] = v6;
+          v8 = *(_DWORD *)(v3 + 149);
+          *(_QWORD *)v15 = v7;
+          *(_DWORD *)&v15[7] = v8;
+          v17 = *(_DWORD *)(v5 + 120);
+          v18 = *(_DWORD *)(v5 + 124);
+          v9 = *(_QWORD *)(v3 + 16);
+          n0x658F_1 = n0x658F;
+          v19 = v9;
+          n56 = 56;
+          v12 = -7;
+          n7798792 = 7798792;
+          n56_1 = 56;
+          sub_1404CA2E0(qword_144829228, &n56);
+        }
+      }
+      else
+      {
+        sub_1404B48B0(
+          1,
+          "[LABYRINTH][ERROR] (%s)(%d) %s, not user.(%d)(type:%d)",
+          aDGithubMuonlin_181,                  // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\GameServer\\GameServer\\Labyrinth.cpp"
+          759,
+          aClabyrinthCgre_9,                    // "CLabyrinth::CGReqLeagueInfoRecv"
+          n0x658F,
+          v4);
+      }
+    }
+    else
+    {
+      sub_1404B48B0(
+        1,
+        "[LABYRINTH][ERROR] (%s)(%d) %s, not connected obj.(%d)",
+        aDGithubMuonlin_181,                    // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\GameServer\\GameServer\\Labyrinth.cpp"
+        759,
+        aClabyrinthCgre_9,                      // "CLabyrinth::CGReqLeagueInfoRecv"
+        n0x658F);
+    }
+  }
+}

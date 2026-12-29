@@ -1,0 +1,124 @@
+s13_head	s13_sub	s13_method	s13_file	s13_tables	our_head	our_sub	our_rwname	our_sql	class	our_moved_to	name_conflict
+0x05	0x00	gWarehouse.GDWarehouseItemRecv	Warehouse.cpp	extwarehouse,warehouse	0x05	-	Warehouse(0x05) (head级)	warehouse	same_code_same_table		N
+0x05	0x30	gWarehouse.GDWarehouseItemSaveRecv	Warehouse.cpp	extwarehouse,warehouse	0x05	-	Warehouse(0x05) (head级)	warehouse	same_code_same_table		N
+0x0C	0x00	gQuest.GDQuestKillCountRecv	Quest.cpp	questkillcount	0x0C	-	CQuest(0x0C/*) (head级)	QuestKillCount	same_code_same_table		N
+0x0C	0x30	gQuest.GDQuestKillCountSaveRecv	Quest.cpp	questkillcount	0x0C	-	CQuest(0x0C/*) (head级)	QuestKillCount	same_code_same_table		N
+0x0D	0x00	gMasterSkillTree.GDMasterSkillTreeRecv	MasterSkillTree.cpp	masterskilltree	0x0D	-	CEnhanceSkillTree(0x0D/*) (head级)	EnhanceSkillTree,MasterSkillTree	same_code_same_table		Y
+0x0D	0x30	gMasterSkillTree.GDMasterSkillTreeSaveRecv	MasterSkillTree.cpp	masterskilltree	0x0D	-	CEnhanceSkillTree(0x0D/*) (head级)	EnhanceSkillTree,MasterSkillTree	same_code_same_table		Y
+0x0E	0x00	gNpcTalk.GDNpcLeoTheHelperRecv	NpcTalk.cpp	eventleothehelper	0x0E	0x00	CharacterFamily(0x0E/*) (head级)		same_code_no_anchor		Y
+0x0E	0x01	gNpcTalk.GDNpcSantaClausRecv	NpcTalk.cpp	eventsantaclaus	0x0E	0x01	CharacterFamily(0x0E/*) (head级)	EventSantaClaus	same_code_same_table		Y
+0x0E	0x30	gNpcTalk.GDNpcLeoTheHelperSaveRecv	NpcTalk.cpp	eventleothehelper	0x0E	0x30	CharacterFamily(0x0E/*) (head级)		same_code_no_anchor		Y
+0x0E	0x31	gNpcTalk.GDNpcSantaClausSaveRecv	NpcTalk.cpp	eventsantaclaus	0x0E	0x31	CharacterFamily(0x0E/*) (head级)		same_code_no_anchor		Y
+0x0F	0x00	gCommandManager.GDCommandResetRecv	CommandManager.cpp	wz_getresetinfo	0x0F	0x00		WZ_GetResetInfo	same_code_same_table		
+0x0F	0x01	gCommandManager.GDCommandMasterResetRecv	CommandManager.cpp	wz_getmasterresetinfo	0x0F	0x01		WZ_GetMasterResetInfo	same_code_same_table		
+0x10	0x00	gQuestWorld.GDQuestWorldRecv	QuestWorld.cpp	questworld	0x10	0x00	CQuestWorldQuery(0x10/00)		same_code_no_anchor		N
+0x10	0x30	gQuestWorld.GDQuestWorldSaveRecv	QuestWorld.cpp	questworld	0x10	0x30	CQuestWorldSave(0x10/30)		same_code_no_anchor		N
+0x10	0x40	gNewQuestWorld.GDNewQuestWorldRecv	NewQuestWorld.cpp	newquestworld	0x10	0x40	CMUQuest(0x10/40)	MuQuestInfo	same_code_diff_table		Y
+0x10	0x41	gNewQuestWorld.GDNewQuestWorldSaveRecv	NewQuestWorld.cpp	newquestworld	0x10	0x41	CQuestInfoSave(0x10/41)		same_code_no_anchor		Y
+0x11	0x00	gGensSystem.GDGensSystemInsertRecv	GensSystem.cpp	gens_rank,wz_getcharactergensinfo	0x11	0x00	CGensInfo(0x11/00)	Gens_Rank	same_code_same_table		Y
+0x11	0x01	gGensSystem.GDGensSystemDeleteRecv	GensSystem.cpp	gens_rank	0x11	0x01	CGensRankDelete(0x11/01)		same_code_no_anchor		Y
+0x11	0x02	gGensSystem.GDGensSystemMemberRecv	GensSystem.cpp	gens_rank,wz_getcharactergensinfo	0x11	0x02	CGensRank(0x11/02)	Gens_Rank	same_code_same_table		Y
+0x11	0x03	gGensSystem.GDGensSystemUpdateRecv	GensSystem.cpp	gens_rank,wz_getcharactergensinfo	0x11	0x03	CGensContribution(0x11/03)	Gens_Rank	same_code_same_table		Y
+0x11	0x04	gGensSystem.GDGensSystemRewardRecv	GensSystem.cpp	gens_reward	0x11	0x04	CGensReward(0x11/04)	Gens_Reward	same_code_same_table		Y
+0x11	0x30	gGensSystem.GDGensSystemRewardSaveRecv	GensSystem.cpp	gens_reward	0x11	0x30	CGensRewardSave(0x11/30)		same_code_no_anchor		Y
+0x12	0x00	gMuRummy.GDReqCardInfo	MuRummy.cpp	murummycard,murummydata	0x12	0x00	CMuRummy(0x12/00)	MuRummyData	same_code_same_table		N
+0x12	0x30	gMuRummy.GDReqCardInfoInsert	MuRummy.cpp	murummycard	0x12	0x30			same_code_no_anchor		
+0x12	0x31	gMuRummy.GDReqCardInfoUpdate	MuRummy.cpp	murummycard					same_code_missing	0x12/0x00	
+0x12	0x32	gMuRummy.GDReqScoreUpdate	MuRummy.cpp	murummycard,murummydata	0x12	0x32		MuRummyData	same_code_same_table		
+0x12	0x33	gMuRummy.GDReqScoreDelete	MuRummy.cpp		0x12	0x33			ref_no_sql		
+0x12	0x34	gMuRummy.GDReqSlotInfoUpdate	MuRummy.cpp	murummycard					same_code_missing	0x12/0x00	
+0x12	0x35	gMuRummy.GDReqMuRummyInfoUpdate	MuRummy.cpp	murummycard,murummydata	0x12	0x35		MuRummyData	same_code_same_table		
+0x17	0x00	gHelper.GDHelperDataRecv	Helper.cpp	helperdata	0x17	0x00	CHelperDataQuery(0x17/00)		same_code_no_anchor		N
+0x17	0x30	gHelper.GDHelperDataSaveRecv	Helper.cpp	helperdata	0x17	0x30			same_code_no_anchor		
+0x18	0x00	gCashShop.GDCashShopPointRecv	CashShop.cpp	cashshopdata	0x18	0x00	CCashShop18(0x18/00)	CashShopData	same_code_same_table		N
+0x18	0x01	gCashShop.GDCashShopItemBuyRecv	CashShop.cpp	cashshopdata,cashshopinventory	0x18	0x01	CCashShop18(0x18/01)	CashShopData	same_code_same_table		N
+0x18	0x02	gCashShop.GDCashShopItemGifRecv	CashShop.cpp	cashshopdata,cashshopinventory,character	0x18	0x02		Character	same_code_same_table		
+0x18	0x03	gCashShop.GDCashShopItemNumRecv	CashShop.cpp	cashshopinventory	0x18	0x03	CCashShop18(0x18/03)	CashShopInventory	same_code_same_table		N
+0x18	0x04	gCashShop.GDCashShopItemUseRecv	CashShop.cpp	cashshopinventory	0x18	0x04		CashShopInventory	same_code_same_table		
+0x18	0x05	gCashShop.GDCashShopPeriodicItemRecv	CashShop.cpp	cashshopperiodicitem	0x18	0x05	CCashShopPeriodic(0x18/05)	CashShopPeriodicItem	same_code_same_table		N
+0x18	0x06	gCashShop.GDCashShopRecievePointRecv	CashShop.cpp	cashshopdata	0x18	0x06	CCashShop18(0x18/06)	CashShopData	same_code_same_table		N
+0x18	0x30	gCashShop.GDCashShopAddPointSaveRecv	CashShop.cpp	cashshopdata,cashshopdatalogsource	0x18	0x30		CashShopData	same_code_same_table		
+0x18	0x31	gCashShop.GDCashShopSubPointSaveRecv	CashShop.cpp	cashshopdata,cashshopdatalogsource	0x18	0x31		CashShopData	same_code_same_table		
+0x18	0x32	gCashShop.GDCashShopInsertItemSaveRecv	CashShop.cpp	cashshopinventory	0x18	0x32			same_code_no_anchor		
+0x18	0x33	gCashShop.GDCashShopDeleteItemSaveRecv	CashShop.cpp	cashshopinventory	0x18	0x33			same_code_no_anchor		
+0x18	0x34	gCashShop.GDCashShopPeriodicItemSaveRecv	CashShop.cpp	cashshopperiodicitem	0x18	0x34			same_code_no_anchor		
+0x1A	0x00	gLuckyCoin.GDLuckyCoinCountRecv	LuckyCoin.cpp	luckycoin	0x1A	-	CLuckyCoin(0x1A) (head级)	LuckyCoin	same_code_same_table		N
+0x1A	0x01	gLuckyCoin.GDLuckyCoinRegisterRecv	LuckyCoin.cpp	luckycoin	0x1A	-	CLuckyCoin(0x1A) (head级)	LuckyCoin	same_code_same_table		N
+0x1A	0x02	gLuckyCoin.GDLuckyCoinExchangeRecv	LuckyCoin.cpp	luckycoin	0x1A	-	CLuckyCoin(0x1A) (head级)	LuckyCoin	same_code_same_table		N
+0x1A	0x30	gLuckyCoin.GDLuckyCoinAddCountSaveRecv	LuckyCoin.cpp	luckycoin	0x1A	-	CLuckyCoin(0x1A) (head级)	LuckyCoin	same_code_same_table		N
+0x1A	0x31	gLuckyCoin.GDLuckyCoinSubCountSaveRecv	LuckyCoin.cpp	luckycoin	0x1A	-	CLuckyCoin(0x1A) (head级)	LuckyCoin	same_code_same_table		N
+0x1B	0x00								same_code_missing		
+0x22	0x00	gLuckyItem.GDLuckyItemRecv	LuckyItem.cpp	luckyitem	0x22	-			same_code_no_anchor		
+0x22	0x4a	gLuckyItem.GDLuckyItemSaveRecv	LuckyItem.cpp	luckyitem	0x22	-			same_code_no_anchor		
+0x23	0x00	gPentagramSystem.GDPentagramJewelInfoRecv	PentagramSystem.cpp	pentagramjewel	0x23	-	CPentagram(0x23) (head级)	PentagramJewel	same_code_same_table		Y
+0x23	0x30	gPentagramSystem.GDPentagramJewelInfoSaveRecv	PentagramSystem.cpp	pentagramjewel	0x23	-	CPentagram(0x23) (head级)	PentagramJewel	same_code_same_table		Y
+0x23	0x31	gPentagramSystem.GDPentagramJewelInsertSaveRecv	PentagramSystem.cpp	pentagramjewel	0x23	-	CPentagram(0x23) (head级)	PentagramJewel	same_code_same_table		Y
+0x23	0x32	gPentagramSystem.GDPentagramJewelDeleteSaveRecv	PentagramSystem.cpp	pentagramjewel	0x23	-	CPentagram(0x23) (head级)	PentagramJewel	same_code_same_table		Y
+0x25	0x00	gPersonalShop.GDPShopItemValueRecv	PersonalShop.cpp	pshopitemvalue					same_code_missing	0x7C/-	
+0x25	0x30	gPersonalShop.GDPShopItemValueSaveRecv	PersonalShop.cpp	pshopitemvalue					same_code_missing	0x7C/-	
+0x25	0x31	gPersonalShop.GDPShopItemValueInsertSaveRecv	PersonalShop.cpp	pshopitemvalue					same_code_missing	0x7C/-	
+0x25	0x32	gPersonalShop.GDPShopItemValueDeleteSaveRecv	PersonalShop.cpp	pshopitemvalue					same_code_missing	0x7C/-	
+0x26	0x00	gEventInventory.GDEventInventoryRecv	EventInventory.cpp	eventinventory	0x26	-			same_code_no_anchor		
+0x26	0x30	gEventInventory.GDEventInventorySaveRecv	EventInventory.cpp	eventinventory	0x26	-			same_code_no_anchor		
+0x27	0x00	gMuunSystem.GDMuunInventoryRecv	MuunSystem.cpp	muuninventory	0x27	0x00	CMuunInvenQuery(0x27/00)		same_code_no_anchor		Y
+0x27	0x30	gMuunSystem.GDMuunInventorySaveRecv	MuunSystem.cpp	muuninventory	0x27	0x30			same_code_no_anchor		
+0x28	0x00	gGuildMatching.GDGuildMatchingListRecv	GuildMatching.cpp		0x28	0x00			ref_no_sql		
+0x28	0x01	gGuildMatching.GDGuildMatchingListSearchRecv	GuildMatching.cpp		0x28	0x01			ref_no_sql		
+0x28	0x02	gGuildMatching.GDGuildMatchingInsertRecv	GuildMatching.cpp		0x28	0x02			ref_no_sql		
+0x28	0x03	gGuildMatching.GDGuildMatchingCancelRecv	GuildMatching.cpp		0x28	0x03			ref_no_sql		
+0x28	0x04	gGuildMatching.GDGuildMatchingJoinInsertRecv	GuildMatching.cpp		0x28	0x04			ref_no_sql		
+0x28	0x05	gGuildMatching.GDGuildMatchingJoinCancelRecv	GuildMatching.cpp		0x28	0x05			ref_no_sql		
+0x28	0x06	gGuildMatching.GDGuildMatchingJoinAcceptRecv	GuildMatching.cpp		0x28	0x06			ref_no_sql		
+0x28	0x07	gGuildMatching.GDGuildMatchingJoinListRecv	GuildMatching.cpp		0x28	0x07			ref_no_sql		
+0x28	0x08	gGuildMatching.GDGuildMatchingJoinInfoRecv	GuildMatching.cpp		0x28	0x08			ref_no_sql		
+0x28	0x30	gGuildMatching.GDGuildMatchingInsertSaveRecv	GuildMatching.cpp		0x28	0x30			ref_no_sql		
+0x29	0x00	gPartyMatching.GDPartyMatchingInsertRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x01	gPartyMatching.GDPartyMatchingListRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x02	gPartyMatching.GDPartyMatchingJoinInsertRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x03	gPartyMatching.GDPartyMatchingJoinInfoRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x04	gPartyMatching.GDPartyMatchingJoinListRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x05	gPartyMatching.GDPartyMatchingJoinAcceptRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x06	gPartyMatching.GDPartyMatchingJoinCancelRecv	PartyMatching.cpp						same_code_missing		
+0x29	0x30	gPartyMatching.GDPartyMatchingInsertSaveRecv	PartyMatching.cpp						same_code_missing		
+0x4F	0x00	GDReqGremoryCaseItemList	DataServerProtocol.cpp	gremorycase_getitemlist					same_code_missing		
+0x4F	0x01	GDReqGremoryCaseAddItem	DataServerProtocol.cpp	gremorycase_additem					same_code_missing		
+0x4F	0x02	GDReqCheckUseItemGremoryCase	DataServerProtocol.cpp	gremorycase_checkuseitem					same_code_missing		
+0x4F	0x03	GDReqGremoryCaseDeleteItem	DataServerProtocol.cpp	gremorycase_deleteitem					same_code_missing		
+0x7E	0x00	gMasterSkillTree_4th.GDMasterSkillTreeRecv	MasterSkillTree_4th.cpp	masterskilltree_4th					same_code_missing		
+0x7E	0x01	gMasterSkillTree_4th.GDMasterSkillTreeSaveRecv	MasterSkillTree_4th.cpp	masterskilltree_4th					same_code_missing		
+0x80	0x00	DS_GDReqCastleTotalInfo	DataServerProtocol.cpp	wz_cs_getcastletotalinfo	0x80	0x00		WZ_CS_GetCastleTotalInfo	same_code_same_table		
+0x80	0x01	DS_GDReqOwnerGuildMaster	DataServerProtocol.cpp	wz_cs_getownerguildmaster	0x80	0x01			same_code_no_anchor		
+0x80	0x03	DS_GDReqCastleNpcBuy	DataServerProtocol.cpp	wz_cs_reqnpcbuy	0x80	0x03		WZ_CS_ReqNpcBuy	same_code_same_table		
+0x80	0x04	DS_GDReqCastleNpcRepair	DataServerProtocol.cpp	wz_cs_reqnpcrepair	0x80	0x04			same_code_no_anchor		
+0x80	0x05	DS_GDReqCastleNpcUpgrade	DataServerProtocol.cpp	wz_cs_reqnpcupgrade	0x80	0x05		WZ_CS_ReqNpcUpgrade	same_code_same_table		
+0x80	0x06	DS_GDReqTaxInfo	DataServerProtocol.cpp	wz_cs_getcastletaxinfo	0x80	0x06			same_code_no_anchor		
+0x80	0x07	DS_GDReqTaxRateChange	DataServerProtocol.cpp	wz_cs_modifytaxrate	0x80	0x07		WZ_CS_ModifyTaxRate	same_code_same_table		
+0x80	0x08	DS_GDReqCastleMoneyChange	DataServerProtocol.cpp	wz_cs_modifymoney	0x80	0x08			same_code_no_anchor		
+0x80	0x09	DS_GDReqSiegeDateChange	DataServerProtocol.cpp	wz_cs_modifycastleschedule	0x80	0x09		WZ_CS_ModifyCastleSchedule	same_code_same_table		
+0x80	0x0a	DS_GDReqGuildMarkRegInfo	DataServerProtocol.cpp	wz_cs_getguildmarkreginfo	0x80	0x0a			same_code_no_anchor		
+0x80	0x0b	DS_GDReqSiegeEndedChange	DataServerProtocol.cpp	wz_cs_modifysiegeend	0x80	0x0b		WZ_CS_ModifySiegeEnd	same_code_same_table		
+0x80	0x0c	DS_GDReqCastleOwnerChange	DataServerProtocol.cpp	wz_cs_modifycastleownerinfo	0x80	0x0c			same_code_no_anchor		
+0x80	0x0d	DS_GDReqRegAttackGuild	DataServerProtocol.cpp	wz_cs_reqregattackguild	0x80	0x0d			same_code_no_anchor		
+0x80	0x0e	DS_GDReqRestartCastleState	DataServerProtocol.cpp	wz_cs_resetcastlesiege	0x80	0x0e		WZ_CS_ResetCastleSiege	same_code_same_table		
+0x80	0x0f	DS_GDReqMapSvrMsgMultiCast	DataServerProtocol.cpp		0x80	0x0f			ref_no_sql		
+0x80	0x10	DS_GDReqRegGuildMark	DataServerProtocol.cpp	wz_cs_reqregguildmark	0x80	0x10			same_code_no_anchor		
+0x80	0x11	DS_GDReqGuildMarkReset	DataServerProtocol.cpp	wz_cs_modifyguildmarkreset	0x80	0x11			same_code_no_anchor		
+0x80	0x12	DS_GDReqGuildSetGiveUp	DataServerProtocol.cpp	wz_cs_modifyguildgiveup	0x80	0x12			same_code_no_anchor		
+0x80	0x16	DS_GDReqCastleNpcRemove	DataServerProtocol.cpp	wz_cs_reqnpcremove	0x80	0x16		WZ_CS_ReqNpcRemove	same_code_same_table		
+0x80	0x17	DS_GDReqCastleStateSync	DataServerProtocol.cpp		0x80	0x17			ref_no_sql		
+0x80	0x18	DS_GDReqCastleTributeMoney	DataServerProtocol.cpp	wz_cs_modifymoney	0x80	0x18			same_code_no_anchor		
+0x80	0x19	DS_GDReqResetCastleTaxInfo	DataServerProtocol.cpp	wz_cs_resetcastletaxinfo	0x80	0x19		WZ_CS_ResetCastleTaxInfo	same_code_same_table		
+0x80	0x1a	DS_GDReqResetSiegeGuildInfo	DataServerProtocol.cpp	wz_cs_resetsiegeguildinfo	0x80	0x1a		WZ_CS_ResetSiegeGuildInfo	same_code_same_table		
+0x80	0x1b	DS_GDReqResetRegSiegeInfo	DataServerProtocol.cpp	wz_cs_resetregsiegeinfo	0x80	0x1b		WZ_CS_ResetRegSiegeInfo	same_code_same_table		
+0x80	0xa0	DS_GDSaveSiegeCharInfo	DataServerProtocol.cpp	z_cs_rankingsavev2					same_code_missing		
+0x80	0xa1	DS_GDLoadSiegeCharInfo	DataServerProtocol.cpp	z_cs_rankingload					same_code_missing		
+0xBC	0x10	gHuntingRecord.GDReqHuntingRecordInfo	HuntingRecord.cpp		0xBC	0x10			ref_no_sql		
+0xBC	0x11	gHuntingRecord.GDReqHuntingRecordInfoSave	HuntingRecord.cpp		0xBC	0x11	CLoginNotify(0xBC/11)		ref_no_sql		Y
+0xBC	0x12	gHuntingRecord.GDReqHuntingRecordInfoUserOpen	HuntingRecord.cpp		0xBC	0x12	CLoginNotify(0xBC/12)		ref_no_sql		Y
+0xBC	0x13	gHuntingRecord.GDReqHuntingRecordInfoUserOpenSave	HuntingRecord.cpp		0xBC	0x13			ref_no_sql		
+0xBC	0x14	gHuntingRecord.GDReqHuntingRecordInfo_Current	HuntingRecord.cpp		0xBC	0x14			ref_no_sql		
+0xBC	0x15	gHuntingRecord.GDReqHuntingRecordInfoDelete	HuntingRecord.cpp		0xBC	0x15			ref_no_sql		
+0xE8	0x20	GDReqBombHuntSelect	DataServerProtocol.cpp						same_code_missing		
+0xE8	0x21	GDReqBombHuntInsert	DataServerProtocol.cpp						same_code_missing		
+0xE8	0x22	GDReqBombHuntDelete	DataServerProtocol.cpp						same_code_missing		
+0xE8	0x23	GDReqBombLogInsert	DataServerProtocol.cpp						same_code_missing		

@@ -1,0 +1,33 @@
+ORIGINAL PROBE READY: EXData=60981, Join=60970, Chat target=60980
+Target started: pid=51048 E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\bin\Release\net8.0\win-x64\ChatServer.Rewrite.exe
+21:35:10.910 [INFO] [SocketManager] Server started at port [60980]
+21:35:10.963 [INFO] mode=service max-ip=20 max-pps=10
+21:35:10.963 [INFO] discovered dependencies: DataServer=127.0.0.1:60981, JoinServer=127.0.0.1:60970, internal-port=60906
+21:35:10.973 [INFO] [JoinServer] connected to 127.0.0.1:60970
+21:35:10.973 [INFO] [DataServer] connected to 127.0.0.1:60981
+21:35:10.976 [INFO] [JoinServer] registration sent (id=1, chat-port=60906)
+21:35:10.976 [INFO] [DataServer] registration sent (id=1, chat-port=60906)
+21:35:10.991 [INFO] [DataServer] IP re-allowed: 127.0.0.1 source=OriginalProbe
+21:35:11.002 [INFO] [CreateRoom] room=0 client=Alice friend=Bob client-success=True friend-success=True
+21:35:11.012 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+21:35:11.024 [INFO] [Join] room=0 client=0 index=0 name=Alice
+21:35:11.029 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+21:35:11.032 [INFO] [Join] room=0 client=1 index=1 name=Bob
+21:35:11.037 [INFO] [Chat] room=0 name=Alice message=hello Bob
+21:35:11.041 [INFO] [Leave] room=0 name=Bob
+21:35:11.042 [INFO] [ObjectManager][1] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:35:11.042 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+21:35:11.303 [INFO] [Chat] room=0 name=Alice message=wake Bob
+21:35:11.303 [INFO] [Reinvite] room=0 name=Bob token=130482177 sender-index=0
+21:35:11.306 [INFO] [ObjectManager][2] AddClient (127.0.0.1)
+21:35:11.307 [INFO] [Join] room=0 client=2 index=1 name=Bob
+21:35:11.979 [INFO] [Chat] room=0 name=Alice message=hello C3
+ORIGINAL PROBE PASSED: E:\MU单机\S20S21服务端逆向\_功能对照\build\chat-audit29\C-logs\probe_rewrite.json
+21:35:11.984 [INFO] [Leave] room=0 name=Bob
+21:35:11.984 [INFO] [Leave] room=0 name=Alice
+21:35:11.984 [INFO] [ObjectManager][2] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:35:11.984 [INFO] [ObjectManager][2] DelClient (127.0.0.1)
+21:35:11.984 [WARN] [DataServer] Remote endpoint closed the connection.; reconnecting in 10 seconds
+21:35:11.984 [WARN] [JoinServer] Remote endpoint closed the connection.; reconnecting in 10 seconds
+21:35:11.984 [INFO] [ObjectManager][0] DelAccountInfo [AuthIndex:0][Name:Alice]
+21:35:11.984 [INFO] [ObjectManager][0] DelClient (127.0.0.1)

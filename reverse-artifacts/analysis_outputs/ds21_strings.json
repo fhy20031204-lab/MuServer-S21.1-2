@@ -1,0 +1,2498 @@
+[
+{
+"va": 5369257552,
+"text": "[Packet Unk] Haad:%X"
+},
+{
+"va": 5369273984,
+"text": "[LicenceEngine] CreateThread() failed with error: %d"
+},
+{
+"va": 5369293288,
+"text": "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369293424,
+"text": "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369293520,
+"text": "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d AND RewardLevel=%d"
+},
+{
+"va": 5369293616,
+"text": "INSERT INTO AnniversaryEventReward (Account,RewardLevel,RewardState,RewardData,AccountIndex) VALUES ('%s',%d,%d,GETDATE(),%I64d)"
+},
+{
+"va": 5369293760,
+"text": "UPDATE AnniversaryEventReward SET RewardState=%d,RewardData=GETDATE() WHERE AccountIndex=%I64d AND RewardLevel=%d"
+},
+{
+"va": 5369293888,
+"text": "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d AND QuestIndex=%d"
+},
+{
+"va": 5369293968,
+"text": "INSERT INTO AnniversaryEvent (Account,QuestIndex,QuestState,QuestObjectiveCount,StartTime,EndTime,AccountIndex) VALUES ('%s',%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369294128,
+"text": "UPDATE AnniversaryEvent SET QuestState=%d,QuestObjectiveCount=%d WHERE AccountIndex=%I64d AND QuestIndex=%d"
+},
+{
+"va": 5369294240,
+"text": "SELECT * FROM AbilityEnhancementCore WHERE CharacterIndex=?"
+},
+{
+"va": 5369294304,
+"text": "INSERT INTO AbilityEnhancementCore (account,name,CharacterIndex,Inventory) VALUES (?,?,?,?)"
+},
+{
+"va": 5369294400,
+"text": "UPDATE AbilityEnhancementCore SET Inventory=? WHERE CharacterIndex=?"
+},
+{
+"va": 5369294712,
+"text": "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369294784,
+"text": "INSERT INTO AccountLockout (Account,LastAddress,HWID,State,Trade,Inventory,Warehouse,PersonalShop,Buy,Sell,ChaosMix,CashShop,Chat,Post,AccountIndex) VALUES ('%s','%s','%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369295136,
+"text": "INSERT INTO AccountLockout (Account,LastAddress,HWID,State,Trade,Inventory,Warehouse,PersonalShop,Buy,Sell,ChaosMix,CashShop,Chat,Post,AccountIndex) VALUES ('%s','%s',?,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369295360,
+"text": "UPDATE AccountLockout SET LastAddress='%s',HWID=?,State=%d,Trade=%d,Inventory=%d,Warehouse=%d,PersonalShop=%d,Buy=%d,Sell=%d,ChaosMix=%d,CashShop=%d,Chat=%d,Post=%d WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369295600,
+"text": "[ArcaBattle] Error GDReqArcaBattleGuildJoinSelect() iResult : %d, CharName : %s, UserIndex : %d"
+},
+{
+"va": 5369295696,
+"text": "WZ_ArcaBattleGuildSelect '%s'"
+},
+{
+"va": 5369295816,
+"text": "error-L3 : [ArcaBattle] GuildSelect #1 %s %d"
+},
+{
+"va": 5369295864,
+"text": "error-L3 : [ArcaBattle] GuildSelect #2 %d %s %d"
+},
+{
+"va": 5369295912,
+"text": "error-L3 : [ArcaBattle] GuildSelect #3 %s %d"
+},
+{
+"va": 5369295968,
+"text": "[ArcaBattle] Error GDReqArcaBattleGuildJoin() iResult : %d, CharName : %s, UserIndex : %d"
+},
+{
+"va": 5369296256,
+"text": "[ArcaBattle] Error GDReqArcaBattleGuildMemberJoin() iResult : %d, CharName : %s, UserIndex : %d"
+},
+{
+"va": 5369296576,
+"text": "[ArcaBattle] Error GDReqArcaBattleEnter() iResult : %d, CharName : %s, UserIndex : %d"
+},
+{
+"va": 5369296664,
+"text": "WZ_ArcaBattleMemberSelect '%s'"
+},
+{
+"va": 5369296864,
+"text": "[ArcaBattle] Error GDReqArcaBattleInfo()"
+},
+{
+"va": 5369297064,
+"text": "error-L3 : [ArcaBattle] WZ_ArcaBattleWinGuildSelect #1 %s %d"
+},
+{
+"va": 5369297184,
+"text": "[ArcaBattle] Error GDReqArcaBattleGuildGroupNum() GuildName : %s, UserIndex : %d"
+},
+{
+"va": 5369297280,
+"text": "[ArcaBattle] (iResult == 0) Error GDReqArcaBattleGuildGroupNum() GuildName : %s, UserIndex : %d"
+},
+{
+"va": 5369297376,
+"text": "WZ_ArcaBattleGuildGroupNumSelect '%s'"
+},
+{
+"va": 5369297656,
+"text": "[ArcaBattle] Error GDReqArcaBattleInfoDelete()"
+},
+{
+"va": 5369298144,
+"text": "[ArcaBattle] Error GDReqArcaBattleJoinMemberUnder()"
+},
+{
+"va": 5369298312,
+"text": "WZ_ArcaBattleMemberUnderSelect '%s'"
+},
+{
+"va": 5369298504,
+"text": "[ArcaBattle] Error GDReqABLessGuildMemberCancel()"
+},
+{
+"va": 5369298624,
+"text": "WZ_ArcaBattleMinGuildSelect '%s', %d"
+},
+{
+"va": 5369298984,
+"text": "[ArcaBattle] Error GDReqRegisteredMemberCnt()"
+},
+{
+"va": 5369299032,
+"text": "GuildMemberSelect %d"
+},
+{
+"va": 5369299056,
+"text": "error-L3 : [ArcaBattle] GuildMemberSelect #3 %d %s %d"
+},
+{
+"va": 5369299112,
+"text": "WZ_ArcaBattleMarkCntSelect %d"
+},
+{
+"va": 5369299280,
+"text": "[ArcaBattle] Error GDReqArcaBattleMarkReg() GuildName[%s] GuildNum[%d] GuildMater[%s] MarkCnt[%d]"
+},
+{
+"va": 5369299664,
+"text": "WZ_ArcaBattleMarkRankSelect %d"
+},
+{
+"va": 5369299760,
+"text": "[ArcaBattle] Error GDReqArcaBattleMarkRegDel() User Index [%d]"
+},
+{
+"va": 5369300224,
+"text": "UPDATE T_ARCA_BATTLE_GUILDMARK_REG SET MarkCnt=%d WHERE G_Number=%d"
+},
+{
+"va": 5369300448,
+"text": "error-L3 : [ArcaBattle] WZ_ArcaBattleAllMarkCntSelect #1 %s %d"
+},
+{
+"va": 5369300576,
+"text": "WZ_ArcaBattleAllJoinUserSelect Count %d"
+},
+{
+"va": 5369300616,
+"text": "WZ_ArcaBattleAllJoinUserSelect DataSend size : %d"
+},
+{
+"va": 5369300704,
+"text": "error-L3 : [ArcaBattle] WZ_ArcaBattleAllJoinUserSelect #1 %s %d"
+},
+{
+"va": 5369300808,
+"text": "SELECT * FROM ArtifactSystem WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369300936,
+"text": "DELETE FROM ArtifactSystem WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369300992,
+"text": "INSERT INTO ArtifactSystem (Account,Name,GroupIndex,Slot,ArtifactLevel,ArtifactColor,ItemInfo,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,?,%I64d)"
+},
+{
+"va": 5369301152,
+"text": "DELETE FROM ArtifactSystem WHERE Slot=%d AND GroupIndex=%d AND CharacterIndex=%I64d"
+},
+{
+"va": 5369301248,
+"text": "UPDATE ArtifactSystem SET Slot=%d WHERE Slot=%d AND GroupIndex=%d AND CharacterIndex=%I64d"
+},
+{
+"va": 5369301344,
+"text": "UPDATE Character SET Inventory=? WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369301456,
+"text": "EXEC BattleCoreGetUserInfo '%s', '%s', %d, %d"
+},
+{
+"va": 5369301560,
+"text": "EXEC BattleCoreJoinUser '%s', '%s', '%s', %d, %d, %d, %d"
+},
+{
+"va": 5369301640,
+"text": "SELECT * FROM T_PetItem_Info WHERE ItemSerial=%d"
+},
+{
+"va": 5369301744,
+"text": "SELECT * FROM [BattleCore].[dbo].T_PetItem_Info WHERE ItemSerial=%d AND ServerCode=%d"
+},
+{
+"va": 5369301840,
+"text": "DELETE FROM [BattleCore].[dbo].T_PetItem_Info WHERE ItemSerial=%d AND ServerCode=%d"
+},
+{
+"va": 5369301936,
+"text": "INSERT INTO [BattleCore].[dbo].T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp,ServerCode) VALUES(%d,%d,%d,%d)"
+},
+{
+"va": 5369302048,
+"text": "EXEC BattleCoreGetChaosCastleSurvivalReward '%s', '%s', %d"
+},
+{
+"va": 5369302112,
+"text": "EXEC BattleCoreGetTormentedSquareReward '%s', '%s', %d"
+},
+{
+"va": 5369302168,
+"text": "EXEC BattleCoreGetChaosCastleReward '%s', '%s', %d"
+},
+{
+"va": 5369302264,
+"text": "EXEC BattleCoreSetChaosCastleSurvivalGainReward '%s', '%s', %d"
+},
+{
+"va": 5369302328,
+"text": "EXEC BattleCoreSetTormentedSquareGainReward '%s', '%s', %d"
+},
+{
+"va": 5369302392,
+"text": "EXEC BattleCoreSetChaosCastleGainReward '%s', '%s', %d"
+},
+{
+"va": 5369302448,
+"text": "EXEC BattleCoreCancelUser '%s', '%s', %d"
+},
+{
+"va": 5369302496,
+"text": "EXEC BattleCoreDeleteCharacter '%s', '%s', %d"
+},
+{
+"va": 5369302544,
+"text": "SELECT * FROM [BattleCore].[dbo].AccountCharacter WHERE Id='%s'"
+},
+{
+"va": 5369302624,
+"text": "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID%d=NULL WHERE Id='%s'"
+},
+{
+"va": 5369302704,
+"text": "EXEC BattleCoreGetRealName '%s'"
+},
+{
+"va": 5369302768,
+"text": "SELECT GameID1,GameID2 FROM [BattleCore].[dbo].AccountCharacter WHERE Id='%s'"
+},
+{
+"va": 5369302848,
+"text": "[BattleCore][BattleCoreCheckHaveData][Error] Account[%s] No Have Information"
+},
+{
+"va": 5369302944,
+"text": "SELECT Name FROM [BattleCore].[dbo].BattleCoreInfo WHERE AccountID='%s' AND UBFName='%s' AND ServerCode=%d"
+},
+{
+"va": 5369303056,
+"text": "[BattleCore][BattleCoreCopyCharacterInfo][BattleCore][Error] Account[%s] Character[%s] Not Exist"
+},
+{
+"va": 5369303168,
+"text": "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369303232,
+"text": "[BattleCore][BattleCoreCopyCharacterInfo][Normal][Error] Account[%s] Character[%s] Not Exist"
+},
+{
+"va": 5369303744,
+"text": "INSERT INTO [BattleCore].[dbo].Character (AccountID,Name,cLevel,Class,LevelUpPoint,Experience,Strength,Dexterity,Vitality,Energy,Leadership,Inventory,MagicList,Money,Life,MaxLife,Mana,MaxMana,BP,MaxBP,Shield,MaxShield,MapNumber,MapPosX,MapPosY,MapDir,PkCount,PkLevel,PkTime,Quest,EffectList,FruitAddPoint,FruitSubPoint,ExtInventory) VALUES ('%s','%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,?,?,%d,%f,%f,%f,%f,%f,%f,%f,%f,%d,%d,%d,%d,%d,%d,%d,?,?,%d,%d,%d)"
+},
+{
+"va": 5369304192,
+"text": "UPDATE [BattleCore].[dbo].Character SET Name='%s' WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369304288,
+"text": "INSERT INTO [BattleCore].[dbo].EventInventory SELECT * FROM EventInventory WHERE Name='%s'"
+},
+{
+"va": 5369304384,
+"text": "[BattleCore][BattleCoreCopyEventInventoty][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369304480,
+"text": "UPDATE [BattleCore].[dbo].EventInventory SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369304560,
+"text": "INSERT INTO [BattleCore].[dbo].MuunInventory SELECT * FROM MuunInventory WHERE Name='%s'"
+},
+{
+"va": 5369304656,
+"text": "[BattleCore][BattleCoreCopyMuunInventoty][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369304752,
+"text": "UPDATE [BattleCore].[dbo].MuunInventory SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369304832,
+"text": "INSERT INTO [BattleCore].[dbo].PentagramJewel SELECT * FROM PentagramJewel WHERE Name='%s'"
+},
+{
+"va": 5369304928,
+"text": "[BattleCore][BattleCoreCopyPentagramJewelInfo][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369305024,
+"text": "UPDATE [BattleCore].[dbo].PentagramJewel SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369305104,
+"text": "INSERT INTO [BattleCore].[dbo].OptionData SELECT * FROM OptionData WHERE Name='%s'"
+},
+{
+"va": 5369305200,
+"text": "[BattleCore][BattleCoreCopyOptionInfo][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369305296,
+"text": "UPDATE [BattleCore].[dbo].OptionData SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369305376,
+"text": "INSERT INTO [BattleCore].[dbo].MasterSkillTree SELECT * FROM MasterSkillTree WHERE Name='%s'"
+},
+{
+"va": 5369305472,
+"text": "[BattleCore][BattleCoreCopyMasterTreeInfo][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369305568,
+"text": "UPDATE [BattleCore].[dbo].MasterSkillTree SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369305648,
+"text": "INSERT INTO [BattleCore].[dbo].EnhanceSkillTree SELECT * FROM EnhanceSkillTree WHERE Name='%s'"
+},
+{
+"va": 5369305744,
+"text": "[BattleCore][BattleCoreCopyEnhanceTreeInfo][Error] Character[%s] Not Have Information"
+},
+{
+"va": 5369305840,
+"text": "UPDATE [BattleCore].[dbo].EnhanceSkillTree SET Name='%s' WHERE Name='%s'"
+},
+{
+"va": 5369305920,
+"text": "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID1='%s' WHERE Id='%s'"
+},
+{
+"va": 5369306000,
+"text": "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID2='%s' WHERE Id='%s'"
+},
+{
+"va": 5369306192,
+"text": "INSERT INTO BattlePassSchedule (BattlePassID,tStartDate,tEndDate) VALUES (%d,%d,%d)"
+},
+{
+"va": 5369306304,
+"text": "[BattlePass][InitBattlePass] [BattlePassID:%d][StartDate:%s][EndDate:%s]"
+},
+{
+"va": 5369306384,
+"text": "SELECT * FROM BattlePassSchedule WHERE BattlePassID=%d"
+},
+{
+"va": 5369306448,
+"text": "UPDATE BattlePassDailyMissionInfo SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE() WHERE ID=%d"
+},
+{
+"va": 5369306592,
+"text": "SELECT MissionIndex,StartDate FROM BattlePassDailyMissionInfo WHERE CharacterIndex=? AND ID=? AND ((SELECT DATEDIFF(DAY, GETDATE(), StartDate)) <> 0)"
+},
+{
+"va": 5369306752,
+"text": "UPDATE BattlePassDailyMissionInfo SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE() WHERE CharacterIndex=? AND ID=? AND MissionIndex=?"
+},
+{
+"va": 5369306928,
+"text": "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d"
+},
+{
+"va": 5369307008,
+"text": "DELETE FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369307216,
+"text": "SELECT * FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d AND ID=%d"
+},
+{
+"va": 5369307376,
+"text": "INSERT INTO BattlePassInfo (Account,Name,ID,cLevel,Experience,PassTicketCount,GoldPassUse,PremiumPassUse,NormalPassRewardReclame,GoldPassRewardReclame,PremiumPassRewardReclame,StartDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,GETDATE(),%I64d)"
+},
+{
+"va": 5369307648,
+"text": "UPDATE BattlePassInfo SET cLevel=%d,Experience=%d,PassTicketCount=%d,GoldPassUse=%d,PremiumPassUse=%d,NormalPassRewardReclame=%d,GoldPassRewardReclame=%d,PremiumPassRewardReclame=%d WHERE CharacterIndex=%I64d AND ID=%d"
+},
+{
+"va": 5369307872,
+"text": "SELECT * FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d AND ID=%d AND MissionIndex=%d"
+},
+{
+"va": 5369307984,
+"text": "INSERT INTO BattlePassDailyMissionInfo (Account,Name,ID,MissionIndex,MissionStatus,MissionRequiereCount,MissionRepeatCount,StartDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,GETDATE(),%I64d)"
+},
+{
+"va": 5369308192,
+"text": "UPDATE BattlePassDailyMissionInfo SET MissionIndex=%d,MissionStatus=%d,MissionRequiereCount=%d,MissionRepeatCount=%d WHERE CharacterIndex=%I64d AND ID=%d AND MissionIndex=%d"
+},
+{
+"va": 5369308368,
+"text": "SELECT * FROM BlockChat WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369308464,
+"text": "INSERT INTO BlockChat (Name,BlockIndex,BlockName,CharacterIndex) VALUES ('%s',%d,'%s',%I64d)"
+},
+{
+"va": 5369308560,
+"text": "DELETE FROM BlockChat WHERE CharacterIndex=%I64d AND BlockIndex=%d"
+},
+{
+"va": 5369308632,
+"text": "EXEC WZ_BombHuntSetSelect '%s', '%s'"
+},
+{
+"va": 5369308712,
+"text": "EXEC WZ_BombHuntSetSave '%s', '%s', %d, %d, '%s'"
+},
+{
+"va": 5369308768,
+"text": "EXEC WZ_BombHuntSetDelete '%s', '%s'"
+},
+{
+"va": 5369308808,
+"text": "EXEC WZ_BombHuntLogSetSave '%s', '%s', %d, %d"
+},
+{
+"va": 5369308856,
+"text": "SELECT * FROM CashShopData WHERE AccountID='%s'"
+},
+{
+"va": 5369308912,
+"text": "INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',0,0,0)"
+},
+{
+"va": 5369309008,
+"text": "[AntiHack] DB Point WCoinC:%d Corrupted... [Account:%s]"
+},
+{
+"va": 5369309072,
+"text": "[AntiHack] DB Point WCoinP:%d Corrupted... [Account:%s]"
+},
+{
+"va": 5369309144,
+"text": "[AntiHack] DB Point GoblinPoint:%d Corrupted... [Account:%s]"
+},
+{
+"va": 5369309216,
+"text": "UPDATE CashShopData SET WCoinC=%d,WCoinP=%d,GoblinPoint=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369309296,
+"text": "SELECT count(*) FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+},
+{
+"va": 5369309384,
+"text": "SELECT AccountID FROM Character WHERE Name=?"
+},
+{
+"va": 5369309456,
+"text": "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+},
+{
+"va": 5369309704,
+"text": "SELECT * FROM CashShopInventory WHERE BaseItemCode=%d"
+},
+{
+"va": 5369309760,
+"text": "SELECT Time FROM CashShopPeriodicItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369309824,
+"text": "INSERT INTO CashShopPeriodicItem (ItemSerial,Time) VALUES (%d,%d)"
+},
+{
+"va": 5369309904,
+"text": "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'"
+},
+{
+"va": 5369309984,
+"text": "INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',%d,%d,%d)"
+},
+{
+"va": 5369310080,
+"text": "INSERT INTO CashShopInventory (MainItemCode,AccountID,InventoryType,PackageMainIndex,ProductBaseIndex,ProductMainIndex,CoinValue,ProductType,GiftName,GiftText) VALUES (%d,'%s',%d,%d,%d,%d,%f,%d,?,?)"
+},
+{
+"va": 5369310280,
+"text": "DELETE FROM CashShopInventory WHERE BaseItemCode=%d"
+},
+{
+"va": 5369310336,
+"text": "SELECT ItemSerial FROM CashShopPeriodicItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369310400,
+"text": "UPDATE CashShopPeriodicItem SET Time=%d WHERE ItemSerial=%d"
+},
+{
+"va": 5369310480,
+"text": "EXEC WZ_CS_GetCastleTotalInfo %d, %d"
+},
+{
+"va": 5369310712,
+"text": "EXEC WZ_CS_GetOwnerGuildMaster %d"
+},
+{
+"va": 5369310808,
+"text": "EXEC WZ_CS_ReqNpcBuy %d, %d, %d, %d, %d, %d, %d, %d, %d, %d"
+},
+{
+"va": 5369310872,
+"text": "EXEC WZ_CS_ReqNpcRepair %d, %d, %d"
+},
+{
+"va": 5369310936,
+"text": "EXEC WZ_CS_ReqNpcUpgrade %d, %d, %d, %d, %d"
+},
+{
+"va": 5369310984,
+"text": "EXEC WZ_CS_GetCastleTaxInfo %d"
+},
+{
+"va": 5369311016,
+"text": "EXEC WZ_CS_ModifyTaxRate %d, %d, %d"
+},
+{
+"va": 5369311072,
+"text": "EXEC WZ_CS_ModifyMoney %d, %d"
+},
+{
+"va": 5369311104,
+"text": "EXEC WZ_CS_ModifyCastleSchedule %d, '%d-%d-%d 00:00:00', '%d-%d-%d 00:00:00'"
+},
+{
+"va": 5369311184,
+"text": "EXEC WZ_CS_GetGuildMarkRegInfo %d, '%s'"
+},
+{
+"va": 5369311264,
+"text": "EXEC WZ_CS_ModifySiegeEnd %d, %d"
+},
+{
+"va": 5369311304,
+"text": "EXEC WZ_CS_ModifyCastleOwnerInfo %d, %d, '%s'"
+},
+{
+"va": 5369311352,
+"text": "EXEC WZ_CS_ReqRegAttackGuild %d, '%s'"
+},
+{
+"va": 5369311392,
+"text": "EXEC WZ_CS_ResetCastleSiege %d"
+},
+{
+"va": 5369311424,
+"text": "EXEC WZ_CS_ReqRegGuildMark %d, '%s'"
+},
+{
+"va": 5369311464,
+"text": "EXEC WZ_CS_ModifyGuildMarkReset %d, '%s'"
+},
+{
+"va": 5369311528,
+"text": "EXEC WZ_CS_ModifyGuildGiveUp %d, '%s', %d"
+},
+{
+"va": 5369311576,
+"text": "EXEC WZ_CS_ReqNpcRemove %d, %d, %d"
+},
+{
+"va": 5369311616,
+"text": "EXEC WZ_CS_ResetCastleTaxInfo %d"
+},
+{
+"va": 5369311656,
+"text": "EXEC WZ_CS_ResetSiegeGuildInfo %d"
+},
+{
+"va": 5369311696,
+"text": "EXEC WZ_CS_ResetRegSiegeInfo %d"
+},
+{
+"va": 5369311728,
+"text": "EXEC WZ_CS_GetCastleNpcInfo %d"
+},
+{
+"va": 5369311848,
+"text": "EXEC WZ_CS_GetAllGuildMarkRegInfo %d"
+},
+{
+"va": 5369311952,
+"text": "EXEC WZ_CS_GetCalcRegGuildList %d"
+},
+{
+"va": 5369312024,
+"text": "EXEC WZ_CS_GetCsGuildUnionInfo '%s'"
+},
+{
+"va": 5369312144,
+"text": "EXEC WZ_CS_SetSiegeGuildInfo %d, '%s', %d, %d, %d"
+},
+{
+"va": 5369312200,
+"text": "EXEC WZ_CS_SetSiegeGuildOK %d"
+},
+{
+"va": 5369312232,
+"text": "EXEC WZ_CS_GetSiegeGuildInfo %d"
+},
+{
+"va": 5369312312,
+"text": "EXEC WZ_CS_ReqNpcUpdate %d, %d, %d, %d, %d, %d, %d, %d, %d, %d"
+},
+{
+"va": 5369312392,
+"text": "SELECT * FROM AccountCharacter WHERE Id='%s'"
+},
+{
+"va": 5369312464,
+"text": "UPDATE AccountCharacter SET GameID%d=NULL,CharacterIndex_%d=-1 WHERE Id='%s'"
+},
+{
+"va": 5369312544,
+"text": "UPDATE AccountCharacter SET GameID%d='%s',CharacterIndex_%d=%I64d WHERE Id='%s'"
+},
+{
+"va": 5369312624,
+"text": "SELECT TOP 50 mName,mRank,mPoint FROM ChaosCastleFinal_Ranking WHERE mCCFType=%d ORDER BY mRank"
+},
+{
+"va": 5369312744,
+"text": "EXEC ChaosCastleFinal_Save '%s', %d, %d, %d, %d, %d"
+},
+{
+"va": 5369312800,
+"text": "EXEC ChaosCastleFinal_GetPermission '%s', %d"
+},
+{
+"va": 5369312848,
+"text": "EXEC ChaosCastleFinal_Renew %d"
+},
+{
+"va": 5369312880,
+"text": "EXEC BattleCoreSetChaosCastleSurvivalReward '%s', %d, %d"
+},
+{
+"va": 5369312944,
+"text": "EXEC BattleCoreSetChaosCastleReward '%s', %d"
+},
+{
+"va": 5369312992,
+"text": "SELECT DATEDIFF(DAY, (SELECT DATE FROM CreacteCharacterLimit WHERE AccountIndex=?),GETDATE())"
+},
+{
+"va": 5369313088,
+"text": "UPDATE CreacteCharacterLimit SET CreateCount=0,Date=GETDATE()"
+},
+{
+"va": 5369313152,
+"text": "SELECT * FROM CreacteCharacterLimit WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369313232,
+"text": "INSERT INTO CreacteCharacterLimit (Account,CreateCount,Date,AccountIndex) VALUES ('%s',%d,GETDATE(),%I64d)"
+},
+{
+"va": 5369313344,
+"text": "UPDATE CreacteCharacterLimit SET CreateCount=%d WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369313440,
+"text": "EXEC WZ_GetResetInfo '%s','%s'"
+},
+{
+"va": 5369313520,
+"text": "EXEC WZ_GetMasterResetInfo '%s','%s'"
+},
+{
+"va": 5369313608,
+"text": "EXEC WZ_GetEnhanceResetInfo '%s','%s'"
+},
+{
+"va": 5369313696,
+"text": "UPDATE Character SET CtlCode = %d WHERE Name = '%s'"
+},
+{
+"va": 5369313760,
+"text": "SELECT GoblinPoint, WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'"
+},
+{
+"va": 5369313840,
+"text": "UPDATE CashShopData SET GoblinPoint=%d, WCoinP=%d,WCoinC=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369313928,
+"text": "SELECT WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'"
+},
+{
+"va": 5369313992,
+"text": "EXEC WZ_RenameCharacter '%s','%s','%s'"
+},
+{
+"va": 5369314032,
+"text": "UPDATE CashShopData SET WCoinP=%d,WCoinC=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369314104,
+"text": "SELECT memb__pwd FROM MEMB_INFO WHERE memb___id='%s'"
+},
+{
+"va": 5369314192,
+"text": "[Connection] connect() failed with error: %d"
+},
+{
+"va": 5369314240,
+"text": "[Connection] WSAAsyncSelect() failed with error: %d"
+},
+{
+"va": 5369314296,
+"text": "[Connection] recv() failed with error: %d"
+},
+{
+"va": 5369314344,
+"text": "[Connection] Protocol [GG] header error (Header: %x)"
+},
+{
+"va": 5369314400,
+"text": "[Connection] Protocol size error (Header: %x, Size: %d, Head: %x)"
+},
+{
+"va": 5369314472,
+"text": "[Connection] Max msg size (Type: 1, Size: %d)"
+},
+{
+"va": 5369314520,
+"text": "[Connection] Max msg size (Type: 2, Size: %d)"
+},
+{
+"va": 5369314568,
+"text": "[Connection] send() failed with error: %d"
+},
+{
+"va": 5369314656,
+"text": "INSERT INTO DungeonLeagueEventRanking (Rank,Score,Name1,Name2,Name3,Name4,Name5,Name6,Name7,PlayDate) VALUES (%d,%d,'%s','%s','%s','%s','%s','%s','%s',getdate())"
+},
+{
+"va": 5369314872,
+"text": "[CustomReward][MainProc] Delete All Info [Time:%s]"
+},
+{
+"va": 5369314928,
+"text": "SELECT * FROM CustomRewardEveryday WHERE Account='%s'"
+},
+{
+"va": 5369314992,
+"text": "INSERT INTO CustomRewardEveryday (Account,Name,RewardStatus,RewardDate) VALUES ('%s','%s',%d,GETDATE())"
+},
+{
+"va": 5369316192,
+"text": "SELECT ItemCount FROM GameServerInfo WHERE Number=0"
+},
+{
+"va": 5369316256,
+"text": "INSERT INTO GameServerInfo (Number,ItemCount,ZenCount,AceItemCount) VALUES (0,0,0,0)"
+},
+{
+"va": 5369316344,
+"text": "SELECT Id FROM AccountCharacter WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369316408,
+"text": "INSERT INTO AccountCharacter (Id) VALUES ('%s')"
+},
+{
+"va": 5369316456,
+"text": "SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369316552,
+"text": "SELECT Name FROM Character WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369316608,
+"text": "UPDATE AccountCharacter SET %s='%s' WHERE AccountIndex=%I64d AND %s=%I64d"
+},
+{
+"va": 5369316688,
+"text": "SELECT cLevel,Class,Inventory,CtlCode,PkLevel FROM Character WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369316784,
+"text": "SELECT coreItemIndex,coreItemLevel FROM WingCoreItem WHERE coreSerial=%I64d"
+},
+{
+"va": 5369316896,
+"text": "SELECT G_Status FROM GuildMember WHERE Name='%s'"
+},
+{
+"va": 5369316968,
+"text": "SELECT MasterLevel FROM MasterSkillTree WHERE Name='%s'"
+},
+{
+"va": 5369317040,
+"text": "[CharacterCreate][CheckTextSyntax] Error [Account:%s][Name:%s][KeyErrSlt:%d][KeyErr:%d]"
+},
+{
+"va": 5369317128,
+"text": "[CharacterCreate][CheckSyntax] Error [Account:%s][Name:%s]"
+},
+{
+"va": 5369317200,
+"text": "[CharacterCreate][CheckKeyInvalid] Error [Account:%s][Name:%s][KeyErrSlt:%d][KeyErr:%d]"
+},
+{
+"va": 5369317296,
+"text": "[CharacterCreate][Query] account dont exist in AccountCharacter.dbo [Account:%s][Name:%s]"
+},
+{
+"va": 5369317408,
+"text": "[CharacterCreate][GetCharacterSlot] character slot ivnalid [Account:%s][Name:%s]"
+},
+{
+"va": 5369317496,
+"text": "EXEC WZ_CreateCharacter '%s','%s','%d'"
+},
+{
+"va": 5369317536,
+"text": "[CharacterCreate][Query] WZ_CreateCharacter Error [Account:%s][Name:%s]"
+},
+{
+"va": 5369317616,
+"text": "SELECT CharacterIndex FROM Character WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369317712,
+"text": "[CharacterDelete][CheckTextSyntax] Error [Name:%s][KeyErrSlt:%d][KeyErr:%d]"
+},
+{
+"va": 5369317792,
+"text": "EXEC WZ_DeleteCharacter '%s','%s'"
+},
+{
+"va": 5369317840,
+"text": "[CharacterDelete][Query] char dont exist IN Character.dbo [Name:%s]"
+},
+{
+"va": 5369317968,
+"text": "SELECT ExtWarehouse FROM AccountCharacter WHERE Id='%s'"
+},
+{
+"va": 5369318064,
+"text": "SELECT * FROM DngPvP WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369318128,
+"text": "UPDATE AccountCharacter SET GameIDC='%s' WHERE Id='%s'"
+},
+{
+"va": 5369318184,
+"text": "EXEC WZ_GetItemSerial"
+},
+{
+"va": 5369318208,
+"text": "SELECT ItemSerial FROM T_PetItem_Info WHERE ItemSerial=%I64d"
+},
+{
+"va": 5369318272,
+"text": "INSERT INTO T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp) VALUES (%I64d,%d,%d)"
+},
+{
+"va": 5369318352,
+"text": "SELECT * FROM OptionData WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369318528,
+"text": "SELECT Pet_Level,Pet_Exp FROM T_PetItem_Info WHERE ItemSerial=%d"
+},
+{
+"va": 5369318608,
+"text": "INSERT INTO T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp) VALUES (%d,%d,%d)"
+},
+{
+"va": 5369318688,
+"text": "EXEC WZ_CW_InfoLoad '%d'"
+},
+{
+"va": 5369318752,
+"text": "[GDGlobalNoticeRecv] CompleteArg length overflow [Index:%d][max:%d/len:%d] "
+},
+{
+"va": 5369318832,
+"text": "SELECT Data FROM SNSData WHERE Name='%s'"
+},
+{
+"va": 5369318896,
+"text": "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory=?,MagicList=?,Money=%d,Life=%f,MaxLife=%f,Mana=%f,MaxMana=%f,BP=%f,MaxBP=%f,Shield=%f,MaxShield=%f,MapNumber=%d,MapPosX=%d,MapPosY=%d,MapDir=%d,PkCount=%d,PkLevel=%d,PkTime=%d,Quest=?,EffectList=?,FruitAddPoint=%d,FruitSubPoint=%d,ExtInventory=%d,InventoryCoint=?,LastGateIndex=%d,GiantMountType=%d,GiantMountStatus=%d WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369319392,
+"text": "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory=?,MagicList=?,Money=%d,Life=%f,MaxLife=%f,Mana=%f,MaxMana=%f,BP=%f,MaxBP=%f,Shield=%f,MaxShield=%f,MapNumber=%d,MapPosX=%d,MapPosY=%d,MapDir=%d,PkCount=%d,PkLevel=%d,PkTime=%d,Quest=?,EffectList=?,FruitAddPoint=%d,FruitSubPoint=%d,ExtInventory=%d,LastGateIndex=%d,GiantMountType=%d,GiantMountStatus=%d WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369319872,
+"text": "UPDATE AccountCharacter SET ExtWarehouse=%d WHERE Id='%s'"
+},
+{
+"va": 5369319936,
+"text": "UPDATE Character SET Inventory=?,InventoryCoint=? WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369320024,
+"text": "SELECT Name FROM OptionData WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369320080,
+"text": "INSERT INTO OptionData (Name,SkillKey,GameOption,Qkey,Wkey,Ekey,ChatWindow,Rkey,QWERLevel,ChangeSkin,CharacterIndex) VALUES ('%s',?,%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369320256,
+"text": "UPDATE OptionData SET SkillKey=?,GameOption=%d,Qkey=%d,Wkey=%d,Ekey=%d,ChatWindow=%d,Rkey=%d,QWERLevel=%d,ChangeSkin=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369320408,
+"text": "SELECT ItemSerial FROM T_PetItem_Info WHERE ItemSerial=%d"
+},
+{
+"va": 5369320480,
+"text": "UPDATE T_PetItem_Info SET Pet_Level=%d,Pet_Exp=%d WHERE ItemSerial=%d"
+},
+{
+"va": 5369320552,
+"text": "EXEC WZ_SetResetInfo '%s','%s','%d','%d','%d','%d'"
+},
+{
+"va": 5369320608,
+"text": "EXEC WZ_SetMasterResetInfo '%s','%s','%d','%d','%d','%d','%d'"
+},
+{
+"va": 5369320672,
+"text": "EXEC WZ_SetEnhanceResetInfo '%s','%s','%d','%d','%d','%d','%d','%d'"
+},
+{
+"va": 5369320744,
+"text": "SELECT Name FROM RankingDuel WHERE Name='%s'"
+},
+{
+"va": 5369320800,
+"text": "INSERT INTO RankingDuel (Name,WinScore,LoseScore) VALUES ('%s',%d,%d)"
+},
+{
+"va": 5369320880,
+"text": "UPDATE RankingDuel SET WinScore=WinScore+%d,LoseScore=LoseScore+%d WHERE Name='%s'"
+},
+{
+"va": 5369320968,
+"text": "SELECT Name FROM RankingBloodCastle WHERE Name='%s'"
+},
+{
+"va": 5369321024,
+"text": "INSERT INTO RankingBloodCastle (Name,Score) VALUES ('%s',%d)"
+},
+{
+"va": 5369321088,
+"text": "UPDATE RankingBloodCastle SET Score=Score+%d WHERE Name='%s'"
+},
+{
+"va": 5369321152,
+"text": "SELECT Name FROM RankingChaosCastle WHERE Name='%s'"
+},
+{
+"va": 5369321208,
+"text": "INSERT INTO RankingChaosCastle (Name,Score) VALUES ('%s',%d)"
+},
+{
+"va": 5369321272,
+"text": "UPDATE RankingChaosCastle SET Score=Score+%d WHERE Name='%s'"
+},
+{
+"va": 5369321336,
+"text": "SELECT Name FROM RankingDevilSquare WHERE Name='%s'"
+},
+{
+"va": 5369321392,
+"text": "INSERT INTO RankingDevilSquare (Name,Score) VALUES ('%s',%d)"
+},
+{
+"va": 5369321456,
+"text": "UPDATE RankingDevilSquare SET Score=Score+%d WHERE Name='%s'"
+},
+{
+"va": 5369321520,
+"text": "SELECT Name FROM RankingIllusionTemple WHERE Name='%s'"
+},
+{
+"va": 5369321584,
+"text": "INSERT INTO RankingIllusionTemple (Name,Score) VALUES ('%s',%d)"
+},
+{
+"va": 5369321648,
+"text": "UPDATE RankingIllusionTemple SET Score=Score+%d WHERE Name='%s'"
+},
+{
+"va": 5369321712,
+"text": "UPDATE AccountCharacter SET ExtClass=%d WHERE Id='%s'"
+},
+{
+"va": 5369321768,
+"text": "EXEC WZ_CW_InfoSave '%d','%d','%d'"
+},
+{
+"va": 5369321808,
+"text": "SELECT Name FROM SNSData WHERE Name='%s'"
+},
+{
+"va": 5369321856,
+"text": "INSERT INTO SNSData (Name,Data) VALUES ('%s',?)"
+},
+{
+"va": 5369321904,
+"text": "UPDATE SNSData SET Data=? WHERE Name='%s'"
+},
+{
+"va": 5369321952,
+"text": "EXEC WZ_CustomMonsterReward '%s','%s','%d','%d','%d','%d','%d'"
+},
+{
+"va": 5369322016,
+"text": "EXEC WZ_CustomArenaRanking '%s','%s','%d','%d','%d'"
+},
+{
+"va": 5369322080,
+"text": "UPDATE Character SET GiftNewbiesStatus=%d WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369322160,
+"text": "UPDATE Character SET TotalPKCount += %d WHERE Name ='%s'"
+},
+{
+"va": 5369322224,
+"text": "SELECT * FROM BanMacInfo WHERE HardwareId=?"
+},
+{
+"va": 5369322272,
+"text": "INSERT INTO BanMacInfo (Account,Name,HardwareId) VALUES ('%s','%s','%s')"
+},
+{
+"va": 5369322352,
+"text": "UPDATE BanMacInfo SET Account='%s',Name='%s' WHERE HardwareId='%s' "
+},
+{
+"va": 5369322424,
+"text": "UPDATE Character SET RuudMoney=%d WHERE Name='%s'"
+},
+{
+"va": 5369322480,
+"text": "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369322544,
+"text": "INSERT INTO MuAds (Account,Name,BlockTime,Points) VALUES ('%s','%s',%d,%d)"
+},
+{
+"va": 5369322624,
+"text": "UPDATE MuAds SET Points+=%d WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369322688,
+"text": "SELECT BlockTime FROM MuAds WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369322768,
+"text": "UPDATE MuAds SET BlockTime=%d WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369322832,
+"text": "SELECT * FROM BanChatInfo WHERE Name='%s'"
+},
+{
+"va": 5369322880,
+"text": "INSERT INTO BanChatInfo (Account,Name,BanTime) VALUES ('%s','%s',%d)"
+},
+{
+"va": 5369322952,
+"text": "DELETE FROM BanChatInfo WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369323024,
+"text": "UPDATE BanChatInfo SET BanTime=%d WHERE Account='%s' AND Name='%s' "
+},
+{
+"va": 5369323096,
+"text": "SELECT * FROM BanPostInfo WHERE Name='%s'"
+},
+{
+"va": 5369323152,
+"text": "INSERT INTO BanPostInfo (Account,Name,BanTime) VALUES ('%s','%s',%d)"
+},
+{
+"va": 5369323224,
+"text": "DELETE FROM BanPostInfo WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369323296,
+"text": "UPDATE BanPostInfo SET BanTime=%d WHERE Account='%s' AND Name='%s' "
+},
+{
+"va": 5369323376,
+"text": "INSERT INTO GuildWarLog (GuildWinName,ScoreWin,GuildLoseName,ScoreLose,AddGuildScore,ExitType,Date) VALUES ('%s',%d,'%s',%d,%d,%d,GetDate())"
+},
+{
+"va": 5369323520,
+"text": "SELECT Data FROM AMSData WHERE Account='%s'"
+},
+{
+"va": 5369323568,
+"text": "SELECT * FROM AMSData WHERE Account='%s'"
+},
+{
+"va": 5369323616,
+"text": "INSERT INTO AMSData (Account,Data) VALUES ('%s',?)"
+},
+{
+"va": 5369323672,
+"text": "UPDATE AMSData SET Data=? WHERE Account='%s'"
+},
+{
+"va": 5369323720,
+"text": "SELECT * FROM BanChatInfo WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369323792,
+"text": "SELECT * FROM BanPostInfo WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369323856,
+"text": "[GS_GDReqMapSvrMsgMultiCastIndex] CompleteArg length overflow [Index:%d][max:%d/len:%d] "
+},
+{
+"va": 5369323952,
+"text": "SELECT * FROM DeathExpRecovery WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369324080,
+"text": "INSERT INTO DeathExpRecovery (Account,Name,CharacterIndex,FreeRecoveryUseCnt,FreeRecoveryUseLastTime,RecoveryList) VALUES ('%s','%s',%I64d,%d,%I64d,?)"
+},
+{
+"va": 5369324240,
+"text": "UPDATE DeathExpRecovery SET FreeRecoveryUseCnt=%d,FreeRecoveryUseLastTime=%I64d,RecoveryList=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369324368,
+"text": "SELECT * FROM DeathRecords WHERE CharacterIndex=%I64d AND KillerName='%s'"
+},
+{
+"va": 5369324448,
+"text": "INSERT INTO DeathRecords (Name,Class,KillerName,KillerClass,cLevel,Guild,Murdered,Killed,Map,Date,CharacterIndex) VALUES ('%s',%d,'%s',%d,%d,'%s',%d,%d,%d,getdate(),%I64d)"
+},
+{
+"va": 5369324624,
+"text": "UPDATE DeathRecords SET cLevel=%d,Guild='%s',Murdered+=1,Map=%d,Date=getdate() WHERE CharacterIndex=%I64d AND KillerName='%s'"
+},
+{
+"va": 5369324752,
+"text": "UPDATE DeathRecords SET cLevel=%d,Guild='%s',Killed+=1,Map=%d,Date=GetDate() WHERE CharacterIndex=%I64d AND KillerName='%s'"
+},
+{
+"va": 5369324880,
+"text": "SELECT TOP %d * FROM DeathRecords WHERE CharacterIndex=%I64d ORDER BY Date DESC"
+},
+{
+"va": 5369325200,
+"text": "Error WZ_DevilSquareFinal_CanPartyEnter m_DBQuery.Exec %s %d"
+},
+{
+"va": 5369325328,
+"text": "[DSF] AccountID1:%s, UserName1:%s, AccountID2:%s, UserName2:%s, Month/Day:%d/%d, EnterCount:%d"
+},
+{
+"va": 5369325424,
+"text": "[DSF][SaveDSFPartyPoint] AccountID1:[%s], UserName1:[%s], User1Level:[%d], AccountID2:[%s], UserName2:[%s], User2Level:[%d], DSFType:[%d], Point:[%d]"
+},
+{
+"va": 5369325968,
+"text": "[DSF][RenewDSFPartyRank]%d"
+},
+{
+"va": 5369326208,
+"text": "Error WZ_DevilSquareFinal_GetFinalPartyList m_DBQuery.Exec %s %d"
+},
+{
+"va": 5369326392,
+"text": "[DSF][ReqGetReward]AccountId:%s, Name:%s, Result:%d"
+},
+{
+"va": 5369326600,
+"text": "[Database Connection] Warning : %s (state: %s)"
+},
+{
+"va": 5369326648,
+"text": "[Database Connection] Error : %s (state: %s)"
+},
+{
+"va": 5369326696,
+"text": "[Database Connection] Message : %s (state: %s)"
+},
+{
+"va": 5369326744,
+"text": "[Database Object] Warning : %s (state: %s)"
+},
+{
+"va": 5369326792,
+"text": "[Database Object] Error : %s (state: %s)"
+},
+{
+"va": 5369326840,
+"text": "[Database Object] Message : %s (state: %s)"
+},
+{
+"va": 5369326920,
+"text": "[Network Manager] Error : %s}"
+},
+{
+"va": 5369326952,
+"text": "[Network Manager] WSA Error[%d] : %s"
+},
+{
+"va": 5369326992,
+"text": "[Network Manager] Message : %s"
+},
+{
+"va": 5369327120,
+"text": "[OK] Refresh connection successfully [IP:%s][uID:%d] [ServerIndex:%d]"
+},
+{
+"va": 5369327192,
+"text": "[Network Object] Error : %s"
+},
+{
+"va": 5369327224,
+"text": "[Network Object] WSA Error[%d] : %s"
+},
+{
+"va": 5369327264,
+"text": "[Network Object] Message : %s"
+},
+{
+"va": 5369327296,
+"text": "[DATASERVER][ArcaBattle][PacketUnk] Sub_Head:%X"
+},
+{
+"va": 5369327696,
+"text": "[DEBUG][DEVSNetworkPacket][ParsePacket] MH1 != : MH1{},MH2{} MHSize{}, MHType{}, MHTypeEx{}, MHSubType{}, "
+},
+{
+"va": 5369327808,
+"text": "[DEBUG][DEVSNetworkPacket][ParsePacket] MH2 != : MH1{},MH2{} MHSize{}, MHType{}, MHTypeEx{}, MHSubType{}, "
+},
+{
+"va": 5369327920,
+"text": "[DEBUG][DEVSNetworkPacket][ParsePacket] size < : MH1{},MH2{} MHSize{}, MHType{}, MHTypeEx{}, MHSubType{}, "
+},
+{
+"va": 5369328032,
+"text": "[DEBUG][DEVSNetworkPacket][ParsePacket] CreateBuffer == false : MH1{},MH2{} MHSize{}, MHType{}, MHTypeEx{}, MHSubType{}, "
+},
+{
+"va": 5369333552,
+"text": "INSERT INTO DngPvP (Account,Name,Point) VALUES ('%s','%s',%d)"
+},
+{
+"va": 5369333616,
+"text": "UPDATE DngPvP SET Point=%d WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369333680,
+"text": "[PeriodBuff][Error] [Insert] Name[%s] BuffIndex[%d] ReturnCode[%d] "
+},
+{
+"va": 5369333752,
+"text": "EXEC WZ_PeriodBuffInsert '%s', %d, %d, %d"
+},
+{
+"va": 5369333808,
+"text": "[PeriodBuff][Error] [Delete] Name[%s] BuffIndex[%d] ReturnCode[%d] "
+},
+{
+"va": 5369333912,
+"text": "[PeriodBuff][Error] BuffCnt Over"
+},
+{
+"va": 5369333952,
+"text": "EXEC WZ_PeriodBuffSelect '%s'"
+},
+{
+"va": 5369334032,
+"text": "[CPeriodBuff][Select] Period Item List Count Over %d, User Id : %s"
+},
+{
+"va": 5369334128,
+"text": "SELECT * FROM EnhanceSkillTree WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369334248,
+"text": "SELECT Name FROM EnhanceSkillTree WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369334320,
+"text": "INSERT INTO EnhanceSkillTree (Name,EnhancePoint,EnhanceSkill,EnhanceSkillPassive,CharacterIndex) VALUES ('%s',%d,?,?,%I64d)"
+},
+{
+"va": 5369334448,
+"text": "UPDATE EnhanceSkillTree SET EnhancePoint=%d,EnhanceSkill=?,EnhanceSkillPassive=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369334560,
+"text": "DELETE FROM EventEntryLimit"
+},
+{
+"va": 5369334592,
+"text": "[EventEntryLimit][MainProc] Delete All Info [Time:%s]"
+},
+{
+"va": 5369334648,
+"text": "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369334888,
+"text": "SELECT Name FROM EventEntryLimit WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369334960,
+"text": "INSERT INTO EventEntryLimit (Name,EntryBloodCastle,EntryChaosCastle,EntryDevilSquare,EntryDoubleGoer,EntryImperialGuardian,EntryIllusionTemple,EntryBattleBoss,EntryMazeOfDimensions,CharacterIndex) VALUES ('%s',%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369335216,
+"text": "UPDATE EventEntryLimit SET EntryBloodCastle=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335296,
+"text": "UPDATE EventEntryLimit SET EntryChaosCastle=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335376,
+"text": "UPDATE EventEntryLimit SET EntryDevilSquare=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335456,
+"text": "UPDATE EventEntryLimit SET EntryDoubleGoer=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335536,
+"text": "UPDATE EventEntryLimit SET EntryImperialGuardian=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335616,
+"text": "UPDATE EventEntryLimit SET EntryIllusionTemple=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335696,
+"text": "UPDATE EventEntryLimit SET EntryBattleBoss=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335776,
+"text": "UPDATE EventEntryLimit SET EntryMazeOfDimensions=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369335856,
+"text": "[GDEventEntryLimitSaveRecv] EventType Unk [EventType:%d][Count:%d][Name:%s]"
+},
+{
+"va": 5369335936,
+"text": "SELECT Items FROM EventInventory WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369336000,
+"text": "SELECT Name FROM EventInventory WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369336064,
+"text": "INSERT INTO EventInventory (Name,Items,CharacterIndex) VALUES ('%s',?,%I64d)"
+},
+{
+"va": 5369336144,
+"text": "UPDATE EventInventory SET Items=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369336224,
+"text": "EXEC WZ_EvolutionMonsterInfoLoad '%s', '%s'"
+},
+{
+"va": 5369336528,
+"text": "EXEC WZ_EvolutionMonsterInfoSave '%s', '%s' ,%d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %I64d"
+},
+{
+"va": 5369336640,
+"text": "SELECT * FROM FavoriteWarpList WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369336736,
+"text": "DELETE FROM FavoriteWarpList WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369336800,
+"text": "INSERT INTO FavoriteWarpList (Name,WarpSlot,WarpIndex,CharacterIndex) VALUES ('%s',%d,%d,%I64d)"
+},
+{
+"va": 5369336896,
+"text": "SELECT * FROM Gens_Rank WHERE CharacterIndex=%I64d AND Family=%d"
+},
+{
+"va": 5369336976,
+"text": "INSERT INTO Gens_Rank (Name,Family,Contribution,CharacterIndex) VALUES ('%s',%d,0,%I64d)"
+},
+{
+"va": 5369337072,
+"text": "EXEC WZ_GetCharacterGensInfo %I64d,%d"
+},
+{
+"va": 5369337136,
+"text": "DELETE FROM Gens_Rank WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337192,
+"text": "SELECT Family FROM Gens_Rank WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337264,
+"text": "UPDATE Gens_Rank SET Contribution=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337328,
+"text": "SELECT Rank,Status FROM Gens_Reward WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337400,
+"text": "SELECT Name FROM Gens_Reward WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337456,
+"text": "INSERT INTO Gens_Reward (Name,Rank,Status,CharacterIndex) VALUES ('%s',%d,%d,%I64d)"
+},
+{
+"va": 5369337544,
+"text": "UPDATE Gens_Reward SET Status=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369337632,
+"text": "SELECT EventChips, Check_Code, MuttoNumber FROM T_MU2003_EVENT WHERE AccountID='%s'"
+},
+{
+"va": 5369337768,
+"text": "INSERT INTO T_MU2003_EVENT (AccountID) VALUES ('%s')"
+},
+{
+"va": 5369337824,
+"text": "UPDATE T_MU2003_EVENT SET EventChips = EventChips + 1 WHERE AccountID = '%s'"
+},
+{
+"va": 5369337904,
+"text": "SELECT EventChips FROM T_MU2003_EVENT WHERE AccountID='%s'"
+},
+{
+"va": 5369337968,
+"text": "UPDATE T_BLOOD_CASTLE SET StoneCount = StoneCount + 1 WHERE AccountID = '%s'"
+},
+{
+"va": 5369338048,
+"text": "SELECT StoneCount FROM T_BLOOD_CASTLE WHERE AccountID='%s'"
+},
+{
+"va": 5369338128,
+"text": "UPDATE T_MU2003_EVENT SET EventChips=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369338192,
+"text": "EXEC GremoryCaseCheckUseItem %I64d, %d"
+},
+{
+"va": 5369338248,
+"text": "EXEC GremoryCaseDeleteItem %I64d, %d"
+},
+{
+"va": 5369338288,
+"text": "EXEC GremoryCaseGetItemList %I64d, %I64d"
+},
+{
+"va": 5369338464,
+"text": "EXEC GremoryCaseAddItem '%s', '%s' ,%I64d, %I64d, %d, %d, %d, %d, ?, %I64d, %I64d"
+},
+{
+"va": 5369338552,
+"text": "SELECT * FROM Guild"
+},
+{
+"va": 5369338648,
+"text": "SELECT * FROM GuildMember"
+},
+{
+"va": 5369338744,
+"text": "UPDATE Guild SET G_Mark=?,G_Type=%d WHERE G_Name='%s'"
+},
+{
+"va": 5369338800,
+"text": "UPDATE GuildMember SET G_Status=%d WHERE Name='%s'"
+},
+{
+"va": 5369338856,
+"text": "SELECT Number FROM Guild WHERE G_Name='%s'"
+},
+{
+"va": 5369338904,
+"text": "DELETE FROM Guild WHERE G_Name='%s'"
+},
+{
+"va": 5369338944,
+"text": "DELETE FROM GuildMember WHERE G_Name='%s'"
+},
+{
+"va": 5369338992,
+"text": "INSERT INTO GuildMember (Name,G_Name,G_Level,G_Status) VALUES ('%s','%s',%d,%d)"
+},
+{
+"va": 5369339072,
+"text": "DELETE FROM GuildMember WHERE Name='%s'"
+},
+{
+"va": 5369339112,
+"text": "UPDATE Guild SET G_Union=%d WHERE Number=%d"
+},
+{
+"va": 5369339160,
+"text": "UPDATE Guild SET G_Rival=%d WHERE Number=%d"
+},
+{
+"va": 5369339208,
+"text": "UPDATE Guild SET G_Union=0 WHERE Number IN (%d,%d)"
+},
+{
+"va": 5369339264,
+"text": "UPDATE Guild SET G_Union=0 WHERE Number=%d"
+},
+{
+"va": 5369339312,
+"text": "UPDATE Guild SET G_Rival=0 WHERE Number IN (%d,%d)"
+},
+{
+"va": 5369339368,
+"text": "UPDATE Guild SET G_Score=%d WHERE G_Name='%s'"
+},
+{
+"va": 5369339416,
+"text": "UPDATE Guild SET G_Notice=? WHERE G_Name='%s'"
+},
+{
+"va": 5369339464,
+"text": "UPDATE Guild SET G_Type=%d WHERE G_Name='%s'"
+},
+{
+"va": 5369339512,
+"text": "[PeriodBuff] error : %s Guild not found"
+},
+{
+"va": 5369339552,
+"text": "[ERROR] Period Buff Insert Name [%s] GuildName [%s]"
+},
+{
+"va": 5369339608,
+"text": "EXEC WZ_GuildMemberBuffDelete %d"
+},
+{
+"va": 5369339648,
+"text": "SELECT cLevel FROM Character WHERE Name='%s'"
+},
+{
+"va": 5369339728,
+"text": "SELECT Data FROM HelperData WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369339784,
+"text": "SELECT Name FROM HelperData WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369339840,
+"text": "INSERT INTO HelperData (Name,Data,CharacterIndex) VALUES ('%s',?,%I64d)"
+},
+{
+"va": 5369339912,
+"text": "UPDATE HelperData SET Data=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369340688,
+"text": "[ITL][SaveITLGuildPoint] G.Name : %s, Type:%d %d, Win:%d, Lose:%d, OccCnt:%d , EnterCnt:%d"
+},
+{
+"va": 5369341136,
+"text": "[ITL][SaveITLUserPoint] PC.NAME:%s,G.NAME:%s,OccCnt:%d,Kill:%d,Type:%d,nInvalidationCount:%d,EnterCount:%d,Win:%d"
+},
+{
+"va": 5369341624,
+"text": "[ITL][SaveITLGuildCount] GName : %s, Count : %d"
+},
+{
+"va": 5369341800,
+"text": "[ITL][RenewITLGuildRank]%d"
+},
+{
+"va": 5369341952,
+"text": "Error WZ_ITL_GetGuildRank m_DBQuery.Exec %s %d"
+},
+{
+"va": 5369342056,
+"text": "Error WZ_ITL_GetTournament m_DBQuery.Exec %s %d"
+},
+{
+"va": 5369342232,
+"text": "[ITL][GD_ITL_RewardRenew]"
+},
+{
+"va": 5369342344,
+"text": "[ITL][GD_ITL_GetRewardList]"
+},
+{
+"va": 5369342408,
+"text": "Error WZ_ITL_GetUserRewardList m_DBQuery.Exec %s %d"
+},
+{
+"va": 5369342512,
+"text": "[ITL][REWARD LIST] NAME:[%s], G.NAME:[%s], Enter:[%d],Point:[%d], Rank:[%d]"
+},
+{
+"va": 5369343272,
+"text": "SELECT * FROM ImperialGuardianRenewalWeeklyInfo"
+},
+{
+"va": 5369343328,
+"text": "[ImperialGuardianRenewal][MainProc][Play Info][InitData] [%s][MainAttr:%d]"
+},
+{
+"va": 5369343408,
+"text": "INSERT INTO ImperialGuardianRenewalWeeklyInfo (WeeklyResetDate,MainAttribute) VALUES (%d,%d)"
+},
+{
+"va": 5369343536,
+"text": "[ImperialGuardianRenewal][MainProc][Play Info][Restore] [%s][MainAttr:%d]"
+},
+{
+"va": 5369343616,
+"text": "DELETE FROM ImperialGuardianRenewalWeeklyInfo"
+},
+{
+"va": 5369343664,
+"text": "[ImperialGuardianRenewal][MainProc][Play Info][New Day Info] [%s][MainAttr:%d]"
+},
+{
+"va": 5369343744,
+"text": "UPDATE CashShopData SET WCoinP=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369343808,
+"text": "INSERT INTO ItemCompensationLevel (Account,Name,rewardID,rewardIndex,rewardDate,CharacterIndex) VALUES ('%s','%s',%d,%d,GetDate(),%I64d)"
+},
+{
+"va": 5369343952,
+"text": "SELECT * FROM ItemCompensationLevel WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369344208,
+"text": "UPDATE ItemDropLimit SET DropCount=0 WHERE DropType=%d "
+},
+{
+"va": 5369344264,
+"text": "[ItemDropLimit] all limits of %d were reset [DayOfWeek:%d]"
+},
+{
+"va": 5369344336,
+"text": "SELECT DropCount FROM ItemDropLimit WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeItem=%d AND IsSocket=%d"
+},
+{
+"va": 5369344512,
+"text": "INSERT INTO ItemDropLimit (DropType,[Index],[Level],IsLuck,IsSkill,IsSetItem,IsExeItem,IsSocket,DropCount) VALUES (%d,%d,%d,%d,%d,%d,%d,%d,%d)"
+},
+{
+"va": 5369344672,
+"text": "UPDATE ItemDropLimit SET DropCount+=1 WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeItem=%d AND IsSocket=%d"
+},
+{
+"va": 5369344848,
+"text": "SELECT Name,Inventory FROM Character WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369344912,
+"text": "SELECT Name,Items FROM EventInventory WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369344984,
+"text": "SELECT Items FROM warehouse WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369345056,
+"text": "SELECT Items FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d"
+},
+{
+"va": 5369345128,
+"text": "SELECT ItemInfo,Name FROM GremoryCase WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369345200,
+"text": "SELECT Items,Name FROM PersonalShopRenewalList WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369345280,
+"text": "SELECT RestoreInven,Name FROM T_RestoreItem_Inventory WHERE AccountID='%s'"
+},
+{
+"va": 5369345376,
+"text": "UPDATE T_LabyrinthLeague SET FristPlay=1,FloorFristPlay=?"
+},
+{
+"va": 5369345440,
+"text": "[Labyrinth][MainProc] Delete All Info [Time:%s]"
+},
+{
+"va": 5369345488,
+"text": "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369345552,
+"text": "INSERT INTO T_LabyrinthLeague (Account,Name,Class,LeagueType,LeagueGroup,LeagueScore,FristPlay,FloorFristPlay,LastPlayDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,0,%d,?,GetDate(),%I64d)"
+},
+{
+"va": 5369345824,
+"text": "SELECT count(*) FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d"
+},
+{
+"va": 5369345904,
+"text": "INSERT INTO T_LabyrinthLeague (Account,Name,Class,LeagueType,LeagueGroup,LeagueScore,FristPlay,FloorFristPlay,LastPlayDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%I64d,?,GetDate(),%I64d)"
+},
+{
+"va": 5369346112,
+"text": "UPDATE T_LabyrinthLeague SET Class=%d,LeagueScore=%I64d,FristPlay=%d,FloorFristPlay=?,LastPlayDate=GetDate() WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369346248,
+"text": "EXEC WZ_LabyrinthClearLogSetSave '%s', '%s', %d, %d"
+},
+{
+"va": 5369346352,
+"text": "SELECT TOP %d * FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d ORDER BY LeagueScore DESC, LastPlayDate ASC"
+},
+{
+"va": 5369346480,
+"text": "SELECT * FROM T_LabyrinthLeagueState"
+},
+{
+"va": 5369346544,
+"text": "INSERT INTO T_LabyrinthLeagueState (Year,Month,Day,Week,LeagueType,LeaguePlayType,LeagueState,LeagueElement) VALUES (%d,%d,%d,%d,%d,%d,%d,%d)"
+},
+{
+"va": 5369346784,
+"text": "SELECT TOP 1 LeagueGroup FROM T_LabyrinthLeague WHERE LeagueType=%d ORDER BY LeagueGroup DESC"
+},
+{
+"va": 5369346896,
+"text": "UPDATE T_LabyrinthLeague SET LeagueType=%d,LeagueGroup=%d WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369346992,
+"text": "SELECT * FROM T_LabyrinthLeague WHERE LeagueType=%d"
+},
+{
+"va": 5369347056,
+"text": "INSERT INTO T_LabyrinthLeagueReward (Account,Name,LeagueType,LeagueScore,RewardState,RewardDate) VALUES ('%s','%s',%d,%d,%d,GetDate())"
+},
+{
+"va": 5369347200,
+"text": "UPDATE T_LabyrinthLeagueState SET Year=%d,Month=%d,Day=%d,Week=%d,LeagueType=%d,LeaguePlayType=%d,LeagueState=%d"
+},
+{
+"va": 5369347328,
+"text": "SELECT count(*) FROM GremoryCase WHERE Account='%s' AND Name='%s' AND StorageType=%d"
+},
+{
+"va": 5369347424,
+"text": "SELECT * FROM T_LabyrinthLeagueReward WHERE Account='%s' AND Name='%s' AND RewardState=0"
+},
+{
+"va": 5369347536,
+"text": "UPDATE T_LabyrinthLeagueReward SET RewardState=1 WHERE Account='%s' AND Name='%s' AND RewardState=0"
+},
+{
+"va": 5369347736,
+"text": "SELECT * FROM LuckyCoin WHERE AccountID='%s'"
+},
+{
+"va": 5369347784,
+"text": "INSERT INTO LuckyCoin (AccountID,LuckyCoin) VALUES ('%s',0)"
+},
+{
+"va": 5369347864,
+"text": "SELECT LuckyCoin FROM LuckyCoin WHERE AccountID='%s'"
+},
+{
+"va": 5369347920,
+"text": "INSERT INTO LuckyCoin (AccountID,LuckyCoin) VALUES ('%s',%d)"
+},
+{
+"va": 5369347984,
+"text": "UPDATE LuckyCoin SET LuckyCoin=%d WHERE AccountID='%s'"
+},
+{
+"va": 5369348056,
+"text": "SELECT DurabilitySmall FROM LuckyItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369348128,
+"text": "INSERT INTO LuckyItem (ItemSerial,DurabilitySmall) VALUES (%d,%d)"
+},
+{
+"va": 5369348216,
+"text": "SELECT ItemSerial FROM LuckyItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369348272,
+"text": "UPDATE LuckyItem SET DurabilitySmall=%d WHERE ItemSerial=%d"
+},
+{
+"va": 5369348352,
+"text": "SELECT * FROM MasterSkillTree WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369348472,
+"text": "SELECT Name FROM MasterSkillTree WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369348544,
+"text": "INSERT INTO MasterSkillTree (Name,MasterLevel,MasterPoint,MasterExperience,MasterSkill,CharacterIndex) VALUES ('%s',%d,%d,%I64d,?,%I64d)"
+},
+{
+"va": 5369348688,
+"text": "UPDATE MasterSkillTree SET MasterLevel=%d,MasterPoint=%d,MasterExperience=%I64d,MasterSkill=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369349088,
+"text": "[MonsterSoulConverter][GenerateMissionInfo] Dont Have Mission [MissionSize:%d]"
+},
+{
+"va": 5369349168,
+"text": "[MonsterSoulConverter][GenerateMissionInfo] Add Mission [Level:%d][Count:%d][Index:%d]"
+},
+{
+"va": 5369349256,
+"text": "SELECT * FROM MonsterSoulConverterWeeklyInfo"
+},
+{
+"va": 5369349304,
+"text": "[MainProc][1][Expire Mission Info] %s"
+},
+{
+"va": 5369349344,
+"text": "INSERT INTO MonsterSoulConverterWeeklyInfo (WeeklyResetDate,MonsterSoulLevel1,MonsterSoulLevel2,MonsterSoulLevel3,MonsterSoulLevel4,MonsterSoulLevel5) VALUES (%d,?,?,?,?,?)"
+},
+{
+"va": 5369349640,
+"text": "[MainProc][2][Expire Mission Info][Restore] %s"
+},
+{
+"va": 5369349688,
+"text": "DELETE FROM MonsterSoulConverterWeeklyInfo"
+},
+{
+"va": 5369349744,
+"text": "UPDATE MonsterSoulConverterWeeklyPurchases SET CurrentlyPurchases=%d"
+},
+{
+"va": 5369349824,
+"text": "[MainProc] MissionInfo [Level:%d][MissionInx1:%d][MissionInx2:%d][MissionInx3:%d][MissionInx4:%d]"
+},
+{
+"va": 5369349928,
+"text": "[MainProc][3][Expire Mission Info][ReInfo] %s"
+},
+{
+"va": 5369349984,
+"text": "SELECT * FROM MonsterSoulConverterWeeklyPurchases WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369350064,
+"text": "INSERT INTO MonsterSoulConverterWeeklyPurchases (Account,Name,CurrentlyPurchases,CharacterIndex) VALUES ('%s','%s',%d,%I64d)"
+},
+{
+"va": 5369350224,
+"text": "SELECT * FROM MonsterSoulConverterItem WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369350448,
+"text": "UPDATE MonsterSoulConverterWeeklyPurchases SET CurrentlyPurchases=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369350544,
+"text": "DELETE FROM MonsterSoulConverterItem WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369350608,
+"text": "INSERT INTO MonsterSoulConverterItem (Account,Name,MonsterSoulLevel,MonsterSoulItemIndex,MonsterSoulSlot,MonsterSoulSerial,MonsterSoulMissionInfo,MonsterMissionState,ExpireTime,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,?,%d,%d,%I64d)"
+},
+{
+"va": 5369350848,
+"text": "SELECT * FROM MuHelperPlus WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369351008,
+"text": "INSERT INTO MuHelperPlus (Account,Name,MainIndex,HuntingZone,HuntingElement,DieCount,SetUpPartyMatching,NoPartyMatching,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369351200,
+"text": "UPDATE MuHelperPlus SET MainIndex=%d,HuntingZone=%d,HuntingElement=%d,DieCount=%d,SetUpPartyMatching=%d,NoPartyMatching=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369351352,
+"text": "SELECT * FROM MultiPostList WHERE name='%s' "
+},
+{
+"va": 5369351448,
+"text": "SELECT * FROM MultiPostList WHERE name='%s'"
+},
+{
+"va": 5369351504,
+"text": "INSERT INTO MultiPostList (name,status,List1,List2,List3,List4,List5) VALUES ('%s','%d',?,?,?,?,?)"
+},
+{
+"va": 5369351616,
+"text": "UPDATE MultiPostList SET status=%d,List1=?,List2=?,List3=?,List4=?,List5=? WHERE name='%s'"
+},
+{
+"va": 5369351712,
+"text": "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369351824,
+"text": "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d AND QuestIndex=%d"
+},
+{
+"va": 5369351904,
+"text": "INSERT INTO MuQuestInfo (Account,Name,QuestChapter,QuestIndex,QuestState,QuestObjective,QuestRepeatCycleCount,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369352080,
+"text": "UPDATE MuQuestInfo SET QuestState=%d,QuestObjective=%d,QuestRepeatCycleCount=%d WHERE CharacterIndex=%I64d AND QuestIndex=%d"
+},
+{
+"va": 5369352208,
+"text": "SELECT TotalScore,GameType,SPUseCnt FROM MuRummyData WHERE Name='%s'"
+},
+{
+"va": 5369352336,
+"text": "SELECT Color,Number,Slot,Status,Sequence FROM MuRummyCard WHERE Name='%s'"
+},
+{
+"va": 5369352448,
+"text": "INSERT INTO MuRummyCard (Name,Color,Number,Slot,Status,Sequence) VALUES ('%s',%d,%d,%d,%d,%d)"
+},
+{
+"va": 5369352544,
+"text": "UPDATE MuRummyCard SET Slot=%d,Status=%d WHERE Name='%s' AND Sequence=%d"
+},
+{
+"va": 5369352624,
+"text": "SELECT Name FROM MuRummyData WHERE Name='%s'"
+},
+{
+"va": 5369352672,
+"text": "INSERT INTO MuRummyData (Name,GameType,SPUseCnt,TotalScore) VALUES ('%s',%d,%d,%d)"
+},
+{
+"va": 5369352768,
+"text": "UPDATE MuRummyData SET GameType=%d,SPUseCnt=%d,TotalScore=%d WHERE Name='%s'"
+},
+{
+"va": 5369352944,
+"text": "SELECT Items FROM MuunInventory WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369353008,
+"text": "SELECT Time FROM MuunPeriodItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369353064,
+"text": "INSERT INTO MuunPeriodItem (ItemSerial,Time) VALUES (%d,%d)"
+},
+{
+"va": 5369353128,
+"text": "SELECT ItemSerial FROM MuunPeriodItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369353192,
+"text": "UPDATE MuunPeriodItem SET Time=%d WHERE ItemSerial=%d"
+},
+{
+"va": 5369353248,
+"text": "DELETE FROM MuunPeriodItem WHERE ItemSerial=%d"
+},
+{
+"va": 5369353296,
+"text": "SELECT Name FROM MuunInventory WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369353360,
+"text": "INSERT INTO MuunInventory (Name,Items,CharacterIndex) VALUES ('%s',?,%I64d)"
+},
+{
+"va": 5369353440,
+"text": "UPDATE MuunInventory SET Items=? WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369353520,
+"text": "SELECT * FROM T_QUEST_EXP_INFO WHERE CHAR_NAME='%s'"
+},
+{
+"va": 5369353704,
+"text": "EXEC WZ_QuestExpUserInfoSave '%s', %d, %d, %d, %d, %d, ?, ?, ?"
+},
+{
+"va": 5369353768,
+"text": "SELECT Status FROM EventLeoTheHelper WHERE Name='%s'"
+},
+{
+"va": 5369353824,
+"text": "INSERT INTO EventLeoTheHelper (Name,Status) VALUES ('%s',0)"
+},
+{
+"va": 5369353888,
+"text": "SELECT Status, CONVERT(date, RewardDate) AS RewardDate FROM EventSantaClaus WHERE Name='%s'"
+},
+{
+"va": 5369353984,
+"text": "INSERT INTO EventSantaClaus (Name,Status,RewardDate) VALUES ('%s',0,GETDATE())"
+},
+{
+"va": 5369354064,
+"text": "UPDATE EventSantaClaus SET Status=0, RewardDate=GETDATE() WHERE Name='%s'"
+},
+{
+"va": 5369354144,
+"text": "SELECT Name FROM EventLeoTheHelper WHERE Name='%s'"
+},
+{
+"va": 5369354200,
+"text": "INSERT INTO EventLeoTheHelper (Name,Status) VALUES ('%s',%d)"
+},
+{
+"va": 5369354264,
+"text": "UPDATE EventLeoTheHelper SET Status=%d WHERE Name='%s'"
+},
+{
+"va": 5369354320,
+"text": "SELECT Name FROM EventSantaClaus WHERE Name='%s'"
+},
+{
+"va": 5369354384,
+"text": "INSERT INTO EventSantaClaus (Name,Status,RewardDate) VALUES ('%s',%d,GETDATE())"
+},
+{
+"va": 5369354464,
+"text": "UPDATE EventSantaClaus SET Status=%d,RewardDate=GETDATE() WHERE Name='%s'"
+},
+{
+"va": 5369354560,
+"text": "SELECT * FROM OfflineHelper WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369354752,
+"text": "INSERT INTO OfflineHelper (Account,Name,CustomAttackName,CustomAttackPassword,PartyLockStauts,SummonLockStauts,SpawnLockStauts,CharacterLockStatus) VALUES ('%s','%s',?,?,?,?,?,?)"
+},
+{
+"va": 5369354944,
+"text": "UPDATE OfflineHelper SET CustomAttackName=?,CustomAttackPassword=?,PartyLockStauts=?,SummonLockStauts=?,SpawnLockStauts=?,CharacterLockStatus=? WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369355128,
+"text": "SELECT * FROM Character WHERE Name='%s'"
+},
+{
+"va": 5369355168,
+"text": "SELECT * FROM MEMB_INFO WHERE memb___id='%s'"
+},
+{
+"va": 5369355216,
+"text": "UPDATE Character SET ThirdQuest=%d WHERE Name='%s'"
+},
+{
+"va": 5369355272,
+"text": "SELECT * FROM character WHERE Name='%s'"
+},
+{
+"va": 5369355328,
+"text": "SELECT Name FROM MasterSkillTreeBack WHERE Name='%s'"
+},
+{
+"va": 5369355392,
+"text": "INSERT INTO MasterSkillTreeBack (Name,MasterLevel,MasterPoint,MasterExperience,MasterSkill) VALUES ('%s',%d,%d,%I64d,?)"
+},
+{
+"va": 5369355520,
+"text": "UPDATE MasterSkillTreeBack SET MasterLevel=%d,MasterPoint=%d,MasterExperience=%I64d,MasterSkill=? WHERE Name='%s'"
+},
+{
+"va": 5369355640,
+"text": "SELECT * FROM MasterSkillTreeBack WHERE Name='%s'"
+},
+{
+"va": 5369355728,
+"text": "SELECT * FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d"
+},
+{
+"va": 5369355808,
+"text": "SELECT * FROM PentagramJewel WHERE Account='%s' AND Type=%d"
+},
+{
+"va": 5369356208,
+"text": "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369356304,
+"text": "INSERT INTO PentagramJewel (Account,Name,Type,[Index],Attribute,ItemSection,ItemType,ItemLevel,OptionIndexRank1,OptionLevelRank1,OptionIndexRank2,OptionLevelRank2,OptionIndexRank3,OptionLevelRank3,OptionIndexRank4,OptionLevelRank4,OptionIndexRank5,OptionLevelRank5,MasteryOptionIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d)"
+},
+{
+"va": 5369356672,
+"text": "UPDATE PentagramJewel SET Attribute=%d,ItemSection=%d,ItemType=%d,ItemLevel=%d,OptionIndexRank1=%d,OptionLevelRank1=%d,OptionIndexRank2=%d,OptionLevelRank2=%d,OptionIndexRank3=%d,OptionLevelRank3=%d,OptionIndexRank4=%d,OptionLevelRank4=%d,OptionIndexRank5=%d,OptionLevelRank5=%d,MasteryOptionIndex=%d WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369357040,
+"text": "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369357120,
+"text": "UPDATE PentagramJewel SET Attribute=%d,ItemSection=%d,ItemType=%d,ItemLevel=%d,OptionIndexRank1=%d,OptionLevelRank1=%d,OptionIndexRank2=%d,OptionLevelRank2=%d,OptionIndexRank3=%d,OptionLevelRank3=%d,OptionIndexRank4=%d,OptionLevelRank4=%d,OptionIndexRank5=%d,OptionLevelRank5=%d,MasteryOptionIndex=%d WHERE Account='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369357472,
+"text": "DELETE FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369357568,
+"text": "DELETE FROM PentagramJewel WHERE Account='%s' AND Type=%d AND [Index]=%d"
+},
+{
+"va": 5369357648,
+"text": "[GDPentagramJewelDeleteSaveRecv] Error Jewel Type Unk [%d]"
+},
+{
+"va": 5369357744,
+"text": "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369357840,
+"text": "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369358032,
+"text": "INSERT INTO PersonalShopRenewalList (Account,Name,ShopName,Status,Items) VALUES ('%s','%s','%s',%d,?)"
+},
+{
+"va": 5369358256,
+"text": "UPDATE PersonalShopRenewalList SET Items=? WHERE Account='%s' AND Name='%s'"
+},
+{
+"va": 5369358336,
+"text": "[PersonalShopRenewalDeleteItem] Slot Dont Used... [Slot:%d] [Slot:%d]"
+},
+{
+"va": 5369358416,
+"text": "SELECT PkLimitBlock,PkLimitServerCode FROM Character WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369358544,
+"text": "UPDATE Character SET PkLimitBlock=%d,PkLimitServerCode=%d WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369358640,
+"text": "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369358768,
+"text": "INSERT INTO PlayTimeEvent (account,name,roundPlay,roundComplete,accumulateTime,rewardState,datePlay,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,GETDATE(),%I64d)"
+},
+{
+"va": 5369358944,
+"text": "UPDATE PlayTimeEvent SET roundPlay=%d,roundComplete=%d,accumulateTime=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369359056,
+"text": "UPDATE PlayTimeEvent SET roundPlay=%d,roundComplete=%d,rewardState=%d,accumulateTime=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369359184,
+"text": "UPDATE PlayTimeEvent SET rewardState=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369359336,
+"text": "[QueryManager] State (%s), Diagnostic: %s"
+},
+{
+"va": 5369359424,
+"text": "SELECT * FROM QuestKillCount WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369359560,
+"text": "SELECT Name FROM QuestKillCount WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369359632,
+"text": "INSERT INTO QuestKillCount (Name,QuestIndex,MonsterClass1,KillCount1,MonsterClass2,KillCount2,MonsterClass3,KillCount3,MonsterClass4,KillCount4,MonsterClass5,KillCount5,CharacterIndex) VALUES ('%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+},
+{
+"va": 5369359872,
+"text": "UPDATE QuestKillCount SET QuestIndex=%d,MonsterClass1=%d,KillCount1=%d,MonsterClass2=%d,KillCount2=%d,MonsterClass3=%d,KillCount3=%d,MonsterClass4=%d,KillCount4=%d,MonsterClass5=%d,KillCount5=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369360112,
+"text": "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369360192,
+"text": "INSERT INTO QuestGuide (Account,Name,QuestIndex,QuestState,QuestObjetiveCount,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%I64d)"
+},
+{
+"va": 5369360320,
+"text": "UPDATE QuestGuide SET QuestIndex=%d,QuestState=%d,QuestObjetiveCount=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369360432,
+"text": "UPDATE QuestWindows SET QuestStart_%d=0,QuestNum_%d=0,QuestDaily_%d=0,QuestCnt_%d_0=0,QuestCnt_%d_1=0,,QuestCnt_%d_2=0,QuestCnt_%d_3=0,QuestCnt_%d_4=0 WHERE QuestDaily_%d=1"
+},
+{
+"va": 5369360608,
+"text": "SELECT * FROM QuestWindows WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369361056,
+"text": "INSERT INTO QuestWindows (CharacterIndex,QuestStart_0,QuestStart_1,QuestStart_2,QuestNum_0,QuestNum_1,QuestNum_2,QuestDaily_0,QuestDaily_1,QuestDaily_2,QuestCnt_0_0,QuestCnt_0_1,QuestCnt_0_2,QuestCnt_0_3,QuestCnt_0_4,QuestCnt_1_0,QuestCnt_1_1,QuestCnt_1_2,QuestCnt_1_3,QuestCnt_1_4,QuestCnt_2_0,QuestCnt_2_1,QuestCnt_2_2,QuestCnt_2_3,QuestCnt_2_4) VALUES (%I64d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d)"
+},
+{
+"va": 5369361504,
+"text": "UPDATE QuestWindows SET QuestStart_0=%d,QuestStart_1=%d,QuestStart_2=%d,QuestNum_0=%d,QuestNum_1=%d,QuestNum_2=%d,QuestDaily_0=%d,QuestDaily_1=%d,QuestDaily_2=%d,QuestCnt_0_0=%d,QuestCnt_0_1=%d,QuestCnt_0_2=%d,QuestCnt_0_3=%d,QuestCnt_0_4=%d,QuestCnt_1_0=%d,QuestCnt_1_1=%d,QuestCnt_1_2=%d,QuestCnt_1_3=%d,QuestCnt_1_4=%d,QuestCnt_2_0=%d,QuestCnt_2_1=%d,QuestCnt_2_2=%d,QuestCnt_2_3=%d,QuestCnt_2_4=%d WHERE CharacterIndex=%I64d"
+},
+{
+"va": 5369361936,
+"text": "SELECT QuestWorldList FROM QuestWorld WHERE Name='%s'"
+},
+{
+"va": 5369362008,
+"text": "SELECT Name FROM QuestWorld WHERE Name='%s'"
+},
+{
+"va": 5369362056,
+"text": "INSERT INTO QuestWorld (Name,QuestWorldList) VALUES ('%s',?)"
+},
+{
+"va": 5369362120,
+"text": "UPDATE QuestWorld SET QuestWorldList=? WHERE Name='%s'"
+},
+{
+"va": 5369362192,
+"text": "SELECT * FROM RestoreOffline WHERE Account='%s'"
+},
+{
+"va": 5369362240,
+"text": "INSERT INTO RestoreOffline (Type,ServerCode,Account,Name,Status,PShopText,Data) VALUES (%d,%d,'%s','%s',1,'%s',getdate())"
+},
+{
+"va": 5369362368,
+"text": "UPDATE RestoreOffline SET Type=%d,ServerCode=%d,Status=1,Name='%s',PShopText='%s',Data=getdate() WHERE Account='%s'"
+},
+{
+"va": 5369362496,
+"text": "DELETE FROM RestoreOffline where GETDATE() > DATEADD(ss,%d,Data)"
+},
+{
+"va": 5369362568,
+"text": "SELECT * FROM RestoreOffline WHERE ServerCode=%d"
+},
+{
+"va": 5369362624,
+"text": "UPDATE RestoreOffline SET Status=%d WHERE ServerCode=%d"
+},
+{
+"va": 5369362736,
+"text": "SELECT RestoreInven FROM T_RestoreItem_Inventory WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369362832,
+"text": "INSERT INTO T_RestoreItem_Inventory (AccountID,Name,RestoreInven) VALUES ('%s','%s',?)"
+},
+{
+"va": 5369362928,
+"text": "UPDATE T_RestoreItem_Inventory SET RestoreInven=? WHERE AccountID='%s' AND Name='%s'"
+},
+{
+"va": 5369363128,
+"text": "[ServerManager][%d] AddServer (%s)"
+},
+{
+"va": 5369363168,
+"text": "[ServerManager][%d] DelServer (%s)"
+},
+{
+"va": 5369363208,
+"text": "[ServerManager][%d] ServerInfo (%s) (%d) (%d) (%d)"
+},
+{
+"va": 5369363472,
+"text": "The descriptor does not fit into the select call's fd_set"
+},
+{
+"va": 5369363984,
+"text": "SELECT AccountID FROM warehouse WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364048,
+"text": "INSERT INTO warehouse (AccountID,Money,EndUseDate,DbVersion,AccountIndex) VALUES ('%s',0,getdate(),3,%I64d)"
+},
+{
+"va": 5369364160,
+"text": "UPDATE warehouse SET Items=CONVERT(varbinary(%d),REPLICATE(char(0xFF),%d)) WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364264,
+"text": "SELECT Items,Money,pw FROM warehouse WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364336,
+"text": "SELECT AccountID FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d"
+},
+{
+"va": 5369364416,
+"text": "INSERT INTO ExtWarehouse (AccountID,Money,Number,AccountIndex) VALUES ('%s',0,%d,%I64d)"
+},
+{
+"va": 5369364512,
+"text": "UPDATE ExtWarehouse SET Items=CONVERT(varbinary(%d),REPLICATE(char(0xFF),%d)) WHERE AccountIndex=%I64d AND Number=%d"
+},
+{
+"va": 5369364640,
+"text": "SELECT Items,Money FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d"
+},
+{
+"va": 5369364720,
+"text": "SELECT pw FROM warehouse WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364776,
+"text": "UPDATE warehouse SET Items=?,Money=%d WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364840,
+"text": "UPDATE warehouse SET pw=%d WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369364896,
+"text": "UPDATE ExtWarehouse SET Items=?,Money=%d WHERE AccountIndex=%I64d AND Number=%d"
+},
+{
+"va": 5369364976,
+"text": "SELECT Money FROM warehouse WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369365032,
+"text": "UPDATE warehouse SET Money=%d WHERE AccountIndex=%I64d"
+},
+{
+"va": 5369365104,
+"text": "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'"
+},
+{
+"va": 5369365168,
+"text": "UPDATE MEMB_INFO SET webbank=%I64d WHERE memb___id='%s'"
+},
+{
+"va": 5369365224,
+"text": "SELECT * FROM WingCoreItem WHERE lastCharacterIndex=?"
+},
+{
+"va": 5369365280,
+"text": "SELECT * FROM WingCoreItem WHERE coreSerial=?"
+},
+{
+"va": 5369365328,
+"text": "INSERT INTO WingCoreItem (coreSerial,coreType,coreSlot,coreKey,coreInterface,coreItemIndex,itemInfo,lastCharacterIndex,coreItemLevel) VALUES (?,?,?,?,?,?,?,?,?)"
+},
+{
+"va": 5369365504,
+"text": "UPDATE WingCoreItem SET coreType=?,coreSlot=?,coreKey=?,coreInterface=?,coreItemIndex=?,itemInfo=?,lastCharacterIndex=?,coreItemLevel=? WHERE coreSerial=?"
+},
+{
+"va": 5369365664,
+"text": "DELETE FROM WingCoreItem WHERE coreSerial=?"
+},
+{
+"va": 5369365712,
+"text": "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?"
+},
+{
+"va": 5369365776,
+"text": "INSERT INTO WingExchangeItem (Account,Name,HeaderID,GainOptionCnt,ItemIndex,SelectedItemID,OptionID,CharacterIndex) VALUES (?,?,?,?,?,?,?,?)"
+},
+{
+"va": 5369365920,
+"text": "UPDATE WingExchangeItem SET HeaderID=?,GainOptionCnt=?,ItemIndex=?,SelectedItemID=?,OptionID=? WHERE CharacterIndex=?"
+},
+{
+"va": 5369366040,
+"text": "SELECT * FROM WossPvPRegistrationInfo WHERE Room=%d"
+},
+{
+"va": 5369366472,
+"text": "SELECT * FROM WossPvPBattleReward WHERE Name='%s'"
+},
+{
+"va": 5369366528,
+"text": "INSERT INTO WossPvPBattleReward (Name,KillCount,Points,Date) VALUES ('%s',%d,%d,getdate())"
+},
+{
+"va": 5369366624,
+"text": "UPDATE WossPvPBattleReward SET KillCount+=%d,Points+=%d,Date=getdate() WHERE Name='%s'"
+},
+{
+"va": 5369366712,
+"text": "DELETE FROM WossPvPRegistrationInfo"
+},
+{
+"va": 5369366768,
+"text": "INSERT INTO WossPvPBattleLog (Room,WinnerTeam,TeamNames1,TeamScores1,TeamNames2,TeamScores2,ScoreTeam1,ScoreTeam2,RewardPoint,Date) VALUES (%d,%d,?,?,?,?,%d,%d,%d,GETDATE())"
+},
+{
+"va": 5369371528,
+"text": "[NextMU][{0}] {1}"
+},
+{
+"va": 5369371608,
+"text": "SQL execute invalid handle"
+}
+]

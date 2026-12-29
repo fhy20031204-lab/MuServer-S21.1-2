@@ -1,0 +1,182 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55998",
+    "upstream": "127.0.0.1:55901",
+    "file": "E:\\MU单机\\S20S21服务端逆向\\S21-GameServer\\docs\\live_capture_L6_2026-10-16_s5.json",
+    "started": "2026-10-17T01:17:44",
+    "stopped": "2026-10-17T01:17:49",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:17:44.170",
+      "size": 0,
+      "hex": "",
+      "note": "#5 client=127.0.0.1:6083"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "5a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 1,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "0a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 2,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "39",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 3,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "1b",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 4,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "1a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 5,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:44.171",
+      "size": 1,
+      "hex": "1b",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 6,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "5a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 1,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "13",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 2,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "1a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 3,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "02",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 4,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "1e",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 5,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "3d",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 6,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "78",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 7,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:44.191",
+      "size": 1,
+      "hex": "db",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 8,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:49.185",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:49.185",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:17:49.185",
+      "size": 0,
+      "hex": "",
+      "note": "#5 closed"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+# R140 消费接线刀 · ItemOption 卓越选项链（2026-10-31）
+
+现状与判据见统一总账 §1.2 / §1.4 / §1.8（`.ida-mcp/_r140_loader_gap.tsv` seq 6 = 本刀收口行）。
+本目录只放本次运行的原始输出与变异对照，不承载结论。
+
+## 一、起点：工作区不可编译
+
+`git log` 顶端（`7a3f5f4`）之后工作区有一批**只 staged 未 commit** 的 B1/380/Socket 文件，
+其中 `ObjectContributionLedger.cs:98` 由外层类调用嵌套类 `VirtualObject` 的 `private Commit`
+⇒ **CS0122**；`dotnet build -c Release` 直接失败（HEAD 与本刀前一切同样失败）。
+本刀第一步 = 把 `Commit`/`State` 收成 `internal`（C# 里嵌套类型的 private 成员对容纳类型不可见）。
+
+## 二、一手伪码快照（离线 `ida_pseudo/GameServer_pseudo`，2026-09-05 快照）
+
+`.ida-mcp/_r140_consumers/` 五件：`sub_14039DC50.c`（展开门）· `sub_14039DD30.c`（12 槽 + 动态槽门）·
+`sub_14039DED0.c`（55 个 case 的施加表）· `sub_140027870.c`（KindB∈{45..49,56} 职业类门，
+**第一实参原版不读**）· `sub_14037A450.c`（选项块 :1666..1976，含 `+110` 三支与 `i_34` 区间树支）。
+
+复核后打到两处偏离（均已在 `ItemOptionApply.cs` 就地改）：
+
+| # | 偏离 | 原版 | 本刀前 | 现值 |
+|---|---|---|---|---|
+| 1 | `sub_14039DED0` case 1（类型 81） | `goto LABEL_52` ⇒ **无条件** `+824/+828` | 按 `Class==5` 分流到 `+832/+836`（那是 case 50 的门） | 无条件 `+824/+828`，回归锁 = 台架第 14 组 |
+| 2 | `sub_14037A450:1741..1805` 的 `+110` | 显式清单 ⇒ `+4×+202`；其余进 `i_34` 树：命中 ⇒ 不加；未命中且主码 `<6144` ⇒ `+5×+202`；未命中且 `≥6144` ⇒ 不加 | 只实装显式清单（`+5×` 支整条缺） | 三支齐，`i_34` = `LuckyItemTable`（`Category<<9|Index` 与槽 `+6` 同键空间） |
+
+`+110` 不是装饰：它就是 0x24 穿戴门 `sub_140390730:53/65` 读的 `+110 - +250` ⇒ 接线后卓越件会真把需求抬起来。
+
+## 三、台架与变异
+
+```
+dotnet build S21-GameServer/src/MuServer.GameServer.csproj -c Release        # OK
+dotnet .../GameServer.Rewrite.dll --self-test        exit 0 · ASSERTIONS EXECUTED 见 self-test.log（本刀 +41 条）
+dotnet .../GameServer.Rewrite.dll --integration-test exit 0 · 见 integration-test.log
+dotnet .../GameServer.Rewrite.dll --golden-test      exit 0 · 31/32（1 条已知偏差，非本刀引入）
+```
+
+变异（`python -X utf8 S21-GameServer/tools/gs_mutate_check.py <名> --self-test pairs.json`）：
+
+```
+### MUT item-option-wiring: 1 组替换        ← CharacterRecalc 的 ItemOptionApply.ApplySecondPhase 调用注释掉
+### run --self-test: Unhandled ... item-option: the production recalc pass applies the expanded type-80 array to +840..852
+### 判定: RED（断言咬住了，修复是承重的） · 还原自证 CharacterRecalc.cs: OK（逐字节 == 原文）
+
+### MUT item-option-case1: 1 组替换         ← case 1 回退成 Class==5 分流
+### run --self-test: Unhandled ... item-option: type 81 writes +824/+828 even for class 5
+### 判定: RED · 还原自证 ItemOptionApply.cs: OK（逐字节 == 原文）
+```
+
+⇒ 台架里既有「直调两相位」的数值锁，也有**走 `CharacterRecalc.Recalculate` 生产入口**的差分钉
+（同槽「有选项数组」vs「数组清零」的 `+840..852/+3084` 差值），注释掉接线必红。
+
+## 四、集成台架第一次红（真实缺陷，非本刀引入）
+
+`integration-test-first-run-red.log`：
+
+```
+Inventory item at slot 20 has modeled fields that do not survive DB25 decode/encode:
+  Flag200 1→0, Flag201 1→0, Flag202 5→0        （record[1]=0xAD record[7]=0x52）
+```
+
+机理 = 选角腿 `GameServerHost.cs:6266 → InventoryLedger.DeriveAllSlots → ApplySlotDerivation`
+现在会按 `ItemOption.xml` 目录**重写** `+200/+201/+202`（原生同款：展开失败 ⇒ 清零），
+而 `CharacterSaveProtocol.ValidateRecord` 拿**裸解码槽**去比**已派生的活槽** ⇒ 只要目录里没有该件的记录
+就必然「往返不守恒」假报。两处一起改：
+
+1. `ValidateRecord` 先 `DecodeInto` 再 `ApplySlotDerivation` —— 对照物改成「解码且派生后」；
+   失败消息改成逐字段列差异并附 `record[1]/record[7]` 与裸解码旗值（`integration-test.log` 起 exit 0）。
+2. `ItemOption.xml`（3,664,064 B，原版一键端同字节）**入库** `Data/Item/ItemOption - Settings/`
+   并加 csproj `CopyToOutputDirectory` 判据：接了生产消费的件必须随构建落 `bin` ——
+   缺件时原生会把旗清零，那是**数据毁损**而不是「少个效果」。故本刀把 seq 6 的 `repo_data` 从 `N` 改 `Y`，
+   §1.8 的「仓内缺 26 件」改成 25 件。
+
+## 五、仍开（已登记，不在本刀）
+
+- 选项 3 的职业类支：`sub_14037A130/A1A0` 门 + `GetFormula(type 1 = //ExcellentOption, index 0x19..0x1E)`
+  写 `+52/+84`（部署件该段 index 25/27 = `(((%d*5)+(%d+1))*2)`、26/28/30 = `((%d+%d)*0)`）⇒ 见 §1.8 偏离桶。
+- `sub_14039DD30` 的动态槽 `+1360/+1361/+1362` 三支未扫（只接 `+1365` ⇒ 236 号附加装备槽）。
+- `SetItemOption`（seq 21）消费者仍未定位；`ItemDrop`（seq 4/5）仍受 G-02 阻塞。
+
+## 六、同轮二次复核（选项 3 的职业类支 = 原版不可达代码）
+
+首记偏离「职业类 `+52/+84` 走 `GetFormula(type 1 = //ExcellentOption, index 0x19..0x1E)`，本仓不写」**是错的**，
+逐门复核后自我订正：
+
+```
+sub_14037A130(a1) = sub_140027870(a1, mainCode) && sub_140379080(..) && 0<=code<11264
+                    && i_66[136*code] <= 0x2BFF && i_66[136*code + 3] == 11
+sub_14037A1A0(a1) = 同上，最后一条是 == 12
+```
+
+`sub_140027870` 读的就是同一列 KindB（`(68n+1)` 个 qword 的 HI dword = 字节 +12），
+要求 KindB∈{45,46,47,48,49,56}；而 `i_66[136n+3]` = 字节 +12 = KindB 要求 ==11 或 ==12
+⇒ **两条件互斥、恒假** ⇒ LABEL_618 的公式支是**不可达代码**，职业类件在原版只清 `+52/+84`。
+⇒ 本仓把选项 3 改成「职业类 ⇒ 清零且不查目录」，并**不需要** `FormulaTable` 参与本链。
+
+真件钉子（Thunder Blade 主码 18，目录里 T2=80/4 与 T3=81/4 都要求 `+202 ≥ 1`）：
+
+| 台架组 | 断言 | 变异 |
+|---|---|---|
+| 11b | 非职业类 ⇒ `+52=81` 且 `+84 = 4×+202 = 8` | — |
+| 11c | `KindB=45` ⇒ `+52/+84` 清零且**不查目录** | 去掉职业类门 ⇒ **RED** |
+| 11d | 真件 T3 类型 81 经 `CharacterRecalc` 生产入口只加 `+824/+828`（Class=5 亦然） | — |
+
+```
+### MUT item-option-class3: 1 组替换
+### run --self-test: Unhandled ... item-option: KindB 45 clears +52/+84 without consulting the catalog
+### 判定: RED · 还原自证 ItemOptionApply.cs: OK（逐字节 == 原文）
+```
+
+复跑现值：self-test **10,772** 断言（本刀累计 +44 条）· integration exit 0（38 段）· golden 31/32（1 已知偏差）。

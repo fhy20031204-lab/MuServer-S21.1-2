@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "lane": "DS-L3",
+    "subject": "S21 DataServer 非包面（持久化 / 跨进程契约 / 宿主 / 交付可复现性）",
+    "date": "2026-10-25",
+    "mode": "read-only audit",
+    "authoritative_order": "实测 > 反编译 > 抓包",
+    "l6_live_db_live_machine_count": 0,
+    "excluded_evidence": [
+      "S21/ServerSource/src (.gitignore 旧快照，已分叉)",
+      "S21-DataServer/src/FeatureCatalog.cs (已判失真)"
+    ],
+    "artifacts": [
+      "E:/MU单机/S20S21服务端逆向/_功能面对照/data/ds-gap-20261025/DS-L3-非包面与交付复核.md",
+      "E:/MU单机/S20S21服务端逆向/_功能面对照/data/ds-gap-20261025/DS-L3-结果.json"
+    ]
+  },
+  "results": [
+    {
+      "id": "C1-01",
+      "face": "台架",
+      "item": "Release 构建",
+      "status": "PASS 0 警告 0 错误；产物无 RID 子目录 bin/Release/net8.0/DataServer.Rewrite.dll",
+      "severity": "none",
+      "evidence": "末行原文：`已用时间 00:00:08.37`；上一行 `MuServer.DataServer -> E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\bin\\Release\\net8.0\\DataServer.Rewrite.dll`",
+      "gap": "无",
+      "prerequisite": "dotnet 不在 PATH，须用 C:/Users/apple/.dotnet/dotnet.exe"
+    },
+    {
+      "id": "C1-02",
+      "face": "台架",
+      "item": "--self-test",
+      "status": "PASS exit 0，480 行；内嵌 CROSS-SERVER SERIAL/HOST/TEST 三段 ⇒ 与 --cross-server-test 输出同构（480 vs 479 行）",
+      "severity": "P2",
+      "evidence": "末行原文：`CROSS-SERVER TEST PASSED (scripted SQL + loopback TCP; no live database writes)`；第 1 行 `SELF-TEST PASSED: C1 + DEVS registration parse … the FeatureCatalog path/registration self-check.`",
+      "gap": "三个台架入口不是三份独立证据；末行自述 no live database writes ⇒ 真库 0 覆盖",
+      "prerequisite": "无（登记）"
+    },
+    {
+      "id": "C1-03",
+      "face": "台架",
+      "item": "--integration-test",
+      "status": "PASS exit 0，355 行",
+      "severity": "none",
+      "evidence": "末行原文：`INTEGRATION-TEST PASSED: registration table (conflict-free), coalesced/split frame capture, per-head census accounting, live status contract.`",
+      "gap": "全程 NullDbConnectionFactory（IntegrationSelfTest.cs:32 CaptureOnly=true）⇒ 帧形/注册表级，非落库级",
+      "prerequisite": "L6 首批才能补落库证据"
+    },
+    {
+      "id": "C1-04",
+      "face": "台架",
+      "item": "gap_reconcile.py 覆盖比",
+      "status": "注册键 321 / 无法解析 0 / 主档 296 → 覆盖 288 (97%) / 未覆盖 8（A 0 · B 0 · C 8）",
+      "severity": "P1",
+      "evidence": "原样末段：`主档 296 行 → 当前覆盖 288 (97%)   未覆盖 8`；未覆盖 = 0x05 0x0C 0x1A 0x23 0x7C 0x90 0xE9 0xEC（全 C 档粒度）",
+      "gap": "97% 是路由可达口径，不是落库/真机口径；0x05 与 0x1A observed=False ⇒ 无独立验证",
+      "prerequisite": "须 PYTHONIOENCODING=utf-8，否则 GBK 控制台整片乱码"
+    },
+    {
+      "id": "C1-05",
+      "face": "门",
+      "item": "preflight 门数与红门",
+      "status": "17 道门（G1~G17），exit 1，红 5 道：G1 G3 G6 G8 G10；DS 只背 G10",
+      "severity": "P2",
+      "evidence": "末行原文：`PREFLIGHT FAILED —— 5 道门未通过：G1 G3 G6 G8 G10`；脚本仅在 S21-GameServer/tools/preflight.py（DS 树下无）",
+      "gap": "与 27 册基线（4 红 G1 G2 G8 G10）不符：G2 转绿、G3+G6 新增红 ⇒ 27 册 §四.6 门账漂移",
+      "prerequisite": "以实跑为准回改 27 册"
+    },
+    {
+      "id": "C1-06",
+      "face": "门",
+      "item": "G10 跟踪口径闭合（DS）",
+      "status": "RED：S21-DataServer 跟踪 164 / 磁盘 181",
+      "severity": "P0",
+      "evidence": "原样行：`      ⛔ S21-DataServer    跟踪 164 / 磁盘 181`；`      ⛔ 磁盘有、git 无 —— 41 个（未跟踪的源码）`",
+      "gap": "DS 未跟踪源码 17 个（旧账 9 个，已翻倍）",
+      "prerequisite": "git add 全部 27 项交付件（本 lane 禁写，未执行）"
+    },
+    {
+      "id": "C2-01",
+      "face": "持久化",
+      "item": "CaptureOnly 三处口径",
+      "status": "默认 true / 交付 ini=0 / 台架 true ⇒ 交付态确为真开库；24 册 §3.5「头号陷阱 CaptureOnly=1」已过期",
+      "severity": "P0",
+      "evidence": "DataServerOptions.cs:49 `public bool CaptureOnly { get; init; } = true;`；:138 `CaptureOnly = ini.GetBoolean(section, \"CaptureOnly\", true),`；DataServer.ini:25 `CaptureOnly = 0`；IntegrationSelfTest.cs:32 `CaptureOnly = true,`；Program.cs:42-44 `--capture-only` 覆盖",
+      "gap": "DataServer.ini 被 .gitignore:52 `*.ini` 忽略、模板 DataServer.ini.template 亦未跟踪 ⇒ 新克隆取不到 ini ⇒ 走缺键回退 true ⇒ 静默空转、进程照常启动",
+      "prerequisite": "模板入库 + 缺 ini 时改致命或 WARN"
+    },
+    {
+      "id": "C2-02",
+      "face": "持久化",
+      "item": "CaptureOnly 早退计数",
+      "status": "195 处（全部在 Handlers/）；历史 206→195 成立；另 4 处非早退型分支（含 2 个调度循环 continue）",
+      "severity": "P0",
+      "evidence": "命令：`grep -rn --include=*.cs -E \"if\\s*\\(\\s*_options\\.CaptureOnly\\s*\\)\\s*return\" . | grep -v /bin/|/obj/` = 195；非早退：DataServerHost.cs:780 探针 skipped、:991 DropLimit continue、:1051 BattlePass continue、RegistrationHandler.cs:81 三元",
+      "gap": "调度循环在 CaptureOnly 下整体空转 ⇒ 周清零/战令季切换在生产误配时静默失效",
+      "prerequisite": "同 C2-01"
+    },
+    {
+      "id": "C2-03",
+      "face": "持久化",
+      "item": "真库路径（DSN / 无 DSN 两条串）",
+      "status": "两条路径均已实装；DbServer 由「零读者」转为有读者（U 轮）⇒ 24 册 §3.5 该条过期",
+      "severity": "none",
+      "evidence": "Repositories/IDbConnectionFactory.cs:60-61 DSN 串 `DSN={OdbcDsn};UID=;PWD=;Database=;`；:62-63 无 DSN 串 `Driver={DbDriver};Server={DbServer};Database=;UID=;PWD=;`；:31-38 注释标无 DSN 路径为重构侧新增（原版仅 DSN，sub_14001E890 → SQLDriverConnect）",
+      "gap": "无 DSN 路径无原版锚点，属非原版纳入；默认路径行为不变",
+      "prerequisite": "部署机二选一配好（DSN 需 instdrv/odbcad32）"
+    },
+    {
+      "id": "C2-04",
+      "face": "持久化",
+      "item": "启动期 DB 探针与失败方向",
+      "status": "CaptureOnly⇒skipped；失败⇒WARN + dbProbe=failed 且**不抛、不终止进程**（对齐原版逐语句报错继续）",
+      "severity": "none",
+      "evidence": "DataServerHost.cs:778-797 ProbeDatabase（:789-796 catch 只 _log.Warn）；status.json 含 dbProbe（:1172）；实测日志 `mode=live allow-ip=[] use-control-ip=False symbols=True odbc=MuOnline handlers=321 db=capture-only://no-db dbProbe=failed dbPath=dsn=MuOnline`，进程 exit 0",
+      "gap": "探针只证明连得上/连不上，不证明列名与事务行为",
+      "prerequisite": "真库才能升级为行为证据"
+    },
+    {
+      "id": "C2-05",
+      "face": "持久化",
+      "item": "SqlConnectionFactory.Create() 执行证据",
+      "status": "ZERO —— 全仓从未执行过一次 OdbcConnection.Open()（台架 0 / 真机 0）",
+      "severity": "P0",
+      "evidence": "SqlConnectionFactory 仅两处引用：DataServerHost.cs:268（默认工厂）与 SelfTest.BatchU.cs:26（只断言连接串字符串）；台架 live 模式手工注入 NullDb：SelfTest.CrossServerHost.cs:18-19 `ListenPort = 0, CaptureOnly = false, UseControlIp = false` + `}, log, new NullDbConnectionFactory());`；bench 里 `[DB] probe FAILED: InvalidOperationException: CaptureOnly=1 — no DB writes in census mode.` 是夹具自抛（Repositories/IDbConnectionFactory.cs:17），不是真库连不上",
+      "gap": "296 叶的全部落库分支只有内存夹具证据 ⇒ 一律标夹具级，不得称已验证",
+      "prerequisite": "可连 SQL Server + S21 schema/WZ 过程/种子行 + DataServerODBC DSN（27 册 §六.3）"
+    },
+    {
+      "id": "C2-06",
+      "face": "持久化",
+      "item": "SQL 面证据缺口（WZ_* 过程名清单）",
+      "status": "我方 distinct WZ_ = 105；S21 DS 原版伪码 = 76；原版有我方无 = 1（WZ_SaveITLUserPoint，与 24 册 §3.3 一致）；**我方有、原版 DS 伪码 0 命中 = 30**",
+      "severity": "P1",
+      "evidence": "comm 对差：ours=105 / orig=76；30 名单含 WZ_BombHuntLogSetSave WZ_BombHuntSetDelete WZ_BombHuntSetSave WZ_CS_（残缺串） WZ_CS_GuildSet WZ_CW_InfoSave WZ_CustomArenaRanking WZ_CustomMonsterReward WZ_DSF_GetReward WZ_DevilSquareFinal_RenewPartyRank WZ_EvolutionMonsterInfoSave WZ_GuildMemberBuffDelete WZ_HuntingRecordDelete WZ_HuntingRecordInfoSave WZ_HuntingRecordInfoUserOpenLoad WZ_HuntingRecordInfoUserOpenSave WZ_ITL_GetUserEnterCnt WZ_ITL_GiveReward WZ_ITL_RenewGuildRank WZ_ITL_UpdateGuildEnterCount WZ_ITL_UpdateGuildPoint WZ_ITL_UserRewardRenew WZ_LabyrinthClearLogSetSave WZ_MonsterKillCount WZ_PeriodBuffDelete WZ_PeriodBuffInsert WZ_SetEnhanceResetInfo WZ_SetMasterResetInfo WZ_SetResetInfo；语料 reverse-artifacts/analysis_outputs/ds_all_functions.c 与 ds_dispatcher_profile.tsv（后者 git ls-files YES 已入库，296 行/92 head）",
+      "gap": "24 册 §3.3「WZ 89/90」与本次 105/76 口径不可比；30 个名字的过程存在性/参数/列名三重未证，且全部从未对真库执行；WZ_CS_ 是插值残缺碎片，本身即缺陷",
+      "prerequisite": "逐个回 ds_all_functions.c / GS 伪码定源，或改走已证过程"
+    },
+    {
+      "id": "C2-07",
+      "face": "持久化",
+      "item": "事务 / 隔离级别 / 回滚支",
+      "status": "全 DS 只有 2 个 handler 文件开事务，其余逐语句自动提交；回滚支证据只有内存夹具",
+      "severity": "P1",
+      "evidence": "CQuestKillCountSaveHandler.cs:82 `conn.BeginTransaction(IsolationLevel.Serializable)` + :139 Rollback + :143 Commit；WarehouseHandler.cs:94/364 Serializable、:298 默认隔离级、Rollback 6 处（:126/137/153/165/325/341）；夹具 CrossServerTestDb.cs:43-54 BeginDbTransaction/Transaction",
+      "gap": "真 SQL Server 上 Serializable 的锁行为/死锁/回滚从未验证；多语句存档/仓库部分失败会留脏行",
+      "prerequisite": "L6 首批（0x05 → 0x0C 优先，这两族正是仅有的两个事务面）"
+    },
+    {
+      "id": "C2-08",
+      "face": "持久化",
+      "item": "连接池 / 重连 / 超时 / 并发",
+      "status": "生产代码 0 命中 Pooling / Connect Timeout / CommandTimeout / Enlist / retry / reconnect；连接创建点 248 处 ⇒ 每帧一次物理 ODBC 握手",
+      "severity": "P1",
+      "evidence": "grep 命中全在测试侧：CrossServerTestDb.cs:65（夹具 CommandTimeout override）、SelfTest.BatchM.cs:23/198、SelfTest.CrossServerSerial.cs:76「DB failures never trigger retry」断言；SqlConnectionFactory.Create() = `var conn = new OdbcConnection(ConnectionString); conn.Open(); return conn;`（Repositories/IDbConnectionFactory.cs:91-95）",
+      "gap": "旧账 P3「DS 无连接池」现值成立；DB 抖动时 GS 侧帧堆积、DS 线程放大，真库首连可挂默认 15s+",
+      "prerequisite": "串里显式加池/超时 + 复用或池化"
+    },
+    {
+      "id": "C2-09",
+      "face": "持久化",
+      "item": "多 DS 共享一库的配额竞争",
+      "status": "未解（跨服验收册自己承认）",
+      "severity": "P2",
+      "evidence": "S21-DataServer/docs/2026-10-25-DataServer跨服联动修复与验收.md:30 「同一 DS 进程共享 DropLimit 的分配锁……**多 DS 进程共享一库的配额竞争仍需要数据库层原子分配契约**；取号/初始化失败可能消耗号段或限额，本轮采用保守拒绝且不自动补偿/重试」；:11「同会话并发、无歧义重试以及跨连接迟到回复仍需双方协议协商」；:49「发送故障不重取号」",
+      "gap": "① 跨 DS 进程原子分配无 DB 层契约；② 失败消耗的号段/限额不回滚（无事务）；③ 迟到回复跨连接无归属",
+      "prerequisite": "DB 层原子分配契约 + GS 侧重试协商"
+    },
+    {
+      "id": "C3-01",
+      "face": "跨进程契约",
+      "item": "GS→DS 生产发送点现值",
+      "status": "7 个 head 族（旧账 4 个调用点已过期）：0x01 0x02 0x03 0x04 0x05/0x40 0x07 0x30",
+      "severity": "P0",
+      "evidence": "构造点 CharacterListProtocol.cs:118 / CharacterOpsProtocol.cs:251 / :263 / :271 / CharacterSaveProtocol.cs:139 / ItemSerialProtocol.cs:25 / LuaCalcHostApi.cs:1508（←:1497）；发送点 GameServerHost.cs:4348 / :4403 / :4412 / :4422 / :746 / GameServerHost.CharacterSave.cs:61 / GameServerHost.ItemSerial.cs:29；DEVS 头 GameProtocol.cs:143 `[0]=0x38 [5]=0xF9 [6]=sub [8]=head`",
+      "gap": "分母 92 head ⇒ **85 族零 GS 发送点（289/296 叶）**；00 册 L3「66 族里 60 族零发送」分母与计数均已过期",
+      "prerequisite": "老季 GS 蓝本 S9.5 DSProtocol.cpp:1981 / S13 :2203-2207 / S16 PlayerDB.cpp:1514 的防重入守卫"
+    },
+    {
+      "id": "C3-02",
+      "face": "跨进程契约",
+      "item": "公会链 GS→DS 帧构造器",
+      "status": "GuildProtocol.BuildDataServerFrame（:355）与 BuildGuildMemberAddDsFrame 均 0 生产调用者",
+      "severity": "P0",
+      "evidence": "grep 全树唯一命中：GuildProtocol.cs:355 声明本身 + GuildProjection.cs:369 注释「DS '0x38' 帧（标签 00 32 E0）由调用方发出（GuildProtocol.BuildDataServerFrame / BuildGuildMemberAddDsFrame）」——调用方不存在；GuildProtocol.cs/GuildProjection.cs 内 `Upstream` 关键字 0 命中",
+      "gap": "00 册 §〇.3「入会申请恒回 E2 04」现值成立；公会功能面在 GS 侧整件未接",
+      "prerequisite": "GS 侧接上游出口"
+    },
+    {
+      "id": "C3-03",
+      "face": "跨进程契约",
+      "item": "0x30 角色存档链",
+      "status": "GS 发 + DS 收，双向已通；但只有 2 类触发且无 ACK",
+      "severity": "P1",
+      "evidence": "GameServerHost.CharacterSave.cs:112 `SaveCharacter(session, \"periodic\")` + GameServerHost.cs:806 `SessionClosing += session => SaveCharacter(session, \"disconnect/shutdown\")`（grep SaveCharacter 生产命中仅此两处）；:52 自述 `DB commit unconfirmed (no ACK)`；:37 注释 `True means submitted to the DS socket, never confirmed database persistence (0x30 has no ACK)`",
+      "gap": "原版四类触发（退出/掉线/周期/事件）我方缺事件类；存档失败 GS 无从得知 ⇒ 崩溃丢档",
+      "prerequisite": "契约层需与 GS 协商 ACK/回执"
+    },
+    {
+      "id": "C3-04",
+      "face": "跨进程契约",
+      "item": "DS→GS 回程消费面",
+      "status": "GS 只消费 6 个 DS head（0x01 0x02 0x03 0x04 0x07 0x0F），其余全部累加 _unhandledDataReplies",
+      "severity": "P0",
+      "evidence": "GameServerHost.cs:4448 OnDataServerFrame；消费点 :4459-4462(0x07) / :4464-4467(0x0F CommandReset) / :4469-4473(0x01) / :4476-4491(0x02/03/04)；兜底 :4493 `Interlocked.Increment(ref _unhandledDataReplies);` + WARN `no state applied`",
+      "gap": "DS 做完的广播/应答绝大多数无 GS 消费者 = EXDS 侧同型教训重现",
+      "prerequisite": "先定 GS 侧接收者契约"
+    },
+    {
+      "id": "C3-05",
+      "face": "跨进程契约",
+      "item": "公会广播 / 0x05/01 / 0xF8/3A 的 GS 接收者",
+      "status": "三者均无 GS 接收者；另 0x1E 0x20 0x21 0x72 0x11 亦无",
+      "severity": "P0",
+      "evidence": "DS 侧发送点：CGuildE0Handler.cs:337 BroadcastDevsFrameTaggedAsync（入口 DataServerHost.cs:103）、WarehouseHandler.cs:179 `SendFrameAsDevsAsync(ack, 0x05, 0x01, …)`、CHeartbeatHandler.cs:105「sub=0x39 -> 0xF8/0x3A (112B…)」与 CArcaBattleF8Handlers.cs:437 `_broadcast(frame, 0xF8, 0x3A, …)`；GS 侧 grep `Head == 0x05|0xF8|0xE0|0x1E|0x20|0x21|0x72|0x11` = 0 命中",
+      "gap": "多 GS 部署下公会成员/关系变更、全服公告、离线数据、Gens 排名全部不同步（27 册 P1-5 现值成立且更严重）",
+      "prerequisite": "GS 回程订阅表补齐"
+    },
+    {
+      "id": "C3-06",
+      "face": "跨进程契约",
+      "item": "DS / EXDS 职责边界（社交族归属）",
+      "status": "结论对、论据错：好友/邮件/聊天房/组队匹配的**语义面**在 DS 确为 0 叶；但 0x60/0x70/0x71/0x72 是 DS 自有 head，非让位",
+      "severity": "P2",
+      "evidence": "ds_dispatcher_profile.tsv 叶子数：0x62 0x63 0x64 0x65 0x66 0x73 0x74 0xA0 0xA2 0xA4 = 0（✅ 属 EXDS）；0x60 = 0 叶但 DataServerHost.cs:379 已注册 `CEnhanceSkillTreeHandler(0x60,…)`；0x70/0x71/0x72 各 1 叶（CLoginNotify(0x70) / 狩猎记录 / COfflineDataQueryHandler 0x72，DataServerHost.cs:746）",
+      "gap": "27 册 §二「社交归属」行按 head 号让位会误删 DS 已有实装 ⇒ 缺口账须按 (head, 语义) 双键",
+      "prerequisite": "回改 27 册该行"
+    },
+    {
+      "id": "C3-07",
+      "face": "跨进程契约",
+      "item": "DS↔EXDS 两边都该接却都没接的点",
+      "status": "0x7C 个人商店：DS 有 handler（0x7C/00·01·02，observed=True）、EXDS 列为剩余族，GS 对两者发送面均不足",
+      "severity": "P2",
+      "evidence": "gap_reconcile 输出 `0x7C/- → 重写版已注册 sub: ['0x00','0x01','0x02'] observed=True` + `grp=PersonalShopRenewalList select_PersonalShopRenewalList,GDPersona`；文档/现在做到哪.md:41「EXDS 剩余族 0x7C 个人商店（GS 侧 16 条发送器已锁，可作蓝本）」；GS→DS 7 点与 GS→EXDS 1 点（GameServerHost.cs:2743/2752）均不含 0x7C",
+      "gap": "DS 的 0x7C handler 是可达但永不被调的活码；两个 DS 进程契约面都薄，无一边能兜住另一边",
+      "prerequisite": "与 EXDS lane 合并判定"
+    },
+    {
+      "id": "C3-08",
+      "face": "跨进程契约",
+      "item": "DS 出站面现行册",
+      "status": "仍无现行册 —— 最后一册停留在 2026-09-13",
+      "severity": "P1",
+      "evidence": "ls -l --time-style=long-iso → `S21-DataServer/docs/outbound_heads.tsv` mtime **2026-09-13 17:12**、41 行（40 条数据行）；`grep -l 出站 docs/*.md` 只命中 DataServer_出站帧清算_2026-09-13.md + 历史归档卷宗 + 现状总账引用行；现行代码 BroadcastDevsFrame* 引用点 30 个（入口 DataServerHost.cs:67/:103/:190 + 注册点 :340 :341 :391 :392 :536 :549 :550 :601 :602 :615 :686 :689 :690 :692 :693 :746 :749 :750 :751 :869 :1098）",
+      "gap": "出站帧全集从未对照原版发送点核过；9 月册分母早于 F/G/U 三轮改动 3 周以上 ⇒ 少发/多发无从发现",
+      "prerequisite": "重跑 tools/gen_outbound_heads.py（会覆写 docs tsv，属写操作，本 lane 未执行）+ 逐 head 回伪码"
+    },
+    {
+      "id": "C4-01",
+      "face": "宿主",
+      "item": "关停边枚举边删",
+      "status": "存在但轻于 GS/CS 同族：_connections 是 ConcurrentDictionary ⇒ 枚举不抛，但与完成回调 TryRemove 竞态 ⇒ 连接未 Dispose 或双 Dispose",
+      "severity": "P2",
+      "evidence": "DataServerHost.cs:26 `private readonly ConcurrentDictionary<int, ServerConnection> _connections = new();`；:889 `foreach (ServerConnection connection in _connections.Values) connection.Client.Dispose();`；:913 续延回调 `_connections.TryRemove(id, out _)`；:885-887 已先 lifetime.Cancel() + _listener.Stop()，:892 给 5s WaitAsync 收敛窗口",
+      "gap": "与 ConnectServer SHUT-01（List 边枚举边删 ⇒ Fatal + exit 1）同族但轻一级：DS 是清理不彻底，不是崩",
+      "prerequisite": "快照后一次性摘除（ToArray + TryRemove 认领）"
+    },
+    {
+      "id": "C4-02",
+      "face": "宿主",
+      "item": "ini 逐键 vs 原版装载函数（缺 3 键）",
+      "status": "仍缺 3 键且 0 读者：EuropeLicenseServer / NewLicenseServer / RecordProtocol ⇒ 27 册 P2-9 这部分仍成立",
+      "severity": "P1",
+      "evidence": "git check：三键在 DataServer.ini 均 grep -c = 0；`grep -rc <键> --include=*.cs S21-DataServer/src` = 0（全无读者）；原版装载点 ds_all_functions.c:21277-21317",
+      "gap": "授权服务器转发与协议记录面无对应实现",
+      "prerequisite": "先确认这 3 键在 S21 原版部署件是否真存在（勿照抄老季 ini）"
+    },
+    {
+      "id": "C4-03",
+      "face": "宿主",
+      "item": "RestoreDay 主侧 0 vs S20.2 部署件 3",
+      "status": "键已补（不再是缺键/注释掉），但值仍 0/0/0；与 S20.2 的 3 之差仍在",
+      "severity": "P2",
+      "evidence": "DataServer.ini:49-51 `RestoreDay = 0` / `RestoreHour = 0` / `RestoreMinute = 0`；DataServerOptions.cs 内 RestoreDay 命中 19 处（有读者）",
+      "gap": "27 册 P2-9 的「主侧缺 3 键」半句需订正为「缺 3 键 + RestoreDay 值为 0」；道具恢复周期主侧不滚",
+      "prerequisite": "取原版/S20.2 部署件对照定值"
+    },
+    {
+      "id": "C4-04",
+      "face": "宿主",
+      "item": "日志与滚动",
+      "status": "无滚动 / 无大小上限 / 无保留 / 无清理；双流逐行 AutoFlush",
+      "severity": "P1",
+      "evidence": "ServerLog.cs:8 `_main`、:9 `_packets`；:41-45 `Open(path) => new StreamWriter(new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), …)` + `AutoFlush = true`；`grep -icE \"roll|rotate|maxbytes|size limit|backlog|retention\" ServerLog.cs` = 0",
+      "gap": "长跑报文日志无界增长 ⇒ 磁盘面；每包一次同步写盘",
+      "prerequisite": "加 size-cap 轮转 + 批量 flush"
+    },
+    {
+      "id": "C4-05",
+      "face": "宿主",
+      "item": "IP 白名单 / 准入（UseControlIP + AllowableIpList.txt 三段）",
+      "status": "解析器与失败方向均正确；但交付 UseControlIP=0 ⇒ 门整体旁路。24 册 §3.5「准入锁死」两半均失效",
+      "severity": "P1",
+      "evidence": "DataServerHost.cs:256-264（UseControlIp 假 ⇒ IpAllowList.Disabled()）；:919 `if (_options.UseControlIp && !_ipAllowList.IsAllowed(…))`；:1222 缺文件抛（fail-closed，对齐原版 sub_140008ba0→FUN_140066ca0）；:1255 WARN「空表 ⇒ 将拒绝所有连接（原版语义，非全放行）」；DataServer.ini:92 `UseControlIP = 0`；AllowableIpList.txt 现值三行 = `0` / `\"127.0.0.1\"` / `end`（无注释，符合三段格式规矩）",
+      "gap": "失败方向从「过严」翻成「过松」：DS 端口 55960（DataServer.ini:6）对任意来源开放注册与心跳（DataServerHost.cs:340/341）",
+      "prerequisite": "交付件设 UseControlIP=1 + 实配白名单，或至少模板里写 1"
+    },
+    {
+      "id": "C4-06",
+      "face": "宿主",
+      "item": "异常处理失败方向（fail-open/fail-closed）",
+      "status": "Handlers 下 catch 405 处，仅 WARN/ERROR 的 273 处，重抛 3 处 ⇒ 绝大多数 fail-open，但与原版同向（不判缺陷）；例外见下两行",
+      "severity": "P1",
+      "evidence": "计数：`grep -rn \"catch\" Handlers/` = 405；catch 体只含 _log.Warn/_log.Error = 273；`grep \"throw;\" Handlers/` = 3；原版同向依据 DataServerHost.cs:771-775 注释「原版语义：逐语句报错继续跑」；fail-open 例外：CRenameHandler.cs:44-58 BadSyntax.txt 缺失 ⇒ `catch { /* 读不到 → 空表（等价本部署状态） */ }` ⇒ 改名屏蔽表恒通过；静默降级例外：DataServer.ini 缺失 ⇒ CaptureOnly 回退 true（DataServerOptions.cs:138）",
+      "gap": "两处非原版同向的静默失败：BadSyntax 缺失 fail-open、ini 缺失静默空转",
+      "prerequisite": "随车文件入库 + 缺 ini 时 WARN/致命"
+    },
+    {
+      "id": "C4-07",
+      "face": "宿主",
+      "item": "0xFD/10 DB 异常零应答（27 册 P1-2）",
+      "status": "已修 —— 27 册 P1-2 应销案",
+      "severity": "closed",
+      "evidence": "Handlers/CAccountLockoutHandler.cs:97-104：`catch (Exception ex) when (ex is not OperationCanceledException) { // 原版 :68 的 sub_140061E40 返回 0（SELECT 失败）与无行**同路** ⇒ 也走 INSERT（:73-91）。 _log.Warn($\"[{Name}] select failed → 原版同路 INSERT（仍发 28B）: {ex.Message}\"); hasRow = false; }` → :105 `if (!hasRow)` 落 INSERT 支",
+      "gap": "无；账本待回改",
+      "prerequisite": "回改 27 册 §三 P1 表"
+    },
+    {
+      "id": "C4-08",
+      "face": "宿主",
+      "item": "GuildRegistry 活引用 + 锁外读改写（27 册 P2-5）",
+      "status": "已修 —— 全部读接口返回 Clone/新构造，写接口在 lock 内 ⇒ P2-5 可销案",
+      "severity": "closed",
+      "evidence": "Handlers/GuildRegistry.cs:179 `if (_guilds.TryGetValue(name, out var g)) { record = g.Clone(); return true; }`；:171-173 注释「★2026-10-25 P2-5：返回 Clone 而非活引用，读→判→写不再能被其它连接的字段写穿插；写请用 SetScore/SetType/SetNotice 等锁内方法」；:29-32 Clone() 连 Mark 数组一起 .Clone()；:191-200 TryGetMember / :203-209 MembersForGuild / :228 FindByNumber 均新构造或 Clone；:158-165 装载整体在 lock(_sync) 内换表",
+      "gap": "无；账本待回改（op229/230 交错风险随之消除）",
+      "prerequisite": "回改 27 册 §三 P2 表"
+    },
+    {
+      "id": "C4-09",
+      "face": "宿主",
+      "item": "定时器/调度是否真在宿主里驱动（BattlePass / ItemDropLimit / WeeklyRollLoops）",
+      "status": "四个循环全部由 RunAsync 启动并在关停时 await ⇒「注册了但无人调」在 DS 上不成立；但 CaptureOnly 下三个落库循环 continue 空转",
+      "severity": "P1",
+      "evidence": "DataServerHost.cs:863-869 启动 statusLoop / dropLimitLoop / battlePassLoop / weeklyRollLoop（:868 `var weeklyRolls = new WeeklyRollLoops(_options, _dbFactory, _log, () => _battlePassState.Id, BroadcastDevsFrameAsync);` :869 `Task weeklyRollLoop = weeklyRolls.RunAsync(lifetime.Token);`）；关停 :895-898 逐一 await；周期 :986 / :1045 / WeeklyRollLoops.cs:95 均 PeriodicTimer(10s)；空转 :991 / :1051；:1039-1042 BattlePass 根开关 !=1 时 WARN 后 return；`grep WeeklyRollLoops` 生产命中 = 1（:868）",
+      "gap": "调度「跑」≠「生效」：装载在构造期确跑（:279-286 BattlePassSchedule、:292-298 ItemDropLimitTable.Load），落库支真库行为证据 0；WeeklyRollLoops 承载 WM_TIMER(100) 缺失五支（MSConverter 周滚 / IGRenewal 周滚 / 日清族 / Labyrinth 联赛 / CustomReward 日删，:866-867 注释）",
+      "prerequisite": "L6 首批 + 真库执行"
+    },
+    {
+      "id": "C4-10",
+      "face": "宿主",
+      "item": "随车文件 BadSyntax.txt（13B 空表模板）",
+      "status": "文件已补（13 字节，内容 //Syntax\\r\\nend），csproj 随行，但**未入库**；运行时读取者存在（无 ini 键，硬编码候选路径）",
+      "severity": "P2",
+      "evidence": "ls -l BadSyntax.txt = 13 B；xxd = `2f2f 5379 6e74 6178 0d0a 656e 64`；MuServer.DataServer.csproj:26-29 `<None Update=\"BadSyntax.txt\"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>` + 注释「原版部署随行模板（13B 空表，S17/S18/S20 三季均有；M 轮 M-3 补齐，2026-10-24）」；git status `?? S21-DataServer/src/BadSyntax.txt`；读取者 CRenameHandler.cs:38-60（复刻 sub_14000CDA0），候选表 {\"BadSyntax.txt\",\"../dump/BadSyntax.txt\"}；死键 BadSyntaxPath 已删（DataServerOptions.cs:15-23，U 轮 P2-2）",
+      "gap": "三季均有而主侧「缺」的旧账已修，但只剩「未入库」一步；缺失时屏蔽表恒通过（fail-open）",
+      "prerequisite": "git add（本 lane 禁写，未执行）"
+    },
+    {
+      "id": "C4-11",
+      "face": "宿主",
+      "item": "src/Data/ 启动载荷与 csproj 引用是否入库",
+      "status": "csproj 引用已入库，3 个载荷**全部未入库**；缺失 ⇒ 构造期 throw ⇒ 启动终止",
+      "severity": "P0",
+      "evidence": "`git ls-files 'S21-DataServer/src/Data'` = 0 个，磁盘 = 3 个；MISSING 清单：Data/Event/BattlePass/BattlePass.xml、Data/Item/ItemDropLimit.xml、Data/Item/MonsterSoulConverter/MonsterSoulConversionMissionInfo.txt；csproj:31 `<None Include=\"Data\\**\\*.xml;Data\\**\\*.txt\" CopyToOutputDirectory=\"PreserveNewest\" LinkBase=\"Data\" />` + 注释「原版部署数据（致命装载依赖，2026-10-24）：装载失败 = 进程终止（原版 sub_140066ca0 同向）」；致命点 DataServerHost.cs:280-285（BattlePass throw）与 :294-298（ItemDropLimit throw，注释「掉率闸门不得静默放行」）",
+      "gap": "27 册 P0-3「3 个 src/Data/ 启动载荷未入库」现值完全成立 ⇒ 新克隆补齐源码后仍启动终止",
+      "prerequisite": "git add 3 载荷（本 lane 禁写，未执行）"
+    },
+    {
+      "id": "C4-12",
+      "face": "宿主",
+      "item": "死抽象（5 个 Repository 零 handler 消费，27 册 P2-6）",
+      "status": "现值成立",
+      "severity": "P2",
+      "evidence": "逐仓储 grep：AbilityEnhancementCoreRepository / AccountLockoutRepository / ArtifactSystemRepository / EventInventoryRepository / QuestWindowsRepository 的唯一非自身引用者均为 FeatureRepositoryRegistry.cs；QuestWindowsStore 仅被自身与 Repositories/QuestWindowsRepository.cs 引用；启动日志自述 DataServerHost.cs:757 `featureRepos=5(instantiated)/0(consumed-by-handlers)`",
+      "gap": "抽象层与 handler 直写 SQL 双轨 ⇒ 改一处漏一处",
+      "prerequisite": "要么接线要么删除并回改账"
+    },
+    {
+      "id": "C5-01",
+      "face": "交付可复现性",
+      "item": "新克隆能否编译",
+      "status": "**不能** —— 已跟踪文件直接引用未跟踪符号（机械证明，非推断）",
+      "severity": "P0",
+      "evidence": "CrossServerSelfTest（untracked）← Program.cs（TRACKED，git ls-files --error-unmatch 确认）；GameServerSlotTable（untracked）← DataServerHost.cs / DataServerOptions.cs / Handlers/CHuntingEtcHandlers.cs / Handlers/RegistrationHandler.cs（全 TRACKED）；WeeklyRollLoops（untracked）← DataServerHost.cs（TRACKED）；未跟踪 .cs 共 17 个：CrossServerSelfTest.cs CrossServerTestDb.cs CrossServerTestPeer.cs GameServerSlotTable.cs Handlers/CFavoriteWarpExtraHandlers.cs SelfTest.BatchR-W.cs(5) SelfTest.CrossServer{Guild,Host,Quest,Serial,Storage}.cs(5) WeeklyRollLoops.cs",
+      "gap": "只提交已跟踪改动 ⇒ CS0246 类型找不到 ⇒ 编译失败；缺文件数从旧账 9 涨到 17",
+      "prerequisite": "git add 17 个 .cs"
+    },
+    {
+      "id": "C5-02",
+      "face": "交付可复现性",
+      "item": "新克隆能否启动（补齐源码之后）",
+      "status": "**不能** —— 补完 17 个 .cs 后仍在 BattlePass / ItemDropLimit 装载处启动终止；补完载荷后仍静默 CaptureOnly 空转",
+      "severity": "P0",
+      "evidence": "三级链条：① src/Data 3 载荷 MISSING ⇒ DataServerHost.cs:281 / :295 throw；② DataServer.ini ignored（git check-ignore -v → `.gitignore:52:*.ini\tS21-DataServer/src/DataServer.ini`）⇒ DataServerOptions.cs:138 缺键回退 true ⇒ 195 处早退；③ AllowableIpList.txt / BadSyntax.txt / DataServer.ini.template / tools/pseudo_get.py 亦未跟踪",
+      "gap": "最小入库集合 = 17 .cs + 3 src/Data 载荷 + ini 模板（或解禁 DataServer.ini）+ AllowableIpList.txt + BadSyntax.txt + tools/pseudo_get.py + 2 个 docs/tsv = **27 项**",
+      "prerequisite": "一次 git add 27 项（本 lane 禁写，未执行）"
+    },
+    {
+      "id": "C5-03",
+      "face": "交付可复现性",
+      "item": "git 工作树规模现值",
+      "status": "全仓 porcelain 459 条（?? 201 / A 59 / AM 15 / M 174 / MM 10）；DS 已跟踪改动 79 条、已 add 新文件 0 条；DS diff 79 files +6137 / -1204",
+      "severity": "P0",
+      "evidence": "`git status --porcelain | wc -l` = 459；`git status --porcelain | awk '{print $1}' | sort | uniq -c` 如上；`git diff HEAD --stat -- S21-DataServer | tail -1` = ` 79 files changed, 6137 insertions(+), 1204 deletions(-)`",
+      "gap": "27 册 P0-3 基线记「65 文件 +5238/−1011 未提交」⇒ 现值已涨到 79 文件 +6137/−1204（漂移）",
+      "prerequisite": "同 C5-02"
+    },
+    {
+      "id": "C5-04",
+      "face": "交付可复现性",
+      "item": "DS 规模账（跟踪 vs 磁盘 vs 总账）",
+      "status": "磁盘 181 个 .cs / 43,118 行；git 跟踪 164 个；现状总账仍写 173 个 / 41,280 行 / 「git 跟踪 = 磁盘 = 173」（假断言）",
+      "severity": "P2",
+      "evidence": "find S21-DataServer/src -name '*.cs' -not -path '*/obj/*' -not -path '*/bin/*' | wc -l = 181；同集合 wc -l = 43118；git ls-files 'S21-DataServer/src/*.cs' | wc -l = 164；S21-DataServer/docs/DataServer_现状总账_2026-09-14.md:26 原文「DataServer **173 个 .cs / 41,280 行**（不含 obj/bin，2026-10-25 H 轮复算；★ 9 个前轮未跟踪源码入库后 git 跟踪 = 磁盘 = 173）」",
+      "gap": "该断言被本轮直接推翻（164 ≠ 181），行数漂 1,838",
+      "prerequisite": "与 P0 提交同轮回改总账 :26"
+    },
+    {
+      "id": "C5-05",
+      "face": "凭据",
+      "item": "明文 sa 口令（27 册 P1-6）",
+      "status": "基本已清 + **残留 1 处**：S21-DataServer/tools/sql_trace.ps1:32 [string]$Password = 'MuDevs@S20'（已入库、任何克隆者可读）",
+      "severity": "P1",
+      "evidence": "`git grep -nI \"_DB_PASS\\s*=\" -- 'S21-DataServer/tools'` → ab_a2_final.py:7 / ab_a2_retest.py:7 / ab_a2_retest2.py:9 / ab_a2_retest3.py:7 / ab_write_new.py:13 全为 `os.environ.get('MU_DB_PASS', '')` 且缺量即 `sys.exit('缺少环境变量 MU_DB_PASS：sa 口令自 2026-10-25（P1-6）起不再落库 —— export MU_DB_PASS=... 后重跑')`；ab80_write.ps1:115 写 `$env:MU_DB_PASS` 入 ini；全仓口令字面量扫描唯一真凭据命中 `S21-DataServer/tools/sql_trace.ps1:32:    [string]$Password = 'MuDevs@S20',`（另 .ida-mcp/_ab_heads.py:31 PASSWORD=\"1111\" 与 S21-JoinServer/src/WzMd5SelfTest.cs:149/170 为测试假口令，非部署凭据）",
+      "gap": "旧账说清了 22 处 ⇒ 现值只剩 1 处真口令；但该口令形态像生产口令，且已在历史提交中 ⇒ 删字面量不足以止损",
+      "prerequisite": "改环境变量 + **轮换该口令**"
+    },
+    {
+      "id": "C5-06",
+      "face": "凭据",
+      "item": ".ini 真实口令入库风险",
+      "status": "无入库风险 —— 但风险与交付不可复现是同一开关的两面",
+      "severity": "P1",
+      "evidence": "DataServer.ini:37 `DbUser = sa`、:40 `DbPassword =`（空）；该文件被 .gitignore:52 `*.ini` 忽略 ⇒ 恰好不入库；.gitignore:53 `!*.ini.template` 放开了模板，但模板本身 `?? S21-DataServer/src/DataServer.ini.template` 未跟踪",
+      "gap": "「靠忽略躲凭据」与「靠忽略丢配置」同时成立；解一个必须同时解另一个",
+      "prerequisite": "模板入库 + 模板值留空 + 真 ini 保持忽略"
+    },
+    {
+      "id": "C5-07",
+      "face": "台架盲区",
+      "item": "observed=True 真帧佐证",
+      "status": "**64 / 296 = 21.6%**（与 27 册 §一「约 64/296」完全一致，未推进）",
+      "severity": "P1",
+      "evidence": "python 精确计数 reverse-artifacts/analysis_outputs/ds_dispatcher_profile.tsv 第 10 列 observed == True ⇒ True=64 False=232 total=296；heads=92",
+      "gap": "近八成叶子只有合成帧；该 tsv 已入库（git ls-files YES）⇒ 此项判决新克隆可复核",
+      "prerequisite": "真帧采集通道（cap 语料）"
+    },
+    {
+      "id": "C5-08",
+      "face": "台架盲区",
+      "item": "零真帧的 head 族计数",
+      "status": "**53 / 92** 个 head 一条真帧都没有（本轮新计字段，旧账未记）",
+      "severity": "P1",
+      "evidence": "python: `oh=sum(1 for h in heads if not any(r['observed']=='True' for r in rows if r['head']==h))` ⇒ 53 / 92",
+      "gap": "比 64/296 更能说明问题的盲区度量；半数 head 无任何独立验证",
+      "prerequisite": "同 C5-07"
+    },
+    {
+      "id": "C5-09",
+      "face": "台架盲区",
+      "item": "哪些 head 族 L6 / 真机 = 0",
+      "status": "27 册 §一 列的 11 族现值仍全 0：0xE0 0x28 0xE7 0x71 0x05 0x0C 0x90 0x23 0x7C 0xE9 0xEC；本轮未发现任何真机/真库证据",
+      "severity": "P0",
+      "evidence": "--self-test 末行原文即 `CROSS-SERVER TEST PASSED (scripted SQL + loopback TCP; no live database writes)`；--integration-test 全程 NullDb（IntegrationSelfTest.cs:32）；文档/现在做到哪.md:35「SQL 文本未经真库执行（验收册 §三.4/三.5 如实挂账）」",
+      "gap": "L6 = 0 ⇒ 所有「已实装/已修」均伪码 + 反汇编 + 台架级，不得对外称已验证",
+      "prerequisite": "27 册 §六.3 五条前置（可连 SQL Server + 原版 55960/重写 55961 同库 + 2 个 GS 不同 ServerCode + UseControlIP 或双 IP 入表 + 抓帧代理）"
+    },
+    {
+      "id": "C5-10",
+      "face": "台架盲区",
+      "item": "三季台账 26 个零判定文件 / GDS02 批次",
+      "status": "**GDS02 仍未开** —— shards 目录无 GDS02.json，批次止于 T0223；26 个零判定文件未重锚、F 轮 22 条帧面有差未回灌",
+      "severity": "P2",
+      "evidence": "ls _三季逐函数对比/shards/ ⇒ 仅 GDS01.json、GJ01.json、T0001~T0223(+.bak)；`ls | grep -i GDS02` ⇒ NO GDS02 SHARD；27 册 §三 P2-7「26 个零判定文件未重锚；F 轮 22 条帧面有差未回灌；FindReply72 等锚点已不存在」；24 册:412「GDS02 未开」；24 册:317 逐函数台账 @行号 普遍漂移（IpAllowList@732→~242、F32@55→64、Warehouse@37→46、CPlayTime@28→36）",
+      "gap": "本轮实测印证锚点确实漂：IpAllowList 现读 :1188-1250（非 732 亦非 242），CRenameHandler 现读 :14-58",
+      "prerequisite": "先 L6 建通道，再开 GDS02 重锚 26 文件 + 回灌 22 条"
+    },
+    {
+      "id": "C5-11",
+      "face": "台架盲区",
+      "item": "DS 台架断言数（三册三数）",
+      "status": "实测 SelfTest.cs + Batch A~W = **1,449**；全 src = **1,506**；24 册同册并存 954 与 1408；现状总账写 1440",
+      "severity": "P2",
+      "evidence": "`grep -rn --include=*.cs -oE \"\\bAssert[A-Za-z0-9_]*\\(\" SelfTest.cs SelfTest.Batch*.cs | wc -l` = 1449；全 src 同法 = 1506；Batch 文件 23 个、仅 Batch = 1118；24 册:19 与 :264 写 954、:282 写 1408；DataServer_现状总账_2026-09-14.md:25 写「23 个 Batch 台架 A~W，1440 处 Assert 站点」",
+      "gap": "27 册 §四.7 的「954→1408」订正本身也已过期；四个数并存 ⇒ 台架规模账不可核",
+      "prerequisite": "统一取实跑末行口径，回改 24 册 §〇/§3.4 与总账"
+    },
+    {
+      "id": "C5-12",
+      "face": "文档漂移",
+      "item": "27 册 P2-8 第 1 条：现状总账 164→173",
+      "status": "未改，且被再次推翻（现值 164 tracked / 181 disk）",
+      "severity": "P2",
+      "evidence": "DataServer_现状总账_2026-09-14.md:26 原文见 C5-04",
+      "gap": "「git 跟踪 = 磁盘 = 173」为假断言",
+      "prerequisite": "与 P0 提交同轮回改"
+    },
+    {
+      "id": "C5-13",
+      "face": "文档漂移",
+      "item": "27 册 P2-8 第 2 条：84%/250 与 87%/258 并存",
+      "status": "仍并存，行号漂到 :6 与 :16",
+      "severity": "P2",
+      "evidence": "DataServer_现状总账_2026-09-14.md:6「语义有效 258/296 = 87%」 vs :16「**250 / 296 = 84%**（工具口径…）」 —— 同一文件、同一指标、两个值",
+      "gap": "同文件自相矛盾 ⇒ 任一档引用都可能取到错数",
+      "prerequisite": "选一档并标注口径"
+    },
+    {
+      "id": "C5-14",
+      "face": "文档漂移",
+      "item": "27 册 P2-8 第 3 条：校验报告:23 1755/1755",
+      "status": "未复核 —— 该文档不在 S21-DataServer/docs 下，引用路径本轮未能定位",
+      "severity": "P2",
+      "evidence": "ls S21-DataServer/docs/*.md 全清单内无「校验报告」；docs 目录 14 份 md + 8 份 semantic_reconcile tsv",
+      "gap": "引用路径本身失效 ⇒ 这本身构成一条新漂移（不可复核的引用）",
+      "prerequisite": "先在 文档/README.md §一·五 定位该册现址"
+    },
+    {
+      "id": "C5-15",
+      "face": "文档漂移",
+      "item": "27 册 P2-8 第 4 条：00-总览:15 206→195",
+      "status": "未改，且同句四处引用全部失效",
+      "severity": "P2",
+      "evidence": "_功能面对照/00-总览与补做优先级.md:15 原文仍写「handler 内 `if (_options.CaptureOnly) return;` 早退 **206 处**」，并引 `DataServerOptions.cs:26`（实为 :49 / :138）、`DataServer.ini:15`（实为 :25）、`DataServerHost.cs:110` 取 NullDb（实为 :268）",
+      "gap": "L-1 层是「决定其余一切是活码还是死码」的那一行，却是全册引用最旧的一行",
+      "prerequisite": "回改 00-总览 §〇 L-1 行"
+    },
+    {
+      "id": "C5-16",
+      "face": "文档漂移",
+      "item": "27 册 P2-8 第 5 条：24 册 §3.4 954→1408",
+      "status": "一册两口径且双双过期（见 C5-11）",
+      "severity": "P2",
+      "evidence": "24 册:19 / :264 = 954（A–Q），:282 = 1408（A–W），实测 1,449",
+      "gap": "同册 §〇 与 §3.4 不一致",
+      "prerequisite": "同 C5-11"
+    },
+    {
+      "id": "C5-17",
+      "face": "文档漂移",
+      "item": "24 册 §1.1 `_函数对照表` 是否入库",
+      "status": "27 册 §四.8 订正确立：确为 gitignore 忽略",
+      "severity": "closed",
+      "evidence": "git check-ignore -v → `.gitignore:145:_功能面对照/`、:148:_三季逐函数对比/，且 .gitignore 第 145-148 行连续忽略四棵：_功能面对照/ _函数对照表/ _伪码索引/ _三季逐函数对比/；本轮产物所在 _功能面对照/build/ 自身亦不可入库",
+      "gap": "无；但须注意：**本 lane 的两份产物也住在被忽略的树里**，交付时同样不可从 git 复核",
+      "prerequisite": "库外语料入库政策（设计档 §七.6，已拍板留下一刀）"
+    }
+  ]
+}

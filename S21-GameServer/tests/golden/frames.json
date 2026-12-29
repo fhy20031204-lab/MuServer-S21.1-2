@@ -1,0 +1,398 @@
+{
+  "schema": "mu-gameserver-golden/v1",
+  "note": "GS 帧金标回归向量。规矩：输入用语义字段（不手敲偏移），期望值标证据等级。live-original > disasm > self（self 只是回归基线，不是证据）。运行：GameServer.Rewrite.dll --golden-test",
+  "vectors": [
+    {
+      "id": "list-record14-is-ctlcode-not-class",
+      "kind": "character-list",
+      "tier": "disasm",
+      "source": "GS 反汇编 0x140347634 movzx eax, byte ptr [rbx+3Fh] / 0x140347638 mov [r8+0Eh], al（记录基址 = v19+48 ⇒ 源 = 记录[15]）；DS 96B 布局 [14]=Class [15]=CtlCode（sub_14001F380）",
+      "note": "★ 反例陷阱：本向量刻意让 Class(0x12) ≠ CtlCode(0x20)。若实现退回读 rec[14]，CG 帧 [14] 会变 0x12 而非 0x20，本向量立刻红 —— 这正是 2026-09-17 之前一直没被测出的那类偏差。",
+      "record": {
+        "slot": 0,
+        "name": "Hero",
+        "level": 42,
+        "class": 18,
+        "ctlCode": 32,
+        "gStatus": 3,
+        "pkLevel": 1,
+        "coreItemLevel": 7
+      },
+      "expectHex": "C40035A053000305010A020001 00 4865726F00000000000000 2A00 20 1C 000000000000000000000000000000000000 00 03 0100 00 07"
+    },
+    {
+      "id": "list-class-encode-low3-eq-4",
+      "kind": "character-list",
+      "tier": "disasm",
+      "source": "GS 反汇编 0x140346d49..d90：v33 = cls & 0xF0；(cls & 7) 的 1..4 依次映射 |8 / |C / |E / |F，其余只留高半字节",
+      "note": "Class = 0x04（低 3 位 = 4）⇒ [15] = hi|0xF = 0x0F；同时 [14] 应等于 CtlCode（此处 0x05），与 Class 无关。",
+      "record": {
+        "slot": 2,
+        "name": "A",
+        "level": 1,
+        "class": 4,
+        "ctlCode": 5,
+        "gStatus": 0,
+        "pkLevel": 0,
+        "coreItemLevel": 0
+      },
+      "expectHex": "C40035A053000305010A020001 02 4100000000000000000000 0100 05 0F 000000000000000000000000000000000000 00 00 0000 00 00"
+    },
+    {
+      "id": "list-equipment-appearance-single-slot",
+      "kind": "character-list",
+      "tier": "disasm",
+      "source": "GS 反汇编 0x1403471b6..0x14034742c（v56/v57/v58/v54/v55/v99/v112..v114）、0x1403473a9（翅膀门）、0x140347520（宠物槽）、0x1403470b5..0x140347195（交叉打包）",
+      "note": "11 槽为空哨兵(FF 00 80 00 F0)、槽 6(靴) 码=3。空的核心槽按 u16 参与运算 ⇒ [27]=0xF0；pet 槽空 ⇒ v59|=3 ⇒ [20]=0x33；no-wing 路 ⇒ [24]=v99=0xF0。★ v114 的第二个半字节取 u[6]，此处 u[6]=3（不是哨兵）⇒ (3>>5)&0xF=0 ⇒ [30]=0xF0 而非 0xFF（首轮手算就错在这里，被本台架抓出）。",
+      "record": {
+        "slot": 0,
+        "name": "Hero",
+        "level": 42,
+        "class": 16,
+        "ctlCode": 0,
+        "gStatus": 0,
+        "pkLevel": 0,
+        "coreItemLevel": 0,
+        "equipmentHex": "FF008000F0 FF008000F0 FF008000F0 FF008000F0 FF008000F0 FF008000F0 0300000000 FF008000F0 FF008000F0 FF008000F0 FF008000F0 FF008000F0"
+      },
+      "expectHex": "C40035A053000305010A020001 00 4865726F00000000000000 2A00 00 10 FFFFFFFF33000000F00000F0FFFFF0000000 00 00 0000 00 00"
+    },
+    {
+      "id": "create-reply-46B-mechanical-map",
+      "kind": "character-create",
+      "tier": "disasm",
+      "source": "GS 反汇编 sub_140347C40 尾部（0x140347615.. 的 34 条 mov 序列）+ 帧常量 C1 2E A0 34",
+      "note": "DG 80B → CG 46B 的机械映射：result←[43] slot qword←[32..39] u16←[40..41] slot←[44] u16←[70..71] type←EncodeCreateType([45]) payload←[46..61] ←[62..69]；[43]/[44] 恒 0，[45] 未写。",
+      "dgReplyHex": "0000000000000000 0000000000000000 0000000000000000 0000000000000000 A1A2A3A4A5A6A7A8 B1B2 00 01 03 12 C0C1C2C3C4C5C6C7C8C9CACBCCCDCECF D0D1D2D3D4D5D6D7 E0E1 0000000000000000",
+      "expectHex": "C12EA034 01 A1A2A3A4A5A6A7A8 B1B2 03 E0E1 1C C0C1C2C3C4C5C6C7C8C9CACBCCCDCECF D0D1D2D3D4D5D6D7 00 00 00"
+    },
+    {
+      "id": "delete-reply-5B-passthrough",
+      "kind": "character-delete",
+      "tier": "disasm",
+      "source": "GS 反汇编 DG 主分发器 sub_1403423F0 的 case 3（就地处理）：LODWORD=C105A023 / BYTE4 = 回包[32] / sub_14048E280(...,5)",
+      "note": "[4] 纯透传 DS 回包 [32] 的结果码，无任何加工。dgReply 是 33B：32 个 0 + 结果码 01。",
+      "dgReplyHex": "0000000000000000 0000000000000000 0000000000000000 0000000000000000 01",
+      "expectHex": "C105A023 01"
+    },
+    {
+      "id": "select-reply-140B-attribute-slots",
+      "kind": "select-reply",
+      "tier": "disasm",
+      "source": "GS 反汇编 sub_140347EB0（帧基 var_11E0，0x140348663..0x1403486AE 的 `mov word ptr [var_11CC+8/0xA/0xC/0xE], ax` = 16 位存储⇒**小端**；var_11CC = var_11E0+20 ⇒ 即帧 [28]/[30]/[32]/[34]）+ 帧常量 C3 8C A0 07 + clamp 常量 0FDE8h",
+      "note": "★ 本向量钉住 ctlCode@[14]←DS[6356]、level@[52..55]←DS[46..49] 原样搬运、属性槽小端（重写版曾按大端写，2026-09-17 第二次订正）。2026-09-17 ③ 又补了**纯搬运**槽：[104..107]←reply+0x64(obj+0x140)、[112..115]←reply+0x6c(obj+0x170)（反汇编 140348891/1403488a9 单条 mov 无 clamp，逐字节照搬），故 expectHex 这两位由 0 改为搬运值。⚠ 帧号按反汇编校准，旧会话映射表差 16。仍留 0 的：求和/浮点聚合槽 [56]/[108](=0x144+0x148)/[116](=0x174+0x178)、[72..103] 浮点组、[120..139]=base+bonus 五对（第六十九轮实装）。 ★2026-09-18 反汇编仲裁（.ida-mcp/_gs_f303_asm.json 0x140348738..0x140348798，帧基校准点=1403487a2 的 [var_11AC]←sess+0D8h 即帧[52..55]）：[44]=min(sess+0x170)←reply+108、[48]=min(sess+0x140)←reply+100（装载器 sub_140405210 第 2783/2788 行 p_n0x658F[80]/[92]），**两组此前对调已订正**；[46]=sess+0x174+0x178、[50]=sess+0x144+0x148 —— 第二项装载器无写点（属性引擎 sub_1404018B0 域）⇒ 本向量按 0 计，属**已登记假设**；另 obj+0x144 装载时 clamp 到 1000。",
+      "select": {
+        "ctlCode": 17,
+        "levelWord": 42,
+        "levelUpPoints": 137,
+        "stats": [
+          1200,
+          800,
+          650,
+          400,
+          65000
+        ],
+        "derived": [
+          4321,
+          5000,
+          1111,
+          2000,
+          333,
+          444,
+          55,
+          66
+        ]
+      },
+      "expectHex": "C38CA007000000000000000000001100000000000000000000008900B00420038A029001E11088135704D007370042004D01BC012A000000000000000000E8FD000000000000000000000000000000000000000000000000000000000000000000000000000000004D010000000000003700000000000000B0040000200300008A02000090010000E8FD0000"
+    },
+    {
+      "id": "join-auth-client-reply-code-1",
+      "kind": "join-auth-reply",
+      "tier": "disasm",
+      "source": "GS 反汇编 JGConnectAccountRecv @0x1403A25B0：立即数 0xFE2205C1 + 第 5 字节取结果码；发送原语 sub_14048E280 原样入队不加头",
+      "note": "GS→客户端登录应答 C1 05 22 FE <code>，5 字节。成功码 = 1。",
+      "loginCode": 1,
+      "expectHex": "C10522FE 01"
+    },
+    {
+      "id": "addpoint-reply-52B-slot-map",
+      "kind": "addpoint-reply",
+      "tier": "disasm",
+      "source": "GS 反汇编 sub_14041E6C0 全量反编译：帧 = 栈上结构体 v18 @[rbp-40h]，52B；槽位对应成员 v18 / BYTE4(v18)@+4 / HIWORD(v18)@+6 / v19@+8 / v20@+0xA / v21@+0xC / v22@+0x10 / v23@+0x14 / v24@+0x18 / v25@+0x1C / v26..v30@+0x20..0x33",
+      "note": "★ 本向量先前是 knownDivergence（原版真实行为 vs 重写版只对齐 3/11 处）；补上 i32/f32 混排的会话字段模型后**在本向量输入范围内逐字节对齐**，故升级为普通 disasm 向量。⚠ 「对齐」的范围是**台架内**：这批 sess* 由本文件的输入字段供给。实机侧 2026-09-18 深夜已把 4 个有 DS 回包来源的字段接进装载器（见 GS 总账 §13.3），剩 4 个偏移无装载器写点、写者未仲裁 ⇒ 实机每段仍只含求和的一半，端到端证据是集成用例 11/11。关键点：[6..7] 随请求[4] 变化（==2 走 0x168+0x100）；[0xC..0xF] 是 sess+0xBC 可用加点数（不是 0x910）；[0x10..0x17] 是 (int)(i32+f32) 且**不 clamp**；[0x18..0x1F] 是两对和的**裸和**。",
+      "requestByte4": 2,
+      "attributes": {
+        "base": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "levelUpPoints": 137,
+        "sessInt168": 1000,
+        "sessInt16C": 1500,
+        "sessFloat100": 2000.0,
+        "sessFloat10C": 2500.0,
+        "sessInt144": 500,
+        "sessInt148": 300,
+        "sessInt174": 7000,
+        "sessInt178": 500
+      },
+      "expectHex": "C134A011 12 00 B80B 4C1D 2003 89000000 B80B0000 A00F0000 20030000 4C1D0000 64000000 C8000000 2C010000 90010000 F4010000"
+    },
+    {
+      "id": "item-get-reply-22B-reject-or-full",
+      "kind": "item-get-reply",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140395E60（shard_015）：`*(_DWORD *)v90 = -7006525;`（= 0xFF9516C3 ⇒ C3 16 95 FF）+ `sub_14048E280(…, v90, 22)`；帧缓冲声明 `_BYTE v90[5]` @[rsp+80h] + `_BYTE v92[15]` @[rsp+86h] + `char v93` @[rsp+95h] ⇒ 0x80..0x95 = 22B",
+      "note": "★ 底稿曾把本常量写成 0xFF9512C3（C3 12 95 FF）并据此断言「长度字段 0x12=18 ≠ 实发 22」。一手伪码：长度字段 = 0x16 = 22 = 实发长度，**自洽**。帧 [7..21] 显式清零；[4..6] 原版未初始化（栈残留），重写版按 0 填。同一缓冲服务成/拒两条路（成功时 [7..] 由 sub_140392DA0 填物品数据），故成/拒**同帧同长**。",
+      "expectHex": "C3 16 95 FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    },
+    {
+      "id": "item-drop-reply-5B-reject",
+      "kind": "item-drop-reply",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140396E60：`n13305281 = 13305281;`（= 0x00CB05C1 ⇒ C1 05 CB 00）+ `v42 = a2[5]`（槽号写 +4）+ `sub_14048E280(…, &n13305281, 5)`",
+      "note": "★ 底稿曾把本常量写成 0x00CB0AC1（C1 0A CB 00）并据此断言「长度字段 0x0A=10 ≠ 实发 5」。一手伪码：长度字段 = 0x05 = 5 = 实发长度，**自洽**。拒帧 [3]=00；成功时 `HIBYTE(n13305281) = 1` ⇒ [3]=01。",
+      "slot": 12,
+      "accepted": false,
+      "expectHex": "C105CB000C"
+    },
+    {
+      "id": "item-drop-reply-5B-accept",
+      "kind": "item-drop-reply",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140396E60 成功路：`HIBYTE(n13305281) = 1;`（写帧 [3]）→ `sub_14048E280(…, &n13305281, 5)`；同一常量 0x00CB05C1 亦被 ITL 支线 sub_14022FBA0 复用（日志 `[ ITL ] … to Drop Relics Item`）",
+      "note": "成功/拒只有帧 [3] 一个字节不同，[4] 恒为源槽号（原版 `v42 = a2[5]`，在守卫之后无条件写入）。",
+      "slot": 200,
+      "accepted": true,
+      "expectHex": "C105CB01C8"
+    },
+    {
+      "id": "item-use-accept-24B-slot-map",
+      "kind": "item-use-accept",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403995A0 发送点 [1]：`v94[0] = -46720831;`（= 0xFD3718C1 ⇒ C1 18 37 FD）`v94[1] = v7; v95 = 0; v96 = v8; v97 = v7; v98 = v8;` + `sub_14048E280(…, v94, 24)`；声明 `_DWORD v94[2]` @[rsp+70h] / `char v95` @[rsp+78h] / `int v96` @[rsp+7Ch] / `int v97` @[rsp+80h] / `int v98` @[rsp+84h] ⇒ 0x70..0x87 = 24B；v7 = (int)*((float*)sess+63)（sess+0xFC）、v8 = sess[92]（sess+0x170）",
+      "note": "★ 底稿曾把本常量写成 0xFD380CC1（C1 0C 38 FD）并据此断言「长度字段 0x0C=12 ≠ 实发 24」。一手伪码：长度字段 = 0x18 = 24 = 实发长度，**自洽**。槽位：[4..7]=(int)sess+0xFC、[8]=0、[9..11]=结构体填充（原版未初始化，重写版填 0）、[12..15]=sess+0x170、[16..19]=同 [4..7]、[20..23]=同 [12..15]。本向量取 sess+0xFC=100.0f、sess+0x170=300。⚠ 陷阱：sess+0xFC 是 **f32 但写帧时已被截断为 i32**，故 [4..7] = 0x64（=100），**不是** f32 的原始位型 0x42C80000。",
+      "sessFloat0xFC": 100.0,
+      "sessInt0x170": 300,
+      "expectHex": "C1 18 37 FD 64 00 00 00 00 00 00 00 2C 01 00 00 64 00 00 00 2C 01 00 00"
+    },
+    {
+      "id": "item-use-success-5B",
+      "kind": "item-use-success",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403995A0 LABEL_156：`LOWORD(n6784_1) = 1473;`（= 0x05C1 ⇒ [0..1] = C1 05）`BYTE2(n6784_1) = 40;`（[2] = 0x28）`BYTE3(n6784_1) = a2[3];`（[3] = 源槽号）`BYTE4(n6784_1) = 1;` + `sub_14048E280(…, &n6784_1, 5)`",
+      "note": "通用成功回帧，伴随 sub_140391CB0（消耗/扣减）与 sub_14039CD40（槽刷新）。原版是逐字段写而非单 dword 常量，故本向量钉住 [3] 的源槽号取值。",
+      "slot": 7,
+      "expectHex": "C105280701"
+    },
+    {
+      "id": "item-use-consume-partial-8B",
+      "kind": "item-use-consume-partial",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140393E20 else 分支（兜底链消耗，sub_1403995A0 LABEL_144 调用）：`LOWORD(v12) = 2241;`（= 0x08C1 ⇒ [0..1] = C1 08）`BYTE2(v12) = 42;`（[2] = 0x2A）`BYTE3(v12) = n0xCB_1;`（[3] = 槽号）`BYTE4(v12) = (int)v9;`（[4] = 扣减后剩余耐久/数量）`BYTE5(v12) = 0; HIWORD(v12) = 0;` + `sub_14048E280(…, &v12, 8)`",
+      "note": "数量 > 1 的消耗回帧（耐久 ≤ 1 时走清槽 + 5B C1 05 28，同 item-use-success）。[5..7] 原版显式置 0。",
+      "slot": 5,
+      "remainingDurability": 2,
+      "expectHex": "C1082A0502000000"
+    },
+    {
+      "id": "item-extra-notify-12B",
+      "kind": "item-extra-notify",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140395E60 槽 +230 ≠ 0 支线；★ 2026-09-20 第十一轮以**反汇编**定案（0x140396968..0x140396995 —— 伪码的 WORD2/HIWORD 宏对 int* 有歧义，以指令为准）：`mov dword ptr [rbp+60h+p_p_n0x12C], 12D20CC1h` · `movzx eax, word ptr [rsi+6]` → `mov word ptr [rbp+60h+p_p_n0x12C+4], ax` · `movzx eax, byte ptr [rbp+60h+var_E0+3]` → `mov word ptr [rbp+60h+p_p_n0x12C+6], ax` · `mov eax, [rsi+0E8h]` → `mov [rbp+60h+var_B0], eax`。同一常量在 sub_140397580（0x24 Move）以 `sub_14048E280(…, v284, 12)` 复用",
+      "note": "★ 底稿曾把本常量写成 0x12D202C1（C1 02 D2 12）。一手伪码为 0x12D20CC1 ⇒ C1 0C D2 12，长度字段 0x0C = 12 = 实发长度。 ★ 四段映射（反汇编；var_E0 = 22B 帧基址 rbp+0x80，var_B0 = 本帧 +8）：[0..3]=常量 C1 0C D2 12 · [4..5]=槽记录 +6 物品主码（`movzx eax, word ptr [rsi+6]` ⇒ LE u16）· [6..7]=**22B Get 帧的 [3]**（`movzx eax, byte ptr [rbp+60h+var_E0+3]` ⇒ 零扩展字节，故 [7]=0）· [8..11]=槽记录 +232 的低 dword（`mov eax, [rsi+0E8h]` ⇒ LE u32；312B 布局档把 +232 登记为 qword/待定）。 ★ 2026-09-18 曾因「原版对 [4..11] 有写、重写版留零」把断言范围降级为 [0..3]（那 8 个零字节是**错误证据**）；2026-09-20 第十一轮补齐实现 ⇒ **断言恢复为整 12 字节**。输入：主码 6400(0x1900)、槽 12、记录 +232 = 287454020(0x11223344)。",
+      "itemIndex": 6400,
+      "slot": 12,
+      "recordDword232": 287454020,
+      "expectHex": "C10CD21200190C0044332211"
+    },
+    {
+      "id": "summon-ref-notify-6B",
+      "kind": "summon-ref-notify",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140377D50（三元组通知分发）：`LODWORD(v14) = 549390017;`（= 0x20BF06C1 ⇒ C1 06 BF 20）· `BYTE4(v14) = a4;`（槽号）· `BYTE5(v14) = n0xB;`（子码 254=激活 / 255=移除）· `sub_14048E280(v12, *a2, &v14, 6);`（发 6B）",
+      "note": "★ 长度字段 [1] = 0x06 = 实发长度 6（本仓「帧长字段 == 实发长度」不变量又一例）。[4] = 槽号、[5] = 子码。本向量取**移除侧**（子码 255）；激活侧（254）布局相同、仅 [5] 不同。⚠ 发送决策被**三重门**阻塞且均未建模：① 物品类型表 `dword_142C43B88[136*itemCode]` 列3==20 ∧ 列4==79（召唤类，该判定决定后续比对 +1360 还是 +1361）② `sub_1403780A0` 内的 `record+248` 门（`if (!*(BYTE*)(v7+248)) return 0;`）③ 500 项全局表 `unk_140BBF238`（108B/条）按主码查表，查不到即 return 0。⇒ 只有 `sub_1403780A0` 返 1 才发帧，故本帧**当前无生产调用方**（现成料，接线等表取证）。另：帧前还有两个语义未取证的副作用调用 `sub_1403FCF90` / `sub_14039C8A0`。",
+      "slot": 12,
+      "expectHex": "C106BF200CFF"
+    },
+    {
+      "id": "item-slot-decode-typical",
+      "kind": "item-slot-decode",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403933B0（25B→312B 展开器）+ sub_140378DE0（清空，39 条写入）",
+      "note": "主码 = 0x142A（位装配 a3[0]|(a3[7]&0x80)*2|(a3[9]&0xF0)*32|(a3[9]&1)<<13）。各字段刻意取互不相同值：序列号 0x11223344（**大端**装配）、等级 5、+200=1 +201=1 +202=6 +203=5 +230=1 +229=0 +254=0x80。★ 本向量即 0x22/0x23 守卫字段 +230 的来源验证（= a3[9] bit1）。★ 未断言偏移 [260]:原版 +260 有两条写路 —— 默认路写 a3[10](=0),表命中路写 0xFF;走哪条取决于未建模的运行时物品表,反汇编推不出确定值,故按 unassertedOffsets 排除,**不主张**。其余 311 字节全部由反汇编唯一确定。本向量刻意令 a3[2]=0、a3[10]=0,使另两处表依赖分支(耐久上限 clamp、+248)在该输入上与原版取值必然相同(0),从而不引入额外偏差。",
+      "record25Hex": "2AAE0011223344459CAA00DEADBEEF7F34125678563412BC9A",
+      "unassertedOffsets": [
+        260
+      ],
+      "expectHex": "44332211FF002A1405000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000000000000000000000000001000000000000000000000001010605000000000000000000000000000000000000803F00009C00000001000000000000000000010000000000000000000000000080DEADBEEF7FFF00000000000000000000003412560078563412BC9A000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "item-slot-decode-empty-sentinel",
+      "kind": "item-slot-decode",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403933B0 开头：`if (*a3 == 0xFF && (a3[7] & 0x80u) != 0 && (((a3[9] & 0xF0) == 0xF0) & a3[9]) != 0) return 0;`",
+      "note": "空槽哨兵（a3[0]=0xFF ∧ a3[7] bit7 ∧ a3[9] 高半字节=0xF）。★ 关键行为：原版**在清槽之前**就 return，即空记录**完全不碰目标槽** —— 本向量断言目标槽保持**清空态**（312B 全部为 sub_140378DE0 的初值）。第三个子句里 `& a3[9]` 是 (bool)a3[9] 且恒真（a3[9]&0xF0==0xF0 已蕴含非 0）。本向量**无未断言字节**。",
+      "record25Hex": "FF0000000000008000F0000000000000000000000000000000",
+      "expectHex": "00000000FF00FFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000803F00000000000000000000000000000000010000000000000000000000000000FFFFFFFFFFFF0000000000000000000000FFFFFF00FFFFFFFFFFFF000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "item-slot-decode-minimal",
+      "kind": "item-slot-decode",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403933B0：option 块 a3[11..24] 全 0 时的哨兵分支 （+255/-1 · +259/-1 · +272/-1 · +274/-1 · +276/0 · +280/0）",
+      "note": "最小合法记录（主码 = 1）。断言「全 0 的 option 块 ⇒ 槽里是 -1/0 哨兵值」，而不是把 0 拷进去 —— 这是展开器的**条件拷贝**语义（a3[11..15]/a3[16..18]/a3[19..24]三组各自独立判「任一非 0」）。★ 未断言偏移 [260]:原版 +260 有两条写路 —— 默认路写 a3[10](=0),表命中路写 0xFF;走哪条取决于未建模的运行时物品表,反汇编推不出确定值,故按 unassertedOffsets 排除,**不主张**。其余 311 字节全部由反汇编唯一确定。本向量刻意令 a3[2]=0、a3[10]=0,使另两处表依赖分支(耐久上限 clamp、+248)在该输入上与原版取值必然相同(0),从而不引入额外偏差。",
+      "record25Hex": "01000000000000000000000000000000000000000000000000",
+      "unassertedOffsets": [
+        260
+      ],
+      "expectHex": "00000000FF00010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000803F00000000000000000000000000000000010000000000000000000000000000FFFFFFFFFFFF0000000000000000000000FFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "item-slot-decode-itemindex-max",
+      "kind": "item-slot-decode",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_1403933B0 位装配；合法域上界 0x2BFF（各处守卫以 `>= 0x2C00` 判无效）",
+      "note": "主码 = 0x2BFF（**合法域上界**）：a3[0]=0xFF、a3[7]=0x80（bit8）、a3[9]=0x51（bits9-12=5、bit13=1）。★ 同时验证**不会误判成空槽哨兵** —— 哨兵要求 a3[9] 高半字节 = 0xF，而此处置 0x50，两者可区分。★ 未断言偏移 [260]:原版 +260 有两条写路 —— 默认路写 a3[10](=0),表命中路写 0xFF;走哪条取决于未建模的运行时物品表,反汇编推不出确定值,故按 unassertedOffsets 排除,**不主张**。其余 311 字节全部由反汇编唯一确定。本向量刻意令 a3[2]=0、a3[10]=0,使另两处表依赖分支(耐久上限 clamp、+248)在该输入上与原版取值必然相同(0),从而不引入额外偏差。",
+      "record25Hex": "FF000000000000800051000000000000000000000000000000",
+      "unassertedOffsets": [
+        260
+      ],
+      "expectHex": "00000000FF00FF2B00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000803F00000000000000000000000000000000010000000000000000000000000000FFFFFFFFFFFF0000000000000000000000FFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "item-appearance-encode-15B",
+      "kind": "item-appearance-encode",
+      "tier": "disasm",
+      "source": "GS sub_140392DA0: 312B slot -> 15B client appearance (not DB encoder sub_140379720)",
+      "note": "Decode the existing 25B DB input, then assert all 15 native appearance bytes. Expected bytes are the original disassembly-derived prefix; no expected output was regenerated from the implementation. The prior vector confused the 15B client encoder with the 25B DB encoder and carried ten unasserted tail bytes.",
+      "record25Hex": "2AAE0011223344459CAA00DEADBEEF7F34125678563412BC9A",
+      "unassertedOffsets": [],
+      "expectHex": "2AAE00459CAA00DEADBEEF7F341256"
+    },
+    {
+      "id": "item-move-reply-reject-24B",
+      "kind": "item-move-reply",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140397580:301..306 + LABEL_29（352..355）：LOWORD(v279)=6339（C3 18）· BYTE2=75（0x4B）· BYTE4=-1（[4] 预置拒）· WORD3=源槽；LABEL_29 把 [8..22] 填 FF",
+      "note": "★ 2026-09-21 第二十二轮改判：mover 自身回帧是 24B C3 18 4B（此前 0x15A01AC1/26B 被误记为 Move 回帧，实为视口广播）。[4]=0xFF 拒、[6..7]=源槽（LE u16）、[8..22]=FF 填充（源槽越界/存储未建模形态）、[5]/[23]=0。sFlag==0（背包作源）在原版走 [ItemMove Unk Metod] 路径也回本帧 —— 悬案：背包内拖动在 S21 客户端不走 0x24。",
+      "moveResult": 255,
+      "moveSlot": 12,
+      "expectHex": "C3184B00FF000C00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00"
+    },
+    {
+      "id": "item-move-reply-success-24B",
+      "kind": "item-move-reply",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140397580:935/:1244/:1306（BYTE4(v279)=目标存储类型）+ :1336（成功改写 WORD3=*(a2+22)=目标槽）+ LABEL_134/:955（[8..22]=sub_140392DA0 编码目标表记录）",
+      "note": "成功形态布局钉：[4]=目标存储类型字节（执行器返回 tFlag，此处取 1=装备）、[6..7]=目标槽（LE u16）、[8..22]=15B 物品外观（sub_140392DA0=EncodeAppearance15 的直通位段，本向量内容为布局样本）。⚠ X→背包成功路径本仓未实装（存储未建模），本向量钉布局不钉接线。",
+      "moveResult": 1,
+      "moveSlot": 238,
+      "appearance15Hex": "190C0F000000000000000000000000",
+      "expectHex": "C3184B000100EE00190C0F00000000000000000000000000"
+    },
+    {
+      "id": "item-move-broadcast-26B",
+      "kind": "item-move-broadcast",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140397580:1338..1348：*(_DWORD*)v284=362814145（C1 1A A0 15）· v284[4]=BYTE1(会话号) · v284[5]=会话号低字节 · [6..21]=会话+1077 的 16B OWORD · [22..25]=+1093 的 dword · sub_14048E280(…,v284,26)",
+      "note": "★ 原版每次 0x24 回复后向视口表（sess+1120 指针，75×6B 项，State∈{1,6}）广播本帧。[4]/[5]=会话号高/低字节（两次单字节赋值形态）、[6..25]=会话 +1077..1096 连续 20B（语义未定名）。⚠ 本仓无视口模型 ⇒ 构造器只由金标/自检消费，生产不发送（与 sub_140393B50 广播同一处置）。",
+      "sessionIndex": 517,
+      "sessionBlob20Hex": "A0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3",
+      "expectHex": "C11AA0150205A0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3"
+    },
+    {
+      "id": "item-buy-reject-5B",
+      "kind": "item-buy-reject",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_14039A780:119..120 + LABEL_126：LODWORD(v64) = -2161215（C1 05 DF FF）· BYTE4(v64) = 0 · sub_14048E280(…, &v64, 5)",
+      "note": "★ 2026-09-21 第二十三轮：Buy 的统一拒绝出口 —— NPC/商店查无、状态机不符、Money@216 不足、宠物特例 6727..6731 全部收口此帧。[3]=0xFF 预置、[4] 显式 0。本仓无商店模型 ⇒ 恒走此帧（忠实路径）。",
+      "expectHex": "C105DFFF00"
+    },
+    {
+      "id": "item-buy-receipt-21B",
+      "kind": "item-buy-receipt",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_14039A780:430..438：sub_140391710 入包返回槽号 → n14620097=14620097（C1 15 DF 00）· v88=1（[4]）· v89=槽号（[5]）· v90..v93=sub_140392DA0 15B 外观（[6..20]）· sub_14048E280(…,21)",
+      "note": "正常购买成功回执。⚠ 布局由寄存器拷贝序推定（v88→v93 顺序落栈），置信中 —— 接线时以对拍复验。当前无生产调用方（商店未建模），只由金标钉布局。slot=33 外观=布局样本。",
+      "slot": 33,
+      "appearance15Hex": "190C0F000000000000000000000000",
+      "expectHex": "C115DF000121190C0F000000000000000000000000"
+    },
+    {
+      "id": "item-sell-reject-8B",
+      "kind": "item-sell-result",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_14039B160:80 + LABEL_43：n3147969 = 3147969（C1 08 30 00）· sub_14048E280(…, &n3147969, 8)（HIDWORD 未写 ⇒ [3]=0、[4..7]=0）",
+      "note": "★ 域门（与 Drop 同判据）/ NPC 未开（sess+800>0x31）/ 物品表无售价列（+508）统一收口。本仓无商店模型 ⇒ 恒走拒绝形态。",
+      "accepted": false,
+      "expectHex": "C108300000000000"
+    },
+    {
+      "id": "item-sell-accept-8B",
+      "kind": "item-sell-result",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_14039B160:195..196：HIDWORD(n3147969) = p[54]（Money@216 低 dword）· BYTE3(n3147969) = 1 ⇒ [3]=1、[4..7]=卖出后金币",
+      "note": "成功形态（特殊存储支示范，普通支同帧）。金币取 2000000 作布局样本。",
+      "accepted": true,
+      "sellMoneyLowDword": 2000000,
+      "expectHex": "C108300180841E00"
+    },
+    {
+      "id": "item-repair-empty-8B",
+      "kind": "item-repair-result",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_14039B930:94..97：LOWORD(v24)=2241（C1 08）· BYTE2(v24)=24（头码 0x18）· HIDWORD=0 · :154 LABEL_46 域门失败发 8B",
+      "note": "★ 0x34 回帧是字段拼帧、无 dword 常量（「常量+发送」扫描抓不到它的原因）。[4..7]=sub_140393F00 计价（0=空形态）；计价 0 时原版不发帧，本向量钉域门失败的全 0 形态。槽域门与 Drop 同域（[0xCC,0xEB]∪[0xEF,0xFF]，236..238 放行）。",
+      "expectHex": "C108180000000000"
+    },
+    {
+      "id": "item-get-gold-bag-22B",
+      "kind": "item-get-gold-bag",
+      "tier": "disasm",
+      "source": "GS 伪码 sub_140395E60:449..455：v90[3]=-2（[3]=0xFE）· v92[1..4]=金币 dword HIBYTE/BYTE2/BYTE1/LOBYTE ⇒ [7..10] 大端；:434..435 v102=客户端帧 ⇒ [4]=帧[3] / [6]=帧[4]（地面索引回显）",
+      "note": "★ 2026-09-21 第二十四轮：金币袋（7183=ITEMGET(14,7)）拾取 —— 不入包，金币 += (int)记录+136 f32（封顶 2e9），回帧 [3]=0xFE + [7..10] 金币大端 u32。金币取 1000 作布局样本；回显取 帧[3]=0x00 / 帧[4]=0x2C（=地面索引 44 的大端两字节）。⚠ [5]/[11..21] 原版为栈残留，重写版按 0（登记）。",
+      "goldEchoFrame3": 0,
+      "goldEchoFrame4": 44,
+      "goldMoneyLowDword": 1000,
+      "expectHex": "C31695FE00002C000003E80000000000000000000000"
+    },
+    {
+      "id": "live-join-auth-reply-code-1",
+      "kind": "join-auth-reply",
+      "tier": "live-original",
+      "source": "docs/live_plain_客户端_2026-09-19.json sess3#1（S2C 密码解密链见 .ida-mcp/_r97_s2c_cipher_recon.md；2026-09-25 第一场金标对拍）",
+      "note": "原版真客户端登录应答逐字节捕获：C1 05 22 FE 01（code=1 成功）。",
+      "loginCode": 1,
+      "expectHex": "C10522FE01"
+    },
+    {
+      "id": "live-character-list-amon-53B",
+      "kind": "character-list",
+      "tier": "live-original",
+      "source": "docs/live_plain_客户端_2026-09-19.json sess3#4（同上解密链）",
+      "note": "原版真账号 amon（11 级）列表帧 53B。第九十九轮：帧[11] 已建模（MaxCharacterCreateLimit=5，部署件 CharacterCreationLimit.xml 语义输入）—— 已知分歧只剩装备外观 19B 区（其 DS 60B 源区未经线侧采集，fixture 置零待补）。",
+      "knownDivergence": true,
+      "record": {
+        "slot": 0,
+        "name": "amon",
+        "level": 11,
+        "class": 240,
+        "ctlCode": 0,
+        "gStatus": 255,
+        "pkLevel": 3,
+        "coreItemLevel": 0,
+        "extClass": 255,
+        "moveCnt": 0,
+        "extWarehouse": 0,
+        "createCount": 0
+      },
+      "expectHex": "C40035A05300FF00010A00050000616D6F6E000000000000000B0000F000FFFFFFF3000000F8000020FFFFFF000000FF03000000",
+      "creationLimitEnable": true,
+      "creationLimitMax": 5
+    }
+  ]
+}

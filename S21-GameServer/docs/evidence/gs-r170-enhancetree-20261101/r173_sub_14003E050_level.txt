@@ -1,0 +1,36 @@
+0x14003E050  cmp      edx, 0xbb7
+0x14003E056  ja       0x14003e084
+0x14003E058  movsxd   rax, edx
+0x14003E05B  imul     r8, rax, 0xa18
+0x14003E062  add      r8, qword ptr [rip + 0x45183af]
+0x14003E069  cmp      dword ptr [r8], 0xbb7
+0x14003E070  ja       0x14003e084
+0x14003E072  movsx    eax, word ptr [rcx + 0xb8]
+0x14003E079  cmp      eax, dword ptr [r8 + 0x124]
+0x14003E080  setge    al
+0x14003E083  ret      
+0x14003E084  xor      al, al
+0x14003E0D0  cmp      edx, 0xbb7
+0x14003E0D6  ja       0x14003e109
+0x14003E0D8  movsxd   rax, edx
+0x14003E0DB  imul     r8, rax, 0xa18
+0x14003E0E2  add      r8, qword ptr [rip + 0x451832f]
+0x14003E0E9  cmp      dword ptr [r8], 0xbb7
+0x14003E0F0  ja       0x14003e109
+0x14003E0F2  mov      eax, dword ptr [rcx + 0x128]
+0x14003E0F8  add      eax, dword ptr [rcx + 0xf8]
+0x14003E0FE  cmp      eax, dword ptr [r8 + 0x12c]
+0x14003E105  setge    al
+0x14003E108  ret      
+0x14003E110  cmp      edx, 0xbb7
+0x14003E116  ja       0x14003e144
+0x14003E118  movsxd   rax, edx
+0x14003E11B  imul     r8, rax, 0xa18
+0x14003E122  add      r8, qword ptr [rip + 0x45182ef]
+0x14003E129  cmp      dword ptr [r8], 0xbb7
+0x14003E130  ja       0x14003e144
+0x14003E132  movzx    eax, byte ptr [rcx + 0xd80]
+0x14003E139  cmp      eax, dword ptr [r8 + 0x130]
+0x14003E140  setge    al
+0x14003E143  ret      
+0x14003E144  xor      al, al

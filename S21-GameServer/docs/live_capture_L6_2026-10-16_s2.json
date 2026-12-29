@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55998",
+    "upstream": "127.0.0.1:55901",
+    "file": "E:\\MU单机\\S20S21服务端逆向\\S21-GameServer\\docs\\live_capture_L6_2026-10-16_s2.json",
+    "started": "2026-10-17T01:13:15",
+    "stopped": "2026-10-17T01:13:15",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:13:15.733",
+      "size": 0,
+      "hex": "",
+      "note": "#2 client=127.0.0.1:2061"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:13:15.737",
+      "size": 0,
+      "hex": "",
+      "note": "peer-closed"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:13:15.737",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:13:15.738",
+      "size": 0,
+      "hex": "",
+      "note": "#2 closed"
+    }
+  ]
+}

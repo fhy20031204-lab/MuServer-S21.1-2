@@ -1,0 +1,104 @@
+{
+  "case": "技能攻击帧 wire 0x32 / 内码 0x19 布局定案（CGSkillAttackRecv）",
+  "when": "2026-11-04",
+  "method": "静态伪码 sub_140483370（分发器 case 25）+ sub_1404653D0（执行）+ 原版 GS 活体（含静默期对照）",
+  "revision": "v2 —— 订正 v1 的『C1 04 0F 是技能回执』误判",
+  "static": {
+    "wire_to_internal": "Map[0x32] = 0x19（ClientCodeRemap）",
+    "dispatcher": "sub_1404162C0 case 25 → sub_140483370",
+    "shape": "C1 07 32 <tgt_hi> <skill_hi> <tgt_lo> <skill_lo> —— 无 sub，两个 16 位值交错",
+    "decode": "target = (p[3]<<8)|p[5]；skill = (p[4]<<8)|p[6]",
+    "gates": [
+      "obj+24(state) == 3",
+      "obj+130 != 0",
+      "obj+4660 == 0",
+      "sub_14034FC50(map, slot) 两腿都为 0（同图）且 obj+560==0 或 dword_1444D44E0",
+      "目标 state==3 且不是 (obj+128==1 && obj+30>0/obj+3432)",
+      "obj+128==1 ⇒ 技能表 sub_140464860 → 资格 sub_140463800（等级/AG/耐久/冷却/被动）",
+      "obj+128!=1 ⇒ obj+1000 + 32*skill，*WORD(rec+12)==0xFFFF 即拒"
+    ],
+    "execute": "sub_1404653D0(?, 攻击者槽, 目标槽, 技能记录)；技能 58/395 会把目标强制成自己",
+    "silent": "所有门都是裸 return —— 被拒时**既无回帧也无日志**"
+  },
+  "correction_v1": {
+    "wrong_claim": "v1 记『C1 04 0F 07 是技能攻击的回执，0x07 是拒绝原因』",
+    "why_wrong": "发帧后 1.2s 窗口里碰巧收到了进图残留的 C1 04 0F，把相邻当成了因果",
+    "qualify_run": {
+      "A_silent_3s": ["c1 04 0f 05"],
+      "B_after_skill_frame": [],
+      "C_after_skill_frame_again": []
+    },
+    "verdict": "C1 04 0F 在**不发任何帧**时也会到（登录/进图期一次性），code = 地图属性 (*(v425+9) | 16**(v425+8)) >> 4，见 sub_140405210:3108。与技能无关。",
+    "lesson": "机器人对拍最贵的错不是编码错，是『相邻即因果』。任何回执归属都必须先跑一次静默期对照。"
+  },
+  "live": {
+    "gs": "original MUPAK 21.1.2 GameServer 55901 (pid 34504)",
+    "account": "robot / bot1",
+    "self": {"slot": 23001, "pos": [137, 132], "gates": {"o128": 1, "o130": 1, "o4660": 0, "o30": 255}},
+    "skills": [{"slot": 0, "skill": 45, "level": 136}],
+    "world": {"mobs_total": 14499, "obj_128_for_monster": 2,
+              "nearest": {"d": 1.4, "slot": 13311, "pos": [138, 131], "name": "Gore Blood"}},
+    "sent": [
+      "c1 07 32 33 00 ff 2d  (tgt=13311 sk=45)",
+      "c1 07 32 33 00 ff 00  (sk=0)",
+      "c1 07 32 33 00 ff 01  (sk=1)",
+      "c1 07 32 59 00 d8 2d  (tgt=self sk=45)",
+      "c1 07 32 59 00 d8 3a  (sk=58)",
+      "c1 07 32 59 01 d8 8b  (sk=395)"
+    ],
+    "received": [],
+    "verdict": "全部静默 —— 帧被解析（否则会崩/断线），但**没有任何一条门后路径产生回帧或广播**。"
+  },
+  "magic_list": {
+    "source": "QianYu GM 工具源码 Forms/GmDbForms.cs:442-446（原版 FrmPlayerSkill 实证）",
+    "encoding": "Character.MagicList 定长 246 = 82 槽 × 3 字节，**24 位小端技能编号**；没有 level 字段",
+    "empty_slot": "0xFF00FF（读取侧 0xFF00FF / 0xFFFFFF / 0x000000 都算空）",
+    "bot1_before": "2D0000 110000 FF00FF …  ⇒ 技能 45、技能 17",
+    "bot1_after_login": "2D0000 FF00FF …  ⇒ 技能 17 被服务端清掉（登录日志 CheckSkillRequireLevel error index:17 与之对应）",
+    "verdict": "『没学技能』这一假设**不成立**：MagicList 只有编号没有 level，编号在表里就等于已学，skill 45 确实在。我先前把第 2 字节当 level 改过一次（45→301），已还原。",
+    "note": "改动 MagicList 后重登，obj+1000 的技能表没有跟着变（仍只有 skill 45）⇒ 要么 DS 缓存，要么内存表不是逐字节照抄 MagicList"
+  },
+  "learn_path": {
+    "source": "QianYu Forms/GmDbForms.cs:673-700 LearnSelected + :641-647 SkillSlot",
+    "write": "magicBytes[slot*3] = idx & 0xFF; [+1] = idx>>8; [+2] = idx>>16；空槽 = FF 00 FF",
+    "verdict": "『学习』只做一件事：把 24 位技能号写进空槽。**没有其他字段、没有位图、没有属性点**。\n⇒ MagicList 里有编号就等于已学会，bot1 的 skill 45 是真学过。",
+    "implication": "「没学技能」这条假设到此完全关闭。"
+  },
+  "obj_3456": {
+    "type": "unsigned __int8（1 字节）",
+    "gate": "sub_140483370:106 —— if (obj+3456 < *(int*)(技能表 + skill*2584 + 304)) return;",
+    "writes": [
+      "0x140409170:359 —— 击杀玩家路径里 ++（v28 != -1 才加）",
+      "0x140465c00 / 0x14046c990 / 0x14046ccf0 / 0x14046cfa0 / 0x1404a4230 / 0x1404ab5a0 / 0x1404abc90 —— 多处清 0"
+    ],
+    "candidates": ["连击(combo)计数", "PK 连杀计数", "技能熟练度"],
+    "verdict": "语义未定。但它是个 1 字节计数器，且被当作技能准入条件 ⇒ bot1 的 0 很可能就是最后那道门。",
+    "next": "读 0x140465c00 清 0 的上下文 + 找 +1 的唯一生产路径；或直接写内存把 obj+3456 设成 255 试一发（最快，但只能证明门，不证明怎么正常累积）"
+  },
+  "counter_gate": {
+    "experiment": "RPM 把 obj+3456 写成 0xFF（读回确认 255），再发 c1 07 32 33 00 ff 2d",
+    "result": "技能帧**仍然无回帧**；且 obj+3456 保持 255（没被清）",
+    "verdict": "obj+3456 不是卡点 —— 写满也没用，且它没被清说明根本走不到 sub_1404653D0",
+    "implication": "卡点在更前面：sub_140464860（查技能表）或 sub_140463800（资格判定）。两者的 return 都是裸的，无日志。",
+    "next": "读 sub_140463800 的头几条返回条件；它读 obj+1020/1028/1016、obj+128、skill*2584+280/292/296/300/304 与 sub_140465260/sub_14028B820"
+  },
+  "level_test": {
+    "action": "UPDATE Character SET cLevel=500 WHERE Name='bot1'（测完已还原 1）",
+    "effect": "重登后技能表从 1 条变 2 条（新增 skill 17）；技能帧**仍然静默**",
+    "verdict": "等级不是唯一门；obj+3456 未必等于 cLevel。收到的 C1 2C 0D / C1 34 0D 是活动公告，不是回执。"
+  },
+  "env_debt": {
+    "account": "2222 / Knight500（500 级，Class 16）",
+    "symptom": "GS 日志 [DGCharacterListRecv] Invalid Account [23002](2222)(10006) → 随后 CloseClient；机器人侧表现为登录成功但找不到 state=3 对象",
+    "data_checked": "MEMB_INFO 有 2222（guid 1003, pwd 2222, bloc/ctl 均 0）；AccountCharacter.AccountIndex=10006 且 GameID1=Knight500；Character.AccountID=2222 且 cLevel=500 —— 三表都对得上",
+    "hypothesis": "DS 的账号是启动期装载的，2222 可能在其后入库（DS 自 2026-11-03 15:12 起未重启）",
+    "fix": "重启 DataServer 或让 DS 重载账号表；本轮**未执行**（GS→DS 上游会断，需连 GS 一起重启）"
+  },
+  "open": [
+    "卡在哪一道门：obj+128==1 走技能表，bot1 只有 skill 45/level 136，sub_140463800 可能按职业/AG/耐久/冷却拒",
+    "obj+1016 被置 0 的写点无法当判据（初值就是 0）",
+    "怪物 HP 偏移未找到（0x138 读出 0）",
+    "普通攻击的 skill 值未定",
+    "真正能造成伤害的一发还没打出来"
+  ]
+}

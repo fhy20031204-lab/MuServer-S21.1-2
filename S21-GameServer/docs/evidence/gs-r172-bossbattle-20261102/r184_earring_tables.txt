@@ -1,0 +1,108 @@
+=== GLOBAL qword_1471228E8 @0x1471228e8
+   xref from 0x14000367f in sub_140003660
+   xref from 0x140286652 in sub_1402865E0
+   xref from 0x14028665d in sub_1402865E0
+   xref from 0x1402867a0 in sub_1402865E0
+   xref from 0x1402868f1 in sub_1402865E0
+   xref from 0x140286ce7 in sub_1402865E0
+   xref from 0x140286d5a in sub_140286D30
+   xref from 0x140286ee5 in sub_140286D30
+   xref from 0x140287853 in sub_140287700
+   xref from 0x140512048 in sub_140512020
+   --- writer sub_140003660 size=137
+   STR H @0x1400036d9
+   --- writer sub_1402865E0 size=1857
+   STR 2 @0x140286602
+   STR end @0x140286727
+   STR end @0x140286735
+   STR end @0x14028673c
+   STR end @0x1402867ac
+   STR end @0x1402867b3
+   STR end @0x1402867c1
+   STR end @0x140286ae0
+   STR end @0x140286ba0
+   STR [%s] Could not alloc memory for MemScript @0x140286cf7
+   --- writer sub_140286D30 size=891
+   STR [CalcEarringItemOption][Normal] Table Dont Have Info [EarringSeason:%d][OptionValue:%d] @0x140286ecb
+   STR [CalcEarringItemOption][Bonus] Table Dont Have Info [EarringSeasonMain:%d][OptionValue:%d] @0x140287016
+   --- writer sub_140287700 size=1053
+   STR 2 @0x14028772a
+   STR [EarringSystem][MakeEarringOptions] onTryCount:%d @0x140287a60
+   STR [EarringSystem][MakeEarringOptions] ERROR RandomManager is Empy... @0x140287a73
+   --- writer sub_140512020 size=56
+=== GLOBAL xmmword_147122910 @0x147122910
+   xref from 0x14000369a in sub_140003660
+   xref from 0x1402866c1 in sub_1402865E0
+   xref from 0x140286b6c in sub_1402865E0
+   xref from 0x140286e89 in sub_140286D30
+   xref from 0x140286fe0 in sub_140286D30
+   xref from 0x140512030 in sub_140512020
+   --- writer sub_140003660 size=137
+   STR H @0x1400036d9
+   --- writer sub_1402865E0 size=1857
+   STR 2 @0x140286602
+   STR end @0x140286727
+   STR end @0x140286735
+   STR end @0x14028673c
+   STR end @0x1402867ac
+   STR end @0x1402867b3
+   STR end @0x1402867c1
+   STR end @0x140286ae0
+   STR end @0x140286ba0
+   STR [%s] Could not alloc memory for MemScript @0x140286cf7
+   --- writer sub_140286D30 size=891
+   STR [CalcEarringItemOption][Normal] Table Dont Have Info [EarringSeason:%d][OptionValue:%d] @0x140286ecb
+   STR [CalcEarringItemOption][Bonus] Table Dont Have Info [EarringSeasonMain:%d][OptionValue:%d] @0x140287016
+   --- writer sub_140512020 size=56
+=== GLOBAL qword_1471228F8 @0x1471228f8
+   xref from 0x140003688 in sub_140003660
+   xref from 0x1402866aa in sub_1402865E0
+   xref from 0x140286aaa in sub_1402865E0
+   xref from 0x140286f1f in sub_140286D30
+   xref from 0x14051203c in sub_140512020
+   --- writer sub_140003660 size=137
+   STR H @0x1400036d9
+   --- writer sub_1402865E0 size=1857
+   STR 2 @0x140286602
+   STR end @0x140286727
+   STR end @0x140286735
+   STR end @0x14028673c
+   STR end @0x1402867ac
+   STR end @0x1402867b3
+   STR end @0x1402867c1
+   STR end @0x140286ae0
+   STR end @0x140286ba0
+   STR [%s] Could not alloc memory for MemScript @0x140286cf7
+   --- writer sub_140286D30 size=891
+   STR [CalcEarringItemOption][Normal] Table Dont Have Info [EarringSeason:%d][OptionValue:%d] @0x140286ecb
+   STR [CalcEarringItemOption][Bonus] Table Dont Have Info [EarringSeasonMain:%d][OptionValue:%d] @0x140287016
+   --- writer sub_140512020 size=56
+=== GLOBAL xmmword_147122900 @0x147122900
+   xref from 0x140003692 in sub_140003660
+   xref from 0x1402866b1 in sub_1402865E0
+   xref from 0x1402866ba in sub_1402865E0
+   xref from 0x140286a6a in sub_1402865E0
+   xref from 0x140286a91 in sub_1402865E0
+   xref from 0x140286f26 in sub_140286D30
+   --- writer sub_140003660 size=137
+   STR H @0x1400036d9
+   --- writer sub_1402865E0 size=1857
+   STR 2 @0x140286602
+   STR end @0x140286727
+   STR end @0x140286735
+   STR end @0x14028673c
+   STR end @0x1402867ac
+   STR end @0x1402867b3
+   STR end @0x1402867c1
+   STR end @0x140286ae0
+   STR end @0x140286ba0
+   STR [%s] Could not alloc memory for MemScript @0x140286cf7
+   --- writer sub_140286D30 size=891
+   STR [CalcEarringItemOption][Normal] Table Dont Have Info [EarringSeason:%d][OptionValue:%d] @0x140286ecb
+   STR [CalcEarringItemOption][Bonus] Table Dont Have Info [EarringSeasonMain:%d][OptionValue:%d] @0x140287016
+=== XREFS 0x1402870b0
+   from 0x140286f62 in sub_140286D30
+   from 0x1402870a1 in sub_140286D30
+=== XREFS 0x140286d30
+   from 0x140401d17 in sub_1404018B0
+   from 0x14040402a in sub_1404018B0

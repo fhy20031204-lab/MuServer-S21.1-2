@@ -1,0 +1,57 @@
+GS 提交前检查门 —— 18 道门（G1~G18；★ 本行原写死「四道门 + 台账新鲜度」，自 G5/G6/G7/G8 陆续加入后一直是陈账，第七十七轮改为按 GATES 现算，2026-10-17 刀 0 起连门号也现算）
+  （G2 的**数值**仍是「面」，由人判；但它的**承载行**（代码地图 §六 写的数 == 直出）是门，`kind` 早已是 gate —— 本行原文写「不参与判定」与 :104 自相矛盾，2026-10-17 订正）
+
+  [FAIL] G1 规模账                [门] 退出码 1
+  [OK  ] G2 零引用 + §六 承载行       [门] 现值 421 项（数值仍是**面**，由人判）
+  [FAIL] G3 文档索引登记差集           [门] 退出码 1
+  [OK  ] G4 覆盖对账               [门] 主档 + overlay 校验通过
+  [FAIL] G6 根 README .cs 承载行   [门] 退出码 1
+  [FAIL] G7 文档断言存在性            [门] 退出码 1
+  [FAIL] G8 函数登记表新鲜度           [门] ★ 登记表自动列漂移
+  [OK  ] G9 采集账域口径             [门] 0 条判据失败 · 8 项进优先队列
+  [FAIL] G10 跟踪口径闭合             [门] ★ **跟踪口径有差额**
+  [OK  ] G11 主档 handler 自洽      [门] 通过
+  [OK  ] G12 协议单元账新鲜度           [门] 通过
+  [OK  ] G13 台账↔主档 handler      [门] 通过
+  [OK  ] G14 名字出处               [门] 通过
+  [OK  ] G15 台账列序基线             [门] 通过
+  [OK  ] G16 U-T2 判据            [门] 通过
+  [FAIL] G17 现况单页               [门] 退出码 1
+  [OK  ] G18 Markdown 表格列数      [门] 通过
+  [OK  ] G5 台账新鲜度              [门] 137 行逐行一致
+
+  G1（规模账）失败明细（前 12 行）：
+      ⚠ 磁盘上有、§二 却没有这一行：GameServerHost.PersonalCode.cs（33 行）
+      ⚠ 磁盘上有、§二 却没有这一行：GameServerHost.ShopRecovery.cs（221 行）
+      ⚠ 磁盘上有、§二 却没有这一行：PersonalCode.cs（76 行）
+
+  G8（函数登记表新鲜度）失败明细（前 12 行）：
+      0x1400013F0 的 docs 不符：表写 'AntiDdosGuard.cs,ConnectServerHost.cs,ConnectServerOptions.cs,ConnectServer_协议面取证_2026-09-28.md,SelfTest.cs,_feat_s20.json,_
+      0x140001920 的 docs 不符：表写 'AntiDdosGuard.cs,ClientSession.cs,ConnectServerHost.cs,ConnectServerOptions.cs,ConnectServer_协议面取证_2026-09-28.md,Integration
+      0x140001CB0 的 docs 不符：表写 'AntiDdosGuard.cs,ConnectServerHost.cs,ConnectServer_协议面取证_2026-09-28.md,protocol.md' vs 直出 'AntiDdosGuard.cs,ConnectServerHo
+      0x140005030 的 docs 不符：表写 '140007ad0.c,A-headmap_replay.json,DS-P22-sub_1400296E0.c,_disp_1400296e0.c,_feat_s20.json,_feat_s21.json,_idb_funcs.txt,case
+      0x140005070 的 src_refs 不符：表写 'AccessListSelfTest.cs,AllowConnectionManager.cs,JoinServerHost.cs' vs 直出 'AccessListSelfTest.cs,AllowConnectionConcurren
+      0x1400054C0 的 docs 不符：表写 'A-headmap_replay.json,DS-P22-sub_1400296E0.c,_disp_1400296e0.c,case_subhandlers.txt,dispatcher_1400296E0.json,ds21-headmap.j
+      0x140005780 的 docs 不符：表写 'A-headmap_replay.json,DS-P22-sub_1400296E0.c,_b_tier_cases.txt,_disp_1400296e0.c,_feat_s21.json,_idb_funcs.txt,case_subhandl
+      0x140005A10 的 docs 不符：表写 'A-headmap_replay.json,DS-P22-sub_1400296E0.c,_b_tier_cases.txt,_disp_1400296e0.c,case_subhandlers.txt,dispatcher_1400296E0.j
+      0x140008130 的 docs 不符：表写 'A-headmap_replay.json,A-报告.md,A4-原版伪码摘录.txt,A4-有差证据不足-full.json,DS-P22-sub_1400296E0.c,_disp_1400296e0.c,_feat_s21.json,_idb
+      0x140008870 的 docs 不符：表写 'A-headmap_replay.json,A4-原版伪码摘录.txt,A4-抽样清单.txt,A4-有差证据不足-full.json,DS-P22-sub_1400296E0.c,_disp_1400296e0.c,_lockout_subs.c
+      0x1400093F0 的 docs 不符：表写 'A-headmap_replay.json,DS-P22-sub_1400296E0.c,_arca_subs.c,_case_0xF8_0xFB_head.c,_disp_1400296e0.c,case_subhandlers.txt,disp
+      0x1400095E0 的 docs 不符：表写 'A-headmap_replay.json,DS-P22-sub_1400296E0.c,_arca_subs.c,_case_0xF8_0xFB_head.c,_disp_1400296e0.c,_feat_s20.json,case_subha
+
+  G10（跟踪口径闭合）失败明细（前 12 行）：
+      ⛔ S21-ConnectServer 跟踪  26 / 磁盘  27
+      ⛔ S21-DataServer    跟踪 192 / 磁盘 193
+      ⛔ S21-EXDataServer  跟踪  29 / 磁盘  31
+      ⛔ S21-GameServer    跟踪 277 / 磁盘 302
+      ⛔ S21-JoinServer    跟踪  27 / 磁盘  29
+      ⛔ 磁盘有、git 无 —— 31 个（未跟踪的源码）
+      S21-ConnectServer/src/SelfTest.GapFixes.cs （275 行）
+      S21-DataServer/src/SelfTest.BatchX.cs （139 行）
+      S21-EXDataServer/src/EXDataServerHost.Wallet.cs （369 行）
+      S21-EXDataServer/src/IntegrationSelfTest.ShopWallet.cs （187 行）
+      S21-GameServer/src/BossBattleProtocol.cs （193 行）
+      S21-GameServer/src/EventEnableGate.cs （193 行）
+
+PREFLIGHT FAILED —— 7 道门未通过：G1 G3 G6 G7 G8 G10 G17
+  修法：跑对应工具看明细；台账漂移 ⇒ `python S21-GameServer/tools/gs_gap_reconcile.py --tsv docs/gs_coverage_ledger.tsv` 后一并提交。

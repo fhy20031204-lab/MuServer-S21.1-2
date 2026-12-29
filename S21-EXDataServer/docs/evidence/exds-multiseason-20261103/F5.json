@@ -1,0 +1,718 @@
+{
+  "face": "F5-配置与国际化、日志、SQL对象与启动、自检台架",
+  "verdicts": {
+    "S21-EXDataServer/src/EXDataServerOptions.cs::EXDataServerOptions::Load@90": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::IniteDataServer@131", "DataServer/DataServer.cpp::WinMain@71"],
+        "verdict": "一致",
+        "diff": "同职责键语义等价：监听端口(ExDataServerPort↔EXDataServerPort)、SQL四件([SQL] MuOnlineDB/User/Pass/SQLServerName↔DbServer/DbDatabase/DbUser/DbPassword，默认同为 sa/(local)/MuOnline)、聊天地址(WanIP↔ChatServerAddress)、IP名单文件。差异：S9.5缺ini静默全默认继续跑，主侧缺文件抛FileNotFoundException拒启（有意偏离，防带残配置上线）；主侧多端口域校验(0..65535否则抛)与CaptureOnly/PersonalShopCommissionRate键；S9.5另有JoinServerPort/DataServerPort、Use*Server模块开关、Gens与转生等级键（一进程三服务的面），主侧单面无对应职责",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:29-45,106-111,131-142; zMuServer/1._DataServer/IGCDS.ini"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::IniteDataServer@151", "DataServer/eDataServer.cpp::WinMain@73"],
+        "verdict": "一致",
+        "diff": "同S9.5（键集几乎逐键同名，改读 .\\DataServer.ini；另多 DSBattleCore 键 eDataServer.cpp:46，非EXDS面）；缺ini静默默认 vs 主侧拒启（有意偏离）同上",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:29-46,119-123,151-163"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "同四职责：[DataServerInfo] DataServerODBC/USER/PASS/Port 在WinMain内GetPrivateProfile直读装配（随包ini只有ODBC与Port两键）。差异：S13连库走ODBC DSN名（无独立DB host键），主侧DbServer显式；S13多CustomerName/CustomerHardwareId授权键（原生S21无，主侧不实现）；缺ini静默默认 vs 主侧拒启（有意偏离）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:38-66; server-files/DataServer/DataServer.ini"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "四季同为 ini→运行参数装配且默认值语义同源（端口/库四件/聊天地址/IP名单）；主侧缺文件拒启、端口域校验是有意强化的部署面（#368/G11口径），CaptureOnly与佣金率为重写伴生键，不算功能分叉。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerOptions.cs::EXDataServerOptions::Override@140": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "凭据只出自 ini [SQL] Pass，无任何环境变量读取",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:140-142（grep 环境变量读取 0 命中）"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5，凭据只出自 ini",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:157-163"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上（DataServerUSER/PASS 只出自 ini，缺省空串）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:56-64"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "MUES_DB_* 环境变量覆盖（env>ini>默认、空env视为未设）是 .NET 宿主部署件（跨服台账G11：仓内永不携带真实凭据）：旧季与S21原生均无此机制。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IniDocument.cs::IniDocument::Load@7": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::IniteDataServer@131"],
+        "verdict": "一致",
+        "diff": "旧季无自实现解析器，直接用Win32 GetPrivateProfileInt/String（OS内置ini解析）；主侧自带53行解析器：段:键大小写不敏感、;/#注释、缺文件回空文档、同段重键后者覆盖——语义与OS解析等价（IGC系注释用//、主侧模板用;，各自解析器均跳过）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:29-45,136-142"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::IniteDataServer@151"],
+        "verdict": "一致",
+        "diff": "同S9.5（GetPrivateProfile族读 .\\DataServer.ini）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:29-46,157-163"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "同上（GetPrivateProfileString/Int 读 .\\DataServer.ini）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:38-66"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "ini解析职责四季等价：主侧只是把OS解析器换成了仓内实现，键值回落与大小写语义一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IniDocument.cs::IniDocument::Get@44": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::IniteDataServer@131"],
+        "verdict": "一致",
+        "diff": "TryGetValue未命中回fallback ≡ GetPrivateProfileString的default参数；键存在但值为空时主侧返回空串、OS返回空串，行为亦同",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:136-142"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::IniteDataServer@151"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:157-163"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "同上（缺键回空串/默认值）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:38-66"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "字符串取值语义（缺键回落、空值透传）与OS解析器一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IniDocument.cs::IniDocument::GetInt32@47": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::(global init)@29"],
+        "verdict": "一致",
+        "diff": "TryParse失败或缺键回落fallback ≡ GetPrivateProfileInt的nDefault；主侧不收千位分隔符，OS同（GetPrivateProfileInt只做十进制整数）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:29-45"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::(global init)@29"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:29-46"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "同上（DataServerPort 缺键回55960）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:66"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "整数取值回落语义一致；主侧在Load层对端口额外加0..65535校验（见Load@90 diff），解析层本身无差。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IniDocument.cs::IniDocument::GetBoolean@50": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::(global init)@29"],
+        "verdict": "一致",
+        "diff": "主侧把布尔折成1/0整数读、非0即真 ≡ 旧季以GetPrivateProfileInt读开关（Use*Server/DataServerOnlyMode等）的原口径",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:34-37"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::(global init)@29"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:34-37"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 DataServer.ini 无布尔开关键（只有ODBC/Port，授权键为字符串），主侧布尔解析无同季对手，机制上与OS整数读法一致",
+        "evidence": "emulador-muemu-s13/server-files/DataServer/DataServer.ini:1-3"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "布尔=非0整数与旧季开关口径一致；S13无开关键属该季键集形状不同，非语义分叉。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::ServerLog@11": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogInit@21", "DataServer/TLog.cpp::TLog::LogDataSet_Check@101"],
+        "verdict": "有差",
+        "diff": "同为启动建目录+开按日日志文件追加写。差异：S9.5有LogDateChange（DataServer.cpp:134 挂300ms定时器）按日换档且超限分卷(_part-N)，主侧文件名在构造时按当天日期定死、进程跨天后仍写启动日文件（无日切/无分卷）；主侧多PACKET_LOG第二通道（S9.5封包十六进制走TLog::AddHeadHex落同一Log目录）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:67-92,130-176; DataServer.cpp:93,133-134"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogInit@19", "DataServer/TLog.cpp::TLog::LogDataSet_Check@101"],
+        "verdict": "有差",
+        "diff": "同S9.5（TLog同源：Log\\DD.MM.YYYY_DataServer.log+日切+分卷；主侧无日切）",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:66-92,145-178; eDataServer.cpp:102,106"
+      },
+      "s13": {
+        "keys": ["DataServer/Log.cpp::CLog::AddLog@29", "DataServer/Log.cpp::CLog::Output@75"],
+        "verdict": "有差",
+        "diff": "同按日建 .\\LOG\\yyyy-MM-dd.txt（目录名与主侧LOG同形、日期格式同yyyy-MM-dd）。差异：S13在每次Output时检查日变即关旧开新（Log.cpp:93-119），主侧构造后永不换档；S13单一LOG目录，主侧双通道LOG+PACKET_LOG（对应原生S21的LOG+LOG_PERSONAL_SHOP两目录形态）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Log.cpp:29-73,93-119; ServerDisplayer.cpp:36"
+      },
+      "overall": "有差",
+      "severity": "低",
+      "note": "双通道按日文件日志与旧季同构，唯一结构差是主侧没有按日重开：长跑进程日志全落启动日单文件且无限增长（原生S21 CLog sub_14000D360 亦逐写检查日变，shard_000 0x14000d360）。",
+      "todo": "S21-EXDataServer/src/ServerLog.cs:13-20 写前检查日期变更即重开当日文件（对齐原生/S13 CLog 日切）。"
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Info@22": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::AddC@365"],
+        "verdict": "一致",
+        "diff": "同构：格式化文本同时落文件与用户可见面（S9.5为窗口彩色视图+文件，主侧为控制台回显+文件）；主侧行前缀带[INFO]标签与毫秒，S9.5无级别无毫秒",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:365-410"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::AddC@371"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:371-416"
+      },
+      "s13": {
+        "keys": ["DataServer/Util.cpp::LogAdd@30"],
+        "verdict": "一致",
+        "diff": "同构：LogAdd只写窗口文本（时间前缀HH:mm:ss+颜色），文件通道由CLog::Output独立驱动；主侧Info=文件+控制台一次成型。回显面形态不同（窗口vs控制台）不算语义差",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Util.cpp:30-53"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "常规日志行四季同构；主侧与原生S21的启动横幅文本亦同形（如 [SocketManager] Server started at port [N]），见 EXDataServerHost.cs:103 与 S13 SocketManager.cpp:71。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Warn@24": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::Add@319"],
+        "verdict": "一致",
+        "diff": "旧季无级别体系（Add/AddC仅颜色区分），主侧以[WARN]标签区分；落盘+回显同构",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:319-364"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::Add@325"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:325-370"
+      },
+      "s13": {
+        "keys": ["DataServer/Util.cpp::LogAdd@30"],
+        "verdict": "一致",
+        "diff": "S13 以 LogAdd(LOG_RED,...) 颜色表达告警（如 Could not connect to database），主侧以[WARN]标签表达；同为用户可见告警行",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Util.cpp:30-53; DataServer.cpp:70"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "告警行语义一致；主侧WARN与INFO仅差标签（无阈值/限频），旧季同（颜色即一切）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Packet@26": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::AddHeadHex@473"],
+        "verdict": "一致",
+        "diff": "同构：封包内容独立留痕（S9.5十六进制头转储进窗口+文件；主侧PACKET行落PACKET_LOG且不回显控制台）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:473-515"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::AddHeadHex@479"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:479-521"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 DataServer 无封包日志通道（gLog.Output 仅 ServerDisplayer 一处挂接，无逐帧留痕）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/ServerDisplayer.cpp; grep gLog.Output 全树仅 ServerDisplayer.cpp 命中"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "封包留痕职责S9.5/S12同构、S13无；主侧独立文件通道与原生S21的LOG_PERSONAL_SHOP分类文件思路同形。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Write@28": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogTextAdd@227"],
+        "verdict": "一致",
+        "diff": "统一写出语义同构：拼时间前缀→临界区内落盘→按需上用户可见面；主侧HH:mm:ss.fff+级别标签+单锁双写，S9.5 HH:mm:ss+颜色无级别",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:227-251"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogTextAdd@230"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:230-255"
+      },
+      "s13": {
+        "keys": ["DataServer/Log.cpp::CLog::Output@75"],
+        "verdict": "一致",
+        "diff": "同构：Output按类别落 .\\目录\\yyyy-MM-dd.txt，行前缀HH:mm:ss；主侧多毫秒与级别标签，且双通道共用一把锁",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Log.cpp:75-135"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "行格式（时间前缀+正文）与落盘路径四季同构；毫秒/级别为重写增量，不属语义分叉。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Open@41": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogInit@21"],
+        "verdict": "一致",
+        "diff": "同为追加打开日志文件；格式差：S9.5 Log\\DD.MM.YYYY_DataServer.log（fopen a+t），主侧 LOG\\yyyy-MM-dd.txt（FileStream Append+UTF-8无BOM+AutoFlush）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:67-92"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::LogInit@19"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:66-92"
+      },
+      "s13": {
+        "keys": ["DataServer/Log.cpp::CLog::AddLog@29"],
+        "verdict": "一致",
+        "diff": "同为CreateDirectory+CreateFile(OPEN_ALWAYS)+定位文件尾追加；文件命名 .\\%s\\%04d-%02d-%02d.txt 与主侧同格式",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Log.cpp:44-71"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "追加打开+按日命名四季同构；编码与刷新策略为重写实现细节。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ServerLog.cs::ServerLog::Dispose@48": {
+      "s95": {
+        "keys": ["DataServer/TLog.cpp::TLog::~TLog@15"],
+        "verdict": "一致",
+        "diff": "同为析构关句柄；主侧在锁内Dispose双writer，S9.5 fclose m_fLog",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/TLog.cpp:15-19,134"
+      },
+      "s12": {
+        "keys": ["DataServer/TLog.cpp::TLog::~TLog@15"],
+        "verdict": "一致",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/TLog.cpp:15-19"
+      },
+      "s13": {
+        "keys": ["DataServer/Log.cpp::CLog::~CLog@20"],
+        "verdict": "一致",
+        "diff": "同为析构按类别CloseHandle；主侧锁内Dispose",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Log.cpp:20-27"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "关停释放语义一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::Main@8": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@71"],
+        "verdict": "一致",
+        "diff": "同为进程入口→初始化→进入服务主循环。差异：S9.5为Win32 GUI（WinMain+消息循环），主侧为控制台Top-level并分派 --self-test/--integration-test/--check-schema、异常回1退出码并写fatal状态（测试/校验分派与退出码语义旧季均无）；S9.5入口还创建LOG目录、InitCommonControls等GUI件",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::WinMain@73"],
+        "verdict": "一致",
+        "diff": "同S9.5（GUI入口+消息循环，无CLI分派）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "同S9.5；S13入口先CMiniDump::Start()再读ini/连库/开监听，主侧入口先分派测试旗标再装配——装配顺序同形，测试分派为主侧新增",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "入口装配（读配置→选仓储/连库→起监听→进主循环）四季同构；--self-test/--integration-test/--check-schema 三旗标与退出码是重写新增面（对应三个台架条目），不改变服务装配语义。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::RunAsync@24": {
+      "s95": {
+        "keys": ["DataServer/DataServer.cpp::IniteDataServer@131", "DataServer/DataServer.cpp::WinMain@71"],
+        "verdict": "一致",
+        "diff": "装配链同构：读ini→建LOG→载IP名单→连库（S9.5在协议Init内建各CQuery）→起监听→服务循环。差异：S9.5库连接失败仅日志/弹窗仍继续跑，主侧SqlClient为逐查询惰性连接同样不阻监听（等价）；主侧多--port/--capture-only运行期覆盖与仓储选择（OfflineExDataRepository=CaptureOnly）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:93-117,131-174"
+      },
+      "s12": {
+        "keys": ["DataServer/eDataServer.cpp::IniteDataServer@151", "DataServer/eDataServer.cpp::WinMain@73"],
+        "verdict": "一致",
+        "diff": "同S9.5（eDataServer.cpp:100-124 装配链：LogInit→LoadAllowableIpList→gObjServerInit→IniteDataServer→IocpServerStart）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:100-124,151-174"
+      },
+      "s13": {
+        "keys": ["DataServer/DataServer.cpp::WinMain@22"],
+        "verdict": "一致",
+        "diff": "S13装配链：读ini四键→gQueryManager.Connect失败仅LogAdd红字仍进消息循环→gSocketManager.Start→载AllowableIpList/BadSyntax→挂定时器；主侧capture-only时完全不建SQL连接选离线仓储（S13无对应模式）。DB失败不停服行为等价",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:50-97"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "服务装配四季同构；主侧CaptureOnly/--port/--capture-only覆盖与runtime/stop.request监视是宿主伴生件（见我们多实现条目）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::RunAsync@57": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5不校验库对象：缺表/缺过程只在业务查询时SQL报错；随包 MuOnline_without_MD5.sql 只提供对象DDL（含EXDS好友邮件7过程与T_Friend*/T_CGuid/GremoryCase表，无组队匹配过程）",
+        "evidence": "IGCN-S9.5-完整版/zMuServer/Data/Database/1. Scripts/MuOnline/MuOnline_without_MD5.sql:8777-8890,10261起"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12源码树无随包SQL（仅源码+LEEME.txt），更无检查逻辑；其EXDS代码调用与S9.5同名7个WZ_好友邮件过程",
+        "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp（WZ_FriendAdd/WZ_WriteMail等7过程调用）；find 无 .sql"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13随包为 Database/MuOnline.bak 二进制备份+ODBC注册表导出，无DDL脚本无检查逻辑；CSProtocol.cpp 直呼 WZ_FriendAdd/WZ_WriteMail 并自写 T_FriendMail 增删查（组队匹配纯内存无SQL）",
+        "evidence": "emulador-muemu-s13/server-files/Database/; source-files/DataServer/DataServer/CSProtocol.cpp:141,214,419-458"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "--check-schema 运行时契约检查（sys.objects/sys.parameters：基表16+台账1、过程24、等待7参/创建13参、UseAssingHelper列与WaitMemberInfo过程）旧季与S21原生均无；契约对象集本身来自原生S21库——原生包 DB/MuOnline Create Script.sql 含全部24个WZ_过程、T_WaitPartyMatching.UseAssingHelper列与3列WaitMemberInfo，且不含EXDSShopWalletLedger（sql/003为重写伴生面）。000/001/002与原生脚本对象一一对应（000只建缺失、001升S21七参形态、002补商店族与GremoryCaseAddItem体）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::GetStringArgument@143": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季为GUI程序，WinMain不解析命令行（lpCmdLine未用）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-74"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-76"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5（WinMain不解析lpCmdLine）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-24"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "CLI参数族（--config/--port/--capture-only/--run-for-ms 的取值解析）为 .NET 宿主伴生件：旧季与S21原生均无命令行面（原生伪码shard_000..008无argc解析）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::GetInt32Argument@156": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上（无CLI）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-74"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-76"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-24"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "同GetStringArgument：CLI整数参数解析为宿主伴生件，旧季与原生均无。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::MonitorStopRequestAsync@159": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5停机=窗口销毁（WM_DESTROY→PostQuitMessage，DataServer.cpp WndProc分支），无文件停机通道",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:218-251（WndProc/UpdateInfoBar）"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5（窗口消息停机）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:198（eDataServerClose）"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5（定时器+窗口消息维护，无文件停机）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:84-97"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "runtime/stop.request 轮询停机（250ms PeriodicTimer）配合 runtime/status.json 构成跨服控制台运维面：旧季与S21原生均无文件停机机制。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::TryDelete@184": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（服务停机伴生件）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:176-216（eDataServerClose 无文件清理）"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:198-241"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:84-97"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "best-effort 删除 stop.request 的伴生helper（吞IOException/UnauthorizedAccessException属有意），属stop.request机制的一部分。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/Program.cs::Program::WriteFatalStatus@198": {
+      "s95": {
+        "keys": ["DataServer/CrashDump.cpp::CCrashDump::CCrashDump@19"],
+        "verdict": "有差",
+        "diff": "同职责槽位（进程致命终结留证）但结构不同：S9.5装 SetUnhandledExceptionFilter→DBGHELP MiniDumpWriteDump 写 .dmp 堆现场；主侧写 runtime/status.json（state/reason/exitCode/error类型+消息/pid/时间戳，原子tmp+move），有致命可见性、无内存现场",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/CrashDump.cpp:19-58"
+      },
+      "s12": {
+        "keys": ["DataServer/CrashDump.cpp::CCrashDump::CCrashDump@19"],
+        "verdict": "有差",
+        "diff": "同S9.5（同源CCrashDump）",
+        "evidence": "Sources S12/DataServer/DataServer/CrashDump.cpp:19-58"
+      },
+      "s13": {
+        "keys": ["DataServer/MiniDump.cpp::CMiniDump::Start@20"],
+        "verdict": "有差",
+        "diff": "S13 WinMain首行 CMiniDump::Start() 挂同一 MiniDumpWriteDump 管线（MiniDumpScanMemory+MiniDumpWithIndirectlyReferencedMemory）；主侧为status.json无dump",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/MiniDump.cpp:20-45; DataServer.cpp:26"
+      },
+      "overall": "有差",
+      "severity": "低",
+      "note": "致命留证从MiniDump换成status.json是结构分叉：运维可控性换堆现场（原生S21亦有 sub_14000DA00 MiniDumpWriteDump，shard_000 0x14000da00）。log.Warn已落异常全文（Program.cs:124），现场丢失仅影响深层诊断。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExSchemaContract.cs::ExSchemaContract::CountObjects@25": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无运行时对象清单/检查；对象面靠随包DDL。与主侧契约重合部分：WZ_UserGuidCreate/WZ_WaitFriendAdd/WZ_WaitFriendDel/WZ_FriendAdd/WZ_FriendDel/WZ_WriteMail/WZ_DelMail 七过程与 T_FriendMain/T_FriendList/T_FriendMail/T_WaitFriend/T_CGuid/GremoryCase 表同名同体（Webzen同源，WZ_FriendAdd 错误码1..6与事务结构逐段一致）",
+        "evidence": "IGCN-S9.5-完整版/zMuServer/Data/Database/1. Scripts/MuOnline/MuOnline_without_MD5.sql:8777-8890（WZ_FriendAdd 体）；zSources/DataServer/Fprotocol.cpp（7过程调用点）"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5（代码同源，Fprotocol.cpp 调用同名7过程）；源码树无随包DDL，过程体本体证据不足（按S9.5同源推定，代码层只证调用面）",
+        "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp（7过程调用点）；目录内无 .sql"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13好友/邮件用同名表+同名过程但为内嵌查询直呼（WZ_FriendAdd/WZ_WriteMail/T_FriendMail SELECT/UPDATE混用），无对象清单无检查；组队匹配族（主侧契约中10个WZ_过程）在S13为纯内存CPartyMatching，无SQL对象",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:141-522; PartyMatching.cpp:324-420（无SQL）"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "运行时契约清单（17表/24过程）+计数查询构造为重写新增：旧季与S21原生均无检查逻辑；清单内容=原生S21库对象集（原生包脚本含全部24过程与UseAssingHelper列），EXDSShopWalletLedger一项为重写伴生（sql/003）。组队匹配10过程在S9.5/S12无对象、S13无SQL，属S16+S21代功能。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/SelfTest.cs::SelfTest::Run@14": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无任何自检/断言代码（WinMain直入服务）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "黄金向量台架（注册/E1隧道/好友族0x60-0x65解析、28B应答、0x66/0x74、A0/A1桥帧及SelfTestOuterFamilies的外层族0x17/0x70/0x71/0x7C七子码/0xA4/0xBF逐verdict偏移向量）为重写新增职责域：旧季与S21原生均无（shard_000..008无断言分支）。按职责域判，未逐断言拆行。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/SelfTestOuterFamilies.cs::SelfTestOuterFamilies::Run@18": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "外层族（0x17交接/0x70名注册/0x71下线/0x7C七子码/0xA4十五子码/0xBF/商店缓存块模型）向量域，由SelfTest::Run尾调；同上属重写新增台架职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::RunAsync@41": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应：旧季联调只能靠真GS/ChatServer对接，无进程内假对端台架",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:114-117（gObjServerInit/IniteDataServer/IocpServerStart 直入服务）"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:114-124"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同S9.5",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:50-97"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "端到端TCP台架（ListenPort=0临时端口、假GS+假ChatServer拨入注册0xFFFD、0x60上线fan-out、邮件推帧、AllowableIpList三种格式回归VerifyAllowListFormat@649）为重写新增：旧季与原生均无。按职责域判。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/IntegrationSelfTest.Gaps.cs::IntegrationSelfTest::RunGapRegressionAsync@15": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "缺口回归域（本条目代表Program.cs:41-47分派的六支集成回归：Gaps/PartyRepair(EX-A01..A06)/ShopRepair/ShopSettlementConcurrency/ShopWallet/ShopWalletCompensation），覆盖钱包台账幂等、并发交错与组队修复；旧季与原生均无台架。按职责域合并判。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/StartupRegressionSelfTest.cs::StartupRegressionSelfTest::Run@5": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（配置回归域）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（配置回归域）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（配置回归域）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "T-8（缺配置拒启/缺CaptureOnly键保活/显式诊断模式）与T-9（MUES_DB_PASSWORD覆盖ini、清空回落）配置回归域：把Load@90与Override@140的行为口径钉成断言；旧季与原生均无。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ShopRepairSelfTest.cs::ShopRepairSelfTest::Run@11": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应（台架域）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "0x7C修复集向量域（购买单120B推送的[58..63]重叠存储与原生空洞、结算应答[40]回显switch、ResetShopBlock原生哨兵、Pentagram 18B/WingCore 40B扩展布局）：旧季与原生均无。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/RegressionChecks.cs::RegressionChecks::Passed@7": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:71-129"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应",
+        "evidence": "Sources S12/DataServer/DataServer/eDataServer.cpp:73-139"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServer.cpp:22-117"
+      },
+      "overall": "我们多实现",
+      "severity": "",
+      "note": "跨台架共享断言计数器（Atomic递增+Reset，供 ASSERTIONS PASSED 汇总行）：旧季与原生均无台架设施。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-EXDataServer/src/ServerLog.cs",
+      "line": 13,
+      "severity": "低",
+      "title": "日志文件名在构造时定死，进程跨天不换档",
+      "detail": "ServerLog 构造以 DateTime.Now 日期打开 LOG/PACKET_LOG 两个文件后不再检查日期变更。原生 CLog（shard_000 sub_14000D360 逐写检查日/月/年并重开）、S13 CLog::Output（Log.cpp:93-119）、S9.5/S12 TLog（LogDateChange 定时器，DataServer.cpp:134）都在写入时按日落档。长跑服务日志无限增长且全部落在启动日文件，运维口径与四季原生不一致。"
+    }
+  ],
+  "stats": {
+    "functions": 29,
+    "一致": 13,
+    "有差": 2,
+    "我们多实现": 14,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

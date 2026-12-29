@@ -1,0 +1,128 @@
+﻿id	carrier	kind	scope	needle	expect	note
+C01	代码地图 §四-5	count	file:GameServerHost.cs	hardwareId	3	HWID 断链**已修**（刀 1B）：宿主内 hardwareId 出现 3 次（HandleHardwareId 写入 + BuildJoinFrame 三参 + ClientSession 属性）
+C02	代码地图 §四-5	contains	src	(ushort)session.Id, raw.Span, session.HardwareId, clientIp)	1	真调用点已传四参（刀 1B + E26 客户端 IP）；回退成三参即红 ⇒ 回改 §四-5
+C03	代码地图 §四-7	count	src-prod	new AntiHackManager	1	★ 2026-10-23 第九十八轮改判：原「无人实例化（死码）」已消除 —— GameServerHost 构造时实例化，且三处形态漂移（判定绑在 WriteAntiHackLog 日志开关上）同轮解耦；技能 CD 门已挂 HandleSkillAttack。★ 2026-10-30：跳跃支已接（0x19→+5032/+5040，0x10→CheckJuper）；穿戴门在 ItemMoveExecutor.PassesTargetSlotGate；普通走路 CheckJuper 与 Hack 四件仍开。
+C04	代码地图 §四-9	count	src	TryDeductMoney	5	洗点判扣走金币本槽（obj+216=0xD8，sol2 名 Money）：定义 1（CommandResetProtocol.TryDeductMoney）+ 流内调用 1（CommandResetFlow）+ 台架 3（SelfTest 6b 组）。★ 2026-11-01 R143 换针：旧针 AvailableQuota（同址影子额度，曾期望 5）随影子字段删除而退役 —— 原码那槽就是金币，影子导致金币永不减且不刷 22B 金币帧；不放宽判据、只按门的要求换针重数
+C05	代码地图 §四-22	count	src	BroadcastToClientsAsync	1	零调用（仅定义处）
+C06	代码地图 §四-23	contains	src	public int Total(int stat) => Base[stat] + Bonus[stat];	1	★ Total() 不含 Add[] ⇒ 装备聚合器输出无消费者；改了这行即红 ⇒ 回改 §四-23
+C07	代码地图 §四-23	count	src-prod	public static byte[] BuildRecalcNotifyFrame	1	52B 重算通知帧生产零调用（★ needle 取完整签名：只写方法名会把本轮新加的注释引用一起算进去，实测 1→2）
+R15	代码地图 §四-24	contains	src	&& ReferenceEquals(cachedOwner, obj))	1	【回归锁·★ 原 C08 转档】Lua GetUser 代理缓存的身份比对（第七十九轮修：撤掉它 ⇒ 槽回收后脚本读写上一个角色，变异 ①a 实测点名 RED）
+R19	代码地图 §四-24	contains	src	_proxyOwners.Remove(cached);	1	【回归锁·★ 无台架覆盖，本行是唯一防线】覆盖同槽旧代理时清反查表（治 _proxyOwners 只增不减；变异 ①b 实测 GREEN ⇒ 台架观察不到，只有本门锁它）
+R16	代码地图 §四-25	contains	src	is IOException or SocketException or InvalidDataException or ObjectDisposedException)	1	【回归锁·★ 原 C09 转档】上游 catch 过滤器已接 InvalidDataException（第七十九轮修）；2026-10-31 修复轮 A33 再补 ObjectDisposedException（并发 Dispose 不终结重连环）
+R20	代码地图 §四-25	contains	src	_decoder = new MuPacketStreamDecoder(0x8000);	1	【回归锁】解码器每次重连重建（RunAsync 内 1 处；★ 字段那处是 target-typed `new(0x8000)`，字面不同故不计）⇒ 旧连接半帧不会前缀进新连接
+C10	代码地图 §四-26	contains	src	FrameReceived?.Invoke(session, raw)	1	客户端读循环裸调 handler，无异常围栏
+R21	代码地图 §四-27	contains	src-prod	session.MapNumber = session.Attributes.MapNumber;	1	【回归锁·★ 原 C11 转档】MapNumber 装载写者收口（第八十七轮修：由 DS 回包 raw[6338..6339] 装载进 session.MapNumber 与 GameObject Map@358）
+R17	代码地图 §四-28	contains	file:EnhanceSkillPassiveProtocol.cs	if (oneBasedLevel > seg.Values.Length)	1	【回归锁·★ 原 C12 转档】GetValueBits 的长度门（第七十九轮修：空值块下原本抛 IndexOutOfRange ⇒ 穿过无围栏读循环 = 掉线；变异 ② 实测点名 RED）
+R56	代码地图 §四-29	contains	src-prod	ViewportTables.BroadcastDestroy(killed.Index)	1	【回归锁·原 C13 转档】死亡结算两连的第一连（2026-10-25 统一视口轮接线 = 原版 0x1403C7150 case 64 的 sub_1404B8150 死亡直推；原 C13「仍开死码」于接线当轮按门要求转 R 档、未删行）
+C14	代码地图 §四-29	count	src-prod	EnqueueItems	6	★ 2026-10-28 G-02 已接线：3 处 = 生产调用 1（GameServerHost TickViewports 内 sub_1404B63C0(owner,15) 的等价物）+ 注释 2；另 1 处 = Viewport.cs 定义。原 expect=1 锁的是「生产零调用 ⇒ FlushItemDetails 恒 0」的旧态，门按自身规矩改期望值而不删行。★ 2026-10-31 G-41：MarkOutOfViewItems 的入队镜像判据新增 2 处文档引用（调用点未增，仍是 1 处生产调用）⇒ expect 4 → 6
+C15	代码地图 §四-30	count	src-prod	DrainOutbound	1	Lua 出站队列生产无消费者 ⇒ 无界增长 + 公告不送达
+C16	代码地图 §四-31	contains	src	"item-get-reply" => ItemFamilyProtocol.BuildGetReply(),	1	金标用无参重载 ⇒ 0x22 成功帧从不被覆盖
+C17	代码地图 §四-34	count	src	LuaHookReturn.PacketRecvRaw => raw,	1	★ 2026-10-29 六服全量入库轮改判「已解」并改锁新形态：归一方向曾与仓内 S21 `Routes.lua` 自注相反（旧支 `PacketRecvUnresolved => raw != 0 ? 1 : 0`）⇒ 现按原版 `sub_14005CF70` **原样返回 raw**（`sub_1404162C0` case 254 忽略其值）。本行现锁「passthrough 还在」⇒ 改回取反即红（不是锁旧缺陷）
+C18	代码地图 §四-35	contains	src	public const int PlayerAppearBatchMax = 125;	1	与「8192B 可容纳 68×125」的算术矛盾（68×125=8500）
+R06	代码地图 §七(一)	contains	src	Assert(censusSum == 693,	1	【回归锁·★ 原 C19 转档】结构性恒真断言已于第七十八轮修掉（右值 All.Length → 字面量 693）⇒ 本行由「锁仍开」转为「锁已修」；若有人改回 All.Length 即红
+C20	代码地图 §十	count	src	ColumnHeaderMarker	1	EffectTable 真死常量（仅定义处）
+C21	代码地图 §十	count	src	Assert(true,	9	2026-11-05 现码复核：新增计入已有 IntegrationSelfTest.Pentagram.cs 的跳过支恒真断言，只作存在性计数，不计功能验证。★ 第七十九轮 5→6；2026-10-29 6→7；**2026-10-30 第五刀 7→8**：+1 = `IntegrationSelfTest.GuildDataServer.cs` 的 0x53 等价断言（工作树既有，非本轮新增）。构成 = 1 条无条件恒真（lua-0xFE）+ 6 条 SKIPPED/等价支。多一处也红 ⇒ 新增恒真断言必须同轮登记，不许悄悄吞
+R01	总账 §二十三	contains	src	TickGroundItems((uint)Environment.TickCount64)	1	【回归锁】第九轮阻断一修复：地面状态机的生产驱动
+R02	总账 §二十三	contains	src	if (luaVerdict != 0)	1	【回归锁】第九轮阻断二修复：Lua 归一值判据方向
+R03	总账 §三十九	exists	repo	S21-GameServer/Data/Effect.txt	1	【回归锁】Effect 表部署件（缺它 ⇒ 归宿④ 退回不可达）
+R04	总账 §八十四	exists	repo	S21-GameServer/Data/Scripts/LuaScript/ScriptMain.lua	1	【回归锁】Lua 脚本部署件主入口
+R05	代码地图 §二	contains	src	TableCaseCount == 251	1	【回归锁】装备聚合器全表 case 数由自检钉住
+R07	代码地图 §七(一)	contains	src	Assert(cgSelect.Length == 140,	1	【回归锁】同源恒真已修：右值从 CharacterOpsProtocol.CgSelectReplyLength 换成字面量（改常量现在会红）
+R08	代码地图 §七(一)	contains	src	Assert(bag.Length == 239,	1	【回归锁】同源恒真已修：右值从 InventoryLedger.SlotCount 换成字面量
+R09	代码地图 §七(二)	contains	src	SocketCategory(catHi, 6143) == 3	1	【回归锁·一手定案】socket 带 [3072,6143] 的上界（伪码 sub_1402499C0 的 <= 0xBFF；0xBFF=3071）
+R10	代码地图 §七(二)	contains	src	SocketCategory(catHi, 6144) == 0	1	【回归锁·一手定案】socket 带上界+1 ⇒ 0（把 0xBFF 改成 0x3FF 就该红）
+R11	代码地图 §七(二)	contains	src	CharacterAttributes.Clamp(0) == 0	1	【回归锁】Clamp 下界本身（原判据是 value <= 0；改成 < 0 就该红）
+R12	代码地图 §七(二)	contains	src	!CustomJewelTable.IsUsableFallbackSlot(0xEB)	1	【回归锁】兜底槽装备区带 [0xEC,0xEE] 的下界-1（把下界改成 0xEB 就该红）
+R13	代码地图 §七(二)	contains	src	!ItemFamilyProtocol.IsExcludedFromSummonRef(10487)	1	【回归锁】召唤排除段 10488..10490 的下界-1（环绕减法基址改一格就该红）
+R14	代码地图 §七(二)	contains	src	[3072,6143]	1	【回归锁】ItemDurability.cs:777 的注释已按一手伪码订正为 [3072,6143]（原写 [3072,4096)，一个错四处承载）
+R18	代码地图 §四-26	contains	src	return 0;   // 归一 0 = 放行（与 :843 的脚本出错支同一约定）	1	【回归锁】hook 级 Lua 超时降级为放行、不再上抛打死会话（第七十九轮修；守卫的中止属性未变，另有断言钉 Timeouts+1）
+R22	总账 §九十五	contains	file:GameServerHost.cs	HandleSwallowedPacket(session, frame)	1	【回归锁】12 码忠实建模的宿主接线（删接线即红）；★ 2026-10-02 接线轮：归一化层后实参由 raw.Span 改 frame（等价重构，非放宽）
+R23	总账 §九十五	contains	file:SwallowedPacketProtocol.cs	[PacketUnk][Head:0x	1	【回归锁】PacketUnk 包头行格式串；第十批等价抽取到独立文件，匹配判据不变
+R24	总账 §九十五	contains	file:SwallowedPacketProtocol.cs	GCGetMutoNumRecv	1	【回归锁】0x96 Disabled 日志串原文；第十批文件抽取，匹配判据不变
+R25	总账 §九十五	count	file:SwallowedPacketProtocol.cs	Contact the provider.",	2	【回归锁】两条 Disabled 日志串代码行；第十批文件抽取，仍要求收尾引号逗号精确两处
+R26	代码地图 §四-40	contains	file:LuaInterpreter.cs	LuaExecutionGate _gate	1	【回归锁】Lua 执行门已入解释器（§四-40① 第一百零二轮修；删门即红）
+R27	代码地图 §四-40	contains	file:GameObjectTable.cs	ConcurrentDictionary<int, GameObject> _wrappers	1	【回归锁】_wrappers 已换并发字典（§四-40② 第一百零二轮修；换回普通 Dictionary 即红）
+R28	代码地图 §四-40	contains	file:UpstreamConnection.cs	SemaphoreSlim _sendGate	1	【回归锁】上游发送锁在位（§四-40④ 第一百零二轮修；拆 _sendGate 即红，集成台架 concurrent-send 同步压线级）
+R29	代码地图 §四-41	contains	file:GameServerHost.cs	clientTask.ContinueWith	1	【回归锁】accept 任务故障可见（§四-41① 第一百零二轮修；删 OnlyOnFaulted 观察即红）
+C28	代码地图 §四-43	contains	file:LuaBridgeHost.cs	_scriptAccumulators.Remove	1	【已闭·2026-11-03 R205 改判】0xFE 累加缓冲**已有**会话回收点：`LuaBridgeHost.ForgetSession` 挂 `SessionClosingEarly`（不能挂 `SessionClosing` —— 那会在持 `ActionSync` 时进 Lua 门、实测挂死登录链），另有 `MaxAccumulated` 上限；本行由 not-contains 改判 contains=1（删掉回收点即红）
+R40	代码地图 §四-44	not-contains	file:EquipmentAggregator.cs	totals[target] -= sign	0	【回归锁】FormulaPlusWord 已改 += sign·X（§四-44① 第一百零四轮修；改回 -= 即红，变异 MA 实测 RED：436 的 [700] 由 -17 翻成 +17）
+C30	代码地图 §四-46	count	file:GameServerHost.cs	CombatPipeline.	19	★ 2026-10-24 战斗门链接线轮改判（0→7）；2026-10-25 第五个生产注入 `SkillRecordField` ⇒ 8；**2026-10-29 入库轮现值 9**；2026-10-29 A-N2 轮新增第 6 个注入 `ApplyObjectDamage` ⇒ 10；**2026-10-30 第五刀 ⇒ 12**：+1 = `ApplySupportEffect` 读 `SkillRecordField`（effect Index），+1 = 0x1B handler 的 `SkillRecordField` 读点（与上文同一注入）。⚠ 旧 note 那句「`SkillRadio` 未接 ⇒ `HitJudge` radio 恒 -1」**已于 10-29 作废**：`SkillRadio` 现有生产赋值（`GameServerHost.cs:1294-1297`）、HitJudge/DistanceGate 真算 ⇒ **门已活**；仍死在尾支（过门只 `_log.Info`，无 `InitDamage`、不发伤害帧，前置债 = GC 伤害帧布局未取证）。爆炸族仍 0 伤害；★ 2026-10-30 跳跃支 +1 = `ReadSkillRecordField` 读 `SkillRecordField(skill, 272)`（CheckJuper Range）。；**2026-10-30 第八轮 ⇒ 14**：+1 = 选角装载腿把 `CombatPipeline.SkillRecordField` 作 `recordField` 交给 `ObjectSkillList.FromDataServerMagicList`（AddSkill 四道需求门的读列口，注入点本身没新增，是第 7 个消费点）；★ 2026-11-03 R205 ⇒ 18：+4 = 高/危修复轮（存活门 `IsDamageableTarget`、`ApplyUserDamage` 玩家接管口、`TargetFilter` 尾段对抗关系 `HasHostileRelation`）新增的生产读取点
+C31	代码地图 §四-47	not-contains	file:LuaBridgeHost.cs	list[0](args)		【已修 ⇒ 改锁 absence】原「Dispatch fan-out 首 handler 预调用」与原版不符（`Routes.lua` 同名全局函数**覆盖** `ScriptCore.lua` 的 `BridgeFunction_OnPacketRecv` ⇒ 后者覆盖前者，不是两者串联）⇒ 预调用已整支摘除，现按「直接注册 > attach fan-out」分派。⚠ **旧 needle 文本 `int raw = list[0](args);` 是 C#11 原始字符串字面量 ⇒ 全文匹配会把本行自身也算进去，恒得 1、门被废** ⇒ 现按核心子串 `list[0](args)` 计，命中 0 才通过
+R30	代码地图 §四-41	contains	file:ClientListener.cs	accept failed	1	【回归锁】accept 循环瞬时异常防护（§四-41① 第一百零二轮修；删 catch 即红）
+R41	代码地图 §四-53	contains	file:EquipmentAggregator.cs	GameObjectStorage.TryGetI32(go, byteOffset, out int value)	1	【回归锁】公式实参改走镜像感知读原语（§四-53 第一百零四轮发现并同日修；退回直读 Shadow ⇒ 变异 MF 实测 RED，agg104-46 实得 7）
+C32	代码地图 §四-54	contains	file:GameObjectStorage.cs	if (s.Attributes is { } a) { a.Base[i] = ToInt(v); }	1	【仍开锁】镜像 setter 静默丢弃形态在位（§四-54，需拍板）；改成回传落空或按需建 Attributes 即红
+C33	代码地图 §四-56	count	src-prod	CloseGameServerSaveData	6	【已闭·2026-11-03 R223 改判】`CloseGameServerSaveData` **不再是死配置**：读者 = 原生 `dword_1444D4368` 的 `0x1403602AB`（`cmp …,1`），已在 `GameServerHost.RunAsync` 的 finally 里接出（=false ⇒ 关服不刷存档并 Warn 丢弃份数；部署件 `Common.dat:55 = 1` ⇒ 缺省行为不变）。`src-prod` 现值 6 = 声明 1 + 解析 1 + 宿主消费 2 + 注释 2（台架不计）；删掉消费点即红。原「不凭键名接线以免丢角色数据」的顾虑已由「部署件 = 1 时行为逐字不变 + 自检 r223-t40/t41」覆盖。
+R31	代码地图 §四-40	contains	file:Viewport.cs	ConcurrentDictionary<int, Viewport> Slots	1	【回归锁】Viewport 槽表已是并发字典（§四-40③ 第一百零三轮修；换回普通 Dictionary 即红 —— M1 台架撞不开那条纳秒窗口 ⇒ 本行是 ③ 的实际防线）
+R32	代码地图 §四-42	contains	file:ClientListener.cs	AllocateSessionSlot	1	【回归锁】会话号走空闲槽分配器（§四-42 第一百零三轮修；退回 accept 里 ++ 即红，self slot-alloc 三条正面咬住）
+R33	代码地图 §四-42	contains	file:ClientListener.cs	public const int MaxSessionSlot = MovementProtocol.MaxSlot;	1	【回归锁】槽域门与走路门同源（§四-42；M5 实测 RED：游标不回绕 ⇒ 越界号发出去）—— 原写 not-contains _nextSessionId 的形态已弃：该名字作为**历史陈述**合法地出现在两处注释里，反向 needle 会逼作者删掉解释文字 ⇒ 门不该管这个
+R34	代码地图 §四-41	count	file:GameServerHost.cs	BackgroundTickGuard.Run(	5	【回归锁】全部后台循环走一拍围栏（§四-41② 第一百零三轮修；step8 起四个：地面 tick/视口 tick/并发护栏/走路步进 tick；2026-10-17 UDP 心跳刀 +ConnectServerHeartbeatLoopAsync = 五个；任一处退回裸调用即红，M3 实测 RED）
+R35	代码地图 §四-40	contains	file:MapGroundItems.cs	private readonly object _sync = new();	1	【回归锁】地面分配器实例锁在位（§四-40⑤ 第一百零三轮修；M2 去锁实测 RED：distinct=238/240）
+R36	代码地图 §四-40	count	file:GameServerHost.cs	lock (session.ActionSync)	8	【回归锁】掉落尾段、邮件D130及第十批Position/Walk两入口共四处session动作锁，加 0x24 移动尾段（2026-10-26 G-22 第一批）共五处，再加 0x72 换服回线到达处理（2026-10-27 入库轮）共六处；tick另锁捕获的current，生产回归验证停步串行化；2026-10-27 台账续修增加 A2 任务状态整段与 0x40 restore 身份采纳两处，共八处；2026-11-04 新增0x26宝石读改扣槽共九处；2026-11-06 进世界 0x40 扩展时序整支撤除（D-42 收尾，联动台账 §13.8），0x40 restore 身份采纳那一处随之删除，9→8
+R37	代码地图 §四-40	contains	file:ClientListener.cs	internal readonly object ActionSync = new();	1	【回归锁】会话动作锁字段与锁序不变式在位（§四-40⑥；R36 现覆盖 0x24 移动尾段，0x26宝石尾段已覆盖，0x22提交仍开）
+R38	代码地图 §四-41	contains	file:ClientListener.cs	TryRemove(new KeyValuePair<int, ClientSession>	1	【回归锁】唯一回收出口按**值** CAS 摘除（§四-41③+§四-42 的共同前置；退回 TryRemove(id) 即红，M4 实测 RED）
+R39	代码地图 §四-42	count	file:GameServerHost.cs	SessionSlotReleased +=	5	【回归锁】对象包装器/玩家视口/地图握手/第十批 _walkStates 清理 + **2026-10-29 XSV-55~60 轮的断线清理共五个订阅**（4→5 随本轮入库）；R52..R54 继续逐名锁住原三项
+R42	代码地图 §四-45	contains	file:InventoryLedger.cs	int bits = (2 * (GetByte(230) & 1)) | (4 * (GetByte(229) & 1));	1	【回归锁】LABEL_7 必写外观 bits（§四-45 第一百零五轮一手重裁定：装载器 1403E5870 全表填 -1 ⇒ 普通物品恒走 LABEL_7；删掉任一乘数 ⇒ 变异 MA/MC 实测 RED）
+R43	代码地图 §四-45	contains	file:InventoryLedger.cs	: GetByte(248);   // LABEL_20 / LABEL_19	1	【回归锁】[6] 取 rec[248]（LABEL_19 分支；改回 rec[260] ⇒ 变异 MB 实测 RED：金标往返 [6] 期望 0x00 实得 0xFF）
+R44	代码地图 §四-45	contains	file:InventoryLedger.cs	ReadOnlySpan<byte> raw = slot.Raw;	1	【回归锁】ItemRecordEncoder.Encode = 单一事实源（2026-10-30 EX29-03 纠错后形态：直接按 DB25 布局 0x140379720 写，**不再**委托 15B 客户端外观编码器；改回 slot.EncodeAppearance15 委托即红）
+R45	代码地图 §四-45	contains	file:MuunInfoTable.cs	IsMithrilPair(itemIndex) || IsInMuunRange(itemIndex) || IsListed(itemIndex);	1	【回归锁·原 C33 转档】rec[260] 支已建模（第一百零六轮）：五触发谓词在位（含 muun 命中支）；拆掉任一支即红。值域偏差（%5 归一/位扩展/rand()）另账登记仍开
+R46	总账 §一百二十三	not-contains	file:QuestProtocol.cs	attrs.DBClass = notifyArg	0	【回归锁】LABEL_74 的半字节改写只喂通知实参、绝不写回 sess+182（第一百零八轮一手判决：LOBYTE(v41) 改的是局部）⇒ 写回即红；台架侧对应 r114-t12，变异 MD 实测 RED
+R47	总账 §一百二十三	contains	file:QuestProtocol.cs	frame[3] = (byte)(objIndex >> 8);	1	【回归锁】0xA3 通知帧 [3..4] = 对象索引**大端**（一手 v16=BYTE1(v4) 先 / v17=v4 后）；而 [8..11] LevelUpPoint 是**小端**整块拷 ⇒ 两族字节序不同，凭常识必错
+R48	总账 §一百二十三	contains	file:GameServerHost.cs	ViewportTables.BroadcastSeenBy((int)session.Id, copy)	1	【回归锁】sub_140422FF0 尾段 = 沿 VpPlayer2(obj+1120) 75 槽补发已接线（原版 sub_14048E280 只用第二实参定目标 ⇒ 第一实参是垃圾值，不复刻）
+R49	代码地图 §四-23	contains	src-prod	CharacterRecalc.BuildRecalcNotifyFrame(attrs)	2	【回归锁·原 C34 转档】52B-B 重算通知帧**已接线**（第一百一十三轮加点叶子 · 第一百一十四轮洗点 Applied 分支 ⇒ **两个生产调用点**）—— 原 C34「仍开锁」于接线成功当轮**按门的要求转 R 档、未删行**。任一处调用被删即红（变异 MA/ME 实测 RED）
+R50	代码地图 §四-23	contains	src-prod	new[] { recalcNotify, reply }	1	【回归锁】52B-B **先于** 52B-A —— 原版叶子 sub_1403FCC60 是在上层 sub_14041E6C0 的 `if (!sub_1403FCC60(...))` **条件里**被调用的，52B-A 在其后才发；两帧**同为 C1 34**（连长度字节都一样）⇒ 乱序客户端与台架必认错。变异 MB 实测 RED（实得 C134A011）
+
+R51	代码地图 §四-23	contains	file:GameServerHost.cs	CharacterRecalc.Recalculate(attrs, session.Inventory, go: go, itemTable: _itemTable);	2	【回归锁】生产重算点两个（加点 · 洗点）—— 第一百一十四轮补上洗点那个：此前 `CommandResetFlow` 类注释写着「调 sub_14041FAD0 重算角色属性」而代码里**没有** ⇒ 洗点后 Add/Bonus/Derived 停在旧值。删任一处即红；★ 2026-11-03 R205 更新 needle：调用点新增 `itemTable: _itemTable` 实参（两处加点/洗点同改），计数仍为 2
+R52	代码地图 §四-42	contains	file:GameServerHost.cs	_clientListener.SessionSlotReleased += objectTable.Forget;	1	【回归锁】对象包装器身份随槽回收失效
+R53	代码地图 §四-42	contains	file:GameServerHost.cs	_clientListener.SessionSlotReleased += ViewportTables.Release;	1	【回归锁】玩家视口随槽回收失效
+R54	代码地图 §四-42	contains	file:GameServerHost.cs	_clientListener.SessionSlotReleased += MapMoveEngine.ForgetIndex;	1	【回归锁】地图握手随槽回收失效
+R55	代码地图 §四-42	contains	file:GameServerHost.cs	ViewportTables.PruneSeers(entity, Resolve);	1	【回归锁·2026-10-25 统一视口轮改 needle】原锁 _monsterVisibility.Forget（随 MonsterVisibility 退役删除，未删行）；改锁 B 侧观察者修剪 —— 怪物观察者名单清理的新承载（TickViewports 收尾逐非玩家调用）
+R56	交易窗验收 §三	contains	file:GameServerHost.cs	HandleTradeBoxItemMove(session, request);	1	【回归锁·2026-10-27 交易轮】0x24 旗 1（= 交易窗 `+1192`，不是装备位）分流点必须在位，且位置在 `session.ActionSync` **之前** —— 挪进锁内即与 `WithSessionLocks` 的升序取锁成环；删掉即回退为「交易窗物品被背包执行器拒收」
+R57	交易窗验收 §二	contains	file:GameObjectStorage.cs	[1164] = (	1	【回归锁·2026-10-27 交易轮】A-N3 单源镜像：`+1164` 界面状态字（`&3` 开 / `>>2&0xF` 状态 / `>>6&0x3FF` 类型）在会话⇄属性镜像表内 —— 删掉即 Lua/属性表写与 0x22/0x24 读重新分成两套存储（同轮另锁 +562/+792/+1208/+1212/+2208，本条只点最易被漏的字）
+R58	交易窗验收 §六-7	contains	file:ClientListener.cs	ResolveWireMarker(frame, marker)	1	【回归锁·2026-10-27 交易轮】下行缺省线路标记按 `frame[0]` 推断（C3/C4 帧不再裸 C1 上线）；显式 marker 仍优先。删掉即 `C3 0D 91` / `C3 13 39` / `C3 18 4B` 三条交易帧在生产线失配（台架关密码层测不出，故立此锁）
+R59	交易窗验收 §四	contains	file:GameServerHost.cs	TradePartyProtocol.CgTradeOkButton	2	【回归锁·2026-10-27 交易轮】`0x3C` 两处（分发路由 + `DescribeTradePartyFrame` 日志面）—— 路由被删即「客户端按了没反应」回退；只改日志面即两族偏移再次各说各话
+R60	代码地图 §四-57	contains	file:GameServerHost.cs	if (TryWarehouseStore(session, request)) return;	1	【回归锁·2026-10-29 P0-6】0x24 旗 2 背→仓必须在 ActionSync 内进 `TryWarehouseStore`；删掉即回退为「仓库打开仍 24B 拒」。
+R61	代码地图 §四-57	contains	file:WarehouseProtocol.cs	public static int ComputeFee(int level, short password)	1	【回归锁·2026-10-29 P0-6】取件手续费 `sub_1404B9DF0` 唯一承载；删/改名即手续费链失据（数值由 `RunWarehouseMoveChecks` 钉：350→4900、350+PW→5600）。
+R62	代码地图 §四-57	contains	file:WarehouseProtocol.cs	public static ItemSlot[] DecodeSlots(ReadOnlySpan<byte> items, ItemTable table)	1	【回归锁·2026-10-29 P0-6】仓库装载 = 240×312B 模型入口（`sub_1404BA590` 同态）；退回「6000B 原样转发」即取放无处落账。
+R63	代码地图 §四-57	contains	file:WarehouseIntegrationSelfTest.cs	0x24 store accepts the inventory item and replies with the warehouse slot record	1	【回归锁·2026-10-29 P0-6】真 socket 存入断言在场；删掉即存/取/仓内移动 + 手续费 + 重编码存档的端到端防线消失。
+R64	代码地图 §四-58	contains	file:GameServerHost.cs	_antiHack.CheckMapMoveDistance(	1	【回归锁·2026-10-29 P1-14】走路门①必须走配置化判定（AntihackOnMoveDistanceX 双轴）；退回 MovementProtocol 硬编 15 即红。
+R65	代码地图 §四-58	contains	file:GameServerHost.cs	_config.AntihackOnMoveDistanceX, _config.AntihackOnMoveDistanceY)	1	【回归锁·2026-10-29 P1-14】走路门② X/Y 分别吃两个配置键（原生 43AC/43B0）；合并成单键或硬编即回退。
+R66	代码地图 §四-58	contains	file:AntiHackManager.cs	internal bool CheckJuper(	1	【回归锁·2026-10-29 P1-14 / 2026-10-30 续修】CheckJuper 判据 = 跳类白名单（0x13..0x18·0x104·0x106..0x109·0x10D·631/651/813/2028/2082）+ 目标对象门 + 技能记录 +272 Range（sub_1402BCD80）；换回 AntihackOnMoveDistanceX 占位即回退。
+R67	代码地图 §四-59	contains	file:GameServerHost.EventItemBag.cs	RetainUnsentRewardBatch(session, record.Index, drops);	2	【回归锁·2026-10-29 G-37/N4】classic 与 Ex 两个提交点的「入队前失败」腿都必须落发奖 outbox；少一处即该支回退为整批静默丢（只打一行 Warn）。
+R68	代码地图 §四-59	contains	file:GameServerHost.cs	SweepRewardOutbox();	1	【回归锁·2026-10-29 G-37/N4】重放腿挂在 1 s 地面拍（同 _itemSerialRequests.Expire 同拍）；摘掉即 outbox 只写不读，退化成「换个地方存着但永不补发」。
+R69	代码地图 §四-59	contains	file:GameServerHost.cs	LoadRetainedRewardBatches();	1	【回归锁·2026-10-29 G-37/N4】RunAsync 启动装载在场；删掉即盘上待发批次对本进程不可见（异主隔离逻辑也失去唯一入口）。
+R70	代码地图 §四-59	contains	file:GameServerHost.RewardOutbox.cs	private void RetainUnsentRewardBatch(ClientSession session, int bagIndex,	1	【回归锁·2026-10-29 G-37/N4】登记点唯一承载（切块 + 原子落盘 + 满额计 Lost）；改名/删除即 R67 的两处调用失据。
+R71	代码地图 §四-59	contains	file:RewardOutboxStore.cs	internal static RewardBatchVerdict Classify(RetainedRewardBatch? batch, Guid owner, int ttlMs, DateTime nowUtc)	1	【回归锁·2026-10-29 G-37/N4】四态归类（坏件 > 异主 > 过期 > 可重放）唯一承载；把异主改成可重放即跨进程二次投递风险回归（自检 17 条钉死优先级）。
+R72	代码地图 §四-59	contains	file:SelfTestNumericConsumers.cs	checks += RunRewardOutboxChecks();	1	【回归锁·2026-10-29 G-37/N4】outbox 磁盘面 17 条定点断言挂在 --numeric-consumer-test（111→128）；摘掉即切块/编解码/归类/隔离全无数。
+R73	代码地图 §四-60	contains	file:GameServerHost.Warehouse.cs	frame[2] == WarehouseProtocol.ClientMoneyMove	1	【回归锁·2026-10-29 G-38①】CG 0x81 必须进仓库分流链（wire 0xC4 → 内码 0x81，原生 sub_1404162C0:case 129）；摘掉即「玩家点金币存入/取出毫无反应」复发。
+R74	代码地图 §四-60	contains	file:GameServerHost.Warehouse.cs	private void HandleWarehouseMoneyMove(ClientSession session, ReadOnlySpan<byte> frame)	1	【回归锁·2026-10-29 G-38①】sub_1404B9E60 的唯一承载（存不查锁 / 取要锁≠1 / 手续费先扣背包钱再扣仓钱 / 都不够整笔回滚 / 方向≥2 零回帧）。
+R75	代码地图 §四-60	contains	file:WarehouseProtocol.cs	frame[3] = (byte)(success ? 0x01 : 0x00);	1	【回归锁·2026-10-29 G-38①】回帧常量 = 原生 0x01B70CC1 / 0x00B70CC1，且**失败载荷清零**（v33=0）；改成回显旧值即与客户端「钱没变」自绘口径分家。
+R76	代码地图 §四-60	contains	file:WarehouseIntegrationSelfTest.cs	取出现金回帧	1	【回归锁·2026-10-29 G-38①】真 socket 用例钉住「取出 1,000 后背包 1,100 < 手续费 5,600 ⇒ 改扣仓钱、只发一次 22B 同步、仓钱 1,345,723」—— 这条支没有任何单元替身。
+R77	代码地图 §四-61	contains	file:GameServerHost.MonsterCombat.cs	DispatchLuaHook(LuaHook.CheckUserTarget, attack.Index, session.Id)	1	【回归锁·2026-10-29 第六刀】OnCheckUserTarget 必须在**落伤害之前**派发（原生 sub_1402BD460:826 同位）；挪到 Roll 之后就变成「打了再撤销」，与原版 return 0 不同形。
+R78	代码地图 §四-61	not-contains	file:GameServerHost.MonsterCombat.cs	TryVetoKill	0	2026-11-05 原生复核：CheckUserKiller属于PK/敌对记账，不能当死亡否决；锁内落血与死亡状态，锁外OnUserDie。
+R79	代码地图 §四-61	contains	file:GameServerHost.MonsterCombat.cs	internal bool KillPlayer(GameObject victim, ClientSession session, int killerIndex)	1	【回归锁·2026-10-29 第六刀】KillPlayer 返回 bool（否决 ⇒ 调用方不发死亡帧）；退回 void 即否决信号在两条调用链上丢失。
+R80	代码地图 §四-61	contains	file:SelfTestNumericConsumers.cs	checks += RunLuaUserGateChecks(host);	1	【回归锁·2026-10-29 第六刀】零派发钩子 6 条定点断言挂在 --numeric-consumer-test（128→134）；摘掉即「有派发 / 默认放行 / 否决不落五连写」三条无据。
+R81	代码地图 §四-58	contains	file:GameServerHost.cs	_antiHack.CheckJuper(	1	【回归锁·2026-10-30 G-33/39】0x10 跳跃支必须真调 CheckJuper（obj+5040 != 0 的反向）；只解析帧不判即回退成「任意坐标跳跃」。
+R82	代码地图 §四-58	contains	file:GameServerHost.cs	caster.TrySet("TemporalSkillIndex", skillIndex);	1	【回归锁·2026-10-30 G-33/39】0x19 施法成功必须落 +5040；摘掉后 0x10 永远走普通走路支，跳跃门失效。
+R83	代码地图 §四-58	contains	file:MovementProtocol.cs	public static bool TryParseJumpPositionFrame(	1	【回归锁·2026-10-30 G-33/39】0x10 帧 [4]<<8|[6] 技能号与 [8..9] 目标槽的唯一解析点；删/改名即跳类校验失去输入。
+R84	代码地图 §四-58	contains	file:GameServerConfig.cs	AntihackOnTeleportDistanceX = ini.GetInt32(section, "AntihackOnTeleportDistanceX", 200),	1	【回归锁·2026-10-30 P1-14】0x10 距离门吃 AntihackOnTeleportDistanceX/Y（dword_1444D43BC/43C0），不是 0xD7 的 OnMoveDistance。；★ 2026-11-03 R205 更新 needle：缺省已对齐原生 200（旧 needle 写 15 是错值）
+R85	代码地图 §四-57	contains	file:WarehouseMoveExecutor.cs	LuckyItemTable.IsLuckyItem(movedIndex)	1	【回归锁·2026-10-30 G-22】sub_140395740:66..78 的 LuckyItem 树 i_34 禁存门；删掉即回到「Lucky 奖励装备可存仓」。
+R86	代码地图 §四-57	contains	file:GameServerHost.cs	LuckyItemTable.Load(	1	【回归锁·2026-10-30 G-22】启动装载 LuckySystem.xml 的唯一入口；摘掉即表恒空、R85 门静默失效。
+R87	代码地图 §四-57	contains	file:WarehouseIntegrationSelfTest.cs	0x24 store rejects a LuckyItem and echoes the source slot/appearance	1	【回归锁·2026-10-30 G-22】真 socket 拒绝 + 源槽不变断言；只留单元替身不足以证明生产路径。
+R88	代码地图 §四-40	contains	file:IntegrationSelfTest.LockOrder.cs	LuaCalcHostApi.InjectItemDrop	1	【回归锁·2026-10-30 R-A02 注入腿余支结案】锁序台架的注入腿必须真走生产的 CGItemDropRecv 入口（带真物品落地），退回同序模型即红。
+R89	手册 三之补四	contains	file:GameServerHost.cs	ExperienceRateTable.Load(	1	【回归锁·2026-10-30 第五轮】经验倍率表启动装载的唯一入口；摘掉 ⇒ 表恒空 ⇒ 现网倍率取缺省 100（与未接线同形，故必须有此锁证明装载腿存在）
+R90	手册 三之补四	contains	file:GameServerHost.RewardPlan.cs	ExpRatePercent)	5	【回归锁·2026-10-30 第五轮】四条经验支（F95B0/F9D60/FA570/FB380）末段各一次乘率 + RewardRecipient 字段声明 = 5 处；少一处即某条支漏乘
+R91	手册 三之补四	contains	file:ExperienceRateTable.cs	public static int ForMasterLevel(	1	【回归锁·2026-10-30 第五轮】大师口径取率口（sub_14035D130：列2/3 比 obj+1924）必须在；与普通口径混用会读错列
+R92	手册 三之补四	contains	file:IntegrationSelfTest.MonsterRewardGaps.cs	CExperienceTable 生产腿	1	【回归锁·2026-10-30 第五轮】生产腿必须真跑：50%⇒31660 / 100%⇒63320 恒等 / 大师旗换口径三条断言在档
+R93	手册 三之补四	contains	file:IntegrationSelfTest.PartyExperience.cs	TryReadDevsRequestWithinAsync(0x30	1	【回归锁·2026-10-30 第五轮·夹具订正】断线存档必须按 DS head 0x30 定向取 —— 击杀链的 0x0C 任务计数查询会串进裸读（帧长远短于 9092）
+R94	手册 五之补	contains	file:ItemMoveExecutor.cs	RequireReductionStrengthOffset	3	【回归锁·2026-10-30 第六轮】记录 +250 减免必须参与需求计算（常量声明 + reqStr 扣减 + 拒绝理由两处）；退回「恒按 0」即红
+R95	手册 五之补	contains	file:ItemMoveExecutor.cs	str < reqStr && ene < entry.RequireEnergy) || dex < reqDex	1	【回归锁·2026-10-30 第六轮】替代需求支的 AND 对 = Str∧Energy（一手 sub_140390730:53 的两个加数）；写回旧配 Str∧Dex 即红
+R96	手册 五之补	contains	file:SelfTestNumericConsumers.cs	checks += RunEquipRequirementChecks();	1	【回归锁·2026-10-30 第六轮】穿戴门需求块 9 条定点断言必须挂在 --numeric-consumer-test 上
+R97	手册 三之补五	contains	file:ObjectSkillList.cs	SlotCount = 82	1	【回归锁·2026-10-30 第八轮】第八轮：obj+1000 权威侧的数组长度必须是 82（sub_1404644B0 的 ++v15 >= 82 与装载尾 k != 82 双向对齐）
+R98	手册 三之补五	contains	file:ObjectSkillList.cs	MagicListOffset = 6091	1	【回归锁·2026-10-30 第八轮】第八轮：DS 选角图 MagicList 基址（一手 n916916417 + 6091 + 3k）
+R99	手册 三之补五	contains	file:GameServerHost.cs	session.Skills = ObjectSkillList.FromDataServerMagicList(	1	【回归锁·2026-10-30 第八轮】第八轮：选角装载腿必须有生产者（旧注「本仓该数组无写者」的落点）
+R100	手册 三之补五	contains	file:GameServerHost.cs	SkillAttackProtocol.DurationSkillUnknown++	1	【回归锁·2026-10-30 第八轮】第八轮：0x1E 查不到记录项走原生裸 return 同支，不记成 stalled
+R101	手册 三之补五	contains	file:GameServerHost.cs	rageSkills.TryGetLevel(skillIndex, out _)	1	【回归锁·2026-10-30 第八轮】第八轮：0x4A 的 L27 也走同一张表
+R102	手册 三之补五	contains	file:SelfTestNumericConsumers.cs	checks += RunSkillListChecks();	1	【回归锁·2026-10-30 第八轮】第八轮：skill-list 组 22 条断言挂在数值消费台架上
+R103	手册 三之补五	contains	file:ObjectSkillList.cs	RecordRequireEnergy = CombatPipeline.RecordRequireEnergy	1	【回归锁·2026-10-30 第八轮】第八轮：+296 与 +344 两列不得留第二份真相
+R104	手册 三之补五	contains	file:ObjectSkillList.cs	classColumn == 0 || attrs.ChangeUp + 1 < classColumn	1	【回归锁·2026-10-30 第八轮】第八轮：职业列读 0 是拒（与前三道「读 0 恒过」相反）
+R105	手册 三之补五	contains	file:SelfTestNumericConsumers.cs	SkillTableXmlLoader.LoadSkillRecordFields(skillXml, null	1	【回归锁·2026-10-30 第八轮】skill-list 组必须有**部署件 Skill.xml** 的生产腿（+292/+296/+300 与 16 职业列实测可读），否则「需求门已数据驱动」只是夹具自证

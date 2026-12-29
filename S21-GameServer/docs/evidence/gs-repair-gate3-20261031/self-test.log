@@ -1,0 +1,384 @@
+02:56:08.048 [INFO] [Lua/CommandManager] session=25001 tag=21 word='/setmoney' args='HERO 500' ⇒ Lua 返回 1（拦截）⇒ 不执行原命令
+02:56:09.994 [INFO] [Lua] script root = C:\Users\apple\AppData\Local\Temp\gs-lua-loading-17617e2fb7fd4119bbe3504327511ff2\Data\CustomScripts
+02:56:09.995 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:10.018 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:10.065 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> Events/Start.lua
+02:56:10.232 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:10.232 [INFO] [Lua/murequire] loading [4] RootValue -> RootValue.lua
+02:56:10.233 [INFO] [Lua] load complete: 3 script(s), 4 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:10.234 [INFO] [Lua/murequire] loading [4] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-17617e2fb7fd4119bbe3504327511ff2\Data\Episodes\Quest_Main.lua -> ../Episodes/Quest_Main.lua
+02:56:10.235 [INFO] [Lua/murequire] loading [5] Quest_Ep1.lua -> ../Episodes/Quest_Ep1.lua
+02:56:10.237 [INFO] [Lua/murequire] loading [5] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-17617e2fb7fd4119bbe3504327511ff2\Data\Formula\Skill.lua -> ../Formula/Skill.lua
+02:56:10.238 [INFO] [Lua/murequire] loading [5] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-17617e2fb7fd4119bbe3504327511ff2\Data\Formula\Character.lua -> ../Formula/Character.lua
+02:56:10.244 [WARN] [Lua/murequire] ⚠ murequire('../CustomScripts-outside/Escape.lua') escapes script root: C:\Users\apple\AppData\Local\Temp\gs-lua-loading-17617e2fb7fd4119bbe3504327511ff2\Data\CustomScripts-outside\Escape.lua
+LUA LOADING GAP SELF-TEST PASSED: 20 assertions
+02:56:10.897 [INFO] [Lua/murequire] loading [1] LuaCalc.Skill.SkillDamageCalc -> LuaCalc/Skill/SkillDamageCalc.lua
+02:56:10.931 [INFO] [Lua/murequire] loading [2] Define.lua -> Define.lua
+02:56:11.318 [WARN] [Lua/object] ⚠ read of UNMODELLED property 'RFDamageMultiplierRate' on obj#1 ⇒ Lua nil
+SKILL LUA GAP: RFDamageMultiplierRate computed property currently resolves nil; see RF handler probe below
+02:56:12.107 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.107 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.107 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.108 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.108 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.108 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.108 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.108 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+02:56:12.109 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+SKILL LUA GAP: RF computed multiplier failures: 260: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 261: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 270: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 262: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 263: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 264: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 265: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 269: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 282: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+SKILL LUA GAP SELF-TEST PASSED: 20 assertions
+02:56:12.493 [INFO] [Lua/murequire] loading [0] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+02:56:12.496 [INFO] [Lua/murequire] loading [1] Quest_Define.lua -> Quest/Quest_Define.lua
+02:56:12.508 [INFO] [Lua/murequire] loading [2] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+02:56:12.513 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.513 [INFO] [Lua/murequire] loading [4] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+02:56:12.516 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.516 [INFO] [Lua/murequire] loading [6] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+02:56:12.520 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.520 [INFO] [Lua/murequire] loading [8] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+02:56:12.532 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.532 [INFO] [Lua/murequire] loading [10] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+02:56:12.536 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.536 [INFO] [Lua/murequire] loading [12] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+02:56:12.542 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.542 [INFO] [Lua/murequire] loading [14] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+02:56:12.577 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.578 [INFO] [Lua/murequire] loading [16] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+02:56:12.586 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.586 [INFO] [Lua/murequire] loading [18] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+02:56:12.606 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.606 [INFO] [Lua/murequire] loading [20] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+02:56:12.613 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.613 [INFO] [Lua/murequire] loading [22] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+02:56:12.620 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.620 [INFO] [Lua/murequire] loading [24] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+02:56:12.642 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.642 [INFO] [Lua/murequire] loading [26] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+02:56:12.650 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.650 [INFO] [Lua/murequire] loading [28] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+02:56:12.668 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.668 [INFO] [Lua/murequire] loading [30] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+02:56:12.676 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.676 [INFO] [Lua/murequire] loading [32] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+02:56:12.730 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.730 [INFO] [Lua/murequire] loading [34] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+02:56:12.751 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.751 [INFO] [Lua/murequire] loading [36] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+02:56:12.767 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.767 [INFO] [Lua/murequire] loading [38] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+02:56:12.774 [INFO] [Lua/murequire] loading [39] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+02:56:12.815 [INFO] [Lua/murequire] loading [40] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+02:56:12.836 [INFO] [Lua/murequire] loading [41] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+02:56:12.868 [INFO] [Lua/murequire] loading [41] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+02:56:12.911 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:12.911 [INFO] [Lua/murequire] loading [43] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+02:56:12.931 [INFO] [Lua/murequire] loading [44] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+02:56:12.959 [INFO] [Lua/murequire] loading [45] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+02:56:12.977 [INFO] [Lua/murequire] loading [46] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+02:56:13.035 [INFO] [Lua/murequire] loading [47] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+02:56:13.058 [INFO] [Lua/murequire] loading [48] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+02:56:13.081 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+02:56:13.119 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+02:56:13.150 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+02:56:13.172 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+02:56:13.223 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+02:56:13.259 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+02:56:13.280 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+02:56:13.320 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+02:56:13.356 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+02:56:13.376 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+02:56:13.434 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+02:56:13.474 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+QUEST LUA SELF-TEST PASSED: 13 assertions
+02:56:13.585 [INFO] [Lua/0xFE] session 23001: headField=0x1234 payload=2B accumulated=2B ⇒ Lua verdict=0
+02:56:13.786 [INFO] [Client:23001] tx 8B hex=C20008FE1234A55A…
+02:56:13.809 [INFO] [Client:23001] tx 30B hex=C11E0D01000000000000000000736F636B6574206E6F7469…
+02:56:13.871 [INFO] [ClientListener] session 23001 slot released (total 0)
+02:56:16.549 [INFO] [KillPlayer] user 23102 ← killer 23101: 被 Lua OnCheckUserKiller 否决 ⇒ 死亡链整条不执行（原版裸 return 同形）
+NUMERIC CONSUMERS SELF-TEST PASSED (220 assertions)
+02:56:16.719 [INFO] [SocketItemType] loaded 231 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Socket - Settings\SocketItemType.xml
+02:56:16.761 [INFO] [SocketItemOption] loaded option=30 bonus=40 special=2 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Socket - Settings\SocketItemOption.xml
+02:56:16.762 [INFO] [380ItemOption] loaded 8 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\380 Items - Setting\380ItemOption.txt
+02:56:16.763 [INFO] [ItemOptionWing] loaded 113 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemOptionWing.txt
+02:56:16.764 [INFO] [ItemStack] loaded 32 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemStack.xml
+02:56:16.765 [INFO] [PeriodExtendableItem] loaded 61 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\PeriodExtendableItem.txt
+02:56:16.766 [INFO] [RingDurabilityDecrease] loaded 0 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\RingDurabilityDecrease.xml
+02:56:16.884 [WARN] [SocketItemType] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b1.xml'.
+02:56:16.884 [WARN] [ItemStack] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b1.xml'.
+02:56:16.913 [INFO] [SocketItemType] loaded 231 records from ..\Data\Item\\Socket - Settings\\SocketItemType.xml
+02:56:16.915 [INFO] [SocketItemOption] loaded option=30 bonus=40 special=2 from ..\Data\Item\\Socket - Settings\\SocketItemOption.xml
+02:56:16.915 [INFO] [380ItemOption] loaded 8 records from ..\Data\Item\\380 Items - Setting\\380ItemOption.txt
+02:56:16.916 [INFO] [ItemOptionWing] loaded 113 records from ..\Data\Item\\ItemOptionWing.txt
+02:56:16.916 [INFO] [ItemStack] loaded 32 records from ..\Data\Item\\ItemStack.xml
+02:56:16.916 [INFO] [PeriodExtendableItem] loaded 61 records from ..\Data\Item\\PeriodExtendableItem.txt
+02:56:16.917 [INFO] [RingDurabilityDecrease] loaded 0 records from ..\Data\Item\\RingDurabilityDecrease.xml
+02:56:16.917 [INFO] [RingDurabilityDecrease] 0 条（部署件空表，原生 fact）；试过：..\Data\Item\\RingDurabilityDecrease.xml | E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\\RingDurabilityDecrease.xml
+02:56:16.917 [INFO] [LoaderB1] socketType=231 socketOption=30/40/2 380Option=8 wingOption=113 stack=32 periodExtendable=61 ringDecrease=0
+02:56:17.036 [INFO] [MuunOption] loaded 66 groups / 78 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Muun - Settings\MuunOption.xml
+02:56:17.044 [INFO] [MuunAddOption] loaded 8 types / 10 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Muun - Settings\MuunAddOption.xml
+02:56:17.045 [INFO] [MuunExchange] loaded stone=2 rank=8 selection=6 bag=7 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Muun - Settings\MuunExchange.txt
+02:56:17.047 [INFO] [MonsterSoulConverter] loaded purchases=3 entries=5 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\MonsterSoulConverter\MonsterSoulConversion.txt
+02:56:17.048 [INFO] [MonsterSoulConverterMission] loaded 5 sections / 27 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\MonsterSoulConverter\MonsterSoulConversionMissionInfo.txt (converter entries=5)
+02:56:17.129 [INFO] [WingExchange] enabled=True headers=1 items=15 options=132 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\WingExchange.xml
+02:56:17.133 [INFO] [GoblinCombination] Enabled=True (native loads only the root switch) from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\GoblinCombination - Settings\GoblinCombination.xml
+02:56:17.133 [WARN] [MuunOption] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b2.xml'.
+02:56:17.133 [WARN] [WingExchange] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b2.xml'.
+02:56:17.135 [INFO] [MuunOption] loaded 66 groups / 78 rows from ..\Data\Item\\Muun - Settings\\MuunOption.xml
+02:56:17.135 [INFO] [MuunAddOption] loaded 8 types / 10 rows from ..\Data\Item\\Muun - Settings\\MuunAddOption.xml
+02:56:17.136 [INFO] [MuunExchange] loaded stone=2 rank=8 selection=6 bag=7 from ..\Data\Item\\Muun - Settings\\MuunExchange.txt
+02:56:17.136 [INFO] [MonsterSoulConverter] loaded purchases=3 entries=5 from ..\Data\Item\\MonsterSoulConverter\\MonsterSoulConversion.txt
+02:56:17.136 [INFO] [MonsterSoulConverterMission] loaded 5 sections / 27 rows from ..\Data\Item\\MonsterSoulConverter\\MonsterSoulConversionMissionInfo.txt (converter entries=5)
+02:56:17.138 [INFO] [WingExchange] enabled=True headers=1 items=15 options=132 from ..\Data\Item\\WingExchange.xml
+02:56:17.141 [INFO] [GoblinCombination] Enabled=True (native loads only the root switch) from ..\Data\Item\\GoblinCombination - Settings\\GoblinCombination.xml
+02:56:17.141 [INFO] [LoaderB2] muunOption=78/66group muunAdd=10/8type muunExchange=8/6/7 soulConverter=5(purchases=3) soulMission=5sec/27row wingExchange=1/15/132 goblinEnabled=True
+02:56:17.228 [INFO] [JewelOfHarmonyType] loaded 85 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\JewelOfHarmony - Settings\JewelOfHarmonyType.txt
+02:56:17.283 [INFO] [HarmonyRefinement] loaded 44 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\JewelOfHarmony - Settings\HarmonyRefinementOption.xml
+02:56:17.285 [INFO] [PentagramOption] loaded pentagram=26 errtel=31 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Pentagram - Settings\PentagramOption.xml
+02:56:17.288 [INFO] [PentagramJewelOption] loaded 82 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Pentagram - Settings\PentagramJewelOption.xml
+02:56:17.289 [INFO] [PentagramJewelMixRate] loaded 11 rows from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Pentagram - Settings\PentagramJewelMixRate.txt
+02:56:17.414 [INFO] [ElementalItemRefinemenMixRate] ranks=5 levels=10 specials=8 errtelRates=4 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ElementalItemRefinemen - Settings\ElementalItemRefinemenMixRate.xml
+02:56:17.416 [INFO] [ErrtelMastery] loaded rates=4 options=2 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Pentagram - Settings\ErrtelMastery.xml
+02:56:17.417 [WARN] [JewelOfHarmonyType] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b3.txt'.
+02:56:17.417 [WARN] [HarmonyRefinement] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b3.xml'.
+02:56:17.417 [INFO] [JewelOfHarmonyType] loaded 85 rows from ..\Data\Item\\JewelOfHarmony - Settings\\JewelOfHarmonyType.txt
+02:56:17.418 [INFO] [HarmonyRefinement] loaded 44 rows from ..\Data\Item\\JewelOfHarmony - Settings\\HarmonyRefinementOption.xml
+02:56:17.419 [INFO] [PentagramOption] loaded pentagram=26 errtel=31 from ..\Data\Item\\Pentagram - Settings\\PentagramOption.xml
+02:56:17.421 [INFO] [PentagramJewelOption] loaded 82 records from ..\Data\Item\\Pentagram - Settings\\PentagramJewelOption.xml
+02:56:17.421 [INFO] [PentagramJewelMixRate] loaded 11 rows from ..\Data\Item\\Pentagram - Settings\\PentagramJewelMixRate.txt
+02:56:17.421 [INFO] [ElementalItemRefinemenMixRate] ranks=5 levels=10 specials=8 errtelRates=4 from ..\Data\Item\\ElementalItemRefinemen - Settings\\ElementalItemRefinemenMixRate.xml
+02:56:17.422 [INFO] [ErrtelMastery] loaded rates=4 options=2 from ..\Data\Item\\Pentagram - Settings\\ErrtelMastery.xml
+02:56:17.422 [INFO] [LoaderB3] harmonyType=85 harmonyRefinement=44 pentagram=26/31 jewelOption=82 jewelMixRate=11 elementalMix=5/10/8/4 errtel=4/2
+02:56:17.434 [INFO] [ElementalUpdrade] levels=16 pentagramMix=10 errtelMix=4 errtelInfo=6 errtelLevelUp=10 elementalLevelUp=10 elementalInfo=4 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ElementalItemRefinemen - Settings\ElementalUpgrade.xml
+02:56:17.441 [WARN] [ElementalUpdrade] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b3b.xml'.
+02:56:17.442 [INFO] [ElementalUpdrade] levels=16 pentagramMix=10 errtelMix=4 errtelInfo=6 errtelLevelUp=10 elementalLevelUp=10 elementalInfo=4 from ..\Data\Item\\ElementalItemRefinemen - Settings\\ElementalUpgrade.xml
+02:56:17.443 [INFO] [LoaderB3b] levels=16 pentagramMix=10 errtelMix=4 errtelInfo=6 errtelLevelUp=10 elementalLevelUp=10 elementalInfo=4
+02:56:17.446 [INFO] [ItemDecomposition] loaded rows=5 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemDecomposition - Settings\ItemDecomposition.xml
+02:56:17.447 [WARN] [ItemDecomposition] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b4.xml'.
+02:56:17.473 [INFO] [MasteryItemOption] loaded options=9 bonus=6 drops=15 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Mastery - Settings\MasteryOption.xml
+02:56:17.474 [WARN] [MasteryItemOption] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b4.xml'.
+02:56:17.483 [INFO] [MasteryItemOptionRate] loaded items=30 options=723 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Mastery - Settings\MasteryOptionRate.xml
+02:56:17.512 [INFO] [MasteryChangeItemOption] loaded armor=16 shield=48 weapon=48 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Mastery - Settings\MasteryChangeOption.xml
+02:56:18.232 [INFO] [MasteryItemMix] loaded materials=1759 mixes=2363 randomResults=6 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Mastery - Settings\MasteryItemMix.xml
+02:56:18.266 [INFO] [SocketSystemCombinationMix] loaded levels=20 extendedLevel20=1 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\SocketSystemCombination - Settings\SocketSystemCombinationMix.xml
+02:56:18.282 [INFO] [SocketSystemCombinationUpgrade] loaded materials=118 requirementKeys=117 requirementRecords=468 results=118 fails=118 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\SocketSystemCombination - Settings\SocketSystemCombinationMixUpgrade.xml
+02:56:18.284 [INFO] [ItemEquipment] loaded rows=5 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemEquipment.xml
+02:56:18.332 [INFO] [ItemDecomposition] loaded rows=5 from ..\Data\Item\\ItemDecomposition - Settings\\ItemDecomposition.xml
+02:56:18.332 [INFO] [MasteryItemOption] loaded options=9 bonus=6 drops=15 from ..\Data\Item\\Mastery - Settings\\MasteryOption.xml
+02:56:18.340 [INFO] [MasteryItemOptionRate] loaded items=30 options=723 from ..\Data\Item\\Mastery - Settings\\MasteryOptionRate.xml
+02:56:18.342 [INFO] [MasteryChangeItemOption] loaded armor=16 shield=48 weapon=48 from ..\Data\Item\\Mastery - Settings\\MasteryChangeOption.xml
+02:56:18.648 [INFO] [MasteryItemMix] loaded materials=1759 mixes=2363 randomResults=6 from ..\Data\Item\\Mastery - Settings\\MasteryItemMix.xml
+02:56:18.649 [INFO] [SocketSystemCombinationMix] loaded levels=20 extendedLevel20=1 from ..\Data\Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMix.xml
+02:56:18.652 [INFO] [SocketSystemCombinationUpgrade] loaded materials=118 requirementKeys=117 requirementRecords=468 results=118 fails=118 from ..\Data\Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMixUpgrade.xml
+02:56:18.652 [INFO] [ItemEquipment] loaded rows=5 from ..\Data\Item\\ItemEquipment.xml
+02:56:18.652 [INFO] [LoaderB4] decomposition=5 masteryOption=9/6/15 masteryRate=30/723 changeOption=16/48/48 masteryMix=1759/2363/6 socketMixLevels=20 socketUpgrade=118/117/118/118 equipment=5
+02:56:18.744 [INFO] [WingAttribute] loaded mixes=15 options=7 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\WingAttribute.txt
+02:56:18.751 [WARN] [WingAttribute] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b5.txt'.
+02:56:18.752 [INFO] [EarringSystem] loaded options=16 bonus=8 extra=69 probabilities=15 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\EarringItemOption.txt
+02:56:18.766 [INFO] [GuardianMix] loaded main=2/1/55/2 levels=15 extra=7/6/1 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Guardian - Settings\GuardianMix.txt
+02:56:18.768 [INFO] [GuardianOption] loaded known=5/5 indexRows=35 typeRows=35 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Guardian - Settings\GuardianOption.txt
+02:56:18.819 [INFO] [ArtifactSystem] loaded groups=1 items=7 options=31 rates=7 optionList=34 levelUps=15 gradeUps=8 enabled=True from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ArtifactSystem - Settings\ArtifactSystem.xml
+02:56:18.820 [INFO] [CollectItemCount] loaded rows=10 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\CollectItemCount.xml
+02:56:18.840 [INFO] [WingCore] loaded mixOptions=6 levelGroups=2 coreGroups=1/9 optionGroups=1 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\WingCore.xml
+02:56:18.864 [INFO] [LegendaryItem] loaded sets=37 weaponOptions=24 armor=3 weapon=3 create=4/4 rates=16/120/48/48/48 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\LegendaryItem.xml
+02:56:18.866 [INFO] [WingAttribute] loaded mixes=15 options=7 from ..\Data\Item\\WingAttribute.txt
+02:56:18.867 [INFO] [EarringSystem] loaded options=16 bonus=8 extra=69 probabilities=15 from ..\Data\Item\\EarringItemOption.txt
+02:56:18.868 [INFO] [GuardianMix] loaded main=2/1/55/2 levels=15 extra=7/6/1 from ..\Data\Item\\Guardian - Settings\\GuardianMix.txt
+02:56:18.868 [INFO] [GuardianOption] loaded known=5/5 indexRows=35 typeRows=35 from ..\Data\Item\\Guardian - Settings\\GuardianOption.txt
+02:56:18.870 [INFO] [ArtifactSystem] loaded groups=1 items=7 options=31 rates=7 optionList=34 levelUps=15 gradeUps=8 enabled=True from ..\Data\Item\\ArtifactSystem - Settings\\ArtifactSystem.xml
+02:56:18.870 [INFO] [CollectItemCount] loaded rows=10 from ..\Data\Item\\CollectItemCount.xml
+02:56:18.870 [INFO] [WingCore] loaded mixOptions=6 levelGroups=2 coreGroups=1/9 optionGroups=1 from ..\Data\Item\\WingCore.xml
+02:56:18.872 [INFO] [LegendaryItem] loaded sets=37 weaponOptions=24 armor=3 weapon=3 create=4/4 rates=16/120/48/48/48 from ..\Data\Item\\LegendaryItem.xml
+02:56:18.872 [INFO] [LoaderB5] wingAttribute=15/7 earring=16/8/69/15 guardianMix=2/15/2 guardianOption=5/35/35 artifact=1/7/31/15/8 collect=10 wingCore=6/9/1 legendary=37/24/16
+02:56:19.522 [INFO] [ItemOption] loaded types=22 items=2722 options=16305 keys=2718 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemOption - Settings\ItemOption.xml
+02:56:19.528 [WARN] [ItemOption] unavailable: Could not find file 'C:\Users\apple\AppData\Local\Temp\absent-b6.xml'.
+02:56:19.584 [INFO] [SetItemOption] loaded rows=1000 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\SetItem - Settings\SetItemOption.xml
+02:56:19.637 [INFO] [ItemOption] loaded types=22 items=2722 options=16305 keys=2718 from ..\Data\Item\\ItemOption - Settings\\ItemOption.xml
+02:56:19.682 [INFO] [SetItemOption] loaded rows=1000 from ..\Data\Item\\SetItem - Settings\\SetItemOption.xml
+02:56:19.682 [INFO] [LoaderB6] itemOption=22/2722/16305/2718 setItemOption=1000
+02:56:19.708 [INFO] [380ItemOption] loaded 8 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\380 Items - Setting\380ItemOption.txt
+02:56:19.709 [INFO] [380ItemType] loaded 40 records
+02:56:19.938 [INFO] [SocketItemType] loaded 231 records from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Socket - Settings\SocketItemType.xml
+02:56:19.939 [INFO] [SocketItemOption] loaded option=30 bonus=40 special=2 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\Socket - Settings\SocketItemOption.xml
+02:56:20.014 [INFO] [ItemOption] loaded types=22 items=2722 options=16305 keys=2718 from E:\MU单机\S21\奇迹 S21-1-2\MUPAK MUDEVS 21.1.2 英文原版一键端 20260813 非正式版\MUPAK\MUS2026\SERVER\Data\Item\ItemOption - Settings\ItemOption.xml
+02:56:20.072 [INFO] [ClientListener] session 23000 slot released (total 0)
+02:56:20.919 [WARN] [Lua/object] ⚠ read of UNMODELLED property 'GameItem.m_SocketOption' on obj#1 ⇒ Lua nil
+02:56:21.973 [INFO] [Client:23001] tx 18B hex=C1127E050400640000000000000000000000…
+02:56:21.975 [INFO] [Client:23001] tx 18B hex=C1127E050400000000000000000000000000…
+02:56:21.975 [INFO] [Client:23001] tx 18B hex=C1127E050400640000000000000000000000…
+02:56:21.975 [INFO] [Client:23001] tx 18B hex=C1127E050400000000000000000000000000…
+02:56:21.975 [INFO] [ClientListener] session 23001 slot released (total 0)
+02:56:22.970 [WARN] [LuaBridge] attach ignored: unknown event 'NoSuchEvent'
+02:56:22.972 [INFO] [Lua/0xFE] session 7: headField=0x0011 payload=5B accumulated=5B ⇒ Lua verdict=0
+02:56:22.972 [INFO] [Lua/0xFE] session 7: headField=0x0011 payload=3B accumulated=8B ⇒ Lua verdict=0
+02:56:22.972 [INFO] [Lua/0xFE] session 9: headField=0x0011 payload=5B accumulated=5B ⇒ Lua verdict=1
+02:56:22.972 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=null ⇒ verdict=0
+02:56:22.973 [INFO] [Lua/ItemDrop] index=5 帧[4]=10 帧[3]=67 itemObj=null ⇒ verdict=0
+02:56:22.973 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=obj ⇒ verdict=0
+02:56:22.973 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=obj ⇒ verdict=1
+02:56:22.973 [INFO] [Lua/ItemDrop] index=9 帧[4]=10 帧[3]=67 itemObj=null ⇒ verdict=0
+02:56:22.973 [INFO] [Lua/ItemDrop] index=1 帧[4]=2 帧[3]=3 itemObj=null ⇒ verdict=0
+02:56:22.976 [INFO] [lua-interp] 原版脚本根 = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts（代别：S21.1-2 主线包）
+02:56:22.978 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:22.978 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:22.978 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:22.983 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:22.986 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:22.989 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:22.998 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:22.998 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:22.998 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:23.002 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:23.021 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:23.021 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:23.021 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:23.028 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:23.030 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:23.032 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:23.033 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:23.034 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:23.034 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:23.037 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:23.038 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:23.038 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:23.038 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:23.047 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:23.049 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:23.052 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:23.053 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:23.054 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:23.054 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:23.060 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:23.082 [INFO] [ClientListener] session 1 slot released (total 0)
+  ✓ GameObject model: 693 typed bindings (310 i32 / 96 u32 / 76 u8 / 71 bool / 51 f32 / 29 u16 / 29 i16 / 18 char / 12 i64 / 1 subobject); ★ width corrections LOCKED (Life+Mana=f32, Experience+Money=i64, Level+Map+Class=u16, CloseCount+CloseType=1B char@30/31)
+02:56:26.273 [WARN] [Lua/TimerThread] ⏱ Script execution timed out (Infinite loop detected) (3016 ms > 3000 ms) — 已中止 ⇒ 放行
+02:56:26.303 [INFO] [luacalc] 原版脚本根 = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts（代别：S21.1-2 主线包）
+02:56:26.305 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:26.305 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:26.305 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:26.322 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:26.323 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:26.329 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:26.330 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:26.331 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:26.331 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:26.333 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:26.333 [INFO] [Lua/murequire] loading [6] LuaCalc.Character.CharacterCalc -> LuaCalc/Character/CharacterCalc.lua
+02:56:26.334 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:26.334 [INFO] [Lua/murequire] loading [8] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+02:56:26.338 [INFO] [Lua/murequire] loading [9] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+02:56:26.344 [INFO] [Lua/murequire] loading [10] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+02:56:26.347 [INFO] [Lua/murequire] loading [11] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+02:56:26.350 [INFO] [Lua/murequire] loading [12] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+02:56:26.361 [INFO] [Lua/murequire] loading [13] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+02:56:26.364 [INFO] [Lua/murequire] loading [14] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+02:56:26.369 [INFO] [Lua/murequire] loading [15] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+02:56:26.379 [INFO] [Lua/murequire] loading [16] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+02:56:26.382 [INFO] [Lua/murequire] loading [17] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+02:56:26.401 [INFO] [Lua/murequire] loading [18] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+02:56:26.421 [INFO] [Lua/murequire] loading [19] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+02:56:26.424 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:26.424 [INFO] [Lua/murequire] loading [21] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+02:56:26.435 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:26.447 [WARN] [Lua] CallGlobal('CalcDamagePenalty') failed: ScriptRuntimeException: attempt to perform arithmetic on a nil value
+02:56:26.481 [WARN] [Lua] CallGlobal('gObjCalcDistance') failed: ScriptRuntimeException: sol: no matching function call takes this number of arguments and the specified types
+02:56:26.534 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:26.534 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:26.534 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:26.539 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:26.547 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:26.549 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:26.550 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:26.550 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:26.550 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:26.552 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:26.552 [INFO] [Lua/murequire] loading [6] LuaCalc.Skill.SkillDamageCalc -> LuaCalc/Skill/SkillDamageCalc.lua
+02:56:26.568 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:26.574 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:56:26.574 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:56:26.574 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:56:26.577 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:56:26.584 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:56:26.586 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:56:26.588 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:56:26.588 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:56:26.588 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:56:26.590 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:56:26.590 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+02:56:26.623 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+02:56:26.633 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:56:26.634 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+02:56:26.634 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+02:56:26.640 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+02:56:26.675 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+02:56:26.681 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.681 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+02:56:26.693 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.693 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+02:56:26.699 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.699 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+02:56:26.718 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.718 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+02:56:26.732 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.733 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+02:56:26.770 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.770 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+02:56:26.779 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.779 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+02:56:26.796 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.796 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+02:56:26.816 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.816 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+02:56:26.831 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.831 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+02:56:26.839 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.839 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+02:56:26.879 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.879 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+02:56:26.895 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.895 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+02:56:26.914 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.914 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+02:56:26.933 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.933 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+02:56:26.975 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.975 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+02:56:26.992 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:26.992 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+02:56:27.015 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:27.015 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+02:56:27.034 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+02:56:27.089 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+02:56:27.116 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+02:56:27.175 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+02:56:27.199 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:56:27.200 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+02:56:27.281 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+02:56:27.313 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+02:56:27.375 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+02:56:27.414 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+02:56:27.437 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+02:56:27.493 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+02:56:27.529 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+02:56:27.564 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+02:56:27.605 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+02:56:27.643 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+02:56:27.676 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+02:56:27.720 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+02:56:27.759 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+02:56:27.792 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+02:56:27.860 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+02:56:27.900 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+02:56:27.972 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+02:56:28.013 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+[TransportCipher] 仿射 / DESX / XOR32 三层金标与往返全部通过
+  [PASS] ConnectServer UDP heartbeat C1 10 01 (16B: load% @6 / users @8 / max @14; [3][7] = reused-buffer residue)
+02:56:39.995 [INFO] [ClientListener] session 1 slot released (total 0)
+02:56:46.363 [WARN] [ProbeLoop] tick failed, this tick discarded (loop stays alive): InvalidOperationException: boom
+02:56:46.370 [INFO] [ClientListener] session 5 dropped by auth result
+02:56:46.370 [INFO] [ClientListener] session 5 slot released (total 0)
+02:56:46.370 [INFO] [ClientListener] session 5 dropped by auth result
+02:56:46.370 [INFO] [ClientListener] session 5 dropped by auth result
+02:56:46.371 [INFO] [ClientListener] session 23001 slot released (total 2999)
+SELF-TEST PASSED: upstream registration builder (C1 3A 00), head/sub observation law, census counting/snapshot/describe, Common.dat config parsing, join auth round-trip frames (C1 78 01 / C1 50 01 / C1 05 22 FE), CG dispatch law, DEVS framing + character-list CG/DG frames, character ops frames (F3 01/02/03 → DG 0x02/0x03/0x04; CG C1 2E A0 34 / C1 05 A0 23 / C3 8C A0 07), command-reset chain (★ DG 方向订正：DEVS head 0x0F / sub 0x00 → budget gate 0x81/0x82/0x83; 回帧为 6B/12B 且载荷未取证 ⇒ 不回帧), add-point chain (F3/06 → sess guard → stat ceiling 65000 → 52B C1 34 A0 11), equipment appearance (12×5B slot decode → CG record [15..33]), session state machine (Connected→LoggedIn→InGame transitions + sub_1404A8D10 five-gate CanActInGame), item family frame layer (8 codes; reply length-field==wire-length invariant 10/10; C3 16 95 ⟨3⟩ 22B ([3]=0xFF full / 0xFE 金币袋 / 0xFD 特殊容器 / 背包槽号) / C1 05 CB xx 5B / C1 18 37 FD 24B / C1 05 28 xx 01 5B / C1 0C D2 12 12B; drop slot reject region [0xCC,0xEB] ∪ [0xEF,0xFF]), inventory ledger (312B slot clear semantics; 25B record bit-unpacked item index; empty sentinel leaves the slot untouched; 239-slot load from the DS select reply; ★ +230 = a3[9] bit1 = the guard field used by 0x22/0x23), custom-jewel fallback chain (0x26 Use 兜底链：CustomJewel.txt 三段式解析（6 宝石 7671..7676 一手值）; slot domain [0,0xCB]∪[0xEC,0xEE]; jewel 0/1/2 槽内字段运算 + 兼容性上下限; consume = 耐久≤1 清槽+5B C1 05 28 / 否则扣 1+8B C1 08 2A; 失败分支 section2 空 ⇒ 无惩罚), ★ 四件前置①② (2026-09-20 实装): dup-guard (sub_1404AED80 = 防复制门, 同 Serial 第 2 处 ⇒ 裸 return 不回帧; 门 = WORD(槽+6)<=0x2BFF ∧ DWORD(槽)!=0 ∧ ==serial; 背包/本人交易箱/本人已开张摊位共享命中计数，5 段未建模容器如实登记) + summon-refs (sess+1348..1363 三组 itemID+来源槽+组号; 扣背包第一件事三组比对; ★ 四件前置③ (2026-09-20 实装): MapGroundItems — CMapClass 地面面 300×344B(=312 背包整拷+32 元数据); 位图环形分配器(游标前 mask/绕回收位/全满-1); 状态机 tick 1→2/3..7/8(墓碑≠memset, 释放唯一入口=case7); CheckItemGive 门序(State==2/±2 距离/Loot 半程锁/+225 豁免旗 ★ 视角换算订正); 0x23 成功路径已接线(落地→清源槽→三元组联动→5B 成功帧; 落地失败回拒帧); ★ 0x22 成功路径已接线(2026-09-20): CheckItemGive→Lua→544B 表宽高→TryAllocate→312B 落槽→墓碑→22B 回帧 ([7..21]=EncodeAppearance15=392DA0; ★ 106 轮 rec[260] 五触发已建模(MuunInfoTable: 带选项/IG25/IG26/IG8∧KindA44/{6288,6289,6292}/6649..6652/muun命中 ⇒ rec[260], 否则 LABEL_7 取 rec[248]; 值域变体 %5/位扩展/rand 仍登记))+230 通知帧; ★ 装载期网格重建=重写版内部一致性维护(原版显式重建静态排除:3911A0 xref 全查无装载调用者; 原版如何保证静态未闭环, live RPM 挂账 read_grid_live.ps1), 通知子码 254/255 ★ 订正总账「slot=-1」; 激活未接线——500 项表未取证), lua bridge skeleton (★ 20-hook set = binary string table = ScriptCore.lua; doc omits 2 incl. OnValidateSkillUse + OnCheckUserKiller; murequire dotted+backslash; BridgeFunctionAttach fan-out + last-loaded-wins override; 5 return-semantics tiers incl. ItemGet 0=consumes + ValidateSkillUse bool-veto; Packet write/read cursor + SendPacket outbound), ★ Slice-L1 0xFE channel wired into GameServerHost (sub_14005CF70 frame layer; ::Src append accumulator per session; BridgeFunction_OnPacketRecv dispatch; ★★ 订正：capture 实为逐字节裸流（8993/9043 条 1B，frame_size 未覆盖真客户端帧格式）⇒ 那条 100B 的『0xFE 帧』是密文里误命中 C2 64 切出来的，FE43 在连续流偏移 26 ⇒ 0xFE 无 live-original 证据，字段基准改由 ParseWithBasis 显式注入), ★ Slice-L3 item hooks wired into HandleItemGet/HandleItemDrop (OnItemGet 3 args; ★ OnItemDrop arity=3 by 伪码 FUN_14037d3a0 实参向量 — 官方文档写 5 是错的; 逐槽实参对齐 + 反直觉 0=消费/1=放行 + 反向断言 Count!=5; itemObj 暂传 null), ★★ Slice-L4 REAL Lua interpreter connected (MoonSharp 2.0.0, Lua 5.2 dialect; original stack = sol2 + Lua 5.4 per binary strings — dialect gap recorded; ★ PROVEN by running the ORIGINAL Data/Scripts: Define.lua preloaded by host (Welcome.lua uses LOG_BLUE without requiring it; else ScriptMain throws 'cannot convert a nil to a clr type System.Int32'), then ScriptMain.lua → ScriptCore.lua + Welcome.lua (+ Routes.lua on S21) — 装载数与 murequire 数**按代别分档**（S20.2-3 = 4/4，S21.1-2 = 5/5，见 §四十二.3；本串原写死 '4 scripts / 4 murequire / 0 errors' 系只量过 S20 一代）; hook implementations on the script side are ALSO generation-scoped: S20.2-3 ScriptCore.lua implements all 20, S21.1-2 implements 16 (no MapChange/TradeStart/TradeConfirm/ValidateSkillUse) while its S21-only Routes.lua redefines 5 incl. OnPacketRecv ⇒ the 20 hook *names* stay binary-proven, only the vendor-side coverage differs; OnReadScript/ShutScript/TimerThread/ConnectDataBase callable; ★★ OnCharacterEntry really fires and emits exactly 3 GCNoticeSend (Welcome.lua's 3 lines) ⇒ last-loaded-wins is now MEASURED, not inferred; ★★ BridgeFunctionAttach: Welcome.lua:1 passes a STRING literal, not a function ⇒ ScriptCore.lua's type(handlerFunction)=='function' gate rejects it (script-side defect, fails in the original too) + ScriptCore's own definition overrides the host global ⇒ override holds at BOTH function and API granularity; ★ env facts: dofile/loadfile/io remain nil; debug exposes traceback only ⇒ murequire must be host-provided (matches original); UserData.Create on unregistered type throws NRE; Packet userdata path live; timeout protection LIVE (LuaTimeoutGuard: hook 3000ms / load 10000ms / clock-check 1000; deadloop self-killed in VerifyLuaTimeoutGuard) — ★ 2026-09-19 深夜对照代码订正:本汇总串原印 'no-timeout-protection still OPEN',与已实装的 LuaTimeoutGuard 自相矛盾,系文本未随代码更新; combat pipeline P1 (★ 第九十四轮: explosion family ×2 (SpinStep/Gladiator) re-expressed from sub_14003E3A0/sub_140479820 full text + HitJudge sub_1404629E0 + TargetFilter sub_140463AD0 with class-exclusion bitmap; mitigation/death-frame/tier-bonus honestly stubbed with counters; evidence .ida-mcp/_r94_p1_forensics.py), conditional packet family (R-05: D1/00,/01 and EB/01 have dedicated native branches; unknown subcodes keep their individual PacketUnk gates; 2 Disabled features verbatim ([Protocol][GCGetMutoNumRecv]/[Protocol][GCUseRenaChangeZenRecv] 'Disabled, Contact the provider.'), 6 silent swallows whose original case bodies are empty; no five-gate on purpose; evidence docs/R-05-D1-EB-subcode-evidence.md), ★ 0x22 S21 新增三道业务门批 A (DieRegen(+562) / Interface(+1164) / DuelSpectator(sub_14034FC50)，三关都发 22B 拒帧；S20 同函数零 reject 串 ⇒ 该链为 S21 新增；evidence _diff_s20_s21/0x22_S21守卫链_取证_2026-10-17.md).
+ASSERTIONS EXECUTED: 10776 (runtime counter — 数字要数不要记)
+SELF-TEST PASSED: character-save fields, shared live state, and DB25 inventory codec

@@ -1,0 +1,382 @@
+{
+  "domain": "H",
+  "title": "分帧 / 线路加密 / DESX 内部链 / 尺寸与缓冲上限",
+  "functions_considered": [
+    "0x14000f5e0", "0x14000f9c0", "0x14000f180", "0x14000f7c0", "0x14000f6f0", "0x14000f6c0",
+    "0x140010780", "0x140010920", "0x1400109e0", "0x140010a40", "0x140010f70", "0x140011030",
+    "0x140011060", "0x1400110c0", "0x1400110f0", "0x1400112b0", "0x1400115d0", "0x1400118d0",
+    "0x140012200", "0x140012540", "0x140012560", "0x1400126f0", "0x1400128a0", "0x1400173c0",
+    "0x140010470", "0x140014870", "0x140015240", "0x140015a60", "0x1400165a0",
+    "0x14000b300", "0x14000ac20", "0x14000a660"
+  ],
+  "verdict_counts": {"一致": 11, "有差": 7, "缺失": 0, "加严": 1, "未复刻": 1, "证据不足": 1},
+  "findings": [
+    {
+      "id": "CHAT2-H-01",
+      "feature": "C3 入站 DESX 解密与内层 C1 头重建（回推给分派器的帧）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:94-112; pseudo/0x14000f5e0.c:9-13; pseudo/0x14000f180.c:7-11; pseudo/0x14000f7c0.c:11-28",
+        "behavior": "C3 帧在 0x140014870.c:94 调 0x14000F5E0(obj, byte_1404C00F0+1, recv+v10+2, n3-2)：a4=n3-2，v7=ceil((a4-1)/8)*8（即密文区长度，a4 末位是明文携带的 pad count），DESX 解密写 output=a2，返回 v4 = a4 - *(a3+a4-1)（pad count 取线路包最后一个字节，不校验）。回推侧把 v14=P[0]（内层 size 字节）暂存、v8=P[1] 当 headcode，然后 byte_1404C00F0[0]=0xC1、[1]=v4+1（覆盖 P[0]），帧体 = P[1..v4-1]，总长 Size=v4+1；Size 经 0x14000F180 拷进 obj+408 的 2048 分派缓冲并记 obj+2456，再由 0x14000F7C0 做线路 XOR32 解密并 memcpy 回 byte_1404C00F0，最后 byte_1404C24F2=headcode、j_memcpy_0(&unk_1404C24F3, byte_1404C00F0, Size)、Size_0=Size，sub_140011510 入队 + ReleaseSemaphore。因明文逻辑长度 L=v4-1，重建帧比客户端内层 C1 帧多 1 字节（尾部是补位残留字节）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:143-216; S21-ChatServer/src/ChatServerHost.cs:325-334,344-351",
+        "behavior": "TryUnwrap 对 ShortEncrypted 取 wireHeaderSize=2、bodyLength=Size-2，padCount=raw[wireHeaderSize+bodyLength-1]（线路末字节，与原版同一位置），decryptedLength=bodyLength-padCount（=v4），newSize=decryptedLength+1（=Size），headerSize=3，重建 [0]=0xC1、[1]=(byte)newSize、[2..]=plaintext[1..]，HeadCode=reconstructed[2]=P[1]。Host 在 325-334 先解 DESX、336 判 2048、345 再对重建帧做 DecryptClientTransport，然后重建 MuPacketFrame。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "C3 路径可用：客户端用 C3 发认证(0x00)/聊天(0x04)，主侧产出的 MuPacketFrame 的 Header(ShortPlain)/HeadCode(P[1])/Size(v4+1)/HeaderSize(3)/Raw 长度与原版 byte_1404C24F3+Size_0 完全同值，含原版 +1 字节的补位尾巴。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-02",
+      "feature": "C4 入站 DESX 解密与内层 C2 头重建",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:116-135; pseudo/0x14000f5e0.c:9-13",
+        "behavior": "C4 分支 a4=n3-3、output=byte_1404C00F0+2（因为 C4 头占 3 字节，重建后的 C2 头也占 3 字节），v15=P[0]（内层 sizeLo）、v9=P[1]（headcode）；写 [0]=0xC2、[1]=(v5+2)>>8、[2]=v5+2（覆盖 P[0]），帧体 [3..]=P[1..]，Size_1=v5+2；随后同一套 F180/F7C0/入队。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:153-215",
+        "behavior": "LongEncrypted 分支 wireHeaderSize=3、headerSize=4、newSize=decryptedLength+2，写 [0]=0xC2、[1]=newSize>>8、[2]=newSize，copyOffset=3 拷 plaintext[1..]，HeadCode=reconstructed[3]=P[1]，Header=LongPlain。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "C4 解出的帧在 Header/HeadCode/Size/HeaderSize/Raw 上与原版逐字段同值（16 位 size 字段不会像 C1 那样截断，见 CHAT2-H-19）。padCount==0（内层长度恰为 8 的倍数）时原版 memcpy 会多读一个静态缓冲陈旧字节（byte_1404C00F0 为 BSS，首包为 0），主侧在该位置写 0：ChatDesx.cs:200-206 已显式注释此事，属原版缺陷，客户端不可观察。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-03",
+      "feature": "DESX 解包的几何/pad count 校验强度",
+      "original": {
+        "evidence": "pseudo/0x14000f5e0.c:9-13; pseudo/0x140014870.c:100-104,123-127",
+        "behavior": "完全没有 pad count 校验：既不判 pad 属于 1..8，也不校验尾部 pad 字节是否同值；pad count 直接取自线路末字节（0..255）参与 len-pad 算术。长度也从不要求 (a4-1)%8==0，v7=ceil((a4-1)/8)*8 会把密文区读/写最多 7 字节越界（写进 byte_1404C00F0 静态缓冲）。pad 取大值时 v4 可为 0/负，Size=v4+1 只被 F180 的 0<n<2048 兜住，其余进派发器变垃圾帧。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:155-184",
+        "behavior": "bodyLength<2 拒绝；(bodyLength-1)%8!=0 拒绝；padCount>7 拒绝；decryptedLength<=0 拒绝；newSize<headerSize 或 >=2048 拒绝。任一拒绝 → ChatServerHost.cs:327-331 抛 SessionCloseException → 断线。"
+      },
+      "status": "加严",
+      "severity": "",
+      "impact": "触发条件：只有客户端发出畸形 C3/C4（密文长度不是 8 的倍数、或末字节 >7、或 bodyLength<2）才会分叉——原版此时会派发一个内容错乱的帧但保留连接，主侧直接断线。合法客户端（原版 0x140015240 生成的包恒满足 len%8==1 与 pad<=7）观察不到差异。属原版缺陷方向，不算主侧缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-04",
+      "feature": "解密后认证处理器对帧头（C1 vs C2）的判定",
+      "original": {
+        "evidence": "pseudo/0x14000b300.c:5-53; pseudo/0x14000ac20.c:36,45-57; pseudo/0x1400165a0.c:11-15",
+        "behavior": "分派线程把 (headcode=n5, 帧指针=byte_1404C6903) 交给 0x14000B300，而 0xB300 只 switch headcode（0/1/2/4/5/其他），从不读帧的 0xC1/0xC2 字节。认证处理 0x14000AC20 用固定偏移：roomId=*(WORD*)(a1+4)（0x14000ac20.c:45,49,72）、token 10 字节 = a1+6 过 0x1400173C0（0x14000ac20.c:36）。C1 布局 [C1][size][head][对齐字节][roomId][token] 与 C2 重建布局 [C2][hi][lo][head][roomId][token] 在这两个偏移上完全重合，所以 C4（解出 C2）在原版能认证成功并入房。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:185-194; S21-ChatServer/src/ChatServerHost.cs:571-574,621-629",
+        "behavior": "路由同样只看 frame.HeadCode（ChatServerHost.cs:571），但 TryReadAuthentication 第 185 行写死 `frame.Header != MuPacketHeader.ShortPlain → return false`，第 190/193 行按固定 6/4 偏移读 token/roomId。C4 解出的 LongPlain 一律解析失败，AuthenticateClientAsync 只打日志、不入房、不断线。"
+      },
+      "status": "有差",
+      "severity": "高",
+      "impact": "C3（解出 C1）路径主侧与原版都可用；C4（解出 C2）路径原版可用、主侧永久失败：客户端只表现为提交票据后没有任何响应（原版会回 C1 0xA0 成功包和成员列表）。这是协议兼容缺口，不依赖畸形输入。",
+      "todo": "S21-ChatServer/src/ChatProtocol.cs:185 去掉 Header 判定（或改为 `frame.Header is ShortPlain or LongPlain`），并按原版保持 roomId=Raw[4..5]、token=Raw[6..15] 的固定偏移（不要用 HeaderSize 推基址，否则 C2 会整体错位 1 字节）。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-05",
+      "feature": "解密后聊天广播处理器对帧头（C1 vs C2）的判定",
+      "original": {
+        "evidence": "pseudo/0x14000a660.c:22-72",
+        "behavior": "0xA660（headcode 4）同样不校验帧头：消息长度取 a1[4]、正文 a1+5 过 0x1400173C0（0x14000a660.c:29），发送者下标写 a1[3]（:68），逐个成员 `sub_140015240(&unk_1404BFFE0, idx, a1, a1[1])` 用帧第 2 字节当广播长度（:72）。因此传入 C2 帧（C4 解出的）时它按 C1 偏移错读一字节，但仍会广播并保持连接（a1[1]=sizeHi 导致广播长度腰斩，属原版缺陷）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:209-220,241-254; S21-ChatServer/src/ChatServerHost.cs:676-692,269-277",
+        "behavior": "BroadcastChatAsync 在未认证时早退（:676-681），认证成功后无条件调 ForwardChatMessage（:691），而 ForwardChatMessage 第 243 行 `frame.Header != ShortPlain → throw InvalidDataException(\"Invalid chat message layout.\")`，ReadChatMessage 第 211 行同样判 ShortPlain。抛出的 InvalidDataException 落到 ChatServerHost.cs:269 的 catch → 记录 [Protocol] 并关闭该连接。"
+      },
+      "status": "有差",
+      "severity": "高",
+      "impact": "题目要判的高价值缺口成立：认证走 C1/C3（得 ShortPlain）而聊天走 C4（得 LongPlain）时，主侧会「认证成功但聊天广播被拒」，且失败方式是**断开该客户端连接**；原版不断线，只是把按 C1 偏移错读出来的帧广播出去。同一原因也适用于任何按 C2 送聊天的客户端（>250 字节的消息在 C1 里放不下，天然倾向用长头）。",
+      "todo": "S21-ChatServer/src/ChatProtocol.cs:243 与 :211 放宽 Header 判定为 ShortPlain/LongPlain（原版按固定偏移 Raw[3]/[4]/[5+] 解析），或把 LongPlain 情形改成「忽略该帧但不抛异常」以保持连接；禁止在非 ShortPlain 时抛 InvalidDataException 走到 ChatServerHost.cs:269 的断线分支。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-06",
+      "feature": "XOR32 线路加密的密钥、起止偏移与方向",
+      "original": {
+        "evidence": "pseudo/0x14000f7c0.c:11-28; pseudo/0x140010470.c:5-22; pseudo/0x14000f9c0.c:48-79",
+        "behavior": "0xF7C0 只认分派缓冲首字节 0xC1（n2=2，Size=第 2 字节）和 0xC2（n2=3，Size=大端 2 字节），其他一律 return 0；再调 0x10470(obj, Size-1, n2)：`for (i=Size-1; i>n2; --i) buf[408+i] ^= key[i%32] ^ buf[408+i-1]`，即**自顶向下**（前驱仍是密文）= 解密方向，覆盖索引 [n2+1 .. Size-1]（C1: 3..Size-1，C2: 4..Size-1；首字节与 size/headcode 不动）。32 字节表写在 obj+2460..2491 = AB 11 CD FE 18 23 C5 A3 CA 33 C1 CC 66 67 21 F3 32 12 15 35 29 FF FE 1D 44 EF CD 41 26 3C 4E 4D，索引用的是帧内绝对下标。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:11-17,314-330,351-364; S21-ChatServer/src/ChatServerHost.cs:344-351",
+        "behavior": "Xor32Key 与上表逐字节相同；DecryptClientTransport 自 packet.Length-1 递减到 index>headCodeOffset，`packet[index] ^= packet[index-1] ^ Xor32Key[index%32]`；GetHeadCodeOffset 对 0xC1/0xC3 返回 2、0xC2/0xC4 返回 3。Host 在 DESX 解包之后（ChatServerHost.cs:345）才对重建帧调用，因此实际入参帧头恒为 C1/C2。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "密钥、覆盖区间、绝对下标取模、方向（解密=自顶向下）四项全部与原版对齐；C1 帧 XOR [3..]、C2 帧 XOR [4..] 与原版一致。主侧 GetHeadCodeOffset 多出的 0xC3=>2 / 0xC4=>3 映射在生产接收路径不可达（先 TryUnwrap），与原版「F7C0 对 C3/C4 return 0」不冲突，只是无副作用的冗余。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-07",
+      "feature": "XOR3 字段级加密（票据字符串 / 聊天正文）",
+      "original": {
+        "evidence": "pseudo/0x1400173c0.c:5-24; pseudo/0x14000ac20.c:36; pseudo/0x14000a660.c:29",
+        "behavior": "0x1400173C0(dst, src, n)：`dst[i] = key[i%3] ^ src[i]`，key 栈上立即数 {-4,-49,-85} = FC CF AB；对称、与方向无关。调用点：认证把帧 a1+6 起 10 字节解到 String（0x14000ac20.c:36，长度写死 10），聊天把 a1+5 起 a1[4] 字节解到 v15（0x14000a660.c:29，长度**不钳制**，a1[4] 可达 255 而越界读）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:10,190-192,216-219,306-312",
+        "behavior": "Xor3Key = [0xFC,0xCF,0xAB]，`data[i] ^= key[i % 3]`；token 用 Raw.AsSpan(6,10) 后 Xor3，聊天 messageLength=Math.Min(Raw[4], Raw.Length-5) 后 Xor3。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "密钥、下标取模、起止偏移（token=+6 长 10，正文=+5 长度取 Raw[4]）与原版逐项相同，客户端可见行为一致。主侧的 Math.Min 钳制只是把原版越界读改成安全读，属原版缺陷方向。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-08",
+      "feature": "2048 字节分派缓冲上限及其失败处置",
+      "original": {
+        "evidence": "pseudo/0x14000f180.c:5-12; pseudo/0x140014870.c:100-104,123-127,140-144; pseudo/0x140015a60.c:16-51",
+        "behavior": "0xF180：`if (n <= 0 || n >= 2048) return 0`，否则 memcpy 到 obj+408 并把 n 记到 obj+2456、return 1。0x14870 的三条路径（C3 重建 Size、C4 重建 Size_1、C1/C2 原帧 n3）都用 `!F180(...) || !F7C0(...)` → **return 0**；0x15A60 里 return 0 走 else 分支调 sub_1400158C0(a1, index) 关 socket（return 1 才会重新挂 WSARecv）。所以有效入站帧上限实为 2047 字节，虽然尺寸门自己放到 9216。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:336-342; S21-ChatServer/src/ChatDesx.cs:180-184",
+        "behavior": "解包后统一 `if (frame.Size >= 2048) throw SessionCloseException(\"[Connection] Max msg size (Size: N)\")`，SessionCloseException 在 ChatServerHost.cs:262-265 记录后由 finally 释放 socket；TryUnwrap 内部也先判 `newSize >= 2048 → false`（同样导致断线，见 ChatServerHost.cs:327-331）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "阈值（>=2048，即 2047 上限）、判定对象（重建后的帧长度而非线路长度）、失败方向（关 socket、不封 IP）三者与原版等价；日志文本差异见 CHAT2-H-12。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-09",
+      "feature": "分帧三类尺寸分支与「保留缓冲 / 关 socket」处置",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:22,40-69,154-168; pseudo/0x140015a60.c:16-51",
+        "behavior": "入口 `a3[2304] < 3 → return 1`（不断线）。逐帧：`n3 < 3` → 打 \"[SocketManager] [1] Protocol size error (Index,Header,Size,Head)\" → **return 1**（不消费 v10 之后的字节，连接保留，下一轮重新解析同一处）；`n3 > 9216` → 打 \"[2] Protocol size error\" → **return 0**（关 socket）；`n3 > 缓冲内字节` → 需要更多数据，满足 `v10>0 && 0<缓冲<9216-v10` 时 memmove 压缩后 **return 1**；首字节不是 C1/C2/C3/C4 → break → 状态>=2 打 \"Protocol header error\" 否则调 0x140004400，均 **return 0** 关 socket。F180/F7C0 失败也 return 0。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:61-112; S21-ChatServer/src/ClientSession.cs:17; S21-ChatServer/src/ChatServerHost.cs:269-277,315",
+        "behavior": "`packetSize < headerSize` 且 waitOnShortSize=true（客户端腿）→ return false：字节留在 _buffer 里等下一包，连接保留 = 原版 [1] 分支；`packetSize > _maximumPacketSize`（ChatServerOptions.cs:22 默认 0x2400=9216）→ throw → ChatServerHost.cs:269 catch → 断线 = 原版 [2] 分支；未知首字节（:86-88）置 InvalidHeaderRejected 并 throw → 断线 = 原版 header-error 分支；`_buffer.Count < packetSize` → return false 等更多数据 = 原版压缩等待分支（List 缓冲天然保持残余字节）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "四类分支的「等待 / 断线 / 是否消费字节」映射与原版一致；短头（C1/C3）的最小长度阈值与原版同为 3。长头阈值差异与缓冲上限差异另立 CHAT2-H-10、CHAT2-H-11。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-10",
+      "feature": "长头帧（C2/C4）的最小长度阈值",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:37-51",
+        "behavior": "最小长度对所有头统一为 3：`if (n3 < 3)` 才报 [1]。因此声明 size=3 的 C2/C4 帧（头 3 字节，headcode 越界读 recv[v10+3]）被当作完整帧接受：F180 拷 3 字节、F7C0 因 Size-1=2 < n2=3 而跳过 XOR、memcpy 3 字节、Size_0=3，然后 v10+=3 继续消费。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:69-101",
+        "behavior": "长头 headerSize=4，`packetSize < headerSize` 对声明 size=3 的 C2/C4 成立，waitOnShortSize=true（ClientSession.cs:17）→ return false，**既不消费也不报错**；后续到达的字节只会在 _buffer 里累积，直到触发 :52 的 2×max 上限抛异常断线。"
+      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "任何客户端只要发出 `C2 00 03` 之类的声明长度小于 4 的长头帧，就能把主侧该连接的接收流水线永久钉死（原版会派发一个畸形帧并继续解析后续数据）。可外部触发，但影响面限于单连接。",
+      "todo": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:91 与 :98：长头的等待阈值改为与原版一致的 `packetSize < 3`（即 `waitOnShortSize` 只在 packetSize<3 时等待），其余按 packetSize 消费并派发；或在 ChatServerHost.cs:315 之前对 packetSize<headerSize 的长头帧按原版路径直接派发。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-11",
+      "feature": "接收缓冲上限（原版 9216 钳读 vs 主侧 2×max 抛异常）",
+      "original": {
+        "evidence": "pseudo/0x140015a60.c:19-24; pseudo/0x140014870.c:64-69",
+        "behavior": "每轮 WSARecv 的缓冲指针 = 包缓冲基址 + 未消费字节数、长度 = `9216 - 未消费字节`：原版把每次读取长度钳到剩余空位，所以单连接滞留字节**永远不会超过 9216**，也不会因此断线（最坏是 1 字节 1 读地等）。数据不足分支还会在能放下时把残余 memmove 到缓冲区头。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:52-55; S21-ChatServer/src/ChatServerOptions.cs:22; S21-ChatServer/src/UpstreamConnection.cs:137",
+        "behavior": "Append 后判 `_buffer.Count > _maximumPacketSize * 2`（客户端 0x2400*2 = 18432）→ throw InvalidDataException → ChatServerHost.cs:269 断线；上游腿传 maximumPacketSize:0x80000（阈值 0x100000）。读取本身用固定 8192 缓冲（ChatServerHost.cs:297,314），不钳到剩余容量。"
+      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "客户端持续投喂不构帧的前缀（例如 `C2 24 00` 声明 9216 再慢慢喂）：原版保持连接（内存上限 9216/连接），主侧在 18432 字节处主动断线，慢速合法发送方也可能被误杀；与修复档第 73 行自行登记的「缓冲仍按 2×max」一致，本轮确认可观察分叉方向为**主侧多断线**。",
+      "todo": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:52 把阈值改为单倍 `_maximumPacketSize`（客户端腿 = 9216，与原版缓冲等长），或在 ChatServerHost.cs:314 按 `maximumPacketSize - BufferedBytes` 钳制单次 ReadAsync 长度以复现原版「只等不断」行为。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-12",
+      "feature": "尺寸/头错误日志行的可观测性",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:42-49,54-61,160-165",
+        "behavior": "两条独立日志：\"[SocketManager] [1] Protocol size error (Index: %d, Header: %x, Size: %d, Head: %x)\"（size<3）与 \"[SocketManager] [2] ...\"（size>9216），[1]/[2] 区分太小/太大，带连接 Index、头字节、声明长度、headcode；未知头另有 \"[SocketManager] Protocol header error (Index, Header)\"。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:30-42,91-101; S21-ChatServer/src/ChatServerHost.cs:269-277",
+        "behavior": "解码器已把 LastRejectedSize/LastRejectedHeader/LastRejectedHead/LastRejectedTooLarge 暴露出来，但 host 的 catch 只打印 `exception.Message`（\"Invalid MU packet size 30000 for header 0xC2.\"），无 Index、无 Head 字节、无 [1]/[2] 分级；size<3 走 waitOnShortSize 分支时完全静默（ChatPacketStreamDecoder.cs:98 直接 return false）。全仓源码无 \"Protocol size error\" 文本输出（仅注释）。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "运维/取证侧：原版日志的 grep 口径（\"[SocketManager] [1]\"/\"[2] Protocol size error\"）在主侧复现不出来，且「等待更多数据」的短尺寸帧不再留下任何痕迹；客户端与上游行为不受影响。",
+      "todo": "S21-ChatServer/src/ChatServerHost.cs:269-277：catch InvalidDataException 时若 `session.Decoder.LastRejectedSize >= 0`，用 LastRejected* 组装 `[SocketManager] [1|2] Protocol size error (Index: %d, Header: %X, Size: %d, Head: %X)` 原文（TooLarge 决定 [1]/[2]）。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-13",
+      "feature": "DESX 密钥装载与 W1/K/W2 布局",
+      "original": {
+        "evidence": "pseudo/0x14000f9c0.c:9-45",
+        "behavior": "在栈上用 24 条立即数拼出 v2[24] = W1(8)=0C B0 66 CC EF 92 8C 5C ‖ K(8)=65 F4 AC 3F 71 F2 7B CE ‖ W2(8)=全 0，然后分别对 obj+8（加密上下文）与 obj+208（解密上下文）调 vtable+48 SetKey(v2, 24, off_14003C000)；0xF5E0 使用 obj+216（= 解密对象的子 cipher），0xF6F0 使用 obj+16（加密子对象）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:13-14,42-71,218-246",
+        "behavior": "DesKey = 65 F4 AC 3F 71 F2 7B CE、Whitening = 0C B0 66 CC EF 92 8C 5C，W2 用「全零即不后置白化」表达；EncryptBlocks = DES_K(P^W1)、DecryptBlocks = DES⁻¹_K(C)^W1，XorWhitening 用 `data[i] ^= W1[i & 7]` 按 8 字节分组循环白化；两个方向由两个方法而非两个对象承载。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "三张 8 字节表与原版 24 字节密钥的切分完全一致（W1=v2[0..7]、K=v2[8..15]、W2=v2[16..23]=0），DESX 数学与分组循环白化等价；对象个数/线程模型不同不算差异。客户端可见：加解密结果逐字节相同。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-14",
+      "feature": "C3/C4 长度算术（ceil((len-1)/8)*8 与 (len+7)&~7 的分工）",
+      "original": {
+        "evidence": "pseudo/0x14000f5e0.c:9-13; pseudo/0x14000f6f0.c:10-17; pseudo/0x140015240.c:33-51",
+        "behavior": "两个 wrapper 的输入基准不同，所以公式不同：解密侧 0xF5E0 收到 a4 = 密文字节数 + 1（末位是线路明文携带的 pad count），故 `v7 = ceil((a4-1)/8)*8` = 真实密文长度；加密侧 0xF6F0 收到 a4 = 待加密明文字节数（不含 pad 位），故 `v7 = ceil(a4/8)*8`，写 pad count 到 out[v7] 并返回 v7+1。调用方 0x140015240 传入的明文是 n8-1（C1 去首字节）/ n8-2（C2 去前两字节），重建头为 0xC3/0xC4，wire 长度 = 2+v7+1 / 3+v7+1。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:99-107,160-172; S21-ChatServer/src/ChatProtocol.cs:351-364",
+        "behavior": "WrapClientFrame 用 `paddedLength = (plaintext.Length + 7) & ~7`、padCount = paddedLength - plaintext.Length、size = wireHeaderSize + paddedLength + 1；TryUnwrap 用 `(bodyLength - 1) % 8 == 0` 并要求解密 bodyLength-1 字节、padCount = 线路末字节、decryptedLength = bodyLength - padCount。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "对 `ChatServer_二进制差异_32158_vs_ea6294_2026-10-23.md` §4.3 遗留问题的定论：两条公式不是互相矛盾的两种实现，而是分别对应「含 pad count 的入站长度」与「不含 pad count 的出站明文长度」；合法包恒有 bodyLength%8==1（即 len%8==1），此时 ceil((len-1)/8)*8 = len-1，主侧与原版算出的密文长度、padCount、wire size 完全相同。只有畸形长度（len%8 != 1）才分叉，而那条已判在 CHAT2-H-03（加严）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-15",
+      "feature": "DESX 出站封装的内层 size 占位字节（原版固定填 0xFF）",
+      "original": {
+        "evidence": "pseudo/0x140015240.c:33-51; pseudo/0x140014870.c:96,109-110,118,132-133",
+        "behavior": "加密前先把被加密区域的第一个字节改写成 0xFF（C3 分支 `a3[1] = -1`、C4 分支 `a3[2] = -1`，加密后恢复原值），即送进 DESX 的明文首字节恒为 0xFF，真实 size 被抹掉；接收侧 0x140014870 把它存进 dword_1404C44FC 后随头重建丢弃，不参与任何长度/校验。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:98-104",
+        "behavior": "WrapClientFrame 把 `plainFrame[plaintextOffset..]` 原样拷进 block（即首字节是真实 size 字节），不做 0xFF 占位；TryUnwrap 同样忽略 plaintext[0]。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "同一内层帧，主侧生成的 C3/C4 与原版逐字节不同（密文区第一块不同）。原版解析器丢弃该字节 ⇒ 互操作无影响；但任何「按字节比对原版抓包」的动作（OriginalCompatibilityProbe / 自测向量）都会出现假报差异，dword_1404C44FC 是否有读者见 CHAT2-H-20。生产发送路径当前不调用 WrapClientFrame（见 CHAT2-H-17/18），故线上不可观察。",
+      "todo": "若要字节级对齐原版：S21-ChatServer/src/ChatDesx.cs:103 之后加 `block[0] = 0xFF;`（并在文档注明该字节仅为占位、接收侧丢弃）。",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-H-16",
+      "feature": "会话级接收缓冲的复位/清空",
+      "original": {
+        "evidence": "pseudo/0x1400115d0.c:22-40; pseudo/0x1400112b0.c:5-16; pseudo/0x1400110c0.c:5-8; pseudo/0x1400128a0.c:16-51",
+        "behavior": "0x115D0 = 临界区保护下的「与空容器 swap 后销毁 temp」式清空（0x110C0→0x128A0 交换 5 个 qword 的 deque 描述符，0x112B0 释放旧节点），由 0x1400141f0 / 0x140011480 在连接建立/拆除时调用，作用是让每连接的收发缓冲不残留上一连接数据。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:7,17,60-65; S21-ChatServer/src/ChatServerHost.cs:244-245,279-292",
+        "behavior": "每个 TCP 连接 new 一个 ClientSession（ChatServerHost.cs:244），其中 new ChatPacketStreamDecoder（ClientSession.cs:17）持有独立 _buffer；Dispose 只关 socket，缓冲随对象回收，天然无跨连接残留。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端/上游观察不到残留帧或跨会话串包；主侧用「每连接新实例」替代原版的「显式清空」，结构不同行为等价。调用者 0x1400141f0/0x140011480 属 G 域，此处只判缓冲复位职责。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-H-17",
+      "feature": "出站线路加密（客户端方向不做 XOR32）",
+      "original": {
+        "evidence": "pseudo/0x140015240.c:26-124; pseudo/0x14000f7c0.c:5-28; pseudo/0x140010470.c:1-22",
+        "behavior": "发送函数 0x140015240 只做：拷进 byte_1404C4500 → 若首字节是 0xC3/0xC4 则调 0xF6F0 做 DESX 封装 → WSASend；全程不调 0x10470（0x10470 的唯一调用者是接收侧 0xF7C0）。即原版对客户端方向不施加 XOR32，出站帧为明文 C1/C2（或 C3/C4 DESX 封装）。另含出站上限：n8>=9216 打 \"Max msg size (Type: 4...)\" 只 return 0 不关连接，重建后 >9216 打 Type:1、发送队列积压 >0x40000 打 Type:2 并 sub_1400158C0 关连接。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:314-321; S21-ChatServer/src/ChatServerHost.cs:664-667; S21-ChatServer/src/ClientSession.cs:32-58",
+        "behavior": "生产发送路径（SendToMembersAsync / session.SendAsync / BuildChatMessage 等）直接写明文 C1/C2，不调 EncryptClientTransport 也不调 WrapClientFrame（两者仅在 IntegrationSelfTest.cs:106,816、OriginalCompatibilityProbe.cs:432,442 的测试/探针里被调用）；ClientSession.cs:34 的 0x40000 队列上限对应原版 Type:2 分支。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端收到的帧头/长度/明文与原版一致（明文 C1/C2）。方向性风险点在于：如果将来把 EncryptClientTransport 接到发送路径，就会与原版分叉（原版只在入站解 XOR）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-18",
+      "feature": "专用分帧解码器对公共解码器的替换完整性",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:27-38",
+        "behavior": "原版只有一条分帧路径（SocketManager 收包解析），只认 0xC1/0xC2/0xC3/0xC4，不跳过前导垃圾字节。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:17; S21-ChatServer/src/UpstreamConnection.cs:137; S21-ChatServer/src/SelfTest.cs:9,46; S21-ChatServer/src/IntegrationSelfTest.cs:99,843; S21-ChatServer/src/Program.cs:24-39",
+        "behavior": "客户端腿与上游腿都改用 ChatPacketStreamDecoder；全仓检索显示 MuPacketStreamDecoder 在 ChatServer 里只出现在 SelfTest.cs:9/46 与 IntegrationSelfTest.cs:99/843，而这两个文件只在 `--self-test` / `--integration-test` 命令行诊断入口被调用（Program.cs:24-34），不在服务运行路径上。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "无残留走公共（宽松、会跳垃圾）解码器的生产路径，与原版严格分帧语义一致。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-H-19",
+      "feature": "C3 重建 C1 帧在 newSize>255 时的 size 字段截断",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:99-107; pseudo/0x14000f7c0.c:11-27",
+        "behavior": "byte_1404C00F0[1] = v4+1 是**单字节**写入，而 F180 传入的长度 v4+1 是 int（obj+2456 记全值）。F7C0 随后不是用传入长度，而是从分派缓冲**重读** Size = obj[409]（1 字节）。故 v4+1>255 时 Size 变成 (v4+1)&0xFF：XOR 只覆盖 [3..Size-1]、memcpy 只拷 Size 字节、Size_0 也记截断值 ⇒ 帧被腰斩（300 字节帧只处理 44 字节），后续广播长度用 a1[1] 同样是截断值。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:179,188-214; S21-ChatServer/src/ChatServerHost.cs:336-351",
+        "behavior": "newSize 全程用 int 并写进 MuPacketFrame.Size，Raw 长 newSize；重建头 [1] 写 (byte)newSize（同样截断），但 XOR 解密与广播都按完整 newSize 处理，不会腰斩。"
+      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "入站 C3 的明文（= 客户端内层 C1 帧长）> 254 字节时分叉（C1 的 size 字段是 1 字节，而线路允许到 2047）：原版向房间成员广播截断后的帧，主侧广播完整 newSize 字节，客户端按 size 字段解析后会剩下 (newSize & 0xFF) 之后的多吐字节被当作下一帧头，可能反过来触发客户端或下一轮的 header error。属原版 1 字节 size 字段缺陷驱动的分叉，不改也能工作，但严格 A/B 抓包会看出广播字节数不同。",
+      "todo": "如需与原版逐字节一致：S21-ChatServer/src/ChatDesx.cs:179 之后对 shortEncrypted 且 newSize>255 的情况，把 frame 的 Size 与各下游长度取值改为 (byte)newSize 并裁掉尾部。建议同时登记为「原版缺陷」，不强制实现。",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-H-20",
+      "feature": "解密标志与内层 size 字节的全局副作用（dword_1404C44F8 / dword_1404C44FC）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:96,108-110,118,131-133,148-150",
+        "behavior": "0x14870 在派发前写 Size_0、dword_1404C44F8（C3/C4 置 1、C1/C2 置 0）与 dword_1404C44FC（C3/C4 存被丢弃的明文首字节 P[0]、C1/C2 存 -1）。这三个全局在已导出的伪码集合里只找到写点，没有找到读点。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:200-206",
+        "behavior": "主侧直接丢弃 plaintext[0]，不保留「是否为加密包」标志与内层 size 字节。"
+      },
+      "status": "证据不足",
+      "severity": "",
+      "impact": "无法判断这三个全局是否影响后续发送封装（例如决定出站是否用 C3/C4）。若确有读者，主侧「入站加密、出站明文」的行为可能与原版对某类客户端不一致；目前对客户端无可观察证据。",
+      "todo": "需要补的证据：IDA 对 dword_1404C44F8 / dword_1404C44FC / Size_0 的完整 xrefs（读者列表），以及 sub_140011510 队列节点结构（0x140011510 未被本轮导出）。拿到前不改主侧。",
+      "confidence": "低"
+    },
+    {
+      "id": "CHAT2-H-21",
+      "feature": "DESX 加密子对象的 vtable+24 包装器（无调用者的访问器）",
+      "original": {
+        "evidence": "pseudo/0x14000f6c0.c:1-9",
+        "behavior": "`return (*(**(a1+16) + 24))(*(a1+16))` —— 对加密子对象调虚表第 3 项（CryptoPP SimpleKeyingInterface/BlockCipher 的 BlockSize/Resynchronize 类访问器），返回值直接透传；文件头标注 callers 仅自身、reachable=False、cited_AE=False。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:42-71",
+        "behavior": "主侧用 DES.Create() + EncryptEcb/DecryptEcb 直接拿到分组长度，无对应包装器。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "在可达调用图内没有业务职责（服务语义为零），不判为主侧缺口。",
+      "todo": "",
+      "confidence": "中"
+    }
+  ],
+  "coverage": {
+    "considered": 32,
+    "declared_library_or_runtime": [
+      "0x140010780", "0x140010920", "0x1400109e0", "0x140010a40", "0x140010f70", "0x140011030",
+      "0x140011060", "0x1400110c0", "0x1400110f0", "0x1400112b0", "0x1400118d0", "0x140012200",
+      "0x140012540", "0x140012560", "0x1400126f0", "0x1400128a0"
+    ],
+    "still_unjudged": [],
+    "note": "0x140010780~0x1400128a0 这 16 个函数已逐个看过，归类依据：(a) 0x140012540 直接 `std::_Xlength_error(\"deque<T> too long\")`；(b) 0x1400118d0 是容量翻倍循环 + `0x7FC01FF007FC0`/`0x1FFFFFFFFFFFFFFF` 上限 + `8*i` 节点重分配 + 尾部 `j_j_j_free_0`，即 std::deque::_Growmap/_Reallocate，其 callees 全落在同一簇；(c) 0x140010920/0x1400109e0/0x140010f70/0x1400110f0 是 memcpy/memset 转发（返回新尾指针，0x140011060 内部 `j_memset(a1,0,a2-a1)`），无分支无全局；(d) 0x1400110c0→0x1400128a0 交换 5 个 qword 的容器描述符（deque swap / clear 原语，已在 CHAT2-H-16 判其调用方 0x1400115d0）；(e) 0x1400112b0/0x140012200/0x140012560/0x1400126f0 是节点释放与 map/迭代器加减（含 `_MSVC ` malloc 头校验 `n8<8||n8>0x27 → __fastfail(5)`）；(f) 0x140010a40 是 0x2010 字节槽位的环形/桶容器插入（被 0x140011510 的入队调用，队列语义归 G/I 域）。它们都是 MSVC STL/allocator 内联展开，没有读写 ChatServer 业务全局、不参与协议判定，故成批归库/运行时而不逐条判。剩余需逐条判的业务函数已全部落成 CHAT2-H-01..21；本轮额外看过并作为上下文的 0x140010470/0x140014870/0x140015240/0x140015a60/0x1400165a0/0x14000b300/0x14000ac20/0x14000a660 已引用为证据（0x1400165a0/0x14000b300/0x14000ac20/0x14000a660 的完整功能判定属 I 域，此处只取「分派是否看 C1/C2 头」这一 H 域必要事实）。"
+  }
+}

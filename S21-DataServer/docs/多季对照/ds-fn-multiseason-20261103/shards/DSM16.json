@@ -1,0 +1,117 @@
+{
+  "batch": "DSM16",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CLabyrinthHandler.cs::CLabyrinthHandler::HandleRankingAsync@215": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DataServer 无迷宫族（无 LabyrinthDBSet），更无联赛排行", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 同样无迷宫族", "evidence": ""},
+      "s13": {"keys": ["LabyrinthDBSet::GDReqLabyrinthInfo"], "verdict": "旧季无对应", "diff": "S13 的 LabyrinthDBSet 十支只做「按角色的迷宫信息/任务/结算」，无 T_LabyrinthLeague 排行与 LeagueState 元素位，故排行腿在本季无对手", "evidence": "DataServer/DataServer/LabyrinthDBSet.cpp:19"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无迷宫联赛职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54405", "diff": "逐段核到：`local_ec=*(param_2+0x20)` 回显、`SELECT TOP %d` 实参为硬编码 5 + `*(param_2+0x24)`(LeagueType=req[36]) + `*(param_2+0x28)`(LeagueGroup=req[40])、ORDER BY LeagueScore DESC/LastPlayDate ASC、执行失败支置 1 后仍 `FUN_1400772F0(...,0xc0=192)` 发满帧、行循环上限 5 —— 与本侧入参偏移、TOP 5、失败仍发 192B 完全同构（旧实现把 req[40] 当 LeagueType 的错位已订正）"},
+      "overall": "一致", "severity": "",
+      "note": "0x77/08 联赛排行：按类型/组取 TOP5 并叠状态表元素位，失败方向与原版同为「发满 192B 且标志置 1」。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLabyrinthHandler.cs::CLabyrinthHandler::ReadRankingRows@280": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 取行用固定列名绑定（CQuery::GetAsInteger），无「按列名 stricmp 扫 + 缺列降级」形态", "evidence": "DataServer/DataServer/LabyrinthDBSet.cpp:158"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 用 PrepareStatement 定列绑定", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54424", "diff": "原版行循环 `iVar10 < 5` + 内层 `iVar7` 逐列名扫描（`if (0 < *(short*)(&DAT_1401b6818+…))` 即字段数门）；本侧同样先扫列名再取值、上限 5 行，缺列时 Name 空/Score -1/Class -1 的降级方向按伪码 LABEL 置 -1 复现。取 `SELECT TOP 5 *` 而非显式列名，正是为保留原版的缺列降级"},
+      "overall": "一致", "severity": "",
+      "note": "排行行读取器：按列名而非位置取值，缺列降级为空名/-1，上限 5 行，与原版一致。",
+      "todo": ""
+    },
+      "S21-DataServer/src/Handlers/CLabyrinthHandler.cs::CLabyrinthHandler::ResolveLeagueElement@389": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 迷宫无 LeagueState/元素列", "evidence": "DataServer/DataServer/LabyrinthDBSet.cpp:92"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54409", "diff": "原版对 T_LabyrinthLeagueState 取首行、逐列名 stricmp 扫 LeagueElement，命中才 atoi，扫不到则停在预置 -1（帧内 0xFF）；NULL 交出空串 atoi→0。本侧三态（命中值/NULL=0/缺列=-1）同构；状态表失败或无行时原版 v58 从未赋值（栈残留 UB），本侧清零属已接受口径，且不与主查询失败混置 [16]"},
+      "overall": "一致", "severity": "",
+      "note": "从状态表首行按列名取 LeagueElement，缺列回 -1、NULL 回 0，三态方向与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLoginChainHandlers.cs::CLoginNotifyHandler::HuntingRecordUserOpenLoadAsync@955": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DataServer 全目录无 HuntingRecord 族（四季 DS 侧仅 S13 有；命中的 _alan_dl 那份是 GameServer 侧协议，不属本季 DS）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5，DSprotocol 无狩猎记录腿", "evidence": ""},
+      "s13": {"keys": ["HuntingRecord::GDReqHuntingRecordInfoUserOpen"], "verdict": "一致", "diff": "同存储过程名 WZ_HUNTINGRECORDINFOUSEROPENLOAD 为最高优先锚；S13 用 CQuery 拼串 + 列绑定回帧，本侧参数化 EXEC + 20B 定长，帧宽与字段名不同属跨代差异", "evidence": "DataServer/DataServer/HuntingRecord.cpp:68"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无狩猎记录职责", "evidence": ""},
+      "native": {"verdict": "证据不足", "evidence": "ds_all_functions.c:48604", "diff": "缺的证据：head 0xBC 不在本卡片 native_refs 内，且 `WZ_HuntingRecordInfoUserOpenLoad` 字面在 ds_all_functions.c 全库 0 命中（该库只登记了 WZ_HuntingRecordLoad :48604 与 WZ_HuntingRecordLoad_Current :49046）。0xBC/12 支按判据属内联在主分发器 FUN_1400296E0 体内的支，本轮未能读到该段分发器原文（本侧注释指向 _disp_1400296e0.c L4578-4614），故 20B 回帧、[10]=1 哨兵、无行不回包这三点无法与原版逐字节核对 ⇒ 点名补读 FUN_1400296E0 的 0xBC/12 内联支"},
+      "overall": "证据不足", "severity": "",
+      "note": "读 UserOpen 标志并回 20B 单字节帧；S13 同过程名对手已核，原版内联支本轮未读到，待补分发器段。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLoginChainHandlers.cs::CLoginNotifyHandler::CopyFixedStr@1005": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季以 sprintf 拼串写库，无进程内定长记录串拷贝", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 OfflineMode 直接落库，无 40B 内存记录", "evidence": "DataServer/DataServer/OfflineMode.cpp:67"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无此内存表", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:19288", "diff": "载体级拷贝助手：原版 map 节点值区按 strcpy_s(…,11) 写 Name/Account 并余量清零，本侧同名/同宽（11B）+ 尾部补 0，方向一致。注：本轮核到 FUN_14001B470 的入口与其为 map 插入助手的职责定位，其值区构造段未逐行复述"},
+      "overall": "一致", "severity": "",
+      "note": "定长串拷贝（写满 fieldLen 并余量补 0），对应原版 strcpy_s 11B 形态，纯载体无对外语义差。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLoginChainHandlers.cs::CLoginNotifyHandler::OfflineMapInsert@1015": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季离线/在线表走数据库，DS 内无进程内连接表", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 用 COfflineMode 的 DB 过程 + 自身数组，无「查找 miss 才插」的 map", "evidence": "DataServer/DataServer/OfflineMode.cpp:189"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 以 guild_members/character_info 等表为视图", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:19290", "diff": "职责对应 FUN_14001B470（查找 miss 才插入的 map 插入助手）+ FUN_14001B2C0（命中拷出 0x28=40B，与本案值宽互证）；本侧另把同一条 40B 记录同步喂给 0x28 的 ServerDirectory（map C），并给两张表都挂断连收回 —— 收回是原版的隐式行为（连接表按槽复用），属我方显式化，不改对外帧"},
+      "overall": "一致", "severity": "",
+      "note": "0x70 离线数据 map 写入：按角色名建键、40B 值、查找 miss 才插，与原版 map 插入助手同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/WeeklyRollLoops.cs::WeeklyRollLoops::WeeklyRollLoops@82": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 无周/日滚动调度腿（其周期活动由 GS 侧 ini 与定时器承担）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 的周期腿（GensSystem/CastleDBSet::Run）只做各自域，无怪物魂/禁卫/任务窗周滚动", "evidence": "DataServer/DataServer/OfflineMode.cpp:248"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 的周期在 MainApplication::Update 里按业务计时器驱动，无这些表", "evidence": "Server_Link/Main.cpp:114"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42888", "diff": "构造点注入的正是原版这些腿所需的依赖：日清腿 `DELETE FROM EventEntryLimit`(:42871) + `UPDATE CreacteCharacterLimit SET CreateCount=0`(:42888) + `UPDATE BattlePassDailyMissionInfo … WHERE ID=当前季`(:42892)；missionSize 对应原版从 MonsterSoulConversionMissionInfo.txt 装载的任务段数（装载器 FUN_140057610 消费方 FUN_140057BD0）。本侧把 ini 路径参数化（DSN/路径外提）属我方新增装配"},
+      "overall": "一致", "severity": "",
+      "note": "周/日滚动调度器的装配点：注入库工厂、日志、当前季 ID 与广播委托并预读任务段数，载体级。",
+      "todo": ""
+    },
+    "S21-DataServer/src/WeeklyRollLoops.cs::WeeklyRollLoops::EnsureInitAsync@108": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该调度族，亦无首拍门概念", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 各域对象的初始化在 Connect/Load 里同步完成，无共享单飞门", "evidence": "DataServer/DataServer/LabyrinthDBSet.cpp:136"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 启动期一次性 Load* 完成", "evidence": "Server_Link/GuildMatching.cpp:11"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42888", "diff": "这根门是我方新增的安全网：原版注册帧读调度器维护的进程内全局（无需等待落库），我方注册腿逐次 SELECT 周表，故用单飞 Task 让首拍在注册前完成，空库首启窗口按构造消失；CaptureOnly 不写库直接完成。不改对外帧语义 ⇒ 已接受口径，不升格有差"},
+      "overall": "一致", "severity": "",
+      "note": "首拍单飞门：幂等地把两支周状态初始化的 INSERT 腿在注册帧发出前跑完，消掉空库兜底窗口。",
+      "todo": ""
+    },
+    "S21-DataServer/src/WeeklyRollLoops.cs::WeeklyRollLoops::InitLanesAsync@120": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该族", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无怪物魂转换/禁卫续约周表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该族", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:13069", "diff": "结构对应原版的「先 SELECT，无行 ⇒ 生成 + INSERT」腿（同形证据：BattlePass 的 SELECT 命中判定 :13055-13071 走 INSERT、:13084 走 UPDATE）。本侧两支顺序跑、异常吞掉并 WARN 而不抛，让随后注册腿按库现状回退 —— 失败方向不劣于原版（原版装载失败时置 -1 / \"Dont Have Mission\"），属我方更温和，不判有差"},
+      "overall": "一致", "severity": "",
+      "note": "首拍跑怪物魂转换与禁卫续约两支的 fresh-init 落库，失败只记日志并交回注册腿回退。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs::CArcaWinGuildInsertHandler::ClampRecordCount@468": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "阿卡之战 0xF8 族四季无此玩法，S9.5 无对应过程或表", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 亦无阿卡族（其 sp 清单里无 WZ_ARCABATTLE*）", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 只有 ArkaWar（攻城形态），ServerLink 无 WinGuildInsert 语义", "evidence": "Server_Link/ArkaWar.cpp:1"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:7245", "diff": "原版 `bVar3 = *(byte*)(param_2+10)` 直接当循环上界（do/while 至 :7271），逐条按 `req[16+20i]` 起读 20B 拼 `WZ_ArcaBattleWinGuildInsert '%s',%d,%d,%d,%d`（末参硬编码 100，本侧同为常量 100）—— 条数超过 112B 栈帧容量时原版越界写（UB），本侧按容量夹到 5 并在夹及时 WARN。属已接受的越界夹取口径；落库与广播只处理夹后条数，不会写出坏帧"},
+      "overall": "一致", "severity": "",
+      "note": "把请求里的胜战盟条数夹到 112B 帧的 5 条容量；原版不夹即越界写，本侧更严且不吞广播。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs::CArcaWinGuildInsertHandler::TargetGroup@471": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季无阿卡族", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "四季无阿卡族", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "四季无阿卡族", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ArkaWar 形态不同，无按组过滤的胜战盟广播", "evidence": "Server_Link/ArkaWar.cpp:1"},
+      "native": {"verdict": "证据不足", "evidence": "ds_all_functions.c:7245", "diff": "缺的证据：本轮只读到 FUN_140009BB0（0xF8/38）的落库循环段 :7245-7275，未见分组过滤段（本侧注释指向 :7310-7317 的「槽记录分组 == req[12..13]」判据）。卡片 native_refs 对 0xF8/38 只给函数名且 SQL 列表为空，故广播分组键取自 req[12..13] 还是别处未获一手核对 ⇒ 点名补读 FUN_140009BB0 的广播段与槽记录分组字段偏移"},
+      "overall": "证据不足", "severity": "",
+      "note": "按 req[12..13] 取目标组号并夹带短帧回 0；功能定位清楚，但原版分组过滤段的偏移未一手核到。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 11, "一致": 9, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 2}
+}

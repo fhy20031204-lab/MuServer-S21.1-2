@@ -1,0 +1,59 @@
+# gs-experience-rate-20261030 · CExperienceTable 经验倍率表（第五轮）取证与验收台账
+
+日期：2026-10-30 · 归属：`GS缺口总账_2026-10-25.md` G-06/20/26 · 判据正文：`GameServer_协议与取证手册.md` 三之补四
+
+## 1. 一手伪码（`raw/`，全部由 `ida_pseudo/GameServer_pseudo/shard_*.json` 直出，未加解释）
+
+| 文件 | 地址 | 用它钉住了什么 |
+|---|---|---|
+| `loader_sub_14035CCB0.c` | `0x14035CCB0` | 行 = 9 个 token（4+4+1 次写入，步长 36 B）；`end` 逐字节收尾；EOF 亦收尾 |
+| `ctor_sub_14035CA40.c` | `0x14035CA40` | `qword_1492C3950[0] = &CExperienceTable::vftable` ⇒ 行区从 +8 起 |
+| `level_band_sub_14035D070.c` | `0x14035D070` | 普通口径：列 0/1 比 `obj+184`(Level,int16)、列 4/5 比 `obj+2320`(Reset)、列 6/7 比 `obj+2324`(MasterReset)，返回列 8；空表/不命中 ⇒ 100 |
+| `master_band_sub_14035D130.c` | `0x14035D130` | 大师口径：第一对换成列 2/3 比 `obj+1924`(MasterLevel)，后两对同判据 |
+| `memscript_token_sub_1403B9CE0.c` | `0x1403B9CE0` | `:110..114` 独立 `*` token ⇒ 取 `dword_14083FA28`；数字缓冲含 `- . * 0-9` 后交 `atof` |
+| `legacy_sub_1403F95B0.c` | `0x1403F95B0` | 末段 `v56 = v33/100 * v32/100`（:248）；大师旗 `v10`（:64..74）选 `D130` 否则 `D070`（:223/:245/:180） |
+| `renewal_solo_sub_1403F9D60.c` | `0x1403F9D60` | renewal 无队伍号贡献者的算式，末段同款（:229） |
+| `party_trad_sub_1403FA570.c` | `0x1403FA570` | 传统组队末段 `v85 = v64/100 * v63/100`（:493） |
+| `party_renewal_sub_1403FB380.c` | `0x1403FB380` | 新式组队末段（:349）⇒ 且 `*(a4+216)=v70` 在其后（:355）⇒ 金币种子必须晚于倍率段 |
+| `fifth_branch_sub_140285C50.c` | `0x140285C50` | 第五支同款末段（:262/:356）——本仓**未接**，已在手册登记 |
+
+## 2. 脱壳镜像直读（`*` 的钉值）
+
+```
+python - <<'EOF'
+import struct
+f=open('dump/GameServerU.exe','rb')
+f.seek(0x14083FA28-0x140000000); print(f.read(4).hex(), struct.unpack('<f',f.read(0))[0])
+EOF
+→ 000080bf ⇒ -1.0f        （同法复核 dword_14083F9D4 = 254.0f、dword_14083F860 = 1.0f 与既有账一致）
+```
+注：本镜像的 PE 头 `ImageBase` 已被脱壳器打成 `0x6` 且前六个节名被抹，但节表 `VirtualAddress == PointerToRawData`，
+故 `文件偏移 = VA - 0x140000000` 成立；读的是 `.data` 段常量，不改写任何文件。
+
+## 3. 部署件代别
+
+`S21-GameServer/Data/Util/ExperienceTable.txt` = 1,085 B / md5 `2f251a796a7d6a123db9d8fcaafd94b5`，
+与 S21 权威包 `E:/MU单机/S21/奇迹s21/MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026/Data/Util/ExperienceTable.txt`
+逐字节相同，也与仓内 reference 的 S20.2-3 那份相同 ⇒ 两代同件（列序注释见件首）。
+
+## 4. 台架日志
+
+| 日志 | 结果 |
+|---|---|
+| `bench-summary.txt` | 六道 `--self-test / --numeric-consumer-test / --monster-reward-gap-test / --party-test / --movement-test / --lock-order-test` 全 EXIT:0 |
+| `bench--self-test.log` | `ASSERTIONS EXECUTED: 10369`（上轮 10354 ⇒ +15） |
+| `bench--numeric-consumer-test.log` | `NUMERIC CONSUMERS SELF-TEST PASSED (177 assertions)`，其中经验倍率轮 14 条 |
+| `bench--monster-reward-gap-test.log` | 生产腿：50% ⇒ 31660 · 100% ⇒ 63320 恒等 · 大师旗改走 `ForMasterLevel` |
+| `bench--party-experience-test.log` | 夹具订正后 legacy + renewal + boundaries 三段全绿 |
+| `pex-c1/c2/c3`（下表） | 控制实验：倍率段整段摘掉后仍三连红 ⇒ 归因与本轮无关 |
+
+## 5. 组队经验台架的既有腐化（本轮顺手修，控制实验留证）
+
+- 现象：`party-experience: the production death path independently places one public gold bag（实得 0，金袋起点 0，期望 1）`，确定性复现 3/3。
+- 控制实验：`src/GameServerHost.RewardPlan.cs` 删去 4 处倍率段 ⇒ 重建 ⇒ 仍 3/3 红（日志见
+  `bench--party-experience-test.log` 同目录的三次摘除运行：`pex_c1..c3`，摘要
+  `gold bag（实得 0，金袋起点 0，期望 1）`），⇒ **与 CExperienceTable 刀无关**。
+- 根因一：结算顺序「经验帧(:61) → 任务/掉落(:102+) → 金币袋」，而判据以「读到 0x9C 帧」为同步点 ⇒ 改为 ≤3 s 有限等待后再判。
+- 根因二：击杀链发出的 DS 任务计数查询会被裸 `ReadDevsRequestAsync` 当成断线存档读回（帧长远短于 9092）⇒
+  存档按 head `0x30`、重选按 `0x04/00` 定向取（夹具的 deferred 机制保证不丢帧）。
+- 两处都由 `R93` + `bench--party-experience-test` 钉住；未放宽任何判据。

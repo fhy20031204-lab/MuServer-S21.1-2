@@ -1,0 +1,113 @@
+{
+ "producer": "Test Bot/parity_gaps.py",
+ "tier_policy": "live-bot only",
+ "vectors": [
+  {
+   "id": "BOT-G01 bot 0x12",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 重写不发 0x12（玩家出现）",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x12"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/ab_diff_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G02 bot 0x37",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 重写不发 0x37（Life/Shield 同步）",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x37"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/downlink_baseline_20261105.json",
+    "evidence/ab_diff_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G03 bot 0x55",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 重写不发 0x55（五维重算通知）",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x55"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/downlink_baseline_20261105.json",
+    "evidence/ab_diff_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G04 bot 0x0E",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 重写缺 60s 会话看门狗",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x0E"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/heartbeat_wire_0x10_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G05 bot 0x3D,0x14",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 视野半径 15 vs 原版 12（切比雪夫）",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x3D",
+    "0x14"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/viewport_range_analysis_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G06 bot 0x12",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 0x12 记录里角色名落在 [26..33]，原版在 [24..31]",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x12"
+   ],
+   "status": "needs-confirm",
+   "evidence": [
+    "evidence/ab_appear_offset_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G07 bot 0x13",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 0x13 对象出现：重写单条 33B×N，原版批量（5 + 28×N）",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x13"
+   ],
+   "status": "open",
+   "evidence": [
+    "evidence/ab_diff_20261105.json"
+   ]
+  },
+  {
+   "id": "BOT-G08 bot 0x0D",
+   "source": "Test Bot Test Bot（source=bot，全部由 wire 激励/观测产出） · 0x0D 文本帧尾部 3 字节：原版非零、重写恒 0",
+   "tier": "live-bot",
+   "side": "rewrite",
+   "head": [
+    "0x0D"
+   ],
+   "status": "needs-confirm",
+   "evidence": [
+    "evidence/ab_diff_20261105.json"
+   ]
+  }
+ ]
+}

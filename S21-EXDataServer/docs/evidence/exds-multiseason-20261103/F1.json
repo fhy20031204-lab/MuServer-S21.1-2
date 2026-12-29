@@ -1,0 +1,593 @@
+{
+  "face": "F1-好友邮件聊天桥",
+  "verdicts": {
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::TryUnwrapChatRoute@76": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 好友族帧裸头直达 ProtocolCore（case 0x60 等在 EDSprotocol.cpp:401 起），其 case 0xE1 是公会状态分派（GDGuildReqAssignStatus），无好友隧道拆包职责", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300/370/401"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5：好友族裸头直达，0xE1 为公会分派，无隧道拆包", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305/406"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::CSDataRecv@45"], "verdict": "一致", "diff": "同为 C1 取[3]/C2 取[4] 为内层头、长度-1 重建内层帧；主侧额外把内层头作为分派参数返回（与原生 sub_140005CD0 一致），S13 重建后按重建帧头分派，等价", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:45"},
+      "overall": "一致",
+      "note": "0xE1 隧道是 S21 原生 sub_140005CD0 的产物；S9.5/S12 好友帧不套隧道，S13 有等价拆包。主侧与原生一致（C2 帧 [2]=长度低位不再当头）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::WrapForGameServer@112": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 好友族回帧经 DataSend 裸发，不插 0xE1", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:377"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5 裸发", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:382"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::CSDataSend@8"], "verdict": "一致", "diff": "同为发往 GS 时插 0xE1 且长度+1（C1/C2 两形都处理）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:8"},
+      "overall": "一致",
+      "note": "出站包隧（原生 sub_140005BF0）：主侧与 S13 等价，S9.5/S12 无此层。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseMember@140": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListRequest"], "verdict": "一致", "diff": "帧形相同：Number@4、Name@6[10]（FHP_FRIENDLIST_REQ size 0x12）；S9.5 还读 pServer@0x10 作状态源，主侧状态取注册记录 +108 低位（原生口径），语义等价", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:22"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:22"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "同帧形；S13 Name 槽声明为 [11]（旧季 11 字节名），主侧对齐原生 10 字节", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:9"},
+      "overall": "一致",
+      "note": "0x60 入站解析与三季同构；名字槽 10B 对齐原生，11B 为旧季形状。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseFriendStateUpdate@150": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendStateClientRecv"], "verdict": "一致", "diff": "入站 0x62 = Name@6[10]+State@16，与 FHP_FRIEND_STATE_C 完全同形（与出站 0x62 的 [16]=改名者名相区分，主侧按方向分开解析）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:61"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendStateClientRecv"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:61"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendStateClientRecv@183"], "verdict": "一致", "diff": "S13 结构体同形（CSProtocol.h），但处理函数为空壳，见 HandleFriendStateAsync 行", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:17"},
+      "overall": "一致",
+      "note": "方向专用解析（入站 [16]=状态字节）与三季帧形一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseFriendChange@156": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "0x63/0x65 共用帧 Number@4+Name@6[10]+FriendName@0x10[10]，与 FHP_FRIEND_ADD_REQ 完全同形", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:81"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:81"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "同帧形，S13 名字槽 [11]", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:25"},
+      "overall": "一致",
+      "note": "0x63/0x65 请求帧三季同形；主侧越界读夹零（原生读栈残）为已登记约定。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseWaitFriendAddAnswer@162": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAddRequest"], "verdict": "一致", "diff": "Result@3+Number@4+Name@6+FriendName@0x10 与 FHP_WAITFRIEND_ADD_REQ 同形", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:100"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:100"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "同帧形（CSProtocol.h:33）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:33"},
+      "overall": "一致",
+      "note": "0x64 应答帧三季同形。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseChatRoomCreate@179": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateReq"], "verdict": "一致", "diff": "Number@4+Name@6[10]+fName@0x10[10]、帧止于 [25]，与 FHP_FRIEND_CHATROOM_CREATE_REQ（size 0x1A）同形；主侧追加的 SelfIp@26/FriendIp@42 两格 16B IP 为本仓扩展（原生无 0x50 生产者，缺省解析为 null 不发送）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2921"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2972"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 ChatServerProtocolCore 无 0x66 分支，该季 DataServer 自任聊天服务、无建房桥", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x66 请求帧与 S9.5/S12 同形且对齐原生（帧止于[25]，无 0x1A/0x1C 字段——旧台账误读已纠正）；IP 格为本仓有意扩展。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseChatRoomInvitation@195": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "Number@4+Name@6+FriendName@0x10+RoomNumber@0x1A+WindowGuid@0x1C 与 FHP_FRIEND_INVITATION_REQ（size 0x20）同形；InvitedIp@32 为主侧同款扩展格", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2997"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:3053"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 0x74 入站分支（其旧台账所记 0x67 是 S20 侧另一形状，S13 本季 DataServer 树无此帧）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x74 请求帧与 S9.5/S12 同形（含 WindowGuid@0x1C）；历史行 97/101 指出的「不读 Number/WindowGuid」在现行代码已不成立。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildFriendResult@207": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "28B 应答同形：Result@6、Name@7[10]、FriendName@17[10]、[27] 对端服码；S9.5 三帧（0x63/0x64/0x65）均填 [27]，原生 0x63 仅互为好友时填对端状态、0x64/0x65 [27] 为栈残，主侧写 0xFF（确定性优于原生口径）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:90"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:90"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendDelRequest@356"], "verdict": "一致", "diff": "同 28B 形；S13 [27] 填 GetServerCodeByName，主侧对齐原生（互为好友=对端状态，否则 0xFF）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:356"},
+      "overall": "一致",
+      "note": "0x63/0x64/0x65 共用 28B 应答；[27] 三季处置不同，主侧按原生（GS 读作对端服索引，0xFF=未知）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildFriendPush@234": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::SendState"], "verdict": "一致", "diff": "28B 0x62 推送同形：Number@4、收件名@6[10]、改名者名@16[10]、状态@26，与 FHP_FRIEND_STATE 一致", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:72"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::SendState"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:72"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendStateRecv@593"], "verdict": "一致", "diff": "同形（S13 名字槽 [11]）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:614"},
+      "overall": "一致",
+      "note": "0x62 出站推送三季同形。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildWaitAddNotify@248": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "26B 0x61 同形：Number@4、本名@6、申请者@16，与 FHP_WAITFRIENDLIST_COUNT 一致", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:53"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:53"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendListResult@570"], "verdict": "一致", "diff": "同形", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:576"},
+      "overall": "一致",
+      "note": "0x61 等待通知帧三季同形。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildFriendListAnswer@274": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "C2 名册：Number@4、Name@6[10]、Count@16、MailCount@17、Server@18、每友 11B（名+状态）；S9.5 头 18B（无 [19]），原生 20B 且 [19] 为栈残，主侧写 0（确定性口径）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:41"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:41"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 FHP_FRIENDLIST_COUNT 无 Server@18 字节、头更短，条目状态=在线服码/0xFF", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:102"},
+      "overall": "一致",
+      "note": "名册应答对齐原生 sub_140008140（20B 头+11B 条目）；跨代头长差异按规范只作说明。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildMailPush@305": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::MemoHeaderSend"], "verdict": "一致", "diff": "92B C2 0x71：Number@4、MemoIndex@6、发件名@8、收件名@18、wDate@28(30B)、Subject@58(32B)、bRead@90；S9.5 FHP_FRIEND_MEMO_LIST 的 Subject 槽 60B（帧 119B），跨代帧长对齐原生", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:181"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::MemoHeaderSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:181"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoList@640"], "verdict": "一致", "diff": "同 0x71 推送语义，帧形按 S13 头", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:646"},
+      "overall": "一致",
+      "note": "邮件到达/列举推送对齐原生 sub_140005480（92B、Subject 32B）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildMailSendAnswer@333": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "24B C1 0x70 应答都在，但字段序跨代不同：S9.5 FHP_FRIEND_MEMO_SEND_RESULT 为 Result@10+WindowGuid@14，原生/主侧为 Result@16+回显@20；回显语义同（请求 [8..11] 的 u32）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:162"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:162"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoSend@405"], "verdict": "一致", "diff": "S13 字段序同 S9.5（Result@10/WindowGuid@14）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:407"},
+      "overall": "一致",
+      "note": "0x70 应答对齐原生 sub_1400075A0（Result@16、[20..23] 回显请求 [8..11]，[3]/[17..19] 原生栈残→主侧写 0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildMailReadAnswer@351": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoReadReq"], "verdict": "一致", "diff": "变长 C2 0x72：Number@4、Name@6、MemoIndex@16、体长@18、正文@42 同位；跨代差异：S9.5 Photo[18]@20+Dir@38+Act@39，原生/主侧 Photo[20]@20+Dir@40+Act@41", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:204"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoReadReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:204"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoReadReq@502"], "verdict": "一致", "diff": "同形（Photo 18B 槽）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:512"},
+      "overall": "一致",
+      "note": "0x72 读信应答对齐原生 sub_140007230（42+体长，体截 1000）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildMailEraseAnswer@384": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoDelReq"], "verdict": "一致", "diff": "18B C1 0x73 与 FHP_FRIEND_MEMO_DEL_RESULT 完全同位：Result@3、MemoIndex@4、Number@6、Name@8[10]", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:242"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoDelReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:242"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoDelReq@545"], "verdict": "一致", "diff": "同形", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:547"},
+      "overall": "一致",
+      "note": "0x73 删信应答四季同形同位。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseMailSend@410": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "0x70 入站字段位完全同位：Number@4、回显@8、Name@12[10]、ToName@22[10]、Subject@32(32B)、Dir@64、Action@65、MemoSize@66、Photo@68、正文@88；跨代差异仅 Photo 槽 18B(S9.5/S13) vs 20B(原生/主侧)", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.h:131"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.h:131"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoSend@405"], "verdict": "一致", "diff": "同位（S13 Subject 槽声明 [32]）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.h:50"},
+      "overall": "一致",
+      "note": "0x70 寄信请求四季同位；主侧体长越界夹零、>1000 拦截与原生一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildChatRoomCreateResult@457": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "52B 0x66 同形同位：Result@3、Number@4、Name@6、FriendName@0x10、ServerIp@0x1A(15B,[41]空)、RoomNumber@0x2A、Ticket@0x2C、Type@0x30；S9.5 仅 result=1 由重组方填 IP（szWANIP），主侧同门（地址来自配置）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2881"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2931"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无聊天室桥（无 0x66/0x74/0xA0/0xA2）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x66 结果帧对齐原生 sub_140008A70 重组（含 result=1 才填地址、[41] 空）；历史行 98 的「sub 位让给 serverCode」在现行代码已不成立。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildChatRoomInviteResult@487": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "20B 0x74 应答同位：Result@3、Number@4、发起者名@6[10]、WindowGuid@16（回显）；与 FHP_FRIEND_INVITATION_RET 一致", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2997"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:3053"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x74", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x74 结果帧对齐原生 sub_140006CB0（回显 Number/Name/WindowGuid）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseChatRoomCreateAnswer@517": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "44B 0xA0 应答解析同位：Result@3、RoomNumber@4、Name@6、FriendName@0x10、Number@26、路由槽@28、Ticket@32、Type@40；S9.5 侧由 lpMsg->ServerId（回显槽）路由，语义同", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2881"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2931"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0xA0 入站", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0xA0 应答解析对齐原生 sub_140008A70（[28..29]=A0 回显的 EXDS 连接槽作路由键）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ParseChatRoomReinvitation@531": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无 0xA2 入站分支（重邀流程为 S21 原生新增）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 无 0xA2（全文件 0 处）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0xA2", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0xA2 重邀解析（Room@4/Name@6/Ticket@16）对齐原生分派器内联支（shard_000 0x140005DB0 case 0xA2）；旧季三季均无此帧。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildChatServerRoomCreate@542": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FCHRoomCreateReq"], "verdict": "一致", "diff": "32B A0 同语义：双名@3/13、[24..25] 请求者号、[26..27] 请求者路由槽、[28..29] 对端号、[30..31] 对端路由槽；S9.5 [26..27] 填 ServerId（GS 连接索引）并由 ChatServer 回显作路由键，主侧填 EXDS 连接槽，等价；[23] 原生栈残→主侧 0", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2855"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FCHRoomCreateReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2903"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 A0 出站（无聊天服桥）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "A0 建房请求对齐原生 sub_1400065D0 出口；路由槽语义（连接索引而非服码）与历史行 369 的修复一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildChatServerRoomInvite@564": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FCHChatRoomInvitationReq"], "verdict": "一致", "diff": "22B A1 同位：Room@4、被邀名@6、被邀号@16、被邀路由槽@18、Type@20=1；S9.5 填 FriendServerId（连接索引）同语义", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2973"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FCHChatRoomInvitationReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:3028"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 A1 出站", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "A1 邀请请求对齐原生 sub_140006CB0 出口（历史行 370 的「服码替代槽号」已修）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildChatServerIpAuthorization@594": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "全树无 0x50 帧构造", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2840"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "全树无 0x50", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2888"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x50", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:8"},
+      "overall": "我们多实现",
+      "note": "35B 0x50 IP 准入授权：原生 EXDS/JoinServer/GS 全无生产者（报告 #29 P0-1，ChatServer 默认 ControlIPActive=1 时票据不可用）；主侧在 A0/A1 前补发，属有意补链，非对原生偏离。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::ReadFixedString@605": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::GetFriendMaster"], "verdict": "有差", "diff": "旧季名字段为裸字节 strncpy/strcmp（字节透明，GBK 名原样流转）；主侧 Encoding.ASCII.GetString 把 >0x7F 字节读成 '?'(0x3F)，非 ASCII 角色名在名册/查找/SQL 名匹配全链路失真", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:26"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::GetFriendMaster"], "verdict": "有差", "diff": "同 S9.5（裸字节搬运）", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:26"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "有差", "diff": "S13 同为 memcpy/GetAsString 裸字节", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:129"},
+      "overall": "有差",
+      "severity": "中",
+      "note": "名字读码非字节透明：非 ASCII 名（外部输入）经 ASCII 解码损毁后连好友查找、T_FriendMain 名匹配都失败；S20 台账行 39/53 在其他面已登记同款并改 GBK。ASCII-only 服不受影响。",
+      "todo": "S21-EXDataServer/src/ExProtocol.cs:605 ReadFixedString（及 WriteFixedString）改按 GBK（代码页 936）或 latin-1 字节透明解码/编码，与 S20-GameServer/S20-JoinServer 已修口径统一"
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::WriteFixedString@616": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "有差", "diff": "旧季 strncpy 原字节回填；主侧 Encoding.ASCII.GetBytes 把非 ASCII 字符写为 '?'，与 ReadFixedString 同根源", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:352"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "有差", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:337"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "有差", "diff": "S13 memcpy 原字节", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:129"},
+      "overall": "有差",
+      "severity": "中",
+      "note": "与 ReadFixedString 同一缺陷的写半：出站名册/推送里的非 ASCII 名被替换为 0x3F。清零+截断行为本身与旧季一致。",
+      "todo": "S21-EXDataServer/src/ExProtocol.cs:616 同上一条一并改 GBK/字节透明编码"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFriendFrameAsync@423": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "分支集同（0x60/0x62..0x66/0x70..0x74/0xA0）；S9.5 无 0xA2 支且好友帧裸头直达（无隧道层）；未知头 S9.5 走 ProtocolCore 总 default，主侧按原生 sub_140005DB0 打 Unk Friend Packet", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同 S9.5（0xA2 全文件 0 处）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::ChatServerProtocolCore@82"], "verdict": "一致", "diff": "S13 只分派 0x60/0x62..0x65/0x70..0x73 九支，缺 0x66/0x74/0xA0/0xA2（该季无聊天室桥，见对应行）；也无 default 日志", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "内层分派对齐原生 sub_140005DB0（13 支+default 日志）；S13 缺的四支由 0x66/0x74/0xA0/0xA2 各行单独记。历史行 89 的「0x62/0x70~0x73 未实现」已修。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleMemberAsync@490": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListRequest"], "verdict": "一致", "diff": "步骤序同：节点登记→DB 读名册→回名册→0x61→状态扇出→邮件推送→公会/组队匹配连接腿；S9.5 的 PMATCHING 腿为 GuildMatchingSendAcceptAndRejectInfo+PartyMatching ConnectMember，主侧按原生 7AD0:132-211 的 PartyRenewaInfo/快照/交接腿", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:475"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:481"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13：WZ_UserGuidCreate 每连必调（原生/主侧仅查无行才建）；名册后无连接期 0x62 状态扇出（改由 GS 进出事件 FriendStateRecv 驱动）；无 PMATCHING 腿；0x61/邮件腿同在", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:117"},
+      "overall": "一致",
+      "note": "0x60 主链对齐原生 sub_140007AD0（含节点+936 清零、邮件在状态扇出后、PMATCHING 半）；历史行 89「0x60 改为在线登记」已修回读表语义。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::SendFriendListAnswerAsync@540": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同为逐友交换状态+回名册；S9.5 条目状态=互为好友?对方 m_btState:-1，无原生 8140 的 30000/mod20/chat-veto/-3 细化与双向路由字段回写（旧季简化，不作判据）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:326"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:331"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 条目状态=对方在线?其服码:0xFF（查 CharacterManager），无互为好友校验、无回写", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:151"},
+      "overall": "一致",
+      "note": "名册生成对齐原生 sub_140008140 逐条（peer 缺席 0xFF、30000→0xFF、peer.State%0x14、veto→0xFF、-3→0xFD、双向 marker/state/conn 回写、[18]=Code60?0xC8:服码低位、[19] 确定性 0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::PushWaitAddNotifyOnConnectAsync@608": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "同为连上时查 T_WaitFriend 首行推 0x61（S9.5 无行不发）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:404"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:409"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendListResult@570"], "verdict": "一致", "diff": "S13 把 T_WaitFriend 全部行各推一条 0x61（原生/主侧只推首行）——旧季自身行为，diff 记录", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:570"},
+      "overall": "一致",
+      "note": "连接期 0x61 对齐原生 sub_140008630（此后 +936 清零、时序在状态扇出前）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::PushMailRowsAsync@633": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::MemoListSend"], "verdict": "一致", "diff": "同为按 GUID 全量推 T_FriendMail（无 bRead 过滤）；S9.5 guid 取内存 master，主侧 node.Guid（0x60 时已加载）等价", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:974"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::MemoListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:994"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoList@640"], "verdict": "一致", "diff": "S13 每行同样全量推 0x71", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:640"},
+      "overall": "一致",
+      "note": "0x71 全量推送对齐原生 sub_140005480（无 bRead 过滤、每行自带 bRead 字节）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFriendStateAsync@669": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendStateClientRecv"], "verdict": "一致", "diff": "三态分支同：0→拒聊(-2/0xFE)、2→-3(0xFD)、默认→恢复本服状态并放行，然后向在线好友扇出；S9.5 把状态写回 m_btState，主侧分写 ChatAllowed/SecondaryState（对齐原生 +924/+928）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:859"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendStateClientRecv"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:874"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 case 0x62 落到空函数（CSProtocol.cpp:183 为空体），客户端聊天状态变更在该季 EXDS 侧不生效", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:183"},
+      "overall": "一致",
+      "note": "0x62 入站对齐原生 sub_1400078E0（两参、从不回帧给发送方）；历史行 89「0x62 未实现」已修。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::FanOutToOnlineFriendsAsync@706": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::SendStateToAllFriends"], "verdict": "一致", "diff": "同为槽 1 起扫、跳 30000/空位、只发在线好友；S9.5 额外要求互为好友（FriendExists）并按服码反查连接，主侧按原生直接用内存表", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:445"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::SendStateToAllFriends"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:451"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendStateRecv@593"], "verdict": "一致", "diff": "S13 等价腿为 DB 驱动（T_FriendList 全行、在线判定查 CharacterManager、状态=服码/0xFF），触发源是 GS 进出事件而非 EXDS 0x60/0x62", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:593"},
+      "overall": "一致",
+      "note": "状态扇出腿对齐原生 7AD0/78E0 共用形（离线跳过不排队）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFriendAddAsync@734": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "同为单条 28B 应答+满员/已好友门+WZ_WaitFriendAdd 判定+对端腿；跨代差异：S9.5 自加=5、DB 杂错=2（原生/主侧 5=建行重试、其余=0）、S9.5 已好友门先于满员门（原生满员先）、S9.5 互为好友时 0x62 发给请求方自身服（旧季怪癖）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:583"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:591"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "S13 分支简化：无内存满员/已好友门、无 {0,8}→1 折叠与 5→WZ_UserGuidCreate+重试，仅 result==8 才走 WZ_FriendAdd；0x61/0x62 推送腿条件与原生不同", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:188"},
+      "overall": "一致",
+      "note": "0x63 对齐原生 sub_1400060F0（满员>50→3 先、已好友→4、{0,8}→1、6→6、5→建行重试、对端腿与 [27] 语义逐支核对 shard_000 0x1400060F0）；历史行 89/367「未回结果帧」已修。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::WaitFriendAddResultAsync@770": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::AddDBWaitFriend"], "verdict": "一致", "diff": "同为 EXEC WZ_WaitFriendAdd 取首列；映射跨代：S9.5 {0,8}→1、6→6、(1,6)→0、其余→2，主侧按原生 {0,8}→1、6→6、5→WZ_UserGuidCreate+同参重试、其余→0", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:554"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::AddDBWaitFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:561"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "S13 内联无重试腿、无折叠映射（result==8 才续）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:190"},
+      "overall": "一致",
+      "note": "5→WZ_UserGuidCreate 后同参重试（sub_140004F30 换参细节）与失败回 0 不落重试，均按 shard_000 0x1400060F0 核对。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::PushFriendAddedAsync@825": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "对端腿同构：对端离线只改内存（号 1/槽 0xFFFF/态 255）；互为好友→应答 [27]=对端状态且跳过 0x61；否则 0x61（S9.5 无 +936 计数门）+0x62 推对端；S9.5 互为好友分支把 0x62 发给请求方自身服（SendState(aIndex,..)）为旧季怪癖", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:640"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:648"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "S13 无互为好友腿与计数门：result==1 时 0x62 推对端、另一分支推 0x61", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:224"},
+      "overall": "一致",
+      "note": "成功腿对齐原生 60F0（0x61 仅当 +936==0 且 DB 仍有等待行；0x62 收件人=对端、改名者=请求方、状态=请求方记录 +108 低位）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleWaitFriendAddAnswerAsync@880": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAddRequest"], "verdict": "一致", "diff": "跨代差异：S9.5 拒绝（Result==0）也回 0x64 帧（Result=2）并删等待行；原生/主侧拒绝分支无任何回帧（shard_000 0x140007F50 else 支无 5BF0）。接受腿 S9.5 结束后无条件重推 0x61，主侧按原生仅 +936<0 时重推", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:815"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAddRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:829"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "S13 拒绝回帧+接受失败不删等待行（原生/主侧 result 2/3 均删）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:306"},
+      "overall": "一致",
+      "note": "0x64 对齐原生 sub_140007F50：先 --node+936、拒绝不回帧、接受恒回 28B、result==2 删等待行、之后 +936<0 才补 0x61；历史行 89/368「只记日志不落库不回帧」已修。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::FriendAddResultAsync@922": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAdd"], "verdict": "一致", "diff": "同为 WZ_FriendAdd→内存入槽→0x62 推对端；S9.5 满员门 ==50、无既有名扫描（FriendExists 等价）、失败统一 0；主侧按原生 >=49→3（先删等待行）、列 2→2、既有名/无空槽→0、入槽号=对端在线?其号:0", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:780"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::WaitFriendAdd"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:794"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "S13 无独立助手：WZ_FriendAdd 后仅推 0x62，无满员/既有/空槽门", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:318"},
+      "overall": "一致",
+      "note": "接受腿对齐原生 sub_1400087A0（含 0x62 帧字段源与状态=应答者 +872）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::WaitFriendDelAsync@991": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DelDBWaitFriend"], "verdict": "一致", "diff": "同为 EXEC WZ_WaitFriendDel，取列非 0 记日志；主侧 CaptureOnly 跳写为本仓模式开关", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:698"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DelDBWaitFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:709"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "S13 拒绝腿内联同过程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:308"},
+      "overall": "一致",
+      "note": "对齐原生 sub_1400056F0（列==0 才算成功，仅日志无回帧）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::PushWaitAddNotifyAsync@1006": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "同为查 T_WaitFriend 后向给定槽推 0x61；S9.5 无「仅 +936<0」门（该计数器为原生独有）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:404"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendWaitSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:409"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "S13 在加好友 else 支推 0x61，条件不同", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:266"},
+      "overall": "一致",
+      "note": "0x64 后补推对齐原生 7F50（槽=应答者自己的分派槽，成功后 ++node+936）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFriendDeleteAsync@1035": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendDelRequest"], "verdict": "一致", "diff": "同为恒回 28B 0x65+对端在线推 0x62(0xFF)；差异：S9.5 内存无此友则不调 DB（结果 0），主侧按原生同序（slot0 起扫→清槽→WZ_FriendDel）；S9.5 成功判据仅列 1，主侧按原生列 5/失败也回 1", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:918"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendDelRequest"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:935"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendDelRequest@356"], "verdict": "一致", "diff": "S13 无内存名册门，直接 WZ_FriendDel 后按列值回帧+对端 0xFF 推送；节点不在线也照常处理（原生/主侧无节点时仍回帧但结果字节为栈残/0）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:356"},
+      "overall": "一致",
+      "note": "0x65 对齐原生 sub_140006990（slot0 起扫、清 marker 与 --Count、列 1/5/执行失败→1 其余→0、应答后对端 0xFF 推送）；[27] 原生栈残→主侧 0xFF。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::FriendDelResultAsync@1074": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DelDBFriend"], "verdict": "一致", "diff": "同为 EXEC WZ_FriendDel 取首列；S9.5 成功判据==1（5/失败→0），主侧按原生 1/5/执行失败→1", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:751"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DelDBFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:764"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendDelRequest@356"], "verdict": "一致", "diff": "S13 列值直通应答", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:370"},
+      "overall": "有差",
+      "severity": "低",
+      "note": "对原生 sub_140006990 的唯一残余分叉：执行失败→1 一致，但「EXEC 成功而 SQLFetch 无结果集」原生回 0、主侧因仓储把失败/无行合并为 -1 也回 1。WZ_FriendDel 实际恒返回结果集，触发面极窄；代码注释已自认该合并。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleMailSendAsync@1113": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "同为 >1000 拦截→WZ_WriteMail→24B 应答恒发→成功且收件在线推 92B 0x71（wDate=now、bRead=2、Subject 原块）；跨代：S9.5 应答 Result@10/WindowGuid@14（原生/主侧 @16/@20）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1094"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1118"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoSend@405"], "verdict": "一致", "diff": "S13 无 MemoSize>1000 拦截（MemoBuff 1000B 直接按帧长 memcpy，旧季自身隐患）；到件推送改为按 MemoIndex 重查 DB 回填", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:436"},
+      "overall": "一致",
+      "note": "0x70 对齐原生 sub_1400075A0（结果映射 >=0→1/-6→6/-3→3/-2→2/其余→0、推送路由=收件人连接槽）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleMailListAsync@1183": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoListReq"], "verdict": "一致", "diff": "同为按名找成员→全量 0x71；S9.5 guid 取内存，主侧 node.Guid（<0 早退）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1012"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoListReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1033"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoListReq@489"], "verdict": "一致", "diff": "S13 每次现查 T_FriendMain 取 GUID（查无行时 guid=0 继续跑）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:489"},
+      "overall": "一致",
+      "note": "0x71 列举对齐原生 sub_140007170（成员不在册则无帧）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleMailReadAsync@1201": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoReadReq"], "verdict": "一致", "diff": "同为成员在册才处理、无行也回 42B 零帧、bRead==0 回写已读、SQL 失败无帧；跨代：S9.5 Photo 18B、Dir/Act@38/39（原生/主侧 20B、@40/41）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1226"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoReadReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1252"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoReadReq@502"], "verdict": "一致", "diff": "S13 不读 bRead 列、无条件 UPDATE bRead=1，且 GUID 查无行不早退", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:502"},
+      "overall": "一致",
+      "note": "0x72 对齐原生 sub_140007230（体长按首个 NUL、>1000 先打 Mail size error 再截断）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleMailEraseAsync@1252": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoDelReq"], "verdict": "一致", "diff": "同为 EXEC WZ_DelMail 后恒回 18B；S9.5 无成员在册门（原生/主侧要求在线，无节点无帧）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1303"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendMemoDelReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1321"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoDelReq@545"], "verdict": "一致", "diff": "S13 同无在册门", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:545"},
+      "overall": "一致",
+      "note": "0x73 对齐原生 sub_140006F70（列 1→应答 1，否则日志+0；执行失败也无帧歧义）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleChatRoomCreateAsync@1293": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateReq"], "verdict": "一致", "diff": "六分支对齐原生 65D0：无 ChatServer→回 2、请求者不在线→静默（S9.5 回 -1）、非好友→回 0、请求者 veto→静默（S9.5 经状态查服失败回 -1）、对端离线→回 0、对端 veto→静默、成功只发 A0 不回帧；主侧另在 A0 前补 0x50（原生全栈无 0x50 生产者，有意补链）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2921"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2972"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x66/聊天室桥", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x66 对齐原生 sub_1400065D0 逐支（含二次 ChatServer 扫描失败静默）；历史行 86「缺好友校验/回帧时机错」已修（等 0xA0 应答后回 52B）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleChatRoomInviteAsync@1415": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "同为 20B 应答恒发+A1 条件发；跨代门差异：S9.5 门=发起者与被邀者好友关系+被邀者状态可查（隐含 veto），原生/主侧门=被邀者在册+被邀者 veto（不查好友关系、不看发起者）；ChatServer 缺失两者都仍回 1（只丢 A1）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2997"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomInvitationReq"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:3053"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x74", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x74 对齐原生 sub_140006CB0（查 req[16..25] 被邀者、单门 +924、A1 槽=被邀者连接索引）；A1 前补 0x50 为有意扩展。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleChatRoomCreateAnswerAsync@1489": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "同为不转发 0xA0 而按其字段重组 52B 0x66 并按回显槽路由；差异：S9.5 无「ChatServer 槽必须在位」前置门（原生/主侧无 ChatServer 槽即丢弃）、S9.5 无房间号回写内存（原生/主侧 8A70 回写 node+672）、地址源 szWANIP vs 配置", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2881"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2931"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0xA0", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0xA0 对齐原生 sub_140008A70（Result=1 才填地址、回写 friend 房间号槽 0 起扫）；历史行 87「按固定偏移猜名字」已修。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleChatRoomReinvitationAsync@1525": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无 0xA2 入站", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 无 0xA2", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无 0xA2", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0xA2 对齐原生分派器内联支：查名→veto 仅日志静默→52B Result=1/Type=2/地址恒填，路由=节点自己的连接槽（原生经槽表取连接，等价）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::SendChatRoomResultAsync@1555": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "0x66 失败腿的回帧载体：S9.5 由本地构造的 Result 结构走 FriendChatRoomCreateAns(-1,..) 发往请求者 ServerId，主侧由 SendChatRoomResultAsync 直发请求者槽——同一语义（原生复用 8A70 发失败帧）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2946"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FriendChatRoomCreateAns"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2996"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无此流程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "失败回帧（result 2/0）与成功回帧共用 52B 构造器，对齐原生 65D0→8A70 复用路径。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::ResolveChatServerSlot@1590": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetChatServer"], "verdict": "一致", "diff": "同为每次用现扫（S9.5 扫 g_Server[] 找 SS_CHAT 态服务器，主侧扫注册表找 0xFFFD 最低槽），都不缓存槽位", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2840"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetChatServer"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2888"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DataServer 自任聊天服务端，无「在连接表中找 ChatServer」职责", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:1"},
+      "overall": "一致",
+      "note": "对齐原生 65D0/6CB0/8A70 的 0xFFFD 扫描（含最低槽优先）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::LoadFriendTableAsync@1620": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::GetDBFriendList"], "verdict": "一致", "diff": "同为 GUID+MemoTotal 两列→无行则 WZ_UserGuidCreate 重试→SELECT FriendGuid,FriendName,Del 填 50 槽；S9.5 忽略 Del 列（已删行照进列表，旧季自身缺陷），主侧按原生 Del==1→30000 标记", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:277"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::GetDBFriendList"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:282"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 无内存 50 槽表（每请求现查现回），Del 读进条目状态", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:141"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140005030/sub_140005360（双列读取、槽 1..49、marker 1/30000、超量 error-L1 日志、+670 计数含自身）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HasFriendAsync@1664": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendExists"], "verdict": "一致", "diff": "同为内存名册关系门；主侧额外在表未加载时懒加载一次（保证与 0x60 同一事实源），S9.5 依赖 FriendListRequest 已加载", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:45"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendExists"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:45"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 0x66 故无此门", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:82"},
+      "overall": "一致",
+      "note": "0x66 的关系门对齐原生 65D0 的槽扫描（marker>=0 且同名）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::RemoveServerUsersAsync@1695": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendClose"], "verdict": "一致", "diff": "断链好友侧同效：S9.5 由 0x02 UserClose 触发（态=-1、向好友扇出、删 master），主侧在套接字清扫时对槽上成员做 0x62 0xFF 扇出+摘节点，另有原生 2730 的商店/组队/WZ_DeleteWaitPartyMatchingList 步（本行只判好友半）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:231"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendClose"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:235"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDDisconnectCharacterRecv@1990"], "verdict": "一致", "diff": "S13 由 GS 断角事件触发 FriendStateRecv(name,1)（校验 UserIndex/ServerCode 后摘表并 0x62 0xFF 扇出），触发面比主侧窄（仅事件驱动，无套接字清扫兜底）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1990"},
+      "overall": "一致",
+      "note": "上下线状态广播消费侧：先关套接字后清扫（原生 23C70→2730 序），对每名做 0x62 0xFF 扇出+摘节点；节点主动释放与原生 HeapFree 一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::NotifyFriendsOfRemovalAsync@1751": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::SendStateToAllFriends"], "verdict": "一致", "diff": "下线扇出同效（0x62 状态 0xFF 给在线好友）；主侧按原生 84D0 的门（marker>1 且非 30000、连接槽已知、收件名/号取自离线者内存表），S9.5 门=互为好友+服码可查", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:445"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::SendStateToAllFriends"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:451"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendStateRecv@593"], "verdict": "一致", "diff": "S13 DB 驱动等价腿（0x62 0xFF）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:628"},
+      "overall": "一致",
+      "note": "对齐原生 sub_1400084D0 扇出半（28B、[26]=0xFF、路由=离线者表内记录的对端连接槽）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::SendToSlotAsync@1789": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "定向发送等价：S9.5 DataSend(aIndex) 无效索引由 giocp 底层丢弃，主侧显式判槽丢帧并打日志（对齐原生 sub_140023AA0 语义）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:377"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:382"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::CSDataSend@8"], "verdict": "一致", "diff": "S13 由 SocketManager 承担，同效", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:24"},
+      "overall": "一致",
+      "note": "好友族帧统一经 0xE1 包隧出站、越界/失效槽静默丢（不广播不按名解析）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::RemoveMemberAndNotifyFriendsAsync@592": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendClose"], "verdict": "一致", "diff": "对齐 sub_1400084D0 核心：先扇出后摘节点；S9.5 同序（扇出→DeleteFriendMaster）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:231"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendClose"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:235"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDDisconnectCharacterRecv@1990"], "verdict": "一致", "diff": "S13 摘 CharacterInfo 后扇出，同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1998"},
+      "overall": "一致",
+      "note": "0x71 离线与套接字清扫共用的好友摘除腿（原生两路同调 84D0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::GetUserGuidAsync@464": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::GetDBGuidAndMemoTotal"], "verdict": "一致", "diff": "同一 SQL「SELECT GUID, MemoTotal FROM T_FriendMain where Name=..」双列读取", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:258"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::GetDBGuidAndMemoTotal"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:262"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 同 SQL 但前置无条件 WZ_UserGuidCreate", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:141"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140005360（双列；MemoTotal 喂名册 [17]）；失败/无行返回 (-1,0) 与原生软失败等价。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::GetFriendListAsync@491": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::GetDBFriendList"], "verdict": "一致", "diff": "同一 SQL「SELECT FriendGuid, FriendName, Del FROM T_FriendList where GUID=..」；S9.5 不读 Del（旧季自身缺陷，已删行照收），主侧按原生用 Del 置 30000", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:277"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::GetDBFriendList"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:282"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 「SELECT FriendName,Del」（少 FriendGuid 列，该列原生读而不用）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:151"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140005030 查询；连接失败软失败回空表（名册照发）与原生一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::UserGuidCreateAsync@520": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::UserGuidDBCreate"], "verdict": "一致", "diff": "同为 EXEC WZ_UserGuidCreate，只用副作用不看返回列值", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:247"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::UserGuidDBCreate"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:251"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendListRequest@117"], "verdict": "一致", "diff": "S13 每连必调（原生/主侧仅建号缺失时）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:135"},
+      "overall": "一致",
+      "note": "对齐原生 60F0:5 支/5030 的建号重试前置。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::WaitFriendAddAsync@546": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::AddDBWaitFriend"], "verdict": "一致", "diff": "同一 EXEC WZ_WaitFriendAdd 双参，取首列", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:554"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::AddDBWaitFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:561"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendAddRequest@188"], "verdict": "一致", "diff": "同过程同参序", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:190"},
+      "overall": "一致",
+      "note": "参数化绑定替代字符串拼接，列值原样上交由 handler 做原生映射。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::WaitFriendDelAsync@549": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DelDBWaitFriend"], "verdict": "一致", "diff": "同一 EXEC WZ_WaitFriendDel", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:698"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DelDBWaitFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:709"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "同过程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:308"},
+      "overall": "一致",
+      "note": "对齐原生 sub_1400056F0。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::FriendAddAsync@552": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::AddDBFriend"], "verdict": "一致", "diff": "同一 EXEC WZ_FriendAdd 双参", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:721"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::AddDBFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:734"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendAddRequest@290"], "verdict": "一致", "diff": "同过程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:320"},
+      "overall": "一致",
+      "note": "列值上交（1/2/其余）由 FriendAddResultAsync 按原生 87A0 映射。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::FriendDelAsync@555": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DelDBFriend"], "verdict": "一致", "diff": "同一 EXEC WZ_FriendDel", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:751"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DelDBFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:764"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendDelRequest@356"], "verdict": "一致", "diff": "同过程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:370"},
+      "overall": "一致",
+      "note": "历史行 95 的「ExecuteNonQuery>=0 折 bool」已改为取过程首列；残余的失败/无行合并见 FriendDelResultAsync 行。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::GetWaitFriendRequesterAsync@558": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::GetDBWaitFriend"], "verdict": "一致", "diff": "同一「SELECT FriendName FROM T_WaitFriend where GUID=..」取首行", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:381"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::GetDBWaitFriend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:386"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::WaitFriendListResult@570"], "verdict": "一致", "diff": "S13 同 SQL 但取全部行各推一帧", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:572"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140008630（无行/失败→null→不推 0x61）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::GetMailListAsync@579": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::MemoListSend"], "verdict": "一致", "diff": "同一「SELECT MemoIndex, FriendName, wDate, Subject, bRead FROM T_FriendMail where GUID=..」全量", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:983"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::MemoListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1003"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoList@640"], "verdict": "一致", "diff": "同 SQL", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:642"},
+      "overall": "一致",
+      "note": "无 bRead 过滤，与原生 sub_140005480 一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::ReadMailAsync@610": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DBReadMail"], "verdict": "一致", "diff": "同列集 bRead/Dir/Act/Photo/Memo；S9.5 拆四条语句且 Photo 上限 18B，主侧单条+Photo 20B（对齐原生）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1180"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DBReadMail"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1205"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoReadReq@502"], "verdict": "一致", "diff": "S13 单条「SELECT Memo,Photo,Dir,Act」（不读 bRead）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:522"},
+      "overall": "一致",
+      "note": "对齐原生 7230 读面（Memo 按二进制读、正文首个 NUL 截断在仓储 ReadMailBody 完成）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::MarkMailReadAsync@650": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DBReadMail"], "verdict": "一致", "diff": "同一「UPDATE T_FriendMail SET bRead=1 where MemoIndex=.. AND GUID=..」；S9.5 同句", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1216"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DBReadMail"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1241"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoReadReq@502"], "verdict": "一致", "diff": "S13 无条件回写（原生/主侧仅 bRead==0 时）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:538"},
+      "overall": "一致",
+      "note": "对齐原生 7230 的条件回写。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::WriteMailAsync@668": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DBWriteMail"], "verdict": "一致", "diff": "映射完全一致（首列>10 成功；2/3→-3、5→-2、6→-6、其余/无行/失败→-1；第二列为收件 GUID）；跨代：S9.5 proc 第三参传 NULL、Subject 以 60B 二进制单独 UPDATE 回填，主侧按原生把 Subject 绑进 proc（?）且 UPDATE 只补 Photo/Memo", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1022"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DBWriteMail"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1044"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoSend@405"], "verdict": "一致", "diff": "S13 Subject 进 proc（同主侧）但 Memo+Photo 合并一条 UPDATE、无 -3/-2/-6 细分映射", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:419"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140005800（名字门 -4、Photo 20B 二进制、Memo 按 strlen 二进制、VarBinary(1000)）；-4 门只查空串，弱于原生的名字合法性校验，但参数已绑定无注入面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::DeleteMailAsync@768": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::DBDelMail"], "verdict": "一致", "diff": "同一 EXEC WZ_DelMail 首列判 1", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:1289"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::DBDelMail"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:1294"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::FriendMemoDelReq@545"], "verdict": "一致", "diff": "同过程", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:559"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140006F70 删信面。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-EXDataServer/src/ExProtocol.cs",
+      "line": 605,
+      "severity": "中",
+      "title": "好友族名字读写用 ASCII 编码，非 ASCII 名字节不透明",
+      "detail": "原生与三季旧季的名字段都是裸字节 strncpy/strcmp/memcpy（字节透明）。主侧 ReadFixedString（ExProtocol.cs:605）用 Encoding.ASCII.GetString 把 >0x7F 字节读成 '?'(0x3F)，WriteFixedString（:616）用 Encoding.ASCII.GetBytes 把非 ASCII 字符写为 '?'。非 ASCII（如 GBK）角色名经名册下发、0x62 推送、T_FriendMain/T_FriendList 名匹配、T_FriendMail 收发件名全链路损毁；外部输入可触发且破坏数据一致性（条件：存在非 ASCII 名的服务器）。S20 台账行 39/53 已在 GameServer/JoinServer 面登记同款并改 GBK，本侧未同步。"
+    },
+    {
+      "file": "S21-EXDataServer/src/ExDataRepository.cs",
+      "line": 1546,
+      "severity": "低",
+      "title": "FriendDel 族把「执行失败」与「无结果集」合并为 -1，0x65 无结果集时回帧值与原生分叉",
+      "detail": "原生 sub_140006990 区分两支：EXEC 执行失败→应答 1（日志串写 success），SQLFetch 无数据→应答 0。ExecuteScalarIntAsync（ExDataRepository.cs:1546）把两况都折成 -1，FriendDelResultAsync（EXDataServerHost.cs:1089-1094）对 -1 一律回 1，故「过程执行成功但未返回结果集」时主侧回 1、原生回 0。WZ_FriendDel 实际恒返回结果集，触发面极窄；代码注释已自认该合并，登记备查。"
+    }
+  ],
+  "stats": {"functions": 71, "一致": 67, "有差": 3, "我们多实现": 1, "旧季无对应": 0, "证据不足": 0}
+}

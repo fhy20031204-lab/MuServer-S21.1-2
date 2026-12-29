@@ -1,0 +1,576 @@
+{
+ "batch": "DSM21",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CAMSDataHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CAMSDataHandler.cs",
+   "lines": 106,
+   "heads_locate_only": [
+    "F8"
+   ],
+   "sp": [],
+   "tables": [
+    "amsdata"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xf8",
+     "sub": "0x00",
+     "calls": [
+      "sub_1400247C0"
+     ],
+     "sql": [
+      "SELECT Data FROM AMSData WHERE Account='%s'"
+     ]
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x01",
+     "calls": [
+      "sub_1400249B0"
+     ],
+     "sql": [
+      "SELECT * FROM AMSData WHERE Account='%s'"
+     ]
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x2a",
+     "calls": [
+      "sub_1400093F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x30",
+     "calls": [
+      "sub_1400095E0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x32",
+     "calls": [
+      "sub_1400097D0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x34",
+     "calls": [
+      "sub_1400099C0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x38",
+     "calls": [
+      "sub_140009BB0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x39",
+     "calls": [
+      "sub_140009DB0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3b",
+     "calls": [
+      "sub_14000A250"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3d",
+     "calls": [
+      "sub_14000A450"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3e",
+     "calls": [
+      "sub_14000A560"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3f",
+     "calls": [
+      "sub_14000A710"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x41",
+     "calls": [
+      "sub_14000A880"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x43",
+     "calls": [
+      "sub_14000AC90"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CAMSDataHandler.cs::CAMSDataHandler::BuildReadReply@92",
+     "line": 92,
+     "end_line": 105,
+     "owner": "CAMSDataHandler",
+     "func": "BuildReadReply",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadReply(ReadOnlySpan<byte> request, bool found, byte[]? data)",
+     "body_lines": 13,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CAnniversaryFamilyHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CAnniversaryFamilyHandler.cs",
+   "lines": 154,
+   "heads_locate_only": [
+    "10"
+   ],
+   "sp": [],
+   "tables": [
+    "anniversaryevent",
+    "anniversaryeventreward"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x10",
+     "sub": "0x00",
+     "calls": [
+      "sub_140061E40",
+      "sub_1400621D0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x30",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x40",
+     "calls": [
+      "sub_14005AC00"
+     ],
+     "sql": [
+      "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x41",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x50",
+     "calls": [
+      "sub_140005030"
+     ],
+     "sql": [
+      "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x52",
+     "calls": [
+      "sub_140061560"
+     ],
+     "sql": [
+      "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x53",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x54",
+     "calls": [
+      "sub_140061870"
+     ],
+     "sql": [
+      "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x55",
+     "calls": [
+      "sub_1400054C0"
+     ],
+     "sql": [
+      "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x56",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x57",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x80",
+     "calls": [
+      "sub_140062A70"
+     ],
+     "sql": [
+      "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x81",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CAnniversaryFamilyHandler.cs::CAnniversaryFamilyHandler::ScalarI32@129",
+     "line": 129,
+     "end_line": 137,
+     "owner": "CAnniversaryFamilyHandler",
+     "func": "ScalarI32",
+     "kind": "def",
+     "sig": "internal static int ScalarI32(object? v)",
+     "body_lines": 8,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CArcaBattleHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CArcaBattleHandler.cs",
+   "lines": 99,
+   "heads_locate_only": [
+    "F8"
+   ],
+   "sp": [
+    "WZ_ARCABATTLEPROCINSERT",
+    "WZ_ARCABATTLEPROCSELECT"
+   ],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xf8",
+     "sub": "0x00",
+     "calls": [
+      "sub_1400247C0"
+     ],
+     "sql": [
+      "SELECT Data FROM AMSData WHERE Account='%s'"
+     ]
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x01",
+     "calls": [
+      "sub_1400249B0"
+     ],
+     "sql": [
+      "SELECT * FROM AMSData WHERE Account='%s'"
+     ]
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x2a",
+     "calls": [
+      "sub_1400093F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x30",
+     "calls": [
+      "sub_1400095E0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x32",
+     "calls": [
+      "sub_1400097D0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x34",
+     "calls": [
+      "sub_1400099C0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x38",
+     "calls": [
+      "sub_140009BB0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x39",
+     "calls": [
+      "sub_140009DB0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3b",
+     "calls": [
+      "sub_14000A250"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3d",
+     "calls": [
+      "sub_14000A450"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3e",
+     "calls": [
+      "sub_14000A560"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x3f",
+     "calls": [
+      "sub_14000A710"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x41",
+     "calls": [
+      "sub_14000A880"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xf8",
+     "sub": "0x43",
+     "calls": [
+      "sub_14000AC90"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CArcaBattleHandler.cs::CArcaBattleHandler::ToStatusByte@87",
+     "line": 87,
+     "end_line": 98,
+     "owner": "CArcaBattleHandler",
+     "func": "ToStatusByte",
+     "kind": "def",
+     "sig": "internal static byte ToStatusByte(object? v)",
+     "body_lines": 11,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CBattleCoreHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CBattleCoreHandler.cs",
+   "lines": 190,
+   "heads_locate_only": [
+    "E7"
+   ],
+   "sp": [],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xe7",
+     "sub": "0x00",
+     "calls": [
+      "sub_14000D0D0"
+     ],
+     "sql": [
+      "EXEC BattleCoreGetUserInfo '%s', '%s', %d, %d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x01",
+     "calls": [
+      "sub_14000D3A0"
+     ],
+     "sql": [
+      "EXEC BattleCoreJoinUser '%s', '%s', '%s', %d, %d, %d, %d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x02",
+     "calls": [
+      "sub_14000D580"
+     ],
+     "sql": [
+      "INSERT INTO [BattleCore].[dbo].EventInventory SELECT * FROM EventInventory WHERE Name='%s'"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x03",
+     "calls": [
+      "sub_14000DAE0"
+     ],
+     "sql": [
+      "SELECT * FROM T_PetItem_Info WHERE ItemSerial=%d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x04",
+     "calls": [
+      "sub_14000DDA0"
+     ],
+     "sql": [
+      "EXEC BattleCoreGetChaosCastleSurvivalReward '%s', '%s', %d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x05",
+     "calls": [
+      "sub_14000E140"
+     ],
+     "sql": [
+      "EXEC BattleCoreSetChaosCastleSurvivalGainReward '%s', '%s', %d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x06",
+     "calls": [
+      "sub_14000E2C0"
+     ],
+     "sql": [
+      "EXEC BattleCoreCancelUser '%s', '%s', %d"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x07",
+     "calls": [
+      "sub_14000E700"
+     ],
+     "sql": [
+      "EXEC BattleCoreGetRealName '%s'"
+     ]
+    },
+    {
+     "head": "0xe7",
+     "sub": "0x08",
+     "calls": [
+      "sub_1400772F0"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CBattleCoreHandler.cs::CBattleCoreHandler::ReadIntCol@175",
+     "line": 175,
+     "end_line": 186,
+     "owner": "CBattleCoreHandler",
+     "func": "ReadIntCol",
+     "kind": "def",
+     "sig": "private static int ReadIntCol(System.Data.Common.DbDataReader reader, string column, int fallback)",
+     "body_lines": 11,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 4
+}

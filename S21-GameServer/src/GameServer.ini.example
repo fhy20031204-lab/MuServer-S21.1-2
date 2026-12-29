@@ -1,0 +1,60 @@
+[GameServerInfo]
+CommonConfigPath = GameServerInfo - Common.dat
+AllowableIpListPath = AllowableIpList.txt
+RegisterWithUpstreams = 1
+; Routing keys belong in the selected CommonConfigPath file, [GameServerInfo]:
+; MoveTargetServers, MapServerRoutes, JoinMoveAuthTicket.
+; See GameServerInfo - Common.dat.example and the GS follow-up acceptance report.
+ReconnectDelayMs = 5000
+UseTransportCipher = 1
+; Rewrite policy; the original S21 automatic save interval remains unverified.
+; 0 disables periodic saves. A positive value is the interval in milliseconds.
+; Disconnect and orderly shutdown still submit a final character snapshot.
+CharacterSaveIntervalMs = 0
+CharacterSaveRetryIntervalMs = 1000
+
+; Cross-server request deadline and failed-save outbox (rewrite policy).
+CharacterRequestTimeoutMs = 30000
+PendingSaveMemoryLimit = 1024
+PendingSaveTtlMs = 300000
+PendingSaveDirectory = runtime/character-saves
+
+; ★ G-29 event/activity driver. Both gates default to OFF and that is the shipped behaviour:
+; the deployed S21 Event.dat ships BloodCastleEvent = 0, so an activity that is not configured
+; must not run. Enabling is a deliberate operator decision, never an implicit default.
+[EventLoop]
+; Master switch for the whole 1 s event tier. 0 => EventLoop.Start logs one INFO and ticks nothing.
+Enabled = 0
+TickIntervalMs = 100
+; Per-task overrides, "Name:flag" joined by '|'. Registered names are EventActivityPhase
+; and EventActivityDayRoll. Registering is not the same as running: see EventLoopTask's
+; default-enabled = false.
+; Tasks = EventActivityPhase:1|EventActivityDayRoll:1
+
+[EventActivity]
+; 0 (or the whole section missing) => no controller is built at all.
+Enabled = 0
+; Schedule entries are "days@HH:MM=durationMinutes#battleType", joined by '|'.
+; days are 1..7 with Monday = 1 (the native CScheduleManager compares GetLocalTime().wDay),
+; so 7 folds back to Sunday. battleType is the native 1/2/3, not an invented tier.
+; ★ 2026-11-02 R171 订正：本段原写「no phase times are baked into the binary and the per-activity
+; .txt is not in this repository, so a timetable here is operator data, not a reverse-engineered
+; constant」—— 前半句不成立。两份厂商包都有 Data\Event\BloodCastle.dat（sha256 17ad11fe…201f6e72），
+; Path.dat:77 的 [PathInfo] BloodCastle 就指向它，第 1 节给了 12 场/天的时刻、第 0 节给
+; Warning/Notify/Event/CloseTime = 5/1/15/4 分钟。仓内已导入并接成件侧排期生产者 ⇒
+; **留空 Schedule 时控制器改用件里的时刻**，写 Schedule 才是运营覆盖。
+; Schedule = 1-3-5@20:00=60#1|2-4-6@21:30=45#2
+; Minutes before start during which entry is allowed (0 => no separate waiting phase).
+; 留空 ⇒ 取件里的 WarningTime（现件 = 5min）；显式写 0 才是真的「没有等待期」。
+; StandLeadMinutes = 10
+; Concurrent occupant cap; 0 => not enforced (matches "vendor shipped no cap").
+MaxUsers = 0
+; Per-day entry cap. 0 => not enforced. Enforced only after the DS 0xEC/00 read has actually
+; returned for that character: "not queried yet" is a reject (EntryCountUnknown), never a 0.
+DailyEntryLimit = 0
+; Which EventEntryLimit column this activity uses; 0 = EntryBloodCastle. Must stay in the same
+; order as the DS side's EntryColumns, otherwise counts land on another activity.
+EntryEventType = 0
+
+; Bot-shop registry (node+136 route flag): comma/semicolon separated seller names whose CG/05 buys go out as the 208B 0x7C/20 uplink instead of U4/04.
+PersonalShopBotSellerNames =

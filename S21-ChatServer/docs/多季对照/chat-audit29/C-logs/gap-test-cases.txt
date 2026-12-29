@@ -1,0 +1,123 @@
+### VerifyServiceDefaultsAndCaptureKeepAlive  (line 39, asserts=6)
+    L42: Check(!options.CaptureOnly && options.EnableUpstreamConnections && !options.EnforceIpConnectionLimit,
+    L46: Check(File.Exists(iniPath) && !shipped.CaptureOnly && shipped.EnableUpstreamConnections,
+    L59: Check(session.LastKeepAliveUtc > DateTime.UtcNow.AddSeconds(-1), "capture keepalive did not refresh");
+    L66: Check((int)pendingBytes.GetValue(session)! == 0x40000, "queued byte sum did not include both waiting sends");
+    L74: Check(combinedOverflow && (int)pendingBytes.GetValue(session)! == 0,
+    L79: Check(overflow, "send queue exceeded 256KB without closing");
+
+### VerifyLogAndDump  (line 82, asserts=9)
+    L92: Check(bytes.Length > 10 && bytes[^2] == 13 && bytes[^1] == 10 && bytes[8] == 32 &&
+    L94: Check(bytes.AsSpan().IndexOf(new byte[] { 0xD6, 0xD0 }) >= 0,
+    L99: Check(!Directory.Exists(Path.Combine(directory, "PACKET_LOG")),
+    L101: Check(!Directory.Exists(Path.Combine(directory, "BANNED_IP")),
+    L109: Check(packetFiles.Length == 1 && File.ReadAllText(packetFiles[0]).Contains("packet-line"),
+    L118: Check(CrashDump.NativeDumpType == 0x50, "minidump type drifted from sub_14000CCF0");
+    L120: Check(dump is not null && File.ReadAllBytes(dump).AsSpan(0, 4).SequenceEqual("MDMP"u8),
+    L123: Check(dump is not null && new FileInfo(dump).Length > new FileInfo(probePath).Length,
+    L138: Check(ok, "probe minidump write failed");
+
+### VerifyCaptureTokenRedaction  (line 142, asserts=2)
+    L157: Check(session.RequestedName is not null && !session.RequestedName.Contains("123456", StringComparison.Ordinal),
+    L160: Check(!text.Contains("123456", StringComparison.Ordinal), "capture token leaked into LOG");
+
+### VerifyAdministration  (line 163, asserts=12)
+    L182: Check(access.IsAllowed(IPAddress.Loopback), "file command could not restore revoked IP");
+    L186: Check(restored.AuthorizationCount == 1, "manual allow counted as an issued authorization");
+    L187: Check(restored.LastActivityUtc is not null, "manual allow did not refresh the native Tick field");
+    L188: Check(restored.UpdatedUtc == insertedUtc, "manual allow rewrote the record creation time");
+    L192: Check(access.Snapshot()[0].ConnectCount == 2, "admitted connections were not counted");
+    L194: Check(!access.Snapshot().Any(entry => entry.Address.Equals(IPAddress.Parse("192.0.2.9"))),
+    L200: Check(entry.GetProperty("address").GetString() == "127.0.0.1", "status did not expose IP table");
+    L201: Check(entry.GetProperty("ConnectCount").GetInt32() == 2 &&
+    L209: Check(!access.Snapshot().Any(entry => entry.Address.Equals(IPAddress.Parse("203.0.113.77"))),
+    L214: Check(access.Snapshot().Count == 0, "clear <ip> did not remove the single record");
+    L217: Check(access.Snapshot().Count == 1, "bare clear still wiped the whole table");
+    L219: Check(access.Snapshot().Count == 0, "clear-all did not wipe the table");
+
+### VerifyStrictFraming  (line 222, asserts=8)
+    L230: Check(rejected && decoder.InvalidHeaderRejected, "invalid header accepted or garbage skipped");
+    L234: Check(!shortDecoder.TryRead(out _) && shortDecoder.BufferedBytes == 3 && !shortDecoder.InvalidHeaderRejected,
+    L240: Check(oversized && !large.InvalidHeaderRejected, "size violation classified as invalid header");
+    L247: Check(size3.TryRead(out MuPacketFrame? size3Frame) && size3Frame is { Size: 3 } &&
+    L252: Check(!size2.TryRead(out _) && size2.BufferedBytes == 3,
+    L259: Check(reported.TryTakeSizeRejection(out byte rejectedHeader, out int rejectedSize,
+    L263: Check(!reported.TryTakeSizeRejection(out _, out _, out _, out _),
+    L268: Check(oversizeReport.TryTakeSizeRejection(out _, out int overSize, out _, out bool tooLarge) &&
+
+### VerifyIniEncodingAndWarnings  (line 272, asserts=7)
+    L299: Check(loaded.DataServerAddress == "10.0.0.1" && loaded.ListenPort == 55981 &&
+    L302: Check(loaded.JoinServerAddress == "10.0.0.2", $"quotes kept inside the {suffix} value");
+    L303: Check(loaded.DataServerPort == 55961, $"inline comment kept inside the {suffix} value");
+    L304: Check(loaded.Warnings.Count == 0, $"{suffix} ini with the full native key set warned");
+    L310: Check(sparse.Warnings.Any(text => text.Contains("DataServerPort", StringComparison.Ordinal)) &&
+    L313: Check(!sparse.Warnings.Any(text => text.Contains("ChatServerPortTCP", StringComparison.Ordinal)),
+    L316: Check(absent.Warnings.Any(text => text.Contains("no key could be read", StringComparison.Ordinal)),
+
+### VerifyDesxInnerSizePlaceholder  (line 320, asserts=3)
+    L327: Check(DecryptBlocksForProbe(wrappedShort, 2)[0] == 0xFF,
+    L341: Check(DecryptBlocksForProbe(wrappedLong, 3)[0] == 0xFF,
+    L345: Check(ChatDesx.TryUnwrap(wire, out MuPacketFrame? unwrapped) && unwrapped is not null &&
+
+### VerifyDualA0ResponseAttempts  (line 361, asserts=1)
+    L377: Check(CountOccurrences(text, "response send failed") == 2,
+
+### VerifyInvitationSendFailureKeepsTicket  (line 381, asserts=1)
+    L400: Check(Grants(rooms).Values.Any(grant => grant.Name == "Carol"),
+
+### VerifyCreationFailures  (line 463, asserts=5)
+    L467: Check(e.ClientSuccess && e.FriendSuccess && e.RoomId == 0 && e.Client.Token == 0 && e.Friend.Token == 0 && empty.RoomCount == 0,
+    L472: Check(!f.ClientSuccess && f.FriendSuccess && f.Client.Token == uint.MaxValue && f.Friend.Token == 0,
+    L477: Check(o.ClientSuccess && !o.FriendSuccess && o.Client.AuthSlot == 4999 && o.Friend.Token == uint.MaxValue &&
+    L483: Check(r.RoomId == ushort.MaxValue && r.ClientSuccess && r.FriendSuccess && roomFull.PendingGrantCount == 2,
+    L486: Check(packet.Length == 44 && packet[3] == 0 && BinaryPrimitives.ReadUInt32LittleEndian(packet.AsSpan(32)) == uint.MaxValue,
+
+### VerifyOneShotReinviteAndPendingBounds  (line 490, asserts=8)
+    L496: Check(rooms.TryJoin(c.RoomId, c.Client.Token, 1, out _, out _, out _), "Alice join failed");
+    L497: Check(rooms.TryJoin(c.RoomId, c.Friend.Token, 2, out _, out _, out _), "Bob join failed");
+    L499: Check(rooms.TryCreateReinvite(c.RoomId, 0, new byte[length], out AuthenticationGrant? grant), "A2 missing");
+    L500: Check((grant!.PendingChat is not null) == (length == 150), "pending boundary must be 1..150 bytes");
+    L508: Check(!rooms.TryCreateReinvite(c.RoomId, 0, [1], out _), "expiry/revoke rearmed one-shot A2");
+    L515: Check(ticks.TryJoin(stale.RoomId, stale.Client.Token, 1, out _, out _, out _), "room swept outside timer");
+    L518: Check(!ticks.RoomExists(stale.RoomId), "join refreshed room age");
+    L523: Check(names.TryJoin(first.RoomId, upper.Token, 2, out _, out _, out _), "case-distinct invitation rejected");
+
+### VerifyPrimaryNameSnapshot  (line 526, asserts=6)
+    L530: Check(rooms.TryJoin(created.RoomId, created.Client.Token, 101, out JoinResult? alice, out _, out _) &&
+    L533: Check(rooms.TryJoin(created.RoomId, created.Friend.Token, 102, out JoinResult? dora, out _, out _) &&
+    L539: Check(rooms.TryJoin(created.RoomId, bob.Token, 103, out JoinResult? bobJoin, out _, out _) &&
+    L544: Check(rooms.TryCreateReinvite(created.RoomId, 1, [0xAA], out AuthenticationGrant? first) &&
+    L550: Check(rooms.TryJoin(created.RoomId, carol.Token, 104, out JoinResult? carolJoin, out _, out _) &&
+    L555: Check(rooms.TryCreateReinvite(created.RoomId, 1, [], out AuthenticationGrant? second) &&
+
+### VerifyChatLengthClampDoesNotThrow  (line 560, asserts=3)
+    L569: Check(forwarded.Length == 8 && forwarded[3] == 3 && forwarded[4] == 0x64 &&
+    L572: Check(ChatProtocol.ReadChatMessage(frame).Length == 3,
+    L577: Check(tinyForward.Length == 4 && tinyForward[3] == 1,
+
+### VerifyC4AuthenticationLeg  (line 581, asserts=5)
+    L595: Check(c4[0] == 0xC4, "long client frame did not wrap into C4");
+    L597: Check(ChatDesx.TryUnwrap(wire, out MuPacketFrame? unwrapped) && unwrapped is not null,
+    L599: Check(unwrapped!.Header == MuPacketHeader.LongPlain && unwrapped.HeadCode == 0x00 &&
+    L602: Check(ChatProtocol.TryReadAuthentication(unwrapped, out ushort roomId, out uint token) &&
+    L607: Check(ChatProtocol.TryReadAuthentication(c1Frame, out ushort c1Room, out uint c1Token) &&
+
+### VerifyReinviteSlotSpentDoesNotFallThrough  (line 612, asserts=7)
+    L620: Check(rooms.TryJoin(created.RoomId, created.Client.Token, 1, out _, out _, out _), "Alice join failed");
+    L621: Check(rooms.TryJoin(created.RoomId, created.Friend.Token, 2, out _, out _, out _), "Bob join failed");
+    L624: Check(rooms.TryCreateReinvite(created.RoomId, 0, [0xAA], out AuthenticationGrant? first) &&
+    L628: Check(!rooms.TryCreateReinvite(created.RoomId, 0, [0xAA], out _),
+    L633: Check(control.TryJoin(second.RoomId, second.Client.Token, 1, out _, out _, out _), "Carol join failed");
+    L634: Check(control.TryJoin(second.RoomId, second.Friend.Token, 2, out _, out _, out _), "Dave join failed");
+    L636: Check(control.TryCreateReinvite(second.RoomId, 1, [0xBB], out AuthenticationGrant? routed) &&
+
+### VerifyClientSlotAllocation  (line 641, asserts=8)
+    L664: Check((int)allocate.Invoke(host, null)! == 3, "allocation must skip live slots");
+    L670: Check((int)allocate.Invoke(host, null)! == 4, "released slot reused inside the 10s isolation window");
+    L673: Check((int)allocate.Invoke(host, null)! == 3, "aged released slot was not recycled from the pool");
+    L674: Check(releasedSlots.Count == 0, "recycled slot stayed in the release pool");
+    L684: Check(slot is >= 0 and < 10000, "client slot left the native [0,9999] domain");
+    L685: Check(handedOut.Add(slot), "client slot was handed out twice while live");
+    L689: Check((int)allocate.Invoke(host, null)! == -1, "exhausted slot pool must return -1");
+    L690: Check(clients.Count == 10000, "slot domain must cover the native indexes 0..9999");
+

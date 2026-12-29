@@ -1,0 +1,57 @@
+{
+  "case": "0x12 玩家出现记录：原版把角色名写在 [24..31]，重写侧写在 [26..33]（疑似差 2 字节）",
+  "when": "2026-11-05",
+  "status": "原版侧已两样本确证；重写侧为源码判读，**待实测一次 0x12 确认**",
+
+  "original_samples": [
+    {
+      "source": "Test Bot/docs/evidence/gs-frame-golden/golden_gs.json pre_frames（2026-11-02 原版 55901）",
+      "slot": 23001, "char": "bot1", "pos": [137, 129],
+      "record_hex": "d9 d8 89 94 00 01 ff 00 00 00 00 00 00 00 00 00 00 f0 00 00 00 00 00 ff 62 6f 74 31 00 00 00 00 ab fc 89 94 03 00 …",
+      "name_at_24": "bot1", "bytes_32_33": "ab fc", "tx_ty_34_35": [137, 129]
+    },
+    {
+      "source": "同上（同一场的另一个角色）",
+      "slot": 23000, "char": "amon", "pos": [136, 127],
+      "name_at_24": "amon", "name_at_26": "on\\0\\0\\0\\0\\0\\0"
+    },
+    {
+      "source": "Test Bot/logs/bot_session_p0.jsonl（2026-11-05 原版 55901 实测）",
+      "slot": 23000, "char": "bot1", "pos": [137, 148],
+      "name_at_24": "bot1", "bytes_32_33": "ab fc", "tx_ty_34_35": [137, 148]
+    }
+  ],
+
+  "rewrite_side": {
+    "file": "S21-GameServer/src/Viewport.cs",
+    "method": "WritePlayerAppearRecord",
+    "doc_mapping": {
+      "[4..19]": "16B ← obj+1077（ObjectOffsetAppearBlock）",
+      "[20..23]": "4B ← obj+1093（ObjectOffsetAppearFlags）",
+      "[24..25]": "2B ← obj+150（ObjectOffsetAppearWord0）",
+      "[26..33]": "8B ← obj+142（角色名）",
+      "[34][35]": "TX / TY",
+      "[36]": "PK & 0x0F | Dir << 4"
+    },
+    "observed_original": {
+      "[4..23]": "20B 影子/装备块",
+      "[24..31]": "角色名 8B",
+      "[32][33]": "未证（两样本恒 ab fc）",
+      "[34][35]": "TX / TY"
+    }
+  },
+
+  "why_self_tests_miss_it": "两边的『名字之前』总长都是 30 字节（原版 20+8+2、重写 16+4+2+8），记录总长同为 68B ⇒ 帧长、帧数、TX/TY 起点全都对得上，只有名字落点差 2 字节。",
+
+  "impact": [
+    "真客户端按 [24..31] 读名字 ⇒ 重写下发的 0x12 会让客户端名字显示错位/为空",
+    "bot 侧解析以原版为准（[24..31]），所以对拍时这一族会稳定报差异 —— 正是 ab_diff 该抓的东西"
+  ],
+
+  "how_to_confirm": [
+    "跑重写 GS（55911）+ bot_session，制造一次 0x12（进入有他人的视野 / 两人同图）",
+    "取该帧 68B 记录，检查 record[24:32] 是否等于角色名、record[26:34] 是否后移两位"
+  ],
+
+  "related": ["Test Bot/downlink.py（p_player_appear）", "Test Bot/docs/ROADMAP_20261105.md §12"]
+}

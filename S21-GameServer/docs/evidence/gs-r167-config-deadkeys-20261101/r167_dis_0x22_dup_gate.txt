@@ -1,0 +1,20 @@
+0x140396560  lea      rcx, [rdi + 0x8e]
+0x140396567  mov      dword ptr [rsp + 0x28], eax
+0x14039656B  mov      qword ptr [rsp + 0x20], rcx
+0x140396570  lea      r8, [rip + 0x3acd59]
+0x140396577  jmp      0x14039621d
+0x14039657C  mov      eax, 0x1a26
+0x140396581  cmp      bx, ax
+0x140396584  jne      0x1403965b2
+0x140396586  movsx    r15d, word ptr [rsi + 8]
+0x14039658B  mov      r9d, r15d
+0x14039658E  mov      r8d, ebx
+0x140396591  mov      rdx, rdi
+0x140396594  call     0x14038fe90
+0x140396599  test     eax, eax
+0x14039659B  jle      0x1403965b2
+0x14039659D  mov      dword ptr [rsp + 0x30], r15d
+0x1403965A2  mov      dword ptr [rsp + 0x28], ebx
+0x1403965A6  lea      r8, [rip + 0x3accd3]
+0x1403965AD  jmp      0x1403963e6
+0x1403965B2  mov      rcx, qword ptr [rbp - 0x38]

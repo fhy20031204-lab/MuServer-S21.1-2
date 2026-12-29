@@ -1,0 +1,908 @@
+{
+ "batch": "DSM24",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CGameIdReorderHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CGameIdReorderHandler.cs",
+   "lines": 111,
+   "heads_locate_only": [
+    "4C"
+   ],
+   "sp": [],
+   "tables": [
+    "accountcharacter"
+   ],
+   "candidates": {
+    "s95": [
+     {
+      "path": "DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\IGCN-S9.5-完整版\\zSources\\DataServer\\DSprotocol.cpp",
+      "score": 15.0,
+      "why": "同表 accountcharacter",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 609,
+        "end_line": 1308,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 700
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 371,
+        "end_line": 607,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 237
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1679,
+        "end_line": 1903,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 225
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6362,
+        "end_line": 6572,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1326,
+        "end_line": 1527,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 202
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5162,
+        "end_line": 5262,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s12": [
+     {
+      "path": "DataServer/DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\DSprotocol.cpp",
+      "score": 15.0,
+      "why": "同表 accountcharacter",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 618,
+        "end_line": 1345,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 728
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 372,
+        "end_line": 616,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 245
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1718,
+        "end_line": 1947,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 230
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6456,
+        "end_line": 6666,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1363,
+        "end_line": 1565,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 203
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5217,
+        "end_line": 5317,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/DataServerProtocol.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\DataServerProtocol.cpp",
+      "score": 15.3,
+      "why": "同表 accountcharacter",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CUSTOMARENARANKING",
+       "WZ_CUSTOMMONSTERREWARD",
+       "WZ_CW_INFOLOAD",
+       "WZ_CW_INFOSAVE",
+       "WZ_DELETECHARACTER",
+       "WZ_GETITEMSERIAL",
+       "WZ_GETMASTERRESETINFO",
+       "WZ_GETRESETINFO",
+       "WZ_RENAMECHARACTER",
+       "WZ_SETMASTERRESETINFO",
+       "WZ_SETPKINFO",
+       "WZ_SETRESETINFO"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41",
+        "line": 41,
+        "end_line": 783,
+        "owner": "",
+        "func": "DataServerProtocolCore",
+        "sig": "void DataServerProtocolCore(int index, BYTE head, BYTE* lpMsg, int size)",
+        "body_lines": 743
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterInfoRecv@1100",
+        "line": 1100,
+        "end_line": 1263,
+        "owner": "",
+        "func": "GDCharacterInfoRecv",
+        "sig": "void GDCharacterInfoRecv(SDHP_CHARACTER_INFO_RECV* lpMsg, int index)",
+        "body_lines": 164
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterListRecv@813",
+        "line": 813,
+        "end_line": 955,
+        "owner": "",
+        "func": "GDCharacterListRecv",
+        "sig": "void GDCharacterListRecv(SDHP_CHARACTER_LIST_RECV* lpMsg, int index)",
+        "body_lines": 143
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957",
+        "line": 957,
+        "end_line": 1033,
+        "owner": "",
+        "func": "GDCharacterCreateRecv",
+        "sig": "void GDCharacterCreateRecv(SDHP_CHARACTER_CREATE_RECV* lpMsg, int index)",
+        "body_lines": 77
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265",
+        "line": 1265,
+        "end_line": 1337,
+        "owner": "",
+        "func": "GDCreateItemRecv",
+        "sig": "void GDCreateItemRecv(SDHP_CREATE_ITEM_RECV* lpMsg, int index)",
+        "body_lines": 73
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDOptionDataRecv@1339",
+        "line": 1339,
+        "end_line": 1410,
+        "owner": "",
+        "func": "GDOptionDataRecv",
+        "sig": "void GDOptionDataRecv(SDHP_OPTION_DATA_RECV* lpMsg, int index)",
+        "body_lines": 72
+       }
+      ]
+     },
+     {
+      "path": "DataServer/DataServer/OfflineMode.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\OfflineMode.cpp",
+      "score": 15.3,
+      "why": "同表 accountcharacter",
+      "head_cases_hint": [],
+      "sp": [
+       "WZ_GETMASTERRESETINFO",
+       "WZ_GETRESETINFO"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::GDReqOffCharacter@67",
+        "line": 67,
+        "end_line": 187,
+        "owner": "COfflineMode",
+        "func": "GDReqOffCharacter",
+        "sig": "void COfflineMode::GDReqOffCharacter(PMSG_GDREQ_OFFMODE_CHAR* lpMsg, int index)",
+        "body_lines": 121
+       },
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::Run@248",
+        "line": 248,
+        "end_line": 292,
+        "owner": "COfflineMode",
+        "func": "Run",
+        "sig": "void COfflineMode::Run()",
+        "body_lines": 45
+       },
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::GDReqAllPlayer@25",
+        "line": 25,
+        "end_line": 65,
+        "owner": "COfflineMode",
+        "func": "GDReqAllPlayer",
+        "sig": "void COfflineMode::GDReqAllPlayer(int index)",
+        "body_lines": 41
+       },
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::UpdateData@213",
+        "line": 213,
+        "end_line": 246,
+        "owner": "COfflineMode",
+        "func": "UpdateData",
+        "sig": "void COfflineMode::UpdateData(PMSG_GDSAVE_OFFMODE_DATA* lpMsg, int uIndex)",
+        "body_lines": 34
+       },
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::SelectData@189",
+        "line": 189,
+        "end_line": 211,
+        "owner": "COfflineMode",
+        "func": "SelectData",
+        "sig": "void COfflineMode::SelectData(int index, int Number, char* Name)",
+        "body_lines": 23
+       },
+       {
+        "key": "DataServer/DataServer/OfflineMode.cpp::COfflineMode::COfflineMode@13",
+        "line": 13,
+        "end_line": 19,
+        "owner": "COfflineMode",
+        "func": "COfflineMode",
+        "sig": "COfflineMode::COfflineMode()",
+        "body_lines": 7
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x4c",
+     "sub": "-",
+     "calls": [
+      "sub_14001A750"
+     ],
+     "sql": [
+      "SELECT * FROM AccountCharacter WHERE Id='%s'"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CGameIdReorderHandler.cs::CGameIdReorderHandler::SubHasDuty@35",
+     "line": 35,
+     "end_line": 35,
+     "owner": "CGameIdReorderHandler",
+     "func": "SubHasDuty",
+     "kind": "def",
+     "sig": "internal static bool SubHasDuty(byte sub)",
+     "body_lines": 1,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CITLHandlers.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CITLHandlers.cs",
+   "lines": 598,
+   "heads_locate_only": [
+    "FB"
+   ],
+   "sp": [
+    "WZ_ITL_GETGUILDCNT",
+    "WZ_ITL_GETGUILDRANK",
+    "WZ_ITL_GETTOURNAMENT",
+    "WZ_ITL_GETUSERENTERCNT",
+    "WZ_ITL_GETUSERREWARDLIST",
+    "WZ_ITL_GIVEREWARD",
+    "WZ_ITL_RENEWGUILDRANK",
+    "WZ_ITL_UPDATEGUILDENTERCOUNT",
+    "WZ_ITL_UPDATEGUILDPOINT",
+    "WZ_ITL_UPDATEUSERPOINT",
+    "WZ_ITL_USERREWARDRENEW"
+   ],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xfb",
+     "sub": "0xa1",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa2",
+     "calls": [
+      "sub_14004D9E0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa4",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa5",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa6",
+     "calls": [
+      "sub_14004DB90"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa7",
+     "calls": [
+      "sub_14004DF00",
+      "sub_1400772F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa8",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xa9",
+     "calls": [
+      "sub_14004E380",
+      "sub_140066D20",
+      "sub_1400772F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xaa",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xab",
+     "calls": [
+      "sub_14004E850"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfb",
+     "sub": "0xac",
+     "calls": [
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CITLHandlers.cs::ItlUtil::ReadI32OrZero@22",
+     "line": 22,
+     "end_line": 23,
+     "owner": "ItlUtil",
+     "func": "ReadI32OrZero",
+     "kind": "def",
+     "sig": "public static int ReadI32OrZero(byte[] req, int offset)",
+     "body_lines": 1,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CMuRummyMngHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CMuRummyMngHandler.cs",
+   "lines": 165,
+   "heads_locate_only": [
+    "12"
+   ],
+   "sp": [],
+   "tables": [
+    "murummycard",
+    "murummydata"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/MuRummy.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\MuRummy.cpp",
+      "score": 31.0,
+      "why": "同表 murummycard,murummydata",
+      "head_cases_hint": [],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqCardInfo@25",
+        "line": 25,
+        "end_line": 75,
+        "owner": "CMuRummy",
+        "func": "GDReqCardInfo",
+        "sig": "void CMuRummy::GDReqCardInfo(_tagPMSG_REQ_MURUMMY_SELECT_DS* lpMsg,int index)",
+        "body_lines": 51
+       },
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqScoreUpdate@92",
+        "line": 92,
+        "end_line": 112,
+        "owner": "CMuRummy",
+        "func": "GDReqScoreUpdate",
+        "sig": "void CMuRummy::GDReqScoreUpdate(_tagPMSG_REQ_MURUMMY_SCORE_UPDATE_DS* lpMsg)",
+        "body_lines": 21
+       },
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqMuRummyInfoUpdate@129",
+        "line": 129,
+        "end_line": 149,
+        "owner": "CMuRummy",
+        "func": "GDReqMuRummyInfoUpdate",
+        "sig": "void CMuRummy::GDReqMuRummyInfoUpdate(_tagPMSG_REQ_MURUMMY_INFO_UPDATE_DS* lpMsg)",
+        "body_lines": 21
+       },
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqCardInfoInsert@77",
+        "line": 77,
+        "end_line": 84,
+        "owner": "CMuRummy",
+        "func": "GDReqCardInfoInsert",
+        "sig": "void CMuRummy::GDReqCardInfoInsert(_tagPMSG_REQ_MURUMMY_INSERT_DS* lpMsg)",
+        "body_lines": 8
+       },
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqScoreDelete@114",
+        "line": 114,
+        "end_line": 121,
+        "owner": "CMuRummy",
+        "func": "GDReqScoreDelete",
+        "sig": "void CMuRummy::GDReqScoreDelete(_tagPMSG_REQ_MURUMMY_DELETE_DS* lpMsg)",
+        "body_lines": 8
+       },
+       {
+        "key": "DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqCardInfoUpdate@86",
+        "line": 86,
+        "end_line": 90,
+        "owner": "CMuRummy",
+        "func": "GDReqCardInfoUpdate",
+        "sig": "void CMuRummy::GDReqCardInfoUpdate(_tagPMSG_REQ_MURUMMY_UPDATE_DS* lpMsg)",
+        "body_lines": 5
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x12",
+     "sub": "0x00",
+     "calls": [
+      "sub_14005B060"
+     ],
+     "sql": [
+      "SELECT TotalScore,GameType,SPUseCnt FROM MuRummyData WHERE Name='%s'"
+     ]
+    },
+    {
+     "head": "0x12",
+     "sub": "0x20",
+     "calls": [
+      "sub_140013AA0"
+     ],
+     "sql": [
+      "EXEC WZ_BombHuntSetSelect '%s', '%s'"
+     ]
+    },
+    {
+     "head": "0x12",
+     "sub": "0x21",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x12",
+     "sub": "0x22",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x12",
+     "sub": "0x23",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x12",
+     "sub": "0x30",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x12",
+     "sub": "0x32",
+     "calls": [
+      "sub_14005B710"
+     ],
+     "sql": [
+      "SELECT Name FROM MuRummyData WHERE Name='%s'"
+     ]
+    },
+    {
+     "head": "0x12",
+     "sub": "0x33",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x12",
+     "sub": "0x35",
+     "calls": [
+      "sub_14005B880"
+     ],
+     "sql": [
+      "SELECT Name FROM MuRummyData WHERE Name='%s'"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CMuRummyMngHandler.cs::CMuRummyMngHandler::ReadIntCol@150",
+     "line": 150,
+     "end_line": 161,
+     "owner": "CMuRummyMngHandler",
+     "func": "ReadIntCol",
+     "kind": "def",
+     "sig": "private static int ReadIntCol(System.Data.Common.DbDataReader reader, string column, int fallback)",
+     "body_lines": 11,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CPlayTimeEventHandler.cs",
+   "lines": 155,
+   "heads_locate_only": [
+    "10"
+   ],
+   "sp": [],
+   "tables": [
+    "playtimeevent"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x10",
+     "sub": "0x00",
+     "calls": [
+      "sub_140061E40",
+      "sub_1400621D0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x30",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x40",
+     "calls": [
+      "sub_14005AC00"
+     ],
+     "sql": [
+      "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x41",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x50",
+     "calls": [
+      "sub_140005030"
+     ],
+     "sql": [
+      "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x52",
+     "calls": [
+      "sub_140061560"
+     ],
+     "sql": [
+      "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x53",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x54",
+     "calls": [
+      "sub_140061870"
+     ],
+     "sql": [
+      "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x55",
+     "calls": [
+      "sub_1400054C0"
+     ],
+     "sql": [
+      "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x56",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x57",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x10",
+     "sub": "0x80",
+     "calls": [
+      "sub_140062A70"
+     ],
+     "sql": [
+      "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0x10",
+     "sub": "0x81",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs::CPlayTimeEventHandler::Build52Frame@135",
+     "line": 135,
+     "end_line": 151,
+     "owner": "CPlayTimeEventHandler",
+     "func": "Build52Frame",
+     "kind": "def",
+     "sig": "internal static byte[] Build52Frame(byte[] req, bool found, int roundPlay, int roundComplete, long accumulateTime, int rewardState)",
+     "body_lines": 15,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 4
+}

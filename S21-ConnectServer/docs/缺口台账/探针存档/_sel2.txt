@@ -1,0 +1,68 @@
+### D-12 | 有差 | P2 | UDP 心跳接入（帧模型与字段）
+EVID: 原生 UDP 线程 = 4096B 累积缓冲 + 帧循环：C1/C2 都收（C2 头在 [3]、长度 BE@[1..2]），单数据报可含多帧顺序处理，声明长度须 ∈[3,0x1000] 否则 '[SocketManagerUdp] Protocol size error' 并清空缓冲；head 0x01/0x02 经 sub_140016900 分发到 sub_1400159A0/sub_140015FA0，只收不回。主侧 = 单数据报单帧、仅 C1（:385-389 非 C1 记 header error）、head 0x01 要求 ≥16B / 0x02 要求 ≥8B（:393,:414）。心跳字段两版完全一致：0x01=code u16LE@4 + load@6 + 4×u16@8..15；0x02=load u32LE@4..7；均只写状态不回包。
+NOTE: 差异仅在两种输入形态：C2 包裹的心跳（无任何证据表明 GS/JS 会发）与单数据报多帧（第二帧的 load 更新丢失）；主侧 16B/8B 长度下限相对原生'按声明长度分发、越界读缓冲'是加严（原生怪癖不复刻）。4×u16 stats 两版都只存不读。
+
+### D-17 | 有差 | P2 | 热重载（触发方式与重载保留面）
+EVID: 触发：原生 = GUI 菜单命令 32771 → sub_140016000 重解析（0x140003e20.c:51-54）；主侧无头化，2s 轮询文件 timestamp 变更触发同一 LoadServerList（:321-351）。保留面：原生保留 mgr+8/+12/+16（JS 状态）与全部槽/socket，重置表内 +54/+56/+60/+62..68 ⇒ 重载后所有 GS 立即转离线直到下条心跳且 online 日志重打；主侧 JS 状态同样跨重载存活，但 _gsHeartbeats 按 code 独立于文件 ⇒ 重载后条目保持在线（代码注释 :129-134 已承认，差异以一个心跳间隔为界）。
+NOTE: 原生清表重灌非原子（读者可能见空表，故原生需要 reload guard）；主侧整体替换不可变快照更安全。边角：timestamp 轮询依赖 mtime 变化，保留 mtime 的原地保存会被漏检。
+
+### D-18 | 有差 | P2 | RequireJoinServerForList 开关（JS 门可关，有意分歧）
+EVID: 原生 JS 门在 VM 内固化、不可关。主侧 ini RequireJoinServerForList 默认 true ⇒ 默认行为与原生一致；置 false 时 VisibleServers 跳过 JS online/load 门 ⇒ 'JS down ⇒ 列表空'的原生怪癖被关闭。且开关只作用于列表：F4 03 仍恒定要求 JS online/load（ClientSession.cs:491-496）⇒ 关开关后会出现原生永不出现的'看得见服但点不进去'状态（抓帧 §3.6 明示原生不会出现该状态）。
+NOTE: 登记为有意分歧；默认值保持原生口径，仅显式改配置才偏离。
+
+### E-01 | 一致 |  | AntiDDos 双层表结构：封禁表（qword_14062BBE8，0x88B 节点，key=完整 IPv4 串）与并发表（::Block，0x58B 节点）互不同源
+EVID: 封禁表 init 0x140001000：sub_140016E18(0x88) 头节点 color=257、自环，qword_14062BBE8=头，qword_14062BBF0=0（map size），atexit sub_140017F50。::Block init 0x140001090：同构 0x58B 头 + atexit sub_140017F80。两 init 均无伪码内调用者（VM 启动器调用）。节点字段经 GUI DialogFunc 显示串反向钉死：+64 char[16] IPAddr / +80 u16 ConetCnt / +88 std::string HWID / +120 Tick / +128 enabledType；梯子写点 +124 Strike。并发表 0x58B：+32 key / +64 ip[16] / +80 u16 并发数（(__int16*)node+40 = 字节+80）。
+NOTE: ::i（DialogFunc 遍历名）与 qword_14062BBE8 为同一张封禁表（IDA 双标签）：无函数同时使用两名、::i 无写点，但字段布局与 1920/13F0/CB0/B10/2050 读写点完全互证——高置信同一，非直接地址证据。键=完整点分 IPv4（inet_ntoa→strcpy_s 16B）；主侧 IPAddress 作 key 等价。
+
+### E-02 | 一致 |  | 准入判定链 fnCondition：UseControlIP 总开关（0=CF_ACCEPT 全放行）→ 封禁表 type==4 拒 → 并发 count < MaxIpConnection（严格 <）
+EVID: team-lead 复核+本轮全文确认：if (!dword_14062BA7C) return 0（CF_ACCEPT，闸门整体放开非收紧）；sub_1400013F0(ip)==1 → return 1；::Block lower_bound：命中 *(WORD*)(node+80) < dword_14062BA80，未命中 (limit!=0)；return !v14。主侧顺序同构：Admit 先、UseControlIp && TryAdmitIp 后；净上限一致（原生 count<limit 后置 ++，主侧先 ++ 判 >limit，均放行 limit 个）。
+NOTE: MaxIpConnection=0 语义见 E-09；并发 map 维护差异见 E-10 note。
+
+### E-03 | 一致 |  | 自动封禁梯子 sub_1400013F0：首见自插 count=1 直接放行（不耗 strike）；type==4 拒；(count<5||type!=0) 且 (type!=0||++strike<5) → count++ 放行；否则 type=4 拒（第 6 次连接）
+EVID: 插入路径细节（本轮补）：sub_140002050(a1,a2,a3) 按 100B 字面量建 0x88B 节点——a3+32 IP[16]→节点+64、a3+48 WORD→节点+80(count=1)、a3+56..87 HWID string→节点+88、a3+88 tick→+120、a3+92 strike→+124、a3+96 type→+128，唯一调用者是 sub_1400013F0 首见插入（非外部加载器，证伪'名单灌入'猜想）。梯子判定与主侧 EvaluateLadder 逐条件同构（含 type!=0 跳过 strike 检查但 count 仍 ++）。SelfTest.cs:247-255 钉死第 6 次封。
+NOTE: 阈值 5/状态码 4 原生硬编码无配置键；主侧 LadderLimit=5 + AntiDdosAutoBan 开关（主侧运营扩展）。
+
+### E-10 | 一致 |  | 每 IP 并发计数生命周期：::Block init（0x140001090）→握手 ++（sub_14000DC40 ← sub_140002CF0）→断线 --/erase（sub_14000DF50 ← sub_140010900，归零摘树）
+EVID: 本轮全库 grep 闭环（仅两处接触 ::Block 语义字段）：++ 函数 sub_14000DC40(IP)：查找命中 ⇒ ++*(WORD*)(node+80)；未命中 ⇒ 插 0x58B 节点（+32 key string、+64 ip[16]（strcpy_s Destination 16B）、+80 count=1（v32=1））。唯一调用者 sub_140002CF0（连接握手，参数 slot+16）。--函数 sub_14000DF50(IP)：命中 ⇒ --*(WORD*)(node+80)，后置递减旧值==1（减到 0）⇒ sub_14000E1D0 摘红黑树 + 析构 string + free 节点。唯一调用者 sub_140010900。主侧 TryAdmitIp AddOrUpdate(+1)（超限回滚）；OnClientDisconnected AddOrUpdate(-1) 且 <=0 TryRemove——与'归零删节点'逐条件同构。
+NOTE: 维护条件差异：原生无条件维护（BA7C=0 时 sub_140002CF0/断连照 ++/--，只是无人查）；主侧仅 UseControlIp 时维护 _ipCounts。无人读时计数不可观测，P3 内部态差异。
+
+### E-14 | 有差 | P3 | 手动封禁表加载面：原版无 ban 文件、无加载器、无 AllowableIpList（唯一文件读=ServerList.dat；Save IPS=写日志通道；重启即清空）；主侧 BannedIpList.txt 为运营扩展
+EVID: 本轮全库扫描闭合：①CS 伪码无 .txt 串、无 IpList/Allow 串（仅 GUI 文案 'Allow IP sucefully'/'Save IPS sucefully'）；②CreateFileA 业务点仅 4 个：0x14000E910（日志通道初始化，536B/通道，按天 .\%s\%04d-%02d-%02d.txt）、0x14000EA60（写日志，跨天自动切文件，时间戳 %02d:%02d:%02d %s\r\n）、0x14000ED70（CMemScript::Load）、0x14000F2B0；③CMemScript 唯一使用=ServerList.dat（0x140016000，CS-D 域）；④0x140002050（完整字段 map 插入）唯一调用者=梯子 sub_1400013F0，非外部灌入；⑤GUI 按钮 1006 遍历封禁表把 enabledType∈{3,4} 的节点以 '*IP' 写日志通道 1（导出即日志、不可回灌）；⑥两表 init（0x140001000/0x140001090）均在 VM 启动器调用。⇒ 'BannedIpList/AllowableIpList 加载器'在原版不存在。
+NOTE: 有意扩展（functional-comparison 15a §G5 运营面）：主侧 AntiDdosGuard.Load 读 BannedIpList.txt（MemScript 序 Type IP / 裸 IP 默认 type4 / 兼容 *IP 导出形），启动日志明标 'extension: the native CS has no ban file'。Type 字段语义=enabledType（0/1/2/3/4 同 E-04）。
+
+### E-16 | 一致 |  | 10000 槽池（112B/槽）与偷槽逻辑：原生先找断开>10s 的最旧槽、再找空槽、都没有才 close 新连接
+EVID: 原生槽数组 unk_14062BC00 = 112B × 10000，accept 优先复用断开超 10s 最旧槽、否则空槽、全扫完都没有则 closesocket 静默丢。主侧 ConnectionSlotCount=10_000，TryReserveSlot = _sessions.Count < 10000，满则打 accept: slot pool exhausted 后丢。
+NOTE: 净效果一致（满池丢新连接不踢旧）；主侧无'偷断开槽索引'中间态，注释已说明等价性。
+
+### A-05 | 未复刻 |  | GUI 窗口/标题横幅/STANDBY-ACTIVE 模式灯
+EVID: 原生 WndProc 0x140003E20：WM_TIMER 101 用 wsprintfA("[MuDevs:%s] ConnectServer (QueueSize : %d) [%s]",PREMIUM,队列长度,www.MuDevs.com)+SetWindowTextA 刷标题；sub_14000FC60 按 sub_140015950（JS 就绪）与 ::s!=-1 在客户区画 "STANDBY MODE"(0x1ce40)/"ACTIVE MODE"(0x1ce50)（字体/画刷 0x140001120）。主侧无任何 GUI。
+NOTE: 订正台账 #1：该横幅载体是窗口标题而非控制台，判 未复刻 而非 缺失。
+
+### A-06 | 一致 |  | 30 分钟连接寿命踢出（timer 'f' ConnectServerTimeoutProc）
+EVID: 原生 WndProc timer 'f'：遍历 10000 槽，GetTickCount()-acceptTick(+88) > 0x493E0（30 min）即 sub_140010900(...,"ConnectServerTimeoutProc",84) 断连。主侧 IdleKickMilliseconds=0x493E0（:31），IdleSweepAsync 每 30s 扫 _sessions，ConnectTicks 超期即断并走 LogDisconnect(...,"ConnectServerTimeoutProc",84)（:523-525 注释+调用）。阈值、proc 名、line 值、审计行门控（DisconnectLog）全一致；均不刷新计时（绝对连接寿命）。
+NOTE: 原生 timer 'f' 周期在虚拟化区未证；我方 30s 清扫周期只会让踢出最多晚 30s，判据本身一致。
+
+### A-20 | 一致 |  | AntiDDosLogs 键（复数优先+单数回退）
+EVID: 原生键名 AntiDDosLogs（复数，0x1c570，全局 dword_14062B990，仅 1 处命中）。主侧先读原生复数名、回退旧单数名（:212-215），属性注释 :103-107 自证；ini 模板 :78 现写 AntiDDosLogs = 0（原生复数名）。随盘 ini 无此键⇒默认 0，双侧一致。
+NOTE: 门控值语义差异见 A-13（==1 vs !=0）。
+
+### A-21 | 一致 |  | DisconnectLog 键
+EVID: 原生键 0x1c538（全局 dword_14062B998），=1 时 sub_140010900 打 [SocketManager][Disconnect] (proc,line)（0x140010a0b cmp ...,1 门控；7 个 proc/line 打点静态全解，台账 §2.1 #22/#23）。主侧属性 :80、Load :206、模板 :87 默认 0；Host.cs:460-463 实现审计行（DisconnectLog 门控）+ :465 明细进 PACKET_LOG。随盘 ini 无此键⇒默认 0 双侧一致。
+NOTE: 门控值语义差异见 A-13。
+
+### A-23 | 有差 | 低 | 我方扩展键面（7 键）
+EVID: 原生 ini 无这些键（未知键被 GetPrivateProfile* 静默忽略）。主侧扩展：ServerListPath/BannedIpListPath/AntiDdosAutoBan/CaptureOnly/MaximumPacketSize/VersionMismatchBodyHex/RequireJoinServerForList（:202-219）。默认值逐项保真（ServerList.dat 同名、MaximumPacketSize=0x800=原生写死值、RequireJoinServerForList=1=原生四门、CaptureOnly 仅进 status.json 无协议效应）；两处真实分叉：BannedIpListPath 启用后 accept 会按名单拒连（原生无 ban 文件，其表运行期生成）、AntiDdosAutoBan=0 可关掉原生日程表永开的爬升。
+NOTE: 台账 §1.4"勿混入对账基线"维持；本项只作登记，默认配置下无行为分叉。
+
+### B-24 | 一致 | — | 断开即重置槽位（+88/+104/HWID/DisconnectLog 门）
+EVID: 原生 sub_140010900：closesocket → slot +8=-1、+12=0、IP 清零、+64=-1、+88=GetTickCount()、+92/+100=0、+104=GetTickCount()、HWID="none"；dword_14062B998==1 时 "[SocketManager][Disconnect] (%s,%d)"。主侧：每连接新建 ClientSession（构造即 ConnectTicks/windowStart/Hwid 空）+ OnClientDisconnected 摘除并回收 index；LogDisconnect 由 Options.DisconnectLog 门控。
+NOTE: 断连重置语义用「新会话对象」天然等价；+88/+104 复位使限速窗与连接寿命计时不跨连接残留，两侧一致。
+
+### B-26 | 一致 | — | AntiDDos 与并发两套独立计数
+EVID: 原生：封禁态/阶梯写 qword_14062BBE8 表（sub_140001920 按 IP 字符串存 type+MemScript 来源），并发计数在 ::Block 表（sub_140002CF0 调 sub_14000DC40 +1，sub_140010900 调 sub_14000DF50 -1）——两套独立计数器（CS-准入门取证.md:347）。主侧：_antiDdos（AntiDdosGuard）与 _ipCounts（ConcurrentDictionary）分离，NoteViolation/Admit 走前者，TryAdmitIp/OnClientDisconnected 走后者。
+NOTE: 双表结构与原生一致。
+
+### B-30 | 一致 | — | 每 IP 并发计数时机（+1 槽初始化 / -1 断开）
+EVID: 原生 ::Block +1 在槽初始化（sub_140002CF0→sub_14000DC40，即 fnCondition 通过后）、-1 在断开（sub_140010900→sub_14000DF50）。主侧 +1 在 TryAdmitIp（accept 后、槽预约前）、-1 在 OnClientDisconnected。除 B-27 的耗尽路径泄漏点外，正常连接生命周期内计数增减配对一致。
+NOTE: UseControlIp 关时主侧完全不计数（TryAdmitIp 不调用、OnClientDisconnected 不回滚），与原生关门时无并发计数等效。
+

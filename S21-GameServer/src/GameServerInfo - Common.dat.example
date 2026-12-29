@@ -1,0 +1,122 @@
+; GameServerInfo - Common.dat (example). Native file is a text INI (section
+; GameServerInfo, key = value, CRLF, ; comments). Deploy the real
+; Data\GameServerInfo - Common.dat to GameServerInfo - Common.dat, or point
+; GameServer.ini [GameServerInfo] CommonConfigPath at it.
+
+[GameServerInfo]
+CustomerName=1
+
+;=== Server Settings ===
+ServerName = MuDevs
+ServerCode = 20
+; Group index from the deployment's native MapServerInfo table (0..19).
+MapServerGroup = 0
+ServerLock = 0
+ServerPort = 55901
+ServerVersion = 1.04.05
+ServerSerial = TbYehR2hFUPBKgZj
+MaxPacketPerSecond = 2500
+; Native chat interval in milliseconds; 0 disables this interval gate.
+ChatWaitTime = 1000
+UseControlIP = 1
+
+;=== Upstream targets (GameServer is the outbound connector) ===
+DataServerAddress = 127.0.0.1
+DataServerPort = 55960
+JoinServerAddress = 127.0.0.1
+JoinServerPort = 55970
+; Cross-GS routing (deployment-owned; empty keeps all gates local).
+; Example: MoveTargetServers = 21=10.0.0.21:55901
+;          MapServerRoutes = 1=21;2=21
+; MapServerRoutes maps destination maps to GS codes; every remote code must
+; have a valid IPv4 endpoint. Keep codes consistent with CS ServerList.dat.
+MoveTargetServers =
+MapServerRoutes =
+JoinMoveAuthTicket =
+ConnectServerAddress = 127.0.0.1
+ConnectServerPort = 44405
+EXDataServerAddress = 127.0.0.1
+EXDataServerPort = 55981
+; Personal-shop SellType bit from native feature-table id 169 (server-owned).
+; Zero matches the native table's empty initialization; set 1 only for that deployment feature.
+PersonalShopFeature169 = 0
+; Native S21 reference rates (Common.dat: PersonalShopMoneyCommisionRate=1 · Jewel=3).
+; The old invented key PersonalShopTaxRate is still accepted as a fallback.
+PersonalShopMoneyCommisionRate = 1
+PersonalShopJewelCommisionRate = 3
+; Native master-tree globals (S21 reference: point=1 per level · max level=400).
+MasterSkillTreePoint = 1
+MasterSkillTreeMaxLevel = 400
+
+;=== License / tuning ===
+; Monster data plane: all shipped map files are loaded. Explicit lists (e.g. 0,1,2,4)
+; remain supported; "all" scans every "NNN - *.xml" in the directory.
+MonsterDataPath = ..\Data\Monster\Monster.xml
+MonsterSetBaseDataPath = ..\Data\Monster\MonsterSetBase\000 - Lorencia.xml
+MonsterSetBaseMap = 0
+; Explicit ordinary-map batch; absent/invalid files are logged and never synthesized.
+MonsterSetBaseDataDirectory = ..\Data\Monster\MonsterSetBase
+MonsterSetBaseMaps = all
+; S21 sub_14044FB10; values below match the S21.1-2 supplied Common.dat.
+; Native missing integer keys default to zero. Renewal routing follows each
+; monster's MonsterExpLevel; PartyRenewelExpBonus controls its bonus tables.
+PartyGeneralExperience1 = 100
+PartyGeneralExperience2 = 202
+PartyGeneralExperience3 = 303
+PartyGeneralExperience4 = 404
+PartyGeneralExperience5 = 505
+PartySpecialExperience1 = 100
+PartySpecialExperience2 = 200
+PartySpecialExperience3 = 305
+PartySpecialExperience4 = 406
+PartySpecialExperience5 = 507
+PartyRenewelExpBonus = 1
+PartyGeneralRenewalExperiencie1 = 1.0
+PartyGeneralRenewalExperiencie2 = 1.3
+PartyGeneralRenewalExperiencie3 = 1.6
+PartyGeneralRenewalExperiencie4 = 1.9
+PartyGeneralRenewalExperiencie5 = 3.2
+PartySpecialRenewalExperiencie1 = 1.5
+PartySpecialRenewalExperiencie2 = 2.5
+PartySpecialRenewalExperiencie3 = 4.7
+PartySpecialRenewalExperiencie4 = 5.5
+PartySpecialRenewalExperiencie5 = 6.4
+PartyCalcExpByTopLevel = 0
+MasterSkillTree = 1
+
+;=== Rate tables (native sub_14044FB10) ===
+; Per account-level column AL0..AL3. The native loader defaults **every** key below
+; to 0 (= no bonus). Raise per operation; a missing key is NOT the same as a
+; deliberate 0 in the audit trail.
+; ★ 2026-10-28 订正：本段原写「the supplied S21.1-2 Common.dat does not carry them
+;   either」—— **该断言为假**。实测 S21.1-2 一键端 GameServer\DATA\GameServerInfo - Common.dat
+;   确实带这些键：AddExperienceRate_AL0..3 = 10（:242-245）· AddMasterExperienceRate_AL0..3 = 20
+;   （:247-250）· MoneyAmountDropRate_AL0..3 = 50（:284-287）。下面三组仍保持 0 是
+;   **有意的保守值**（改动会同时动经验/大师经验/金币三条既有结算面，不属 G-02 范围），
+;   不是「参考端也没有」。要按参考端跑就把它们改成 10 / 20 / 50。
+AddExperienceRate_AL0 = 0
+AddExperienceRate_AL1 = 0
+AddExperienceRate_AL2 = 0
+AddExperienceRate_AL3 = 0
+AddMasterExperienceRate_AL0 = 0
+AddMasterExperienceRate_AL1 = 0
+AddMasterExperienceRate_AL2 = 0
+AddMasterExperienceRate_AL3 = 0
+MoneyAmountDropRate_AL0 = 0
+MoneyAmountDropRate_AL1 = 0
+MoneyAmountDropRate_AL2 = 0
+MoneyAmountDropRate_AL3 = 0
+; ★ G-02 普通掉落的两个倍率源 —— 这两组**按 S21.1-2 参考端原值填**，不留 0：
+;   ItemDropRate_AL0..3 是掉落阈值算式的乘数（sub_1403C1540:767 的 dword_1444D4670[AL]），
+;   留 0 ⇒ 阈值恒 0 ⇒ 怪物一件物品都不掉，功能等于没接。参考端 :275-278 四档全 40。
+;   ItemDropTime = 地面物品停留秒数（dword_1444D466C，参考端 :274 = 30）；归属解锁窗 = 一半。
+ItemDropRate_AL0 = 40
+ItemDropRate_AL1 = 40
+ItemDropRate_AL2 = 40
+ItemDropRate_AL3 = 40
+ItemDropTime = 30
+; Classic event-bag additional option upper bound (native default/live value 4).
+MaxItemOption = 4
+MaxWorkerThread = 8
+NewLicenseServer = 1
+EuropeLicenseServer = 0

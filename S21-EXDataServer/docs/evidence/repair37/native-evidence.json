@@ -1,0 +1,23 @@
+{
+  "ordinaryD8Route": 0,
+  "routeProof": [
+    "275040 temp+72=0",
+    "27B780 v43@rsp50 +72 = v50@rsp98",
+    "27B780 v57=v50",
+    "27E120 node+136=pair+104"
+  ],
+  "taxImage": "dump\\unpacked_GameServer.exe",
+  "taxImageSha256": "69f5d237b9eedb0340c4099f07a6546e0cb7d2c71c3d71224bc6283dec7124a6",
+  "taxVa": "0x1444d44cc",
+  "taxFileOffset": "0x44d08cc",
+  "taxBytes": "00000000",
+  "staticTaxRate": 0,
+  "limits": "Static initialization only. Other producers of node+136 and runtime writes to tax remain untraced.",
+  "functionSha256": {
+    "0x140275040": "41891f344df3cdd8a4855ebf904dc786aea79c1dd38292629eccaca5cfbff17c",
+    "0x14027b780": "510b2c0c147ee67d40f6efa767bf60bd0f52caaa53b01d948a222ef578374eda",
+    "0x14027e120": "5554d0540994571fc842268dd00ec17f2fefca86500a0385d96f27fcf27755b6",
+    "0x1404e2140": "f2ce56b363947f3a06ecb4674628645490bcc19602b4583d19c6706390cb0bb8",
+    "0x1404e21c0": "821709902b61e6077ce889480eda896e38bcbc33afad642ad63180c66f12762f"
+  }
+}

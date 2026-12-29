@@ -1,0 +1,26 @@
+[
+  {
+    "iniGate": 0,
+    "allowedIpCount": 0,
+    "acceptedClients": 0,
+    "effectiveGate": false
+  },
+  {
+    "iniGate": 1,
+    "allowedIpCount": 1,
+    "acceptedClients": 1,
+    "effectiveGate": true
+  },
+  {
+    "iniGate": 2,
+    "allowedIpCount": 0,
+    "acceptedClients": 0,
+    "effectiveGate": false
+  },
+  {
+    "iniGate": -1,
+    "allowedIpCount": 0,
+    "acceptedClients": 0,
+    "effectiveGate": false
+  }
+]

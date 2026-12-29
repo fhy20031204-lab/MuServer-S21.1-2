@@ -1,0 +1,64 @@
+{
+ "only_s95": [
+  [
+   "cdataserverprotocol",
+   "reqmubotdatasave"
+  ]
+ ],
+ "only_s12": [
+  [
+   "",
+   "authwindow"
+  ],
+  [
+   "",
+   "printlicenseinfo"
+  ],
+  [
+   "cdataserverprotocol",
+   "dgmubotoptionrecv"
+  ],
+  [
+   "cdataserverprotocol",
+   "gdreqevententrycount"
+  ],
+  [
+   "cdataserverprotocol",
+   "gdreqevomonmaxscore"
+  ],
+  [
+   "cdataserverprotocol",
+   "gdreqevomonsavescore"
+  ],
+  [
+   "cdataserverprotocol",
+   "getmubotdata"
+  ],
+  [
+   "cdataserverprotocol",
+   "mubotsaveoption"
+  ],
+  [
+   "charid",
+   "charid"
+  ],
+  [
+   "cquery",
+   "readblob"
+  ],
+  [
+   "cquery",
+   "spacesyntexcheck"
+  ],
+  [
+   "cquery",
+   "sqlsyntexcheck"
+  ],
+  [
+   "stgremorycaseitem",
+   "stgremorycaseitem"
+  ]
+ ],
+ "n95": 759,
+ "n12": 771
+}

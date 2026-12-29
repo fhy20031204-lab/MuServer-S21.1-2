@@ -1,0 +1,171 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55999",
+    "upstream": "127.0.0.1:55901",
+    "started": "2026-09-18T23:41:39",
+    "stopped": "2026-09-18T23:43:02",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-09-18T23:41:58.085",
+      "size": 0,
+      "hex": "",
+      "note": "#1 client=127.0.0.1:19477"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 24,
+      "hex": "c1 18 f1 01 cd fe 9a cd cf ab fc cf ab fc cd fe 9a cd cf ab fc cf ab fc",
+      "head": "0xC1",
+      "code": "0xF1",
+      "sub": "0x01"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "0a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "39",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 0,
+      "hex": "",
+      "note": "peer-closed"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-09-18T23:41:58.086",
+      "size": 0,
+      "hex": "",
+      "note": "#1 closed"
+    },
+    {
+      "dir": "session",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 0,
+      "hex": "",
+      "note": "#2 client=127.0.0.1:54997"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 24,
+      "hex": "c1 18 f1 01 cd fe 9a cd cf ab fc cf ab fc cd fe 9a cd cf ab fc cf ab fc",
+      "head": "0xC1",
+      "code": "0xF1",
+      "sub": "0x01"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "0a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "39",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-18T23:43:02.899",
+      "size": 0,
+      "hex": "",
+      "note": "peer-closed"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-18T23:43:02.900",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-09-18T23:43:02.900",
+      "size": 0,
+      "hex": "",
+      "note": "#2 closed"
+    }
+  ]
+}

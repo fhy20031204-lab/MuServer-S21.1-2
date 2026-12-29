@@ -1,0 +1,14 @@
+# 抓 bug 现场：临时探针（HandleDurationSkillAttack 外层 try/catch + 再抛）留下的原始栈
+# 命令：dotnet run -- --skill-attack-test（探针版，非交付版代码）
+373:04:15:28.643 [WARN] [PROBE] 0x1E 炸：FormatException: The input string '' was not in a correct format. |    at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)
+374-   at System.String.System.IConvertible.ToInt32(IFormatProvider provider)
+375-   at MuServer.GameServer.GameServerHost.GetGoInt(GameObject go, String propertyName) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\GameServerHost.cs:line 2308
+376-   at MuServer.GameServer.GameServerHost.HandleDurationSkillAttackCore(ClientSession session, ReadOnlySpan`1 packet) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\GameServerHost.cs:line 3188
+377-   at MuServer.GameServer.GameServerHost.HandleDurationSkillAttack(ClientSession session, ReadOnlySpan`1 packet) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\GameServerHost.cs:line 3156
+378-04:15:28.650 [INFO] [JoinServer] disconnect request: session=23000 account=skill_atk accountIndex=0 (C1 38 02)
+
+# 同期症状：接收循环静默退出 ⇒ 只剩掉线两行
+04:15:28.650 [INFO] [JoinServer] disconnect request: session=23000 account=skill_atk accountIndex=0 (C1 38 02)
+04:15:28.660 [INFO] [CharacterSave] submitted session=23000 reason=disconnect/shutdown size=9090; DB commit unconfirmed (no ACK)
+04:15:28.661 [INFO] [ClientListener] session 23000 slot released (total 1)
+04:15:29.038 [INFO] [JoinServer] disconnect request: session=23001 account=skill_tgt accountIndex=0 (C1 38 02)

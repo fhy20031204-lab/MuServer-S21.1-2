@@ -1,0 +1,87 @@
+{
+ "batch": "DSM17",
+ "verdicts": {
+  "S21-DataServer/src/Handlers/CCharacterCreateHandler.cs::CCharacterCreateHandler.SlotWriteDecision::SlotWriteDecision@228": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "S9.5 无独立判决成员，等价逻辑内联在建角支（WZ_CreateCharacter 同族过程）", "evidence": "DataServer/DSprotocol.cpp:1588"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同族 SP，判决内联", "evidence": "DataServer/DataServer/DSprotocol.cpp:1627"},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957"], "verdict": "一致", "diff": "S13 以入参结构承载同四件信息", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:957"},
+   "s16": {"keys": ["Server_Link/CharacterCreateQueue.cpp::CharacterCreateQueue::Process"], "verdict": "旧季无对应", "diff": "S16 建角在 ServerLink 队列内直落 MySQL，无\"SP 结果+回查索引\"的判决载体；本轮未取该季 SQL 正文", "evidence": "Server_Link/CharacterCreateQueue.cpp:26"},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140020280", "diff": "四个字段一一对应原版建角支要外部化的四件事（写槽/索引值/计数/取空可见性），纯数据载体"},
+   "overall": "一致", "severity": "",
+   "note": "0x02 建角\"SP 成功后是否回写槽位\"判决的返回 record，本身无逻辑，只做偏移与语义钉定。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CCharacterCreateHandler.cs::CCharacterCreateHandler::DecideSlotWrite@256": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "S9.5 建角同以 WZ_CreateCharacter 结果驱动槽位回写与回帧，判决内联；本轮调用上限内未逐行核旧季取空支", "evidence": "DataServer/DSprotocol.cpp:1588"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上（同族 SP）", "evidence": "DataServer/DataServer/DSprotocol.cpp:1627"},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957"], "verdict": "一致", "diff": "S13 同为\"SP 成功才落槽\"，无对回查值的额外门", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:957"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 ServerLink 无该判决层", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140020280", "diff": "原版唯一门是 SP 结果列 cVar3=='\\x01'，对回查值 lVar18 无分支：ExecQuery==0 / SQLFetch==100 / 缺列三条取空路径全部汇流后照写 -1、照计数（ds_all_functions.c 22560-22610）。我方 WriteSlot/BumpCreateLimit 只跟 spResult、索引取空填 -1，逐支同构；差异只在调用侧——回查腿抛异常时我方外层 catch 会跳过槽位回写与计数（原版继续写 -1），属 fail-closed 更严，且不在本函数边界内"},
+   "overall": "一致", "severity": "",
+   "note": "把建角 SP 结果与 CharacterIndex 回查值收成（写槽/索引/计数/链缺失）四元判决：取空仍写 -1、仍计数，与原版逐支同构。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CCharacterSelectHandler.cs::CCharacterSelectHandler::WritePartyMatchingFlagsAsync@242": {
+   "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"], "verdict": "旧季无对应", "diff": "S9.5 选角回帧（JGGetCharacterInfo）不带寻队旗标位，只取 GuildMember.G_Status；寻队本体属 EXDataServer 域——归属不同不算缺失", "evidence": "DataServer/EDSprotocol.cpp:4659"},
+   "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"], "verdict": "旧季无对应", "diff": "同 S9.5：该季选角巨帧无此两位，寻队在 EDS（GuildMember 取列见 DSprotocol.cpp:1499）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4716"},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterInfoRecv@1100"], "verdict": "旧季无对应", "diff": "S13 选角回帧组装支（含逐腿 ExtWarehouse 查询）无寻队旗标位；寻队属 ESProtocol/CSProtocol 域", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1100"},
+   "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListSearchRecv"], "verdict": "旧季无对应", "diff": "S16 匹配域整体在 ServerLink 本体，无选角巨帧旗标位", "evidence": "Server_Link/GuildMatching.cpp:187"},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400210D0", "diff": "原版 sub_140048A20 扫内存公会桶（由 SELECT * FROM Guild 装载）定公会归属，再查 0x28 的 map A/B；我方以一条 GuildMember⋈Guild JOIN 定归属、仍查同一两张内存注册表，桶不存在与无成员行同为\"未命中⇒旗标 0\"。0x28 族原版 nsq=0（纯内存），不构成加表理由。公会查询失败我方单独吞掉继续写旗标（原版无容错），属加固"},
+   "overall": "一致", "severity": "",
+   "note": "选角巨帧 [7440]/[7444] 寻队旗标：先定公会归属再查 0x28 的两张内存表，机制在位、无生产者时取 0，与原版同形。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CCharacterSelectHandler.cs::CCharacterSelectHandler::TryFillProcInt@314": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo"], "verdict": "一致", "diff": "旧季选角组装里各 reset 族查询同样独立成腿、失败只让字段留默认", "evidence": "DataServer/DSprotocol.cpp:1679"},
+   "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/DSprotocol.cpp:1718"},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterInfoRecv@1100"], "verdict": "一致", "diff": "S13 选角支逐腿 ExecQuery，任一腿坏不影响后腿", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1210"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无选角巨帧的逐腿过程取数", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400210D0", "diff": "原版 WZ_GetResetInfo/WZ_GetMasterResetInfo/WZ_GetEnhanceResetInfo 三腿各自 if(!ExecQuery||SQLFetch==100) 只留默认并继续后链；本成员同形（取消异常照放，其余收敛为 false）。⚠ 同文件 ExtWarehouse 腿(:160-166) 与 MasterLevel 腿(:177-185) 没有这层逐腿容错，是总账 §3.1 已登记的 P1（一腿抛即截断后续腿），不在本函数内、不另开 defect"},
+   "overall": "一致", "severity": "",
+   "note": "选角 reset 族的单腿包装：缺过程/调用失败只让该字段留默认并回报 false，保证后续腿继续执行。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CGenericStubHandler.cs::CGenericStubHandler::FeHasRealDuty@78": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "旧季由大 switch 的 default 承担\"未注册即不处理\"，无独立判定成员；归属不同不算缺失", "evidence": "DataServer/DSprotocol.cpp:609"},
+   "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"], "verdict": "旧季无对应", "diff": "S13 同样靠 switch 默认分支", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"},
+   "s16": {"keys": ["Server_Link/ServerSocket.cpp::ServerSocket::ReadHandler"], "verdict": "旧季无对应", "diff": "S16 表驱动分派，未注册项直接不入表", "evidence": "Server_Link/ServerSocket.cpp:47"},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "卡片 native_refs 未给 helper（该 sub 分派内联在主分发器体内）：case 0xFE 于 0x14003289A-0x1400328AA 只对 sub 0/1/2 有分支体，其余走 jne→mov eax,1;ret。故 sub<=0x02 的上界即原版真实分支集，head 级兜底对 0x03..0xFF 与原版等价"},
+   "overall": "一致", "severity": "",
+   "note": "声明 0xFE 哪些 sub 有真实职责（0/1/2），用于把\"精确键未命中\"与原版 no-op 两类分开记日志。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CGenericStubHandler.cs::CGenericStubHandler::FeOriginalSemantics@81": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无按 sub 产出语义描述文本的设施", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "native": {"verdict": "我们多实现", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "原版 case 0xFE 尾部只 mov eax,1;ret，不产任何日志文本；本成员是给 WARN 供语义名的结构化日志表，主侧新增观测能力（文本内容逐条对得上 0x14003289A-0x1400328AA 的三支取证）"},
+   "overall": "我们多实现", "severity": "",
+   "note": "按 0xFE 的 sub 返回原版语义描述串（0/1/2 三条真实职责、其余 no-op），只进日志不改协议行为。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs::CGremoryCaseWriteHandler::ReadUseArgs@135": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqCheckUseItemGremoryCase"], "verdict": "一致", "diff": "旧季该支按 (ItemGUID,AuthCode) 双实参、以账号名定位；S21 原版改取 AccountIndex+单个 dword，跨代参数形状不同，按业务动作对应", "evidence": "DataServer/DSprotocol.cpp:6128"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同族支（S12 由 ProtocolCore 于 :696 派发进 GDReqCheckUseItemGremoryCase）", "evidence": "DataServer/DataServer/DSprotocol.cpp:696"},
+   "s13": {"keys": [], "verdict": "一致", "diff": "S13 EXEC GremoryCase_CheckUseItem %d,%d 亦取两实参", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:3273"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 ServerLink 无 GremoryCase 域", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "分发器内联支（卡片 native_refs 不给 helper）：:4742 第1参 *(_QWORD*)(v3+48)=req[48..55]，第2参读回帧 [24..27]，而该区在 :4739 刚被灌成 req[40..47] ⇒ 净取 req[44..47]。原版只传 2 参而库中 SP 需 3 参（@AuthCode 无默认）⇒ 原版自带失败路径，我方 1:1 复刻（ResultCode=-1 / [16]=0xFF），不擅自补齐"},
+   "overall": "一致", "severity": "",
+   "note": "0xE5/00 用宝盒的两实参切片（AccountIndex=req[48..55]、Payload=req[44..47]），偏移按分发器内联逐字取证。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs::CGremoryCaseWriteHandler::ReadDeleteArgs@143": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGremoryCaseDeleteItem"], "verdict": "一致", "diff": "旧季删除支同样取两实参（ItemGUID+AuthCode），动作同\"按行删除宝盒物品\"", "evidence": "DataServer/DSprotocol.cpp:6149"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同族支（:699 派发）", "evidence": "DataServer/DataServer/DSprotocol.cpp:699"},
+   "s13": {"keys": [], "verdict": "一致", "diff": "S13 EXEC GremoryCase_DeleteItem %d,%d", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:3264"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": ":4769-4773 第1参 *(_QWORD*)(v3+24)=req[24..31]、第2参 *(_DWORD*)(v3+16)=req[16..19]，与 0x00 支刻意取不同偏移——这是原版行为，不是双因子被拆开的错位；两支实参数都与 SP 签名匹配，删除支无回帧"},
+   "overall": "一致", "severity": "",
+   "note": "0xE5/01 删除实参切片（AccountIndex=req[24..31]、Payload=req[16..19]），与 use 支取不同偏移系原版逐字照抄。",
+   "todo": ""
+  }
+ },
+ "defects": [],
+ "stats": {"functions": 8, "一致": 7, "有差": 0, "我们多实现": 1, "旧季无对应": 0, "证据不足": 0}
+}

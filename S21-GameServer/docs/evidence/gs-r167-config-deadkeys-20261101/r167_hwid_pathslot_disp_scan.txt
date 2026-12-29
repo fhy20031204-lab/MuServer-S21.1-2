@@ -1,0 +1,3 @@
+### disp32 0x670C ([reg+0x670C]) refs
+   0x000000140441532 [.text] pre=4c8d8b  in 0x140440320 sub_140440320
+   0x00000014ABB081A [.themida] pre=00cf00  <not in snapshot>

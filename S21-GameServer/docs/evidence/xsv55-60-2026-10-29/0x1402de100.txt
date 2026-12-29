@@ -1,0 +1,42 @@
+void __fastcall sub_1402DE100(__int64 a1, unsigned int n0x658F)
+{
+  __int64 v2; // rcx
+  __int16 n6; // ax
+  __int64 v4; // xmm0_8
+  int v5; // eax
+  __int64 v6; // rax
+  char n56; // [rsp+20h] [rbp-28h] BYREF
+  int n32; // [rsp+21h] [rbp-27h]
+  char v9; // [rsp+25h] [rbp-23h]
+  int n1572864; // [rsp+26h] [rbp-22h]
+  __int16 n0x658F_1; // [rsp+2Ah] [rbp-1Eh]
+  _QWORD v12[3]; // [rsp+2Ch] [rbp-1Ch]
+
+  if ( dword_1444D49D8 )
+  {
+    if ( dword_1444D42A8 != 1 && n0x658F <= 0x658F )
+    {
+      v2 = n0x658F_30[n0x658F];
+      if ( *(_DWORD *)(v2 + 24) == 3 )
+      {
+        n6 = *(_WORD *)(v2 + 128);
+        if ( (n6 == 1 || n6 == 6) && *(char *)(v2 + 30) <= 0 && !*(_BYTE *)(v2 + 3432) && !*(_DWORD *)(v2 + 2168) )
+        {
+          v4 = *(_QWORD *)(v2 + 131);
+          *(_DWORD *)(v2 + 2168) = 1;
+          v5 = *(_DWORD *)(v2 + 138);
+          v12[0] = v4;
+          *(_DWORD *)((char *)v12 + 7) = v5;
+          v6 = *(_QWORD *)(v2 + 8);
+          n0x658F_1 = n0x658F;
+          *(_QWORD *)((char *)&v12[1] + 4) = v6;
+          n56 = 56;
+          v9 = -7;
+          n1572864 = 1572864;
+          n32 = 32;
+          sub_1404CA2E0(qword_144829228, &n56);
+        }
+      }
+    }
+  }
+}

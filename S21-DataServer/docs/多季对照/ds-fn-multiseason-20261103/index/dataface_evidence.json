@@ -1,0 +1,2699 @@
+{
+ "scale": {
+  "ours": {
+   "files": 190,
+   "lines": 51501
+  },
+  "s95": {
+   "files": 59,
+   "cpp_lines": 23499
+  },
+  "s12": {
+   "files": 57,
+   "cpp_lines": 23976
+  },
+  "s13": {
+   "files": 102,
+   "cpp_lines": 15922
+  },
+  "s16": {
+   "files": 24,
+   "cpp_lines": 3461,
+   "query_macros_used": 75
+  }
+ },
+ "our_sp_total": 106,
+ "our_table_total": 97,
+ "sp_class_counts": {
+  "原版新增": 36,
+  "旧季同承载": 55,
+  "四源皆无": 15
+ },
+ "table_class_counts": {
+  "原版新增": 54,
+  "旧季同承载": 38,
+  "四源皆无": 5
+ },
+ "sp_rows": [
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEALLJOINUSERSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEALLMARKCNTSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDGROUPNUMSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDMARKINFOALLDEL",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDMEMBERINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDNAMESSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEGUILDSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEINFODELETE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMARKCNTSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMARKINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMARKRANKSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMARKREGDEL",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMEMBERSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMEMBERUNDERSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMINGUILDDELETE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEMINGUILDSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEPROCINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEPROCSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLETOPRANKSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEWINGUILDINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArcaBattleF8Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ARCABATTLEWINGUILDSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CHeartbeatHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_BOMBHUNTLOGSETSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_BOMBHUNTSETDELETE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_BOMBHUNTSETSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CBombHuntSetSaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_BOMBHUNTSETSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CLoginChainHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CREATECHARACTER",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCharacterCreateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeWriteHandlersBase.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_CHECKSIEGEGUILDLIST",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGuildE0Handler.cs",
+    "SelfTest.BatchL.cs",
+    "SelfTest.CrossServerGuild.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETALLGUILDMARKREGINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeInfoHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETCALCREGGUILDLIST",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeInfoHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETCASTLENPCINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege81Handler.cs",
+    "Handlers/CSiegeInfoHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETCASTLETAXINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETCASTLETOTALINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs",
+    "Handlers/CSiege81Handler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETCSGUILDUNIONINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CFinalGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETGUILDMARKREGINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETOWNERGUILDMASTER",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GETSIEGEGUILDINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeInfoHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_GUILDSET",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "SelfTest.BatchT.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYCASTLEOWNERINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYCASTLESCHEDULE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYGUILDGIVEUP",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYGUILDMARKRESET",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYMONEY",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYSIEGEEND",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_MODIFYTAXRATE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQNPCBUY",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCastleNpcHandler.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQNPCREMOVE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQNPCREPAIR",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQNPCUPDATE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CCastleNpcHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQNPCUPGRADE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQREGATTACKGUILD",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers2.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_REQREGGUILDMARK",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs",
+    "Handlers/CSiegeWriteHandlersBase.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_RESETCASTLESIEGE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_RESETCASTLETAXINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_RESETREGSIEGEINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_RESETSIEGEGUILDINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiege80Handlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_SETSIEGEGUILDINFO",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeMiscHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CS_SETSIEGEGUILDOK",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CSiegeMiscHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CUSTOMARENARANKING",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CUSTOMMONSTERREWARD",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CW_INFOLOAD",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CSiegeMiscHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_CW_INFOSAVE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DELETECHARACTER",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCharacterDeleteHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DEVILSQUAREFINAL_CANPARTYENTER",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CDSFGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DEVILSQUAREFINAL_GETFINALPARTYLIST",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CDevilSquareFinalHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DEVILSQUAREFINAL_RENEWPARTYRANK",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CDevilSquareFinalHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DEVILSQUAREFINAL_UPDATEPARTYPOINT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CDSFGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_DSF_GETREWARD",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CDSFGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_EVOLUTIONMONSTERINFOLOAD",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_EVOLUTIONMONSTERINFOSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CGsWriteHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GET",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GETCHARACTERGENSINFO",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGensRankHandler.cs",
+    "Handlers/CGensSubHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GETENHANCERESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCharacterSelectHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GETITEMSERIAL",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGremoryCaseAddItemHandler.cs",
+    "Handlers/CItemSerialHandler.cs",
+    "SelfTest.CrossServerSerial.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GETMASTERRESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCharacterSelectHandler.cs",
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GETRESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CCharacterSelectHandler.cs",
+    "Handlers/CFamily0FHandlers.cs",
+    "Handlers/CSiege80Handlers2.cs",
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GUILDCREATE",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGuildE0Handler.cs",
+    "SelfTest.CrossServerGuild.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_GUILDMEMBERBUFFDELETE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CFinalGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDDELETE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CHuntingEtcHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDINFOSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CLoginChainHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDINFOUSEROPENLOAD",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDINFOUSEROPENSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CHuntingEtcHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDLOAD",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CHuntingEtcHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_HUNTINGRECORDLOAD_CURRENT",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CHuntingEtcHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GETGUILDCNT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GETGUILDRANK",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GETTOURNAMENT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GETUSERENTERCNT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GETUSERREWARDLIST",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_GIVEREWARD",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_RENEWGUILDRANK",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_UPDATEGUILDENTERCOUNT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_UPDATEGUILDPOINT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_UPDATEUSERPOINT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_ITL_USERREWARDRENEW",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CITLHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_LABYRINTHCLEARLOGSETSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_MONSTERKILLCOUNT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_PERIODBUFFDELETE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_PERIODBUFFINSERT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CGuildPeriodBuffHandler.cs",
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_PERIODBUFFSELECT",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs",
+    "Handlers/CPeriodBuffSelectHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_QUESTEXPUSERINFOSAVE",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMiscGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_RENAMECHARACTER",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCashShop0FHandler.cs",
+    "Handlers/CFamily0FHandlers2.cs",
+    "Handlers/CRenameHandler.cs",
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_SETENHANCERESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_SETMASTERRESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "sp",
+   "name": "WZ_SETRESETINFO",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16_table_hint": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  }
+ ],
+ "table_rows": [
+  {
+   "kind": "table",
+   "name": "abilityenhancementcore",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CAbilityEnhancementCoreHandler.cs",
+    "Repositories/AbilityEnhancementCoreRepository.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "accountcharacter",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterCreateHandler.cs",
+    "Handlers/CCharacterDeleteHandler.cs",
+    "Handlers/CCharacterListHandler.cs",
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/CCharacterSaveHandler.cs",
+    "Handlers/CCharacterSelectHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "accountlockout",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CAccountLockoutHandler.cs",
+    "Repositories/AccountLockoutRepository.cs",
+    "SelfTest.BatchT.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "amsdata",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CAMSDataHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "anniversaryevent",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CAnniversaryFamilyHandler.cs",
+    "Handlers/CAnniversarySaveHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "anniversaryeventreward",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CAnniversaryFamilyHandler.cs",
+    "Handlers/CAnniversarySaveHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "artifactsystem",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CArtifactSystemHandler.cs",
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/SqlTemplateHandler.cs",
+    "Repositories/ArtifactSystemRepository.cs",
+    "SelfTest.BatchX.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "banchatinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterSelectHandler.cs",
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "banmacinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "banpostinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "battlecore",
+   "s95": true,
+   "s12": true,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBattleCoreE7Handler.cs",
+    "Handlers/CEventInventoryHandler.cs",
+    "SelfTest.BatchS.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "battlepassdailymissioninfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs",
+    "Handlers/CBattlePassHandler.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "battlepassinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBattlePassHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "battlepassschedule",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "DataServerHost.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "blockchat",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBlockChatHandler.cs",
+    "SelfTest.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "cashshopdata",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCashShop0FHandler.cs",
+    "Handlers/CCashShop18Handler.cs",
+    "Handlers/CCharacterAccountQueryHandler.cs",
+    "Handlers/CFamily0FHandlers.cs",
+    "Handlers/CFamily0FHandlers2.cs",
+    "Handlers/CGap26Handlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "cashshopinventory",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/CCashShop18Handler.cs",
+    "Handlers/CCashShopInventoryHandler.cs",
+    "Handlers/CCharacterAccountQueryHandler.cs",
+    "Handlers/CDeepDiveHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "cashshopperiodicitem",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/CCashShopPeriodicHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "chaoscastlefinal_ranking",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CChaosCastleFinalHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "character",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/CCharacterAccountQueryHandler.cs",
+    "Handlers/CCharacterCreateHandler.cs",
+    "Handlers/CCharacterListHandler.cs",
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/CCharacterSaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "creactecharacterlimit",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterCreateHandler.cs",
+    "Handlers/CCharacterListHandler.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "customrewardeveryday",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCustomRewardHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "deathexprecovery",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CDeathPenaltyEXPRecoveryHandler.cs",
+    "Handlers/CMonsterSoulConverterHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "deathrecords",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CDeathRecordsHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "dngpvp",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterSelectHandler.cs",
+    "Handlers/CDngPvPPointHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "dungeonleagueeventranking",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "emits",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "SelfTest.CrossServerQuest.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "enhanceskilltree",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CEnhanceSkillTreeHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "evententrylimit",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CEventEntryLimitHandler.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "eventinventory",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/CLoginChainHandlers.cs",
+    "Repositories/EventInventoryRepository.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "eventleothehelper",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CharacterHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "eventsantaclaus",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CEventSantaClausHandler.cs",
+    "Handlers/CharacterHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "existence",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "SelfTest.CrossServerQuest.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "extwarehouse",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/WarehouseHandler.cs",
+    "SelfTest.CrossServerStorage.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "favoritewarplist",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGsWriteHandlers.cs",
+    "Handlers/CLoginChainHandlers.cs",
+    "SelfTest.BatchX.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "gameserverinfo",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/RegistrationPushFrames.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "gens_rank",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGensRankHandler.cs",
+    "Handlers/CGensSubHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "gens_reward",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGensSubHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "gremorycase",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/LabyrinthRewardClaim.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "guild",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterSelectHandler.cs",
+    "Handlers/CGuildE0Handler.cs",
+    "Handlers/GuildRegistry.cs",
+    "SelfTest.BatchL.cs",
+    "SelfTest.CrossServerGuild.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "guildmember",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListHandler.cs",
+    "Handlers/CCharacterSelectHandler.cs",
+    "Handlers/CGuildE0Handler.cs",
+    "Handlers/CGuildPeriodBuffHandler.cs",
+    "Handlers/GuildRegistry.cs",
+    "SelfTest.CrossServerGuild.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "guildwarlog",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CGuildWarLogHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "helperdata",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs",
+    "Handlers/SqlTemplateHandler.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "imperialguardianrenewalweeklyinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/RegistrationPushFrames.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "information_schema",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CCharacterSaveHandler.cs",
+    "Handlers/CInventorySaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "itemcompensationlevel",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CItemCompensationLevelHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "itemdroplimit",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/ItemDropLimitTable.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "luckycoin",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLuckyCoinHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "luckyitem",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLuckyItemHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "masterskilltree",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListHandler.cs",
+    "Handlers/CCharacterSelectHandler.cs",
+    "Handlers/CMasterSkillTreeD0Handler.cs",
+    "Handlers/GuildRegistry.cs",
+    "SelfTest.CrossServerGuild.cs",
+    "SelfTest.GuildSlots.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "masterskilltreeback",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CFamily0FHandlers2.cs",
+    "Handlers/CMasterSkillTreeHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "memb_info",
+   "s95": true,
+   "s12": true,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CFamily0FHandlers2.cs",
+    "Handlers/CRestoreItemBatchHandler.cs",
+    "Handlers/CRestoreItemCheckHandler.cs",
+    "Handlers/CWebBankHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "monstersoulconverteritem",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMonsterSoulConverterHandler.cs",
+    "SelfTest.BatchX.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "monstersoulconverterweeklyinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/RegistrationPushFrames.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "monstersoulconverterweeklypurchases",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMonsterSoulConverterHandler.cs",
+    "SelfTest.BatchX.cs",
+    "SelfTest.LiveSqlGap26.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "muads",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMuAdsHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "mucastle_siege_guildlist",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CSiegeMiscHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "muhelperplus",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMuHelperPlusSaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "multipostlist",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMultiPostListHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "muquestinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMUQuestHandler.cs",
+    "Handlers/CQuestSaveHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "murummycard",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/CGap26Handlers.cs",
+    "Handlers/CMuRummyHandlers.cs",
+    "Handlers/CMuRummyMngHandler.cs",
+    "SelfTest.Gap26Requests.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "murummydata",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMuRummyHandlers.cs",
+    "Handlers/CMuRummyMngHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "muuninventory",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs",
+    "Handlers/CMuunInventorySaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "muunperioditem",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBTierMiscHandlers.cs",
+    "Handlers/CMuunSystemHandler.cs",
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "offlinehelper",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CHelperHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "optiondata",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/COptionDataSaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "pentagramjewel",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CEventInventoryHandler.cs",
+    "Handlers/CPentagramSystemHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "personalshoprenewallist",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/CPersonalShopHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "playtimeevent",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CPlayTimeEventHandler.cs",
+    "Handlers/CPlayTimeEventSaveHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "questguide",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CQuestGuideHandler.cs",
+    "Handlers/CQuestSaveHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "questkillcount",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CQuestHandler.cs",
+    "Handlers/CQuestKillCountSaveHandler.cs",
+    "SelfTest.CrossServerQuest.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "questwindows",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CQuestWindowsHandler.cs",
+    "Repositories/QuestWindowsRepository.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "questworld",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CQuestWorldHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "rankingbloodcastle",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "rankingchaoscastle",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "rankingdevilsquare",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "rankingduel",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs",
+    "SelfTest.BatchX.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "rankingillusiontemple",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "restoreoffline",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs",
+    "Handlers/CRestoreOfflineListHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "snsdata",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CLoginChainHandlers.cs",
+    "Handlers/SqlTemplateHandler.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "sys",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "LiveSqlSchemaClone.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_arca_battle_guild_join_info",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMiscGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_arca_battle_guildmark_reg",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMiscGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_arca_battle_member_join_info",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CMiscGapHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_blood_castle",
+   "s95": true,
+   "s12": true,
+   "s13": false,
+   "s16": false,
+   "native": false,
+   "our_files": [
+    "Handlers/CEventChipsHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_labyrinthleague",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLabyrinthHandler.cs",
+    "Handlers/LabyrinthSettlement.cs",
+    "WeeklyRollLoops.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_labyrinthleaguereward",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/LabyrinthRewardClaim.cs",
+    "Handlers/LabyrinthSettlement.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_labyrinthleaguestate",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CLabyrinthHandler.cs",
+    "Handlers/LabyrinthSettlement.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_mu2003_event",
+   "s95": true,
+   "s12": true,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CEventChipsHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_petitem_info",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CBattleCoreE7Handler.cs",
+    "Handlers/CGremoryCaseAddItemHandler.cs",
+    "Handlers/CItemSerialHandler.cs",
+    "Handlers/CPetItemHandler.cs",
+    "Handlers/CPetItemSaveHandler.cs",
+    "SelfTest.CrossServerSerial.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "t_restoreitem_inventory",
+   "s95": false,
+   "s12": false,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/CGsWriteHandlers.cs",
+    "Handlers/CLoginChainHandlers.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "warehouse",
+   "s95": true,
+   "s12": true,
+   "s13": true,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListV2Handler.cs",
+    "Handlers/WarehouseHandler.cs",
+    "SelfTest.CrossServerStorage.cs",
+    "SelfTest.LiveSqlGap26.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "wingcoreitem",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CCharacterListHandler.cs",
+    "Handlers/CWingCoreHandler.cs",
+    "Handlers/SqlTemplateHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "wingexchangeitem",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CWingExchangeHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "wosspvpbattlelog",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CWossPvPHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "wosspvpbattlereward",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CWossPvPHandler.cs"
+   ]
+  },
+  {
+   "kind": "table",
+   "name": "wosspvpregistrationinfo",
+   "s95": false,
+   "s12": false,
+   "s13": false,
+   "s16": false,
+   "native": true,
+   "our_files": [
+    "Handlers/CWossPvPHandler.cs"
+   ]
+  }
+ ],
+ "s16_tables_resolved": [
+  "arka_war_data",
+  "castle_siege_data",
+  "castle_siege_guild",
+  "castle_siege_npc",
+  "castle_siege_registered_guild",
+  "chaos_castle_survival_ranking",
+  "character_date",
+  "character_deleted",
+  "character_event_count",
+  "character_gens",
+  "character_hunting_record",
+  "character_info",
+  "character_jewel_bingo",
+  "character_jewel_bingo_grid",
+  "character_kick",
+  "character_labyrinth",
+  "character_labyrinth_level",
+  "character_labyrinth_zone",
+  "character_majestic_stats",
+  "character_majestic_tree",
+  "character_mini_bomb",
+  "character_mini_bomb_grid",
+  "character_monster_soul",
+  "character_mu_roomy",
+  "character_mu_roomy_deck",
+  "character_numeric_baseball",
+  "character_quest_guided",
+  "character_quest_mu",
+  "character_score",
+  "character_warp_favorite_list",
+  "crywolf_data",
+  "event_dungeon_instance",
+  "event_ranking",
+  "guild_list",
+  "guild_matching",
+  "guild_members",
+  "guild_score",
+  "item_pentagram_data",
+  "server_signal"
+ ],
+ "native_sp_total": 76
+}

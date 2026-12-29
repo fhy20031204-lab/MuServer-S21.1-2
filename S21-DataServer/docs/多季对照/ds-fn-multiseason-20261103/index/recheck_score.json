@@ -1,0 +1,402 @@
+{
+ "carded": 56,
+ "scored": 56,
+ "flips": 5,
+ "agree_rate": 0.9107,
+ "flip_rate": 0.0893,
+ "pending": [],
+ "rows": [
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildReadFrame@210",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::WriteRow@240",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildDeletePlan@449",
+   "prior": "一致",
+   "recheck": "证据不足",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnUInt16@631",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ToInt64@658",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildRelationSnapshotFrame@192",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateScoreFrame@385",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildTypeFrame@446",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyName@614",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldBlockOnDbFailure@86",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::ScheduleRow@193",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryWhitelistPageAsync@370",
+   "prior": "一致",
+   "recheck": "有差",
+   "severity": "高"
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CAMSDataHandler.cs::CAMSDataHandler::BuildReadReply@92",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CArcaBattleHandler.cs::CArcaBattleHandler::ToStatusByte@87",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs::CCharacterListV2Handler::SubHasDuty@47",
+   "prior": "一致",
+   "recheck": "证据不足",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/SqlBind.cs::SqlBind::ExecuteNonQueryAsync@35",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR01",
+   "key": "S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs::CSiegeGuildSetHandler::BuildResponse@77",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::ExecuteCreateGuildSendsAsync@441",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::QueryMemberGuildAsync@818",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler.RelationPlan::Allowed@1165",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::PlanClearRelation@1250",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU16@208",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterResultCode@241",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::QueryEntryAsync@800",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::WriteU16Col@214",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::TryFindBlacklistedNameByte@100",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler::AddBinary@420",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry.MemberLevelLegs::MemberLevelLegs@279",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CLabyrinthHandler.cs::CLabyrinthHandler::ResolveLeagueElement@389",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CCharacterAccountQueryHandler.cs::CCharacterAccountQueryHandler::ReadCharName@149",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR02",
+   "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler.SaveRequest::SaveRequest@139",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::CEventInventoryHandler::Atoi@237",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy.CopyOutcome::CopyOutcome@431",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::ReadName10@727",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::BattleCoreCharacterRow@760",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreHour@104",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreOfflineTimeoutSeconds@112",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalHour@132",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::WritePartyMatchingFlags@49",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::ShouldStopAfterReset@70",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::RunCoreAsync@115",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::EraseSlot@59",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs::CGremoryCaseWriteHandler::ReadDeleteArgs@143",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR03",
+   "key": "S21-DataServer/src/Handlers/CFinalGapHandlers.cs::CSiegeGuildUnionInfoHandler::BuildUnionRow@218",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::AddParameter@115",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::Head@139",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::SubHead@140",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::Count@291",
+   "prior": "一致",
+   "recheck": "旧季无对应",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeModifyOwnerHandler::TryAccept@378",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::AddB@265",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::DriverName@51",
+   "prior": "一致",
+   "recheck": "我们多实现",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::TryRelayToServerCodeAsync@163",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/DataServerHost.cs::ServerConnection::WriteFrameAsync@1484",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::AllowsDropAndIncrements@370",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CHeartbeatHandler.cs::CHeartbeatHandler::OrdByName@139",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  },
+  {
+   "batch": "DSR04",
+   "key": "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs::CPlayTimeEventHandler::Build52Frame@135",
+   "prior": "一致",
+   "recheck": "一致",
+   "severity": ""
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "lane": "DS-L2",
+  "date": "2026-10-25",
+  "scope": "S21-DataServer 当前树 vs S21 原版真值 帧面/分支复核（只读）",
+  "summary": {
+    "b1_claimed_fixed_but_not_landed": 0,
+    "b1_claimed_fixed_but_divergent_or_partial": ["P1-6 (webzen@ 清零但现行口令 MuDevs@S20 残留)", "公会多GS广播 (op229/230/235 未逐支接，P1-5 残留)"],
+    "b1_confirmed_landed_and_isomorphic": ["op48双发","op233[11]","0xFD/10","0x30完整帧门","0x71删mapC","op53 96B/428B两帧","WeeklyRollLoops EpochAnchor","CHeartbeatHandler 0xF8/39","0x18/10 分页","0x10/40 帧头","日清 minute>=59","0x85 符号扩展","−10 位移类","0x84/0x89 sub","0x12/20","0x86/0x09","0x28/08 越界写"],
+    "b2_head_wildcard_keys": 59,
+    "b2_dead_wildcard_keys": 0,
+    "b2_multi_sub_swallow_wildcards": ["0x0E","0x28"],
+    "b2_multi_sub_swallow_are_true_defects": 0,
+    "b2_duplicate_registration_keys": 0,
+    "b2_dead_precise_keys": 0,
+    "b2_siege_name_gate_overrides_now": 6,
+    "b2_siege_name_gate_overrides_old": 2,
+    "b3_ladder": {"total_leaves": 296, "routed_covered": 288, "uncovered": 8, "uncovered_all_granularity": 8, "A_absent": 0, "B_sub_absent": 0, "C_granularity": 8},
+    "L6_real_machine_verified": 0,
+    "git_untracked_DS": 24
+  },
+  "findings": [
+    {"id":"L2-1","item":"op48 建会成功缺后置全量帧","claim_status":"已落码不同构","severity":"中-语义","our_file_line":"S21-DataServer/src/Handlers/CGuildE0Handler.cs:313-373","original_va":"sub_140043D90:152-162","symptom":"成功支只发 72B，未发 96B(sub_140044570)+428Bx2(sub_140044C60)+34B(sub_1400444B0)","suggested_fix":"成功支接 op53 帧序 0x36→E7→E7→0x35","l6":false},
+    {"id":"L2-2","item":"op229/230/235 关系写支回帧未广播","claim_status":"已落码不同构","severity":"中-语义(多GS)","our_file_line":"S21-DataServer/src/Handlers/CGuildE0Handler.cs:1291/1332/1384","original_va":"sub_140042ED0 case227:1063-1082 / :956-977 / :1004-1026","symptom":"直回请求方；原版主回帧 48B/28B/34B 走 20 槽广播带 origin；注释误称另发 416B","suggested_fix":"改走 SendGuildResultAsync 广播双帧变体；订正 416B 注释","l6":false},
+    {"id":"L2-3","item":"P1-6 现行 sa 口令明文残留","claim_status":"声称清零但部分未落","severity":"中-凭据","our_file_line":"S21-DataServer/tools/sql_trace.ps1:32 (另 litesql_trace.ps1:15 注释)","original_va":"n/a","symptom":"MuDevs@S20 硬编码于跟踪文件；审计只清了旧串 webzen@","suggested_fix":"改 MU_DB_PASS 环境变量 + 轮换口令","l6":false},
+    {"id":"L2-4","item":"P0-3 交付不可从 git 复现","claim_status":"未落码(仍开,恶化)","severity":"高-交付","our_file_line":"git status S21-DataServer = 24 未跟踪(含 GameServerSlotTable.cs/WeeklyRollLoops.cs/CFavoriteWarpExtraHandlers.cs/SelfTest.BatchR-W.cs/SelfTest.CrossServer*.cs/src/Data/)","original_va":"n/a","symptom":"只提交已跟踪改动 → fresh clone 编译失败/启动终止","suggested_fix":"GS lane 钩子转绿后按显式路径 git add 24 件提交","l6":false},
+    {"id":"L2-5","item":"0x12/20 类级 docstring 旧布局残留","claim_status":"已落码同构(代码对/注释旧)","severity":"低-文档","our_file_line":"S21-DataServer/src/Handlers/CLoginChainHandlers.cs:679 (实码正确:705-748)","original_va":"sub_140013AA0:26-66 (result[12]/Score[14..15]/GameState[16]/Tile[17..64])","symptom":"注释写 [13..14]=Score/[15]=GameState，实码用 [14..15]/[16]","suggested_fix":"删/订正旧注释串","l6":false},
+    {"id":"L2-6","item":"大 count 短帧行计数偏离","claim_status":"已落码(健壮)","severity":"低-健壮","our_file_line":"S21-DataServer/src/Handlers/CCashShopPeriodicHandler.cs:44-52","original_va":"sub_140015680 (40+12n)","symptom":"count 未与帧长求界，越界抛→catch→仍回 40+12n 帧(行数少)","suggested_fix":"count=min(b[32],(b.Length-40)/8)","l6":false},
+    {"id":"L2-7","item":"L6 真机/真库对拍 = 0","claim_status":"未落码(外部依赖)","severity":"P0-验证缺口","our_file_line":"S21-DataServer/src/IntegrationSelfTest.cs (CaptureOnly)","original_va":"n/a","symptom":"全部同构判据仅伪码/反汇编/台架级；列名/参数/事务未真机证","suggested_fix":"见 27 册 §六.3 前置(真库+2 GS+抓帧代理)","l6":false},
+    {"id":"L2-op48","item":"op48 双发(P0-1)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CGuildE0Handler.cs:393-405; SelfTest.BatchR.cs:422; DataServerHost.cs:103-131","original_va":"sub_140043D90:135-151(v35=j==i_1)/:167(失败单发)","symptom":"无(台架断言发送次数，成功1广播0直回)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-op233","item":"op233 [11] 判据(P1-1)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CGuildE0Handler.cs:1017; GuildFrames.cs:543","original_va":"sub_140044260:55/:149(不读 a1+19); :163 send 到请求方槽","symptom":"无([11]=公会命中，成员名仅日志；请求方恰 1 帧)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-fd10","item":"0xFD/10 DB异常应答+无行建行(P1-2)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CAccountLockoutHandler.cs:98-134/171/177","original_va":"sub_140008130:59(a2+32)/:68(fail‖SQLFetch==100)/:73-94(INSERT a2+16)/:286(无条件 send 28B)","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x30","item":"0x30 完整帧长度门(P1-7)","claim_status":"已落码同构(加固偏离已登记)","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CCharacterSaveHandler.cs:52/167; CharacterSaveLayout.cs:17; SelfTest.BatchT.cs:49-57","original_va":"sub_1400239D0(无门,最后读点 a1+9089)","symptom":"无(<9090 拒收不写库;数据销毁解除)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x71","item":"0x71 同步删 map C(P1-3)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs:409/414; CLoginChainHandlers.cs:1027-1028","original_va":"sub_14001B7E0 与 sub_14001B2C0/1B470 同指 DAT_1400b23a8","symptom":"无(两表同删同喂)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-op53","item":"op53 96B+14BxN / 428B 两帧(P1-4)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/GuildFrames.cs:162-206; CGuildE0Handler.cs:758-786","original_va":"sub_140044570(96B头/成员14B:名11@0,状态@11,serverCode@12,cap80); sub_140044C60(428B:origin@10,type@11,count@12,名@13,编号@24,关系@28;type1cap5/type2cap1)","symptom":"无(逐字段吻合;96B头[10..11]原版未赋值→主侧清零已登记)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-V1","item":"WeeklyRollLoops EpochAnchor 1899","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/WeeklyRollLoops.cs:660-665","original_va":"FUN_14004ea40/140057cb0 mktime tm_year=当前年","symptom":"无(now.Year)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-V2","item":"CHeartbeatHandler 0xF8/39 行结构","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CHeartbeatHandler.cs:71-109","original_va":"FUN_140009EF0: G_Name 8B+NUL/G_Number i32@12/OuccupyObelisk u16@16/ObeliskGroup u16@18","symptom":"无(按列名取+SP失败不回帧)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-N10","item":"−10 位移类(批次⑥读侧)","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CLoginChainHandlers.cs:33(helper 无生产调用)/94/148/202/329/497/583/630/664","original_va":"IDA case 体 0x17/0x24/0x26/0x27/0xE5/0xF0/0xF1 绝对偏移","symptom":"无(WriteEchoToPayload 0 生产调用，8 处改绝对)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x18-10","item":"0x18/10 分页 i64 高32","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CCashShop18Handler.cs:433","original_va":"(written<<32)|matched","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x10-40","item":"0x10/40 帧头 [21..23]","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CMuQuestHandler.cs:81","original_va":"FUN_14005AC00 :59415","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x85","item":"0x85 三币符号扩展","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CCashShop18Handler.cs:281","original_va":"(longlong)(int)","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x84","item":"0x84/0x89 回帧 sub 笔误","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CCastleNpcHandler.cs:87/91","original_va":"0x00840000/0x00890000 → [6]=0x00","symptom":"无(0x40→0x00)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x86","item":"0x86 成功旗标恒0+行位移","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CFinalGapHandlers.cs:211/215","original_va":"sub_140026430: [12..15]=1,行@24+12i","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x09","item":"0x09 帧长 14+8n→40+16n","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CPetItemHandler.cs:15/51","original_va":"FUN_140023490 iVar17=0x28 step0x10","symptom":"无","suggested_fix":"已闭","l6":false},
+    {"id":"L2-0x28-08","item":"0x28/08 越界写永不回帧","claim_status":"已落码同构","severity":"已修","our_file_line":"S21-DataServer/src/Handlers/CQueryManagerHandler.cs:688/692","original_va":"sub_14002DE90 [48..67]=recB[11..30]","symptom":"无(72B 无 OOB)","suggested_fix":"已闭","l6":false},
+    {"id":"L2-siege","item":"0x80 写侧名黑名单门","claim_status":"已落码同构","severity":"已补","our_file_line":"CSiege80Handlers2.cs:291/356/387/417/458 + CSiege80Handlers.cs:508 (base CSiegeWriteHandlersBase.cs:117)","original_va":"FUN_140018700/189d0/18ba0/18d60/18f90/191c0","symptom":"无(override 2→6)","suggested_fix":"已闭","l6":false}
+  ],
+  "caveats": [
+    "全部判定为伪码/反汇编/台架级；L6 真机 A/B = 0，任一条不得称真机已验证。",
+    "op229/230/235 广播与 op48 后置帧为伪码级结构证据。",
+    "未引用 FeatureCatalog.cs 作完成度依据。"
+  ]
+}

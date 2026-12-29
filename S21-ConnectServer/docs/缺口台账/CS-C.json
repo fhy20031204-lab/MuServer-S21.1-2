@@ -1,0 +1,176 @@
+{
+  "lane": "C",
+  "domain": "0x05版本闸门/A8公告/HWID帧解析/main.devs",
+  "generated": "2026-10-24",
+  "basis": [
+    "dump/ConnectServerU.exe 伪码 .ida-mcp/_cs/0x140004b90.c / 0x1400047c0.c / 0x140005110.c / 0x140005dc0.c / 0x140009390.c；cs_fn.py 0x140004E80 / --str / --grep 检索",
+    "主侧 S21-ConnectServer/src/{ClientSession.cs,VersionMismatchFrame.cs,ConnectServerOptions.cs,SelfTest.cs}；Common/Protocol/src/MuPacketFrame.cs",
+    "前期取证 _功能面对照/connect/CS-version.dat与A8正文取证.md（47KB，已逐条复核）/ CS-回帧布局取证.md / CS-运行期抓帧.md §3.4-3.5；S21-ConnectServer/docs/main.devs_连接参数定位_2026-10-23.md"
+  ],
+  "items": [
+    {
+      "id": "C-01",
+      "title": "0x05 版本闸门帧长门：仅 raw[1]==6（C1 06 05 v1 v2 v3）进入比较/回帧，其他长度静默 return",
+      "native_refs": ["0x140004B90.c:42", "0x140004B90.c:128-129"],
+      "main_refs": ["ClientSession.cs:355", "ClientSession.cs:366-376"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原版整个比较/回帧体包在 if (a1[1]==6) 内， else 路径直接 return result（sscanf 返回值），不发任何帧；C2 帧 raw[1] 是长度高字节（健全帧恒 0）同样静默。主侧 raw[1]==6 才 matches，raw[1]!=6 显式 return（注释标明第六轮边角清偿：此前错长 0x05 帧会误发 168B 公告）。两边对 C2 高长度字节=6 的怪帧也同等放行比较（帧起点语义，与头类型无关）。",
+      "note": "伪码一手复核确认主侧门与原生逐条件同构；前期'边角清偿'结论成立。"
+    },
+    {
+      "id": "C-02",
+      "title": "0x05 版本比较位：raw[3..5] vs sscanf(ini Version, \"%u.%u.%u\") 三元组，按帧起点偏移",
+      "native_refs": ["0x140004B90.c:41", "0x140004B90.c:46", "0x140004B90.c:67-70"],
+      "main_refs": ["ClientSession.cs:356-358", "ConnectServerOptions.cs:174-186"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生：result = sub_14000DB00(Buffer=0x14062B9B8, Format=\"%u.%u.%u\"@0x1C748) 先于长度门执行；(unsigned __int8)a1[3]==v25 && a1[4]==v24 && a1[5]==v23；回帧帧头 v28=v25,v29=v24,v30=v23（同序）。主侧 ParseVersion() 三分段 int 解析，raw[3]/raw[4]/raw[5] 逐一比较，TryBuild 帧头按 version[0..2] 填。比较与填充顺序均与原生一致。",
+      "note": "MuPacketFrame.cs:21-31 确认 Raw 为整帧（raw[0]=0xC1, raw[1]=len, raw[2]=head），偏移基准与原生 a1（帧指针）相同。"
+    },
+    {
+      "id": "C-03",
+      "title": "版本匹配回帧：4 字节 C1 04 02 01（int 16909505 = 0x010204C1）",
+      "native_refs": ["0x140004B90.c:48-51", "0x140004B90.c:127"],
+      "main_refs": ["ClientSession.cs:359-363", "SelfTest.cs:65-72"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生匹配分支 n16909505=16909505、n4=4，经 sub_140010740(&off_140125100, slot, buf, 4) 发出；主侧 WriteAsync([0xC1,0x04,0x02,0x01])。SelfTest VersionOkayPacket 钉死四字节。",
+      "note": ""
+    },
+    {
+      "id": "C-04",
+      "title": "C1 A8 信封：C1 A8 05 ver[3] + 162B 正文；四段 XOR {FC,CF,AB}（0..99 / 102..121 / 122..141 / 142..161）相位分段重启；100..101 明文 u16LE",
+      "native_refs": ["0x140004B90.c:64-65", "0x140004B90.c:74-75", "0x140004B90.c:84-122", "0x140004B90.c:124"],
+      "main_refs": ["VersionMismatchFrame.cs:31-46", "VersionMismatchFrame.cs:79-104", "SelfTest.cs:306-337", "SelfTest.cs:369-416"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生：v26=-22335(0xA8C1)→C1 A8、n5_1=5、v28..v30=版本三元组；密钥 LOWORD=-12292(0xCFFC)→FC CF + BYTE2=-85(0xAB)→AB；四个 for 循环上限 100/20/20/20，键索引 i_1/j_1/k_1/m_1 各自从 0 起算（分段重启）；word_14062BA74（v33）不经 XOR（movzx 读、直接进帧、不在任何循环内）；n4=HIBYTE(v26)=0xA8=168。主侧 s_segments=(0,100)(102,20)(122,20)(142,20)、frame[6+offset+i]^=key[i%3]、frame[1]=0xA8、TryBuild 拒绝非 162B body；SelfTest 含'连续相位假设必败'判别断言（seg3 122%3==2 处）。",
+      "note": "分段重启与 2B 明文孤岛两条最强不变量在主侧均有测试钉死。"
+    },
+    {
+      "id": "C-05",
+      "title": "A8 正文五字段来源/顺序/容量：HostURL[100] | FTPPort u16LE 明文 | FTPLogin[20] | FTPPasswd[20] | VersionFile[20]，有界拷贝+强制 NUL",
+      "native_refs": ["0x140004B90.c:55-73", "CS-运行期抓帧.md §3.5", "CS-version.dat与A8正文取证.md §2.3"],
+      "main_refs": ["VersionMismatchFrame.cs:59-76", "ClientSession.cs:384-390", "ConnectServerOptions.cs:82-101", "SelfTest.cs:339-359"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生 14 条装载：BA10/BA20/BA30/BA40/BA50/BA60+BA70 = HostURL 100B（帧 6..105）；BA74 = FTPPort 2B 明文（帧 106..107）；B9F8+BA08 = FTPLogin 20B（帧 108..127）；B9E0+B9F0 = FTPPasswd 20B（帧 128..147）；B9C8+B9D8 = VersionFile 20B（帧 148..167）。运行期实测（改 ini 抓帧交叉验证）：HostURL=110 字符→99+NUL，20B 字段=30 字符→19+NUL，FTPPort 不受邻段污染 ⇒ 等价 strncpy_s(_TRUNCATE)。主侧 BuildBody 同序同容量，WriteFixed 用 Math.Min(len, length-1) + 零填充数组（保尾 NUL）；SelfTest 用实测值 host.example.com/2121/loginuser/passuser/other.dat 逐字段断言。",
+      "note": "默认值（192.168.1.2/21/muonline/muonline/version.dat）主侧 ConnectServerOptions.cs:86-101 与取证表一致。"
+    },
+    {
+      "id": "C-06",
+      "title": "A8 正文静态不可得 ⇒ 主侧'不发明帧'姿态：信封照抄 + 正文走活体抓取 hex（VersionMismatchBodyHex）或 ini 五键回退",
+      "native_refs": ["0x140004B90.c:55-73", "CS-version.dat与A8正文取证.md §2.1/§3.2-3.4", "CS-回帧布局取证.md §1.4"],
+      "main_refs": ["VersionMismatchFrame.cs:21-26", "ConnectServerOptions.cs:129-140", "ConnectServerOptions.cs:147-171", "ClientSession.cs:384-390"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生正文源 0x14062B9C8..0x14062BA74 位于 .data BSS 尾（VA 0x23000 节 rawsz 止于 0x52BA00），装载为 0、无文件背书；已恢复 .text 内 14 条指令全是'源→栈'读取、零写点；写入者在 Themida 虚拟化 init 模块（GetPrivateProfileStringA 全镜像 0 调用点佐证）。主侧：VersionMismatchBodyHex 优先（运营提供活体 162B），否则 BuildBody 五键回退；body 不可用时不发帧只告警（ClientSession.cs:392-397）。",
+      "note": "姿态判定：信封 100% 复刻、正文不臆造，符合取证纪律。运行期实测已证明正文=ini 五键值，故 BuildBody 回退路径可 1:1 复现原生默认行为。"
+    },
+    {
+      "id": "C-07",
+      "title": "分发器入口：case 5 → sub_140004B90(整帧指针, slot, 5)，帧偏移从帧起点起算",
+      "native_refs": ["0x1400047C0.c:110-111"],
+      "main_refs": ["ClientSession.cs:256-262", "ClientSession.cs:354"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生 case 5 传 a3（DataRecv 帧缓冲首地址）与 slot；sub_140004B90 内 a1[1]/a1[3..5] 即帧起点偏移。主侧 switch(code) case 0x05 → HandleVersionCheckAsync(frame)，raw=frame.Raw（整帧）。偏移基准一致。",
+      "note": "原生分发器同时含 case 1（HWID）/case 0xF4/默认 [DefPack] 分支，主侧 HandleFrameAsync 同构 switch。"
+    },
+    {
+      "id": "C-08",
+      "title": "HWID 帧解析：sub==0xFF 门 + 74B XOR {FD,48,FF} + C 串 + regex ^[0-9A-F]{8}(-[0-9A-F]{8}){7}$",
+      "native_refs": ["0x1400047C0.c:59-85", "0x140004E80.c:95", "0x140005110.c:33-41", "0x140005DC0.c:85"],
+      "main_refs": ["ClientSession.cs:30-31", "ClientSession.cs:287-339", "SelfTest.cs:74-108"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生：*(a3+3)==0xFF 才进解码；74B 循环 Str[n]=a3[n+4]^key[n%3]，key 缓冲 v36={18685=0x48FD→FD 48, 0xFF}；j_strlen 截 C 串；sub_140004E80:95 模式串 \"^[0-9A-F]{8}(-[0-9A-F]{8}){7}$\"（30 字符，v17[1]=&str[30]）；sub_140005110 以 [Str, Str+len) 为匹配区、sub_140005DC0 执行（带 ^$ 锚点 ⇒ 等价全串匹配）。主侧：payload[0]=sub（raw[3]），chars[i]=payload[1+i]^key[i%3]，key=[0xFD,0x48,0xFF]；IndexOf(0) 截尾；s_hwidRegex 同模式 CultureInvariant。SelfTest 覆盖 valid GUID/畸形/过短三态。",
+      "note": "主侧 whitelist（ClientSession.cs:215）已要求 0x01 sub==0xFF，故原生 [0xF3] Head/Sub 日志分支在主侧不可达（与原生 DataRecv 白名单行为一致）；74B 无 NUL 的边缘情形下原生 strlen 越界读、主侧取满 74B，但 74 字符必败于 71 字符定长正则，无可辨差异。"
+    },
+    {
+      "id": "C-09",
+      "title": "HWID 帧校验失败回执点：enabledType 4 + caller \"CGHardwareIdRecv\" + line 0x162（354）",
+      "native_refs": ["0x1400047C0.c:87-93"],
+      "main_refs": ["ClientSession.cs:301-310"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生正则不匹配 → sub_140001920(slot, IP串, 4, \"CGHardwareIdRecv\", 0x162)；匹配 → sub_140001CB0(slot, Str) 登记。主侧失败分支 NoteViolation(Address, AntiDdosGuard.HardBanType, \"CGHardwareIdRecv\", 354) + NoteDisconnect(...,354)，成功分支 Hwid=hwid + OnHardwareIdRegistered(this)。0x162=354 逐位对齐。",
+      "note": "只判帧校验结果的原生落点；type 4 的梯级/封禁语义归 CS-E lane。"
+    },
+    {
+      "id": "C-10",
+      "title": "HWID regex 引擎簇（sub_140005110/0x140005350/0x1400053D0/0x140005510/0x140005580/0x1400055F0/0x1400058F0/0x140005DC0/0x140009390）= MSVC std::regex 实现，非 digest、非帧工具族",
+      "native_refs": ["0x140005110.c:33-41", "0x140005DC0.c:88-110", "0x140009390.c:22", "0x140005350.c:9-11", "0x1400053D0.c:1", "0x140005510.c:1", "0x140005580.c:1", "0x1400055F0.c:1"],
+      "main_refs": ["ClientSession.cs:30-31", "ClientSession.cs:338"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "sub_140005110 = 匹配包装器（调 sub_1400058F0 构造 + sub_140005DC0 执行）；sub_140005DC0 = 节点遍历（case 2..0x15：字符类/重复/回溯/capture，_Xregex_error(11)/(12) 栈深度保护）；sub_140009390 = 捕获组/后引子遍历（_Xregex_error(12)，a1+128 组保存区）；0x140005350/3D0/510/580/5F0 = regex 对象生命周期助手（_InterlockedExchangeAdd 引用计数释放、vector<int>/vector<match> 释放、匹配状态清理）。主侧静态编译 Regex 一次复用，行为语义等价，无需逐一复刻内部件。",
+      "note": "本簇全库只服务 HWID 一个模式（sub_140004E80:95），与版本闸门/version.dat 无任何数据流关系。"
+    },
+    {
+      "id": "C-11",
+      "title": "main.devs 客户端握手：CS 二进制零引用（客户端侧文件，非 CS 职责）",
+      "native_refs": ["cs_fn.py --str main\\.devs → 0 hits", "cs_fn.py --grep 0xDA → 0 hits", "CS-version.dat与A8正文取证.md §1.3"],
+      "main_refs": ["docs/main.devs_连接参数定位_2026-10-23.md:1-9", "docs/main.devs_连接参数定位_2026-10-23.md:120-122"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原版 CS 伪码全库检索 main.devs 字面量 0 命中；main.devs 流加密参数（XOR 0xDA/SUB 0x65）在 CS 内 0 命中。CS 唯一数据文件读取原语 CMemScript::Load 的唯一调用者是 ServerList.dat 加载器（0x140016000）。主侧 S21-ConnectServer 无任何代码引用 main.devs（仅 2 篇文档），文档明确标注 main.devs 是客户端启动配置、ip 只决定'CS 在哪'（§四-3）。",
+      "note": "结论：main.devs 支持文档应标「客户端侧/非 CS 职责」——现文档已是此口径，无需改判。"
+    },
+    {
+      "id": "C-12",
+      "title": "CS 向客户端传递服务器地址的机制 + 192.168.200.100:44405 承载链",
+      "native_refs": ["0x1400047C0.c:112-134", "0x1400047C0.c:135-163", "CS-运行期抓帧.md §3.4"],
+      "main_refs": ["ClientSession.cs:441-481", "ClientSession.cs:483-534", "ConnectServerOptions.cs:11", "docs/main.devs_连接参数定位_2026-10-23.md:113-124"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生经 F4 06（列表，sub_140015A80→VM，字节同构未证）与 F4 03（22B 连接信息：C1 04 F4 03 + 16B 地址 + u16LE 端口，n66328257=66328257=0x03F4C1，sub_140010740(...,22)）把 ServerList.dat 条目地址发给客户端；main.devs ip 是客户端侧'CS 在哪'的配置，必须指向承载 CS 的本机非回环地址（127.0.0.1 连不上、192.168.200.100 为 8-21 起跑通定值）。主侧 SendServerListAsync/SendConnectionInfoAsync 同机制，ConnectServerPortTcp 默认 44405 与 main.devs port@66=44405 对齐。",
+      "note": "F4 06 列表帧字节级同构性未证（VM 内构造），归 ServerList lane 判；本项只答 main.devs 承载机制问题。"
+    },
+    {
+      "id": "C-13",
+      "title": "Version 键未配置时的闸门行为：原生回 A8（默认 1.05.91）vs 主侧只记日志（gate OFF）",
+      "native_refs": ["0x140004B90.c:41", "CS-version.dat与A8正文取证.md §6.3", "CS-version.dat与A8正文取证.md §7.1"],
+      "main_refs": ["ClientSession.cs:343-348", "ConnectServerOptions.cs:127"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生 ini 无 Version 键/为空时 GetPrivateProfileString 返回缺省 \"1.05.91\" ⇒ sscanf 得 01 05 5B ⇒ 与真实客户端几乎必不符 ⇒ 回 168B A8（实测双向验证：键空→帧头 01 05 5B）。主侧 Version 为空 ⇒ ParseVersion() 返回 null ⇒ 只打 'version check ignored' 日志、不回任何帧。",
+      "note": "有意差异（CS-version.dat与A8正文取证.md §7.1 已裁定）：照抄原生会把私服所有客户端（版本几乎不可能是 1.05.91）拦在自动更新告知上；默认放行、需要保真时手填 Version=1.05.91。已在 ConnectServerOptions.cs:127 注明。不得按 §5.1 默认值'修正'主侧。"
+    },
+    {
+      "id": "C-14",
+      "title": "version.dat 文件本体：服务端从不打开；VersionFile 仅是 A8 正文里的文件名字符串",
+      "native_refs": ["CS-version.dat与A8正文取证.md §1.1-1.3", "0x140004B90.c:71-72", "0x140016000（CMemScript::Load 唯一调用者）"],
+      "main_refs": ["ConnectServerOptions.cs:82-86", "VersionMismatchFrame.cs:66-67", "ConnectServerOptions.cs:207"],
+      "verdict": "一致",
+      "severity": "",
+      "evidence": "原生 version.dat/VersionFile/Version 三个字面量（RVA 0x1C498/0x1C4A8/0x1C490）在 .text 零代码引用；全镜像唯一 GENERIC_READ 路径 CMemScript::Load 的唯一调用者是 ServerList.dat 加载器 0x140016000；两个独立发行包/部署目录均无 version.dat 文件。VersionFile 的值经 0x14062B9C8 只进 A8 帧尾 20B（帧 148..167）。主侧无任何 version.dat 读取代码；VersionFile 仅作为 ini 键喂 BuildBody 末段（默认 version.dat）。",
+      "note": "服务端对 version.dat 的职责='不读，只转发文件名'，两侧一致。"
+    },
+    {
+      "id": "C-15",
+      "title": "FTPPort >65535 时的截断/回绕语义（原生 ini 写入者在 VM 内，未证）",
+      "native_refs": ["CS-version.dat与A8正文取证.md §5.1 注", "CS-version.dat与A8正文取证.md §8-#3"],
+      "main_refs": ["ConnectServerOptions.cs:209", "VersionMismatchFrame.cs:63-64"],
+      "verdict": "证据不足",
+      "severity": "P3",
+      "evidence": "原生 FTPPort 是 WORD（0x14062BA74），ini→WORD 的写入者在 Themida 虚拟化 init 模块，atoi 还是 strtoul、超 65535 是回绕还是截断均未证（运行期实测只覆盖 2121 与默认 21）。主侧 Math.Clamp(GetInt32, 0, 65535) 后写 u16LE：70000 → 65535，而原生若为 (WORD) 回绕则得 4464。",
+      "note": "仅在运维填写 >65535 的非法 FTPPort 时可辨；不记缺口（原生行为未证），联调时可补一次抓帧钉死。"
+    }
+  ],
+  "stats": {
+    "total": 15,
+    "一致": 13,
+    "有差": 1,
+    "缺失": 0,
+    "加严": 0,
+    "未复刻": 0,
+    "证据不足": 1,
+    "P0": 0,
+    "P1": 0,
+    "P2": 1,
+    "P3": 1,
+    "corrections_to_prior_forensics": 5
+  }
+}

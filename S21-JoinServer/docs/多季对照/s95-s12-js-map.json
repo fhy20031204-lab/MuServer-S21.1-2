@@ -1,0 +1,195 @@
+{
+  "server": "S9.5+S12",
+  "rows": [
+    {
+      "domain": "服务注册",
+      "old": "0x00 JoinServerLogin: MuLoginAddServer 按 ServerCode 查重、存名/端口/VIP/MaxHWIDUseCount, 回 SDHP_RESULT 1/0; 注册帧带 VIP/HWID 上限两参数",
+      "s21": "0x00 ack 先行(C1 08 00…)->TryRegister 槽表查重->C1 5D 50 清单只回放新注册者, 16B IP 键 insert-only; 注册帧为 93B IP+74B 服务数据, 无 VIP/HWID 字段",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:584-604,51-81; Sources S12/DataServer/DataServer/Sprotocol.cpp:591-611",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:842-885; S21-JoinServer/src/JoinProtocol.cs:214-244,110-225",
+      "note": "注册/查重/回执职责同; 清单回放与离线广播是 S21 原版 12 入口自有帧(老季无); S21 原版 0x00 帧无 VIP/MaxHWIDUseCount 字段"
+    },
+    {
+      "domain": "服务清单/心跳",
+      "old": "无清单回放帧; UDP 55557->ConnectServer C1 02 8B, RQueue 写死 0, Sleep(1000) 独立线程",
+      "s21": "0x50 服务信息 93B+注册回放; UDP 心跳 C1 08 02+QueueSize 每秒(队列积压语义)",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:448-463,503-507; Sources S12/DataServer/DataServer/Sprotocol.cpp:452-466",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:1011-1020; S21-JoinServer/docs/JoinServer_协议与取证手册.md:78",
+      "note": "台账 #281: S12 RQueue 写死 0 vs S21 发送队列积压, 同语义族; 清单回放=代际新增"
+    },
+    {
+      "domain": "断链清理",
+      "old": "断链->gObjServerDel->DisconnectServer(ServerCode): 删服+按服/组批量删用户",
+      "s21": "DelServer+C1 06 41 离线广播给余槽; 未注册连接身份兜底 0xFFFF; DB 失败 _deferredDisconnects 延后重试",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/ServerEngine.cpp:101-106; IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:261-276,1332-1336",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:1183-1214; S21-JoinServer/src/JoinServerHost.cs:142-148",
+      "note": "删服/删会话职责同; 离线广播帧与延迟重试=声明强化/新增"
+    },
+    {
+      "domain": "登录认证",
+      "old": "0x01 JGPAccountRequest: BuxConvert->黑名单四道(SQLSyntex/Space/QuoteSpace/Percent)->SELECT * MEMB_INFO 查无回2->三态验密->已在线回3+JGOtherJoin(0x08)->HWID Local/Group 限额回4->MuLoginAddUser->ConnectionHistory+EXEC WZ_CONNECT_MEMB 一帧内联",
+      "s21": "0x01 ProcessLoginAsync: 白名单 0-9A-Za-z->BanMacInfo 命中回97->验密基准=状态记录+0x48 副本优先/无记录查库->WzMd5.Verify 原始字节->重复登录回3+C1 20 30 踢先登录->[0x76] 门跳过重复支->WZ_CONNECT_MEMB 仅 LoginWritesConnectMemb 开关(拆到 0x03/0x04/0x40)",
+      "verdict": "有差",
+      "severity": "高",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:606-882; Sources S12/DataServer/DataServer/Sprotocol.cpp:613-889",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1040-1258,1270-1283,1146-1172; S21-JoinServer/src/JoinProtocol.cs:1271-1290",
+      "note": "台账 #283(旧季黑名单更宽)/#284(+0x76 属原版增补)/#288(旧季 0x01 一帧内联校验+落库, S21 拆分); 结果码族差见封禁/计费行"
+    },
+    {
+      "domain": "密码哈希",
+      "old": "WZMD5: key=MakeAccountKey=(Σ(char+17)+(10-len)*17)%256=(Σchar+170)%256, 密钥表 MD5_KEYVAL.H, 存 32B 二进制 memb__pwd; Type2=标准 md5 直存(md5_hash.cpp); Type0 明文 lstrcmp",
+      "s21": "WzMd5.AccountKey=(Σchar-86)&0xFF≡(Σchar+170)&0xFF, 同一 MD5_KEYVAL 表, 存 32 hex 大写; 明文=原始字节 strcmp; 无标准 MD5 Type2 备选",
+      "verdict": "一致",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:127-141,694-756; IGCN-S9.5-完整版/zSources/DataServer/MD5.cpp:55-72",
+      "evidence_s21": "S21-JoinServer/src/WzMd5.cs:342-373,457-476; S21-JoinServer/src/JoinServerHost.cs:1286-1300",
+      "note": "WZMD5 形态+密钥派生数学恒等, 跨季同一账号库可迁移; Type2 备选=旧季多实现, S21 原版只有明文/WZMD5 两态"
+    },
+    {
+      "domain": "登录失败回滚",
+      "old": "0x02 GJPAccountFail: GS 报登录失败->ConnectionHistory 'Login Fail'+MuLoginDeleteUser+EXEC WZ_DISCONNECT_MEMB",
+      "s21": "0x02=下线语义(原版裁决): [0x30]=1 短路支、记录门+30 秒换服窗、WZ_DISCONNECT_MEMB->回帧->摘记录; 失败回滚内嵌在 restore 拒绝路径 RollbackMemberConnectAsync",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:884-892; Sources S12/DataServer/DataServer/Sprotocol.cpp:891-899",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1320-1440,1839-1899",
+      "note": "撞码异义: 旧季 0x02=登录失败回滚帧, S21 原版 0x02=正常下线; 旧季'GS 单独报失败'职责在 S21 由下线+restore 内部回滚承担"
+    },
+    {
+      "domain": "封禁",
+      "old": "登录读 bloc_code 分档回码: 0x46->15/0x41->14/0x49->17/其它->5; IGC_MachineID_Banned HWID 封禁回5; 0x04 GJPAccountBlock: GS 封号令->UPDATE MEMB_INFO SET bloc_code=1+删会话",
+      "s21": "登录无 bloc_code 分档; HWID 封禁=BanMacInfo 表回97(唯一封禁码); restore 有 bloc_code==1 拒门; 无 0x04 入口",
+      "verdict": "有差",
+      "severity": "高",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:805-817,786-799,895-901; Sources S12/DataServer/DataServer/Sprotocol.cpp:903-908",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:34-40,1270-1283; S21-JoinServer/docs/JoinServer_协议与取证手册.md:25-39",
+      "note": "0x04 封号帧在 S21 原版 12 入口无承载->代际删减/归属管理工具或他服; HWID 封禁两季不同表(IGC_MachineID_Banned vs BanMacInfo)但同动作"
+    },
+    {
+      "domain": "踢号",
+      "old": "0xFE WJKillUser: DisconnectPlayer(GCUserKillSend 0x07 帧踢 GS 侧)+WZ_DISCONNECT_MEMB; 0x07 也供 VIP 过期/OffTrade 重复登录踢; GUI 菜单踢人对话框",
+      "s21": "踢号载体=重复登录支 C1 20 30; 0x30 账号查询->C1 28 42 定向通知属主服; 原生 -5 管理 GUI 踢人语义重写无 GUI(status.json 代)",
+      "verdict": "旧季无对应",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1338-1346,912-934; Sources S12/DataServer/DataServer/Sprotocol.cpp:1345-1353",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:1105-1115; S21-JoinServer/src/JoinServerHost.cs:1756-1785; S21-JoinServer/docs/JoinServer_协议与取证手册.md:56",
+      "note": "反向登记: S21 无 0xFE/0x07 踢号帧族->代际删减; '按账号踢人'职责在 S21 归管理 GUI(原生 -5 路径)/运维工具"
+    },
+    {
+      "domain": "注销/断线",
+      "old": "0x05 GJPUserClose: ConnectionHistory 'Disconnect'+删会话+WZ_DISCONNECT_MEMB; 0x7B 失败也删会话",
+      "s21": "0x02 下线(记录门+30 秒窗+WZ_DISCONNECT_MEMB->回帧->摘记录); 换服超时清扫只动 move 置位且>=30s 记录",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:903-910,1296-1297; Sources S12/DataServer/DataServer/Sprotocol.cpp:910-917",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1320-1440; S21-JoinServer/src/AccountRegistry.cs:160-162,764-838",
+      "note": "注销职责同(删内存态+DISCONNECT 落库); 承载头不同(0x05 vs 0x02, 台账 #287); 清扫判据 S21 已按台账 #270/#271 改 30s 换服窗"
+    },
+    {
+      "domain": "计费(VIP 查询/巡检)",
+      "old": "0x06 GCJoinBillCheckSend: EXEC VIPSystem_CheckAccount->PayCode 3/4/5+EndsDays/EndTime->SetVIPData; CheckVIPTimeProc 每 5 分钟复查、过期踢; VIPServer 登录门 VIP==0 或 Type 低回 64",
+      "s21": "无 0x06 入口; 无 VIPSystem_CheckAccount/付费码概念; 语义最近邻=0x05 等级族(WZ_GetAccountLevel+AccountExpireDate 有效期)",
+      "verdict": "旧季无对应",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:936-1003,1348-1403,761-784; Sources S12/DataServer/DataServer/Sprotocol.cpp:943-1010",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:1616-1655; S21-JoinServer/src/SqlAccountRepository.cs:101; S21-JoinServer/docs/JoinServer_协议与取证手册.md:99",
+      "note": "归属判定: 计费/VIP 订阅在 S21 原版无承载证据, 手册明裁'计费/VIP…不直接移植'; 归属 S21 生态=商城/EXDS 或已删"
+    },
+    {
+      "domain": "VIP 购买(0xD3) vs 写等级(0x11)",
+      "old": "0xD3 GJReqVipAdd: EXEC IGC_VipAdd 账号/天数/类型(买 VIP 时长)",
+      "s21": "0x11 写等级: EXEC WZ_SetAccountLevel 账号/等级/到期秒(账号等级体系)",
+      "verdict": "旧季无对应",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1418-1422; Sources S12/DataServer/DataServer/Sprotocol.cpp:1425-1429",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:876-899; S21-JoinServer/src/JoinServerHost.cs:1706-1710; S21-JoinServer/src/SqlAccountRepository.cs:254",
+      "note": "台账 #274/#285: SP 族不同物(IGC_VipAdd vs WZ_SetAccountLevel); S21 侧同族最近亲是账号等级写, 非计费"
+    },
+    {
+      "domain": "跨服移动(0x7A/0x7B) vs 换服/重连/restore",
+      "old": "0x7A GJReqMapSvrMove: 账号空->1/服不在表->2/满员->3/不在线->1/HWID 限额->3/已在移动->4, 成功生成 iJoinAuthCode1-4(GetTickCount+随机)压 m_vecMapMove; 0x7B GJReqMapSvrAuth: 验四段 AuthCode+目的服码, 落地 SetServerCode/回 memb_guid/bloc_code/szPassword, 失败删会话; CheckMoveTimeOut 60s 超时踢",
+      "s21": "0x03 换服: 严格 Cur<Max+三表限流+先回帧后写库+55 支剩余秒; 0x04 重连: 16B 状态戳 TryMatchMoveStamp; 0x40 restore 建记录+0x48 副本/AccountIndex; 清扫 30s",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1082-1176,1178-1305,278-316; Sources S12/DataServer/DataServer/Sprotocol.cpp:1089-1305",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:2140,1510-1522,1808; S21-JoinServer/src/JoinProtocol.cs:810-818; S21-JoinServer/src/AccountRegistry.cs:160-162",
+      "note": "台账 #272/#273/#278/#280: 两段式(申请->落地鉴权)同构; 票据=四段 tick vs 16B tick 状态戳、60s vs 30s 窗、回帧带密码 vs 不带; S21 0x40 restore 七门=原版新增"
+    },
+    {
+      "domain": "人数上报",
+      "old": "0x7C GJNotifyMaxUserCount: iSvrCode+iMaxUserCount+iCurUserCount 三 int 只落本机 m_ServerData 表, 供 0x7A 满员门, 无广播帧",
+      "s21": "0x20: +4 Cur/+6 Max/+8 Percent/+9 Flag->C1 0C 40 广播(含上报者)+>=6000ms 限频; 槽表供 0x03 门",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1307-1315; IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.h:451-457,544-559",
+      "evidence_s21": "S21-JoinServer/src/JoinProtocol.cs:907-965; S21-JoinServer/src/JoinServerHost.cs:1712-1750",
+      "note": "台账 #8/#9(三值分存 vs 曾 +6 读两遍丢上限, 已拆 Cur/Max 两字段)/#282(S12 无跨服帧); 满员门职责两侧同"
+    },
+    {
+      "domain": "离线交易(0x80)",
+      "old": "GJReqSetOffTrade: 设 m_bOffTrade 内存态, HWID 计数排除 OffTrade 条目",
+      "s21": "无对应",
+      "verdict": "旧季无对应",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1405-1416,346-353; Sources S12/DataServer/DataServer/Sprotocol.cpp:1412-1423",
+      "evidence_s21": "S21-JoinServer/src/AllowConnectionManager.cs:360-460",
+      "note": "归属判定: 离线交易(摆摊挂机)在 S21 无 JS 承载证据->归属 GameServer/EXDS 或已删; m_bOffTrade 只影响旧季 HWID 限额口径(台账 #275: S12 去重+排 OffTrade, S21 计数器)"
+    },
+    {
+      "domain": "爱心活动(0x30/0x31)",
+      "old": "LoveHeartEventRecv: LoveHeartCount/LoveHeartAll/LoveHeart 三表+rand()%217000 中奖; 0x31 heart_count+1",
+      "s21": "无对应",
+      "verdict": "旧季无对应",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:1016-1080; Sources S12/DataServer/DataServer/Sprotocol.cpp:1023-1087",
+      "evidence_s21": "S21-JoinServer/docs/JoinServer_协议与取证手册.md:99",
+      "note": "活动道具计数在 S21 原版无承载->代际删减; S13 侧 0x30 是'已在线踢人', 撞码异义(四小服文档 §2.4)"
+    },
+    {
+      "domain": "HWID 限额门",
+      "old": "两级: CheckHWIDLimit_Local(按 ServerCode 切片+该服 MaxHWIDUseCount)/CheckHWIDLimit_Group(按 MapSvrGroup+全局 MachineIDConnectionLimitPerGroup), 均排除 OffTrade",
+      "s21": "单层门: HasRoomFor/TryReserveSlot 原子预占 HWID 名额, FreeServer/例外名单/短 HWID 不预占",
+      "verdict": "有差",
+      "severity": "中",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:336-386,839-853; Sources S12/DataServer/DataServer/Sprotocol.cpp:340-390",
+      "evidence_s21": "S21-JoinServer/src/AllowConnectionManager.cs:360-460; S21-JoinServer/docs/JoinServer_协议与取证手册.md:54",
+      "note": "台账 #275/#276/#277: S12 两级切片 vs S21 单层+原子预占+例外名单; S21 预占=原版语义还原(防并发双占), 口径差不是缺失"
+    },
+    {
+      "domain": "结构面: 承载与分发",
+      "old": "DataServer 单 exe 三角色: g_Server[] IOCP 槽按 ST_JOINSERVER 绑 CLoginServerProtocol::ProtocolCore 函数指针; switch(HeadCode) 15 case+A0-A4 注释死码; 共享窗口消息循环/日志/DB",
+      "s21": "独立 .NET 8 进程, 双 TCP 监听(55970/55557)共享 _admitGate 容量临界区, switch 12 入口, 每口先过解析器长度门",
+      "verdict": "有差",
+      "severity": "低",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/ServerEngine.cpp:70-90; IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:519-582; IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:294",
+      "evidence_s21": "S21-JoinServer/src/JoinServerHost.cs:779-840; S21-JoinServer/docs/JoinServer_协议与取证手册.md:52-64",
+      "note": "结构差(非缺口): 内嵌角色绑定 vs 独立进程; 长度门=S21 强化"
+    },
+    {
+      "domain": "结构面: 数据访问与运维",
+      "old": "printf 拼串 ExecQuery 直拼 GS 送来字符串(全段 30+ 处), 防注入靠 winutil 黑名单四道; 三 CQuery 各自连接; Win32 菜单(踢人对话框/HWID 限制热重载); TRACE_PACKET 宏抓帧",
+      "s21": "全参数化 SQL(@account/@hwid), 9 仓库接口, SafeAccountRepository 吸收库故障; JoinCapture 抓包/status.json/MiniDump/名单热重载三表/self-test",
+      "verdict": "我方多实现",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:669,699,873,891; IGCN-S9.5-完整版/zSources/DataServer/winutil.cpp:15-130; Sources S12/DataServer/DataServer/Query.h:28-48",
+      "evidence_s21": "S21-JoinServer/src/SqlAccountRepository.cs:31-254; S21-JoinServer/docs/JoinServer_总览_2026-10-27.md:20-21",
+      "note": "参数化+台架=代际强化与取证设施, 不是旧季有我方无; 旧季拼串+黑名单是当季注入面收窄设计"
+    },
+    {
+      "domain": "S9.5↔S12 同族 diff",
+      "old": "JS 段函数级全等: Sprotocol.cpp/.h diff 仅空白行+ini 名(IGCDS.ini->DataServer.ini)+文件尾水印; 接线层六键名与缺省值全同(JoinServerPort 55970/PasswordEncryptType 1/UseJoinServer 1/DataServerOnlyMode 0)",
+      "s21": "对 S21 侧无影响: 两季按同一份 JS 实现对照, 台账 S12 锚对 S9.5 成立(行号约 -7 漂移)",
+      "verdict": "一致",
+      "severity": "",
+      "evidence_old": "IGCN-S9.5-完整版/zSources/DataServer/Sprotocol.cpp:478 vs Sources S12/DataServer/DataServer/Sprotocol.cpp:484; IGCN-S9.5-完整版/zSources/DataServer/DataServer.cpp:30-35 vs Sources S12/DataServer/DataServer/eDataServer.cpp:30-35",
+      "evidence_s21": "S21-JoinServer/docs/JoinServer_协议与取证手册.md:13,19",
+      "note": "唯一实质 diff=ini 文件名; 实配差异: S9.5 zMuServer 主服 56970/BC 56770、PasswordEncryptType=0 明文"
+    }
+  ]
+}

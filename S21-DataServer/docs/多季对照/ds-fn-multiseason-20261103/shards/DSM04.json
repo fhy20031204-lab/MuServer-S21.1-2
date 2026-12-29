@@ -1,0 +1,265 @@
+{
+  "batch": "DSM04",
+  "verdicts": {
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbUseDsn@19": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 固定 [SQL] User/Pass/ServerName 拼直连，无模式开关", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族固定直连，无开关键", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 固定 DSN 模式（DataServerODBC/USER/PASS），无选择键", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink MySQL 直连，无对应设施", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版仅 DRIVER={SQL Server};Server=(local) 直连一种模式，全二进制无 DSN= 串", "evidence": "ds_all_functions.c:65030-65037"},
+      "overall": "我们多实现", "severity": null,
+      "note": "DSN/直连模式切换开关为我方新增；默认在存在 DataServerODBC 时选 DSN 兼容 S13 式部署，缺省直连模式即原版行为路径，未显式配置不改变原版语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DsnDatabaseOverride@22": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 DSN 模式，谈不上覆盖", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "纯 DSN 语义，不附加 Database=", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版无 DSN 模式", "evidence": "ds_all_functions.c:65030-65037"},
+      "overall": "我们多实现", "severity": null,
+      "note": "DSN 模式下显式给出 DbDatabase 时附加 Database= 覆盖 DSN 默认库；缺省 false=纯 DSN 语义，属连接串扩展新增，必要性为兼容混用部署。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbDriver@54": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "驱动名为编译期固定串，非配置项", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "DSN 模式不需驱动名", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "MySQL 方言无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版把 SQL Server 硬编码进 DRIVER={SQL Server}", "evidence": "ds_all_functions.c:65036"},
+      "overall": "我们多实现", "severity": null,
+      "note": "直连模式驱动名可配（仅我方 DbUseDsn=false 时生效）；缺省 SQL Server 与原版硬编码同字面，不配置时零漂移。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MaxConnections@65": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "容量为 MAX_SERVER(ini)×MAX_SERVER_TYPE 槽表，非接受连接上限", "evidence": "DataServer/DataServer.cpp:29"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上族编译期槽表", "evidence": "DataServer/DataServer/eDataServer.cpp:29"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "DataServer.ini 仅端口与 ODBC 凭据，无容量键", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版 DataServerInfo 键全集不含容量项", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "我们多实现", "severity": null,
+      "note": "可配置接受连接上限（1..4096，缺省 128）是我方宿主卫生项；旧季与原版用固定数组/编译期槽位，无此旋钮。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RegistrationTimeoutSeconds@66": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "注册包等 GS 自发，无超时断开", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无对应键与计时器", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版无未注册连接清理计时", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "我们多实现", "severity": null,
+      "note": "未完成注册即超时（1..300s）主动断开，防半挂占位；旧季与原版均让未注册连接滞留到自然断开，属我方新增防护。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::IdleTimeoutSeconds@68": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "DS 侧无空闲回收", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 仅 GS 侧有 IdleTimeout（玩家踢下线），DS 无", "evidence": "GameServer/GameServer/ServerInfo.cpp:532"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版无该键，无半开连接回收", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "我们多实现", "severity": null,
+      "note": "已注册但无任何入站字节的连接回收（0=关闭，缺省 1800s）；处理半开/死连接，旧季与原版 DS 均无此计时。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbConnectionTimeoutSeconds@69": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "依赖 ODBC 隐式超时，无键", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无对应键", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "MySQL 连接层自带超时配置，与本键不同物", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "diff": "原版无该键，登录超时用 ODBC 默认", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "旧季无对应", "severity": null,
+      "note": "ODBC 登录超时上限（1..120s）属 .NET 重写连接层设施旋钮，四季与原版均无对应物；不改变任何业务语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbConnectRetryCount@71": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "启动连库失败即失败退出，不重试", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版无重试；查询失败仅打诊断串循环取错误记录", "evidence": "ds_all_functions.c:65092-65104"},
+      "overall": "我们多实现", "severity": null,
+      "note": "仅重试连接建立（0..3，缺省 0=与原版同向直接失败），业务 SQL 永不重放，故不引入重复写入风险。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ItemSerialLegacyZeroReply@96": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 80B 序列封套协议", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "我们多实现", "diff": "原版 [78] 应答封套行为固定，无兼容开关", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "我们多实现", "severity": null,
+      "note": "物品序列失败应答兼容开关：开=沿袭旧代无行/NULL/零号回 [78]=0，关（缺省）按既有失败封套 [78]=1 拒绝；不改线协议、不加 nonce。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreDay@102": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季源码无 RestoreDay 及离线恢复窗口职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同段 [DataServerInfo] 同名键，GetPrivateProfileInt 缺省 0 与我方一致", "evidence": "ds_all_functions.c:21282"},
+      "overall": "一致", "severity": null,
+      "note": "离线恢复过期窗口天分量，原版键逐字还原（节/键名/缺省 0 全同）；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreHour@104": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21283"},
+      "overall": "一致", "severity": null,
+      "note": "离线恢复过期窗口时分量，原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreMinute@106": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21284-21285"},
+      "overall": "一致", "severity": null,
+      "note": "离线恢复过期窗口分分量，原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreOfflineTimeoutSeconds@112": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无此职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "FUN_140063c50 公式 60*(min+60*(hour+24*day)) 与我方表达式代数等价，unchecked 对齐 C int 溢出", "evidence": "ds_all_functions.c:66265-66269"},
+      "overall": "一致", "severity": null,
+      "note": "0xFE/01 过期秒数派生式，逐字照抄原版换算；代数与溢出语义均一致。旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterPath@120": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季无 DS 周任务装载职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 仅 GS 侧 MonsterSoul 物品系统，ServerLink 无周任务设施", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "键名/段/装载点一致；唯缺键时原版默认串为假值 MonsterSoulConverterPath（装载失败⇒任务禁用），我方默认指向真实部署文件（缺键可启用）", "evidence": "ds_all_functions.c:21289-21291"},
+      "overall": "有差", "severity": "低",
+      "note": "周任务文件路径装载还原与原版同构（装载失败皆任务位 -1）；仅缺键回退语义分叉，真实部署 ini 均带键故实部署等价。",
+      "todo": "S21-DataServer/src/DataServerOptions.cs:120 将缺键回退改为原版等价的假值默认（装载失败⇒禁用），或在模板声明该键必配并注明回退分叉"
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterDayOfWeekly@123": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无周任务职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21292-21294"},
+      "overall": "一致", "severity": null,
+      "note": "周任务刷新星期（1=周日..7=周六）原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterHour@125": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21295-21297"},
+      "overall": "一致", "severity": null,
+      "note": "周任务刷新小时原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterMinute@127": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21298-21300"},
+      "overall": "一致", "severity": null,
+      "note": "周任务刷新分钟原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalDayOfWeekly@130": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "GS 侧护卫生魂为物品玩法，DS 无刷新日程", "evidence": "GameServer/ChaosBox.cpp:16"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "GameServer/GameServer/ChaosBox.cpp:16"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 仅查 IGEnter 事件计数列，无周刷新日程", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1240"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21302-21304"},
+      "overall": "一致", "severity": null,
+      "note": "皇家守卫周刷新星期原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalHour@132": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": "GameServer/ChaosBox.cpp:16"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "GameServer/GameServer/ChaosBox.cpp:16"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "仅 IGEnter 计数，无刷新日程", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1240"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21305-21307"},
+      "overall": "一致", "severity": null,
+      "note": "皇家守卫刷新小时原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalMinute@134": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": "GameServer/ChaosBox.cpp:16"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "GameServer/GameServer/ChaosBox.cpp:16"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "仅 IGEnter 计数，无刷新日程", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1240"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "同名键，缺省 0 一致", "evidence": "ds_all_functions.c:21308-21310"},
+      "overall": "一致", "severity": null,
+      "note": "皇家守卫刷新分钟原版键逐字还原，缺省 0 同原版；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::BattlePassPath@141": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季无 BattlePass 系统（S16 全树 0 命中）", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "diff": "键名/段/装载点一致；缺键时原版默认串为假值 BattlePassPath（装载失败），我方默认指向真实部署文件", "evidence": "ds_all_functions.c:21313-21318"},
+      "overall": "有差", "severity": "低",
+      "note": "BattlePass 排期文件路径装载还原与原版同构；仅缺键回退语义分叉（同 MonsterSoulConverterPath 类），真实部署均带键故等价。",
+      "todo": "S21-DataServer/src/DataServerOptions.cs:141 同 :120 处置：缺键回退对齐原版（假值默认⇒装载失败）或模板声明该键必配"
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Path@155": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "Win32 profile API 原生剥引号，无需助手", "evidence": "DataServer/DataServer.cpp:108-109"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:121-122"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "diff": "原版直调 GetPrivateProfileString 系统封装，无自有剥引号助手", "evidence": "ds_all_functions.c:21289-21291"},
+      "overall": "旧季无对应", "severity": null,
+      "note": "去引号/空白 ini 字符串助手，语义等价于 Win32 GetPrivateProfileString 的自动剥引号，属纯解析设施（主侧 IniDocument 不剥，显式补齐）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::NonEmpty@156": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同名/同职助手", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "diff": "原版空值直接用（ODBC 登录自然失败）", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "旧季无对应", "severity": null,
+      "note": "空白即回退的字符串助手，用于环境变量与 ini 值合并；纯 .NET 解析设施，四季与原版无对应物。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Bounded@157": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "GetPrivateProfileInt 读到什么用什么，无校验", "evidence": "DataServer/DataServer.cpp:29-45"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:29-46"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:38-66"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "diff": "原版对任何键无区间校验", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "旧季无对应", "severity": null,
+      "note": "仅作用于我方新增键的区间校验+fail-fast（越界在监听前抛 ArgumentException）；原版键走 GetInt32 不校验，未改变原版语义，属自检设施。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Env@183": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无环境变量覆盖设施", "evidence": "DataServer/DataServer.cpp:136-142"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/eDataServer.cpp:157-163"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/DataServer.cpp:54-64"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "diff": "原版仅 ini", "evidence": "ds_all_functions.c:21277-21318"},
+      "overall": "旧季无对应", "severity": null,
+      "note": "环境变量覆盖助手（MUDS_DB_* 优先级高于 ini），口令不 Trim；属任务规范明列的纯 .NET 环境变量覆盖设施，无对手。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-DataServer/src/DataServerOptions.cs",
+      "line": 120,
+      "severity": "低",
+      "title": "路径类原版键缺省回退与原版行为分叉（MonsterSoulConverterPath/BattlePassPath）",
+      "detail": "原版缺键时默认串为键名本身（非法路径⇒装载失败⇒功能禁用，ds_all_functions.c:21289-21318）；我方 :120/:141 默认指向真实部署文件（缺键⇒功能启用）。仅在漏配键的场景分叉，带键部署等价；建议对齐原版或模板声明必配。"
+    }
+  ],
+  "stats": {"functions": 25, "一致": 10, "有差": 2, "我们多实现": 8, "旧季无对应": 5, "证据不足": 0}
+}

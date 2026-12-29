@@ -1,0 +1,10 @@
+image base = 0x140000000
+sections scanned = ['.text', '        ', '        ', '        ', '        ', '        ', '.debug', '.idata', '.tls', '.rsrc', '.themida', '.boot', '.reloc', '.SCY']
+pseudo snapshot functions = 19496
+
+### target 0x140440320  direct calls/jmps = 0   rip refs = 0
+
+target = 0x140440320
+total = 0
+### abs-qword refs to 0x140440320
+   total = 0

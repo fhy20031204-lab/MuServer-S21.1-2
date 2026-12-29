@@ -1,0 +1,232 @@
+key	file	default	in_keyface	strhit	origfile	loader	file_str_evi
+Effect	Effect.txt	Effect	Y	EXACT	Y	Lang/Common:sub_140352BB0 (loader)	
+MapManager	MapManager.txt	MapManager	Y	EXACT	Y	Lang/Common:sub_1403AFEA0 (loader)	
+MapServerInfo	MapServerInfo.dat	MapServerInfo	Y	EXACT	Y	READER-ONLY	
+MiniMap	MiniMap.txt	MiniMap	Y	EXACT	Y	Lang/Common:sub_1403BC4D0 (loader)	
+Mining	Mining.txt	Mining	Y	EXACT	Y	Lang/Common:sub_1403BD0D0 (loader)	
+HuntingRecord	HuntingRecord.txt	HuntingRecord	Y	EXACT	Y	Lang/Common:sub_14030CE70 (loader)	
+ScoreBoard	ScoreRanking.txt	ScoreBoard	Y	EXACT	Y	READER-ONLY	Y
+InstanceSystemInfo	InstanceSystem.txt	InstanceSystemInfo	Y	EXACT	Y	Lang/Common:sub_140299670 (loader)	
+ExportMix	Mix.bmd	ExportMix	Y	EXACT	-	READER-ONLY	
+ExportMix_Text	Text(kor).xml	ExportMix_Text	Y	EXACT	-	READER-ONLY	
+CashShopPackage	CashShop\\CashShopPackage.txt	CashShopPackage	Y	EXACT	Y	READER-ONLY	
+CashShopProduct	CashShop\\CashShopProduct.txt	CashShopProduct	Y	EXACT	Y	READER-ONLY	
+DefaultClassInfo	Character\\DefaultClassInfo.txt	DefaultClassInfo	Y	EXACT	Y	READER-ONLY	
+Player	Character\\Player.bmd		N	EXACT	Y	READER-ONLY	
+AnimationInfo	Character\\AnimationInfo.txt	AnimationInfo	Y	EXACT	Y	READER-ONLY	
+GiftNewbies	Character\\GiftNewbies.txt	GiftNewbies	Y	EXACT	Y	READER-ONLY	
+PkSystem	Character\\PkSystem.txt	PkSystem	Y	EXACT	Y	READER-ONLY	
+StatsSpecialize	Character\\StatsSpecialize.txt	StatsSpecialize	Y	EXACT	Y	READER-ONLY	
+PlayGuide	Character\\PlayGuide.xml	PlayGuide	Y	EXACT	Y	READER-ONLY	
+MuHelperPlus	Character\\MuHelperPlus.xml	MuHelperPlus	Y	EXACT	Y	READER-ONLY	
+ItemCompensationLevel	Character\\ItemCompensationLevel.xml	ItemCompensationLevel	Y	EXACT	Y	READER-ONLY	
+CharacterSkillInit	Character\\CharacterSkillInit.xml	CharacterSkillInit	Y	EXACT	Y	READER-ONLY	
+CharacterCreationLimit	Character\\CharacterCreationLimit.xml	CharacterCreationLimit	Y	EXACT	Y	READER-ONLY	
+CustomArena	Custom\\CustomArena.txt	CustomArena	Y	EXACT	Y	READER-ONLY	
+CustomEventDrop	Custom\\CustomEventDrop.txt	CustomEventDrop	Y	EXACT	Y	READER-ONLY	
+CustomJewel	Custom\\CustomJewel.txt	CustomJewel	Y	EXACT	Y	READER-ONLY	
+CustomMonster	Custom\\CustomMonster.txt	CustomMonster	Y	EXACT	Y	READER-ONLY	
+CustomWing	Custom\\CustomWing.txt	CustomWing	Y	EXACT	Y	READER-ONLY	
+CustomPvPZone	Custom\\CustomPvPZone.txt	CustomPvPZone	Y	EXACT	Y	READER-ONLY	
+CustomMonsterKillSpeck	Custom\\CustomMonsterKillSpeck.txt	CustomMonsterKillSpeck	Y	EXACT	Y	READER-ONLY	
+CustomRewardCashShopPoint	Custom\\CustomRewardCashShopPoint.txt	CustomRewardCashShopPoint	Y	EXACT	Y	READER-ONLY	
+CustomMuAds	Custom\\CustomMuAds.txt	CustomMuAds	Y	EXACT	-	READER-ONLY	
+CustomRing	Custom\\CustomRing.txt	CustomRing	Y	EXACT	-	READER-ONLY	
+CustomMap	Custom\\CustomMap.txt	CustomMap	Y	EXACT	Y	READER-ONLY	
+CustomMonsterReward	Custom\\CustomMonsterReward.txt	CustomMonsterReward	Y	EXACT	Y	READER-ONLY	
+BotBuffer	Custom\\Bots\\BotBuffer.txt	BotBuffer	Y	EXACT	Y	READER-ONLY	
+BotStore	Custom\\Bots\\BotStore.xml	BotStore	Y	EXACT	Y	READER-ONLY	
+BotHide	Custom\\Bots\\BotHide.xml	BotHide	Y	EXACT	Y	READER-ONLY	
+CustomNpc	Custom\\CustomNpc.txt	CustomNpc	Y	EXACT	-	READER-ONLY	
+GainGPOnline	Custom\\GainGPOnline.txt	GainGPOnline	Y	EXACT	-	READER-ONLY	
+CustomPet	Custom\\CustomPet.txt	CustomPet	Y	EXACT	Y	READER-ONLY	
+CustomMount	Custom\\CustomMount.txt		N	MISS	Y	READER-ONLY	
+CustomMix	Custom\\CustomMix.xml	CustomMix	Y	EXACT	Y	READER-ONLY	
+RestoreOffline	Custom\\RestoreOffline.xml	RestoreOffline	Y	EXACT	Y	READER-ONLY	
+NoticeSystem	Custom\\NoticeSystem.xml	NoticeSystem	Y	EXACT	Y	READER-ONLY	
+CustomSellItem	Custom\\CustomSellItem.xml	CustomSellItem	Y	EXACT	Y	READER-ONLY	
+CustomMonsterResistance	Custom\\CustomMonsterResistance.xml	CustomMonsterResistance	Y	EXACT	-	READER-ONLY	
+CustomJewelUpgradeSystem	Custom\\CustomJewelUpgradeSystem.xml	CustomJewelUpgradeSystem	Y	EXACT	-	READER-ONLY	
+CustomItemSellSystem	Custom\\CustomItemSellSystem.xml	CustomItemSellSystem	Y	EXACT	Y	READER-ONLY	
+CustomItemOptionSystem	Custom\\CustomItemOptionSystem.xml	CustomItemOptionSystem	Y	EXACT	Y	READER-ONLY	
+CustomReward	Custom\\CustomRewards.xml	CustomReward	Y	EXACT	-	READER-ONLY	
+CustomCharacterIcon	Custom\\CustomCharacterIcon.xml	CustomCharacterIcon	Y	EXACT	Y	READER-ONLY	
+ProtocolDebug	Custom\\ProtocolDebug.xml	ProtocolDebug	Y	EXACT	Y	READER-ONLY	
+MonsterReturnExeptionList	Monster\\MonsterReturnExeptionList.txt	MonsterReturnExeptionList	Y	EXACT	-	READER-ONLY	
+CustomRingTransformation	Custom\\CustomRingTransformation.xml	CustomRingTransformation	Y	EXACT	Y	READER-ONLY	
+CustomSetItemDropException	Custom\\CustomSetItemDropException.xml	CustomSetItemDropException	Y	EXACT	-	READER-ONLY	
+CustomQuestWindows	Custom\\QuestWindows.xml	CustomQuestWindows	Y	EXACT	-	READER-ONLY	
+BloodCastle	Event\\BloodCastle.dat	BloodCastle	Y	EXACT	Y	READER-ONLY	
+BonusManager	Event\\BonusManager.dat	BonusManager	Y	EXACT	Y	READER-ONLY	
+CastleDeepEvent	Event\\CastleDeepEvent.dat	CastleDeepEvent	Y	EXACT	Y	READER-ONLY	
+ChaosCastle	Event\\ChaosCastle.dat	ChaosCastle	Y	EXACT	Y	READER-ONLY	
+ChaosCastleSurvival	Event\\ChaosCastleSurvival.dat	ChaosCastleSurvival	Y	EXACT	Y	READER-ONLY	
+GoldenArcher	Event\\GoldenArcher.dat	GoldenArcher	Y	EXACT	Y	READER-ONLY	
+Crywolf	Event\\Crywolf.dat		N	CTX	Y	READER-ONLY	
+DevilSquare	Event\\DevilSquare.dat	DevilSquare	Y	EXACT	Y	READER-ONLY	
+DevilSquareFinalSchedule	Event\\TormentedSquare\\TormentedSquare.xml	DevilSquareFinalSchedule	Y	EXACT	Y	READER-ONLY	
+DevilSquareFinalMonsters	Event\\TormentedSquare\\TormentedSquare_Monsters.xml	DevilSquareFinalMonsters	Y	EXACT	Y	READER-ONLY	
+DevilSquareBattleSchedule	Event\\TormentedSquareBattle\\DevilSquareBattle.xml	DevilSquareBattleSchedule	Y	EXACT	Y	READER-ONLY	
+DevilSquareBattleMonsters	Event\\TormentedSquareBattle\\DevilSquareBattleMonster.xml	DevilSquareBattleMonsters	Y	EXACT	Y	READER-ONLY	
+DoubleGoer	Event\\DoubleGoerRenewal\\DoppelGanger_EventInfo.xml	DoubleGoer	Y	EXACT	Y	READER-ONLY	
+DoubleGoerMonsterPos	Event\\DoubleGoerRenewal\\DoppelGanger_PositionInfo.xml	DoubleGoerMonsterPos	Y	EXACT	Y	READER-ONLY	
+IllusionTemple	Event\\IllusionTemple.dat	IllusionTemple	Y	EXACT	Y	READER-ONLY	
+ImperialGuardian	Event\\ImperialGuardian\\ImperialGuardian.dat	ImperialGuardian	Y	EXACT	Y	READER-ONLY	
+ImperialGuardianRenewal	Event\\ImperialGuardian\\ImperialGuardianRenewal.xml	ImperialGuardianRenewal	Y	EXACT	Y	READER-ONLY	
+InvasionManager	Event\\InvasionManager.xml	InvasionManager	Y	EXACT	Y	READER-ONLY	
+Kanturu	Event\\Kanturu.dat	Kanturu	Y	EXACT	Y	READER-ONLY	
+MossMerchant	Event\\MossMerchant.dat	MossMerchant	Y	EXACT	Y	READER-ONLY	
+Raklion	Event\\Raklion.dat	Raklion	Y	EXACT	Y	READER-ONLY	
+SummonScroll	Event\\SummonScroll.dat	SummonScroll	Y	EXACT	Y	READER-ONLY	
+AcheronGuardian	Event\\AcheronGuardian.dat	AcheronGuardian	Y	EXACT	Y	READER-ONLY	
+MuCastleData	Event\\MuCastleData.dat		N	MISS	Y	READER-ONLY	
+BattleCore	Event\\BattleCore.dat	BattleCore	Y	EXACT	Y	READER-ONLY	
+EventMapPointIntegration	Event\\EventMapPointIntegration.xml	EventMapPointIntegration	Y	EXACT	Y	READER-ONLY	
+DngPvp	Event\\DngPvp.dat	DngPvp	Y	EXACT	-	READER-ONLY	
+EventEntryLimit	Event\\EventEntryLimit.dat	EventEntryLimit	Y	EXACT	Y	READER-ONLY	
+EventTimmer	Event\\EventTimmer.dat	EventTimmer	Y	EXACT	-	READER-ONLY	
+FereaBoss	Event\\WorldBoss\\FereaBoss.xml	FereaBoss	Y	EXACT	Y	READER-ONLY	
+NixiesLakeBoss	Event\\WorldBoss\\NixiesLakeBoss.xml	NixiesLakeBoss	Y	EXACT	Y	READER-ONLY	
+EvolutionMonsterEvent	Event\\EvolutionMonster\\EvolutionMonsterEvent.txt	EvolutionMonsterEvent	Y	EXACT	Y	READER-ONLY	
+EvolutionMonsterMapLevel	Event\\EvolutionMonster\\EvolutionMonsterMapLevel.txt	EvolutionMonsterMapLevel	Y	EXACT	Y	READER-ONLY	
+EvolutionMonsterBox	Event\\EvolutionMonster\\EvolutionMonsterBox.txt	EvolutionMonsterBox	Y	EXACT	Y	READER-ONLY	
+Labyrinth	Event\\LabyrinthOfDimension\\LabyrinthOfDimension.xml	Labyrinth	Y	EXACT	Y	READER-ONLY	
+LabyrinthPath	Event\\LabyrinthOfDimension\\LabyrinthOfDimension_Path.xml	LabyrinthPath	Y	EXACT	Y	READER-ONLY	
+LabyrinthLeague	Event\\LabyrinthOfDimension\\LabyrinthOfDimension_League.xml	LabyrinthLeague	Y	EXACT	Y	READER-ONLY	
+ArcaBattle	Event\\ArcaBattle.xml	ArcaBattle	Y	EXACT	Y	READER-ONLY	
+SwampOfDarknessBoss	Event\\WorldBoss\\SwampOfDarknessBoss.xml	SwampOfDarknessBoss	Y	EXACT	Y	READER-ONLY	
+20thAnniversary	Event\\20thAnniversary\\20thAnniversary.xml	20thAnniversary	Y	EXACT	Y	READER-ONLY	
+DungeonLeague	Event\\CustomDungeonLeagueEvent.xml	DungeonLeague	Y	EXACT	-	READER-ONLY	
+IllusionTempleRenewal	Event\\IllusionTempleRenewal\\IllusionTempleRenewal.xml	IllusionTempleRenewal	Y	EXACT	Y	READER-ONLY	
+IllusionTempleRenewalNPC	Event\\IllusionTempleRenewal\\IllusionTemple_Renewal_NPC.xml	IllusionTempleRenewalNPC	Y	EXACT	Y	READER-ONLY	
+IllusionTempleLeague	Event\\IlusionTempleLeague\\IllusionTempleLeague.xml	IllusionTempleLeague	Y	EXACT	Y	READER-ONLY	
+IllusionTempleLeagueNPC	Event\\IlusionTempleLeague\\IllusionTemple_League_NPC.xml	IllusionTempleLeagueNPC	Y	EXACT	Y	READER-ONLY	
+EventMapEntryInfoManager	Event\\EventMapEntryInfoManager.xml	EventMapEntryInfoManager	Y	EXACT	Y	READER-ONLY	
+BossBattleEvent	Event\\BossBattleEvent.xml	BossBattleEvent	Y	EXACT	Y	READER-ONLY	
+BattlePassEvent	Event\\BattlePass\\BattlePass.xml	BattlePassEvent	Y	EXACT	Y	READER-ONLY	
+BossFightSystem	Event\\BossFightSystem.xml	BossFightSystem	Y	EXACT	Y	READER-ONLY	
+EventItemBagManager	EventItemBagManager.txt	EventItemBagManager	Y	EXACT	Y	READER-ONLY	Y
+EventItemBag	EventItemBag\\	EventItemBag	Y	EXACT	Y	READER-ONLY	
+380ItemOption	Item\\380 Items - Setting\\380ItemOption.txt	380ItemOption	Y	EXACT	Y	MAIN:sub_1402B7D70	
+380ItemType	Item\\380 Items - Setting\\380ItemType.txt	380ItemType	Y	EXACT	Y	MAIN:sub_1402B8100	
+Item	Item\\item.xml	Item	Y	EXACT	Y	MAIN:sub_14038AB20	
+ItemToolTipLevel	Item\\ItemToolTipLevel.xml	ItemToolTipLevel	Y	EXACT	Y	READER-ONLY	
+ItemDrop	Item\\ItemDrop.xml	ItemDrop	Y	EXACT	Y	MAIN:sub_140252BB0	
+ItemMove	Item\\ItemMove.txt	ItemMove	Y	EXACT	Y	ORPH:['0x140440320']	
+ItemOption	Item\\ItemOption - Settings\\ItemOption.xml	ItemOption	Y	EXACT	Y	MAIN:sub_14039CE70	
+ItemOptionWing	Item\\ItemOptionWing.txt	ItemOptionWing	Y	EXACT	Y	MAIN:sub_140246FE0	
+ItemOptionRate	Item\\ItemOptionRate.txt	ItemOptionRate	Y	EXACT	Y	MAIN:sub_14039EF40	
+ItemStack	Item\\ItemStack.xml	ItemStack	Y	EXACT	Y	MAIN:sub_1403A0EE0	
+ItemValue	Item\\ItemValue.txt	ItemValue	Y	EXACT	Y	MAIN:sub_1403A1780	
+JewelOfHarmonyOption	Item\\JewelOfHarmony - Settings\\JewelOfHarmonyOption.txt	JewelOfHarmonyOption	Y	EXACT	Y	ORPH:['0x140440320']	
+JewelOfHarmonyType	Item\\JewelOfHarmony - Settings\\JewelOfHarmonyType.txt	JewelOfHarmonyType	Y	EXACT	Y	MAIN:sub_1403A2180	
+HarmonyRefinement	Item\\JewelOfHarmony - Settings\\HarmonyRefinementOption.xml	HarmonyRefinement	Y	EXACT	Y	MAIN:sub_1402472C0	
+LuckyItem	Item\\Lucky Item - Settings\\LuckySystem.xml	LuckyItem	Y	EXACT	Y	MAIN:sub_1403AB6A0	
+MuunOption	Item\\Muun - Settings\\MuunOption.xml	MuunOption	Y	EXACT	Y	MAIN:sub_1403E4D50	
+MuunInfo	Item\\Muun - Settings\\MuunInfo.xml	MuunInfo	Y	EXACT	Y	MAIN:sub_1403E5870	
+MuunAddOption	Item\\Muun - Settings\\MuunAddOption.xml	MuunAddOption	Y	EXACT	Y	MAIN:sub_1403E63E0	
+MuunExchange	Item\\Muun - Settings\\MuunExchange.txt	MuunExchange	Y	EXACT	Y	MAIN:sub_1403E6CB0	
+PentagramOption	Item\\Pentagram - Settings\\PentagramOption.xml	PentagramOption	Y	EXACT	Y	MAIN:sub_14040E8F0	
+PentagramJewelOption	Item\\Pentagram - Settings\\PentagramJewelOption.xml	PentagramJewelOption	Y	EXACT	Y	MAIN:sub_14040F4A0	
+PentagramJewelMixRate	Item\\Pentagram - Settings\\PentagramJewelMixRate.txt	PentagramJewelMixRate	Y	EXACT	Y	MAIN:sub_14040FBA0	
+SetItemOption	Item\\SetItem - Settings\\SetItemOption.xml	SetItemOption	Y	EXACT	Y	MAIN:sub_140456BF0	
+SetItemType	Item\\SetItem - Settings\\SetItemType.xml	SetItemType	Y	EXACT	Y	MAIN:sub_140459030	
+SocketItemOption	Item\\Socket - Settings\\SocketItemOption.xml	SocketItemOption	Y	EXACT	Y	MAIN:sub_14048AA90	
+SocketItemType	Item\\Socket - Settings\\SocketItemType.xml	SocketItemType	Y	EXACT	Y	MAIN:sub_14048D0A0	
+ElementalItemRefinemenMixRate	Item\\ElementalItemRefinemen - Settings\\ElementalItemRefinemenMixRate.xml	ElementalItemRefinemenMixRate	Y	EXACT	Y	MAIN:sub_1402FB440	
+ItemDecomposition	Item\\ItemDecomposition - Settings\\ItemDecomposition.xml	ItemDecomposition	Y	EXACT	Y	MAIN:sub_140243790	
+MasteryItem	Item\\Mastery - Settings\\MasteryItem.txt	MasteryItem	Y	EXACT	Y	ORPH:['0x140440320']	
+MasteryItemOption	Item\\Mastery - Settings\\MasteryOption.xml	MasteryItemOption	Y	EXACT	Y	MAIN:sub_1402A53D0	
+MasteryItemOptionRate	Item\\Mastery - Settings\\MasteryOptionRate.xml	MasteryItemOptionRate	Y	EXACT	Y	MAIN:sub_1402A6010	
+MasteryChangeItemOption	Item\\Mastery - Settings\\MasteryChangeOption.xml	MasteryChangeItemOption	Y	EXACT	Y	MAIN:sub_1402A6A20	
+MasteryItemMix	Item\\Mastery - Settings\\MasteryItemMix.xml	MasteryItemMix	Y	EXACT	Y	MAIN:sub_1401CB210	
+SocketSystemCombinationMix	Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMix.xml	SocketSystemCombinationMix	Y	EXACT	Y	MAIN:sub_14048FDA0	
+SocketSystemCombinationUpgrade	Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMixUpgrade.xml	SocketSystemCombinationUpgrade	Y	EXACT	Y	MAIN:sub_1404910F0	
+MagicStone	Item\\MagicStone.txt	MagicStone	Y	EXACT	Y	ORPH:['0x14043d8f0', '0x140440320']	
+WingAttribute	Item\\WingAttribute.txt	WingAttribute	Y	EXACT	Y	MAIN:sub_1404BB1E0	
+MonsterSoulConverter	Item\\MonsterSoulConverter\\MonsterSoulConversion.txt	MonsterSoulConverter	Y	EXACT	Y	MAIN:sub_1402A9520	
+MonsterSoulConverterMission	Item\\MonsterSoulConverter\\MonsterSoulConversionMissionInfo.txt	MonsterSoulConverterMission	Y	EXACT	Y	MAIN:sub_1402A9800	
+EarringSystem	Item\\EarringItemOption.txt	EarringSystem	Y	EXACT	Y	MAIN:sub_1402865E0	
+PeriodExtendableItem	Item\\PeriodExtendableItem.txt	PeriodExtendableItem	Y	EXACT	Y	MAIN:sub_140274AC0	
+ItemGradeOption	Item\\ItemGradeOption.xml	ItemGradeOption	Y	EXACT	Y	MAIN:sub_140245600	
+GuardianMix	Item\\Guardian - Settings\\GuardianMix.txt	GuardianMix	Y	EXACT	Y	MAIN:sub_140220240	
+GuardianOption	Item\\Guardian - Settings\\GuardianOption.txt	GuardianOption	Y	EXACT	Y	MAIN:sub_1402212E0	
+ElementalUpdrade	Item\\ElementalItemRefinemen - Settings\\ElementalUpgrade.xml	ElementalUpdrade	Y	EXACT	Y	MAIN:sub_1401FEC80	
+ErrtelMastery	Item\\Pentagram - Settings\\ErrtelMastery.xml	ErrtelMastery	Y	EXACT	Y	MAIN:sub_140207ED0	
+MonsterDropManager	Item\\MonsterDropManager\\	MonsterDropManager	Y	EXACT	Y	ORPH:['0x140440320']	
+ItemEquipment	Item\\ItemEquipment.xml	ItemEquipment	Y	EXACT	Y	MAIN:sub_140244D30	
+RingDurabilityDecrease	Item\\RingDurabilityDecrease.xml	RingDurabilityDecrease	Y	EXACT	Y	MAIN:sub_1404378B0	
+ArchangelUpgrade	Item\\ArchangelUpgrade - Setting\\ArchangelUpgradeMix.xml	ArchangelUpgrade	Y	EXACT	Y	Archangel:sub_1401977A0 (loader)	
+ArtifactSystem	Item\\ArtifactSystem - Settings\\ArtifactSystem.xml	ArtifactSystem	Y	EXACT	Y	MAIN:sub_14019BAE0	
+ArtifactSystemFiles	Item\\ArtifactSystem - Settings\\Files\\	ArtifactSystemFiles	Y	EXACT	Y	ORPH:['0x140440320']	
+CollectItemCount	Item\\CollectItemCount.xml	CollectItemCount	Y	EXACT	Y	MAIN:sub_1401BC370	
+WingExchange	Item\\WingExchange.xml	WingExchange	Y	EXACT	Y	MAIN:sub_1404C2690	
+GoblinCombination	Item\\GoblinCombination - Settings\\GoblinCombination.xml	GoblinCombination	Y	EXACT	Y	MAIN:sub_14020DBC0	
+WingCore	Item\\WingCore.xml	WingCore	Y	EXACT	Y	MAIN:sub_1404BD1D0	
+LegendaryItem	Item\\LegendaryItem.xml	LegendaryItem	Y	EXACT	Y	MAIN:sub_140023F50	
+LangManager	LangManager.xml	LangManager	Y	EXACT	Y	Lang/Common:sub_1403BA570 (loader)	
+LangManagerParce	Lang\\	LangManagerParce	Y	EXACT	Y	ORPH:['0x140440320']	
+MonsterAIAutomata	Monster\\AI\\MonsterAIAutomata.txt	MonsterAIAutomata	Y	EXACT	Y	Monster:sub_1403CF780 (loader)	
+MonsterAIElement	Monster\\AI\\MonsterAIElement.txt	MonsterAIElement	Y	EXACT	Y	Monster:sub_1403D0650 (loader)	
+MonsterAIGroup	Monster\\AI\\MonsterAIGroup.txt	MonsterAIGroup	Y	EXACT	Y	Monster:sub_1403D2370 (loader)	
+MonsterAIRule	Monster\\AI\\MonsterAIRule.txt	MonsterAIRule	Y	EXACT	Y	Monster:sub_1403D3740 (loader)	
+MonsterAIUnit	Monster\\AI\\MonsterAIUnit.txt	MonsterAIUnit	Y	EXACT	Y	Monster:sub_1403D42C0 (loader)	
+Monster	Monster\\Monster.xml	Monster	Y	EXACT	Y	Monster:sub_1403D60E0 (loader)	
+MonsterManager	Monster\\MonsterManager.txt	MonsterManager	Y	EXACT	Y	Monster:sub_1403D9800 (loader)	
+KanturuMonsterSetBase	Monster\\MonsterSetBase\\KanturuMonsterSetBase.txt	KanturuMonsterSetBase	Y	EXACT	Y	Monster:sub_1403A9090 (loader)	
+MonsterSetBaseParce	Monster\\MonsterSetBase\\	MonsterSetBaseParce	Y	EXACT	Y	ORPH:['0x140440320']	
+MonsterSetBase	Monster\\MonsterSetBase.txt		N	EXACT	-	READER-ONLY	
+MonsterSetBaseCS	Monster\\MonsterSetBaseCS.txt		N	MISS	-	READER-ONLY	
+MonsterSkillElement	Monster\\Skill\\MonsterSkillElement.txt	MonsterSkillElement	Y	EXACT	Y	Monster:sub_1403DC620 (loader)	
+MonsterSkillUnit	Monster\\Skill\\MonsterSkillUnit.txt	MonsterSkillUnit	Y	EXACT	Y	Monster:sub_1403E0340 (loader)	
+MonsterSkill	Monster\\Skill\\MonsterSkill.txt	MonsterSkill	Y	EXACT	Y	Monster:sub_1403DF500 (loader)	
+BackSpining	Monster\\BackSpining.txt	BackSpining	Y	EXACT	Y	Monster:sub_140284C60 (loader)	
+EliteMonster	Monster\\EliteMonster.txt	EliteMonster	Y	EXACT	Y	Monster:sub_140206E30 (loader)	
+Gate	Move\\Gate.xml	Gate	Y	EXACT	Y	Move/Gate:sub_140360D00 (loader)	
+Move	Move\\Move.txt	Move	Y	EXACT	Y	Move/Gate:sub_1403E2C90 (loader)	
+MoveSummon	Move\\MoveSummon.txt	MoveSummon	Y	EXACT	Y	Move/Gate:sub_1403E4250 (loader)	
+FreeChannelSwitch	Move\\FreeChannelSwitch.xml	FreeChannelSwitch	Y	EXACT	Y	Move/Gate:sub_140309790 (loader)	
+MapAttribute	Move\\MapAttribute.xml	MapAttribute	Y	EXACT	Y	MapAttr:sub_1402504A0 (loader)	
+Quest	Quest\\Quest.xml	Quest	Y	EXACT	Y	Quest:sub_140421950 (loader)	
+QuestObjective	Quest\\QuestObjective.txt	QuestObjective	Y	EXACT	Y	Quest:sub_140429830 (loader)	
+QuestReward	Quest\\QuestReward.xml	QuestReward	Y	EXACT	Y	Quest:sub_14042AA60 (loader)	
+QuestWorld	QuestWorld\\QuestWorld.txt	QuestWorld	Y	EXACT	-	ORPH:['0x14043ee40', '0x140440320']	
+QuestWorldObjective	QuestWorld\\QuestWorldObjective.txt	QuestWorldObjective	Y	EXACT	-	ORPH:['0x14043ee40', '0x140440320']	
+QuestWorldReward	QuestWorld\\QuestWorldReward.txt	QuestWorldReward	Y	EXACT	-	ORPH:['0x14043ee40', '0x140440320']	
+QuestGuide	QuestGuide\\QuestGuide.txt	QuestGuide	Y	EXACT	Y	Quest:sub_1404232D0 (loader)	
+Quest4Th	Quest\\Quest4Th.xml	Quest4Th	Y	EXACT	Y	Quest:sub_140283330 (loader)	
+MUQuest	MuQuest\\MuQuest.xml	MUQuest	Y	EXACT	Y	Quest:sub_1402ABEB0 (loader)	
+QuestInstanceManager	Quest\\QuestInstanceManager.xml	QuestInstanceManager	Y	EXACT	Y	Quest:sub_140425110 (loader)	
+PcPoint	PcPoint.txt		N	MISS	-	READER-ONLY	
+ShopManager	ShopManager.txt	ShopManager	Y	EXACT	Y	Shop:sub_14045CCF0 (loader)	
+ShopManagerParce	Shop\\	ShopManagerParce	Y	EXACT	Y	ORPH:['0x140440320']	
+RuudShop	ShopRuud\\RuudShop.txt	RuudShop	Y	EXACT	Y	Shop:sub_140437DE0 (loader)	
+SkillElect	Skill\\SkillElect.hit	SkillElect	Y	EXACT	Y	Skill/Ability:(inline) (inline-loader)	
+Skill	Skill\\Skill.xml	Skill	Y	EXACT	Y	Skill/Ability:sub_140460550 (loader)	
+Formula	Skill\\Formula.txt	Formula	Y	EXACT	Y	Skill/Ability:sub_140308C00 (loader)	
+MasterSkillTree	Skill\\MasterSkillTree.xml	MasterSkillTree	Y	EXACT	Y	Skill/Ability:sub_1403B2C50 (loader)	
+SkillRequiere	Skill\\SkillRequire.txt	SkillRequiere	Y	EXACT	Y	Skill/Ability:sub_14048A190 (loader)	
+EnhanceSkillTree	Skill\\EnhanceSkillTree\\EnhanceSkillTree.xml	EnhanceSkillTree	Y	EXACT	Y	Skill/Ability:sub_140288990 (loader)	
+EnhanceSkillTreePassive	Skill\\EnhanceSkillTree\\EnhanceSkillTreePassive.xml	EnhanceSkillTreePassive	Y	EXACT	Y	Skill/Ability:sub_140289840 (loader)	
+EnhanceSkillTreeMagicField	Skill\\EnhanceSkillTree\\EnhanceSkillTreeMagicField.xml	EnhanceSkillTreeMagicField	Y	EXACT	Y	Skill/Ability:sub_14028A6E0 (loader)	
+SkillDamageReduction	Skill\\SkillDamageReduction.xml	SkillDamageReduction	Y	EXACT	Y	Skill/Ability:sub_14045FE80 (loader)	
+AbilityEnhancementBook	Skill\\AbilityEnhancementCore\\AbilityParticleBook.xml	AbilityEnhancementBook	Y	EXACT	Y	Skill/Ability:sub_1400134F0 (loader)	
+AbilityEnhancementLevelUP	Skill\\AbilityEnhancementCore\\AbilityLevelUP.xml	AbilityEnhancementLevelUP	Y	EXACT	Y	Skill/Ability:sub_140013C80 (loader)	
+AbilityEnhancementLevelReduction	Skill\\AbilityEnhancementCore\\AbilityReduction.xml	AbilityEnhancementLevelReduction	Y	EXACT	Y	Skill/Ability:sub_140014640 (loader)	
+AbilityEnhancementOption	Skill\\AbilityEnhancementCore\\AbilityOption.xml	AbilityEnhancementOption	Y	EXACT	Y	Skill/Ability:sub_140014E00 (loader)	
+AbilityEnhancementAddOption	Skill\\AbilityEnhancementCore\\AbilityAddOption.xml	AbilityEnhancementAddOption	Y	EXACT	Y	Skill/Ability:sub_140015780 (loader)	
+AbilityEnhancementSkill	Skill\\AbilityEnhancementCore\\AbilityParticleSkill.xml	AbilityEnhancementSkill	Y	EXACT	Y	Skill/Ability:sub_140018B20 (loader)	
+AbilityEnhancementCore	Skill\\AbilityEnhancementCore\\AbilityEnhancementCore.xml	AbilityEnhancementCore	Y	EXACT	-	ORPH:['0x140440320']	
+ConfusionStone	Skill\\ConfusionStone.xml	ConfusionStone	Y	EXACT	Y	Skill/Ability:sub_14001F770 (loader)	
+SkillAttackPattern	Skill\\SkillAttackPattern.xml	SkillAttackPattern	Y	EXACT	Y	Skill/Ability:sub_14045DD70 (loader)	
+ExperienceTable	Util\\ExperienceTable.txt	ExperienceTable	Y	EXACT	Y	Misc:sub_14035CCB0 (loader)	
+Filter	Util\\Filter.txt	Filter	Y	EXACT	Y	Misc:sub_14035D220 (loader)	
+GameMaster	Util\\GameMaster.txt	GameMaster	Y	EXACT	Y	Misc:sub_14035F100 (loader)	
+Notice	Util\\Notice.txt	Notice	Y	EXACT	Y	Misc:sub_1403EB2A0 (loader)	
+ResetTable	Util\\ResetTable.txt	ResetTable	Y	EXACT	Y	Misc:sub_140434F60 (loader)	
+LuaDefine	Scripts\\%s	LuaDefine	Y	EXACT	-	ORPH:['0x140440320']	
+LuaDefineQuest	\\Scripts\\Quest\\%s	LuaDefineQuest	Y	EXACT	-	ORPH:['0x140440320']	
+LuaSkill	Scripts\\LuaCalc\\Skill\\SkillDamageCalc.lua	LuaSkill	Y	EXACT	Y	Skill/Ability:sub_14017B510 (loader)	
+LuaCharacter	Scripts\\LuaCalc\\Character\\CharacterCalc.lua	LuaCharacter	Y	EXACT	Y	READER-ONLY	
+LuaScript	Scripts\\LuaScript\\ScriptMain.lua	LuaScript	Y	EXACT	Y	Lang/Common:sub_14017B510 (loader)	
+LuaScriptParce	Scripts\\%s	LuaScriptParce	Y	EXACT	-	ORPH:['0x140440320']	

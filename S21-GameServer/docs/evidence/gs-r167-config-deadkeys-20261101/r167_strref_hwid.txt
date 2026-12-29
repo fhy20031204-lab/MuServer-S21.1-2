@@ -1,0 +1,8 @@
+needle = b'HWIDEventEntryLimit'
+raw hits = 2
+  str @ 0x1407E2B80  (HWIDEventEntryLimit)
+  str @ 0x1407E2B9F  (HWIDEventEntryLimit.txt)
+### refs to 0x1407E2B80 = 2
+   0x00000014044154D [.text] pre=488d15 in 0x140440320 sub_140440320
+   0x0000001407E2B0A [        ] pre=6d6d65 in <not in snapshot>
+### refs to 0x1407E2B9F = 0

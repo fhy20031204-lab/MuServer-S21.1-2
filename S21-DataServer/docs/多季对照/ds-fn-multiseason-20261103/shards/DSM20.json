@@ -1,0 +1,77 @@
+{
+  "batch": "DSM20",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/RegistrationPushFrames.cs::RegistrationPushFrames::BuildPushSequenceAsync@104": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::Init"], "verdict": "旧季无对应", "diff": "S9.5 侧只有注册链上的 SELECT ItemCount FROM GameServerInfo WHERE Number=0，无 0xF2/0xF3/0x90 周状态推送帧族", "evidence": "DataServer/DSprotocol.cpp:598"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::Init"], "verdict": "旧季无对应", "diff": "与 S9.5 同族同代，仅 gameserverinfo 一处读取，无推送帧族", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 分发器内未见注册后主动推送周状态", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该三帧；注册职责在连接/处理器表", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:21634-21663", "diff": "发送顺序与帧形逐项对上：0xF2/0x00 112B(local_a7=0x70,[104]=0)→0xF3/0x00 32B(uStack_e7=0x20,[28]=3)→FUN_140012610(&DAT_1400b21e0,槽号,0) 即 0x90/0x02 且事件号 0、只发本条连接。数据源差异：原版取调度器维护的全局(qword_1401b6778/xmmword_1401b6610..6650/DAT_1401b65cc)，我方注册时直读同两张表并保留原版 fresh-init 回退(日期 0/任务 FF/属性 1)。0xF2 帧 [20..23] 高半字我方留 0，依赖原版全局低半字承载这一登记，未逐字节复核"},
+      "overall": "一致", "severity": "",
+      "note": "注册后 DS→GS 三帧序列产出：帧别、长度、载荷来源与顺序同原版，旧季无该帧族，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/RegistrationPushFrames.cs::RegistrationPushFrames::WriteSequenceAsync@117": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::Init"], "verdict": "旧季无对应", "diff": "旧季发送走 SendMachine/队列原语，无按序批量写帧的独立成员", "evidence": "DataServer/DSprotocol.cpp:598"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族同代", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该成员", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 表驱动发送，无此成员", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:21624,21654,21662", "diff": "原版把三帧依次交给同一槽连接的发送函数，逐帧一次投递；我方对同一连接流按序 WriteAsync 且不重写任何字节，投递次序等价（原版入队、我方直写，帧本身定长自洽，无撕裂风险）"},
+      "overall": "一致", "severity": "",
+      "note": "把已组装的帧按序写进同一条连接流，不改字节；与原版三记顺序发送职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/SqlBind.cs::SqlBind::Parameter@19": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 全用 sprintf 拼串加 CQuery，无参数绑定层", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5 血缘", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 走 EXEC WZ_* 串拼与结果列绑定，无输入参数映射表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 是 MySQL PrepareStatement 占位符，无 ODBC C 型登记概念", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64587-64589", "diff": "原版实参为 value_type 0xfffffffe(SQL_C_BINARY)、param_type 0xfffd(SQL_VARBINARY)、长度 0xb40，即二进制列必须按 binary 绑；我方 byte[]→OdbcType.VarBinary 带字节长度=同型同宽，未登记表内的型当场抛而非静默落文本支，是比原版更严的收口，不构成语义差"},
+      "overall": "一致", "severity": "",
+      "note": "值到参数的映射表：二进制走 VarBinary 与原版 SQL_C_BINARY 同判据，未知型抛错替代静默文本，堵的是我方自引入的坑。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/SqlBind.cs::SqlBind::ExecuteNonQueryAsync@35": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 ExecQuery 直接执行拼好的文本 SQL，无占位符参数序", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 用 QueryManager 的串拼执行", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 PrepareStatement 加 MySQL 绑定", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64587-64592", "diff": "原版顺序是先绑参再执行带 ? 的语句，绑定顺序与占位符顺序一致；我方先全量绑定后建命令执行，且把 ct 留在 ExecuteNonQueryAsync 形参位而非参数数组（旧缺陷已堵）。参数化取代文本内联属已接受更严"},
+      "overall": "一致", "severity": "",
+      "note": "顺序绑参加执行一条参数化语句的助手；绑定时机在发句之前，占位符与参数序对应原版同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/ServerLog.cs::ServerLog.RollingFile::WriteLine@65": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 printf/控制台日志，无按日期分文件与留存回收", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 日志为 CLog 类，无本轮对照职责", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该轮转台架", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:21632", "diff": "承接的正是原版 FUN_140066d20 带级别与格式串的日志行职责；按日期切文件、上限截断与只清自有文件的留存回收为我方宿主设施新增，不改协议面行为"},
+      "overall": "一致", "severity": "",
+      "note": "带日切与容量轮转的日志行落盘：超长行截断、轮转后按留存数清理自有文件，属结构化日志设施。",
+      "todo": ""
+    },
+    "S21-DataServer/src/ServerLog.cs::ServerLog.RollingFile::Dispose@110": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无长驻日志文件句柄的显式回收成员", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 同", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 同", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:21632", "diff": "原版无对应成员：日志汇不做句柄生命周期管理，关闭由宿主/OS 兜底；我方需在停机时冲刷并释放 StreamWriter"},
+      "overall": "旧季无对应", "severity": "",
+      "note": "一行式关流：只回收我方自开的写句柄，无协议或存储面职责，四季与原版均无对应物。",
+      "todo": ""
+    },
+    "S21-DataServer/src/GameServerSlotTable.cs::GameServerSlotTable.SlotState::SlotState@27": {
+      "s95": {"keys": ["DataServer/Sprotocol.cpp::CLoginServerData::MuLoginAddServer"], "verdict": "一致", "diff": "S9.5 的服务器登记记录同样以序号为键、承载 Name 与 ServerCode", "evidence": "DataServer/Sprotocol.cpp:51"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同族同名（MuLoginAddServer），行号后移未逐行复核；仅取分发器登记锚点", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "本轮只取到 S13 DS 分发器，未定位同名 Name+ServerCode 记录；载体成员不据此判差", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 用连接/处理器表承载注册（ServerSocketMgr InitHandlers），本轮未核到同形记录", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:21625-21633", "diff": "原版把槽记录写成 Name、端口与三个 ServerCode 类字段并打 [ServerManager] ServerInfo (%s)(%d)(%d)(%d) 日志；我方槽记录只留注册与定向发送真正要用的 ConnectionId/Name/ServerCode，多出的端口类字段无消费方，不构成职责缺项"},
+      "overall": "一致", "severity": "",
+      "note": "槽记录载体（连接序号/名称/服码），承载原版 AddServer 写入槽表并被定向发送面读取的同一组字段。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 7, "一致": 6, "有差": 0, "我们多实现": 0, "旧季无对应": 1, "证据不足": 0}
+}

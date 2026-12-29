@@ -1,0 +1,54 @@
+{
+  "probe": "L6 就绪度 · 协议机器人能否作为原版/重写的统一激励源",
+  "when": "2026-11-04T19:0x+08:00",
+  "by": "本机实测（非文档引用）",
+  "environment": {
+    "original_gs": {"pid": 34504, "exe": "MUPAK/MUS2026/SERVER/GameServer/GameServer.exe", "listen": "0.0.0.0:55901"},
+    "rewrite_gs": {"pid": 6480, "exe": "S21-GameServer/src/bin/Release/net8.0/GameServer.Rewrite.exe", "listen": "0.0.0.0:55911"},
+    "rewrite_cs": {"pid": 31832, "listen": "0.0.0.0:44405"},
+    "upstream_topology_rewrite_gs": {
+      "DataServer": "127.0.0.1:55961 (重写 DS，非原版 55960)",
+      "JoinServer": "127.0.0.1:55970 (原版)",
+      "EXDataServer": "127.0.0.1:55981 (原版)"
+    },
+    "db": {"instance": "localhost,1433", "database": "MuOnline", "note": "两侧 DS 大概率同库 ⇒ 持久化状态不隔离"}
+  },
+  "experiment_1_hello_shape": {
+    "method": "_tmp_l6_hello_probe.py · 只连、只读首帧、不登录",
+    "original_outer_decoded": "c1 11 22 00 01 00 59 00 00 00 00 d8 31 30 34 30 35",
+    "rewrite_outer_decoded": "c1 11 22 00 01 00 59 00 00 00 00 d9 31 30 34 30 35",
+    "verdict": "同形（仿射外层 + C1 分帧 + 尾 5B ASCII '10405'）。机器人可作统一激励源的第一道门通过。"
+  },
+  "experiment_2_hello_byte_variance": {
+    "method": "重复连接采样 offset 11",
+    "observations": ["0xD8", "0xD9", "0xDA", "0x41", "0x42", "0x43"],
+    "original": "随会话变化（跨多次连接实测至少 6 个不同值）",
+    "rewrite": "恒 0xD9（代码硬编码：ClientListener.cs:482 ServerHelloFrame）",
+    "source_of_rewrite_value": "ClientListener.cs 注释自陈『原版 GS 在 accept 后立即下发首帧（实测抓帧）… C1 11 22 00 01 00 59 00 00 00 00 D9 \"10405\"』⇒ 单次抓帧当成了常量",
+    "verdict": "该字节语义未定（不能断言重写是错），但『把单样本当常量』已被多次采样证伪；这是机器人相对单次真机抓帧的净增益。"
+  },
+  "experiment_3_dual_login": {
+    "method": "_tmp_l6_login_probe.py + 原版单跑（同一份 mu_client_bot 加密链/HWID/登录帧构造）",
+    "rewrite_55911": {
+      "hello": "c1 11 22 00 01 00 59 00 00 00 00 d9 3130343035",
+      "login_reply": "c1 05 22 fe 01",
+      "ok": true
+    },
+    "original_55901": {
+      "hello": "c1 11 22 00 01 00 59 00 00 00 00 da 3130343035",
+      "login_reply": "c1 05 22 fe 01 （紧随 c2 08 2c a0 ... 推送）",
+      "ok": true
+    },
+    "verdict": "同一套机器人腿在两侧都登录成功，且成功帧逐字节相同 ⇒ (a) 双端对拍的激励端已统一；(b) 上行编码面存在独立 oracle（原版接受 = 机器人的 cipher 不是只对重写自洽）。"
+  },
+  "experiment_4_admission_ratelimit": {
+    "method": "高频重复连接（0.4s 间隔 / 连续 6 次）",
+    "result": "原版 55901 抛 ConnectionResetError (10054)；重写 55911 不受影响",
+    "verdict": "原版 accept 层有速率准入，机器人批量采集必须节流（建议 ≥1s/连接，优先长连接内多次请求）。"
+  },
+  "not_tested": [
+    "选角进图后的业务帧双端对拍（需先解决两侧角色/DB 状态同源）",
+    "下行帧被真客户端消费（机器人用同源 decode，结构上无法自证）",
+    "多 bot 对端（交易/组队/公会）在重写侧的可达性"
+  ]
+}

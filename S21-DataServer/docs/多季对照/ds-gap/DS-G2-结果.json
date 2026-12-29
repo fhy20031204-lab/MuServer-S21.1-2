@@ -1,0 +1,654 @@
+{
+  "lane": "G2",
+  "scope": "C 档 8 项粒度存疑 head + 0xFE 顺带核；一手依据 = 原版主分发器 sub_1400296E0 case 体（ds_registry.json chain['0x1400296e0'].pc）+ ds_all_functions.c 函数体切片 + ds_dispatch.json/ds_dispatcher_profile.tsv 交叉",
+  "dispatcher": {
+    "address": "0x1400296E0",
+    "head_key": "pkt[8] (switch *(_BYTE*)(v3+8), pc L591)",
+    "sub_key": "pkt[6] (*(_BYTE*)(v3+6))",
+    "head_cases": 94,
+    "verdict_byte6": "本 lane 9 个 head 的 byte[6] 全部是真 sub（决定函数/SQL/回帧），非协议数据"
+  },
+  "items": [
+    {
+      "head": "0x05",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140066F60",
+        "0x30 -> case 内联（3 SQL）",
+        "0x40 -> case 内联（2 SQL）",
+        "其它 -> return 1（静默丢帧）"
+      ],
+      "our_keys": [
+        "0x05/00",
+        "0x05/30",
+        "0x05/40"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口：C 档只是 headmap 粒度。profile L7 记 sub='-'（nsq=1、rwname 'Warehouse(0x05) (head级)'），主侧已拆三精确键，gap_reconcile 的 covered('-') 要求 head 级通配键 ⇒ 误判未覆盖",
+      "evidence": "分发器 pc L608-685；ds_dispatcher_profile.tsv:7；S21-DataServer/src/DataServerHost.cs:147-149；tools/gap_reconcile.py:97-104"
+    },
+    {
+      "head": "0x05",
+      "sub": "0x00",
+      "original_branches": [
+        "Number=pkt[24]==0 有行：SELECT AccountID FROM warehouse + SELECT Items,Money,pw FROM warehouse WHERE AccountIndex=pkt[32] -> 回 6040B([6]=0)",
+        "Number==0 无行：INSERT warehouse(AccountID,0,getdate(),3) + UPDATE warehouse SET Items=CONVERT(varbinary(6000),REPLICATE(char(0xFF),6000)) -> 回 32B([6]=1)",
+        "Number!=0 有行：SELECT AccountID/Items,Money FROM ExtWarehouse WHERE AccountIndex AND Number + SELECT pw FROM warehouse -> 回 6040B",
+        "Number!=0 无行：INSERT ExtWarehouse + UPDATE ExtWarehouse SET Items=0xFF… -> 回 32B([6]=1)"
+      ],
+      "our_keys": [
+        "0x05/00（单一读路：SELECT Items,Money,pw FROM warehouse，恒回 6040B）"
+      ],
+      "verdict": "缺支",
+      "gap": "支内三级缺支 2 条：① Number!=0 的 ExtWarehouse 读路整条缺失（开扩展仓库会拿主仓库内容）；② 无行建行支原版回 32B/[6]=0x01 而主侧恒回 6040B/[6]=0x00，且缺 INSERT INTO ExtWarehouse 建表",
+      "evidence": "ds_all_functions.c:69040（if(*(int*)(param_2+0x18)==0））, 69117-69210（ext 支）, 69214-69224（32B 帧 local_1807=0x20 / local_1802=0x50001）, 69236（FUN_1400772f0）；主侧 S21-DataServer/src/Handlers/WarehouseHandler.cs:88-133"
+    },
+    {
+      "head": "0x05",
+      "sub": "0x30",
+      "original_branches": [
+        "Number(pkt[6032])!=0 -> UPDATE ExtWarehouse SET Items=?,Money=pkt[6024] WHERE AccountIndex=pkt[6040] AND Number",
+        "Number==0 -> UPDATE warehouse SET Items=?,Money=?",
+        "无条件 -> UPDATE warehouse SET pw=pkt[6028] WHERE AccountIndex=pkt[6040]",
+        "无回帧（goto LABEL_182）；Items 绑定源 pkt[23] 长 0x1770=6000"
+      ],
+      "our_keys": [
+        "0x05/30（三 SQL 齐：ExtWarehouse/warehouse 二选一 + 无条件 pw；无回帧）"
+      ],
+      "verdict": "等价",
+      "gap": "无（写支未被吞、无漏语句；偏移 23/6024/6028/6032/6040 逐项对齐）",
+      "evidence": "分发器 pc L653-685；主侧 WarehouseHandler.cs:152-215"
+    },
+    {
+      "head": "0x05",
+      "sub": "0x40",
+      "original_branches": [
+        "SELECT Money FROM warehouse WHERE AccountIndex=pkt[32]；无行即跳过 UPDATE",
+        "新Money = (uint)(pkt[24]*Money)/100，<1 归 0",
+        "UPDATE warehouse SET Money=? WHERE AccountIndex",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x05/40（SELECT+UPDATE 两支齐 + ComputePenaltyMoney 逐式复刻回绕/无符号除/<1 归 0）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L619-651；主侧 WarehouseHandler.cs:217-270"
+    },
+    {
+      "head": "0x0C",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140062400",
+        "0x30 -> case 内联 upsert（3 SQL）",
+        "其它 -> return 1"
+      ],
+      "our_keys": [
+        "0x0C/00",
+        "0x0C/30"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：profile L13 记 '-'、rwname 'CQuest(0x0C/*) (head级)'，主侧已拆读写两精确键 ⇒ 旧 head 级通配吞 0x30 写帧的问题已消除",
+      "evidence": "分发器 pc L846-905；ds_dispatcher_profile.tsv:13；DataServerHost.cs:263-264"
+    },
+    {
+      "head": "0x0C",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM QuestKillCount WHERE CharacterIndex=pkt[48]（无 QuestIndex 谓词）",
+        "按列名取 QuestIndex + MonsterClass1..5 + KillCount1..5（11 列）",
+        "回 88B 帧（size 0x58，[6]=0，请求 [10]/[12]/[24]/[32] 段回显）",
+        "SELECT 失败或无行 -> 列值 -1"
+      ],
+      "our_keys": [
+        "0x0C/00（SELECT MonsterClass1,KillCount1,MonsterClass2,KillCount2 WHERE CharacterIndex=? AND QuestIndex=? -> 回 88B）"
+      ],
+      "verdict": "缺支",
+      "gap": "读支内部缺 3 组槽（原版 5 组 MonsterClass/KillCount，主侧只取 2 组）且多加了原版没有的 AND QuestIndex=? 谓词；写支 0x0C/30 写满 11 列 ⇒ 读写不闭环",
+      "evidence": "ds_all_functions.c:65369（SELECT + 实参 param_2+0x30）, 65390-65570（11 列名循环）, 65591（回帧 0x58）；主侧 Handlers/CQuestHandler.cs:45-72 对照 Handlers/CQuestKillCountSaveHandler.cs:99,118"
+    },
+    {
+      "head": "0x0C",
+      "sub": "0x30",
+      "original_branches": [
+        "SELECT Name FROM QuestKillCount WHERE CharacterIndex=pkt[80]",
+        "无行 -> INSERT INTO QuestKillCount (Name,QuestIndex,MonsterClass1..5,KillCount1..5,CharacterIndex)（13 列）",
+        "有行 -> UPDATE QuestKillCount SET QuestIndex+5 组 MonsterClass/KillCount WHERE CharacterIndex",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x0C/30（同三语句 + 13 个实参偏移台架钉住）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L855-903；主侧 CQuestKillCountSaveHandler.cs:48-130"
+    },
+    {
+      "head": "0x1A",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140056580",
+        "0x01 -> case 内联读+40B 帧",
+        "0x02 -> case 内联读+48B 帧",
+        "0x30 -> case 内联加币",
+        "0x31 -> case 内联扣币",
+        "其它 -> return 1（链 v123=[6]-1 / v124=v123-1 / v125=v124-46）"
+      ],
+      "our_keys": [
+        "0x1A/00",
+        "0x1A/01",
+        "0x1A/02",
+        "0x1A/30",
+        "0x1A/31"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：5 条分支里 4 条是分发器内联 SQL，headmap/profile 只见 1 条 recovered；主侧 5 精确键全覆盖",
+      "evidence": "分发器 pc L2095-2293；ds_dispatcher_profile.tsv:80（nsq=1）；DataServerHost.cs:236-240"
+    },
+    {
+      "head": "0x1A",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM LuckyCoin WHERE AccountID=pkt[12]",
+        "无行 -> INSERT INTO LuckyCoin(AccountID,LuckyCoin) VALUES('%s',0)（有写）",
+        "回 40B 帧（size 0x28，[32]=1 仅表示 INSERT 失败）"
+      ],
+      "our_keys": [
+        "0x1A/00（SELECT + 仅 00 自动建行 + 40B 回帧）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:56017-56099（56580：SQL L56052/56080、回帧 L56093 size 0x28）；主侧 Handlers/CLuckyCoinHandler.cs:108-130,263"
+    },
+    {
+      "head": "0x1A",
+      "sub": "0x01",
+      "original_branches": [
+        "SELECT * FROM LuckyCoin WHERE AccountID=pkt[12]（不建行）",
+        "回 40B 帧（n40=40，[33]=pkt[32] 回显）",
+        "无行 -> 帧 [32]=1"
+      ],
+      "our_keys": [
+        "0x1A/01"
+      ],
+      "verdict": "等价",
+      "gap": "无（原版此支确为 [6] 真 sub，且明确不建行 —— 主侧同样只在 00 建行）",
+      "evidence": "分发器 pc L2103-2145；主侧 CLuckyCoinHandler.cs:250-262"
+    },
+    {
+      "head": "0x1A",
+      "sub": "0x02",
+      "original_branches": [
+        "SELECT * FROM LuckyCoin WHERE AccountID=pkt[12]（不建行）",
+        "回 48B 帧（n40=48，[40]=LuckyCoin，缺列 -1，无行 [32]=1）"
+      ],
+      "our_keys": [
+        "0x1A/02"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L2148-2198；主侧 CLuckyCoinHandler.cs:231,250-262"
+    },
+    {
+      "head": "0x1A",
+      "sub": "0x30",
+      "original_branches": [
+        "SELECT LuckyCoin FROM LuckyCoin WHERE AccountID=pkt[12]",
+        "有行 -> UPDATE LuckyCoin SET LuckyCoin=cur+pkt[24]（>0x7FFFFFFF 封顶）",
+        "无行 -> INSERT …VALUES(pkt[12], pkt[24])",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x1A/30"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L2246-2293（L2248 SELECT、L2271 加+封顶、L2275 UPDATE、L2286 INSERT）；主侧 CLuckyCoinHandler.cs:160-190"
+    },
+    {
+      "head": "0x1A",
+      "sub": "0x31",
+      "original_branches": [
+        "SELECT LuckyCoin …",
+        "无行 -> INSERT …VALUES(pkt[12],0) 后返回",
+        "有行 -> UPDATE LuckyCoin = (pkt[24] <= cur ? cur-pkt[24] : 0)",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x1A/31"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L2201-2245（L2207/2215 无行 INSERT 0、L2241-2243 下溢归 0）；主侧 CLuckyCoinHandler.cs:160-190"
+    },
+    {
+      "head": "0x23",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_14005E4E0",
+        "0x30 -> sub_14005EE50",
+        "0x31 -> sub_14005F200",
+        "0x32 -> case 内联 DELETE（二级判据 pkt[34]）",
+        "其它 -> return 1（链 v165=[6]-48 / v166=v165-1）"
+      ],
+      "our_keys": [
+        "0x23/00",
+        "0x23/30",
+        "0x23/31",
+        "0x23/32"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：4 支全覆盖，且 0x32 的第三级判据是 pkt[34]（不是 [6]），主侧已按 pkt[34] 选 DELETE 键",
+      "evidence": "分发器 pc L2466-2519；ds_dispatcher_profile.tsv:86；DataServerHost.cs:252-255"
+    },
+    {
+      "head": "0x23",
+      "sub": "0x00",
+      "original_branches": [
+        "mode=pkt[43]：0 -> SELECT * FROM PentagramJewel WHERE Account=pkt[12] AND Name=pkt[23] AND Type；1 -> WHERE Account AND Type",
+        "mode∉{0,1} -> 不执行 SELECT",
+        "回帧 48B 头 + 18B/行；SELECT 失败仍回 48B 空帧"
+      ],
+      "our_keys": [
+        "0x23/00（两态 SELECT + 48B 头/18B 行 + 缓冲上限收口）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 14005e4e0 体（404 行，两条 SELECT）；主侧 Handlers/CPentagramSystemHandler.cs:162-234"
+    },
+    {
+      "head": "0x23",
+      "sub": "0x30",
+      "original_branches": [
+        "逐条：SELECT Name FROM PentagramJewel WHERE Account AND Name AND Type AND [Index]",
+        "有行 -> UPDATE PentagramJewel SET Attribute,ItemSection,ItemType,ItemLevel,Option*Rank1/2…",
+        "无行 -> INSERT INTO PentagramJewel (Account,Name,Type,[Index],Attribute,…)",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x23/30（SaveMultiAsync：ExistsByName -> UpdateByNameSql / InsertSql）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 14005ee50 体（89 行）；主侧 CPentagramSystemHandler.cs:89-110,263-310"
+    },
+    {
+      "head": "0x23",
+      "sub": "0x31",
+      "original_branches": [
+        "mode=0 -> SELECT Name WHERE Account AND Name AND Type AND [Index] -> UPDATE(by Name)",
+        "mode=1 -> SELECT Name WHERE Account AND Type AND [Index] -> UPDATE(by Account)",
+        "无行 -> INSERT（同一张表）",
+        "mode∉{0,1} -> 不执行 SQL",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x23/31（SaveSingleAsync 按 mode 选 UpdateByName/UpdateByAccount + Insert，mode>1 丢帧）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 14005f200 体（99 行：2 SELECT + 2 UPDATE + 1 INSERT）；主侧 CPentagramSystemHandler.cs:350-403"
+    },
+    {
+      "head": "0x23",
+      "sub": "0x32",
+      "original_branches": [
+        "Type=pkt[34]：0 -> DELETE FROM PentagramJewel WHERE Account AND Name AND Type AND [Index]=pkt[35]",
+        "1 -> DELETE … WHERE Account AND Type AND [Index]",
+        "其它 -> 日志 [GDPentagramJewelDeleteSaveRecv] Error Jewel Type Unk [%d]（sub_140066D20 是日志函数）",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x23/32（BuildDeletePlan 按 b[34] 出 DeleteByName/DeleteByAccount；未知 Type 只打同文案日志不写库）"
+      ],
+      "verdict": "等价",
+      "gap": "无 —— 任务点名的「0x32 DELETE」写支在主侧是独立精确键，未被 head 级通配吞",
+      "evidence": "分发器 pc L2476-2503；主侧 CPentagramSystemHandler.cs:85-87,113-140"
+    },
+    {
+      "head": "0x7C",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_14005F670（读）",
+        "0x01 -> sub_14005FFC0（登记，有写）",
+        "0x02 -> sub_140060990（删槽，有写）",
+        "其它 -> return 1"
+      ],
+      "our_keys": [
+        "0x7C/00",
+        "0x7C/01",
+        "0x7C/02"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：3 支全覆盖；主侧注释已把旧账「01=UPDATE / 02=UPSERT」订正为「01=SELECT+UPDATE+INSERT / 02=SELECT+UPDATE（无 INSERT）」，与分发器映射一致",
+      "evidence": "分发器 pc L3974-3993；ds_dispatcher_profile.tsv:144（nsq=3）；DataServerHost.cs:270-272"
+    },
+    {
+      "head": "0x7C",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=pkt[48]；取列 ShopName/Status/Items",
+        "回帧 size 0xb98=2968B",
+        "无 SQL 写"
+      ],
+      "our_keys": [
+        "0x7C/00（SELECT ShopName,Status,Items … WHERE CharacterIndex=? -> 2968B）"
+      ],
+      "verdict": "等价",
+      "gap": "无（列集与帧长齐；槽偏移核到 CharacterIndex@48）",
+      "evidence": "ds_all_functions.c:62252-62327（SQL L62259、size local_bb7=0xb98）；主侧 Handlers/CPersonalShopHandler.cs:113,419"
+    },
+    {
+      "head": "0x7C",
+      "sub": "0x01",
+      "original_branches": [
+        "SELECT * FROM PersonalShopRenewalList WHERE Account AND Name",
+        "有行 -> UPDATE … SET Items=?（144B 槽）",
+        "无行 -> INSERT …(Account,Name,ShopName,Status,Items) VALUES(?,?,?,?,?)",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x7C/01（SELECT -> UPDATE / INSERT 双写，Slot 越界收口后丢帧）"
+      ],
+      "verdict": "等价",
+      "gap": "无（写支齐；主侧对 Slot 加了 0..19 边界收口，属加固非差异）",
+      "evidence": "ds_all_functions.c 内 14005ffc0 体（979 行，3 SQL）；主侧 CPersonalShopHandler.cs:165-240"
+    },
+    {
+      "head": "0x7C",
+      "sub": "0x02",
+      "original_branches": [
+        "SELECT * … WHERE Account AND Name",
+        "有行且槽在用 -> Items[Slot*144] 整块填 0xFF + UPDATE … SET Items=?（结果码 0）",
+        "槽未使用 -> 结果码 2、不写库",
+        "无行/SELECT 失败 -> 结果码 1",
+        "回 32B 帧（[28]=结果码、[29] 回显 pkt[36]）",
+        "无 INSERT"
+      ],
+      "our_keys": [
+        "0x7C/02（同语义，status 初值/三态与 32B 帧齐）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 140060990 体（905 行，SELECT+UPDATE 两条）；主侧 CPersonalShopHandler.cs:251-330,372-390"
+    },
+    {
+      "head": "0x90",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140011A40（内含子函数 sub_1400113A0）",
+        "0x01 -> sub_140012300",
+        "0x20 -> sub_140069050",
+        "0x21 -> sub_140069300",
+        "其它 -> return 1（链 v349=[6]-1 / v350=v349-31）"
+      ],
+      "our_keys": [
+        "0x90/00",
+        "0x90/01",
+        "0x90/20",
+        "0x90/21"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：4 支全覆盖。0x90/02 不在此集 —— 原版 case 0x90 无 sub=02 分支，主侧它是 DS->GS 注册推送（RegistrationPushFrames），不占 dispatch 键，不算多支",
+      "evidence": "分发器 pc L4501-4528；ds_dispatcher_profile.tsv:179（nsq=4，recovered 只 1 条）；DataServerHost.cs:181-189,839"
+    },
+    {
+      "head": "0x90",
+      "sub": "0x00",
+      "original_branches": [
+        "子函数 113A0：SELECT MissionIndex,StartDate FROM BattlePassDailyMissionInfo WHERE CharacterIndex AND ID AND ((SELECT DATEDIFF(DAY,GETDATE(),StartDate))<>0) + 逐行 UPDATE …SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE()",
+        "SELECT * FROM BattlePassInfo WHERE CharacterIndex=pkt[48] AND ID=pkt[44]",
+        "无行（含 SELECT 失败）-> 结果字节 1 + DELETE FROM BattlePassDailyMissionInfo WHERE CharacterIndex（不带 ID，有写）",
+        "有行 -> SELECT * FROM BattlePassDailyMissionInfo WHERE CharacterIndex AND ID 逐行 20B",
+        "回帧 72B 头 + 20B/行"
+      ],
+      "our_keys": [
+        "0x90/00（5 条 SQL 全覆盖，含子函数 2 条 + 无行 DELETE 不带 ID）"
+      ],
+      "verdict": "等价",
+      "gap": "无 —— headmap 对 0x90 只记 1 条 SQL，实际 5 条（跨一级子函数），主侧全含",
+      "evidence": "ds_dispatch.json mid[0] ea=0x140011a40（sqls 3 + sql_children [0x1400113a0]）；ds_all_functions.c 内 1400113a0/140011a40 体；主侧 Handlers/CBattlePassHandler.cs:131,161,175,216-240"
+    },
+    {
+      "head": "0x90",
+      "sub": "0x01",
+      "original_branches": [
+        "SELECT * FROM BattlePassInfo WHERE CharacterIndex AND ID -> 无行 INSERT（含 GETDATE()）/ 有行 UPDATE",
+        "逐任务 SELECT * FROM BattlePassDailyMissionInfo … AND MissionIndex -> INSERT / UPDATE",
+        "无回帧（共 6 条 SQL）"
+      ],
+      "our_keys": [
+        "0x90/01（两表 UPSERT 全齐）"
+      ],
+      "verdict": "等价",
+      "gap": "无（写支未被吞）",
+      "evidence": "ds_all_functions.c 内 140012300 体（103 行，6 SQL）；主侧 CBattlePassHandler.cs:375,391,434,447,480,491"
+    },
+    {
+      "head": "0x90",
+      "sub": "0x20",
+      "original_branches": [
+        "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?（参数 = pkt[0x30]=48）",
+        "回帧 56B：[32]=结果字节（0 有行/1 无行），五列 HeaderID@36/GainOptionCnt@40/ItemIndex@44/SelectedItemID@48/OptionID@52",
+        "无写"
+      ],
+      "our_keys": [
+        "0x90/20（CWingExchangeHandler：SELECT + 56B 帧 + [32] 极性一致）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 140069050 体（111 行，param_2+0x30）；主侧 Handlers/CWingExchangeHandler.cs:74,83,99-124"
+    },
+    {
+      "head": "0x90",
+      "sub": "0x21",
+      "original_branches": [
+        "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?（参数 = param_2+0x38 = 56）",
+        "无行 -> INSERT INTO WingExchangeItem (Account@12,Name@23,HeaderID@36,GainOptionCnt@40,ItemIndex@44,SelectedItemID@48,OptionID@52,CharacterIndex@56)",
+        "有行 -> UPDATE …SET HeaderID,GainOptionCnt,ItemIndex,SelectedItemID,OptionID WHERE CharacterIndex",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0x90/21（同 SELECT 判行 + INSERT 8 列 / UPDATE 5 列，偏移 12/23/36/40/44/48/52/56 逐项对齐）"
+      ],
+      "verdict": "等价",
+      "gap": "无 —— 任务点名的「0x90 的 20/21 翅膀兑换」两支均为独立精确键，4 条 WingExchangeItem SQL 全落库",
+      "evidence": "ds_all_functions.c:70554,70559,70586,70638（140069300 体）；主侧 CWingExchangeHandler.cs:154-161,179,190,216"
+    },
+    {
+      "head": "0xE9",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140013800（读）",
+        "0x01 -> case 内联 INSERT",
+        "0x02 -> case 内联 DELETE",
+        "其它 -> return 1"
+      ],
+      "our_keys": [
+        "0xE9/00",
+        "0xE9/01",
+        "0xE9/02"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：0x01/0x02 两条写支都在分发器 case 体内联，headmap/profile 只见 1 条 recovered；主侧 3 精确键全覆盖",
+      "evidence": "分发器 pc L5034-5064；ds_dispatcher_profile.tsv:210；DataServerHost.cs:190-195"
+    },
+    {
+      "head": "0xE9",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM BlockChat WHERE CharacterIndex=pkt[32]；按列名只取 BlockIndex / BlockName",
+        "回帧 28B 头（0x1c）+ 12B/行",
+        "无写"
+      ],
+      "our_keys": [
+        "0xE9/00（SELECT BlockIndex,BlockName … WHERE CharacterIndex=? -> 28B+12n）"
+      ],
+      "verdict": "等价",
+      "gap": "无（列集与原版一致）",
+      "evidence": "ds_all_functions.c 内 140013800 体（124 行：SELECT + 列名 BlockIndex/BlockName + 回帧 0x1c）；主侧 Handlers/CBlockChatHandler.cs:93"
+    },
+    {
+      "head": "0xE9",
+      "sub": "0x01",
+      "original_branches": [
+        "INSERT INTO BlockChat (Name=pkt[10], BlockIndex=pkt[21]u8, BlockName=pkt[22], CharacterIndex=pkt[40]) VALUES('%s',%d,'%s',%I64d)",
+        "无回帧（goto LABEL_182）"
+      ],
+      "our_keys": [
+        "0xE9/01"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L5055-5062；主侧 CBlockChatHandler.cs:126"
+    },
+    {
+      "head": "0xE9",
+      "sub": "0x02",
+      "original_branches": [
+        "DELETE FROM BlockChat WHERE CharacterIndex=pkt[24] AND BlockIndex=pkt[21]",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0xE9/02"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "分发器 pc L5046-5051；主侧 CBlockChatHandler.cs:148"
+    },
+    {
+      "head": "0xEC",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> sub_140045170（读）",
+        "0x01 -> sub_140045650（写）",
+        "其它 -> 静默 return 1"
+      ],
+      "our_keys": [
+        "0xEC/00",
+        "0xEC/01"
+      ],
+      "verdict": "等价",
+      "gap": "非缺口（headmap 粒度）：主侧 2 精确键 = 原版 2 分支",
+      "evidence": "分发器 pc L5073-5084；ds_dispatcher_profile.tsv:212（nsq=2）；DataServerHost.cs:213-217"
+    },
+    {
+      "head": "0xEC",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+        "回帧 28B（[16]=有无行、[17..24]=八列）",
+        "无写"
+      ],
+      "our_keys": [
+        "0xEC/00（SELECT * -> 28B，读帧偏移已在 2026-09 订正）"
+      ],
+      "verdict": "等价",
+      "gap": "无（八列在帧内的确切位序沿用主侧实测订正，本轮未独立逐列复推 -> 见 §五.5）",
+      "evidence": "ds_all_functions.c 内 140045170 体（196 行，1 SELECT）；主侧 Handlers/CEventEntryLimitHandler.cs:98"
+    },
+    {
+      "head": "0xEC",
+      "sub": "0x01",
+      "original_branches": [
+        "SELECT Name FROM EventEntryLimit WHERE CharacterIndex",
+        "无行 -> INSERT INTO EventEntryLimit (Name,EntryBloodCastle,EntryChaosCastle,EntryDevilSquare,EntryDoubleGoer,EntryImperialGuardian,EntryIllusionTemple,EntryBattleBoss,EntryMazeOfDimensions,CharacterIndex)",
+        "有行 -> 按 EventType 0..7 只 UPDATE 对应单列 SET EntryXxx=%d WHERE CharacterIndex（8 条）",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0xEC/01（SELECT + 10 列 INSERT + EntryColumns[EventType] 表驱动单列 UPDATE）"
+      ],
+      "verdict": "等价",
+      "gap": "无",
+      "evidence": "ds_all_functions.c 内 140045650 体（75 行：1 SELECT + 1 INSERT + 8 UPDATE）；主侧 CEventEntryLimitHandler.cs:43,173,183,195"
+    },
+    {
+      "head": "0xFE",
+      "sub": "-",
+      "original_branches": [
+        "0x00 -> case 内联 upsert（3 SQL，无回帧）",
+        "0x01 -> sub_140063C50（3 SQL + 多帧下发）",
+        "0x02 -> case 内联 DELETE",
+        "其它 -> return 1"
+      ],
+      "our_keys": [
+        "0xFE/00",
+        "0xFE/01",
+        "0xFE/02",
+        "+ CGenericStubHandler(0xFE) head 级兜底"
+      ],
+      "verdict": "等价",
+      "gap": "无（任务点名的 00/01/02 与 CRestoreOfflineListHandler 对齐：01 = 过期清理 + 按 ServerCode 列表下发 + Status 归零）；head 级兜底只兜原版 return 1 的静默支，不算多支，但会掩盖未来新增的 0xFE 写支 -> 见 §四.7；另 profile L297 rewritten=False 属过期账",
+      "evidence": "分发器 pc L6024-6069 + LABEL_498 L4777-4781（只关游标，证明 0xFE/00 无回帧）；ds_all_functions.c 内 140063c50 体（373 行）；DataServerHost.cs:444-448,177；Handlers/CRestoreOfflineListHandler.cs:99,112,145；Handlers/CLoginChainHandlers.cs:724-800"
+    },
+    {
+      "head": "0xFE",
+      "sub": "0x00",
+      "original_branches": [
+        "SELECT * FROM RestoreOffline WHERE Account=pkt[16]",
+        "无行 -> INSERT (Type=pkt[10],ServerCode=pkt[12],Account,Name=pkt[27],Status=1,PShopText='None',Data=getdate())",
+        "有行 -> UPDATE SET Type,ServerCode,Status=1,Name,PShopText='None',Data=getdate() WHERE Account",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0xFE/00（CLoginNotifyHandler.RestoreOfflineUpsertAsync）"
+      ],
+      "verdict": "等价",
+      "gap": "无（写支已拆出，未被 head 级 stub 吞）",
+      "evidence": "分发器 pc L6027-6058；主侧 CLoginChainHandlers.cs:770-776"
+    },
+    {
+      "head": "0xFE",
+      "sub": "0x01",
+      "original_branches": [
+        "DELETE FROM RestoreOffline where GETDATE() > DATEADD(ss,%d,Data)",
+        "SELECT * FROM RestoreOffline WHERE ServerCode=%d（SELECT 失败即 return，不回帧不 UPDATE）",
+        "分批回帧下发",
+        "UPDATE RestoreOffline SET Status=%d WHERE ServerCode=%d（恒 0）"
+      ],
+      "our_keys": [
+        "0xFE/01（CRestoreOfflineListHandler：三 SQL + 分批 + SELECT 失败即 return）"
+      ],
+      "verdict": "等价",
+      "gap": "无（此前被 head 级 CGenericStubHandler 吞，2026-10-23 已拆精确键）",
+      "evidence": "ds_all_functions.c 内 140063c50 体；主侧 CRestoreOfflineListHandler.cs:15-23,99,112,135,145；DataServerHost.cs:446-448"
+    },
+    {
+      "head": "0xFE",
+      "sub": "0x02",
+      "original_branches": [
+        "DELETE RestoreOffline WHERE Account=pkt[10]（原版缺 FROM 关键字）",
+        "无回帧"
+      ],
+      "our_keys": [
+        "0xFE/02（CLoginNotifyHandler.RestoreOfflineDeleteAsync，Account 取 req[10..20] 11B）"
+      ],
+      "verdict": "等价",
+      "gap": "无（语句是否原样复刻缺 FROM 未读到 CommandText 字面量 -> §五.6，属语法细节不影响分支）",
+      "evidence": "分发器 pc L6065-6069；主侧 CLoginChainHandlers.cs:770-776,797-800"
+    }
+  ],
+  "summary": {
+    "c_tier_heads": 8,
+    "c_tier_resolved_as_granularity_only": 8,
+    "real_gaps_found": 2,
+    "real_gaps": [
+      "0x05/00 支内：ExtWarehouse 读路缺失 + 无行建行 32B([6]=0x01) ack 缺失 + INSERT INTO ExtWarehouse 缺失",
+      "0x0C/00 支内：读支只取 2/5 组槽且多加 AND QuestIndex=? 谓词（原版 SELECT * WHERE CharacterIndex，填 QuestIndex+5 组）"
+    ],
+    "verdict_counts": {
+      "等价": 36,
+      "缺支": 2
+    },
+    "byte6_is_real_sub_for_all_reviewed_heads": true,
+    "notes": [
+      "码值不同不算差异；旧季 bug 不作判据；DDL≠实现（本轮全部判定基于分发器 case 体与函数体 SQL）",
+      "headmap 每函数只登第一条 SQL + 分发器 170 条内联 SQL 不可见，是 C 档与 nsq 列误读的共同根因（0x90 实 5 SQL、0x05 实 9+5、0x1A/0xE9/0xEC/0xFE 均有内联 SQL）"
+    ]
+  },
+  "outputs": {
+    "md": "_功能面对照/data/ds-gap/DS-G2-粒度与通配.md",
+    "json": "_功能面对照/data/ds-gap/DS-G2-结果.json"
+  }
+}

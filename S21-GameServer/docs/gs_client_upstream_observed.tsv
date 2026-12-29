@@ -1,0 +1,16 @@
+code	code_dec	internal_code	our_name	our_stage	domain	observed_frames	capture_files	orig_has_case	verdict	sample_marker	sample_hex
+0x01	1	0xF3	-	L5 实装	未归类	126	11	yes	客户端可达·我方已实装（可升 live-original）	C1	c1 08 01 19 05 26 e3 40
+0x10	16	0x0E	CGLiveClientRecv	L5 实装	反外挂	69	10	yes	客户端可达·我方已实装（可升 live-original）	C3	10 ee 09 bd de 3a f0 c3 02
+0xA2	162	0xD7	AntiHack::MapMoveDistance	L5 实装	反外挂	44	2	yes	客户端可达·我方已实装（可升 live-original）	C1	c1 08 a2 0e be e9 2b ff
+0x3C	60	0xEC	Kin:GuildMaster	L1 有名	公会	22	7	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 04 3c b0
+0xE7	231	0xE7	Kin:MiniMapPos	L1 有名	移动/地图	22	7	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 04 e7 1b
+0x42	66	0x18	CGActionRecv	L2 有handler	技能·技能树	15	4	yes	★ 客户端可达·我方未实装（进优先队列）	C3	42 bf dd fe c5 a3
+0x4D	77	0xF1	-	L5 实装	-	12	9	yes	客户端可达·我方已实装（可升 live-original）	C3	4d b0 65 b8 e7 89 8c 14 29
+0xC2	194	0x4C	CGMiningStartRecv	L1 有名	采矿	8	7	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 0e c2 2c 34 e8 d2 8e bb
+0xED	237	0xED	Kin:GuildMatching	L3 帧取证	公会	8	7	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 08 ed 13 0a 29 ec 4f
+0x02	2	0x03	CGMainCheckRecv	L5 实装	反外挂	7	6	yes	客户端可达·我方已实装（可升 live-original）	C3	02 fc ee 84 0e 4b
+0x66	102	0x3E	-	L3 帧取证	未归类	7	6	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 05 66 a6 be
+0x73	115	0x8B	AntiHack::EffectBondAttack	L1 有名	反外挂	7	6	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 05 73 2d 35
+0x00	0	0x22	CGItemGetRecv	L5 实装	物品/背包	4	2	yes	客户端可达·我方已实装（可升 live-original）	C3	00 fe e6
+0xF1	241	0xC2	CGFriendAddWaitingRecv	L5 实装	好友	4	3	yes	客户端可达·我方已实装（可升 live-original）	C1	c1 18 f1 01 cd fe 9a cd cf
+0x43	67	0xDF	-	L2 有handler	未归类	2	2	yes	★ 客户端可达·我方未实装（进优先队列）	C1	c1 07 43 be a5 fe 3c

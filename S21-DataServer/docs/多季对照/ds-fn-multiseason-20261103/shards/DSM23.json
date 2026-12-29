@@ -1,0 +1,170 @@
+{
+  "batch": "DSM23",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CCharacterListHandler.cs::CCharacterListHandler::BuildListFrame@247": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList"
+        ],
+        "verdict": "一致",
+        "diff": "旧季同样回\"角色列表 + 每角色定宽记录 + 账号级附加列\"；本侧记录宽 96B、帧长 48+96N，与旧季结构体宽度不同属跨代表达差。回显段（[10..11]/[12..19]/[19..22]/[24..31]）与 moveCnt/extClass/extWarehouse/createCount/count 五个附加列职责齐平",
+        "evidence": "DataServer/DSprotocol.cpp:1326"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5（同族函数）",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:1363"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "S13 一功能一类，未检索到 JGPGetCharList 同名分派；角色列表职责应有承载，但本轮未定位到具体文件与行，不据\"没搜到\"判差异",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 有建删角队列，未见账号角色列表整帧回发",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json head 0x01",
+        "diff": "核心物品下标按记录原样透出（主侧注释记明：曾因硬写 0 导致 GS 侧整条核心属性丢失，纠回原样拷贝）"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "角色列表整帧（定宽记录数组 + 五个账号级附加列）。四季/原版同职责，帧宽差异属代际。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEnhanceSkillTreeHandler.cs::QueryManagerCodec::DecodeColumnValue@220": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 `DSprotocol.cpp` 内 MasterSkillTree 字样 0 命中（该季 DS 协议面无技能树支）",
+        "evidence": "DataServer/DSprotocol.cpp"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5，S12 `DSprotocol.cpp` 亦 0 命中",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/MasterSkillTree.cpp::CMasterSkillTree::GDMasterSkillTreeRecv"
+        ],
+        "verdict": "一致",
+        "diff": "S13 有独立 `MasterSkillTree.cpp` / `MasterSkillTree_4th.cpp`，取列后按列值还原技能树缓冲；与主侧\"byte[] 原样、字符串走 hex、NULL 不写\"同一职责。半字节换算的 signed-char 比较写法是照抄原版 C 语义",
+        "evidence": "DataServer/DataServer/MasterSkillTree.cpp:25"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无技能树职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json head 0x0D（EnhanceSkillTree/MasterSkillTree）",
+        "diff": "越界处主侧 break 收紧，原版会写进结构体 padding ⇒ 属更严，不判有差"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "技能树列值解码（二进制/hex/NULL 三态）。S13 同职责，IGCN 两季 DS 无此支，越界收紧属已接受更严。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventChipsHandler.cs::CEventChipsHandler::IncrementFlag@86": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::EGAnsRegEventChipInfo"
+        ],
+        "verdict": "一致",
+        "diff": "旧季原文即 `if(pMsg.nEVENT_CHIPS != -1) pMsg.bSUCCESS = TRUE;`（先 UPDATE 自增、再 SELECT 回读）；主侧 `chips == -1 ? 0 : 1` 与之逐条件等价，-1 同样表示取列失败",
+        "evidence": "DataServer/DSprotocol.cpp:3977"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::EGAnsRegEventChipInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同族函数同判据",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:4004"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 未检索到事件芯片登记支",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无活动芯片职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xEE 族（事件芯片）",
+        "diff": "列缺失(-1) ⇒ 成功位 0、否则 1，与主侧同"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "芯片自增后的成功位：以\"列取到且非 -1\"为真。S9.5 原文逐条件命中。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFinalGapHandlers.cs::CSiegeGuildUnionInfoHandler::BuildUnionRow@218": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsGulidUnionInfo"
+        ],
+        "verdict": "一致",
+        "diff": "旧季行体同为\"公会名 8B（memcpy 8、末位补 0）+ iCsGuildID 用调用方传入值而非库列\"：`memcpy(szGuildName,aRecvBody[i].szGuildName,8)` 与 `lpMsgBody[iCount].iCsGuildID = aRecvBody[i].iCsGuildID` ⇒ 主侧 `Array.Copy(nb,row,Min(len,8))` + 写传入 csGuildId 完全同构；名字字段宽度 9B vs 8B 属跨代表达差",
+        "evidence": "DataServer/DSprotocol.cpp:3006"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsGulidUnionInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同族函数",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "S13 联盟/敌对信息经 GuildManager 侧组织，本轮未定位到\"CS 工会联盟整帧行\"的对应行号；不据未搜到判差异",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/CastleSiege.cpp::CastleSiege"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S16 攻城登记表驱动，未见本形态的联盟信息行回发",
+        "evidence": "Server_Link/CastleSiege.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:18535-18536（FUN_14001A1C0）",
+        "diff": "原版只写两段：[0..7]=GUILD_NAME 前 8 字节、[8..11]=调用方传入 a4 ⇒ 主侧 12B 行完全一致；旧实现写 9B 名且后 3B 恒零已纠"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "联盟信息 12B 行（名 8B GBK + 传入的 CS 工会 ID）。S9.5 原文与原版伪码双向同构。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 4,
+    "一致": 4,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

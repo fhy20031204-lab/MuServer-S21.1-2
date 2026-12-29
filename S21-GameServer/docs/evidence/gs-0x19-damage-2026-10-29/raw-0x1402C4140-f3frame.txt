@@ -1,0 +1,84 @@
+============================================================================
+### 0x1402c4140   (shard: shard_012.json)   长度 1961
+============================================================================
+__int64 __fastcall sub_1402C4140(__int64 a1, int *a2, int *a3, __int64 a4, int a5, int a6)
+{
+  __int16 n16_1; // r9
+  __int16 n16; // cx
+  unsigned int n0xA; // eax
+  int n1045; // edx
+  __int64 v13; // rdi
+  __int64 v14; // rdx
+  unsigned __int8 n36; // r8
+  __int64 v16; // rcx
+  int v17; // eax
+  __int64 result; // rax
+  __int16 n9409; // [rsp+30h] [rbp-68h] BYREF
+  char v20; // [rsp+32h] [rbp-66h]
+  char v21; // [rsp+33h] [rbp-65h]
+  char v22; // [rsp+34h] [rbp-64h]
+  int v23; // [rsp+38h] [rbp-60h]
+  char v24; // [rsp+3Ch] [rbp-5Ch]
+  char n16_2; // [rsp+3Dh] [rbp-5Bh]
+  __int16 v26; // [rsp+3Eh] [rbp-5Ah]
+  char v27; // [rsp+40h] [rbp-58h]
+  int v28; // [rsp+44h] [rbp-54h]
+  int v29; // [rsp+48h] [rbp-50h]
+  __int64 v30; // [rsp+4Ch] [rbp-4Ch]
+
+  n16_1 = 0;
+  if ( a6 > 0 && a4 )
+  {
+    n16 = 16;
+    if ( ((*(_WORD *)(a4 + 10) - 261) & 0xFFFD) == 0 )
+    {
+      n16_1 = 16;
+      if ( (a6 & 1) == 0 )
+        n16_1 = 32;
+    }
+    n0xA = *(unsigned __int16 *)(a4 + 10);
+    LOWORD(n0xA) = n0xA - 260;
+    if ( (unsigned __int16)n0xA <= 0xAu )
+    {
+      n1045 = 1045;
+      if ( _bittest(&n1045, n0xA) )
+      {
+        if ( (a6 & 3) == 0 )
+          n16 = 32;
+        n16_1 |= n16;
+      }
+    }
+  }
+  v13 = *a3;
+  v14 = *a2;
+  n36 = 36;
+  v21 = BYTE1(*a3);
+  v16 = (__int64)*(&qword_14A0FAE30 + v13 + 1);
+  v24 = HIBYTE(n16_1);
+  n9409 = 9409;
+  v17 = (int)*(float *)(v16 + 252);
+  v20 = -13;
+  v22 = v13;
+  v23 = 0;
+  n16_2 = n16_1;
+  v26 = 0;
+  v27 = 0;
+  v30 = 0;
+  v28 = v17;
+  v29 = *(_DWORD *)(v16 + 368);
+  if ( *((_WORD *)*(&qword_14A0FAE30 + v14 + 1) + 64) == 1 )
+  {
+    sub_14048E280(v16, v14, &n9409, 36);
+    n36 = HIBYTE(n9409);
+  }
+  result = (__int64)*(&qword_14A0FAE30 + v13 + 1);
+  if ( *(_WORD *)(result + 128) == 1 )
+    result = sub_14048E280(v16, (unsigned int)v13, &n9409, n36);
+  if ( a5 )
+  {
+    if ( a4 )
+      return sub_140484800(v16, (_DWORD)a2, *(unsigned __int16 *)(a4 + 12), *a3, 0);
+  }
+  return result;
+}
+

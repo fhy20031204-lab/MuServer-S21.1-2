@@ -1,0 +1,72 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55998",
+    "upstream": "127.0.0.1:55901",
+    "file": "E:\\MU单机\\S20S21服务端逆向\\S21-GameServer\\docs\\live_capture_2026-10-17_111947_s3.json",
+    "started": "2026-10-17T11:23:34",
+    "stopped": "2026-10-17T11:23:39",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-10-17T11:23:34.870",
+      "size": 0,
+      "hex": "",
+      "note": "#3 client=127.0.0.1:18980"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T11:23:34.872",
+      "size": 17,
+      "hex": "5a 0a 39 1b 1a 1b c2 1b 1b 1b 1b 42 2a 2b 2f 2b 2e",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 17,
+      "note": "unframed-run"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T11:23:34.891",
+      "size": 8,
+      "hex": "5a 13 1a 02 1e 3d 78 db",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 8,
+      "note": "unframed-run"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T11:23:38.292",
+      "size": 19,
+      "hex": "58 08 53 6d 81 b8 b6 a0 3f 22 60 60 75 72 6e b1 43 c5 1e",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 27,
+      "note": "unframed-run"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T11:23:39.881",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T11:23:39.881",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-10-17T11:23:39.881",
+      "size": 0,
+      "hex": "",
+      "note": "#3 closed"
+    }
+  ]
+}

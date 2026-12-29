@@ -1,0 +1,745 @@
+{
+  "batch": "DSM08",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::DropAsync@143": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DataServer 无五芒星支（Pentagram 只在 GameServer 与工具 XML）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 DataServer 亦无 PentagramJewel 协议支",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"
+        ],
+        "verdict": "一致",
+        "diff": "旧季按 sub 登记分派，未登记的 sub 天然不落处理，与本版 default 丢帧同语义",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "分发器 case 0x23 的 default = return 1：无 SQL、无回帧，本实现逐字照做只多一条日志"
+      },
+      "overall": "一致",
+      "note": "未支持的 0x23 sub 只记日志、不发 SQL、不回帧，与原版分发器 default 丢帧同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ReadAsync@151": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无五芒星取 jewel 支",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季把请求 type 原样带进 SQL（type>=2 会回空帧），本实现按原版把 Type 定 0/1 且非 0/1 丢帧；旧季无长度门",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:16"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "mode 非 0/1 或包短于 44B 时本实现丢帧；原版不执行 SELECT 却仍回 48B 空帧（count 取自未执行语句，属 UB），按'不复制 UB'口径不升格"
+      },
+      "overall": "一致",
+      "note": "0x23/00 读支：按 Account(+Name)+Type 取 jewel 全列，DB 异常或零行仍回 48B 空帧，读写表与回帧职责同原版。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildReadFrame@210": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季头是定长结构（index/account/name/type/count），本实现按原版整段回显 [10..43]；[23] 与 [45..47] 原版未写⇒本实现定 0，属已接受口径",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:66"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "行数上限 (0x200000-0x30)/0x12 是越界收紧，原版 2MB 缓冲无按行数钳制"
+      },
+      "overall": "一致",
+      "note": "组装 48B 头 + 18B×行的读回帧：回显请求区、[43] 回 mode、[44] 写行数，帧语义与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::WriteRow@240": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季行结构无 MasteryOptionIndex（该列系后期新增），字段序与 18B 行一致",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62043",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "把一行 jewel 按 Type/Index/Attribute/ItemSection/ItemType(u16)/ItemLevel/10 个 Option/Mastery 写成 18B，与原版行序同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::SaveMultiAsync@263": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoSaveRecv@74"
+        ],
+        "verdict": "一致",
+        "diff": "旧季按行 Type 再分两条键（Type≠0 时 WHERE 不带 Name），原版 0x30 恒带 Name；旧季 Type≠0 的 UPDATE 占位符比实参少一个（自身 bug）",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:74"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62043",
+        "diff": "包长短于 36+18*count 时本实现拒绝，原版会越界读；参数化替代 printf"
+      },
+      "overall": "一致",
+      "note": "0x23/30 逐行 existence 探测后 INSERT/UPDATE PentagramJewel（19/15 列），全程无回帧，与原版同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ParseMultiSaveRows@328": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoSaveRecv@74"
+        ],
+        "verdict": "一致",
+        "diff": "旧季用结构体指针算行址（无边界校验），本实现先验包长再 Slice",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:78"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62043",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "纯解析：行数取 b[34]，行区 @36、步长 18，行内 17 个字段序与回帧/落库列一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::SaveSingleAsync@350": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInsertSaveRecv@113"
+        ],
+        "verdict": "一致",
+        "diff": "旧季同构（Type==0 带 Name、否则只 Account）；旧季 INSERT 无 MasteryOptionIndex 列",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:113"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62127",
+        "diff": "mode>1 丢帧 = 原版 `if(b[0x22]!=1) return` 不执行 SQL；16 字节绑定布局按伪码订正"
+      },
+      "overall": "一致",
+      "note": "0x23/31 单条 UPSERT：按 mode 选 Name 键或 Account 键，命中 UPDATE 否则 INSERT，无回帧，读写列与原版逐一对齐。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::DeleteAsync@412": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelDeleteSaveRecv@147"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 else 分支对任意 Type≠0 都执行删除，本实现与原版一样只承认 0/1，其余仅打错误日志不删",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:147"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400296E0",
+        "diff": "两条 DELETE 文本与未知 Type 的错误日志串均在二进制取证（ds_decomp.json:7869/7870、ds21_strings.json:2204）"
+      },
+      "overall": "一致",
+      "note": "0x23/32 按计划的 Name/Account 键删 PentagramJewel 一行，Type 非 0/1 只记原版同款错误日志，无回帧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.DeletePlan::DeletePlan@442": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体结构，旧季无对应物",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体结构",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelDeleteSaveRecv@147"
+        ],
+        "verdict": "一致",
+        "diff": "旧季把同样 6 项信息放在 lpMsg 字段里就地使用，主侧抽成不可变载体便于台架断言",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:149"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体结构",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400296E0",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "纯载体 record：保存是否执行、SQL 文本与四元键，无副作用，按载体默认判一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildDeletePlan@449": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelDeleteSaveRecv@147"
+        ],
+        "verdict": "一致",
+        "diff": "分支方向同（0 带 Name / 非 0 不带），本实现把 >=2 收为不执行以贴原版",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:149"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400296E0",
+        "diff": "短于 36B 时不执行 = 越界收紧"
+      },
+      "overall": "一致",
+      "note": "纯函数选路：b[34]=0 走 Name 键、=1 走 Account 键、其它不执行 SQL，键集与两条原版 DELETE 逐字一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ExistsAsync@471": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoSaveRecv@74",
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInsertSaveRecv@113"
+        ],
+        "verdict": "一致",
+        "diff": "旧季用 `ExecQuery==0 || Fetch==SQL_NO_DATA` 判存在，本实现用 reader.Read()，同语义",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62043",
+        "diff": "SELECT Name FROM PentagramJewel 的列与四元 WHERE 与原版逐字同（列名 Account 亦同）"
+      },
+      "overall": "一致",
+      "note": "UPSERT 前的存在性探测：有 Name 走四元键、无 Name 走三元键，决定 INSERT 还是 UPDATE，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ReadCString@522": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1613"
+        ],
+        "verdict": "一致",
+        "diff": "旧季靠 char[11] + 末位强制 0 的定宽槽取值，本实现显式限长并截 NUL，净语义同；编码取 GBK 与旧季裸 ANSI 同",
+        "evidence": "DataServer/DSprotocol.cpp:1622"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1642"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5 载体写法",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:1651"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季直接取结构体 char 字段（天然 NUL 收口），本实现限 maxLength 防把后续业务字段并进键",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:32"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 走结构体字段",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "原版按 C 串无上限读取，本实现 11/23 槽上限属安全网"
+      },
+      "overall": "一致",
+      "note": "按包偏移取定宽 C 串（Account 11B / Name 11B），越界即空串，键取值范围与原版槽宽一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::AddParam@531": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季一律 printf 拼串进 ExecQuery，无参数绑定设施",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 仍用 ExecQuery 拼串",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 用 PrepareStatement 绑定，属另一血缘设施",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62053",
+        "diff": "原版五芒星支用 printf 拼串；主侧参数化是已接受差异（DISPATCH-NOTES 3/4），不改读写列与门控"
+      },
+      "overall": "一致",
+      "note": "OdbcCommand 参数追加助手，只决定绑定方式，不改变 SQL 语义与列集，判一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::AddValues@535": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInsertSaveRecv@113"
+        ],
+        "verdict": "一致",
+        "diff": "旧季只绑 14 个值（无 MasteryOptionIndex），其余 14 项次序与本函数逐一对应",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:126"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62076",
+        "diff": "UPDATE 的 15 个 SET 占位符顺序与本函数绑定顺序一致，无错位"
+      },
+      "overall": "一致",
+      "note": "按列序绑 15 个 jewel 值（Attribute..Mastery），与 INSERT/UPDATE 文本占位符一一对应，无参数错位。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::PentagramRow@575": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体构造，旧季无对应物",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体构造",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季用同名 16 字段结构体 SDHP_PENTAGRAM_JEWEL_INFO 承载，本结构多 MasteryOptionIndex 一项",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "载体构造",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:62043",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "17 字段行载体的赋值构造，读回帧与 0x30 请求行共用同一布局，无逻辑，判一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::From@604": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16"
+        ],
+        "verdict": "一致",
+        "diff": "旧季同样按列名逐列取整数，但无 MasteryOptionIndex；缺列时旧季沿用缓冲残值，本实现定 0xFF（已接受口径）",
+        "evidence": "DataServer/DataServer/PentagramSystem.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "列名 _stricmp 定位 + atoi 截断语义相同；NULL 取 0、缺列 0xFF 是确定性化"
+      },
+      "overall": "一致",
+      "note": "从结果集按列名取 17 个 jewel 值组帧行，列缺失/NULL 走固定哨兵，取的列集与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnByte@623": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "S13 所有列一律按 SQL_C_CHAR 绑回文本缓冲（QueryManager.cpp:136），调用点再 atoi/赋值给定宽字段 ⇒ 与本函数 &0xFF / 低16位截断同结果",
+        "evidence": "DataServer/DataServer/QueryManager.cpp:136"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "原版 atoi 后写 u8；缺列残值在本实现被固定为 0xFF，属已接受口径"
+      },
+      "overall": "一致",
+      "note": "按列名取单字节：缺列回哨兵、NULL 回 0、数值向零截到低 8 位，与四季 atoi→BYTE 语义一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnUInt16@631": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "S13 所有列一律按 SQL_C_CHAR 绑回文本缓冲（QueryManager.cpp:136），调用点再 atoi/赋值给定宽字段 ⇒ 与本函数 &0xFF / 低16位截断同结果",
+        "evidence": "DataServer/DataServer/QueryManager.cpp:136"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "缺列回 0xFFFF 而非残值，属已接受口径"
+      },
+      "overall": "一致",
+      "note": "ItemType 的双字节取列：同样缺列哨兵 / NULL 归零 / 低 16 位截断，与原版取列宽度一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnOrdinal@639": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季用 _stricmp 扫列名定位，本实现同样不区分大小写；多一条 `[Index]` 方括号名列兼容",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "同族实现",
+        "evidence": "DataServer/DataServer/Query.cpp:186"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "同族按名取列",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 走结果集列对象",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "不区分大小写按列名找序号，找不到再试带方括号的报法，服务按名取列，与旧季/原版同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ToInt64@658": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 atoi 对脏串得 0，本实现 TryParse 失败也回 0，且额外吃二进制列",
+        "evidence": "DataServer/Query.cpp:231"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "同族 atoi",
+        "evidence": "DataServer/DataServer/Query.cpp:231"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQueryManager::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "同族 atoi",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 取列即得数值类型",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:61667",
+        "diff": "与 DISPATCH-NOTES 6 的 atoi/atoi64 向零截断口径一致，不丢帧"
+      },
+      "overall": "一致",
+      "note": "容错取整：null/DBNull→0、字节串按 ASCII 再解析、其它 Convert 失败捕获回 0，等价于四季 atoi 语义。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 20,
+    "一致": 20,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

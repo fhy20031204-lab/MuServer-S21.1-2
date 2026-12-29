@@ -1,0 +1,65 @@
+[
+ {
+  "duty": "采矿 UPT（AccountCharacter 的 UPT 列）",
+  "pattern": "\\bUPT\\b|Mining|WZ_GETUPT",
+  "ours": 0,
+  "binary": 0,
+  "verdict": "两侧皆无 ⇒ 原版已废 / IGCN 独有，非 DS 缺口"
+ },
+ {
+  "duty": "回购 ReBuy（T_ShopReBuy*，4 支）",
+  "pattern": "ReBuy|T_ShopReBuy",
+  "ours": 0,
+  "binary": 0,
+  "verdict": "两侧皆无 ⇒ 原版已废 / IGCN 独有，非 DS 缺口"
+ },
+ {
+  "duty": "跨服角色转移",
+  "pattern": "CharacterTransfer|CrossServerTransfer|TransferCharacter",
+  "ours": 0,
+  "binary": 0,
+  "verdict": "两侧皆无 ⇒ 原版已废 / IGCN 独有，非 DS 缺口"
+ },
+ {
+  "duty": "MuBot 数据保存（T_MuBot*）",
+  "pattern": "MuBot",
+  "ours": 0,
+  "binary": 0,
+  "verdict": "两侧皆无 ⇒ 原版已废 / IGCN 独有，非 DS 缺口"
+ },
+ {
+  "duty": "格雷莫里箱 GremoryCase",
+  "pattern": "GremoryCase",
+  "ours": 61,
+  "binary": 6,
+  "verdict": "两侧皆有 ⇒ 承载在位"
+ },
+ {
+  "duty": "事件芯片 T_MU2003_EVENT",
+  "pattern": "MU2003_EVENT",
+  "ours": 9,
+  "binary": 5,
+  "verdict": "两侧皆有 ⇒ 承载在位"
+ },
+ {
+  "duty": "幸运币 T_LuckyCoin",
+  "pattern": "LuckyCoin",
+  "ours": 52,
+  "binary": 11,
+  "verdict": "两侧皆有 ⇒ 承载在位"
+ },
+ {
+  "duty": "恶魔广场 T_DevilSquare",
+  "pattern": "DevilSquare",
+  "ours": 27,
+  "binary": 21,
+  "verdict": "两侧皆有 ⇒ 承载在位"
+ },
+ {
+  "duty": "血色城堡 T_BloodCastle",
+  "pattern": "BloodCastle",
+  "ours": 10,
+  "binary": 6,
+  "verdict": "两侧皆有 ⇒ 承载在位"
+ }
+]

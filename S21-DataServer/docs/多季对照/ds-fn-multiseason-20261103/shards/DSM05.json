@@ -1,0 +1,257 @@
+{
+"batch": "DSM05",
+"verdicts": {
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::CCashShopSingleCurrencyQueryHandler@29": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 handler 对象与注入", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "旧季是全局单例 gCashShop", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 单例分派", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "ds_decomp.json#sub_1400296E0:1930", "diff": "原版是 switch 内联支，无构造"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "纯宿主装配：注入日志/连接工厂/选项。无业务动作，四季与原版均无对应物。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::Head@32": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "声明式属性 vs 大 switch，职责同", "evidence": "DataServer/DSprotocol.cpp:3548"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:3602"},
+ "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "路由职责等价", "evidence": "DataServer/DataServer/CashShop.cpp:32"},
+ "s16": {"keys": ["Server_Link/CashShop.cpp::CashShop::CoinRequest"], "verdict": "一致", "diff": "按业务动作对应", "evidence": "Common/MuDatabase.cpp:187"},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1930-1984", "diff": "码值仅作定位"},
+ "overall": "一致", "severity": "",
+ "note": "申报本叶所属协议头；路由角色四季与原版皆有，内码不作对应依据。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::SubHead@33": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "", "evidence": "DataServer/DSprotocol.cpp:3548"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/DSprotocol.cpp:3602"},
+ "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/CashShop.cpp:24"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无子码表驱动", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1984", "diff": "原版该支内联在 case 内"},
+ "overall": "一致", "severity": "",
+ "note": "申报子码以挂到内层分派；与原版/旧季的分派角色等价。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::Name@34": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 printf 打码号", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 Log 打函数名", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无对应物", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "原版无命名串"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "结构化日志标签，只服务本仓可观测面，不触碰任何表或帧。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::HandleAsync@36": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "旧季按 CoinType 选列回小帧，本侧整帧回显+扫列", "evidence": "DataServer/DSprotocol.cpp:3552"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:3606"},
+ "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "旧季无行时 INSERT 建行，原版与本侧都无该腿", "evidence": "DataServer/DataServer/CashShop.cpp:32"},
+ "s16": {"keys": ["Server_Link/CashShop.cpp::CashShop::CoinRequest"], "verdict": "一致", "diff": "S16 走 account_data 的 MySQL 方言", "evidence": "Common/MuDatabase.cpp:187"},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1956-1983", "diff": "逐点核对：SELECT * 后 stricmp 扫 WCoinP、LABEL_263 回 -1、无行回 0、280 字节回源 GS"},
+ "overall": "一致", "severity": "",
+ "note": "按 AccountID 查 CashShopData 取 WCoinP 写回 276 处并整帧回显；列缺失 -1、无行/出错 0 与原版逐支同构。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::BuildEcho@81": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季回固定小结构", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1935-1952", "diff": "原版 OWORD 链式拷贝含 req[260..275]，本侧整段拷贝净等价；[23] 两侧都留 0"},
+ "overall": "一致", "severity": "",
+ "note": "把请求 [10..22] 与 [24..275] 原样搬进 280B 响应；上界 276 与原版读界 [275] 对齐，无越界。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::ReadWCoinP@100": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "旧季 GetAsInteger 无缺列哨兵", "evidence": "DataServer/DSprotocol.cpp:3562"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:3616"},
+ "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/CashShop.cpp:47"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 结果集按序取列不做列名扫描", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1960-1974", "diff": "atoi 对 '12abc' 取 12，本侧 Convert 抛落 0，仅畸形数据分叉"},
+ "overall": "一致", "severity": "",
+ "note": "逐列 stricmp 找 WCoinP，扫不到含零列回 -1，NULL 回 0 —— 与原版 LABEL_263 三支一一对应。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::AddParameter@115": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "旧季 printf 拼串（自身注入面）", "evidence": "DataServer/DSprotocol.cpp:3552"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:3606"},
+ "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "旧季 ExecQuery 变参", "evidence": "DataServer/DataServer/CashShop.cpp:32"},
+ "s16": {"keys": ["Server_Link/CashShop.cpp::CashShop::CoinRequest"], "verdict": "一致", "diff": "机制相同", "evidence": "Common/MuDatabase.cpp:187"},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1956", "diff": "原版把账号作实参交给查询封装"},
+ "overall": "一致", "severity": "",
+ "note": "把账号绑定为语句参数；职责=安全传参，与 S16 占位符同向，严于旧季拼串。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::CMuRummyCardUpdateHandler@133": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对象装配", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "旧季全局单例 gMuRummy", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无 MuRummy", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "原版无构造，sub 白名单只是注册约束"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "注入依赖并限定本实例只服务两支子码；属宿主装配，无存储面动作。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::Head@139": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "路由角色等价", "evidence": "DataServer/DSprotocol.cpp:5687"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:5742"},
+ "s13": {"keys": ["DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/MuRummy.cpp:123"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无 MuRummy 职责", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1680-1712", "diff": "内码仅定位"},
+ "overall": "一致", "severity": "",
+ "note": "申报纸牌更新叶所属协议头；三季与原版都有该分派位置。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::SubHead@140": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "", "evidence": "DataServer/DSprotocol.cpp:5687"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/DSprotocol.cpp:5742"},
+ "s13": {"keys": ["DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/MuRummy.cpp:123"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该功能", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1680,1697", "diff": "两支共用一条语句，靠子码决定 33/34 取向"},
+ "overall": "一致", "severity": "",
+ "note": "用子码携带两支共用的字段取向选择，与原版同一结构。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::Name@141": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季打码号", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "原版无命名串"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "日志标签，仅本仓 .NET 设施需要；无任何读写与回帧语义。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::HandleAsync@143": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "旧季走 IGC_SetUpdateMuRummy 并带 btSeq 越界哨兵（旧季更严）", "evidence": "DataServer/DSprotocol.cpp:5687"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/DSprotocol.cpp:5742"},
+ "s13": {"keys": ["DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "旧季无任何哨兵", "evidence": "DataServer/DataServer/MuRummy.cpp:123"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无纸牌玩法", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1680-1706,3851-3859", "diff": "参数序为 Slot,Status,Name,Sequence ⇒ 0x31 取 req[33]=Status/req[34]=Seq、0x34 反向，与本侧逐字一致"},
+ "overall": "一致", "severity": "",
+ "note": "单张纸牌改 Slot/Status，按 Name+Sequence 定位；无回帧、无 MuRummyData 腿，与原版该两支完全同构（33/34 互换方向亦合）。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::AddParameter@182": {
+ "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "旧季 ExecQuery 拼串", "evidence": "DataServer/DSprotocol.cpp:5687"},
+ "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "旧季走 SP 传参", "evidence": "DataServer/DataServer/DSprotocol.cpp:5749"},
+ "s13": {"keys": ["DataServer/DataServer/MuRummy.cpp::CMuRummy::GDReqSlotInfoUpdate"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/MuRummy.cpp:125"},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该功能", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:3853-3859", "diff": "原版把四个字段作实参交查询封装"},
+ "overall": "一致", "severity": "",
+ "note": "四个绑定项按语句顺序入列，职责与旧季传参/占位符等价，且规避拼串。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::CMuHelperPlusDirectedRelayHandler@207": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无助手系统", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 MuHelperPlus（全库零命中）", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无 MuHelperPlus", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "委托注入是宿主装配"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "注入查表与跨服发送委托，属本仓宿主装配；寻址与投递动作在 HandleAsync 判。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::Head@211": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无助手系统", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1713", "diff": "原版该支内联在 head 0x17 的 case 里"},
+ "overall": "一致", "severity": "",
+ "note": "申报转发叶的协议头；旧季无该职责，与原版一致，不因旧季缺失降级。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::SubHead@212": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无助手系统", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1857,1861", "diff": "回帧子码与来帧同值，两侧一致"},
+ "overall": "一致", "severity": "",
+ "note": "子码既是入口也原样回填到转发帧头；职责与原版同构。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::Name@213": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应物", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "原版无命名串"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "日志标签，仅本仓可观测面；无任何业务动作。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::HandleAsync@215": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季助手属 GS 侧，DS 无转发叶", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 全库无 MuHelperPlus", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该玩法", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1858-1901", "diff": "原版扫 20 个 GS 槽比 serverCode@req[28]；本侧用查表委托同职责；本侧另加无槽早退（严于原版）"},
+ "overall": "一致", "severity": "",
+ "note": "旧季无对应，与原版一致：按目标服号定向投递 40B 帧，找不到目标则清标记回落本服，回帧语义同原版。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuHelperPlusDirectedRelayHandler::BuildFrame@246": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该帧", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:1859-1869", "diff": "逐字段核对：found 标志@10、req[10..17]→[11..18]、req[17..20]→[18..21]、本槽号@24、req[24..27]/[32..35]/[36..37] 原样，与原版同（含 [22..23] 留 0）"},
+ "overall": "一致", "severity": "",
+ "note": "旧季无对应，与原版一致：构造 40B 转发帧并带上来源槽；重叠拷贝净效果与原版逐字段等价。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::Head@283": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该协议头支", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:6068-6071", "diff": "原版该 head 不分派到具名叶，故本侧按 head 通配"},
+ "overall": "一致", "severity": "",
+ "note": "申报未知头计数叶的协议头；旧季无对应，与原版一致。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::SubHead@286": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该支", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:6069-6071", "diff": "原版在支内自读子码，其余子码 return 1 静默丢弃＝本侧未命中丢弃"},
+ "overall": "一致", "severity": "",
+ "note": "旧季无对应，与原版一致：head 级通配后由处理体自判子码，非 FE/FF 与未注册等价静默。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::Name@288": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应物", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "旧季无对应", "evidence": "", "diff": "原版无命名串"},
+ "overall": "旧季无对应", "severity": "",
+ "note": "日志标签，本仓观测设施专用。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::Count@291": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该计数器", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:6070", "diff": "原版全局 qword_1401B6550 全 DS 无读者；本属性只是等价观测出口"},
+ "overall": "一致", "severity": "",
+ "note": "进程级计数器的读取口，对应原版模块全局；语义等价，仅多出诊断可见性。",
+ "todo": ""
+},
+"S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::HandleAsync@297": {
+ "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 default 直接 return 1，无计数", "evidence": ""},
+ "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+ "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0:6068-6071", "diff": "Interlocked 替代 _InterlockedIncrement64；不受 CaptureOnly 抑制与原版无副作用一致"},
+ "overall": "一致", "severity": "",
+ "note": "旧季无对应，与原版一致：仅子码 FE/FF 原子加一，无 SQL、无回帧、无日志。",
+ "todo": ""
+}
+},
+"defects": [],
+"stats": {"functions": 25, "一致": 18, "有差": 0, "我们多实现": 0, "旧季无对应": 7, "证据不足": 0}
+}

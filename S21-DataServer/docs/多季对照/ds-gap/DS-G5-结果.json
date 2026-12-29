@@ -1,0 +1,384 @@
+{
+  "lane": "G5",
+  "scope": "非分派面功能盘点（原版 DataServer vs S21-DataServer/src）",
+  "date": "2026-10-24",
+  "verdict_enum": ["有", "半", "缺", "合规替代", "证据不足"],
+  "recount": {
+    "capture_only_default": "true (DataServerOptions.cs:26) + DataServer.ini:15 CaptureOnly = 1",
+    "capture_only_early_exit_statements": 194,
+    "capture_only_non_comment_mentions": 206,
+    "options_zero_reader_keys": ["BadSyntaxPath", "MaxServers"],
+    "options_log_only_keys": ["EnableSymbolsOnName"],
+    "db_connection_pool": "主侧无池（每查询 new OdbcConnection）；原版亦非自由池，而是全局单连接 + checkout 队列（FUN_140079ac0）+ 未归还断言（FUN_140079850）"
+  },
+  "items": [
+    {
+      "feature": "启动宿主：WinMain + 消息循环 + WndProc（承载装载/定时/退出/GUI）",
+      "original_evidence": "FUN_14001e890 ds_all_functions.c:21220-21474；CRT 初始化族 FUN_140001a80:362",
+      "our_status": "Program.cs:8-79 Main；DataServerHost.cs:605-650 RunAsync",
+      "verdict": "合规替代",
+      "gap": "无：职责（启动装载/周期/退出/可见性）全部仍在，形态换成 console host",
+      "priority": "none"
+    },
+    {
+      "feature": "ini 装载入口（WM_COMMAND 0x8003 一次性读全部配置并触发装载）",
+      "original_evidence": "ds_all_functions.c:21275-21319",
+      "our_status": "DataServerOptions.cs:64-84 Load（构造期一次读）",
+      "verdict": "有",
+      "gap": "时机等价（均在开始服务前）；缺键见后续各项",
+      "priority": "none"
+    },
+    {
+      "feature": "ini 键 EnableSymbolsOnName → 建角名字「允许符号」总开关",
+      "original_evidence": "读 ds_all_functions.c:21276-21277；用 22439（DAT_1401b6400==0 时逐字符拒绝非字母数字，日志 22447-22449）",
+      "our_status": "仅启动日志 DataServerHost.cs:615；0x0A 校验走硬编码字符门 Handlers/CDeepDiveHandlers.cs:211",
+      "verdict": "半",
+      "gap": "配置项功能读者为 0：无法用 ini 放开/收紧名字符号规则，改行为必须改代码",
+      "priority": "P2"
+    },
+    {
+      "feature": "ini 键 EuropeLicenseServer / NewLicenseServer（离线授权）",
+      "original_evidence": "ds_all_functions.c:21278-21280（DAT_1401b63ee 全仓仅此一处赋值、无读者）",
+      "our_status": "无",
+      "verdict": "合规替代",
+      "gap": "授权链不重建；NewLicenseServer 在原版自身即死值",
+      "priority": "none"
+    },
+    {
+      "feature": "ini 键 RecordProtocol（协议日志开关）",
+      "original_evidence": "ds_all_functions.c:21281（返回值未捕获）",
+      "our_status": "无条件全量落 PACKET_LOG：ServerLog.cs:19,26",
+      "verdict": "合规替代",
+      "gap": "主侧日志恒开，磁盘占用高于原版关档；开关可后补",
+      "priority": "P3"
+    },
+    {
+      "feature": "ini 键 RestoreDay/RestoreHour/RestoreMinute → RestoreOffline 过期窗口",
+      "original_evidence": "ds_all_functions.c:21282-21285；换算与 SQL ds_all_functions.c:66336",
+      "our_status": "DataServerOptions.cs:80-82,61-62；读者 Handlers/CRestoreOfflineListHandler.cs:89,99",
+      "verdict": "有",
+      "gap": "无：SQL 文本与秒数换算逐字一致",
+      "priority": "none"
+    },
+    {
+      "feature": "ini 键 MonsterSoulConverterPath / DayOfWeekly / Hour / Minute",
+      "original_evidence": "ds_all_functions.c:21289-21300；装载器 FUN_140057610:56751（调用点 21301）",
+      "our_status": "无（路径与周滚动时刻都不存在）",
+      "verdict": "缺",
+      "gap": "周任务 XML 装载与日/时/分配置无落点；与 MSC 周滚动任务缺失同源",
+      "priority": "P0"
+    },
+    {
+      "feature": "ini 键 ImperialGuardianRenewalDayOfWeekly / Hour / Minute",
+      "original_evidence": "ds_all_functions.c:21302-21310",
+      "our_status": "无",
+      "verdict": "缺",
+      "gap": "IG 周滚动时刻不可配；与 IG 周滚动任务缺失同源",
+      "priority": "P0"
+    },
+    {
+      "feature": "ini 键 ItemDropLimitPath → 装载 ItemDropLimit.xml",
+      "original_evidence": "ds_all_functions.c:21313-21314 + FUN_14004f680:50535",
+      "our_status": "DataServerOptions.cs:79 + DataServerHost.cs:132-136（ResolveDataPath 回退 Data/Item/）",
+      "verdict": "有",
+      "gap": "无：主侧多一条部署回退，方向更宽",
+      "priority": "none"
+    },
+    {
+      "feature": "ini 键 BattlePassPath → 装载 BattlePass.xml",
+      "original_evidence": "ds_all_functions.c:21317-21318 + FUN_1400106d0:11628",
+      "our_status": "路径硬编码 DataServerHost.cs:126（Data/Event/BattlePass/BattlePass.xml），ini 键不读",
+      "verdict": "半",
+      "gap": "部署换目录即装载失败 ⇒ 调度器停摆；ini 可配性丢失",
+      "priority": "P1"
+    },
+    {
+      "feature": "BattlePass.xml 根开关（*param_1 = 1/0）作为调度器总闸",
+      "original_evidence": "开关写 ds_all_functions.c:11801（判据 11785-11798）；调度器读 if (*param_1=='\\0') return 12042",
+      "our_status": "无根开关解析：Handlers/BattlePassSchedule.cs:187-203 只取 Schedule/Info；闸门是 LoadError is not null（DataServerHost.cs:779）",
+      "verdict": "半",
+      "gap": "XML 内把 BattlePass 关掉时：原版整条调度器静默停摆，主侧仍广播事件 2/事件 1；且闸门来源不同（文件失败 vs 属性开关）",
+      "priority": "P1"
+    },
+    {
+      "feature": "AllowableIpList.txt 启动装载 + 连接准入 IP 白名单",
+      "original_evidence": "调用 21286；装载器 FUN_140008ba0:6432（文件名 6488）；准入查表点 28357（FUN_140028fa0:28336）",
+      "our_status": "DataServerHost.cs:118 Load；判定 :942；准入 :668-673",
+      "verdict": "半",
+      "gap": "失败方向反转：原版文件异常即终止进程，主侧空表 ⇒ 全放行（_allowed.Count==0 ||），UseControlIp 形同关闭；路径口径 BaseDirectory vs 原版 .\\",
+      "priority": "P1"
+    },
+    {
+      "feature": "BadSyntax.txt 启动装载 → 名字屏蔽表",
+      "original_evidence": "调用 21287；装载器 FUN_14000cda0:9389（文件名 9407）；读者 22426-22437（建角校验，FUN_140020280:22327）",
+      "our_status": "Options.BadSyntaxPath 零读者（DataServerOptions.cs:15）；仅 Handlers/CRenameHandler.cs:38-44 自行硬编码候选路径读取；0x0A 支不查表（CDeepDiveHandlers.cs:212）",
+      "verdict": "缺",
+      "gap": "屏蔽表不可配、覆盖面只到改名支；建角/0x0A 与原版判据不同源",
+      "priority": "P2"
+    },
+    {
+      "feature": "装载失败方向：文件缺失/解析失败 = 终止进程",
+      "original_evidence": "FUN_140066ca0:68894-68899（调 FUN_14362dacd，站点标 Subroutine does not return）；站点 11757（Error - %s file load failed!）、9411（BadSyntax）、6488 区",
+      "our_status": "一律不致命 + 启动日志点名：DataServerHost.cs:127-128,134-136；BattlePassSchedule.cs:79-85；ItemDropLimitTable.Load",
+      "verdict": "半",
+      "gap": "静默降级：ItemDropLimit 档未读到 ⇒ 掉率闸门整个放行、白名单空 ⇒ 全放行，进程仍显示启动成功",
+      "priority": "P1"
+    },
+    {
+      "feature": "启动期公会内存表装载（CGuildManager）",
+      "original_evidence": "FUN_1400481e0:44981（SELECT * FROM Guild 45033 / SELECT * FROM GuildMember 45220）",
+      "our_status": "Handlers/GuildRegistry.cs:60-80 首请求懒装载 + 10s 退避，失败回退 SQL 存在性判断",
+      "verdict": "半",
+      "gap": "首个 0xE0 请求落在装载完成前时，结果码 3（同名/不存在）判定与原版不同源；DB 启动期不可用时原版装载即失败",
+      "priority": "P2"
+    },
+    {
+      "feature": "主周期任务 WM_TIMER(100)：一条定时器挂 6 件事",
+      "original_evidence": "ds_all_functions.c:21342-21402",
+      "our_status": "拆成两条独立 PeriodicTimer(10s)：DataServerHost.cs:727-755、:777-849",
+      "verdict": "半",
+      "gap": "6 件事只搬来 2 件（ItemDropLimit 周清 + BattlePass），其余 4 支整体缺失",
+      "priority": "P0"
+    },
+    {
+      "feature": "日清族：EventEntryLimit 全清 + CreacteCharacterLimit.CreateCount=0 + QuestWindows QuestDaily_* 清零",
+      "original_evidence": "FUN_140044e10（块 42820 起；SQL 42871/42888/42901；日志 42946），调用点 ds_all_functions.c:21343",
+      "our_status": "无任何后台任务；仅 0xEC 读写 Handlers/CEventEntryLimitHandler.cs 与 QuestWindows 读写",
+      "verdict": "缺",
+      "gap": "活动入场次数 / 建角周限制 / 任务日常位永不清零 ⇒ 关阀后玩家次日仍被旧计数拦截",
+      "priority": "P1"
+    },
+    {
+      "feature": "MonsterSoulConverter 周滚动（后台任务）",
+      "original_evidence": "FUN_140057cb0:57089 起（SELECT 57144 / INSERT 57265 / 日志 57233,57391），调用点 21344",
+      "our_status": "无任务；仅注册推送时读一次 RegistrationPushFrames.cs:112-133",
+      "verdict": "缺",
+      "gap": "0xF2 112B 推送的数据源永不推进 ⇒ GS 永远收到旧周任务；ini 三项时刻无落点",
+      "priority": "P0"
+    },
+    {
+      "feature": "Labyrinth 联赛主循环（周期推进 FristPlay/FloorFristPlay + 周期全清）",
+      "original_evidence": "FUN_140053510:53896 起（UPDATE 53965；日志 54020），调用点 21345",
+      "our_status": "无任务；仅 0x77 读写 Handlers/CLabyrinthHandler.cs:141-168",
+      "verdict": "缺",
+      "gap": "联赛状态与结算窗口不随周期推进",
+      "priority": "P1"
+    },
+    {
+      "feature": "ImperialGuardianRenewal 周滚动（后台任务）",
+      "original_evidence": "FUN_14004ea40:49995 起（SELECT 50038 / INSERT 50121 / DELETE 50197；日志 50110,50171），调用点 21346",
+      "our_status": "无任务；仅注册推送时读一次 RegistrationPushFrames.cs:149-169",
+      "verdict": "缺",
+      "gap": "0xF3 32B 的 MainAttribute 永不轮换 ⇒ 守护属性恒定",
+      "priority": "P0"
+    },
+    {
+      "feature": "CustomRewardEveryday 日删",
+      "original_evidence": "FUN_14001d710:21031 起（DELETE 21086；日志 21127），调用点 21400",
+      "our_status": "无任务；仅 0xFD/55 读写 Handlers/CCustomRewardHandler.cs:42-49",
+      "verdict": "缺",
+      "gap": "每日奖励行不过期 ⇒ 账号永远判为「今天已领」",
+      "priority": "P1"
+    },
+    {
+      "feature": "ItemDropLimit 周清零（10s 门内按 tm_wday+1 逐条）",
+      "original_evidence": "ds_all_functions.c:21347-21398（门 21347-21349；星期 21350-21357；判据 21361-21374；SQL 21364；置位 21368；日志 21369）",
+      "our_status": "DataServerHost.cs:727-755 + Handlers/ItemDropLimitTable.cs:355-376（:357 DayOfWeek+1，:362-371 标志）,395+（:406 UPDATE）",
+      "verdict": "有",
+      "gap": "无（周期/星期口径/每日一次标志/SQL 全一致）。已登记有意偏离：ShouldKeepResetDone :381-389 UPDATE 失败回滚重试，原版 21368 无条件置位",
+      "priority": "none"
+    },
+    {
+      "feature": "BattlePass 10s 调度器（严格窗 / ID 变化 / 事件1 / 事件2 只发一次 / 开季复位空闲标志）",
+      "original_evidence": "FUN_140010db0:12006-12175（10s 门 12045-12050；严格窗 12063-12066；ID 判据 12068；UPDATE 12069-12073；三字段 12074,12082,12090；INSERT 12092-12096；事件 1 广播 12097-12114；[0x7C]=0 12115；事件 2 只发一次 12122-12142）",
+      "our_status": "DataServerHost.cs:777-849 + Handlers/BattlePassSchedule.cs:126-138（严格窗 :130）,:154-177（Decide）,DataServerHost.cs:856-896（两条 SQL）,:827,833（标志）,:838-840（广播）",
+      "verdict": "半",
+      "gap": "SQL/事件号/只发一次/开季复位四项一致；差异：① 首拍被用作装载期（原版装载在 ini 阶段，服务前完成 ⇒ 主侧季行 INSERT 晚约 10s）；② 总闸来源不同（LoadError vs XML 根开关）；③ capture-only 下 :791 continue，initialised 永不置位、整条循环空转",
+      "priority": "P1"
+    },
+    {
+      "feature": "装载期补行 InitBattlePass（严格窗命中即 SELECT/INSERT，不广播）",
+      "original_evidence": "FUN_140011100:12181-12313（严格窗 12228-12231；三字段 12233-12235；日志 12248；SELECT 12266-12267；失败或无行判据 12268；INSERT 12272-12274；全文无发送器调用）",
+      "our_status": "DataServerHost.cs:799-811（首 tick 判 !initialised → TryGetActive → EnsureScheduleRowAsync → continue）",
+      "verdict": "半",
+      "gap": "支路逐条一致，仅执行时机推迟一个 10s tick；原版装载期若 DB 不可用会走 SQL 失败支（不抛），主侧走 catch 记 WARN 后仍尝试 INSERT",
+      "priority": "P2"
+    },
+    {
+      "feature": "接收链 A：阻塞/WSAAsyncSelect 客户端链（只认 C1/C2/C3/C4），服务 Licence 出站连接",
+      "original_evidence": "socket FUN_14001d080（ds_net_decompile.c:1337）；connect+WSAAsyncSelect(0x23) FUN_14001d0c0:20736-20810（站点 20788，0x80000 缓冲初始化 20790-20793）；recv FUN_14001d260:20812（ds_recv_decompile.c:3-83，头判据 39-52 仅 C1/C3 与 C2/C4，未知头 closesocket 45-47）；send FUN_14001d5b0:20975；Max msg size FUN_14001d3f0:20900",
+      "our_status": "无出站客户端链；C1/C2/C3/C4 解析并入 GS 侧解码器 Common/Protocol/src/MuPacketStreamDecoder.cs:65-109 + DataProtocol.cs:56-85",
+      "verdict": "合规替代",
+      "gap": "链自身职责（授权校验）已消 ⇒ 不计缺陷；但其帧头判据被搬到 GS 口，产生 #27 的兼容性反转",
+      "priority": "none"
+    },
+    {
+      "feature": "接收链 B：asio/IOCP WSARecv + AcceptEx 服务端链（GS 口）",
+      "original_evidence": "WSARecv FUN_140077e20（ds_live_decompile.c:5-131，站点 107，错误码归一 109-119）；完成例程 FUN_140078710:83878；WSASend FUN_140078050（live:297-417）；PostQueuedCompletionStatus 关闭广播（live:254）；bind/连接对象池 FUN_1400708f0:76727（bind 站点 net:5007）",
+      "our_status": "TcpListener DataServerHost.cs:607-610 + AcceptTcpClientAsync :626 + 单条 ReadAsync 流循环 :681-701 + 集中发送 :979-1038",
+      "verdict": "合规替代",
+      "gap": "IOCP→TAP 属宿主换形态；职责仍在，逐帧异常隔离（:695-699）为加固",
+      "priority": "none"
+    },
+    {
+      "feature": "GS 口帧头判据：只认 DEVS（[0]=0x38 且 [5]=0xF9，长度 u32 LE ≥10）",
+      "original_evidence": "FUN_140033880:28998-29147（param_3<10 ⇒ 0xffffff01 :29037；*param_2==0x38 :29042；param_2[5]==0xf9 :29044；len u32@[1] :29045 且 <10 报错 :29047；其余落 MH1/MH2 != 日志并返回 0xffffff00 :29079-29127）",
+      "our_status": "MuPacketStreamDecoder.cs:98-106 case DevsFrame：只验 [0]=0x38 与 len≥10，不验 [5]=0xF9；skipLeadingGarbage :65-72 主动重同步；DataProtocol.Observe DataProtocol.cs:56-85",
+      "verdict": "半",
+      "gap": "主侧对 GS 口是原版超集：C1/C2/C3/C4 帧（含 C1 3A 00 旧注册形状 DataProtocol.cs:32-47 / RegistrationHandler.cs:78-94）可被解析并派发，原版会拒收；[5]!=0xF9 的伪 0x38 帧同样被派发",
+      "priority": "P2"
+    },
+    {
+      "feature": "接收缓冲上限 0x80000 与长度/协议错即断连",
+      "original_evidence": "缓冲初始化 ds_all_functions.c:20790-20793；拒帧即 closesocket ds_recv_decompile.c:45-57,66-68；Max msg size FUN_14001d3f0:20900",
+      "our_status": "ServerConnection.Decoder = new(0x80000) DataServerHost.cs:963；Append 超 2×上限抛 MuPacketStreamDecoder.cs:49-52；InvalidDataException ⇒ 结束连接 DataServerHost.cs:704",
+      "verdict": "有",
+      "gap": "无：上限与失败方向一致",
+      "priority": "none"
+    },
+    {
+      "feature": "20 槽服务器注册表：满槽判定 + 过期槽（>10s 最旧）顶替 + 无槽即拒绝",
+      "original_evidence": "FUN_1400291a0:28449-28645（有效性 28488-28489；stale 判据 28490-28495；回绕扫 20 槽 28502-28515；拒绝日志 User connection refused due to no slot available 28518-28533；写 tick 28584-28585；AddServer 28590；Refresh connection successfully 28625）；槽体 0x78 步长 DAT_142e71c00",
+      "our_status": "_servers ConcurrentDictionary DataServerHost.cs:25，键=连接序号（RegistrationHandler.cs:57,83）；无上限、无过期淘汰、无拒绝支；Options.MaxServers=400 零读者（DataServerOptions.cs:17）",
+      "verdict": "缺",
+      "gap": "原版硬上限 20 且死槽 10s 后可被顶替；主侧槽位只随 TCP 关闭回收 ⇒ 半开连接长期占位、接入无界；且无槽位↔ServerCode 映射，定向转发无法实现",
+      "priority": "P1"
+    },
+    {
+      "feature": "DelServer：连接关闭即摘槽并清零槽体",
+      "original_evidence": "FUN_140064e90:67303（日志 67336）+ 调用点 FUN_140029520:28648",
+      "our_status": "DataServerHost.cs:705-712（_servers.TryRemove + SessionStore.Drop + DelServer 日志 + WriteStatus）",
+      "verdict": "有",
+      "gap": "无；主侧额外清会话表",
+      "priority": "none"
+    },
+    {
+      "feature": "广播 = 遍历 20 槽 + 槽有效性过滤；定向中继类按 ServerCode 选槽",
+      "original_evidence": "ds_all_functions.c:12107-12114 / 12133-12141（事件广播的 20 槽循环与三重有效性）、22420（回指定槽）",
+      "our_status": "BroadcastDevsFrameAsync DataServerHost.cs:61-84（遍历 _servers∩_connections）、BroadcastFrameAsync :32-55",
+      "verdict": "半",
+      "gap": "已登记约定「不臆造槽位过滤」（现状总账 L90/L205）：0x80/1c、0xFD/20-21、0x72/20 等定向转发在主侧变全广播；成因在非分派侧缺槽位表",
+      "priority": "P1"
+    },
+    {
+      "feature": "注册后主动推送 4 帧（ACK 16B → 0xF2 112B → 0xF3 32B → 0x90/02 40B）",
+      "original_evidence": "FUN_14001f010:21498-21665（ACK 组帧 21552-21557；SELECT ItemCount 21588 / 缺行 INSERT 21614；ServerInfo 日志 21632；0xF2 21634-21654；0xF3 21655-21662；0x90/02 = FUN_140012610(&DAT_1400b21e0,param_2,0) 21663）",
+      "our_status": "Handlers/RegistrationHandler.cs:51-76 + RegistrationPushFrames.cs:53-65（ReadItemCountAsync :27-50）",
+      "verdict": "半",
+      "gap": "CaptureOnly 门（RegistrationHandler.cs:61,67）⇒ 默认模式只回 ACK，后 3 帧不发；原版无条件发 ⇒ 默认链路 GS 拿不到周任务/守护/BattlePass 状态",
+      "priority": "P1"
+    },
+    {
+      "feature": "0x90/02 广播第二触发（调度器开季/空闲）是否真到 GS",
+      "original_evidence": "ds_all_functions.c:12097-12114 / 12122-12142（逐槽 FUN_1400772f0 发送）",
+      "our_status": "DataServerHost.cs:838-840 BroadcastDevsFrameAsync → SendFrameAsDevsAsync :1020-1038 → WriteAsync",
+      "verdict": "有",
+      "gap": "真到已注册连接，失败有计数与 WARN（:77-80）；同受 capture-only 门（:791）",
+      "priority": "none"
+    },
+    {
+      "feature": "0x90/02 数据源语义：原版两侧共用调度器运行态（粘性），主侧拆两套",
+      "original_evidence": "FUN_140012610:13099 与 FUN_140010db0 / FUN_140011100 同用对象 DAT_1400b21e0（站点 21663 / 21401 / 21319），字段 +0x20/+0x48/+0x70",
+      "our_status": "粘性 BattlePassSchedule.Resolve Handlers/BattlePassSchedule.cs:104-117 供注册推送；严格窗 TryGetActive :126-138 供 Decide :154-177",
+      "verdict": "半",
+      "gap": "「刻意不合并」成立（原版切换认严格窗、上报认粘性状态本就不等）。残留边界：Resolve 是无状态重算，DS 整季下线后原版上报空闲态而主侧上报该季；capture-only 下 Resolve 工作而调度器不工作 ⇒ 同进程两套时钟",
+      "priority": "P2"
+    },
+    {
+      "feature": "额外主动推送两帧（0x05/01、0xF8/3A）",
+      "original_evidence": "回放 A/B 对拍结论：原版注册后只回 4 帧（见 RegistrationPushFrames.cs:70-73 注释引 replay_diff）",
+      "our_status": "已停用：RegistrationPushFrames.cs:74-80 SendExtraPushesAsync 无调用点",
+      "verdict": "有",
+      "gap": "无：与原版一致；建议删除死代码",
+      "priority": "P3"
+    },
+    {
+      "feature": "RestoreOffline 过期清扫（请求驱动，非定时）",
+      "original_evidence": "FUN_140063c50:66265（DELETE … DATEADD 66336 / SELECT … ServerCode 66340；DELETE 返回值未判）",
+      "our_status": "Handlers/CRestoreOfflineListHandler.cs:82-128（:99 DELETE 同文本，:95-106 失败降级继续，:108+ SELECT 失败即 return，:123-125 双 map 去重）",
+      "verdict": "有",
+      "gap": "无：触发点、SQL、失败方向均一致",
+      "priority": "none"
+    },
+    {
+      "feature": "DB 连接建立（DSN-less DRIVER={SQL Server};Server=(local);… + SQLGetDiagRec 全量诊断）",
+      "original_evidence": "FUN_140061c40:65013（连接串 65032；SQLDriverConnect 65038；诊断循环到 !=100 :65041-65048）",
+      "our_status": "Repositories/IDbConnectionFactory.cs:24-39（DSN=…;UID=…;PWD=…;Database=…，每次新建，只抛首条异常）",
+      "verdict": "半",
+      "gap": "连串形态不同（跨平台优先）；失败日志缺多条诊断记录 ⇒ 排障信息少",
+      "priority": "P3"
+    },
+    {
+      "feature": "DB 连接/语句对象复用队列 + 未归还断言（DS 无连接池一说需修正）",
+      "original_evidence": "checkout FUN_140079ac0:85064-85107（计数 +0xd0、环 +0xb8、锁 +0x70）；release FUN_140005eb0（站点 21562,21664）；析构断言 DBC are being used by some threads FUN_140079850:84934（文本 84972）",
+      "our_status": "无池：每查询 db.Create()（RegistrationPushFrames.cs:30、DataServerHost.cs:745,807,820）；NullDbConnectionFactory.Create 直接抛 IDbConnectionFactory.cs:16",
+      "verdict": "半",
+      "gap": "高并发下句柄/登录抖动、缺「未归还」自检；正确性无影响。旧账「DS 无 DB 连接池」需按此行修正表述",
+      "priority": "P2"
+    },
+    {
+      "feature": "每日日志文件（%04d-%02d-%02d.txt）+ 分级打印",
+      "original_evidence": "写文件 FUN_1400562f0:55928；打印 FUN_140066d20:68903（级别 0/1，0x1400 缓冲）；打不开文件 FUN_140056ff0:56455",
+      "our_status": "ServerLog.cs:11-26（LOG/yyyy-MM-dd.txt + PACKET_LOG/yyyy-MM-dd.txt，AutoFlush）",
+      "verdict": "有",
+      "gap": "无：日切职责仍在，单文件拆两文件属改进",
+      "priority": "none"
+    },
+    {
+      "feature": "控制台/窗口输出 + 终止确认框（WM_CLOSE / WM_COMMAND 0x69/0x84 / WM_DESTROY）",
+      "original_evidence": "ds_all_functions.c:21251-21256（closing executable, please wait for all the information to be saved correctly.!）、21264-21267（Are you sure to terminate DataServer?）、21270-21273、21247-21249（PostQuitMessage）",
+      "our_status": "ServerLog.cs:36 控制台 echo；Program.cs:46-50 Console.CancelKeyPress；Program.cs:97-120 runtime/stop.request 250ms 轮询",
+      "verdict": "合规替代",
+      "gap": "交互形态换（GUI→控制台/文件信号），可控停止职责仍在",
+      "priority": "none"
+    },
+    {
+      "feature": "优雅退出：先落数据再销毁（0x8004 flush + 销毁期 DB 归属校验）",
+      "original_evidence": "守卫与调用 ds_all_functions.c:21326-21328 → FUN_140074c90:80535；WM_DESTROY 21247；FUN_140076df0（shutdown 串 @0x140076df0）；断言 FUN_140079850:84934",
+      "our_status": "DataServerHost.cs:631-649（取消 → 停 listener → Dispose → Task.WhenAll(...).WaitAsync(5s) → WriteStatus stopped → DumpCensus）",
+      "verdict": "半",
+      "gap": "主侧无「等待在途 SQL 落库」排空语义（5s 只等接收任务）；原版关闭前明确承诺等待保存。capture-only 默认下风险被掩盖",
+      "priority": "P2"
+    },
+    {
+      "feature": "运行可见性：槽位/连接状态列表（GUI 每 tick 重绘 27 行、按状态上色）",
+      "original_evidence": "WM_TIMER(101) 块 ds_all_functions.c:21404-21461（0xB0 行距；状态 0/1/2/3 → RGB 0/0xFF/0xFF00/0xFF0000）",
+      "our_status": "StatusLoopAsync DataServerHost.cs:715-720（5s 写 runtime/status.json）+ WriteStatus :906-916 + DumpCensus :898-904",
+      "verdict": "合规替代",
+      "gap": "原版无 status 文件、主侧无 GUI；职责（存活 + 槽位数 + 报文计数可观测）由 JSON 承担。周期 5s 与原版 tick 无对应但无功能后果",
+      "priority": "none"
+    },
+    {
+      "feature": "Licence 出站连接与 8h 保活重连（WM_TIMER 102/103）",
+      "original_evidence": "FUN_14007d250:86838-86865（门限 28799999 :86847；CreateThread :86849；失败 closesocket+FUN_14007cdd0 :86854-86855）；线程体 FUN_14007d340:86871；应答分派 FUN_14007b6f0:86180-86196（0/1/2 支 + [Packet Unk] Haad:%X）；调用点 21464,21468",
+      "our_status": "无",
+      "verdict": "合规替代",
+      "gap": "唯一出站上游，职责=官方授权校验，私服离线 ⇒ 不计缺陷。副作用：主侧不存在出站 socket 代码类，若日后需主动连出（EX/Join）要从零建",
+      "priority": "none"
+    },
+    {
+      "feature": "上游连接面盘点：DS↔GS / DS↔EX / DS↔JoinServer",
+      "original_evidence": "监听口来自 ini DataServerPort；全镜像 ws2_32!connect 只有 1 个站点（FUN_14001d0c0，ds_net_decompile.c:1353）⇒ 原版 DS 无面向 EX/JoinServer 的出站链，也无注册心跳",
+      "our_status": "DataServerHost.cs:607-610 单监听口；无出站客户端；GS 侧心跳处理器 Handlers/CHeartbeatHandler.cs（注册于 DataServerHost.cs:173-174，属分派层）",
+      "verdict": "有",
+      "gap": "DS↔GS 入站 + 注册 + 掉线摘槽齐；DS↔EX / DS↔JoinServer 在原版就不存在 ⇒ 不构成缺口，勿新建出站客户端",
+      "priority": "none"
+    },
+    {
+      "feature": "槽位活跃度（心跳）刷新点",
+      "original_evidence": "仅证到 AddServer 写槽 tick DAT_142e71c70（ds_all_functions.c:28584-28585）；10s stale 判据即用它（28490-28495）；每帧是否刷新未定位（候选 FUN_140028fa0:28336 / dispatcher 调用者 FUN_140029580，见 ds_registry.json chain['0x1400296e0'].callers）",
+      "our_status": "无槽位心跳、无 tick 概念",
+      "verdict": "证据不足",
+      "gap": "「10s 无流量即判死槽」的精确触发条件未定论 ⇒ 槽位淘汰实装前需先补此证",
+      "priority": "P2"
+    }
+  ],
+  "insufficient_evidence": [
+    "SetTimer 的 100/101/102/103 实际毫秒间隔未取得（镜像只有 1 个 SetTimer 站点 ds_all_functions.c:21261，且原型退化为 void）；10s 口径由块内 GetTickCount 自门（21348 / 12046）反推",
+    "FUN_140033880 三个错误码（0xffffff01/02/00）在 asio 层的后续处置（断连 vs 丢帧续读）未定论，影响帧头判据缺 0xF9 校验的严重度评级",
+    "IG/MSC 周滚动时是否伴随主动广播：RegistrationPushFrames.cs:16-18,21 记录的 [28] 常量族（注册=3 / 广播 1=init,2=newday）强烈暗示有，但广播站点未在 FUN_140057cb0/FUN_14004ea40 正文定位到",
+    "FUN_140074c90（退出 0x8004）具体 flush 内容未定位到等待在途 SQL 的点 ⇒ 排空语义差距只能定性",
+    "BattlePass.xml 根开关的属性名未取得（只证到首字符需为 '1' 或落在 0x2100000021 位图，11785-11788）",
+    "RecordProtocol 的读者未捕获（21281 返回值未存全局），不能断言原版该键无用"
+  ]
+}

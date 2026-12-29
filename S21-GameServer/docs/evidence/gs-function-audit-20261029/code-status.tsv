@@ -1,0 +1,137 @@
+internal_code	client_code	name	domain	module	module_name	handler	stage	src_refs	vectors	evidence	note	name_src
+0x00	0x0E	CGChatRecv	聊天	#16	CGChatRecv · CGChatWhisperRecv	sub_14041aed0	L2 有handler	-	-	-	-	A-厂商
+0x02	0xB2	CGChatWhisperRecv	聊天	#16	CGChatRecv · CGChatWhisperRecv	sub_14041b9e0	L2 有handler	-	-	-	-	A-厂商
+0x03	0x02	CGMainCheckRecv	反外挂	#16	CGChatRecv · CGChatWhisperRecv	sub_14041be60	L5 实装	-	-	.ida-mcp/dyn/step7_对表动态验证_底稿_2026-10-02.md	★ step7：Main CheckSum 静默实装（sub_14041BE60 全文；校验开关 dword_1444D4360 live=0 ⇒ 死支；+5452 请求旗置位/消费两侧同挂未建模；wire 0x02 观测 ×6）	A-厂商
+0x0E	0x10	CGLiveClientRecv	反外挂	#16	CGChatRecv · CGChatWhisperRecv	sub_14041bf40	L5 实装	-	-	docs/走路与心跳_0x10_0x0E取证_2026-09-25.md	★ 第一百轮（2026-09-25）：心跳回帧 C1 03 0E + 状态{2,3}门 + 活跃tick(+92)实装；★ step7 live 复核：真客户端 10B 活体帧 c1 0a 10 ee <8B token>（[4..7]=延迟戳 [8..9]=速度值），检测开关 dword_1444D4340/4348 live=0 ⇒ 死支，3B/10B 帧面均准入	A-厂商
+0x10	0x97	CGPositionRecv	移动/地图	#16	CGChatRecv · CGChatWhisperRecv	sub_14041c0e0	L5 实装	-	addpoint-reply-52B-slot-map	docs/走路与心跳_0x10_0x0E取证_2026-09-25.md	★ 第一百轮（2026-09-25）：帧层+守卫链+坐标写点+视口广播实装（sub_14041C0E0 全文）；★ step7（2026-10-02）重新定界：0x10 = 位移/弹回帧（带技能号/目标槽，广播 C1 07 4C），普通走路真身 = 内码 0xD7；本 handler 兼作反外挂弹回的合成帧落点（sub_1404B2A40 同款）	A-厂商
+0x18	0x18	CGActionRecv	技能·技能树	#16	CGChatRecv · CGChatWhisperRecv	sub_14041c490	L2 有handler	-	addpoint-reply-52B-slot-map,item-repair-empty-8B	-	-	A-厂商
+0x19	0x32	CGSkillAttackRecv	技能·技能树	#19	CGSkillAttackRecv · CGDurationSkillAttackRecv	sub_140483370	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	技能攻击：调 Lua OnValidateSkillUse + 归一化器；战斗分支待接线（CombatPipeline 仍为桩）	A-厂商
+0x1B	0x1B	CGSkillCancelRecv	技能·技能树	#19	CGSkillAttackRecv · CGDurationSkillAttackRecv	sub_140483c60	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	技能取消：★ 全解 —— 大端 [3..4] 技能号 → 3000×2584B 表 +288 判 → sub_140353530；无回帧	A-厂商
+0x1C	0x1C	CGTeleportRecv	移动/地图	#14	CGTeleportRecv	sub_1403e3610	L2 有handler	-	addpoint-reply-52B-slot-map	-	-	A-厂商
+0x1E	0x1E	CGDurationSkillAttackRecv	技能·技能树	#19	CGSkillAttackRecv · CGDurationSkillAttackRecv	sub_140483860	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	持续技能攻击：同 0x19（Lua veto + 归一化器），战斗分支待接线	A-厂商
+0x22	0x00	CGItemGetRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_140395e60	L5 实装	ItemFamilyProtocol.CgItemGet	-	docs/CGItemGet_0x22_CGItemDrop_0x23取证_2026-09-18.md	结构取证结项：10+ 段拒绝链 + 入包成功路径 + 22B 回帧	A-厂商
+0x23	0xD7	CGItemDropRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_140396e60	L5 实装	ItemFamilyProtocol.CgItemDrop	-	docs/地面物品模型取证_2026-09-20.md	结构取证结项：全文级（守卫分层 + 禁丢红黑树 + 5B 回帧）；★ 成功路径已接且端到端用例已补	A-厂商
+0x24	0x3F	CGItemMoveRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_140397580	L5 实装	ItemFamilyProtocol.CgItemMove	item-extra-notify-12B	docs/物品族回帧常量_2026-09-18.md	★ 第二十二轮（2026-09-21）：帧层+拒绝路径实装 —— 帧构 sFlag[3]/u16源槽[4..5]/tFlag[21]/u16目标槽[22..23]（[6..20] 原版从不读取）；★ 改判：26B C1 1A A0 15 是视口广播，mover 回帧=24B C3 18 4B；sFlag==0 无执行分支（悬案），逐字节复刻 Unk Metod 拒绝帧 + 双零旗追加 8B C1 08 2A；未建模存储源回 FF 填充拒帧	A-厂商
+0x26	0x31	CGItemUseRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_1403995a0	L5 实装	ItemFamilyProtocol.CgItemUse	-	docs/CGItemUse_0x26取证_2026-09-18.md	结构取证结项：二级分发骨架 + 24B 受理帧 + 5B 通用成功帧	A-厂商
+0x29	0x29	CGNpcTalkTabChangeRecv	NPC/对话	#15	CGNpcTalkRecv · CGNpcTalkTabChangeRecv	sub_1403ee300	L2 有handler	-	-	-	-	A-厂商
+0x30	0x95	CGNpcTalkRecv	NPC/对话	#15	CGNpcTalkRecv · CGNpcTalkTabChangeRecv	sub_1403edc30	L2 有handler	-	-	-	-	A-厂商
+0x31	0x54	CGNpcTalkCloseRecv	NPC/对话	#15	CGNpcTalkRecv · CGNpcTalkTabChangeRecv	sub_1403ee6c0	L2 有handler	-	-	-	-	A-厂商
+0x32	0xCB	CGItemBuyRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_14039a780	L5 实装	ItemFamilyProtocol.CgItemBuy	-	docs/物品族回帧常量_2026-09-18.md	★ 第二十三轮（2026-09-21）：帧解析（[3]=商店位/[4]=二级键）+ 拒绝路径实装 —— 新取 5B C1 05 DF FF 00（LABEL_126 统一拒绝出口：商店查无/Money@216 不足/宠物特例 6727..6731）；本仓无商店 ⇒ 恒走此帧（忠实）；21B 回执构造器按寄存器拷贝序建好（金标钉布局）	A-厂商
+0x33	0xEC	CGItemSellRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_14039b160	L5 实装	ItemFamilyProtocol.CgItemSell	addpoint-reply-52B-slot-map	docs/物品族回帧常量_2026-09-18.md	★ 第二十三轮（2026-09-21）：帧解析（[3]=源槽/[4]=源存储旗，旗=1 走 +1288 表）+ 拒绝路径实装 —— 8B C1 08 30 ⟨结果⟩⟨金币 dword⟩ 两态取证（拒=0+0 / 成=1+Money@216，:195..196）；槽域门与 Drop 同判据；本仓无商店 ⇒ 恒走拒形态	A-厂商
+0x34	0xB1	CGItemRepairRecv	物品/背包	#11	CGItemGetRecv · CGItemDropRecv	sub_14039b930	L5 实装	ItemFamilyProtocol.CgItemRepair	-	docs/物品修理_0x34计价取证_2026-09-27.md	★ 第一百三十轮改判：计价 **已建模**（第一百二十五轮）—— 门链 12 条 + 公式 sub_14038FB10（四常量 1.0/1.4/2.1/折扣机）+ 成功路径；帧对 = 外层 C1 08 18 计价 + 内层 C1 08 2A 落账（125 轮反汇编裁决，两帧并发不是单帧）。原注「计价 sub_140393F00 未建模 ⇒ 计价 0 静默（与原版同形）」**已失效**（第二十三轮语境），帧布局一手证据见 docs/物品族回帧常量_2026-09-18.md。★ 第一百三十一轮：成功路径**端到端已坐实**（RunItemRepairSuccessChainTestAsync = 集成第 23 场景）—— 外层 flag=1∧扩展等级<50 门回 8B 全 0 且不消耗物品 ⇒ 成功支顺序两帧逐字节（计价 630 手算：9000÷3→√/⁴√→(1−12/25)→+1→633→十档）⇒ 同槽第二次静默（耐久真恢复满）；变异 3 跑全 RED。⚠ 仍未证：sess+216 扣钱在客户端面无回声（只有单元级）、钱不足支端到端未覆盖、0x2A [5..7] 未取证发 0、L6 真机 0	A-厂商
+0x35	0x35	CGDisassembleSystemDisassemblingRecv	物品/背包	#5	CGImperialGuardianRenewalReqEnterRecv · CGDisassembleSystemDisassemblingRecv	sub_1402448d0	L2 有handler	-	-	-	-	A-厂商
+0x36	0x26	CGTradeRequestRecv	交易/商店	#21	CGTradeCancelButtonRecv · CGTradeMoneyRecv	sub_1404e8d00	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [3..4] 大端；6 条回帧构造器一手）；⚠ 业务分支依赖未建模字段（+692 队伍号/+1164 状态位/+1208 金额/+1212 确认标志…）⇒ **待接线**，当前过门后静默（≠ 原版，已登记）	A-厂商
+0x37	0xC7	CGTradeResponseRecv	交易/商店	#21	CGTradeCancelButtonRecv · CGTradeMoneyRecv	sub_1404e9b10	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [3]=应答标志；回帧构造器一手）；⚠ 业务分支**待接线**	A-厂商
+0x3A	0x87	CGTradeMoneyRecv	交易/商店	#21	CGTradeCancelButtonRecv · CGTradeMoneyRecv	sub_1404e77a0	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [4..7] 小端金额 + 上限 0x3B9ACA00；回帧 `C1 08 3B` 一手）；⚠ 业务分支**待接线**	A-厂商
+0x3C	0xF7	CGTradeOkButtonRecv	交易/商店	#21	CGTradeCancelButtonRecv · CGTradeMoneyRecv	sub_1404e7c40	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [3]=确认标志；回帧构造器一手）；⚠ 交易状态机未建模 ⇒ 业务分支**待接线**。★ 客户端实测可达（第一百三十二轮 ×19）	A-厂商
+0x3D	0xC1	CGTradeCancelButtonRecv	交易/商店	#21	CGTradeCancelButtonRecv · CGTradeMoneyRecv	sub_1404e72c0	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（无 CG 解析字段；回帧 `C1 04 BD` 一手）；⚠ 业务分支**待接线**	A-厂商
+0x3E	0x66	-	未归类	#7	-	sub_140293550	L3 帧取证	-	-	.ida-mcp/dyn/step7_对表动态验证_底稿_2026-10-02.md	★ step7 定名：EvoMon GCReqSelectRewardBox（sub_140293550 日志串自报家门，判别字节=帧[4]）；wire 0x66 → 本码（动态 ✓×2）；handler 只到 L2，未实装	-
+0x3F	-	-	-	-	-	-	L4 注册	SwallowedPacketProtocol.CgUnkPacketLog3F	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮（2026-09-25）：PacketUnk 组 —— 帧打 [PacketUnk] 包头行 + [PacketInfo] 21 段 dump 后吞掉；帧[3]==0 静默（case 体 if((_BYTE)v15) 直证）；无五重门 ★★ 2026-10-02 接线轮订正：**内码 0x3F 无 wire 源（客户端不可达）⇒ 本构建该 case 是死码**，端到端用例已改为断言不可达 ⇒ 阶梯 L5→L4（gs_gap_reconcile 的「客户端可达口径」自动告警此项）	-
+0x40	0x3A	CGPartyRequestRecv	-	-	-	sub_1404e4860	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [3..4] 大端目标；回帧 `C1 04 3C` 一手）；⚠ 建队链 `sub_1404E2E60` 未实装 ⇒ 业务分支**待接线**	A-厂商
+0x41	0x86	CGPartyRequestResultRecv	-	-	-	sub_1404e51f0	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮：**帧层已实装**（CG 解析 [3]=接受标志 / [4..5] 大端目标 ★ 与 0x40 不同偏移；回帧一手）；⚠ 业务分支**待接线**	A-厂商
+0x42	-	CGPartyListRecv	-	-	-	sub_1404e44f0	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★ 第一百三十三轮（2026-09-28）地址簇首批：**完整实装** —— 过门后回 `C1 05 42 00 00`（`sub_1404E44F0` 帧在 `if(IsParty)` 之外无条件发送；无队伍 ⇒ ok=0/count=0；本重写版 `GameObjectPartyTable` 恒空 ⇒ 该帧即**忠实回帧**，非占位）。⚠ 记录路径（44B×N）待 14 个会话字段建模 ★★ 2026-10-02 接线轮订正：**内码 0x42 无 wire 源（客户端不可达）⇒ 本构建该 case 是死码**，端到端用例已改为断言不可达 ⇒ 阶梯 L5→L4（gs_gap_reconcile 的「客户端可达口径」自动告警此项）	A-厂商
+0x43	0xC3	CGPartyDelMemberRecv	-	-	-	sub_14000b120	L1 有名	-	-	-	-	A-厂商
+0x4A	0xCA	CGRageFighterSkillAttackRecv	-	-	-	sub_140483cf0	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	狂战士技能攻击：帧层定位（原版读 [4]/[6]），业务分支待接线	A-厂商
+0x4B	-	CGSkillDarkSideRecv	-	-	-	-	L1 有名	-	item-move-reply-reject-24B	-	-	A-厂商
+0x4C	0x4C	CGMiningStartRecv	采矿	-	-	sub_1403bd4d0	L1 有名	-	-	-	-	A-厂商
+0x4D	0xC9	CGEventItemGetRecv	活动/奖励	-	-	sub_14035bb10	L1 有名	-	-	-	-	A-厂商
+0x4E	0x4E	CGMuunItemGetRecv	活动/奖励	-	-	sub_1403e9800	L1 有名	-	-	-	-	A-厂商
+0x4F	0x4F	CGGremoryCaseReqGetItemRecv	-	-	-	sub_14030b1a0	L3 帧取证	-	-	docs/活动奖励族_地址簇取证_2026-10-18.md	GremoryCase：拒绝帧 C1 14 4F 02 code5 20B + 状态判据已实装；obj+5360 未建模 ⇒ 不发	A-厂商
+0x50	0xDF	CGGuildRequestRecv	-	-	-	sub_140364770	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇二批：世界同态忠实错误路径实装（0x50→E2 04 · 0x53→B1 00 · 0xE1→result16 · 0xE2→result 0x10 · 0xE9→E2 03）+ 集成第 ⑧ 步端到端断言；⚠ +1368 旗默认 true 未证挂账	A-厂商
+0x51	0x36	CGGuildResultRecv	-	-	-	sub_140364a40	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x52	0x03	CGGuildListRecv	-	-	-	sub_140364d80	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x53	0x53	CGGuildDeleteRecv	-	-	-	sub_140365390	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇二批：世界同态忠实错误路径实装（0x50→E2 04 · 0x53→B1 00 · 0xE1→result16 · 0xE2→result 0x10 · 0xE9→E2 03）+ 集成第 ⑧ 步端到端断言；⚠ +1368 旗默认 true 未证挂账	A-厂商
+0x54	0x4B	CGGuildMasterAnswerRecv	-	-	-	sub_140365f00	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x55	0x55	CGGuildMasterInfoSave	-	-	-	sub_140366060	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x57	-	CGGuildMasterCreateCancel	-	-	-	sub_1403661e0	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x59	0x59	GCSkillActionRecv	技能·技能树	-	-	sub_140483f40	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	★ 帧常量到手 C1 06 14 01（n18089665=0x011406C1）；发送链未追到 ⇒ 只构造不发	A-二进制
+0x61	0x23	GCGuildWarRequestSendRecv	公会	-	-	sub_140366650	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	A-厂商
+0x66	0xE5	GCGuildViewportInfo	公会	-	-	sub_140366d70	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）；★ step7 订正：真 wire 源 = 0xE5（本行 client_code 列本就对），wire 0x66 另有所属 → 内码 0x3E EvoMon 奖励箱（step6 观测表「恒等」判读有误）	A-厂商
+0x6E	0x6E	CGBlockChatRegisterUser	-	-	-	sub_1402cea40	L1 有名	-	-	-	-	A-厂商
+0x6F	0x6F	CGReqQuitRestoreItemInterfaceRecv	-	-	-	sub_140435a10	L1 有名	-	-	-	-	A-厂商
+0x70	0x70	CGLuckyItemRefineRecv	-	-	-	sub_1403ad470	L1 有名	-	item-use-accept-24B-slot-map	-	-	A-厂商
+0x76	0x76	NixiesLake::EnterBossZone	活动/奖励	-	-	sub_1402b51a0	L1 有名	-	-	-	-	C-构造
+0x77	0x77	CGReqCheckLabyrinthEntering	活动/奖励	-	-	sub_14029b740	L1 有名	-	-	-	-	A-厂商
+0x78	0x78	CGSocketSystemCombination*	物品/背包	-	-	sub_140493f00	L1 有名	-	-	-	-	A-厂商
+0x79	0x79	GCPlayTimeEventReq*	角色/选角	-	-	sub_14027ec60	L1 有名	-	-	-	-	A-二进制前缀
+0x7C	0x7C	CGPersonalShopRenewalShopListRecv	交易/商店	#23	CGPersonalShopRenewalShopListRecv	sub_140275f50	L2 有handler	-	-	-	-	A-厂商
+0x7E	0x7E	CGEnhanceSkillTree*	-	-	-	sub_14028dd50	L4 注册	EnhanceSkillPassiveProtocol.CgEnhanceSkillTree	-	-	-	A-厂商
+0x81	0xC4	Kin:Warehouse	物品/背包	-	-	sub_1404b9e60	L1 有名	-	-	-	-	B-结构
+0x82	0xC0	CGWarehouseClose	物品/背包	-	-	sub_1404ba090	L1 有名	-	-	-	-	A-二进制
+0x83	0x9D	Kin:Warehouse	物品/背包	-	-	sub_1404ba3e0	L1 有名	-	-	-	-	B-结构
+0x86	0x91	CGChaosMixRecv	物品/背包	-	-	sub_1402f4730	L1 有名	-	-	-	-	A-二进制
+0x87	0x9A	CGChaosMixCloseRecv	物品/背包	-	-	sub_1402f50e0	L1 有名	-	item-use-accept-24B-slot-map	-	-	A-二进制
+0x88	0x88	CGChaosCheckEmptySpaceMultiMixRecv	物品/背包	-	-	sub_1402f5440	L1 有名	-	-	-	-	A-二进制
+0x89	0x89	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallow89	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0x8B	0x8B	AntiHack::EffectBondAttack	反外挂	-	-	sub_140356e50	L1 有名	-	-	-	-	C-构造
+0x8E	0x8E	Kin:TeleportMove	移动/地图	-	-	sub_1403e3c20	L1 有名	-	-	-	-	B-结构
+0x90	0x22	Kin:DevilSquare	活动/奖励	-	-	sub_14033d5d0	L1 有名	-	-	-	-	B-结构
+0x91	0xF3	EventRequireInformation	活动/奖励	-	-	sub_14041c5f0	L1 有名	-	-	-	-	C-构造
+0x95	-	GoldenArcher	活动/奖励	-	-	sub_14030a3e0	L3 帧取证	-	item-get-reply-22B-reject-or-full	docs/活动奖励族_地址簇取证_2026-10-18.md	GoldenArcher：回帧 C1 08 4D ⟨sub⟩⟨u32⟩ 8B（失败 -1）已就位；触发条件（Rena/全局开关）未建模 ⇒ 不发	A-二进制
+0x96	-	GCGetMutoNumRecv	活动/奖励	-	-	-	L4 注册	SwallowedPacketProtocol.CgUnkMutoNum	-	.ida-mcp/_l0_identity_live_2026-09-25.md	"★ 第八十八轮：Disabled 组 GCGetMutoNumRecv —— 原版日志串自报家门 ""Disabled, Contact the provider.""，无条件打日志后吞掉；无五重门 ★★ 2026-10-02 接线轮订正：**内码 0x96 无 wire 源（客户端不可达）⇒ 本构建该 case 是死码**，端到端用例已改为断言不可达 ⇒ 阶梯 L5→L4（gs_gap_reconcile 的「客户端可达口径」自动告警此项）"	A-二进制
+0x97	0x3E	Kin:EndEventChip	活动/奖励	-	-	sub_14030a640	L3 帧取证	-	-	docs/活动奖励族_地址簇取证_2026-10-18.md	EndEventChip：760B，原版无发送调用、无 a2 读 ⇒ 过门即吞；已同形实装	B-结构
+0x98	0x98	GCUseRenaChangeZenRecv	活动/奖励	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkRenaChangeZen	-	.ida-mcp/_l0_identity_live_2026-09-25.md	"★ 第八十八轮：Disabled 组 GCUseRenaChangeZenRecv —— 原版日志串自报家门 ""Disabled, Contact the provider.""，无条件打日志后吞掉；无五重门"	A-二进制
+0x9A	0x81	Kin:BloodCastle	活动/奖励	-	-	sub_1402d35c0	L1 有名	-	-	-	-	B-结构
+0x9D	0x82	CGRequestLottoRegister	活动/奖励	-	-	sub_14030a6d0	L3 帧取证	-	-	docs/活动奖励族_地址簇取证_2026-10-18.md	抽签登记：只发 DEVS（sub_1404CA2E0），客户端无回帧；serial 解析 [3]/[7..8]/[12..13] 已实装	A-二进制
+0xA0	0xA0	Kin:QuestInfo	任务	-	-	sub_1404227b0	L5 实装	QuestProtocol.CgQuestInfo	-	docs/Quest状态位图_0xA0_0xA2取证_2026-09-26.md	★ 第一百零七轮（2026-09-26）：取证 + **实装**（QuestProtocol.BuildQuestInfoReply + GameServerHost.HandleQuestInfo）—— 54 B 帧 C1 36 C0 C8 + sess+1816..1865 共 50 B 原样回显；六关门（五重门 + sess+1866==0 一次性闸门，动作尾置 1）；不接包；零表依赖。端到端用例 = RunQuestFamilyTestAsync（回帧 54 B + 二次静默 + 位图全 0 自证）；变异 2 跑全 RED（掩码/字节下标）	B-结构
+0xA2	0xB3	Kin:QuestState	任务	-	-	sub_140422860	L5 实装	QuestProtocol.CgQuestState	-	docs/Quest状态位图_0xA0_0xA2取证_2026-09-26.md	★ 第一百零七轮续四（2026-09-26）：取证 + **读侧完整实装** —— 四道门（TryResolveQuestRecord）+ 124 B 需求判定（CheckQuestRequirement）+ 物品计数（CountInventoryItem = sub_14038FE90 逐条复刻）；不满足 ⇒ 回 6 B C1 06 86 ⟨ID⟩ FF ⟨位图字节⟩。端到端用例 = RunQuestFamilyTestAsync（quest 0 + 新角色 ⇒ C1 06 86 00 FF 00）。⚠ **需求满足支仍开**（位图置位 + 写侧三函数 sub_140429DE0/14042B990/140429CD0）；⚠ type 4 进度表未建模（该行跳过，登记偏差）	B-结构
+0xA7	0xC8	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14041c970	L2 有handler	-	-	-	-	-
+0xA9	0xA9	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14041c9e0	L2 有handler	-	-	-	-	-
+0xAA	0xAA	Kin:Effect	effect/状态	-	-	sub_140350c10	L1 有名	-	-	-	-	B-结构
+0xAB	0xAB	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallowAB	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0xAC	0xAC	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallowAC	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0xAE	0xAE	Kin:Helper	Bot	-	-	sub_140371f30	L1 有名	-	-	-	-	B-结构
+0xAF	0xAF	-	未归类	#20	-	sub_1404d6b30	L3 帧取证	-	-	docs/交易组队族_地址簇首批取证_2026-09-28.md	★★ 2026-10-16 反汇编层全解（Hex-Rays 失败 MERR_BADFRAME，根因=两支 rand()%1000 条件跳转进 .themida VM 段；函数本就在 IDB。★ 伪码库属**类②「键在、值为空」=反编译失败**，不是「库里没这个键」，见 _tp/伪码库缺档筛选_2026-10-16.md）。**0xAF 是多路复用码族，帧[3]=子码，合法 7 路（4=default 非 handler）**：子码1=sub_1404D6B30 跨服移动鉴权（签名/回帧 C1 05 AF 01 <code>/7 结果码/末段→sub_1404AD190 移动引擎）· 子码2=sub_1404D79F0 弹回 · 子码3=sub_1401B9700 列表帧 C2<len:2BE>AF 03 · 子码5=sub_1401B9920 ★混沌城堡取许可（日志串自报 GDChaosCastleSurvivalGetPermission，回帧 C1 07 AF 05，13 个 code）· 子码6=sub_1401BA130 弹回 · 子码7=sub_1401BA1F0 入场 C2 00 07 AF 07 · 子码8=sub_1401BA0D0 清 obj+0x980 旗。★ 两个子系统：子码1/2 用 qword_144687AD0（走共享守卫 sub_1404A8D10）·子码3/5/6/7/8 用 off_14089D470（各自内联五重门）⇒ 码名 CGMapServerMoveAuthRecv 只对得上子码1/2。★ 0x1404D79F0 定案=子码2；★ obj+0x48C(=1164) 交易/组队状态位（清三段掩码逐位吻合）；★ qword_144829228（采集清单7号内部通道句柄）新增消费者=子码5/7。⚠ 业务分支仍待接线	-
+0xB0	0xB0	-	未归类	#19	CGSkillAttackRecv · CGDurationSkillAttackRecv	sub_140484450	L4 注册	SkillAttackProtocol.CgUnknownB0	-	docs/技能攻击族_地址簇取证_2026-10-18.md	未定名：调防复制 sub_1401AC690 + 两个未展开件；语义待定性	-
+0xB1	0x96	CGMapServerMoveAuthRecv	移动/地图	#16	CGChatRecv · CGChatWhisperRecv	sub_14041cc00	L3 帧取证	-	-	docs/九码共享handler定性_2026-10-18.md	子码门+兜底（case 177）：仅 sub==1 走真实分支；domains 表给出真实入口 0x14041CC00（主档误标）	A-二进制
+0xB2	0x83	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkPacketLogB2	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮（2026-09-25）：PacketUnk 组 —— 帧打 [PacketUnk] 包头行 + [PacketInfo] 21 段 dump 后吞掉；帧[3]==0 静默（case 体 if((_BYTE)v15) 直证）；无五重门	-
+0xB3	0x61	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallowB3	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0xB4	0xB4	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallowB4	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0xB5	0xB5	-	-	-	-	-	L5 实装	SwallowedPacketProtocol.CgUnkSwallowB5	-	.ida-mcp/_l0_identity_live_2026-09-25.md	★ 第八十八轮：吞掉组 —— 原版 case 体为空（0x89..0xB4 五空标签落 0xB5 的 return;；主跳转表 106 表洞证六码走 cmp 树）；无日志无帧无五重门	-
+0xB7	0xB7	-	未归类	#3	-	sub_1401b5790	L2 有handler	-	-	-	-	-
+0xB9	0xB9	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_140421850	L2 有handler	-	-	-	-	-
+0xBC	0xBC	-	未归类	#12	-	sub_1403a1f90	L3 帧取证	-	-	docs/九码共享handler定性_2026-10-18.md	子码门+兜底（case 188）；domains 给出真实入口 0x1403A1F90（主档误标）	-
+0xBD	0x33	-	未归类	#6	-	-	L3 帧取证	-	-	docs/九码共享handler定性_2026-10-18.md	★ B′：位图白名单 521=0x209=bits{0,3,9} ⇒ 合法子码 {0,3,9}；真实入口 0x1402591B0	-
+0xBE	0xBE	-	未归类	#6	-	sub_1402591b0	L2 有handler	-	-	-	-	-
+0xBF	0xBF	-	未归类	#10	-	sub_1403732a0	L5 实装	ItemFamilyProtocol.CgItemEffectToggle	-	docs/CG BF20 入口与Effect表定界_2026-09-20.md	入口与四条归宿取证结项（一手 sub_140378A80 全文 + return 1 位置改判）；★ 二十轮后现状：兜底回帧/ItemGroup22 早退/召唤类接管判定 + **归宿④ 效果开关路双向已接**（EffectInstances）；仍不接：召唤类成功支（需求属性门 + 消息表 902..905）与特例四码路；★ 四十七轮补接子码 0x85（查询——28B 帧头原版为栈残留 ⇒ 不发计数）/0x86（执行——目标槽写入者伪码库零命中 ⇒ 零像 result 3）——归属订正：一级码 0x55 真身是公会 sub_140366060，本两码宿主 = 0xBF 内层 switch	-
+0xC0	0x50	CGFriendListRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020c520	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	好友列表请求：C1 12 60 + 槽 + 自己名10B + 全局开关字节	D-不可查
+0xC1	0x51	CGFriendAddRequestRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020c7e0	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	★ 原版串名即 CFriendSystem::FriendAddRequest：C1 1A 63 + 槽 + 自己名 + 目标名	D-不可查
+0xC2	0xF1	CGFriendAddWaitingRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020cbd0	L5 实装	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	★ 客户端可达（真帧 c1 18 f1 01）×4：C1 1A 64 + 客户端sub回显 + 槽 + 自己名 + 目标名	D-不可查
+0xC3	0x52	CGFriendAddAnswerRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020cdb0	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 1A 65 + 槽 + 自己名 + 客户端[3..12] 10B	D-不可查
+0xC4	0x4A	CGFriendDelRequestRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020c680	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 12 62 + 槽 + 自己名10B + 客户端[3] 回显	D-不可查
+0xC5	0xC5	CGFriendMailSendRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020d130	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C2 变长(体长+88) 70：邮件发送；体长>0x3E8 走 D460 拒（未接线）	D-不可查
+0xC7	0x30	CGFriendMailReadRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020d7a0	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 12 72：★ 索引在名字之前（[6..7]=客户端[4..5]，名@[8..17]）	D-不可查
+0xC8	0x40	CGFriendMailEraseRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020d920	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 12 73：与 0xC7 同形	D-不可查
+0xC9	0x9F	CGFriendMailListRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020d650	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 10 71 + 槽 + 自己名（无客户端载荷）	D-不可查
+0xCA	0x3D	CGFriendOptionRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020cf70	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 1A 66 + 槽 + 自己名 + 客户端[3..12] 10B	D-不可查
+0xCB	0x19	CGFriendChatRecv	好友	#22	CGFriendAddRequestRecv · CGFriendListRecv	sub_14020daa0	L3 帧取证	-	-	docs/好友系统族_地址簇取证_2026-10-18.md	C1 20 74 32B：槽 + 自己名 + 客户端[3..12]/[14..15]/[16..19]（[13] 不转发）	D-不可查
+0xCD	0xCD	-	未归类	#8	-	sub_1402cd650	L2 有handler	-	-	-	-	-
+0xD0	0xD0	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_140422b80	L4 注册	ItemFamilyProtocol.CgItemFamilyD0	-	docs/覆盖对账与Lua资源_2026-09-18.md	★ 物品族**码族**（一级码 208）；二级子码表一手已取：05/06(return) · 07→sub_140422B80 · 08→sub_140422ED0 · 09→sub_1403EEAE0 · 0A→sub_1403EECE0 · 10→sub_1403EEE30 · F0→sub_140438050 · F2→sub_14039BCD0(开箱)。子码帧解析与回帧未实装	-
+0xD1	0xD1	-	-	-	-	sub_1403a8800,sub_1403a88d0	L3 帧取证	SwallowedPacketProtocol.CgUnkPacketLogD1	-	docs/R-05-D1-EB-subcode-evidence.md	子码级部分覆盖：D1/00 closed Kanturu 查询准确回 12B；D1/01 state=0 只记原版日志、不回帧且不改成员。其余有效活动态入场状态机及未知子码全集行为未完成；不得外推为一级码完成。	-
+0xD2	0xD2	Kin:CashShop	交易/商店	-	-	sub_1402de100	L1 有名	-	-	-	-	B-结构
+0xD3	0x24	Kin:Beattack	反外挂	-	-	sub_140482d60	L3 帧取证	-	-	docs/技能攻击族_地址簇取证_2026-10-18.md	被击：簇内 12095B 未逐段读；过门 + 帧层就位	B-结构
+0xD7	0xA2	AntiHack::MapMoveDistance	反外挂	-	-	sub_14041ced0	L5 实装	-	-	.ida-mcp/dyn/step7_对表动态验证_底稿_2026-10-02.md	★ step7（2026-10-02）：真·普通走路实装（sub_14041CED0 全文 + x64dbg 活值：距离门 dword_1444D43AC/43B0=15/15、方向表 word_140826940 8向 live 直读）—— ★ 语义改判：旧名 AntiHack::MapMoveDistance 系名映射器把日志串当函数名；采集 ×22「quest wire 0xA2」帧实为走路帧；门链=距离①②/碰撞&0xC→弹回(合成C1 0A 10调0x10)→广播 C1 08 3D；★ step8（2026-10-03）步进 tick 引擎已实装（sub_1403CF400 全文：间隔=+978 默认250ms+慢速旗300/偶方向×1.3、碰撞门&4/&8→清态+弹回、步号<15 硬门、不发帧；host 字典承载+属主校验）；未建模：+128模式旗/装备门/占位位图&2/限制地图门/sub_1403D53D0/+978模板链	D-不可查
+0xDB	0xDB	GDReqCanPartyEnter	活动/奖励	-	-	sub_1401df170	L1 有名	-	-	-	-	A-二进制
+0xDD	0xDD	CGReqDSNEnter	活动/奖励	-	-	sub_1401ed0a0	L1 有名	-	-	-	-	A-二进制
+0xDF	0x43	-	未归类	#8	-	sub_1402cace0	L2 有handler	-	-	-	-	-
+0xE1	0xE1	Kin:GuildAssignStatus	公会	-	-	sub_140365be0	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇二批：世界同态忠实错误路径实装（0x50→E2 04 · 0x53→B1 00 · 0xE1→result16 · 0xE2→result 0x10 · 0xE9→E2 03）+ 集成第 ⑧ 步端到端断言；⚠ +1368 旗默认 true 未证挂账	B-结构
+0xE2	0xE2	Kin:GuildAssignType	公会	-	-	sub_140366e90	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇二批：世界同态忠实错误路径实装（0x50→E2 04 · 0x53→B1 00 · 0xE1→result16 · 0xE2→result 0x10 · 0xE9→E2 03）+ 集成第 ⑧ 步端到端断言；⚠ +1368 旗默认 true 未证挂账	B-结构
+0xE5	0x90	Kin:RelationShipReq	公会	-	-	sub_140366fb0	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	B-结构
+0xE6	0xE6	Kin:RelationShipAns	公会	-	-	sub_140367600	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇三批：0xE6 邀请中继支实装（confirm≠1 ⇒ 向目标发 C1 08 E6 ⟨值⟩⟨类型⟩ 0x20 ⟨idx BE⟩，不碰公会对象）+ 目标门失败 E2 03 + confirm==1 静默；★ 订正：中继/通知帧 code 字节 0xE6（首批判读误作 0xE2，0xE5 通知帧同误）	B-结构
+0xE7	0xE7	Kin:MiniMapPos	移动/地图	-	-	sub_1403bc830	L1 有名	-	-	-	-	B-结构
+0xE8	0xE8	CGGoblinCombinationMixRecv	物品/背包	-	-	sub_14020df30	L1 有名	-	-	-	-	D-不可查
+0xE9	0xE9	Kin:UnionList	公会	-	-	sub_140367880	L5 实装	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇二批：世界同态忠实错误路径实装（0x50→E2 04 · 0x53→B1 00 · 0xE1→result16 · 0xE2→result 0x10 · 0xE9→E2 03）+ 集成第 ⑧ 步端到端断言；⚠ +1368 旗默认 true 未证挂账	B-结构
+0xEB	0xEB	-	-	-	-	sub_140367960	L3 帧取证	SwallowedPacketProtocol.CgUnkPacketLogEB	-	docs/R-05-D1-EB-subcode-evidence.md	子码级部分覆盖：EB/01 仅实现无公会对象时原版 4B 拒绝；有公会时的会长/联盟校验及 EXDS F9/E0 关系解除事务未实现，其他子码按 PacketUnk。不得外推为一级码完成。	-
+0xEC	0x3C	Kin:GuildMaster	公会	-	-	sub_140411830	L1 有名	-	-	-	-	B-结构
+0xED	0xED	Kin:GuildMatching	公会	-	-	sub_140367cd0	L3 帧取证	-	-	docs/公会码族_地址簇取证_2026-09-29.md	公会簇帧层（GuildProtocol.cs）：错误帧家族 + 回帧构造器 + DS '0x38' 帧家族；业务分支待接线（未建模公会对象/状态字）	B-结构
+0xEF	0xEF	PMATCHING	组队	-	-	sub_140264ca0	L1 有名	-	-	-	-	D-不可查
+0xF1	0x4D	-	-	-	-	sub_14041d6a0	L5 实装	GameProtocol.CgAccountFamily,JoinAuthProtocol.ClientCode	-	docs/GameServer_现状总账_2026-09-15.md	账号族：登录帧 C1 … F1 01 → JG C1 78 01 → 回 C1 05 22 FE ⟨码⟩（结果码语义见 JS 总账）	-
+0xF3	0x01	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14036a210	L5 实装	GameProtocol.CgCharacterFamily,AddPointProtocol.CgFamily	-	docs/选角回帧_140B权威布局.md	选角 140B 逐槽权威布局 + F3 四子码链路定案	-
+0xF4	0xF4	-	未归类	#1	-	sub_1402b82f0	L2 有handler	-	-	-	-	-
+0xF6	0xF6	-	未归类	#18	CGRuudShopBuy	sub_140430f30	L2 有handler	-	-	-	-	-
+0xF7	0x37	CGImperialGuardianRenewalReqEnterRecv	未归类	#5	CGImperialGuardianRenewalReqEnterRecv · CGDisassembleSystemDisassemblingRecv	sub_140240400	L2 有handler	-	-	-	-	D-不可查
+0xF8	0xF8	-	未归类	#9	-	sub_140362400	L2 有handler	-	-	-	-	-
+0xFB	0xFB	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14041f320	L2 有handler	-	-	-	-	-
+0xFC	0xFC	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14041f460	L2 有handler	-	item-use-accept-24B-slot-map	-	-	-
+0xFD	0xFD	-	未归类	#16	CGChatRecv · CGChatWhisperRecv	sub_14041f4f0	L2 有handler	-	-	-	-	-
+0xFE	0xFE	-	未归类	#2	-	sub_14005cf70	L4 注册	ScriptPacketChannel.CgScriptPacket	item-get-gold-bag-22B	-	-	-

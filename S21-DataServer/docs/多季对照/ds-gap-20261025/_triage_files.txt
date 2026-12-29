@@ -1,0 +1,291 @@
+hits	file	patterns
+165	S21-GameServer/docs/GameServer_流水归档_2026-09-27.md	p04_通配45_66:1 p05_A档:1 p06_60_66:1 p09_断言数:16 p16_入库:55 p18_已验证:2 p19_注册键320:26 p21_发送点:59 p22_真帧:4
+84	_功能面对照/data/ds-gap-20261025/DS-L3-非包面与交付复核.md	p01_CaptureOnly:27 p02_206处:1 p07_4调用点:1 p08_1755:1 p09_断言数:2 p10_文件数:2 p11_覆盖率8487:1 p13_零判定:1 p14_BuildDSFrame:2 p15_社交70_73:2 p16_入库:22 p17_FeatureCatalog:2 p19_注册键320:1 p21_发送点:11 p22_真帧:7 p23_SQL口径:1
+83	_函数对照表/S21-DataServer/07-活动副本与专属玩法-1.md	p01_CaptureOnly:81 p21_发送点:2
+68	S21-GameServer/docs/GameServer_代码地图_2026-09-20.md	p04_通配45_66:1 p07_4调用点:1 p09_断言数:6 p14_BuildDSFrame:1 p16_入库:27 p18_已验证:1 p19_注册键320:4 p21_发送点:26 p22_真帧:1
+61	_函数对照表/S21-DataServer/05-道具与仓库.md	p01_CaptureOnly:59 p06_60_66:2
+53	_函数对照表/S21-DataServer/02-协议分发与登录链.md	p01_CaptureOnly:46 p17_FeatureCatalog:1 p21_发送点:6
+50	_函数对照表/S21-DataServer/08-攻城与阵营战-1.md	p01_CaptureOnly:49 p21_发送点:1
+50	S21-GameServer/docs/EC族_29子码取证_2026-10-18.md	p07_4调用点:1 p16_入库:7 p19_注册键320:5 p21_发送点:37
+48	_函数对照表/S21-DataServer/08-攻城与阵营战-2.md	p01_CaptureOnly:42 p16_入库:1 p21_发送点:5
+40	_功能面对照/29-DS-多赛季与当前树剩余缺口-2026-10-25.md	p01_CaptureOnly:6 p05_A档:3 p07_4调用点:1 p09_断言数:3 p11_覆盖率8487:1 p12_覆盖比:2 p13_零判定:2 p14_BuildDSFrame:2 p16_入库:6 p18_已验证:3 p19_注册键320:1 p20_9个A:1 p21_发送点:6 p22_真帧:3
+39	_函数对照表/S21-DataServer/07-活动副本与专属玩法-2.md	p01_CaptureOnly:38 p21_发送点:1
+35	_函数对照表/S20-EXDataServer/03-好友数据存取.md	p01_CaptureOnly:16 p16_入库:2 p21_发送点:17
+35	_函数对照表/S21-EXDataServer/03-好友数据存取.md	p01_CaptureOnly:16 p16_入库:2 p21_发送点:17
+32	_函数对照表/S21-DataServer/06-任务系统.md	p01_CaptureOnly:27 p21_发送点:5
+32	_函数对照表/S21-DataServer/11-补齐与广播处理器.md	p01_CaptureOnly:32
+30	S21-GameServer/docs/全族回帧横扫_2026-10-19.md	p04_通配45_66:8 p19_注册键320:13 p21_发送点:9
+27	_函数对照表/S20-JoinServer/03-账号与注册.md	p01_CaptureOnly:9 p16_入库:2 p21_发送点:16
+25	_函数对照表/S21-DataServer/03-角色与账号.md	p01_CaptureOnly:14 p21_发送点:11
+25	_函数对照表/S21-JoinServer/03-账号与注册.md	p01_CaptureOnly:3 p21_发送点:22
+25	Common/Docs/六服实施记录与路线图.md	p01_CaptureOnly:16 p09_断言数:3 p18_已验证:5 p19_注册键320:1
+24	_功能面对照/02-物品背包仓库与商店.md	p06_60_66:1 p09_断言数:1 p17_FeatureCatalog:1 p19_注册键320:20 p21_发送点:1
+24	文档/设计_文档整理现况单页与前门减脂_2026-10-24.md	p16_入库:22 p18_已验证:2
+23	_功能面对照/16-JoinServer-S21原版逐功能对照与缺口_2026-10-24.md	p01_CaptureOnly:9 p16_入库:3 p21_发送点:10 p22_真帧:1
+23	_功能面对照/game/GS-功能面补完-2026-10-24/D-社交经济业务支路.md	p01_CaptureOnly:9 p14_BuildDSFrame:4 p17_FeatureCatalog:3 p19_注册键320:4 p21_发送点:3
+22	_功能面对照/11-死接线与未生效登记普查.md	p01_CaptureOnly:5 p04_通配45_66:1 p14_BuildDSFrame:3 p17_FeatureCatalog:3 p21_发送点:10
+22	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/E-持久化配置与台架.md	p01_CaptureOnly:14 p09_断言数:2 p16_入库:1 p19_注册键320:4 p21_发送点:1
+22	_函数对照表/03-安全与缺陷发现.md	p01_CaptureOnly:5 p14_BuildDSFrame:1 p19_注册键320:4 p21_发送点:11 p22_真帧:1
+22	_函数对照表/S21-DataServer/10-交易与聊天.md	p01_CaptureOnly:13 p19_注册键320:8 p21_发送点:1
+21	_功能面对照/exdata/EXDS复查-2026-10-24/B-持久化配置与台架实测.md	p01_CaptureOnly:16 p21_发送点:5
+20	_函数对照表/S21-DataServer/13-数据存取与存档.md	p01_CaptureOnly:10 p17_FeatureCatalog:8 p21_发送点:2
+20	S21-GameServer/docs/GS_JoinServer链路缺陷_2026-10-25.md	p01_CaptureOnly:2 p19_注册键320:1 p21_发送点:17
+20	S21-JoinServer/docs/JoinServer_现状总账_2026-09-16.md	p01_CaptureOnly:4 p16_入库:6 p19_注册键320:1 p21_发送点:9
+19	_函数对照表/S21-DataServer/09-公会与社交.md	p01_CaptureOnly:17 p21_发送点:2
+18	_功能面对照/data/ds-gap-20261025/DS-订正单.md	p01_CaptureOnly:2 p05_A档:2 p06_60_66:1 p09_断言数:1 p12_覆盖比:1 p14_BuildDSFrame:1 p15_社交70_73:1 p16_入库:1 p17_FeatureCatalog:1 p18_已验证:2 p19_注册键320:1 p21_发送点:2 p22_真帧:1 p23_SQL口径:1
+18	_功能面对照/join/js-gap/JS-D.md	p01_CaptureOnly:9 p16_入库:1 p21_发送点:7 p22_真帧:1
+18	_函数对照表/S21-DataServer/08-攻城与阵营战-3.md	p01_CaptureOnly:15 p21_发送点:3
+18	_功能面对照/15c-物品仓库商店·第七季补列.md	p07_4调用点:3 p16_入库:1 p19_注册键320:1 p21_发送点:13
+18	S21-GameServer/docs/技能表生产数据源取证_2026-09-21.md	p09_断言数:12 p19_注册键320:4 p21_发送点:2
+17	_功能面对照/16-ChatServer-S21原版逐功能对照与缺口_2026-10-24.md	p01_CaptureOnly:13 p09_断言数:3 p22_真帧:1
+16	_功能面对照/join/js-gap/JS-A.md	p01_CaptureOnly:2 p16_入库:7 p21_发送点:7
+16	_功能面对照/15h-社交聊天与运营·第七季补列.md	p15_社交70_73:2 p19_注册键320:5 p21_发送点:8 p22_真帧:1
+15	_功能面对照/data/ds-gap/DS-M-镜像面与部署面.md	p01_CaptureOnly:6 p05_A档:1 p08_1755:1 p13_零判定:3 p16_入库:1 p19_注册键320:3
+15	_函数对照表/S21-JoinServer/01-宿主与入口.md	p01_CaptureOnly:8 p19_注册键320:1 p21_发送点:5 p22_真帧:1
+15	S21-GameServer/docs/vtable导出与间接调用解析_2026-10-19.md	p09_断言数:3 p21_发送点:12
+15	S21-GameServer/docs/物品修理_0x34计价取证_2026-09-27.md	p09_断言数:8 p19_注册键320:7
+15	S21-GameServer/docs/UL2批量抬档_2026-10-19.md	p16_入库:2 p19_注册键320:1 p21_发送点:12
+14	_功能面对照/connect/CS-配置与日志面台账.md	p01_CaptureOnly:1 p19_注册键320:2 p21_发送点:11
+14	_功能面对照/game/GS-功能面补完-2026-10-24/E-成长战斗任务与运营.md	p04_通配45_66:1 p19_注册键320:3 p21_发送点:10
+14	_函数对照表/S21-GameServer/17-自检与金标台架-2.md	p09_断言数:2 p16_入库:1 p19_注册键320:1 p21_发送点:10
+14	S21-ChatServer/docs/ChatServer_二进制差异_32158_vs_ea6294_2026-10-23.md	p09_断言数:3 p10_文件数:1 p19_注册键320:10
+13	_函数对照表/S21-EXDataServer/02-协议封包与分发.md	p01_CaptureOnly:2 p21_发送点:11
+13	_函数对照表/S21-GameServer/09-地图与传送.md	p09_断言数:1 p19_注册键320:7 p21_发送点:5
+13	_功能面对照/03-技能战斗与数值成长.md	p17_FeatureCatalog:10 p19_注册键320:1 p21_发送点:2
+12	_功能面对照/06b-组队交易与好友黑名单.md	p01_CaptureOnly:1 p15_社交70_73:1 p17_FeatureCatalog:4 p21_发送点:6
+12	_功能面对照/connect/cs-recheck2/laneB-host.md	p01_CaptureOnly:9 p19_注册键320:2 p21_发送点:1
+12	_功能面对照/05a-任务系统.md	p09_断言数:1 p17_FeatureCatalog:4 p19_注册键320:4 p21_发送点:3
+12	_函数对照表/S21-GameServer/05-道具与背包.md	p19_注册键320:4 p21_发送点:8
+11	_功能面对照/15z-第七季补列总账.md	p01_CaptureOnly:1 p06_60_66:1 p17_FeatureCatalog:1 p21_发送点:8
+11	_功能面对照/16-EXDataServer-S21原版逐功能对照与缺口_2026-10-24.md	p01_CaptureOnly:7 p19_注册键320:1 p21_发送点:3
+11	_函数对照表/S21-DataServer/04-技能与属性.md	p01_CaptureOnly:11
+11	S21-GameServer/docs/GS当前缺陷与缺口登记_2026-10-24.md	p01_CaptureOnly:2 p05_A档:1 p09_断言数:1 p14_BuildDSFrame:1 p15_社交70_73:1 p19_注册键320:1 p21_发送点:4
+11	S21-ChatServer/docs/ChatServer_现状总账_2026-09-17.md	p01_CaptureOnly:2 p09_断言数:2 p16_入库:1 p19_注册键320:6
+11	S21-GameServer/docs/L0_空实现终态_2026-10-18.md	p04_通配45_66:3 p21_发送点:8
+11	文档/项目总览/S21-DataServer_逆向实装总结_2026-09-13.md	p05_A档:6 p16_入库:1 p17_FeatureCatalog:1 p19_注册键320:3
+11	_功能面对照/06a-公会与联盟.md	p09_断言数:1 p14_BuildDSFrame:2 p17_FeatureCatalog:5 p19_注册键320:2 p21_发送点:1
+11	_功能面对照/06c-聊天与ChatServer.md	p09_断言数:5 p19_注册键320:6
+11	_功能面对照/data/ds-gap/DS-G2-粒度与通配.md	p21_发送点:1 p22_真帧:10
+10	_功能面对照/12-校验门与失败方向普查.md	p01_CaptureOnly:5 p05_A档:4 p19_注册键320:1
+10	_功能面对照/23-EXDS-多赛季功能对照进度与缺口_2026-10-24.md	p01_CaptureOnly:7 p21_发送点:3
+10	_功能面对照/connect/cs-recheck2/laneC-anti-test.md	p01_CaptureOnly:1 p21_发送点:9
+10	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/A-分派器全量普查与生命周期.md	p01_CaptureOnly:2 p19_注册键320:5 p21_发送点:3
+10	_功能面对照/exdata/EXDS第三轮-2026-10-25/A-主侧实装体检.md	p01_CaptureOnly:3 p16_入库:6 p21_发送点:1
+10	_函数对照表/S20-EXDataServer/01-宿主与入口.md	p01_CaptureOnly:6 p16_入库:2 p21_发送点:2
+10	S21-EXDataServer/docs/EXDS取证-E主侧体检-2026-10-23.md	p01_CaptureOnly:5 p16_入库:1 p21_发送点:4
+10	S21-EXDataServer/docs/EXDS实装记录-2026-10-23.md	p01_CaptureOnly:3 p09_断言数:1 p19_注册键320:1 p21_发送点:5
+10	_功能面对照/05c-PvP玩法与活动区.md	p09_断言数:2 p17_FeatureCatalog:8
+10	S21-GameServer/docs/槽+220耐久系数分段取证_2026-09-23.md	p09_断言数:5 p19_注册键320:3 p21_发送点:2
+10	S21-GameServer/docs/选角回帧_140B权威布局.md	p09_断言数:6 p19_注册键320:2 p21_发送点:2
+10	_功能面对照/10-各域Top缺口独立复核.md	p14_BuildDSFrame:4 p17_FeatureCatalog:2 p19_注册键320:1 p21_发送点:3
+10	_功能面对照/15g-攻城与公会·第七季补列.md	p14_BuildDSFrame:3 p17_FeatureCatalog:6 p21_发送点:1
+9	_功能面对照/21-JoinServer-缺口修复实施-2026-10-24.md	p01_CaptureOnly:6 p21_发送点:2 p22_真帧:1
+9	_函数对照表/S21-EXDataServer/01-宿主与入口.md	p01_CaptureOnly:9
+9	_函数对照表/S21-EXDataServer/04-配置与国际化.md	p01_CaptureOnly:9
+9	S21-ChatServer/docs/2026-10-24-ChatServer-缺口修复与验收.md	p01_CaptureOnly:5 p16_入库:1 p19_注册键320:3
+9	_功能面对照/01b-角色生命周期与存档.md	p07_4调用点:2 p21_发送点:7
+9	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/D-组队匹配与MuHelperPlus.md	p09_断言数:1 p19_注册键320:7 p21_发送点:1
+9	_函数对照表/S21-GameServer/04-技能与装备-2.md	p09_断言数:2 p21_发送点:7
+9	_功能面对照/data/ds-gap/DS-G4-帧语义.md	p19_注册键320:1 p22_真帧:8
+9	_函数对照表/S21-GameServer/11-Lua 桥接与脚本.md	p19_注册键320:4 p21_发送点:5
+8	_功能面对照/28-ConnectServer-第二轮复核与剩余缺口_2026-10-25.md	p01_CaptureOnly:1 p16_入库:2 p19_注册键320:1 p21_发送点:4
+8	_功能面对照/data/ds-gap/DS-G5-非分派面.md	p01_CaptureOnly:4 p21_发送点:4
+8	S21-EXDataServer/docs/2026-10-24-缺口修复与验收.md	p01_CaptureOnly:4 p16_入库:3 p21_发送点:1
+8	S21-EXDataServer/docs/EXDS二轮对照-多赛季功能缺口-2026-10-24.md	p01_CaptureOnly:4 p16_入库:1 p19_注册键320:2 p21_发送点:1
+8	_功能面对照/09-通配SubHead吞写帧系统核查.md	p04_通配45_66:4 p05_A档:2 p17_FeatureCatalog:1 p19_注册键320:1
+8	_功能面对照/connect/cs-recheck2/laneA-tcp.md	p07_4调用点:1 p16_入库:1 p21_发送点:6
+8	_功能面对照/04a-移动视口传送与地图.md	p09_断言数:4 p19_注册键320:1 p21_发送点:3
+8	_功能面对照/join/js-gap/JS-C.md	p09_断言数:2 p16_入库:1 p19_注册键320:1 p21_发送点:4
+8	S21-GameServer/docs/2026-10-25-第七批-JS联动链路.md	p19_注册键320:2 p21_发送点:6
+8	文档/推进方式评估_2026-09-28.md	p21_发送点:8
+7	_功能面对照/16-GS功能面总对照-2026-10-24.md	p01_CaptureOnly:3 p05_A档:1 p14_BuildDSFrame:2 p21_发送点:1
+7	_功能面对照/18-GS修复施工账-2026-10-24.md	p01_CaptureOnly:1 p16_入库:5 p19_注册键320:1
+7	_函数对照表/S20-ChatServer/01-宿主与入口.md	p01_CaptureOnly:5 p21_发送点:2
+7	S21-EXDataServer/docs/EXDS取证-D老季交叉-2026-10-23.md	p01_CaptureOnly:1 p19_注册键320:2 p21_发送点:4
+7	S21-GameServer/docs/Lua桥接层规格_2026-09-19.md	p04_通配45_66:2 p09_断言数:1 p21_发送点:4
+7	_功能面对照/data/ds-gap/DS-G1-新文件补判.md	p05_A档:1 p16_入库:1 p19_注册键320:1 p21_发送点:4
+7	_功能面对照/audit-组1-反证.md	p07_4调用点:2 p08_1755:1 p09_断言数:1 p16_入库:1 p21_发送点:2
+7	S21-GameServer/docs/MonsterSetBase_地图配置地形数量清单_2026-10-25.md	p09_断言数:1 p19_注册键320:6
+7	_功能面对照/connect/CS-任务目标推进钩子-本轮实装.md	p16_入库:2 p19_注册键320:2 p21_发送点:3
+7	_功能面对照/04b-怪物NPC世界模拟与对话.md	p17_FeatureCatalog:5 p21_发送点:2
+7	_功能面对照/15i-协议加密与脚本宿主·第七季补列.md	p17_FeatureCatalog:2 p21_发送点:5
+7	_功能面对照/connect/CS-version.dat与A8正文取证.md	p19_注册键320:1 p21_发送点:6
+7	_函数对照表/S21-GameServer/01-宿主与协议分发.md	p19_注册键320:2 p21_发送点:5
+7	_函数对照表/S21-GameServer/03-角色与玩家.md	p19_注册键320:5 p21_发送点:2
+6	_功能面对照/data/ds-gap-20261025/DS-L2-帧面与分支复核.md	p01_CaptureOnly:1 p05_A档:1 p12_覆盖比:1 p16_入库:2 p19_注册键320:1
+6	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/B-好友列表与邮件族.md	p01_CaptureOnly:2 p19_注册键320:1 p21_发送点:3
+6	_功能面对照/exdata/EXDS复查-2026-10-24/A-分派器与消息面复核.md	p01_CaptureOnly:1 p19_注册键320:1 p21_发送点:4
+6	_函数对照表/S20-ConnectServer/03-配置与国际化.md	p01_CaptureOnly:6
+6	_函数对照表/S20-EXDataServer/04-配置与国际化.md	p01_CaptureOnly:6
+6	_函数对照表/S20-JoinServer/01-宿主与入口.md	p01_CaptureOnly:6
+6	_函数对照表/S21-ConnectServer/03-配置与国际化.md	p01_CaptureOnly:6
+6	S21-EXDataServer/docs/EXDS取证-A好友核心族-2026-10-23.md	p01_CaptureOnly:1 p19_注册键320:1 p21_发送点:4
+6	S21-JoinServer/docs/JoinServer_修复契约_2026-11.md	p01_CaptureOnly:2 p19_注册键320:1 p21_发送点:3
+6	_功能面对照/join/js-gap/JS-E.md	p08_1755:1 p19_注册键320:1 p21_发送点:4
+6	_功能面对照/15d-技能战斗与数值成长·第七季补列.md	p09_断言数:5 p21_发送点:1
+6	_功能面对照/15e-移动与世界模拟·第七季补列.md	p09_断言数:1 p17_FeatureCatalog:1 p21_发送点:4
+6	_函数对照表/S21-GameServer/04-技能与装备-1.md	p09_断言数:1 p19_注册键320:2 p21_发送点:3
+6	S21-GameServer/docs/CG BF20 入口与Effect表定界_2026-09-20.md	p09_断言数:2 p21_发送点:4
+6	S21-GameServer/docs/sol2总注册器_0x14002E120取证_2026-10-12.md	p09_断言数:1 p16_入库:1 p19_注册键320:2 p21_发送点:2
+6	_功能面对照/connect/CS-公会GS投影-本轮实装.md	p14_BuildDSFrame:2 p18_已验证:1 p19_注册键320:3
+6	S21-GameServer/docs/Quest状态位图_0xA0_0xA2取证_2026-09-26.md	p16_入库:1 p19_注册键320:1 p21_发送点:4
+6	_功能面对照/05b-攻城战与守卫.md	p17_FeatureCatalog:3 p21_发送点:3
+6	_功能面对照/15f-任务与活动·第七季补列.md	p17_FeatureCatalog:2 p19_注册键320:3 p21_发送点:1
+6	_功能面对照/15a-账号登录·第七季补列.md	p19_注册键320:1 p21_发送点:5
+6	_函数对照表/S20-ConnectServer/05-自检台架.md	p21_发送点:6
+6	_函数对照表/S20-GameServer/01-宿主与入口.md	p21_发送点:6
+6	_函数对照表/S20-JoinServer/02-协议封包与分发.md	p21_发送点:6
+6	_函数对照表/S21-JoinServer/04-取证探针.md	p21_发送点:6
+5	_功能面对照/16-ConnectServer-S21原版逐功能对照与缺口-2026-10-24.md	p01_CaptureOnly:1 p16_入库:1 p21_发送点:3
+5	_功能面对照/16-JoinServer实装状态订正.md	p01_CaptureOnly:2 p19_注册键320:2 p21_发送点:1
+5	_功能面对照/chat/chat-current/CHAT-CURRENT.md	p01_CaptureOnly:5
+5	_函数对照表/S21-ConnectServer/01-宿主与入口.md	p01_CaptureOnly:2 p21_发送点:3
+5	_函数对照表/S21-DataServer/01-宿主与入口.md	p01_CaptureOnly:5
+5	_函数对照表/S21-DataServer/14-配置与国际化.md	p01_CaptureOnly:5
+5	文档/项目总览/权威源声明_2026-09-11.md	p01_CaptureOnly:1 p10_文件数:2 p16_入库:1 p19_注册键320:1
+5	文档/项目总览/项目总览_2026-09-11.md	p01_CaptureOnly:4 p16_入库:1
+5	_功能面对照/game/GS-功能面补完-2026-10-24/B-世界模拟与怪物NPC.md	p09_断言数:2 p17_FeatureCatalog:1 p21_发送点:2
+5	文档/工具与数据源索引_2026-09-21.md	p09_断言数:1 p16_入库:3 p22_真帧:1
+5	_功能面对照/data/ds-gap-20261025/DS-L1-多赛季矩阵与裁决.md	p12_覆盖比:1 p18_已验证:1 p19_注册键320:2 p22_真帧:1
+5	_功能面对照/audit-组2-反证.md	p14_BuildDSFrame:1 p17_FeatureCatalog:2 p19_注册键320:2
+5	_函数对照表/S21-GameServer/08-公会社交与组队.md	p14_BuildDSFrame:2 p21_发送点:3
+5	_功能面对照/07-运营活动奖励与商业化.md	p17_FeatureCatalog:5
+5	_功能面对照/08-协议加密持久化与脚本宿主.md	p17_FeatureCatalog:4 p21_发送点:1
+5	S21-GameServer/docs/会话状态机_2026-09-18.md	p19_注册键320:1 p21_发送点:4
+5	S21-GameServer/docs/视口玩家出现帧取证_2026-09-22.md	p19_注册键320:3 p21_发送点:2
+5	_功能面对照/22-JoinServer-证据缺口补证方案与首批结果-2026-10-24.md	p21_发送点:5
+5	_功能面对照/connect/CS-授权链取证.md	p21_发送点:5
+5	_函数对照表/Common-Protocol/02-协议自检台架.md	p21_发送点:5
+4	_函数对照表/S20-JoinServer/04-配置与国际化.md	p01_CaptureOnly:3 p22_真帧:1
+4	_函数对照表/S21-ChatServer/01-宿主与入口.md	p01_CaptureOnly:3 p22_真帧:1
+4	_函数对照表/S21-ChatServer/10-当前源码索引.md	p01_CaptureOnly:1 p19_注册键320:3
+4	_函数对照表/S21-DataServer/17-自检台架.md	p01_CaptureOnly:1 p19_注册键320:3
+4	_函数对照表/S21-JoinServer/05-配置与国际化.md	p01_CaptureOnly:4
+4	S21-JoinServer/docs/JoinServer_联机对拍与响应布局定案_2026-09-16.md	p01_CaptureOnly:3 p22_真帧:1
+4	_功能面对照/connect/CS-AntiDDos取证.md	p07_4调用点:1 p21_发送点:3
+4	_功能面对照/connect/CS-战斗门链-本轮实装.md	p09_断言数:2 p19_注册键320:2
+4	_功能面对照/game/GS-生产接线与新盲区-本轮实装.md	p09_断言数:1 p16_入库:3
+4	S21-GameServer/docs/L6采集_2026-10-17.md	p16_入库:1 p22_真帧:3
+4	docs/GS逆向速查_MEMORY从文件.md	p18_已验证:1 p19_注册键320:1 p21_发送点:2
+4	_功能面对照/data/ds-gap/DS-F2-帧语义续审.md	p19_注册键320:1 p21_发送点:1 p22_真帧:1 p23_SQL口径:1
+4	_功能面对照/join/js-gap/JS-B.md	p19_注册键320:2 p21_发送点:2
+4	S21-GameServer/docs/地面物品模型取证_2026-09-20.md	p19_注册键320:4
+4	_函数对照表/S20-DataServer/01-宿主与入口.md	p21_发送点:4
+4	_函数对照表/S20-GameServer/07-宿主与协议分发.md	p21_发送点:4
+4	_函数对照表/S21-GameServer/06-战斗与攻击.md	p21_发送点:2 p23_SQL口径:2
+4	_函数对照表/S21-GameServer/10-GameObject 模型与表.md	p21_发送点:4
+4	_功能面对照/data/ds-gap/DS-F1-帧语义续审.md	p22_真帧:4
+3	_函数对照表/S20-ChatServer/05-取证探针.md	p01_CaptureOnly:2 p22_真帧:1
+3	_函数对照表/S20-ChatServer/06-配置与国际化.md	p01_CaptureOnly:3
+3	_函数对照表/S20-DataServer/04-配置与国际化.md	p01_CaptureOnly:3
+3	_函数对照表/S20-GameServer/02-网络与线路.md	p01_CaptureOnly:2 p21_发送点:1
+3	_函数对照表/S20-GameServer/03-配置与国际化.md	p01_CaptureOnly:3
+3	_函数对照表/S21-ChatServer/06-取证探针.md	p01_CaptureOnly:2 p22_真帧:1
+3	_函数对照表/S21-ChatServer/07-配置与国际化.md	p01_CaptureOnly:3
+3	_函数对照表/S21-DataServer/12-协议处理器与通用分发.md	p01_CaptureOnly:3
+3	S21-GameServer/docs/2026-10-24-第五批-好友名册双服验证.md	p01_CaptureOnly:3
+3	S21-GameServer/docs/2026-10-25-GS多赛季功能进度复核与剩余缺口.md	p01_CaptureOnly:2 p19_注册键320:1
+3	S21-GameServer/docs/GS缺口总账_2026-10-25.md	p01_CaptureOnly:1 p16_入库:1 p21_发送点:1
+3	_功能面对照/game/03-EventLoop骨架.md	p09_断言数:1 p16_入库:2
+3	S21-GameServer/docs/交易组队族_地址簇首批取证_2026-09-28.md	p09_断言数:1 p16_入库:1 p21_发送点:1
+3	S21-GameServer/docs/背包槽312B权威布局_2026-09-18.md	p09_断言数:2 p19_注册键320:1
+3	文档/IDA反编译未跟踪变量的解法_2026-09-22.md	p09_断言数:3
+3	文档/审计_重写vs原版_2026-10-17.md	p09_断言数:1 p19_注册键320:2
+3	S21-GameServer/docs/碰撞位图数据源取证_2026-09-22.md	p16_入库:2 p21_发送点:1
+3	文档/IDA_MCP新通道使用要点_2026-09-24.md	p16_入库:1 p21_发送点:2
+3	_功能面对照/connect/CS-槽位与热重载取证.md	p19_注册键320:1 p21_发送点:2
+3	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/C-个人商店0x7C.md	p19_注册键320:1 p21_发送点:2
+3	_函数对照表/人工工单/S20 取证材料（未随仓分发）等7组.md	p19_注册键320:3
+3	S21-GameServer/docs/装载器编排器全量展开_2026-09-28.md	p19_注册键320:3
+3	S21-GameServer/docs/覆盖对账与Lua资源_2026-09-18.md	p19_注册键320:3
+3	_功能面对照/15b-角色生命周期与存档·第七季补列.md	p21_发送点:3
+3	_功能面对照/exdata/EXDS复查-2026-10-24/C-跨赛季差分与端到端.md	p21_发送点:3
+3	_函数对照表/S21-GameServer/17-自检与金标台架-1.md	p21_发送点:3
+3	_函数对照表/探针与片段/02-逆向探针片段.md	p21_发送点:3
+3	S21-GameServer/docs/UL2跟层与指针普查_2026-10-19.md	p21_发送点:3
+3	S21-GameServer/docs/客户端上行码可达集实测_2026-09-28.md	p22_真帧:3
+2	_函数对照表/S20-ConnectServer/01-宿主与入口.md	p01_CaptureOnly:2
+2	_函数对照表/S20-DataServer/06-自检台架.md	p01_CaptureOnly:1 p21_发送点:1
+2	_函数对照表/S20-EXDataServer/02-协议封包与分发.md	p01_CaptureOnly:1 p21_发送点:1
+2	_函数对照表/S20-EXDataServer/06-自检台架.md	p01_CaptureOnly:1 p21_发送点:1
+2	_函数对照表/S20-JoinServer/06-自检台架.md	p01_CaptureOnly:1 p21_发送点:1
+2	_函数对照表/S21-EXDataServer/06-自检台架.md	p01_CaptureOnly:2
+2	S21-JoinServer/docs/JoinServer_分发器取证记录_2026-09-16.md	p01_CaptureOnly:1 p21_发送点:1
+2	S21-ConnectServer/docs/ConnectServer_协议面取证_2026-09-28.md	p07_4调用点:1 p21_发送点:1
+2	_功能面对照/data/ds-merge/NOTES.md	p08_1755:1 p18_已验证:1
+2	_功能面对照/17-GS七季矩阵-2026-10-24.md	p09_断言数:1 p21_发送点:1
+2	_功能面对照/19-ChatServer-S21第二轮功能对照与缺口_2026-10-24.md	p09_断言数:2
+2	_功能面对照/chat/chat-gap2/05-主agent裁决.md	p09_断言数:1 p21_发送点:1
+2	_功能面对照/data/ds-gap/DS-H5-修复记录.md	p09_断言数:1 p21_发送点:1
+2	_功能面对照/connect/CS-移动步进接线-本轮实装.md	p09_断言数:2
+2	_功能面对照/game/GS-七季矩阵-2026-10-24/D-成长战斗与任务.md	p09_断言数:2
+2	S21-GameServer/docs/2026-10-25-第八批-GS缺口修复与联动待办.md	p09_断言数:1 p16_入库:1
+2	S21-GameServer/docs/BF族_35子码取证_2026-10-18.md	p09_断言数:1 p21_发送点:1
+2	S21-GameServer/docs/R-05-D1-EB-subcode-evidence.md	p09_断言数:2
+2	S21-GameServer/docs/U-T2_原版不回帧_2026-10-19.md	p09_断言数:1 p19_注册键320:1
+2	S21-GameServer/docs/宿主API缺口取证_2026-09-21.md	p09_断言数:2
+2	_功能面对照/14-老季建库脚本语料重判.md	p10_文件数:1 p21_发送点:1
+2	_功能面对照/game/GS-七季矩阵-2026-10-24/C-社交经济.md	p15_社交70_73:1 p19_注册键320:1
+2	_功能面对照/20-ConnectServer-缺口修复实施-2026-10-24.md	p16_入库:2
+2	S21-GameServer/docs/2026-10-24-第三批修复-怪物战斗与结算.md	p16_入库:2
+2	_功能面对照/01a-账号登录与接入控制.md	p17_FeatureCatalog:1 p21_发送点:1
+2	文档/代码索引_2026-10-17.md	p17_FeatureCatalog:1 p22_真帧:1
+2	_功能面对照/chat/chat-gap2/00-作业说明.md	p19_注册键320:2
+2	_功能面对照/connect/cs-gap/CS-A.md	p19_注册键320:2
+2	_功能面对照/data/ds-gap/DS-G3-编码.md	p19_注册键320:1 p21_发送点:1
+2	_功能面对照/game/GS-功能面补完-2026-10-24/00-任务说明.md	p19_注册键320:1 p21_发送点:1
+2	_功能面对照/game/GS-功能面补完-2026-10-24/A-协议入口与系统码族.md	p19_注册键320:2
+2	_功能面对照/game/GS-功能面补完-2026-10-24/C-活动事件副本与BossZone.md	p19_注册键320:1 p21_发送点:1
+2	S21-GameServer/docs/2026-10-24-第二批-普通刷怪与再生.md	p19_注册键320:2
+2	_功能面对照/connect/cs-gap/CS-E.md	p21_发送点:2
+2	_功能面对照/game/GS-七季矩阵-2026-10-24/B-活动副本与BossZone.md	p21_发送点:2
+2	_函数对照表/01-注释规范.md	p21_发送点:2
+2	_函数对照表/S20-ConnectServer/04-日志与控制台.md	p21_发送点:2
+2	_函数对照表/S20-EXDataServer/05-日志与控制台.md	p21_发送点:2
+2	_函数对照表/S20-GameServer/06-自检台架.md	p21_发送点:2
+2	_函数对照表/S21-ConnectServer/04-日志与控制台.md	p21_发送点:2
+2	_函数对照表/S21-EXDataServer/05-日志与控制台.md	p21_发送点:2
+2	_函数对照表/S21-JoinServer/02-协议封包与分发.md	p21_发送点:2
+2	S21-GameServer/docs/GameServer_现状总账_2026-09-15.md	p21_发送点:1 p22_真帧:1
+2	S21-GameServer/docs/会话effect实例数组取证_2026-09-20.md	p21_发送点:2
+2	S21-GameServer/docs/施加侧三函数取证准备_2026-09-27.md	p21_发送点:2
+2	S21-GameServer/docs/洗点链路方向订正_2026-09-18.md	p21_发送点:2
+1	_功能面对照/game/GS-角色存档闭环-2026-10-23.md	p01_CaptureOnly:1
+1	_函数对照表/S20-ChatServer/08-自检台架.md	p01_CaptureOnly:1
+1	_函数对照表/S21-ConnectServer/05-自检台架.md	p01_CaptureOnly:1
+1	_功能面对照/data/ds-gap/DS-H4-修复记录.md	p07_4调用点:1
+1	_函数对照表/00-架构总览.md	p08_1755:1
+1	_函数对照表/02-校验报告.md	p08_1755:1
+1	_函数对照表/S21-DataServer/00-模块总览.md	p08_1755:1
+1	_功能面对照/13-S9.5·S16·OpenMU三列补证.md	p09_断言数:1
+1	S21-GameServer/docs/2026-10-25-第十批-GS复核缺陷修复与验收.md	p09_断言数:1
+1	S21-GameServer/docs/数据面审计_2026-10-18.md	p09_断言数:1
+1	S21-GameServer/docs/金标对拍作业手册_2026-09-25.md	p09_断言数:1
+1	文档/版本基线与IDB现状_2026-10-18.md	p11_覆盖率8487:1
+1	_功能面对照/25-ConnectServer-多赛季交叉对比与剩余缺口_2026-10-25.md	p16_入库:1
+1	_功能面对照/26-ConnectServer-D12a与注释订正实施-2026-10-25.md	p16_入库:1
+1	S21-GameServer/docs/GS跨Server联动缺口_2026-10-25.md	p16_入库:1
+1	Common/Docs/S21-重构目标与计划.md	p18_已验证:1
+1	_功能面对照/connect/cs-gap/CS-D.md	p19_注册键320:1
+1	_功能面对照/data/ds-gap/DS-H1-修复记录.md	p19_注册键320:1
+1	_功能面对照/data/ds-gap/DS-H3-修复记录.md	p19_注册键320:1
+1	_函数对照表/S21-ChatServer/00-模块总览.md	p19_注册键320:1
+1	S21-GameServer/docs/宠物结构翻案_obj0x498身份定案_2026-09-23.md	p19_注册键320:1
+1	S21-EXDataServer/docs/EXDS取证-B聊天房链路-2026-10-23.md	p19_注册键320:1
+1	S21-EXDataServer/docs/EXDS取证-C其余码族-2026-10-23.md	p19_注册键320:1
+1	S21-ChatServer/docs/ChatServer_crypto_analysis.md	p19_注册键320:1
+1	_功能面对照/connect/cs-multiseason/S16-S12.md	p21_发送点:1
+1	_功能面对照/join/js-gap/_fix_contract_20261024.md	p21_发送点:1
+1	_功能面对照/exdata/EXDS-功能面补完-2026-10-24/00-任务说明.md	p21_发送点:1
+1	_函数对照表/S21-GameServer/07-任务与活动.md	p21_发送点:1
+1	_函数对照表/S21-GameServer/14-配置与国际化.md	p21_发送点:1
+1	_函数对照表/人工工单/Q05-S21GameServer等4组.md	p21_发送点:1
+1	S21-GameServer/docs/2026-10-25-S21组队经验与金币种子原生取证.md	p21_发送点:1
+1	S21-GameServer/docs/CGItemGet_0x22_CGItemDrop_0x23取证_2026-09-18.md	p21_发送点:1
+1	S21-GameServer/docs/Module9复核_2026-09-18.md	p21_发送点:1
+1	S21-GameServer/docs/地图移动引擎取证_2026-09-22.md	p21_发送点:1
+1	S21-GameServer/docs/战斗引擎产品决策_2026-09-25.md	p21_发送点:1
+1	S21-GameServer/docs/物品族回帧常量_2026-09-18.md	p21_发送点:1
+1	_功能面对照/data/ds-gap/DS-R-悬案定案.md	p22_真帧:1
+1	S21-GameServer/docs/好友系统族_地址簇取证_2026-10-18.md	p22_真帧:1
+1	S21-EXDataServer/docs/EXDataServer_协议面取证_2026-09-28.md	p22_真帧:1

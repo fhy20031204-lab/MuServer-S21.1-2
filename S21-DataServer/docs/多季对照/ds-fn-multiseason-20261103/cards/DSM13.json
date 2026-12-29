@@ -1,0 +1,949 @@
+{
+ "batch": "DSM13",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CItemSerialHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CItemSerialHandler.cs",
+   "lines": 280,
+   "heads_locate_only": [
+    "07"
+   ],
+   "sp": [
+    "WZ_GETITEMSERIAL"
+   ],
+   "tables": [
+    "t_petitem_info"
+   ],
+   "candidates": {
+    "s95": [
+     {
+      "path": "DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\IGCN-S9.5-完整版\\zSources\\DataServer\\DSprotocol.cpp",
+      "score": 14.7,
+      "why": "同表 t_petitem_info",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 609,
+        "end_line": 1308,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 700
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 371,
+        "end_line": 607,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 237
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1679,
+        "end_line": 1903,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 225
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6362,
+        "end_line": 6572,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1326,
+        "end_line": 1527,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 202
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5162,
+        "end_line": 5262,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s12": [
+     {
+      "path": "DataServer/DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\DSprotocol.cpp",
+      "score": 14.7,
+      "why": "同表 t_petitem_info",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 618,
+        "end_line": 1345,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 728
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 372,
+        "end_line": 616,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 245
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1718,
+        "end_line": 1947,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 230
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6456,
+        "end_line": 6666,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1363,
+        "end_line": 1565,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 203
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5217,
+        "end_line": 5317,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/DataServerProtocol.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\DataServerProtocol.cpp",
+      "score": 37.6,
+      "why": "同过程 WZ_GETITEMSERIAL; 同表 t_petitem_info",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CUSTOMARENARANKING",
+       "WZ_CUSTOMMONSTERREWARD",
+       "WZ_CW_INFOLOAD",
+       "WZ_CW_INFOSAVE",
+       "WZ_DELETECHARACTER",
+       "WZ_GETITEMSERIAL",
+       "WZ_GETMASTERRESETINFO",
+       "WZ_GETRESETINFO",
+       "WZ_RENAMECHARACTER",
+       "WZ_SETMASTERRESETINFO",
+       "WZ_SETPKINFO",
+       "WZ_SETRESETINFO"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41",
+        "line": 41,
+        "end_line": 783,
+        "owner": "",
+        "func": "DataServerProtocolCore",
+        "sig": "void DataServerProtocolCore(int index, BYTE head, BYTE* lpMsg, int size)",
+        "body_lines": 743
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterInfoRecv@1100",
+        "line": 1100,
+        "end_line": 1263,
+        "owner": "",
+        "func": "GDCharacterInfoRecv",
+        "sig": "void GDCharacterInfoRecv(SDHP_CHARACTER_INFO_RECV* lpMsg, int index)",
+        "body_lines": 164
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterListRecv@813",
+        "line": 813,
+        "end_line": 955,
+        "owner": "",
+        "func": "GDCharacterListRecv",
+        "sig": "void GDCharacterListRecv(SDHP_CHARACTER_LIST_RECV* lpMsg, int index)",
+        "body_lines": 143
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957",
+        "line": 957,
+        "end_line": 1033,
+        "owner": "",
+        "func": "GDCharacterCreateRecv",
+        "sig": "void GDCharacterCreateRecv(SDHP_CHARACTER_CREATE_RECV* lpMsg, int index)",
+        "body_lines": 77
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265",
+        "line": 1265,
+        "end_line": 1337,
+        "owner": "",
+        "func": "GDCreateItemRecv",
+        "sig": "void GDCreateItemRecv(SDHP_CREATE_ITEM_RECV* lpMsg, int index)",
+        "body_lines": 73
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDOptionDataRecv@1339",
+        "line": 1339,
+        "end_line": 1410,
+        "owner": "",
+        "func": "GDOptionDataRecv",
+        "sig": "void GDOptionDataRecv(SDHP_OPTION_DATA_RECV* lpMsg, int index)",
+        "body_lines": 72
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x07",
+     "sub": "-",
+     "calls": [
+      "sub_140022D60",
+      "sub_1400506C0"
+     ],
+     "sql": [
+      "EXEC WZ_GetItemSerial",
+      "SELECT DropCount FROM ItemDropLimit WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeI"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::IsPetSerialType@79",
+     "line": 79,
+     "end_line": 79,
+     "owner": "CItemSerialHandler",
+     "func": "IsPetSerialType",
+     "kind": "def",
+     "sig": "internal static bool IsPetSerialType(int index)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldBlockOnDbFailure@86",
+     "line": 86,
+     "end_line": 86,
+     "owner": "CItemSerialHandler",
+     "func": "ShouldBlockOnDbFailure",
+     "kind": "def",
+     "sig": "internal static bool ShouldBlockOnDbFailure(Exception? failure)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::TryTakeSerial@96",
+     "line": 96,
+     "end_line": 105,
+     "owner": "CItemSerialHandler",
+     "func": "TryTakeSerial",
+     "kind": "def",
+     "sig": "internal static bool TryTakeSerial(object? scalar, out long serial)",
+     "body_lines": 9,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::ShouldCreatePetRow@123",
+     "line": 123,
+     "end_line": 123,
+     "owner": "CItemSerialHandler",
+     "func": "ShouldCreatePetRow",
+     "kind": "def",
+     "sig": "internal static bool ShouldCreatePetRow(int index, bool serialTaken)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CItemSerialHandler.cs::CItemSerialHandler::AllocateFrameAsync@194",
+     "line": 194,
+     "end_line": 260,
+     "owner": "CItemSerialHandler",
+     "func": "AllocateFrameAsync",
+     "kind": "def",
+     "sig": "private async Task<byte[]> AllocateFrameAsync(byte[] req, CancellationToken cancellationToken)",
+     "body_lines": 66,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/BattlePassSchedule.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\BattlePassSchedule.cs",
+   "lines": 261,
+   "heads_locate_only": [],
+   "sp": [],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::RootEnabled@101",
+     "line": 101,
+     "end_line": 101,
+     "owner": "BattlePassSchedule",
+     "func": "RootEnabled",
+     "kind": "def",
+     "sig": "public bool RootEnabled { get; set(private); }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::TryGetActive@135",
+     "line": 135,
+     "end_line": 147,
+     "owner": "BattlePassSchedule",
+     "func": "TryGetActive",
+     "kind": "def",
+     "sig": "public bool TryGetActive(DateTime nowLocal, out BattlePassState active)",
+     "body_lines": 12,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::Decide@163",
+     "line": 163,
+     "end_line": 186,
+     "owner": "BattlePassSchedule",
+     "func": "Decide",
+     "kind": "def",
+     "sig": "public BattlePassEvent Decide(BattlePassState current, bool idleBroadcastSent, DateTime nowLocal, out BattlePassState emit)",
+     "body_lines": 22,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/BattlePassSchedule.cs::BattlePassSchedule::ScheduleRow@193",
+     "line": 193,
+     "end_line": 194,
+     "owner": "BattlePassSchedule",
+     "func": "ScheduleRow",
+     "kind": "def",
+     "sig": "public static (int BattlePassId, long StartDate, long EndDate) ScheduleRow(BattlePassState state)",
+     "body_lines": 2,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CAccountLockoutHandler.cs",
+   "lines": 250,
+   "heads_locate_only": [
+    "FD"
+   ],
+   "sp": [],
+   "tables": [
+    "accountlockout"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0xfd",
+     "sub": "0x00",
+     "calls": [
+      "sub_140024150"
+     ],
+     "sql": [
+      "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x01",
+     "calls": [
+      "sub_140024250"
+     ],
+     "sql": [
+      "SELECT BlockTime FROM MuAds WHERE Account='%s' AND Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x02",
+     "calls": [
+      "sub_1400243E0"
+     ],
+     "sql": [
+      "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x05",
+     "calls": [
+      "sub_1400676C0"
+     ],
+     "sql": [
+      "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x06",
+     "calls": [
+      "sub_140067850"
+     ],
+     "sql": [
+      "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x07",
+     "calls": [
+      "sub_1400422B0"
+     ],
+     "sql": [
+      "SELECT * FROM DngPvP WHERE Account='%s' AND Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x08",
+     "calls": [
+      "sub_1400244E0"
+     ],
+     "sql": [
+      "SELECT * FROM BanChatInfo WHERE Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x09",
+     "calls": [
+      "sub_140024610"
+     ],
+     "sql": [
+      "SELECT * FROM BanPostInfo WHERE Name='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x10",
+     "calls": [
+      "sub_140008130"
+     ],
+     "sql": [
+      "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x11",
+     "calls": [
+      "sub_140008870"
+     ],
+     "sql": [
+      "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x17",
+     "calls": [
+      "sub_140026D80"
+     ],
+     "sql": [
+      "SELECT * FROM DeathRecords WHERE CharacterIndex=%I64d AND KillerName='%s'"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x18",
+     "calls": [
+      "sub_140026FE0"
+     ],
+     "sql": [
+      "SELECT TOP %d * FROM DeathRecords WHERE CharacterIndex=%I64d ORDER BY Date DESC"
+     ]
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x20",
+     "calls": [
+      "sub_1400458E0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0xfd",
+     "sub": "0x21",
+     "calls": [
+      "sub_140045970"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::InsertFreshLockoutAsync@145",
+     "line": 145,
+     "end_line": 161,
+     "owner": "CAccountLockoutHandler",
+     "func": "InsertFreshLockoutAsync",
+     "kind": "def",
+     "sig": "private async Task InsertFreshLockoutAsync(System.Data.IDbConnection conn, string account, long accountIndex, CancellationToken ct)",
+     "body_lines": 15,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::SubWrite@164",
+     "line": 164,
+     "end_line": 164,
+     "owner": "CAccountLockoutHandler",
+     "func": "SubWrite",
+     "kind": "def",
+     "sig": "private bool SubWrite",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::AccountIndexOffset@194",
+     "line": 194,
+     "end_line": 194,
+     "owner": "CAccountLockoutHandler",
+     "func": "AccountIndexOffset",
+     "kind": "def",
+     "sig": "internal static int AccountIndexOffset(byte sub)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs::CAccountLockoutHandler::BuildReadFrame@215",
+     "line": 215,
+     "end_line": 230,
+     "owner": "CAccountLockoutHandler",
+     "func": "BuildReadFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadFrame(byte[] req, bool hasRow, long[]? switches)",
+     "body_lines": 15,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/Handlers/CCashShop18Handler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CCashShop18Handler.cs",
+   "lines": 515,
+   "heads_locate_only": [
+    "18"
+   ],
+   "sp": [],
+   "tables": [
+    "cashshopdata",
+    "cashshopinventory"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/CashShop.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\CashShop.cpp",
+      "score": 31.3,
+      "why": "同表 cashshopdata,cashshopinventory",
+      "head_cases_hint": [],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemGifRecv@120",
+        "line": 120,
+        "end_line": 188,
+        "owner": "CCashShop",
+        "func": "GDCashShopItemGifRecv",
+        "sig": "void CCashShop::GDCashShopItemGifRecv(SDHP_CASH_SHOP_ITEM_GIF_RECV* lpMsg,int index)",
+        "body_lines": 69
+       },
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190",
+        "line": 190,
+        "end_line": 248,
+        "owner": "CCashShop",
+        "func": "GDCashShopItemNumRecv",
+        "sig": "void CCashShop::GDCashShopItemNumRecv(SDHP_CASH_SHOP_ITEM_NUM_RECV* lpMsg,int index)",
+        "body_lines": 59
+       },
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemBuyRecv@63",
+        "line": 63,
+        "end_line": 118,
+        "owner": "CCashShop",
+        "func": "GDCashShopItemBuyRecv",
+        "sig": "void CCashShop::GDCashShopItemBuyRecv(SDHP_CASH_SHOP_ITEM_BUY_RECV* lpMsg,int index)",
+        "body_lines": 56
+       },
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPeriodicItemRecv@302",
+        "line": 302,
+        "end_line": 355,
+        "owner": "CCashShop",
+        "func": "GDCashShopPeriodicItemRecv",
+        "sig": "void CCashShop::GDCashShopPeriodicItemRecv(SDHP_CASH_SHOP_PERIODIC_ITEM_RECV* lpMsg,int index)",
+        "body_lines": 54
+       },
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemUseRecv@250",
+        "line": 250,
+        "end_line": 300,
+        "owner": "CCashShop",
+        "func": "GDCashShopItemUseRecv",
+        "sig": "void CCashShop::GDCashShopItemUseRecv(SDHP_CASH_SHOP_ITEM_USE_RECV* lpMsg,int index)",
+        "body_lines": 51
+       },
+       {
+        "key": "DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv@20",
+        "line": 20,
+        "end_line": 61,
+        "owner": "CCashShop",
+        "func": "GDCashShopPointRecv",
+        "sig": "void CCashShop::GDCashShopPointRecv(SDHP_CASH_SHOP_POINT_RECV* lpMsg,int index)",
+        "body_lines": 42
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x18",
+     "sub": "0x00",
+     "calls": [
+      "sub_140013D90"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x01",
+     "calls": [
+      "sub_140014180"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x02",
+     "calls": [
+      "sub_1400144D0"
+     ],
+     "sql": [
+      "SELECT AccountID FROM Character WHERE Name=?"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x03",
+     "calls": [
+      "sub_1400149C0"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x04",
+     "calls": [
+      "sub_1400150A0"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopInventory WHERE BaseItemCode=%d"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x05",
+     "calls": [
+      "sub_140015680"
+     ],
+     "sql": [
+      "SELECT Time FROM CashShopPeriodicItem WHERE ItemSerial=%d"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x06",
+     "calls": [
+      "sub_140015950"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x08",
+     "calls": [
+      "sub_140015C10"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x10",
+     "calls": [
+      "sub_140015EE0"
+     ],
+     "sql": [
+      "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x30",
+     "calls": [
+      "sub_140016860"
+     ],
+     "sql": [
+      "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x31",
+     "calls": [
+      "sub_140016B80"
+     ],
+     "sql": [
+      "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'"
+     ]
+    },
+    {
+     "head": "0x18",
+     "sub": "0x32",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x18",
+     "sub": "0x33",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x18",
+     "sub": "0x34",
+     "calls": [
+      "sub_140061E40"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryPageAsync@310",
+     "line": 310,
+     "end_line": 361,
+     "owner": "CCashShop18Handler",
+     "func": "HandleInventoryPageAsync",
+     "kind": "def",
+     "sig": "private async Task HandleInventoryPageAsync(byte[] b, string account, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 51,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::HandleInventoryWhitelistPageAsync@370",
+     "line": 370,
+     "end_line": 437,
+     "owner": "CCashShop18Handler",
+     "func": "HandleInventoryWhitelistPageAsync",
+     "kind": "def",
+     "sig": "private async Task HandleInventoryWhitelistPageAsync(byte[] b, string account, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 67,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::BuildInventoryRowAsync@445",
+     "line": 445,
+     "end_line": 468,
+     "owner": "CCashShop18Handler",
+     "func": "BuildInventoryRowAsync",
+     "kind": "def",
+     "sig": "private static Task<byte[]> BuildInventoryRowAsync(System.Data.Common.DbDataReader reader, CancellationToken ct)",
+     "body_lines": 23,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CCashShop18Handler.cs::CCashShop18Handler::WriteEcho85@487",
+     "line": 487,
+     "end_line": 497,
+     "owner": "CCashShop18Handler",
+     "func": "WriteEcho85",
+     "kind": "def",
+     "sig": "internal static void WriteEcho85(byte[] b, byte[] resp)",
+     "body_lines": 10,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 17
+}

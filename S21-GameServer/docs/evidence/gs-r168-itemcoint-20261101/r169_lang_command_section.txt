@@ -1,0 +1,15 @@
+## English.xml <Command> 段 55..65（命令词取证：ID 61 = /coint）
+		<Msg ID="54" Text="/clearinvmuun" />
+		<Msg ID="55" Text="/banmac" />
+		<Msg ID="56" Text="/pack" />
+		<Msg ID="57" Text="/unpack" />
+		<Msg ID="58" Text="/offattack" />
+		<Msg ID="59" Text="/banchat" />
+		<Msg ID="60" Text="/banpost" />
+		<Msg ID="61" Text="/coint" />
+		<Msg ID="62" Text="/rename" />
+		<Msg ID="63" Text="/openware" />
+		<Msg ID="64" Text="/readd" />
+		<Msg ID="65" Text="/ereset" />
+		<Msg ID="66" Text="/setruud" />
+		<Msg ID="67" Text="/cleareventinv" />

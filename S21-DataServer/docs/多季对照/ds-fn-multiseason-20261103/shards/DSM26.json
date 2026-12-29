@@ -1,0 +1,92 @@
+{
+  "batch": "DSM26",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler.SaveRequest::SaveRequest@139": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 全目录无 WingExchange 字样，0x90/21 换翼职责在本季不存在",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5，IGCN 血缘无换翼写支",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "MuEmu S13 一功能一类，亦无 WingExchange 类",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 只含公会/攻城/阿卡/冰风谷/建删角，无换翼",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json head 0x90 → sub_140069300；dump/unpacked_dataserver.exe 内 WingExchangeItem 串 3 命中",
+        "diff": "八字段（Account/Name/HeaderId/GainOptionCnt/ItemIndex/SelectedItemID/OptionID/CharacterIndex i64）与主侧 :139 记录与 :150 注释声明的 SQLBindParameter 实参逐项对应；旧季无此支，由原版裁定"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x90/21 换翼写请求的字段载体。四季均无该职责，原版二进制有 WingExchangeItem 语句且字段序与主侧一致 ⇒ 属忠实还原，不判旧季无对应。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/SqlTemplateHandler.cs::SqlTemplateHandler::Parameter@149": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::ExecQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季把请求字段 printf 拼进语句文本再执行（无类型绑定）；主侧按类型建 OdbcParameter。同为\"把请求切片喂给过程参数\"这一职责，访问方式差异不判有差",
+        "evidence": "DataServer/Query.cpp:92"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery::ExecQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:92"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/QueryManager.cpp::CQueryManager::ExecQuery"
+        ],
+        "verdict": "一致",
+        "diff": "S13 仍走文本拼接 + 列绑定读取；写侧无类型化参数对象。职责等价",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/ServerSocket.cpp::ServerSocket::ReadHandler"
+        ],
+        "verdict": "一致",
+        "diff": "S16 用 MySQL prepared statement 绑值，与主侧参数化同型；主侧 Const/F64/Blob 三类是声明式扩充",
+        "evidence": "Common/MuDatabase.cpp:23"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x90 族 SQLBindParameter 实参形态；原版即参数化 ODBC",
+        "diff": "原版 DS 用 SQLBindParameter 逐参绑定；主侧按 TParam 描述符建 OdbcParameter，类型与偏移同源"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "声明式参数描述符 → 类型化 ODBC 参数。四季旧季拼串、S16 预编译，均同一职责；比旧季更严格属已接受差异。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 2,
+    "一致": 2,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

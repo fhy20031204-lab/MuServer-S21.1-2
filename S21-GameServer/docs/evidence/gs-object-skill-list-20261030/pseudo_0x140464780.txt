@@ -1,0 +1,59 @@
+============================================================================
+### 0x140464780   (shard: shard_017.json)   ���� 1389
+============================================================================
+__int64 __fastcall sub_140464780(__int64 a1, __int64 a2, signed int n0xBB7)
+{
+  __int64 v3; // rax
+  __int64 v4; // rax
+  unsigned int n0x52; // r9d
+  __int64 v6; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // r10
+  unsigned int v10; // ecx
+  __int64 v11; // rdx
+  int n0xBB7_1; // eax
+
+  if ( (unsigned int)n0xBB7 > 0xBB7 )
+    return 0xFFFFFFFFLL;
+  v3 = *(_QWORD *)(a2 + 1008);
+  if ( v3 )
+  {
+    v4 = v3 + 2LL * n0xBB7;
+    if ( *(_WORD *)(n0xBB7 + v4 + 1) < 0xBB8u )
+    {
+      n0x52 = *(unsigned __int8 *)(n0xBB7 + v4);
+      if ( n0x52 < 0x52 )
+      {
+        *(_BYTE *)(n0xBB7 + v4) = -1;
+        *(_WORD *)(n0xBB7 + v4 + 1) = -1;
+        v6 = *(_QWORD *)(a2 + 1000);
+        v8 = 32LL * n0x52;
+        *(_BYTE *)(v8 + v6 + 8) = 0;
+        *(_DWORD *)(v8 + v6 + 10) = -1;
+        *(_BYTE *)(v8 + v6 + 14) = -1;
+        *(_QWORD *)(v8 + v6 + 20) = 0;
+        *(_WORD *)(v8 + v6 + 16) = -1;
+        return n0x52;
+      }
+    }
+    return 0xFFFFFFFFLL;
+  }
+  v9 = *(_QWORD *)(a2 + 1000);
+  v10 = 0;
+  while ( 1 )
+  {
+    v11 = v9 + 32LL * v10;
+    n0xBB7_1 = *(unsigned __int16 *)(v11 + 12);
+    if ( (_WORD)n0xBB7_1 != 0xFFFF && n0xBB7_1 == n0xBB7 )
+      break;
+    if ( (int)++v10 >= 82 )
+      return 0xFFFFFFFFLL;
+  }
+  *(_BYTE *)(v11 + 8) = 0;
+  *(_DWORD *)(v11 + 10) = -1;
+  *(_BYTE *)(v11 + 14) = -1;
+  *(_QWORD *)(v11 + 20) = 0;
+  *(_WORD *)(v11 + 16) = -1;
+  return v10;
+}
+

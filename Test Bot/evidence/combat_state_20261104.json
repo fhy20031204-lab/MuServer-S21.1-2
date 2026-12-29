@@ -1,0 +1,46 @@
+{
+  "case": "战斗链收口：能发帧、能进门，但伤害/击杀卡在状态机（2026-11-04）",
+  "verdict": "L1 定版；战斗状态机未解，暂不投入",
+  "corrections_20261105": [
+    "★ `c1 06 14 01 …` **不是伤害帧**：0x14 是「对象移除（viewport destroy list）」，count=1 的单条形态。",
+    "  依据：重写 `Viewport.BuildRemovalFrame` 复刻原版 S12 `gObjViewportListProtocolDestroy` 的 `pCount.h.headcode = 0x14`（双锚），",
+    "  且 `BuildDestroyFrame` = 本条 count=1；历史样本 `c1 06 14 01 00 28` = 移除槽 40（流浪商人消失）、`… 01 2c` = 移除槽 300。",
+    "  ⇒ 本文件下方 damage_frame / repeat_attack_decay 两处对 0x14 的读法作废；战斗伤害的观测面仍是 `0x37`（Life/Shield）与待找的伤害帧。",
+    "  ⇒ 「30 连打全静默」也被重新解释：静默是广播/状态机问题，与 0x14 无关。"
+  ],
+  "timeline": [
+    {"try": "C1 明文 0x42（bot 自造 payload）", "result": "handler 执行（obj+356/obj+536 变化），无伤害"},
+    {"try": "安全区证伪（出城）", "result": "★ 突破：出城后同一帧立刻有 c1 08 3d 回帧"},
+    {"try": "真机抓包 reverse", "result": "★ 真攻击是 0x42 + C3 信封，不是 0x32；payload 42 ba d8 fb c5 a3"},
+    {"try": "C3 真帧重放（envelope_encode）", "result": "服务端照收，回 c1 08 3d"},
+    {"try": "换真怪（Kentauros W / Uruk Devil）", "result": "有回帧，但不死"},
+    {"try": "换有武器的 amon（skill 74）", "result": "首次出现 c1 06 14（疑似伤害帧），仍不死"},
+    {"try": "30 连打同一目标", "result": "❌ 完全失效：30 次里 0 条 c1 08 3d、0 条 c1 06 14"}
+  ],
+  "key_observations": {
+    "reply_slot_bytes": {
+      "bot1": "c1 08 3d 00 28 ...",
+      "amon": "c1 08 3d 01 2c ...",
+      "note": "前两字节跟角色走，不跟目标走 ⇒ 是 slot/角色类型，不是伤害"
+    },
+    "damage_frame": {
+      "hex": "c1 06 14 01 01 2c",
+      "when": "仅 amon（有武器）出现过一次",
+      "note": "最接近伤害/HP 的回帧，但样本只有 1 条，无法定字段"
+    },
+    "repeat_attack_decay": "同一目标首次能打出回帧，之后连打 30 次全部静默 ⇒ 存在仇恨/冷却/连击之类的状态机"
+  },
+  "why_stop": [
+    "每增加一层复杂度（换怪、换角色、连打），服务端就换一道门",
+    "战斗状态机（仇恨/冷却/连击/命中/抗性）的取证成本高于已完成的全部协议工作",
+    "伤害是否落地取决于角色装备与技能类型，属于业务数值层，不是协议层"
+  ],
+  "deliverable": {
+    "level": "L1（登录/选角/进图/走路/动作/双开观测）",
+    "artifacts": ["mu_client_bot.py", "bot_frames.py", "walk_probe.py", "walk_out_probe.py",
+                  "attack_probe.py", "attack_observe.py", "replay_c3.py", "dual_probe.py",
+                  "gate_shortcut_probe.py", "l6_hello_probe.py", "l6_login_probe.py"],
+    "docs": "docs/GS客户端链路_总册_20261102.md §11-§17"
+  },
+  "resume_hint": "若重启战斗取证：先读 sub_1404653D0 的伤害写点找 HP 偏移，再读仇恨/冷却状态字段；不要再从帧格式猜起——帧格式已定案。"
+}

@@ -1,0 +1,86 @@
+── 未接（按域，键名）──
+物品 Item 未接=49: 380ItemOption, 380ItemType, ItemToolTipLevel, ItemDrop, ItemOption, ItemOptionWing, ItemStack, JewelOfHarmonyType, HarmonyRefinement, LuckyItem, MuunOption, MuunAddOption, MuunExchange, PentagramOption, PentagramJewelOption, PentagramJewelMixRate, SetItemOption, SocketItemOption, SocketItemType, ElementalItemRefinemenMixRate, ItemDecomposition, MasteryItemOption, MasteryItemOptionRate, MasteryChangeItemOption, MasteryItemMix, SocketSystemCombinationMix, SocketSystemCombinationUpgrade, MagicStone, WingAttribute, MonsterSoulConverter, MonsterSoulConverterMission, EarringSystem, PeriodExtendableItem, ItemGradeOption, GuardianMix, GuardianOption, ElementalUpdrade, ErrtelMastery, MonsterDropManager, ItemEquipment, RingDurabilityDecrease, ArchangelUpgrade, ArtifactSystem, ArtifactSystemFiles, CollectItemCount, WingExchange, GoblinCombination, WingCore, LegendaryItem
+活动 Event 未接=40: BloodCastle, BonusManager, CastleDeepEvent, ChaosCastle, ChaosCastleSurvival, GoldenArcher, DevilSquare, DevilSquareFinalSchedule, DevilSquareFinalMonsters, DevilSquareBattleSchedule, DevilSquareBattleMonsters, ImperialGuardianRenewal, InvasionManager, Kanturu, MossMerchant, Raklion, SummonScroll, AcheronGuardian, BattleCore, EventMapPointIntegration, EventEntryLimit, FereaBoss, NixiesLakeBoss, EvolutionMonsterBox, Labyrinth, LabyrinthPath, LabyrinthLeague, ArcaBattle, SwampOfDarknessBoss, 20thAnniversary, IllusionTempleRenewal, IllusionTempleRenewalNPC, IllusionTempleLeague, IllusionTempleLeagueNPC, EventMapEntryInfoManager, BossBattleEvent, BattlePassEvent, BossFightSystem, EventItemBagManager, EventItemBag
+Custom 扩展 未接=22: CustomArena, CustomEventDrop, CustomMonster, CustomWing, CustomPvPZone, CustomMonsterKillSpeck, CustomRewardCashShopPoint, CustomMap, CustomMonsterReward, BotBuffer, BotStore, BotHide, CustomPet, CustomMix, RestoreOffline, NoticeSystem, CustomSellItem, CustomItemSellSystem, CustomItemOptionSystem, CustomCharacterIcon, ProtocolDebug, CustomRingTransformation
+怪物 Monster 未接=12: MonsterAIAutomata, MonsterAIElement, MonsterAIGroup, MonsterAIRule, MonsterAIUnit, MonsterManager, KanturuMonsterSetBase, MonsterSkillElement, MonsterSkillUnit, MonsterSkill, BackSpining, EliteMonster
+技能 Skill 未接=11: SkillElect, SkillRequiere, SkillDamageReduction, AbilityEnhancementBook, AbilityEnhancementLevelUP, AbilityEnhancementLevelReduction, AbilityEnhancementOption, AbilityEnhancementAddOption, AbilityEnhancementSkill, ConfusionStone, SkillAttackPattern
+角色 Character 未接=9: DefaultClassInfo, AnimationInfo, GiftNewbies, PkSystem, StatsSpecialize, PlayGuide, MuHelperPlus, ItemCompensationLevel, CharacterSkillInit
+根目录 Common 未接=8: MapServerInfo, MiniMap, Mining, HuntingRecord, ScoreBoard, InstanceSystemInfo, LangManager, ShopManager
+商店 Shop 未接=4: CashShopPackage, CashShopProduct, ShopManagerParce, RuudShop
+任务 Quest 未接=4: QuestGuide, Quest4Th, MUQuest, QuestInstanceManager
+杂项 Util 未接=4: ExperienceTable, Filter, Notice, ResetTable
+地图移动 Move 未接=2: MoveSummon, FreeChannelSwitch
+
+── ①已接 26 键 ──
+CharacterCreationLimit, CustomJewel, Effect, EnhanceSkillTree, EnhanceSkillTreePassive, Formula, GameMaster, Gate, Item, ItemOptionRate, ItemValue, LangManagerParce, LuaCharacter, LuaScript, MapAttribute, MapManager, MasterSkillTree, Monster, MonsterSetBaseParce, Move, MuunInfo, Quest, QuestObjective, QuestReward, SetItemType, Skill
+
+── ②接而未消费 ──
+EnhanceSkillTreeMagicField, LuaSkill
+
+── P0 施工候选 ──
+  EventItemBagManager          EventItemBagManager.txt                              活动发奖统一出口（卡 7 个活动 roll/领奖；原版按目录扫描+Manager 登记下标）
+  EventItemBag                 EventItemBag/                                        活动发奖统一出口（卡 7 个活动 roll/领奖；原版按目录扫描+Manager 登记下标）
+  MonsterAIAutomata            Monster/AI/MonsterAIAutomata.txt                     怪物索敌/追击/放技/编队整面
+  MonsterAIElement             Monster/AI/MonsterAIElement.txt                      怪物索敌/追击/放技/编队整面
+  MonsterAIGroup               Monster/AI/MonsterAIGroup.txt                        怪物索敌/追击/放技/编队整面
+  MonsterAIRule                Monster/AI/MonsterAIRule.txt                         怪物索敌/追击/放技/编队整面
+  MonsterAIUnit                Monster/AI/MonsterAIUnit.txt                         怪物索敌/追击/放技/编队整面
+  MonsterManager               Monster/MonsterManager.txt                           怪物总表
+  KanturuMonsterSetBase        Monster/MonsterSetBase/KanturuMonsterSetBase.txt     按域兜底判级（未逐件复核）
+  MonsterSkillElement          Monster/Skill/MonsterSkillElement.txt                怪物技能面
+  MonsterSkillUnit             Monster/Skill/MonsterSkillUnit.txt                   怪物技能面
+  MonsterSkill                 Monster/Skill/MonsterSkill.txt                       怪物技能面
+  BackSpining                  Monster/BackSpining.txt                              怪物反击
+  EliteMonster                 Monster/EliteMonster.txt                             精英怪
+
+── P1 施工候选 ──
+  DefaultClassInfo             Character/DefaultClassInfo.txt                       建角初始属性
+  PkSystem                     Character/PkSystem.txt                               PK 惩罚与仓库减免
+  StatsSpecialize              Character/StatsSpecialize.txt                        属性专精
+  MuHelperPlus                 Character/MuHelperPlus.xml                           协议已接、数据未接的典型
+  CharacterSkillInit           Character/CharacterSkillInit.xml                     建角初始技能
+  CustomEventDrop              Custom/CustomEventDrop.txt                           活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BloodCastle                  Event/BloodCastle.dat                                活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BonusManager                 Event/BonusManager.dat                               活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  CastleDeepEvent              Event/CastleDeepEvent.dat                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  ChaosCastle                  Event/ChaosCastle.dat                                活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  ChaosCastleSurvival          Event/ChaosCastleSurvival.dat                        活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  GoldenArcher                 Event/GoldenArcher.dat                               活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  DevilSquare                  Event/DevilSquare.dat                                活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  DevilSquareFinalSchedule     Event/TormentedSquare/TormentedSquare.xml            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  DevilSquareFinalMonsters     Event/TormentedSquare/TormentedSquare_Monsters.xml   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  DevilSquareBattleSchedule    Event/TormentedSquareBattle/DevilSquareBattle.xml    活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  DevilSquareBattleMonsters    Event/TormentedSquareBattle/DevilSquareBattleMonster.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  ImperialGuardianRenewal      Event/ImperialGuardian/ImperialGuardianRenewal.xml   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  InvasionManager              Event/InvasionManager.xml                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  Kanturu                      Event/Kanturu.dat                                    活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  MossMerchant                 Event/MossMerchant.dat                               活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  Raklion                      Event/Raklion.dat                                    活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  SummonScroll                 Event/SummonScroll.dat                               活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  AcheronGuardian              Event/AcheronGuardian.dat                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BattleCore                   Event/BattleCore.dat                                 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  EventMapPointIntegration     Event/EventMapPointIntegration.xml                   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  EventEntryLimit              Event/EventEntryLimit.dat                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  FereaBoss                    Event/WorldBoss/FereaBoss.xml                        活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  NixiesLakeBoss               Event/WorldBoss/NixiesLakeBoss.xml                   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  EvolutionMonsterBox          Event/EvolutionMonster/EvolutionMonsterBox.txt       活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  Labyrinth                    Event/LabyrinthOfDimension/LabyrinthOfDimension.xml  活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  LabyrinthPath                Event/LabyrinthOfDimension/LabyrinthOfDimension_Path.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  LabyrinthLeague              Event/LabyrinthOfDimension/LabyrinthOfDimension_League.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  ArcaBattle                   Event/ArcaBattle.xml                                 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  SwampOfDarknessBoss          Event/WorldBoss/SwampOfDarknessBoss.xml              活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  20thAnniversary              Event/20thAnniversary/20thAnniversary.xml            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  IllusionTempleRenewal        Event/IllusionTempleRenewal/IllusionTempleRenewal.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  IllusionTempleRenewalNPC     Event/IllusionTempleRenewal/IllusionTemple_Renewal_NPC.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  IllusionTempleLeague         Event/IlusionTempleLeague/IllusionTempleLeague.xml   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  IllusionTempleLeagueNPC      Event/IlusionTempleLeague/IllusionTemple_League_NPC.xml 活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  EventMapEntryInfoManager     Event/EventMapEntryInfoManager.xml                   活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BossBattleEvent              Event/BossBattleEvent.xml                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BattlePassEvent              Event/BattlePass/BattlePass.xml                      活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  BossFightSystem              Event/BossFightSystem.xml                            活动时刻表与状态机常量（现恒 Closed / 纯日志）
+  ShopManager                  ShopManager.txt                                      NPC 商店列表/购买 0x2B
+  ShopManagerParce             Shop/                                                NPC 商店列表/购买 0x2B
+  RuudShop                     ShopRuud/RuudShop.txt                                鲁德商店
+  ExperienceTable              Util/ExperienceTable.txt                             升级经验曲线（无替代实现）
+  ResetTable                   Util/ResetTable.txt                                  转生/重置曲线
+

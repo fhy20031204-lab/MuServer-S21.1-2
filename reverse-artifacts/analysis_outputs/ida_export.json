@@ -1,0 +1,2077 @@
+{
+ "imagebase": "0x140000000",
+ "nfuncs": 6470,
+ "sql_funcs": [
+  {
+   "func": "0x140005030",
+   "name": "sub_140005030",
+   "sql": [
+    "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x1400054c0",
+   "name": "sub_1400054C0",
+   "sql": [
+    "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140005780",
+   "name": "sub_140005780",
+   "sql": [
+    "SELECT * FROM AbilityEnhancementCore WHERE CharacterIndex=?"
+   ]
+  },
+  {
+   "func": "0x140005a10",
+   "name": "sub_140005A10",
+   "sql": [
+    "SELECT * FROM AbilityEnhancementCore WHERE CharacterIndex=?",
+    "UPDATE AbilityEnhancementCore SET Inventory=? WHERE CharacterIndex=?",
+    "INSERT INTO AbilityEnhancementCore (account,name,CharacterIndex,Inventory) VALUES (?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x140008130",
+   "name": "sub_140008130",
+   "sql": [
+    "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d",
+    "INSERT INTO AccountLockout (Account,LastAddress,HWID,State,Trade,Inventory,Warehouse,PersonalShop,Buy,Sell,ChaosMix,CashShop,Chat,Post,AccountIndex) VALUES ('%s','%s','%s',%d,%d,%d,%d,%d,%d,%d,%d,%d,%"
+   ]
+  },
+  {
+   "func": "0x140008870",
+   "name": "sub_140008870",
+   "sql": [
+    "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d",
+    "UPDATE AccountLockout SET LastAddress='%s',HWID=?,State=%d,Trade=%d,Inventory=%d,Warehouse=%d,PersonalShop=%d,Buy=%d,Sell=%d,ChaosMix=%d,CashShop=%d,Chat=%d,Post=%d WHERE AccountIndex=%I64d",
+    "INSERT INTO AccountLockout (Account,LastAddress,HWID,State,Trade,Inventory,Warehouse,PersonalShop,Buy,Sell,ChaosMix,CashShop,Chat,Post,AccountIndex) VALUES ('%s','%s',?,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%"
+   ]
+  },
+  {
+   "func": "0x14000bfd0",
+   "name": "sub_14000BFD0",
+   "sql": [
+    "UPDATE T_ARCA_BATTLE_GUILDMARK_REG SET MarkCnt=%d WHERE G_Number=%d"
+   ]
+  },
+  {
+   "func": "0x14000c030",
+   "name": "sub_14000C030",
+   "sql": [
+    "delete T_ARCA_BATTLE_MEMBER_JOIN_INFO",
+    "delete T_ARCA_BATTLE_GUILD_JOIN_INFO",
+    "delete T_ARCA_BATTLE_GUILDMARK_REG"
+   ]
+  },
+  {
+   "func": "0x14000c8a0",
+   "name": "sub_14000C8A0",
+   "sql": [
+    "SELECT * FROM ArtifactSystem WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x14000d0d0",
+   "name": "sub_14000D0D0",
+   "sql": [
+    "EXEC BattleCoreGetUserInfo '%s', '%s', %d, %d"
+   ]
+  },
+  {
+   "func": "0x14000d3a0",
+   "name": "sub_14000D3A0",
+   "sql": [
+    "EXEC BattleCoreJoinUser '%s', '%s', '%s', %d, %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x14000d580",
+   "name": "sub_14000D580",
+   "sql": [
+    "INSERT INTO [BattleCore].[dbo].EventInventory SELECT * FROM EventInventory WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].EventInventory SET Name='%s' WHERE Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].MuunInventory SELECT * FROM MuunInventory WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].MuunInventory SET Name='%s' WHERE Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].PentagramJewel SELECT * FROM PentagramJewel WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].PentagramJewel SET Name='%s' WHERE Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].OptionData SELECT * FROM OptionData WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].OptionData SET Name='%s' WHERE Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].MasterSkillTree SELECT * FROM MasterSkillTree WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].MasterSkillTree SET Name='%s' WHERE Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].EnhanceSkillTree SELECT * FROM EnhanceSkillTree WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].EnhanceSkillTree SET Name='%s' WHERE Name='%s'",
+    "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID1='%s' WHERE Id='%s'",
+    "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID2='%s' WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x14000dae0",
+   "name": "sub_14000DAE0",
+   "sql": [
+    "SELECT * FROM T_PetItem_Info WHERE ItemSerial=%d",
+    "SELECT * FROM [BattleCore].[dbo].T_PetItem_Info WHERE ItemSerial=%d AND ServerCode=%d",
+    "DELETE FROM [BattleCore].[dbo].T_PetItem_Info WHERE ItemSerial=%d AND ServerCode=%d",
+    "INSERT INTO [BattleCore].[dbo].T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp,ServerCode) VALUES(%d,%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x14000dda0",
+   "name": "sub_14000DDA0",
+   "sql": [
+    "EXEC BattleCoreGetChaosCastleSurvivalReward '%s', '%s', %d",
+    "EXEC BattleCoreGetTormentedSquareReward '%s', '%s', %d",
+    "EXEC BattleCoreGetChaosCastleReward '%s', '%s', %d"
+   ]
+  },
+  {
+   "func": "0x14000e140",
+   "name": "sub_14000E140",
+   "sql": [
+    "EXEC BattleCoreSetChaosCastleSurvivalGainReward '%s', '%s', %d",
+    "EXEC BattleCoreSetTormentedSquareGainReward '%s', '%s', %d",
+    "EXEC BattleCoreSetChaosCastleGainReward '%s', '%s', %d"
+   ]
+  },
+  {
+   "func": "0x14000e2c0",
+   "name": "sub_14000E2C0",
+   "sql": [
+    "EXEC BattleCoreCancelUser '%s', '%s', %d",
+    "EXEC BattleCoreDeleteCharacter '%s', '%s', %d",
+    "SELECT * FROM [BattleCore].[dbo].AccountCharacter WHERE Id='%s'",
+    "UPDATE [BattleCore].[dbo].AccountCharacter SET GameID%d=NULL WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x14000e700",
+   "name": "sub_14000E700",
+   "sql": [
+    "EXEC BattleCoreGetRealName '%s'"
+   ]
+  },
+  {
+   "func": "0x14000e8e0",
+   "name": "sub_14000E8E0",
+   "sql": [
+    "SELECT GameID1,GameID2 FROM [BattleCore].[dbo].AccountCharacter WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x14000eb70",
+   "name": "sub_14000EB70",
+   "sql": [
+    "SELECT Name FROM [BattleCore].[dbo].BattleCoreInfo WHERE AccountID='%s' AND UBFName='%s' AND ServerCode=%d",
+    "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "INSERT INTO [BattleCore].[dbo].Character (AccountID,Name,cLevel,Class,LevelUpPoint,Experience,Strength,Dexterity,Vitality,Energy,Leadership,Inventory,MagicList,Money,Life,MaxLife,Mana,MaxMana,BP,MaxBP",
+    "UPDATE [BattleCore].[dbo].Character SET Name='%s' WHERE AccountID='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140010db0",
+   "name": "sub_140010DB0",
+   "sql": [
+    "UPDATE BattlePassDailyMissionInfo SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE() WHERE ID=%d",
+    "INSERT INTO BattlePassSchedule (BattlePassID,tStartDate,tEndDate) VALUES (%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140011100",
+   "name": "sub_140011100",
+   "sql": [
+    "SELECT * FROM BattlePassSchedule WHERE BattlePassID=%d",
+    "INSERT INTO BattlePassSchedule (BattlePassID,tStartDate,tEndDate) VALUES (%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400113a0",
+   "name": "sub_1400113A0",
+   "sql": [
+    "SELECT MissionIndex,StartDate FROM BattlePassDailyMissionInfo WHERE CharacterIndex=? AND ID=? AND ((SELECT DATEDIFF(DAY, GETDATE(), StartDate)) <> 0)",
+    "UPDATE BattlePassDailyMissionInfo SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE() WHERE CharacterIndex=? AND ID=? AND MissionIndex=?"
+   ]
+  },
+  {
+   "func": "0x140011a40",
+   "name": "sub_140011A40",
+   "sql": [
+    "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "SELECT * FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "DELETE FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140012300",
+   "name": "sub_140012300",
+   "sql": [
+    "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "UPDATE BattlePassInfo SET cLevel=%d,Experience=%d,PassTicketCount=%d,GoldPassUse=%d,PremiumPassUse=%d,NormalPassRewardReclame=%d,GoldPassRewardReclame=%d,PremiumPassRewardReclame=%d WHERE CharacterInd",
+    "INSERT INTO BattlePassInfo (Account,Name,ID,cLevel,Experience,PassTicketCount,GoldPassUse,PremiumPassUse,NormalPassRewardReclame,GoldPassRewardReclame,PremiumPassRewardReclame,StartDate,CharacterIndex",
+    "SELECT * FROM BattlePassDailyMissionInfo WHERE CharacterIndex=%I64d AND ID=%d AND MissionIndex=%d",
+    "UPDATE BattlePassDailyMissionInfo SET MissionIndex=%d,MissionStatus=%d,MissionRequiereCount=%d,MissionRepeatCount=%d WHERE CharacterIndex=%I64d AND ID=%d AND MissionIndex=%d",
+    "INSERT INTO BattlePassDailyMissionInfo (Account,Name,ID,MissionIndex,MissionStatus,MissionRequiereCount,MissionRepeatCount,StartDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,GETDATE(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x140013800",
+   "name": "sub_140013800",
+   "sql": [
+    "SELECT * FROM BlockChat WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140013aa0",
+   "name": "sub_140013AA0",
+   "sql": [
+    "EXEC WZ_BombHuntSetSelect '%s', '%s'"
+   ]
+  },
+  {
+   "func": "0x140013d90",
+   "name": "sub_140013D90",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "UPDATE CashShopData SET WCoinC=%d,WCoinP=%d,GoblinPoint=%d WHERE AccountID='%s'",
+    "INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',0,0,0)"
+   ]
+  },
+  {
+   "func": "0x140014180",
+   "name": "sub_140014180",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "SELECT count(*) FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+   ]
+  },
+  {
+   "func": "0x1400144d0",
+   "name": "sub_1400144D0",
+   "sql": [
+    "SELECT AccountID FROM Character WHERE Name=?",
+    "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "SELECT count(*) FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+   ]
+  },
+  {
+   "func": "0x1400149c0",
+   "name": "sub_1400149C0",
+   "sql": [
+    "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+   ]
+  },
+  {
+   "func": "0x1400150a0",
+   "name": "sub_1400150A0",
+   "sql": [
+    "SELECT * FROM CashShopInventory WHERE BaseItemCode=%d"
+   ]
+  },
+  {
+   "func": "0x140015680",
+   "name": "sub_140015680",
+   "sql": [
+    "SELECT Time FROM CashShopPeriodicItem WHERE ItemSerial=%d",
+    "INSERT INTO CashShopPeriodicItem (ItemSerial,Time) VALUES (%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140015950",
+   "name": "sub_140015950",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x140015c10",
+   "name": "sub_140015C10",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x140015ee0",
+   "name": "sub_140015EE0",
+   "sql": [
+    "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d"
+   ]
+  },
+  {
+   "func": "0x140016860",
+   "name": "sub_140016860",
+   "sql": [
+    "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'",
+    "UPDATE CashShopData SET WCoinC=%d,WCoinP=%d,GoblinPoint=%d WHERE AccountID='%s'",
+    "INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140016b80",
+   "name": "sub_140016B80",
+   "sql": [
+    "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'",
+    "UPDATE CashShopData SET WCoinC=%d,WCoinP=%d,GoblinPoint=%d WHERE AccountID='%s'",
+    "INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140016ec0",
+   "name": "sub_140016EC0",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x140017250",
+   "name": "sub_140017250",
+   "sql": [
+    "EXEC WZ_CS_GetCastleTotalInfo %d, %d"
+   ]
+  },
+  {
+   "func": "0x140017a80",
+   "name": "sub_140017A80",
+   "sql": [
+    "EXEC WZ_CS_GetOwnerGuildMaster %d"
+   ]
+  },
+  {
+   "func": "0x140017d10",
+   "name": "sub_140017D10",
+   "sql": [
+    "EXEC WZ_CS_ReqNpcRepair %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x140017fa0",
+   "name": "sub_140017FA0",
+   "sql": [
+    "EXEC WZ_CS_GetCastleTaxInfo %d"
+   ]
+  },
+  {
+   "func": "0x140018280",
+   "name": "sub_140018280",
+   "sql": [
+    "EXEC WZ_CS_ModifyTaxRate %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x140018510",
+   "name": "sub_140018510",
+   "sql": [
+    "EXEC WZ_CS_ModifyMoney %d, %d"
+   ]
+  },
+  {
+   "func": "0x140018700",
+   "name": "sub_140018700",
+   "sql": [
+    "EXEC WZ_CS_GetGuildMarkRegInfo %d, '%s'"
+   ]
+  },
+  {
+   "func": "0x1400189d0",
+   "name": "sub_1400189D0",
+   "sql": [
+    "EXEC WZ_CS_ModifyCastleOwnerInfo %d, %d, '%s'"
+   ]
+  },
+  {
+   "func": "0x140018ba0",
+   "name": "sub_140018BA0",
+   "sql": [
+    "EXEC WZ_CS_ReqRegAttackGuild %d, '%s'"
+   ]
+  },
+  {
+   "func": "0x140018d60",
+   "name": "sub_140018D60",
+   "sql": [
+    "EXEC WZ_CS_ReqRegGuildMark %d, '%s'"
+   ]
+  },
+  {
+   "func": "0x140018f90",
+   "name": "sub_140018F90",
+   "sql": [
+    "EXEC WZ_CS_ModifyGuildMarkReset %d, '%s'"
+   ]
+  },
+  {
+   "func": "0x1400191c0",
+   "name": "sub_1400191C0",
+   "sql": [
+    "EXEC WZ_CS_ModifyGuildGiveUp %d, '%s', %d"
+   ]
+  },
+  {
+   "func": "0x1400193f0",
+   "name": "sub_1400193F0",
+   "sql": [
+    "EXEC WZ_CS_GetCastleNpcInfo %d"
+   ]
+  },
+  {
+   "func": "0x1400199f0",
+   "name": "sub_1400199F0",
+   "sql": [
+    "EXEC WZ_CS_GetAllGuildMarkRegInfo %d"
+   ]
+  },
+  {
+   "func": "0x140019da0",
+   "name": "sub_140019DA0",
+   "sql": [
+    "EXEC WZ_CS_GetCalcRegGuildList %d"
+   ]
+  },
+  {
+   "func": "0x14001a1c0",
+   "name": "sub_14001A1C0",
+   "sql": [
+    "EXEC WZ_CS_GetCsGuildUnionInfo '%s'"
+   ]
+  },
+  {
+   "func": "0x14001a3c0",
+   "name": "sub_14001A3C0",
+   "sql": [
+    "EXEC WZ_CS_GetSiegeGuildInfo %d"
+   ]
+  },
+  {
+   "func": "0x14001a750",
+   "name": "sub_14001A750",
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE Id='%s'",
+    "UPDATE AccountCharacter SET GameID%d=NULL,CharacterIndex_%d=-1 WHERE Id='%s'",
+    "UPDATE AccountCharacter SET GameID%d='%s',CharacterIndex_%d=%I64d WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x14001aac0",
+   "name": "sub_14001AAC0",
+   "sql": [
+    "SELECT TOP 50 mName,mRank,mPoint FROM ChaosCastleFinal_Ranking WHERE mCCFType=%d ORDER BY mRank"
+   ]
+  },
+  {
+   "func": "0x14001b020",
+   "name": "sub_14001B020",
+   "sql": [
+    "SELECT DATEDIFF(DAY, (SELECT DATE FROM CreacteCharacterLimit WHERE AccountIndex=?),GETDATE())",
+    "UPDATE CreacteCharacterLimit SET CreateCount=0,Date=GETDATE()"
+   ]
+  },
+  {
+   "func": "0x14001c000",
+   "name": "sub_14001C000",
+   "sql": [
+    "EXEC WZ_GetResetInfo '%s','%s'"
+   ]
+  },
+  {
+   "func": "0x14001c260",
+   "name": "sub_14001C260",
+   "sql": [
+    "EXEC WZ_GetMasterResetInfo '%s','%s'"
+   ]
+  },
+  {
+   "func": "0x14001c4c0",
+   "name": "sub_14001C4C0",
+   "sql": [
+    "EXEC WZ_GetEnhanceResetInfo '%s','%s'"
+   ]
+  },
+  {
+   "func": "0x14001c720",
+   "name": "sub_14001C720",
+   "sql": [
+    "SELECT GoblinPoint, WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'",
+    "UPDATE CashShopData SET GoblinPoint=%d, WCoinP=%d,WCoinC=%d WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x14001ca50",
+   "name": "sub_14001CA50",
+   "sql": [
+    "SELECT WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'",
+    "EXEC WZ_RenameCharacter '%s','%s','%s'",
+    "UPDATE CashShopData SET WCoinP=%d,WCoinC=%d WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x14001cd80",
+   "name": "sub_14001CD80",
+   "sql": [
+    "SELECT memb__pwd FROM MEMB_INFO WHERE memb___id='%s'"
+   ]
+  },
+  {
+   "func": "0x14001d710",
+   "name": "sub_14001D710",
+   "sql": [
+    "DELETE CustomRewardEveryday"
+   ]
+  },
+  {
+   "func": "0x14001d940",
+   "name": "sub_14001D940",
+   "sql": [
+    "SELECT * FROM CustomRewardEveryday WHERE Account='%s'",
+    "INSERT INTO CustomRewardEveryday (Account,Name,RewardStatus,RewardDate) VALUES ('%s','%s',%d,GETDATE())"
+   ]
+  },
+  {
+   "func": "0x14001e890",
+   "name": "sub_14001E890",
+   "sql": [
+    "UPDATE ItemDropLimit SET DropCount=0 WHERE DropType=%d "
+   ]
+  },
+  {
+   "func": "0x14001f010",
+   "name": "sub_14001F010",
+   "sql": [
+    "SELECT ItemCount FROM GameServerInfo WHERE Number=0",
+    "INSERT INTO GameServerInfo (Number,ItemCount,ZenCount,AceItemCount) VALUES (0,0,0,0)"
+   ]
+  },
+  {
+   "func": "0x14001f380",
+   "name": "sub_14001F380",
+   "sql": [
+    "SELECT Id FROM AccountCharacter WHERE AccountIndex=%I64d",
+    "INSERT INTO AccountCharacter (Id) VALUES ('%s')",
+    "SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d",
+    "SELECT Name FROM Character WHERE CharacterIndex=%I64d",
+    "UPDATE AccountCharacter SET %s='%s' WHERE AccountIndex=%I64d AND %s=%I64d",
+    "SELECT * FROM CreacteCharacterLimit WHERE AccountIndex=%I64d",
+    "SELECT cLevel,Class,Inventory,CtlCode,PkLevel FROM Character WHERE CharacterIndex=%I64d",
+    "SELECT G_Status FROM GuildMember WHERE Name='%s'",
+    "SELECT coreItemIndex,coreItemLevel FROM WingCoreItem WHERE coreSerial=%I64d",
+    "SELECT MasterLevel FROM MasterSkillTree WHERE Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140020280",
+   "name": "sub_140020280",
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE Id='%s'",
+    "EXEC WZ_CreateCharacter '%s','%s','%d'",
+    "SELECT CharacterIndex FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "UPDATE AccountCharacter SET GameID%d='%s',CharacterIndex_%d=%I64d WHERE Id='%s'",
+    "SELECT * FROM CreacteCharacterLimit WHERE AccountIndex=%I64d",
+    "UPDATE CreacteCharacterLimit SET CreateCount=%d WHERE AccountIndex=%I64d",
+    "INSERT INTO CreacteCharacterLimit (Account,CreateCount,Date,AccountIndex) VALUES ('%s',%d,GETDATE(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x140020b20",
+   "name": "sub_140020B20",
+   "sql": [
+    "EXEC WZ_DeleteCharacter '%s','%s'",
+    "SELECT * FROM AccountCharacter WHERE Id='%s'",
+    "UPDATE AccountCharacter SET GameID%d='%s',CharacterIndex_%d=%I64d WHERE Id='%s'",
+    "UPDATE AccountCharacter SET GameID%d=NULL,CharacterIndex_%d=-1 WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x1400210d0",
+   "name": "sub_1400210D0",
+   "sql": [
+    "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "SELECT ExtWarehouse FROM AccountCharacter WHERE Id='%s'",
+    "EXEC WZ_GetResetInfo '%s','%s'",
+    "EXEC WZ_GetMasterResetInfo '%s','%s'",
+    "EXEC WZ_GetEnhanceResetInfo '%s','%s'",
+    "SELECT MasterLevel FROM MasterSkillTree WHERE Name='%s'",
+    "SELECT * FROM DngPvP WHERE Account='%s' AND Name='%s'",
+    "UPDATE AccountCharacter SET GameIDC='%s' WHERE Id='%s'",
+    "SELECT * FROM BanChatInfo WHERE Account='%s' AND Name='%s'",
+    "SELECT * FROM BanPostInfo WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140022d60",
+   "name": "sub_140022D60",
+   "sql": [
+    "EXEC WZ_GetItemSerial",
+    "SELECT ItemSerial FROM T_PetItem_Info WHERE ItemSerial=%I64d",
+    "INSERT INTO T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp) VALUES (%I64d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140022e90",
+   "name": "sub_140022E90",
+   "sql": [
+    "SELECT * FROM OptionData WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140023490",
+   "name": "sub_140023490",
+   "sql": [
+    "SELECT Pet_Level,Pet_Exp FROM T_PetItem_Info WHERE ItemSerial=%d",
+    "INSERT INTO T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp) VALUES (%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400237d0",
+   "name": "sub_1400237D0",
+   "sql": [
+    "EXEC WZ_CW_InfoLoad '%d'"
+   ]
+  },
+  {
+   "func": "0x1400239d0",
+   "name": "sub_1400239D0",
+   "sql": [
+    "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory=?,MagicList=?,Money=%d,Life=%f,MaxLife=%f,Mana=%f,MaxMana=%",
+    "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory=?,MagicList=?,Money=%d,Life=%f,MaxLife=%f,Mana=%f,MaxMana=%",
+    "UPDATE AccountCharacter SET ExtWarehouse=%d WHERE Id='%s'"
+   ]
+  },
+  {
+   "func": "0x140023f30",
+   "name": "sub_140023F30",
+   "sql": [
+    "SELECT Name FROM OptionData WHERE CharacterIndex=%I64d",
+    "UPDATE OptionData SET SkillKey=?,GameOption=%d,Qkey=%d,Wkey=%d,Ekey=%d,ChatWindow=%d,Rkey=%d,QWERLevel=%d,ChangeSkin=%d WHERE CharacterIndex=%I64d",
+    "INSERT INTO OptionData (Name,SkillKey,GameOption,Qkey,Wkey,Ekey,ChatWindow,Rkey,QWERLevel,ChangeSkin,CharacterIndex) VALUES ('%s',?,%d,%d,%d,%d,%d,%d,%d,%d,%I64d)"
+   ]
+  },
+  {
+   "func": "0x140024150",
+   "name": "sub_140024150",
+   "sql": [
+    "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'",
+    "UPDATE MuAds SET Points+=%d WHERE Account='%s' AND Name='%s'",
+    "INSERT INTO MuAds (Account,Name,BlockTime,Points) VALUES ('%s','%s',%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140024250",
+   "name": "sub_140024250",
+   "sql": [
+    "SELECT BlockTime FROM MuAds WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x1400243e0",
+   "name": "sub_1400243E0",
+   "sql": [
+    "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'",
+    "UPDATE MuAds SET BlockTime=%d WHERE Account='%s' AND Name='%s'",
+    "INSERT INTO MuAds (Account,Name,BlockTime,Points) VALUES ('%s','%s',%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400244e0",
+   "name": "sub_1400244E0",
+   "sql": [
+    "SELECT * FROM BanChatInfo WHERE Name='%s'",
+    "UPDATE BanChatInfo SET BanTime=%d WHERE Account='%s' AND Name='%s' ",
+    "INSERT INTO BanChatInfo (Account,Name,BanTime) VALUES ('%s','%s',%d)",
+    "DELETE FROM BanChatInfo WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140024610",
+   "name": "sub_140024610",
+   "sql": [
+    "SELECT * FROM BanPostInfo WHERE Name='%s'",
+    "UPDATE BanPostInfo SET BanTime=%d WHERE Account='%s' AND Name='%s' ",
+    "INSERT INTO BanPostInfo (Account,Name,BanTime) VALUES ('%s','%s',%d)",
+    "DELETE FROM BanPostInfo WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140024740",
+   "name": "sub_140024740",
+   "sql": [
+    "INSERT INTO GuildWarLog (GuildWinName,ScoreWin,GuildLoseName,ScoreLose,AddGuildScore,ExitType,Date) VALUES ('%s',%d,'%s',%d,%d,%d,GetDate())"
+   ]
+  },
+  {
+   "func": "0x1400247c0",
+   "name": "sub_1400247C0",
+   "sql": [
+    "SELECT Data FROM AMSData WHERE Account='%s'"
+   ]
+  },
+  {
+   "func": "0x1400249b0",
+   "name": "sub_1400249B0",
+   "sql": [
+    "SELECT * FROM AMSData WHERE Account='%s'",
+    "UPDATE AMSData SET Data=? WHERE Account='%s'",
+    "INSERT INTO AMSData (Account,Data) VALUES ('%s',?)"
+   ]
+  },
+  {
+   "func": "0x140024c20",
+   "name": "sub_140024C20",
+   "sql": [
+    "EXEC WZ_CS_ReqNpcBuy %d, %d, %d, %d, %d, %d, %d, %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x140024f00",
+   "name": "sub_140024F00",
+   "sql": [
+    "EXEC WZ_CS_ReqNpcUpgrade %d, %d, %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x140025260",
+   "name": "sub_140025260",
+   "sql": [
+    "EXEC WZ_CS_ModifyCastleSchedule %d, '%d-%d-%d 00:00:00', '%d-%d-%d 00:00:00'"
+   ]
+  },
+  {
+   "func": "0x140025560",
+   "name": "sub_140025560",
+   "sql": [
+    "EXEC WZ_CS_ModifySiegeEnd %d, %d"
+   ]
+  },
+  {
+   "func": "0x140025840",
+   "name": "sub_140025840",
+   "sql": [
+    "EXEC WZ_CS_ResetCastleSiege %d"
+   ]
+  },
+  {
+   "func": "0x140025cb0",
+   "name": "sub_140025CB0",
+   "sql": [
+    "EXEC WZ_CS_ReqNpcRemove %d, %d, %d"
+   ]
+  },
+  {
+   "func": "0x140025f20",
+   "name": "sub_140025F20",
+   "sql": [
+    "EXEC WZ_CS_ResetCastleTaxInfo %d"
+   ]
+  },
+  {
+   "func": "0x1400260d0",
+   "name": "sub_1400260D0",
+   "sql": [
+    "EXEC WZ_CS_ResetSiegeGuildInfo %d"
+   ]
+  },
+  {
+   "func": "0x140026280",
+   "name": "sub_140026280",
+   "sql": [
+    "EXEC WZ_CS_ResetRegSiegeInfo %d"
+   ]
+  },
+  {
+   "func": "0x140026600",
+   "name": "sub_140026600",
+   "sql": [
+    "DELETE MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = %d",
+    "EXEC WZ_CS_SetSiegeGuildInfo %d, '%s', %d, %d, %d",
+    "EXEC WZ_CS_SetSiegeGuildOK %d"
+   ]
+  },
+  {
+   "func": "0x1400268a0",
+   "name": "sub_1400268A0",
+   "sql": [
+    "SELECT * FROM DeathExpRecovery WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140026b70",
+   "name": "sub_140026B70",
+   "sql": [
+    "SELECT * FROM DeathExpRecovery WHERE CharacterIndex=%I64d",
+    "UPDATE DeathExpRecovery SET FreeRecoveryUseCnt=%d,FreeRecoveryUseLastTime=%I64d,RecoveryList=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO DeathExpRecovery (Account,Name,CharacterIndex,FreeRecoveryUseCnt,FreeRecoveryUseLastTime,RecoveryList) VALUES ('%s','%s',%I64d,%d,%I64d,?)"
+   ]
+  },
+  {
+   "func": "0x140026d80",
+   "name": "sub_140026D80",
+   "sql": [
+    "SELECT * FROM DeathRecords WHERE CharacterIndex=%I64d AND KillerName='%s'",
+    "UPDATE DeathRecords SET cLevel=%d,Guild='%s',Murdered+=1,Map=%d,Date=getdate() WHERE CharacterIndex=%I64d AND KillerName='%s'",
+    "INSERT INTO DeathRecords (Name,Class,KillerName,KillerClass,cLevel,Guild,Murdered,Killed,Map,Date,CharacterIndex) VALUES ('%s',%d,'%s',%d,%d,'%s',%d,%d,%d,getdate(),%I64d)",
+    "SELECT * FROM DeathRecords WHERE CharacterIndex=%I64d AND KillerName='%s'",
+    "UPDATE DeathRecords SET cLevel=%d,Guild='%s',Killed+=1,Map=%d,Date=GetDate() WHERE CharacterIndex=%I64d AND KillerName='%s'",
+    "INSERT INTO DeathRecords (Name,Class,KillerName,KillerClass,cLevel,Guild,Murdered,Killed,Map,Date,CharacterIndex) VALUES ('%s',%d,'%s',%d,%d,'%s',%d,%d,%d,getdate(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x140026fe0",
+   "name": "sub_140026FE0",
+   "sql": [
+    "SELECT TOP %d * FROM DeathRecords WHERE CharacterIndex=%I64d ORDER BY Date DESC"
+   ]
+  },
+  {
+   "func": "0x1400296e0",
+   "name": "sub_1400296E0",
+   "sql": [
+    "SELECT Money FROM warehouse WHERE AccountIndex=%I64d",
+    "UPDATE warehouse SET Money=%d WHERE AccountIndex=%I64d",
+    "UPDATE warehouse SET Items=?,Money=%d WHERE AccountIndex=%I64d",
+    "UPDATE warehouse SET pw=%d WHERE AccountIndex=%I64d",
+    "UPDATE ExtWarehouse SET Items=?,Money=%d WHERE AccountIndex=%I64d AND Number=%d",
+    "EXEC WZ_RenameCharacter '%s','%s','%s'",
+    "SELECT Name FROM QuestKillCount WHERE CharacterIndex=%I64d",
+    "UPDATE QuestKillCount SET QuestIndex=%d,MonsterClass1=%d,KillCount1=%d,MonsterClass2=%d,KillCount2=%d,MonsterClass3=%d,KillCount3=%d,MonsterClass4=%d,KillCount4=%d,MonsterClass5=%d,KillCount5=%d WHERE",
+    "INSERT INTO QuestKillCount (Name,QuestIndex,MonsterClass1,KillCount1,MonsterClass2,KillCount2,MonsterClass3,KillCount3,MonsterClass4,KillCount4,MonsterClass5,KillCount5,CharacterIndex) VALUES ('%s',%d",
+    "SELECT Name FROM EventSantaClaus WHERE Name='%s'",
+    "UPDATE EventSantaClaus SET Status=%d,RewardDate=GETDATE() WHERE Name='%s'",
+    "INSERT INTO EventSantaClaus (Name,Status,RewardDate) VALUES ('%s',%d,GETDATE())",
+    "SELECT Name FROM EventLeoTheHelper WHERE Name='%s'",
+    "UPDATE EventLeoTheHelper SET Status=%d WHERE Name='%s'",
+    "INSERT INTO EventLeoTheHelper (Name,Status) VALUES ('%s',%d)",
+    "SELECT Status FROM EventLeoTheHelper WHERE Name='%s'",
+    "INSERT INTO EventLeoTheHelper (Name,Status) VALUES ('%s',0)",
+    "UPDATE Character SET CtlCode = %d WHERE Name = '%s'",
+    "UPDATE Character SET CtlCode = %d WHERE Name = '%s'",
+    "UPDATE Character SET ThirdQuest=%d WHERE Name='%s'",
+    "SELECT * FROM character WHERE Name='%s'",
+    "SELECT QuestWorldList FROM QuestWorld WHERE Name='%s'",
+    "SELECT Name FROM QuestWorld WHERE Name='%s'",
+    "UPDATE QuestWorld SET QuestWorldList=? WHERE Name='%s'",
+    "INSERT INTO QuestWorld (Name,QuestWorldList) VALUES ('%s',?)",
+    "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d AND QuestIndex=%d",
+    "UPDATE MuQuestInfo SET QuestState=%d,QuestObjective=%d,QuestRepeatCycleCount=%d WHERE CharacterIndex=%I64d AND QuestIndex=%d",
+    "INSERT INTO MuQuestInfo (Account,Name,QuestChapter,QuestIndex,QuestState,QuestObjective,QuestRepeatCycleCount,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%I64d)",
+    "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d",
+    "UPDATE PlayTimeEvent SET roundPlay=%d,roundComplete=%d,accumulateTime=%d WHERE CharacterIndex=%I64d",
+    "UPDATE PlayTimeEvent SET roundPlay=%d,roundComplete=%d,rewardState=%d,accumulateTime=%d WHERE CharacterIndex=%I64d",
+    "INSERT INTO PlayTimeEvent (account,name,roundPlay,roundComplete,accumulateTime,rewardState,datePlay,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,GETDATE(),%I64d)",
+    "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d AND RewardLevel=%d",
+    "UPDATE AnniversaryEventReward SET RewardState=%d,RewardData=GETDATE() WHERE AccountIndex=%I64d AND RewardLevel=%d",
+    "INSERT INTO AnniversaryEventReward (Account,RewardLevel,RewardState,RewardData,AccountIndex) VALUES ('%s',%d,%d,GETDATE(),%I64d)",
+    "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d AND QuestIndex=%d",
+    "UPDATE AnniversaryEvent SET QuestState=%d,QuestObjectiveCount=%d WHERE AccountIndex=%I64d AND QuestIndex=%d",
+    "INSERT INTO AnniversaryEvent (Account,QuestIndex,QuestState,QuestObjectiveCount,StartTime,EndTime,AccountIndex) VALUES ('%s',%d,%d,%d,%d,%d,%I64d)",
+    "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d",
+    "UPDATE QuestGuide SET QuestIndex=%d,QuestState=%d,QuestObjetiveCount=%d WHERE CharacterIndex=%I64d",
+    "INSERT INTO QuestGuide (Account,Name,QuestIndex,QuestState,QuestObjetiveCount,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%I64d)",
+    "DELETE FROM Gens_Rank WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM Gens_Reward WHERE CharacterIndex=%I64d",
+    "UPDATE Gens_Reward SET Status=%d WHERE CharacterIndex=%I64d",
+    "INSERT INTO Gens_Reward (Name,Rank,Status,CharacterIndex) VALUES ('%s',%d,%d,%I64d)",
+    "EXEC WZ_BombHuntSetSave '%s', '%s', %d, %d, '%s'",
+    "EXEC WZ_BombHuntSetDelete '%s', '%s'",
+    "EXEC WZ_BombHuntLogSetSave '%s', '%s', %d, %d",
+    "INSERT INTO MuRummyCard (Name,Color,Number,Slot,Status,Sequence) VALUES ('%s',%d,%d,%d,%d,%d)",
+    "UPDATE MuRummyCard SET Slot=%d,Status=%d WHERE Name='%s' AND Sequence=%d",
+    "DELETE MuRummyCard WHERE Name='%s'",
+    "DELETE MuRummyData WHERE Name='%s'",
+    "SELECT Data FROM HelperData WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM HelperData WHERE CharacterIndex=%I64d",
+    "UPDATE HelperData SET Data=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO HelperData (Name,Data,CharacterIndex) VALUES ('%s',?,%I64d)",
+    "SELECT * FROM MuHelperPlus WHERE CharacterIndex=%I64d",
+    "UPDATE MuHelperPlus SET MainIndex=%d,HuntingZone=%d,HuntingElement=%d,DieCount=%d,SetUpPartyMatching=%d,NoPartyMatching=%d WHERE CharacterIndex=%I64d",
+    "INSERT INTO MuHelperPlus (Account,Name,MainIndex,HuntingZone,HuntingElement,DieCount,SetUpPartyMatching,NoPartyMatching,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%d,%d,%I64d)",
+    "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "INSERT INTO CashShopInventory (MainItemCode,AccountID,InventoryType,PackageMainIndex,ProductBaseIndex,ProductMainIndex,CoinValue,ProductType,GiftName,GiftText) VALUES (%d,'%s',%d,%d,%d,%d,%f,%d,?,?)",
+    "DELETE FROM CashShopInventory WHERE BaseItemCode=%d",
+    "SELECT ItemSerial FROM CashShopPeriodicItem WHERE ItemSerial=%d",
+    "UPDATE CashShopPeriodicItem SET Time=%d WHERE ItemSerial=%d",
+    "INSERT INTO CashShopPeriodicItem (ItemSerial,Time) VALUES (%d,%d)",
+    "SELECT LuckyCoin FROM LuckyCoin WHERE AccountID='%s'",
+    "INSERT INTO LuckyCoin (AccountID,LuckyCoin) VALUES ('%s',%d)",
+    "SELECT LuckyCoin FROM LuckyCoin WHERE AccountID='%s'",
+    "UPDATE LuckyCoin SET LuckyCoin=%d WHERE AccountID='%s'",
+    "INSERT INTO LuckyCoin (AccountID,LuckyCoin) VALUES ('%s',%d)",
+    "SELECT * FROM LuckyCoin WHERE AccountID='%s'",
+    "SELECT * FROM LuckyCoin WHERE AccountID='%s'",
+    "SELECT ItemSerial FROM LuckyItem WHERE ItemSerial=%d",
+    "UPDATE LuckyItem SET DurabilitySmall=%d WHERE ItemSerial=%d",
+    "INSERT INTO LuckyItem (ItemSerial,DurabilitySmall) VALUES (%d,%d)",
+    "DELETE FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d",
+    "DELETE FROM PentagramJewel WHERE Account='%s' AND Type=%d AND [Index]=%d",
+    "SELECT Data FROM SNSData WHERE Name='%s'",
+    "SELECT Name FROM EventInventory WHERE CharacterIndex=%I64d",
+    "UPDATE EventInventory SET Items=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO EventInventory (Name,Items,CharacterIndex) VALUES ('%s',?,%I64d)",
+    "SELECT Items FROM EventInventory WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM MuunInventory WHERE CharacterIndex=%I64d",
+    "UPDATE MuunInventory SET Items=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO MuunInventory (Name,Items,CharacterIndex) VALUES ('%s',?,%I64d)",
+    "DELETE FROM MuunPeriodItem WHERE ItemSerial=%d",
+    "SELECT ItemSerial FROM MuunPeriodItem WHERE ItemSerial=%d",
+    "UPDATE MuunPeriodItem SET Time=%d WHERE ItemSerial=%d",
+    "INSERT INTO MuunPeriodItem (ItemSerial,Time) VALUES (%d,%d)",
+    "SELECT Items FROM MuunInventory WHERE CharacterIndex=%I64d",
+    "UPDATE Character SET Inventory=?,InventoryCoint=? WHERE AccountID='%s' AND Name='%s'",
+    "UPDATE Character SET Inventory=? WHERE AccountID='%s' AND Name='%s'",
+    "SELECT ItemSerial FROM T_PetItem_Info WHERE ItemSerial=%d",
+    "UPDATE T_PetItem_Info SET Pet_Level=%d,Pet_Exp=%d WHERE ItemSerial=%d",
+    "INSERT INTO T_PetItem_Info (ItemSerial,Pet_Level,Pet_Exp) VALUES (%d,%d,%d)",
+    "EXEC WZ_SetResetInfo '%s','%s','%d','%d','%d','%d'",
+    "EXEC WZ_SetMasterResetInfo '%s','%s','%d','%d','%d','%d','%d'",
+    "EXEC WZ_SetEnhanceResetInfo '%s','%s','%d','%d','%d','%d','%d','%d'",
+    "SELECT Name FROM RankingDuel WHERE Name='%s'",
+    "UPDATE RankingDuel SET WinScore=WinScore+%d,LoseScore=LoseScore+%d WHERE Name='%s'",
+    "INSERT INTO RankingDuel (Name,WinScore,LoseScore) VALUES ('%s',%d,%d)",
+    "SELECT Name FROM RankingBloodCastle WHERE Name='%s'",
+    "UPDATE RankingBloodCastle SET Score=Score+%d WHERE Name='%s'",
+    "INSERT INTO RankingBloodCastle (Name,Score) VALUES ('%s',%d)",
+    "SELECT Name FROM RankingChaosCastle WHERE Name='%s'",
+    "UPDATE RankingChaosCastle SET Score=Score+%d WHERE Name='%s'",
+    "INSERT INTO RankingChaosCastle (Name,Score) VALUES ('%s',%d)",
+    "SELECT Name FROM RankingDevilSquare WHERE Name='%s'",
+    "UPDATE RankingDevilSquare SET Score=Score+%d WHERE Name='%s'",
+    "INSERT INTO RankingDevilSquare (Name,Score) VALUES ('%s',%d)",
+    "SELECT Name FROM RankingIllusionTemple WHERE Name='%s'",
+    "UPDATE RankingIllusionTemple SET Score=Score+%d WHERE Name='%s'",
+    "INSERT INTO RankingIllusionTemple (Name,Score) VALUES ('%s',%d)",
+    "UPDATE AccountCharacter SET ExtClass=%d WHERE Id='%s'",
+    "EXEC WZ_CW_InfoSave '%d','%d','%d'",
+    "INSERT INTO DungeonLeagueEventRanking (Rank,Score,Name1,Name2,Name3,Name4,Name5,Name6,Name7,PlayDate) VALUES (%d,%d,'%s','%s','%s','%s','%s','%s','%s',getdate())",
+    "SELECT Name FROM SNSData WHERE Name='%s'",
+    "UPDATE SNSData SET Data=? WHERE Name='%s'",
+    "INSERT INTO SNSData (Name,Data) VALUES ('%s',?)",
+    "EXEC WZ_CustomMonsterReward '%s','%s','%d','%d','%d','%d','%d'",
+    "EXEC WZ_CustomArenaRanking '%s','%s','%d','%d','%d'",
+    "SELECT RestoreInven FROM T_RestoreItem_Inventory WHERE AccountID='%s' AND Name='%s'",
+    "UPDATE T_RestoreItem_Inventory SET RestoreInven=? WHERE AccountID='%s' AND Name='%s'",
+    "INSERT INTO T_RestoreItem_Inventory (AccountID,Name,RestoreInven) VALUES ('%s','%s',?)",
+    "EXEC WZ_LabyrinthClearLogSetSave '%s', '%s', %d, %d",
+    "DELETE FROM ArtifactSystem WHERE CharacterIndex=%I64d",
+    "INSERT INTO ArtifactSystem (Account,Name,GroupIndex,Slot,ArtifactLevel,ArtifactColor,ItemInfo,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,?,%I64d)",
+    "DELETE FROM ArtifactSystem WHERE Slot=%d AND GroupIndex=%d AND CharacterIndex=%I64d",
+    "INSERT INTO ArtifactSystem (Account,Name,GroupIndex,Slot,ArtifactLevel,ArtifactColor,ItemInfo,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,?,%I64d)",
+    "UPDATE ArtifactSystem SET Slot=%d WHERE Slot=%d AND GroupIndex=%d AND CharacterIndex=%I64d",
+    "DELETE FROM WingCoreItem WHERE coreSerial=?",
+    "DELETE MuCastle_NPC WHERE MAP_SVR_GROUP = %d",
+    "EXEC WZ_CS_ReqNpcBuy %d, %d, %d, %d, %d, %d, %d, %d, %d, %d",
+    "DELETE MuCastle_NPC WHERE MAP_SVR_GROUP = %d",
+    "EXEC WZ_CS_ReqNpcUpdate %d, %d, %d, %d, %d, %d, %d, %d, %d, %d",
+    "UPDATE Character SET GiftNewbiesStatus=%d WHERE AccountID='%s' AND Name='%s'",
+    "UPDATE Character SET TotalPKCount += %d WHERE Name ='%s'",
+    "EXEC ChaosCastleFinal_Save '%s', %d, %d, %d, %d, %d",
+    "EXEC ChaosCastleFinal_GetPermission '%s', %d",
+    "EXEC ChaosCastleFinal_Renew %d",
+    "EXEC BattleCoreSetChaosCastleSurvivalReward '%s', %d, %d",
+    "EXEC BattleCoreSetChaosCastleReward '%s', %d",
+    "EXEC GremoryCaseDeleteItem %I64d, %d",
+    "EXEC GremoryCaseCheckUseItem %I64d, %d",
+    "EXEC WZ_GuildMemberBuffDelete %d",
+    "EXEC WZ_PeriodBuffInsert '%s', %d, %d, %d",
+    "EXEC WZ_PeriodBuffInsert '%s', %d, %d, %d",
+    "DELETE FROM BlockChat WHERE CharacterIndex=%I64d AND BlockIndex=%d",
+    "INSERT INTO BlockChat (Name,BlockIndex,BlockName,CharacterIndex) VALUES ('%s',%d,'%s',%I64d)",
+    "UPDATE Character SET RuudMoney=%d WHERE Name='%s'",
+    "SELECT * FROM BanMacInfo WHERE HardwareId=?",
+    "UPDATE BanMacInfo SET Account='%s',Name='%s' WHERE HardwareId='%s' ",
+    "INSERT INTO BanMacInfo (Account,Name,HardwareId) VALUES ('%s','%s','%s')",
+    "SELECT EventChips FROM T_MU2003_EVENT WHERE AccountID='%s'",
+    "UPDATE T_MU2003_EVENT SET EventChips=%d WHERE AccountID='%s'",
+    "UPDATE T_BLOOD_CASTLE SET StoneCount = StoneCount + 1 WHERE AccountID = '%s'",
+    "SELECT StoneCount FROM T_BLOOD_CASTLE WHERE AccountID='%s'",
+    "UPDATE T_MU2003_EVENT SET EventChips = EventChips + 1 WHERE AccountID = '%s'",
+    "SELECT EventChips FROM T_MU2003_EVENT WHERE AccountID='%s'",
+    "DELETE FROM FavoriteWarpList WHERE CharacterIndex=%I64d",
+    "INSERT INTO FavoriteWarpList (Name,WarpSlot,WarpIndex,CharacterIndex) VALUES ('%s',%d,%d,%I64d)",
+    "EXEC WZ_EvolutionMonsterInfoSave '%s', '%s' ,%d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %I64d",
+    "UPDATE MonsterSoulConverterWeeklyPurchases SET CurrentlyPurchases=%d WHERE CharacterIndex=%I64d",
+    "DELETE FROM MonsterSoulConverterItem WHERE CharacterIndex=%I64d",
+    "INSERT INTO MonsterSoulConverterItem (Account,Name,MonsterSoulLevel,MonsterSoulItemIndex,MonsterSoulSlot,MonsterSoulSerial,MonsterSoulMissionInfo,MonsterMissionState,ExpireTime,CharacterIndex) VALUES ",
+    "UpdateITL_RewardReceived %s",
+    "DELETE RestoreOffline WHERE Account='%s'",
+    "SELECT * FROM RestoreOffline WHERE Account='%s'",
+    "UPDATE RestoreOffline SET Type=%d,ServerCode=%d,Status=1,Name='%s',PShopText='%s',Data=getdate() WHERE Account='%s'",
+    "INSERT INTO RestoreOffline (Type,ServerCode,Account,Name,Status,PShopText,Data) VALUES (%d,%d,'%s','%s',1,'%s',getdate())"
+   ]
+  },
+  {
+   "func": "0x1400422b0",
+   "name": "sub_1400422B0",
+   "sql": [
+    "SELECT * FROM DngPvP WHERE Account='%s' AND Name='%s'",
+    "UPDATE DngPvP SET Point=%d WHERE Account='%s' AND Name='%s'",
+    "INSERT INTO DngPvP (Account,Name,Point) VALUES ('%s','%s',%d)"
+   ]
+  },
+  {
+   "func": "0x1400424c0",
+   "name": "sub_1400424C0",
+   "sql": [
+    "EXEC WZ_PeriodBuffSelect '%s'"
+   ]
+  },
+  {
+   "func": "0x140042740",
+   "name": "sub_140042740",
+   "sql": [
+    "SELECT * FROM EnhanceSkillTree WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140042a50",
+   "name": "sub_140042A50",
+   "sql": [
+    "SELECT Name FROM EnhanceSkillTree WHERE CharacterIndex=%I64d",
+    "UPDATE EnhanceSkillTree SET EnhancePoint=%d,EnhanceSkill=?,EnhanceSkillPassive=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO EnhanceSkillTree (Name,EnhancePoint,EnhanceSkill,EnhanceSkillPassive,CharacterIndex) VALUES ('%s',%d,?,?,%I64d)"
+   ]
+  },
+  {
+   "func": "0x140042ed0",
+   "name": "sub_140042ED0",
+   "sql": [
+    "DELETE FROM GuildMember WHERE Name='%s'",
+    "UPDATE Guild SET G_Score=%d WHERE G_Name='%s'",
+    "UPDATE Guild SET G_Notice=? WHERE G_Name='%s'",
+    "UPDATE GuildMember SET G_Status=%d WHERE Name='%s'",
+    "UPDATE Guild SET G_Type=%d WHERE G_Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140044050",
+   "name": "sub_140044050",
+   "sql": [
+    "DELETE FROM Guild WHERE G_Name='%s'",
+    "DELETE FROM GuildMember WHERE G_Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140044e10",
+   "name": "sub_140044E10",
+   "sql": [
+    "DELETE FROM EventEntryLimit",
+    "UPDATE CreacteCharacterLimit SET CreateCount=0,Date=GETDATE()",
+    "UPDATE BattlePassDailyMissionInfo SET MissionStatus=0,MissionRequiereCount=0,MissionRepeatCount=0,StartDate=GETDATE() WHERE ID=%d",
+    "UPDATE QuestWindows SET QuestStart_%d=0,QuestNum_%d=0,QuestDaily_%d=0,QuestCnt_%d_0=0,QuestCnt_%d_1=0,,QuestCnt_%d_2=0,QuestCnt_%d_3=0,QuestCnt_%d_4=0 WHERE QuestDaily_%d=1"
+   ]
+  },
+  {
+   "func": "0x140045170",
+   "name": "sub_140045170",
+   "sql": [
+    "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140045650",
+   "name": "sub_140045650",
+   "sql": [
+    "SELECT Name FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+    "INSERT INTO EventEntryLimit (Name,EntryBloodCastle,EntryChaosCastle,EntryDevilSquare,EntryDoubleGoer,EntryImperialGuardian,EntryIllusionTemple,EntryBattleBoss,EntryMazeOfDimensions,CharacterIndex) VAL",
+    "UPDATE EventEntryLimit SET EntryBloodCastle=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryChaosCastle=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryDevilSquare=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryDoubleGoer=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryImperialGuardian=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryIllusionTemple=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryBattleBoss=%d WHERE CharacterIndex=%I64d",
+    "UPDATE EventEntryLimit SET EntryMazeOfDimensions=%d WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140045a00",
+   "name": "sub_140045A00",
+   "sql": [
+    "EXEC WZ_EvolutionMonsterInfoLoad '%s', '%s'"
+   ]
+  },
+  {
+   "func": "0x140046380",
+   "name": "sub_140046380",
+   "sql": [
+    "SELECT * FROM FavoriteWarpList WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140046610",
+   "name": "sub_140046610",
+   "sql": [
+    "SELECT * FROM Gens_Rank WHERE CharacterIndex=%I64d AND Family=%d",
+    "EXEC WZ_GetCharacterGensInfo %I64d,%d",
+    "INSERT INTO Gens_Rank (Name,Family,Contribution,CharacterIndex) VALUES ('%s',%d,0,%I64d)",
+    "EXEC WZ_GetCharacterGensInfo %I64d,%d"
+   ]
+  },
+  {
+   "func": "0x140046a40",
+   "name": "sub_140046A40",
+   "sql": [
+    "SELECT Family FROM Gens_Rank WHERE CharacterIndex=%I64d",
+    "EXEC WZ_GetCharacterGensInfo %I64d,%d"
+   ]
+  },
+  {
+   "func": "0x140046d50",
+   "name": "sub_140046D50",
+   "sql": [
+    "UPDATE Gens_Rank SET Contribution=%d WHERE CharacterIndex=%I64d",
+    "EXEC WZ_GetCharacterGensInfo %I64d,%d"
+   ]
+  },
+  {
+   "func": "0x140047020",
+   "name": "sub_140047020",
+   "sql": [
+    "SELECT Rank,Status FROM Gens_Reward WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140047310",
+   "name": "sub_140047310",
+   "sql": [
+    "SELECT EventChips, Check_Code, MuttoNumber FROM T_MU2003_EVENT WHERE AccountID='%s'",
+    "INSERT INTO T_MU2003_EVENT (AccountID) VALUES ('%s')"
+   ]
+  },
+  {
+   "func": "0x1400475f0",
+   "name": "sub_1400475F0",
+   "sql": [
+    "EXEC GremoryCaseGetItemList %I64d, %I64d"
+   ]
+  },
+  {
+   "func": "0x140047b90",
+   "name": "sub_140047B90",
+   "sql": [
+    "EXEC GremoryCaseAddItem '%s', '%s' ,%I64d, %I64d, %d, %d, %d, %d, ?, %I64d, %I64d"
+   ]
+  },
+  {
+   "func": "0x1400481e0",
+   "name": "sub_1400481E0",
+   "sql": [
+    "SELECT * FROM Guild",
+    "SELECT * FROM GuildMember"
+   ]
+  },
+  {
+   "func": "0x140048c00",
+   "name": "sub_140048C00",
+   "sql": [
+    "UPDATE Guild SET G_Mark=?,G_Type=%d WHERE G_Name='%s'",
+    "UPDATE GuildMember SET G_Status=%d WHERE Name='%s'",
+    "SELECT Number FROM Guild WHERE G_Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140048ff0",
+   "name": "sub_140048FF0",
+   "sql": [
+    "INSERT INTO GuildMember (Name,G_Name,G_Level,G_Status) VALUES ('%s','%s',%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400491e0",
+   "name": "sub_1400491E0",
+   "sql": [
+    "UPDATE Guild SET G_Rival=%d WHERE Number=%d",
+    "UPDATE Guild SET G_Rival=%d WHERE Number=%d",
+    "UPDATE Guild SET G_Union=%d WHERE Number=%d",
+    "UPDATE Guild SET G_Union=%d WHERE Number=%d"
+   ]
+  },
+  {
+   "func": "0x1400496a0",
+   "name": "sub_1400496A0",
+   "sql": [
+    "UPDATE Guild SET G_Rival=0 WHERE Number IN (%d,%d)",
+    "UPDATE Guild SET G_Union=0 WHERE Number IN (%d,%d)",
+    "UPDATE Guild SET G_Union=0 WHERE Number=%d"
+   ]
+  },
+  {
+   "func": "0x140049b20",
+   "name": "sub_140049B20",
+   "sql": [
+    "UPDATE Guild SET G_Union=0 WHERE Number=%d",
+    "UPDATE Guild SET G_Union=0 WHERE Number IN (%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140049f00",
+   "name": "sub_140049F00",
+   "sql": [
+    "SELECT cLevel FROM Character WHERE Name='%s'",
+    "SELECT MasterLevel FROM MasterSkillTree WHERE Name='%s'"
+   ]
+  },
+  {
+   "func": "0x14004ea40",
+   "name": "sub_14004EA40",
+   "sql": [
+    "SELECT * FROM ImperialGuardianRenewalWeeklyInfo",
+    "INSERT INTO ImperialGuardianRenewalWeeklyInfo (WeeklyResetDate,MainAttribute) VALUES (%d,%d)",
+    "DELETE FROM ImperialGuardianRenewalWeeklyInfo",
+    "INSERT INTO ImperialGuardianRenewalWeeklyInfo (WeeklyResetDate,MainAttribute) VALUES (%d,%d)"
+   ]
+  },
+  {
+   "func": "0x14004f1a0",
+   "name": "sub_14004F1A0",
+   "sql": [
+    "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "UPDATE CashShopData SET WCoinP=%d WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x14004f360",
+   "name": "sub_14004F360",
+   "sql": [
+    "INSERT INTO ItemCompensationLevel (Account,Name,rewardID,rewardIndex,rewardDate,CharacterIndex) VALUES ('%s','%s',%d,%d,GetDate(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x14004f3d0",
+   "name": "sub_14004F3D0",
+   "sql": [
+    "SELECT * FROM ItemCompensationLevel WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x1400506c0",
+   "name": "sub_1400506C0",
+   "sql": [
+    "SELECT DropCount FROM ItemDropLimit WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeItem=%d AND IsSocket=%d",
+    "UPDATE ItemDropLimit SET DropCount+=1 WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeItem=%d AND IsSocket=%d",
+    "INSERT INTO ItemDropLimit (DropType,[Index],[Level],IsLuck,IsSkill,IsSetItem,IsExeItem,IsSocket,DropCount) VALUES (%d,%d,%d,%d,%d,%d,%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400510b0",
+   "name": "sub_1400510B0",
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140051520",
+   "name": "sub_140051520",
+   "sql": [
+    "SELECT Name,Inventory FROM Character WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140051840",
+   "name": "sub_140051840",
+   "sql": [
+    "SELECT Name,Items FROM EventInventory WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140051c10",
+   "name": "sub_140051C10",
+   "sql": [
+    "SELECT Items FROM warehouse WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140051e80",
+   "name": "sub_140051E80",
+   "sql": [
+    "SELECT Items FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d"
+   ]
+  },
+  {
+   "func": "0x140052110",
+   "name": "sub_140052110",
+   "sql": [
+    "SELECT ItemInfo,Name FROM GremoryCase WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140052410",
+   "name": "sub_140052410",
+   "sql": [
+    "SELECT Items,Name FROM PersonalShopRenewalList WHERE AccountIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140052dc0",
+   "name": "sub_140052DC0",
+   "sql": [
+    "SELECT RestoreInven,Name FROM T_RestoreItem_Inventory WHERE AccountID='%s'"
+   ]
+  },
+  {
+   "func": "0x140053510",
+   "name": "sub_140053510",
+   "sql": [
+    "UPDATE T_LabyrinthLeague SET FristPlay=1,FloorFristPlay=?"
+   ]
+  },
+  {
+   "func": "0x140053800",
+   "name": "sub_140053800",
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d",
+    "INSERT INTO T_LabyrinthLeague (Account,Name,Class,LeagueType,LeagueGroup,LeagueScore,FristPlay,FloorFristPlay,LastPlayDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,0,%d,?,GetDate(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x140053cc0",
+   "name": "sub_140053CC0",
+   "sql": [
+    "SELECT count(*) FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d"
+   ]
+  },
+  {
+   "func": "0x140053d80",
+   "name": "sub_140053D80",
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d",
+    "UPDATE T_LabyrinthLeague SET Class=%d,LeagueScore=%I64d,FristPlay=%d,FloorFristPlay=?,LastPlayDate=GetDate() WHERE CharacterIndex=%I64d",
+    "INSERT INTO T_LabyrinthLeague (Account,Name,Class,LeagueType,LeagueGroup,LeagueScore,FristPlay,FloorFristPlay,LastPlayDate,CharacterIndex) VALUES ('%s','%s',%d,%d,%d,%d,%I64d,?,GetDate(),%I64d)"
+   ]
+  },
+  {
+   "func": "0x140053f60",
+   "name": "sub_140053F60",
+   "sql": [
+    "SELECT TOP %d * FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d ORDER BY LeagueScore DESC, LastPlayDate ASC",
+    "SELECT * FROM T_LabyrinthLeagueState"
+   ]
+  },
+  {
+   "func": "0x140054400",
+   "name": "sub_140054400",
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeagueState",
+    "DELETE T_LabyrinthLeague",
+    "SELECT TOP 1 LeagueGroup FROM T_LabyrinthLeague WHERE LeagueType=%d ORDER BY LeagueGroup DESC",
+    "SELECT TOP %d * FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d ORDER BY LeagueScore DESC, LastPlayDate ASC",
+    "UPDATE T_LabyrinthLeague SET LeagueType=%d,LeagueGroup=%d WHERE Account='%s' AND Name='%s'",
+    "SELECT * FROM T_LabyrinthLeague WHERE LeagueType=%d",
+    "INSERT INTO T_LabyrinthLeagueReward (Account,Name,LeagueType,LeagueScore,RewardState,RewardDate) VALUES ('%s','%s',%d,%d,%d,GetDate())",
+    "UPDATE T_LabyrinthLeagueState SET Year=%d,Month=%d,Day=%d,Week=%d,LeagueType=%d,LeaguePlayType=%d,LeagueState=%d",
+    "INSERT INTO T_LabyrinthLeagueState (Year,Month,Day,Week,LeagueType,LeaguePlayType,LeagueState,LeagueElement) VALUES (%d,%d,%d,%d,%d,%d,%d,%d)"
+   ]
+  },
+  {
+   "func": "0x1400557e0",
+   "name": "sub_1400557E0",
+   "sql": [
+    "SELECT count(*) FROM GremoryCase WHERE Account='%s' AND Name='%s' AND StorageType=%d",
+    "SELECT * FROM T_LabyrinthLeagueReward WHERE Account='%s' AND Name='%s' AND RewardState=0",
+    "UPDATE T_LabyrinthLeagueReward SET RewardState=1 WHERE Account='%s' AND Name='%s' AND RewardState=0"
+   ]
+  },
+  {
+   "func": "0x140056580",
+   "name": "sub_140056580",
+   "sql": [
+    "SELECT * FROM LuckyCoin WHERE AccountID='%s'",
+    "INSERT INTO LuckyCoin (AccountID,LuckyCoin) VALUES ('%s',0)"
+   ]
+  },
+  {
+   "func": "0x1400567b0",
+   "name": "sub_1400567B0",
+   "sql": [
+    "SELECT DurabilitySmall FROM LuckyItem WHERE ItemSerial=%d",
+    "INSERT INTO LuckyItem (ItemSerial,DurabilitySmall) VALUES (%d,%d)"
+   ]
+  },
+  {
+   "func": "0x140056a80",
+   "name": "sub_140056A80",
+   "sql": [
+    "SELECT * FROM MasterSkillTree WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140056dd0",
+   "name": "sub_140056DD0",
+   "sql": [
+    "SELECT Name FROM MasterSkillTree WHERE CharacterIndex=%I64d",
+    "UPDATE MasterSkillTree SET MasterLevel=%d,MasterPoint=%d,MasterExperience=%I64d,MasterSkill=? WHERE CharacterIndex=%I64d",
+    "INSERT INTO MasterSkillTree (Name,MasterLevel,MasterPoint,MasterExperience,MasterSkill,CharacterIndex) VALUES ('%s',%d,%d,%I64d,?,%I64d)"
+   ]
+  },
+  {
+   "func": "0x140057cb0",
+   "name": "sub_140057CB0",
+   "sql": [
+    "SELECT * FROM MonsterSoulConverterWeeklyInfo",
+    "DELETE FROM MonsterSoulConverterWeeklyInfo",
+    "UPDATE MonsterSoulConverterWeeklyPurchases SET CurrentlyPurchases=%d",
+    "INSERT INTO MonsterSoulConverterWeeklyInfo (WeeklyResetDate,MonsterSoulLevel1,MonsterSoulLevel2,MonsterSoulLevel3,MonsterSoulLevel4,MonsterSoulLevel5) VALUES (%d,?,?,?,?,?)",
+    "INSERT INTO MonsterSoulConverterWeeklyInfo (WeeklyResetDate,MonsterSoulLevel1,MonsterSoulLevel2,MonsterSoulLevel3,MonsterSoulLevel4,MonsterSoulLevel5) VALUES (%d,?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x140058ac0",
+   "name": "sub_140058AC0",
+   "sql": [
+    "SELECT * FROM MonsterSoulConverterWeeklyPurchases WHERE CharacterIndex=%I64d",
+    "INSERT INTO MonsterSoulConverterWeeklyPurchases (Account,Name,CurrentlyPurchases,CharacterIndex) VALUES ('%s','%s',%d,%I64d)",
+    "SELECT * FROM MonsterSoulConverterItem WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x1400597e0",
+   "name": "sub_1400597E0",
+   "sql": [
+    "SELECT * FROM MuHelperPlus WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x14005a350",
+   "name": "sub_14005A350",
+   "sql": [
+    "SELECT * FROM MultiPostList WHERE name='%s' "
+   ]
+  },
+  {
+   "func": "0x14005a7a0",
+   "name": "sub_14005A7A0",
+   "sql": [
+    "SELECT * FROM MultiPostList WHERE name='%s'",
+    "UPDATE MultiPostList SET status=%d,List1=?,List2=?,List3=?,List4=?,List5=? WHERE name='%s'",
+    "INSERT INTO MultiPostList (name,status,List1,List2,List3,List4,List5) VALUES ('%s','%d',?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x14005ac00",
+   "name": "sub_14005AC00",
+   "sql": [
+    "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x14005b060",
+   "name": "sub_14005B060",
+   "sql": [
+    "SELECT TotalScore,GameType,SPUseCnt FROM MuRummyData WHERE Name='%s'",
+    "SELECT Color,Number,Slot,Status,Sequence FROM MuRummyCard WHERE Name='%s'"
+   ]
+  },
+  {
+   "func": "0x14005b710",
+   "name": "sub_14005B710",
+   "sql": [
+    "SELECT Name FROM MuRummyData WHERE Name='%s'",
+    "UPDATE MuRummyData SET GameType=%d,SPUseCnt=%d,TotalScore=%d WHERE Name='%s'",
+    "INSERT INTO MuRummyData (Name,GameType,SPUseCnt,TotalScore) VALUES ('%s',%d,%d,%d)",
+    "UPDATE MuRummyCard SET Slot=%d,Status=%d WHERE Name='%s' AND Sequence=%d"
+   ]
+  },
+  {
+   "func": "0x14005b880",
+   "name": "sub_14005B880",
+   "sql": [
+    "SELECT Name FROM MuRummyData WHERE Name='%s'",
+    "UPDATE MuRummyData SET GameType=%d,SPUseCnt=%d,TotalScore=%d WHERE Name='%s'",
+    "INSERT INTO MuRummyData (Name,GameType,SPUseCnt,TotalScore) VALUES ('%s',%d,%d,%d)",
+    "UPDATE MuRummyCard SET Slot=%d,Status=%d WHERE Name='%s' AND Sequence=%d"
+   ]
+  },
+  {
+   "func": "0x14005ba10",
+   "name": "sub_14005BA10",
+   "sql": [
+    "SELECT Time FROM MuunPeriodItem WHERE ItemSerial=%d",
+    "INSERT INTO MuunPeriodItem (ItemSerial,Time) VALUES (%d,%d)"
+   ]
+  },
+  {
+   "func": "0x14005bcb0",
+   "name": "sub_14005BCB0",
+   "sql": [
+    "SELECT * FROM T_QUEST_EXP_INFO WHERE CHAR_NAME='%s'"
+   ]
+  },
+  {
+   "func": "0x14005c2b0",
+   "name": "sub_14005C2B0",
+   "sql": [
+    "EXEC WZ_QuestExpUserInfoSave '%s', %d, %d, %d, %d, %d, ?, ?, ?"
+   ]
+  },
+  {
+   "func": "0x14005c570",
+   "name": "sub_14005C570",
+   "sql": [
+    "SELECT Status, CONVERT(date, RewardDate) AS RewardDate FROM EventSantaClaus WHERE Name='%s'",
+    "UPDATE EventSantaClaus SET Status=0, RewardDate=GETDATE() WHERE Name='%s'",
+    "INSERT INTO EventSantaClaus (Name,Status,RewardDate) VALUES ('%s',0,GETDATE())"
+   ]
+  },
+  {
+   "func": "0x14005c840",
+   "name": "sub_14005C840",
+   "sql": [
+    "SELECT * FROM OfflineHelper WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x14005cc80",
+   "name": "sub_14005CC80",
+   "sql": [
+    "SELECT * FROM OfflineHelper WHERE Account='%s' AND Name='%s'",
+    "UPDATE OfflineHelper SET CustomAttackName=?,CustomAttackPassword=?,PartyLockStauts=?,SummonLockStauts=?,SpawnLockStauts=?,CharacterLockStatus=? WHERE Account='%s' AND Name='%s'",
+    "INSERT INTO OfflineHelper (Account,Name,CustomAttackName,CustomAttackPassword,PartyLockStauts,SummonLockStauts,SpawnLockStauts,CharacterLockStatus) VALUES ('%s','%s',?,?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x14005d1b0",
+   "name": "sub_14005D1B0",
+   "sql": [
+    "SELECT * FROM Character WHERE Name='%s'",
+    "SELECT * FROM MEMB_INFO WHERE memb___id='%s'"
+   ]
+  },
+  {
+   "func": "0x14005d460",
+   "name": "sub_14005D460",
+   "sql": [
+    "SELECT * FROM Character WHERE Name='%s'"
+   ]
+  },
+  {
+   "func": "0x14005dc50",
+   "name": "sub_14005DC50",
+   "sql": [
+    "SELECT Name FROM MasterSkillTreeBack WHERE Name='%s'",
+    "UPDATE MasterSkillTreeBack SET MasterLevel=%d,MasterPoint=%d,MasterExperience=%I64d,MasterSkill=? WHERE Name='%s'",
+    "INSERT INTO MasterSkillTreeBack (Name,MasterLevel,MasterPoint,MasterExperience,MasterSkill) VALUES ('%s',%d,%d,%I64d,?)"
+   ]
+  },
+  {
+   "func": "0x14005de00",
+   "name": "sub_14005DE00",
+   "sql": [
+    "SELECT * FROM MasterSkillTreeBack WHERE Name='%s'"
+   ]
+  },
+  {
+   "func": "0x14005e4e0",
+   "name": "sub_14005E4E0",
+   "sql": [
+    "SELECT * FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d",
+    "SELECT * FROM PentagramJewel WHERE Account='%s' AND Type=%d"
+   ]
+  },
+  {
+   "func": "0x14005ee50",
+   "name": "sub_14005EE50",
+   "sql": [
+    "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d",
+    "UPDATE PentagramJewel SET Attribute=%d,ItemSection=%d,ItemType=%d,ItemLevel=%d,OptionIndexRank1=%d,OptionLevelRank1=%d,OptionIndexRank2=%d,OptionLevelRank2=%d,OptionIndexRank3=%d,OptionLevelRank3=%d,O",
+    "INSERT INTO PentagramJewel (Account,Name,Type,[Index],Attribute,ItemSection,ItemType,ItemLevel,OptionIndexRank1,OptionLevelRank1,OptionIndexRank2,OptionLevelRank2,OptionIndexRank3,OptionLevelRank3,Opt"
+   ]
+  },
+  {
+   "func": "0x14005f200",
+   "name": "sub_14005F200",
+   "sql": [
+    "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d",
+    "INSERT INTO PentagramJewel (Account,Name,Type,[Index],Attribute,ItemSection,ItemType,ItemLevel,OptionIndexRank1,OptionLevelRank1,OptionIndexRank2,OptionLevelRank2,OptionIndexRank3,OptionLevelRank3,Opt",
+    "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Type=%d AND [Index]=%d",
+    "UPDATE PentagramJewel SET Attribute=%d,ItemSection=%d,ItemType=%d,ItemLevel=%d,OptionIndexRank1=%d,OptionLevelRank1=%d,OptionIndexRank2=%d,OptionLevelRank2=%d,OptionIndexRank3=%d,OptionLevelRank3=%d,O",
+    "UPDATE PentagramJewel SET Attribute=%d,ItemSection=%d,ItemType=%d,ItemLevel=%d,OptionIndexRank1=%d,OptionLevelRank1=%d,OptionIndexRank2=%d,OptionLevelRank2=%d,OptionIndexRank3=%d,OptionLevelRank3=%d,O"
+   ]
+  },
+  {
+   "func": "0x14005f670",
+   "name": "sub_14005F670",
+   "sql": [
+    "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x14005ffc0",
+   "name": "sub_14005FFC0",
+   "sql": [
+    "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+    "UPDATE PersonalShopRenewalList SET Items=? WHERE Account='%s' AND Name='%s'",
+    "INSERT INTO PersonalShopRenewalList (Account,Name,ShopName,Status,Items) VALUES ('%s','%s','%s',%d,?)"
+   ]
+  },
+  {
+   "func": "0x140060990",
+   "name": "sub_140060990",
+   "sql": [
+    "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+    "UPDATE PersonalShopRenewalList SET Items=? WHERE Account='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x1400612a0",
+   "name": "sub_1400612A0",
+   "sql": [
+    "SELECT PkLimitBlock,PkLimitServerCode FROM Character WHERE AccountID='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x1400614a0",
+   "name": "sub_1400614A0",
+   "sql": [
+    "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "UPDATE Character SET PkLimitBlock=%d,PkLimitServerCode=%d WHERE AccountID='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140061560",
+   "name": "sub_140061560",
+   "sql": [
+    "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140061870",
+   "name": "sub_140061870",
+   "sql": [
+    "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d",
+    "UPDATE PlayTimeEvent SET rewardState=%d WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140062400",
+   "name": "sub_140062400",
+   "sql": [
+    "SELECT * FROM QuestKillCount WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140062a70",
+   "name": "sub_140062A70",
+   "sql": [
+    "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x140062d10",
+   "name": "sub_140062D10",
+   "sql": [
+    "SELECT * FROM QuestWindows WHERE CharacterIndex=%I64d"
+   ]
+  },
+  {
+   "func": "0x1400638f0",
+   "name": "sub_1400638F0",
+   "sql": [
+    "SELECT * FROM QuestWindows WHERE CharacterIndex=%I64d",
+    "UPDATE QuestWindows SET QuestStart_0=%d,QuestStart_1=%d,QuestStart_2=%d,QuestNum_0=%d,QuestNum_1=%d,QuestNum_2=%d,QuestDaily_0=%d,QuestDaily_1=%d,QuestDaily_2=%d,QuestCnt_0_0=%d,QuestCnt_0_1=%d,QuestC",
+    "INSERT INTO QuestWindows (CharacterIndex,QuestStart_0,QuestStart_1,QuestStart_2,QuestNum_0,QuestNum_1,QuestNum_2,QuestDaily_0,QuestDaily_1,QuestDaily_2,QuestCnt_0_0,QuestCnt_0_1,QuestCnt_0_2,QuestCnt_"
+   ]
+  },
+  {
+   "func": "0x140063c50",
+   "name": "sub_140063C50",
+   "sql": [
+    "DELETE FROM RestoreOffline where GETDATE() > DATEADD(ss,%d,Data)",
+    "SELECT * FROM RestoreOffline WHERE ServerCode=%d",
+    "UPDATE RestoreOffline SET Status=%d WHERE ServerCode=%d"
+   ]
+  },
+  {
+   "func": "0x140064680",
+   "name": "sub_140064680",
+   "sql": [
+    "SELECT RestoreInven FROM T_RestoreItem_Inventory WHERE AccountID='%s' AND Name='%s'"
+   ]
+  },
+  {
+   "func": "0x140066f60",
+   "name": "sub_140066F60",
+   "sql": [
+    "SELECT AccountID FROM warehouse WHERE AccountIndex=%I64d",
+    "SELECT Items,Money,pw FROM warehouse WHERE AccountIndex=%I64d",
+    "INSERT INTO warehouse (AccountID,Money,EndUseDate,DbVersion,AccountIndex) VALUES ('%s',0,getdate(),3,%I64d)",
+    "UPDATE warehouse SET Items=CONVERT(varbinary(%d),REPLICATE(char(0xFF),%d)) WHERE AccountIndex=%I64d",
+    "SELECT AccountID FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d",
+    "SELECT Items,Money FROM ExtWarehouse WHERE AccountIndex=%I64d AND Number=%d",
+    "SELECT pw FROM warehouse WHERE AccountIndex=%I64d",
+    "INSERT INTO ExtWarehouse (AccountID,Money,Number,AccountIndex) VALUES ('%s',0,%d,%I64d)",
+    "UPDATE ExtWarehouse SET Items=CONVERT(varbinary(%d),REPLICATE(char(0xFF),%d)) WHERE AccountIndex=%I64d AND Number=%d"
+   ]
+  },
+  {
+   "func": "0x1400676c0",
+   "name": "sub_1400676C0",
+   "sql": [
+    "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'"
+   ]
+  },
+  {
+   "func": "0x140067850",
+   "name": "sub_140067850",
+   "sql": [
+    "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'",
+    "UPDATE MEMB_INFO SET webbank=%I64d WHERE memb___id='%s'"
+   ]
+  },
+  {
+   "func": "0x1400679a0",
+   "name": "sub_1400679A0",
+   "sql": [
+    "SELECT * FROM WingCoreItem WHERE lastCharacterIndex=?"
+   ]
+  },
+  {
+   "func": "0x140067d70",
+   "name": "sub_140067D70",
+   "sql": [
+    "SELECT * FROM WingCoreItem WHERE coreSerial=?",
+    "UPDATE WingCoreItem SET coreType=?,coreSlot=?,coreKey=?,coreInterface=?,coreItemIndex=?,itemInfo=?,lastCharacterIndex=?,coreItemLevel=? WHERE coreSerial=?",
+    "INSERT INTO WingCoreItem (coreSerial,coreType,coreSlot,coreKey,coreInterface,coreItemIndex,itemInfo,lastCharacterIndex,coreItemLevel) VALUES (?,?,?,?,?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x1400686e0",
+   "name": "sub_1400686E0",
+   "sql": [
+    "SELECT * FROM WingCoreItem WHERE coreSerial=?",
+    "UPDATE WingCoreItem SET coreType=?,coreSlot=?,coreKey=?,coreInterface=?,coreItemIndex=?,itemInfo=?,lastCharacterIndex=?,coreItemLevel=? WHERE coreSerial=?",
+    "INSERT INTO WingCoreItem (coreSerial,coreType,coreSlot,coreKey,coreInterface,coreItemIndex,itemInfo,lastCharacterIndex,coreItemLevel) VALUES (?,?,?,?,?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x140069050",
+   "name": "sub_140069050",
+   "sql": [
+    "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?"
+   ]
+  },
+  {
+   "func": "0x140069300",
+   "name": "sub_140069300",
+   "sql": [
+    "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?",
+    "UPDATE WingExchangeItem SET HeaderID=?,GainOptionCnt=?,ItemIndex=?,SelectedItemID=?,OptionID=? WHERE CharacterIndex=?",
+    "INSERT INTO WingExchangeItem (Account,Name,HeaderID,GainOptionCnt,ItemIndex,SelectedItemID,OptionID,CharacterIndex) VALUES (?,?,?,?,?,?,?,?)"
+   ]
+  },
+  {
+   "func": "0x1400698b0",
+   "name": "sub_1400698B0",
+   "sql": [
+    "SELECT * FROM WossPvPRegistrationInfo WHERE Room=%d"
+   ]
+  },
+  {
+   "func": "0x14006a400",
+   "name": "sub_14006A400",
+   "sql": [
+    "SELECT * FROM WossPvPBattleReward WHERE Name='%s'",
+    "UPDATE WossPvPBattleReward SET KillCount+=%d,Points+=%d,Date=getdate() WHERE Name='%s'",
+    "INSERT INTO WossPvPBattleReward (Name,KillCount,Points,Date) VALUES ('%s',%d,%d,getdate())",
+    "DELETE FROM WossPvPRegistrationInfo",
+    "INSERT INTO WossPvPBattleLog (Room,WinnerTeam,TeamNames1,TeamScores1,TeamNames2,TeamScores2,ScoreTeam1,ScoreTeam2,RewardPoint,Date) VALUES (%d,%d,?,?,?,?,%d,%d,%d,GETDATE())"
+   ]
+  }
+ ],
+ "funcs_sample": [
+  {
+   "ea": "0x140001000",
+   "end": "0x14000100c",
+   "size": 12,
+   "name": "sub_140001000"
+  },
+  {
+   "ea": "0x140001010",
+   "end": "0x14000101c",
+   "size": 12,
+   "name": "sub_140001010"
+  },
+  {
+   "ea": "0x140001020",
+   "end": "0x14000102c",
+   "size": 12,
+   "name": "sub_140001020"
+  },
+  {
+   "ea": "0x140001030",
+   "end": "0x14000103c",
+   "size": 12,
+   "name": "sub_140001030"
+  },
+  {
+   "ea": "0x140001040",
+   "end": "0x1400010b0",
+   "size": 112,
+   "name": "sub_140001040"
+  },
+  {
+   "ea": "0x1400010b0",
+   "end": "0x1400010bc",
+   "size": 12,
+   "name": "sub_1400010B0"
+  },
+  {
+   "ea": "0x1400010c0",
+   "end": "0x1400010cc",
+   "size": 12,
+   "name": "sub_1400010C0"
+  },
+  {
+   "ea": "0x1400010d0",
+   "end": "0x1400010dc",
+   "size": 12,
+   "name": "sub_1400010D0"
+  },
+  {
+   "ea": "0x1400010e0",
+   "end": "0x1400010ec",
+   "size": 12,
+   "name": "sub_1400010E0"
+  },
+  {
+   "ea": "0x1400010f0",
+   "end": "0x140001121",
+   "size": 49,
+   "name": "sub_1400010F0"
+  },
+  {
+   "ea": "0x140001130",
+   "end": "0x140001135",
+   "size": 5,
+   "name": "sub_140001130"
+  },
+  {
+   "ea": "0x140001140",
+   "end": "0x14000115f",
+   "size": 31,
+   "name": "sub_140001140"
+  },
+  {
+   "ea": "0x140001160",
+   "end": "0x14000116c",
+   "size": 12,
+   "name": "sub_140001160"
+  },
+  {
+   "ea": "0x140001170",
+   "end": "0x14000117c",
+   "size": 12,
+   "name": "sub_140001170"
+  },
+  {
+   "ea": "0x140001180",
+   "end": "0x14000118c",
+   "size": 12,
+   "name": "sub_140001180"
+  },
+  {
+   "ea": "0x140001190",
+   "end": "0x14000119c",
+   "size": 12,
+   "name": "sub_140001190"
+  },
+  {
+   "ea": "0x1400011a0",
+   "end": "0x1400011ac",
+   "size": 12,
+   "name": "sub_1400011A0"
+  },
+  {
+   "ea": "0x1400011b0",
+   "end": "0x140001204",
+   "size": 84,
+   "name": "sub_1400011B0"
+  },
+  {
+   "ea": "0x140001210",
+   "end": "0x14000121c",
+   "size": 12,
+   "name": "sub_140001210"
+  },
+  {
+   "ea": "0x140001220",
+   "end": "0x14000122c",
+   "size": 12,
+   "name": "sub_140001220"
+  },
+  {
+   "ea": "0x140001230",
+   "end": "0x140001257",
+   "size": 39,
+   "name": "sub_140001230"
+  },
+  {
+   "ea": "0x140001260",
+   "end": "0x14000126c",
+   "size": 12,
+   "name": "sub_140001260"
+  },
+  {
+   "ea": "0x140001270",
+   "end": "0x14000127c",
+   "size": 12,
+   "name": "sub_140001270"
+  },
+  {
+   "ea": "0x140001280",
+   "end": "0x14000128c",
+   "size": 12,
+   "name": "sub_140001280"
+  },
+  {
+   "ea": "0x140001290",
+   "end": "0x1400012b0",
+   "size": 32,
+   "name": "sub_140001290"
+  },
+  {
+   "ea": "0x1400012b0",
+   "end": "0x1400012bc",
+   "size": 12,
+   "name": "sub_1400012B0"
+  },
+  {
+   "ea": "0x1400012c0",
+   "end": "0x1400012cc",
+   "size": 12,
+   "name": "sub_1400012C0"
+  },
+  {
+   "ea": "0x1400012d0",
+   "end": "0x1400012dc",
+   "size": 12,
+   "name": "sub_1400012D0"
+  },
+  {
+   "ea": "0x1400012e0",
+   "end": "0x14000130e",
+   "size": 46,
+   "name": "sub_1400012E0"
+  },
+  {
+   "ea": "0x140001310",
+   "end": "0x14000131c",
+   "size": 12,
+   "name": "sub_140001310"
+  },
+  {
+   "ea": "0x140001320",
+   "end": "0x14000132c",
+   "size": 12,
+   "name": "sub_140001320"
+  },
+  {
+   "ea": "0x140001330",
+   "end": "0x14000133c",
+   "size": 12,
+   "name": "sub_140001330"
+  },
+  {
+   "ea": "0x140001340",
+   "end": "0x14000134c",
+   "size": 12,
+   "name": "sub_140001340"
+  },
+  {
+   "ea": "0x140001350",
+   "end": "0x14000135c",
+   "size": 12,
+   "name": "sub_140001350"
+  },
+  {
+   "ea": "0x140001360",
+   "end": "0x14000136c",
+   "size": 12,
+   "name": "sub_140001360"
+  },
+  {
+   "ea": "0x140001370",
+   "end": "0x14000137c",
+   "size": 12,
+   "name": "sub_140001370"
+  },
+  {
+   "ea": "0x140001380",
+   "end": "0x140001407",
+   "size": 135,
+   "name": "sub_140001380"
+  },
+  {
+   "ea": "0x140001410",
+   "end": "0x14000141c",
+   "size": 12,
+   "name": "sub_140001410"
+  },
+  {
+   "ea": "0x140001420",
+   "end": "0x14000142c",
+   "size": 12,
+   "name": "sub_140001420"
+  },
+  {
+   "ea": "0x140001430",
+   "end": "0x14000143c",
+   "size": 12,
+   "name": "sub_140001430"
+  },
+  {
+   "ea": "0x140001440",
+   "end": "0x140001475",
+   "size": 53,
+   "name": "sub_140001440"
+  },
+  {
+   "ea": "0x140001480",
+   "end": "0x14000148c",
+   "size": 12,
+   "name": "sub_140001480"
+  },
+  {
+   "ea": "0x140001490",
+   "end": "0x14000149c",
+   "size": 12,
+   "name": "sub_140001490"
+  },
+  {
+   "ea": "0x1400014a0",
+   "end": "0x1400014fe",
+   "size": 94,
+   "name": "sub_1400014A0"
+  },
+  {
+   "ea": "0x140001500",
+   "end": "0x14000150c",
+   "size": 12,
+   "name": "sub_140001500"
+  },
+  {
+   "ea": "0x140001510",
+   "end": "0x140001537",
+   "size": 39,
+   "name": "sub_140001510"
+  },
+  {
+   "ea": "0x140001540",
+   "end": "0x140001588",
+   "size": 72,
+   "name": "sub_140001540"
+  },
+  {
+   "ea": "0x140001590",
+   "end": "0x14000159c",
+   "size": 12,
+   "name": "sub_140001590"
+  },
+  {
+   "ea": "0x1400015a0",
+   "end": "0x1400015ac",
+   "size": 12,
+   "name": "sub_1400015A0"
+  },
+  {
+   "ea": "0x1400015b0",
+   "end": "0x1400015bc",
+   "size": 12,
+   "name": "sub_1400015B0"
+  }
+ ]
+}

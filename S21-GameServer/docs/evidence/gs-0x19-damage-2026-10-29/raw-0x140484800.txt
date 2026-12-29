@@ -1,0 +1,60 @@
+============================================================================
+### 0x140484800   (shard: shard_017.json)   长度 1467
+============================================================================
+__int64 __fastcall sub_140484800(__int64 a1, unsigned int *a2, int n59, int n0x658F_1, char a5)
+{
+  unsigned int v5; // ecx
+  __int64 n0x658F; // rbx
+  unsigned __int8 n9; // si
+  __int64 v10; // rcx
+  __int64 i; // rbx
+  __int64 result; // rax
+  char n6; // dl
+  __int16 n2499; // [rsp+20h] [rbp-38h] BYREF
+  char n25; // [rsp+22h] [rbp-36h]
+  char v16; // [rsp+23h] [rbp-35h]
+  char v17; // [rsp+24h] [rbp-34h]
+  char v18; // [rsp+25h] [rbp-33h]
+  char n59_1; // [rsp+26h] [rbp-32h]
+  char v20; // [rsp+27h] [rbp-31h]
+  char n0x658F_2; // [rsp+28h] [rbp-30h]
+
+  v5 = *a2;
+  v18 = BYTE1(n59);
+  v17 = v5;
+  n0x658F = n0x658F_1;
+  n9 = 9;
+  v16 = BYTE1(v5);
+  n2499 = 2499;
+  v20 = (a5 << 7) | BYTE1(n0x658F_1);
+  n25 = 25;
+  n59_1 = n59;
+  n0x658F_2 = n0x658F_1;
+  if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 98) == 1
+    && dword_1444D4590 == 1
+    && n59 == 59
+    && *a2 != (_DWORD)n0x658F
+    && (unsigned int)n0x658F <= 0x658F )
+  {
+    v10 = n0x658F_30[n0x658F];
+    if ( *(_DWORD *)(v10 + 24) == 3 )
+      sub_1404B11F0(v10, a2, 3);
+  }
+  if ( *((_WORD *)a2 + 64) == 1 )
+  {
+    sub_14048E280(v10, *a2, &n2499, 9);
+    n9 = HIBYTE(n2499);
+  }
+  for ( i = 0; i != 75; ++i )
+  {
+    result = *((_QWORD *)a2 + 140);
+    if ( *(_BYTE *)(result + 6 * i) )
+    {
+      n6 = *(_BYTE *)(result + 6 * i + 1);
+      if ( n6 == 1 || n6 == 6 )
+        result = sub_14048E280(3 * i, *(unsigned int *)(result + 6 * i + 2), &n2499, n9);
+    }
+  }
+  return result;
+}
+

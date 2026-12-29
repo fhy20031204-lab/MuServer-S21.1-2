@@ -1,0 +1,91 @@
+{
+ "strong": 287,
+ "weak": 17,
+ "weak_list": [
+  [
+   "DSM09",
+   "UnknownHeadCounter@813",
+   "ds_all_functions.c qword_1401B6550 (head 0xFF/sub FE,FF 计数)"
+  ],
+  [
+   "DSM09",
+   "WriteFrameAsync@1484",
+   "ds_all_functions.c (发送器把整帧写入 socket)"
+  ],
+  [
+   "DSM09",
+   "SendRawAsync@1498",
+   "ds_all_functions.c (非 DEVS 的旧 C1 应答裸发送)"
+  ],
+  [
+   "DSM18",
+   "OrdByName@139",
+   "ds_headmap_full.json 0xF8 族"
+  ],
+  [
+   "DSM18",
+   "ReadRecordKey@382",
+   "ds_headmap_full.json 0x71 族"
+  ],
+  [
+   "DSM18",
+   "IsBlockedByList@46",
+   "index/config_face_ours.json 与 §1.6：`BadSyntax` 标识在原版 DS 二进制邻"
+  ],
+  [
+   "DSM19",
+   "SaveTail@66",
+   ""
+  ],
+  [
+   "DSM21",
+   "ScalarI32@129",
+   "ds_headmap_full.json 0x10 族"
+  ],
+  [
+   "DSM21",
+   "ToStatusByte@87",
+   "ds_headmap_full.json 0xF8 族（阿卡状态列）"
+  ],
+  [
+   "DSM21",
+   "ReadIntCol@175",
+   "ds_headmap_full.json 0xE7/00 → EXEC BattleCoreGetUserInfo"
+  ],
+  [
+   "DSM23",
+   "BuildListFrame@247",
+   "ds_headmap_full.json head 0x01"
+  ],
+  [
+   "DSM23",
+   "DecodeColumnValue@220",
+   "ds_headmap_full.json head 0x0D（EnhanceSkillTree/MasterSkillT"
+  ],
+  [
+   "DSM23",
+   "IncrementFlag@86",
+   "ds_headmap_full.json 0xEE 族（事件芯片）"
+  ],
+  [
+   "DSM24",
+   "ReadI32OrZero@22",
+   "index/dataface_evidence.json：WZ_ITL_* 属\"旧季无 + 原版有\"（B 类）"
+  ],
+  [
+   "DSM24",
+   "ReadIntCol@150",
+   "ds_headmap_full.json 0x12 族（SELECT * FROM MuRummyData…）"
+  ],
+  [
+   "DSM25",
+   "Request@25",
+   "ds_headmap_full.json 0x0C；主侧 :14-20 注释给出逐字段偏移"
+  ],
+  [
+   "DSM26",
+   "Parameter@149",
+   "ds_headmap_full.json 0x90 族 SQLBindParameter 实参形态；原版即参数化 ODB"
+  ]
+ ]
+}

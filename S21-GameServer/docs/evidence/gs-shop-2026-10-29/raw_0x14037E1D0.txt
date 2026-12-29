@@ -1,0 +1,50 @@
+============================================================================
+### 0x14037e1d0   (shard: shard_014.json)   长度 1292
+============================================================================
+__int64 __fastcall sub_14037E1D0(__int64 a1)
+{
+  __int16 n6661; // dx
+  __int64 n1000000; // rax
+  float v3; // xmm2_4
+  float v4; // xmm3_4
+  float v5; // xmm0_4
+  float v6; // xmm1_4
+  float v7; // xmm4_4
+  float v8; // xmm0_4
+
+  n6661 = *(_WORD *)(a1 + 6);
+  if ( n6661 == 6660 )
+  {
+    n1000000 = (unsigned int)(2000000 * *(_DWORD *)(a1 + 240));
+  }
+  else if ( n6661 == 10487 || (unsigned __int16)(n6661 - 10488) <= 2u || n6661 == 10496 )
+  {
+    n1000000 = 1000000;
+  }
+  else if ( n6661 == 6661 )
+  {
+    n1000000 = (unsigned int)(1000000 * *(_DWORD *)(a1 + 240));
+  }
+  else
+  {
+    n1000000 = (unsigned int)(int)*(float *)(a1 + 136);
+  }
+  v3 = *(float *)&dword_14083F9BC;
+  v4 = *(float *)&dword_14083F95C;
+  v5 = (float)(int)n1000000;
+  v6 = (float)(int)n1000000;
+  if ( (float)(int)n1000000 >= *(float *)&dword_14083F9BC )
+    v6 = (float)(v5 / *(float *)&dword_14083F95C) * *(float *)&dword_14083F95C;
+  v7 = *(float *)&dword_14083F9F4;
+  if ( v6 >= *(float *)&dword_14083F9F4 )
+    v6 = (float)(v6 / *(float *)&dword_14083F9BC) * *(float *)&dword_14083F9BC;
+  v8 = v5 / *(float *)&dword_14083F908;
+  *(float *)(a1 + 136) = v6;
+  if ( v8 >= v3 )
+    v8 = (float)(v8 / v4) * v4;
+  if ( v8 >= v7 )
+    v8 = (float)(v8 / v3) * v3;
+  *(float *)(a1 + 132) = v8;
+  return n1000000;
+}
+

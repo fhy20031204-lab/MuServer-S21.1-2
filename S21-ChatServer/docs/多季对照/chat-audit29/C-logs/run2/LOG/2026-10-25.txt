@@ -1,0 +1,37 @@
+21:51:35.381 [INFO] [SocketManager] Server started at port [60985]
+21:51:35.446 [INFO] mode=service max-ip=20 max-pps=10
+21:51:35.446 [INFO] discovered dependencies: DataServer=127.0.0.1:60981, JoinServer=127.0.0.1:60970, internal-port=60906
+21:51:35.474 [INFO] [JoinServer] connected to 127.0.0.1:60970
+21:51:35.474 [INFO] [DataServer] connected to 127.0.0.1:60981
+21:51:35.478 [INFO] [JoinServer] registration sent (id=1, chat-port=60906)
+21:51:35.478 [INFO] [DataServer] registration sent (id=1, chat-port=60906)
+21:51:35.497 [INFO] [DataServer] IP re-allowed: 127.0.0.1 source=OriginalProbe
+21:51:35.511 [INFO] [CreateRoom] room=0 client=Alice friend=Bob client-success=True friend-success=True
+21:51:35.521 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+21:51:35.536 [INFO] [Join] room=0 client=0 index=0 name=Alice
+21:51:35.542 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+21:51:35.544 [INFO] [Join] room=0 client=1 index=1 name=Bob
+21:51:35.549 [INFO] [Chat] room=0 name=Alice message=hello Bob
+21:51:35.553 [INFO] [Leave] room=0 name=Bob
+21:51:35.553 [INFO] [ObjectManager][1] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:51:35.553 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+21:51:35.811 [INFO] [Chat] room=0 name=Alice message=wake Bob
+21:51:35.812 [INFO] [Reinvite] room=0 name=Bob token=77529089 sender-index=0
+21:51:35.814 [INFO] [ObjectManager][2] AddClient (127.0.0.1)
+21:51:35.817 [INFO] [Join] room=0 client=2 index=1 name=Bob
+21:51:36.460 [INFO] [Chat] room=0 name=Alice message=hello C3
+21:51:36.465 [INFO] [Leave] room=0 name=Bob
+21:51:36.465 [INFO] [Leave] room=0 name=Alice
+21:51:36.466 [INFO] [ObjectManager][2] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:51:36.466 [INFO] [ObjectManager][2] DelClient (127.0.0.1)
+21:51:36.466 [WARN] [DataServer] Remote endpoint closed the connection.; reconnecting in 10 seconds
+21:51:36.466 [WARN] [JoinServer] Remote endpoint closed the connection.; reconnecting in 10 seconds
+21:51:36.466 [INFO] [ObjectManager][0] DelAccountInfo [AuthIndex:0][Name:Alice]
+21:51:36.466 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+21:58:28.684 [INFO] [SocketManager] Server started at port [60985]
+21:58:28.781 [INFO] mode=service max-ip=20 max-pps=10
+21:58:28.823 [INFO] discovered dependencies: DataServer=127.0.0.1:60981, JoinServer=127.0.0.1:60970, internal-port=60906
+21:58:30.093 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+21:58:30.889 [WARN] [DataServer] 由于目标计算机积极拒绝，无法连接。; reconnecting in 10 seconds
+21:58:30.889 [WARN] [JoinServer] 由于目标计算机积极拒绝，无法连接。; reconnecting in 10 seconds
+21:58:37.718 [INFO] ChatServer stopped.

@@ -1,0 +1,19 @@
+{
+  "removed_merged_documents": 17,
+  "docs_top_level_md_bytes_before": 3055757,
+  "docs_top_level_md_bytes_after": 1447923,
+  "reduction_percent": 52.6,
+  "broken_primary_file_links": [],
+  "zip_integrity": "passed",
+  "archived_hashes": "21/21 passed",
+  "source_code_changed_by_this_task": false,
+  "g7_assertions": "101/101 passed",
+  "g18_tables": "3/3 passed, no waivers needed",
+  "preflight_remaining": [
+    "G1",
+    "G3",
+    "G6",
+    "G10",
+    "G17"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "batch": "DSM14",
+ "verdicts": {
+  "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::AddPartyParam@177": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "S9.5 决赛族用 printf 拼进 EXEC 串（按位顺序同），无绑定器；载体等价", "evidence": "DataServer/DSprotocol.cpp:6664"},
+   "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "一致", "diff": "同 S9.5，拼串直发", "evidence": "DataServer/DataServer/DSprotocol.cpp:6758"},
+   "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 侧无恶魔广场决赛族（全语料零命中），职责不在该季", "evidence": ""},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 ServerLink 只有攻城与公会域，无决赛族", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400279F0", "diff": "原版 vsprintf 逐 %d 拼 4 参（mode,i32@12,u8@16,u8@17），我方按同序参数化绑定；参数化属已接受加固口径"},
+   "overall": "一致", "severity": "",
+   "note": "给 GetFinalPartyList 的 EXEC 逐个追加 int 参，顺序与原版四参一致；纯参数载体，无功能分支。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::CopyName10@181": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季用 GetAsString(buf,len) 取名列，等价动作；缺列时旧季沿用上次缓冲残值，我方整槽 0（已接受口径）", "evidence": "DataServer/DSprotocol.cpp:6664"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:6758"},
+   "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无决赛族", "evidence": ""},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无决赛族", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140028540", "diff": "原版 strncpy 10B 进 11B 槽、缺列整槽清零；我方 NULL/缺列同样保持 0，仅按 GBK 编码以保中文名（ASCII 会写成 ?）"},
+   "overall": "一致", "severity": "",
+   "note": "把 mUserName1/2 名列取成 11B NUL 补零槽、最多 10 字节，缺列与 NULL 都留零，与原版逐支同形。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::ReadIntCol@201": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季 GetAsInteger 同动作；越界值行为未取证（原版靠驱动转换，我方 Convert 溢出会抛给外层）", "evidence": "DataServer/DSprotocol.cpp:2966"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:3024"},
+   "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo"], "verdict": "一致", "diff": "S13 列绑定同动作，哨兵由调用方置", "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该列访问器（MySQL 预处理整数列直绑）", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140028540", "diff": "原版缺列置 0xFFFF/0xFF/-1 哨兵、空值经 atoi 得 0，与本 fallback 语义逐位同"},
+   "overall": "一致", "severity": "",
+   "note": "按列名取 int：缺列回调用方给的哨兵、NULL 回 0，供行 40B 的 ServerCode/Rank/Point 等位复用。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::WriteU16Col@214": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季用 SET_NUMBERHB/LB 拆两字节，等价动作", "evidence": "DataServer/DSprotocol.cpp:2966"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:3024"},
+   "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo"], "verdict": "一致", "diff": "S13 直接把 WORD 结构体拷进缓冲", "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "纯字节写入载体，S16 无对应成员", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140028540", "diff": "小端两字节落 +0x16/+0x18，与原版行内 WORD 布局同"},
+   "overall": "一致", "severity": "",
+   "note": "把 int 值按小端写进行缓冲两个字节，只服务 mServerCode1/2 两个 u16 槽，纯载体无分支。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CFamily0FHandlers2.cs::CRenameCharacterPointsHandler::BuildResponse@141": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 的 zSources DS 主干无改名支（改名/扣币在 IGCN 侧才以 WZ_* 出现），无可对照的回帧构造", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5：S12 DSprotocol.cpp 无改名过程", "evidence": ""},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"], "verdict": "一致", "diff": "S13 改名走自身 0x0F 支与 WZ_RENAMECHARACTER（卡片过程表坐实），回帧形状属跨代差异，本轮未取该行号", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 只有攻城与公会域，无改名族", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_all_functions.c#sub_14001CA50", "diff": "56B 帧全由请求拼成（[10..22]/[24..53] 四组重叠拷贝净效果）+ [54] 状态；[23]/[55] 原版不写，按 25 张实测帧填 FF（已接受口径）"},
+   "overall": "一致", "severity": "",
+   "note": "0x0F/03 改名回帧纯构造：回显请求两段、状态落 [54]，无币数字段，与原版 sub_14001CA50 同形。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CFamily0FHandlers2.cs::CRenameCharacterPointsHandler::ResolveRenameOutcome@161": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无改名过程，无同族判决", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"], "verdict": "一致", "diff": "S13 同样以 SP 结果列驱动回帧，但按列名取；本仓按同族判法取列 0（WZ_RenameCharacter 的 SELECT @Result 无列名）", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无改名域", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_all_functions.c#sub_14001CA50", "diff": "原版结果集第一列 atoi 后直接当状态，且只有 ==1 跳过扣币；返回 2 仍照样扣币——我方 (status=v, deduct=v!=1) 逐支同"},
+   "overall": "一致", "severity": "",
+   "note": "把改名 SP 返回码翻成（回帧状态,是否扣币）二元判决，同码不同路（1 不扣、其它仍扣）与原版一致。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CFamily0FHandlers2.cs::CRenameCharacterPointsHandler::CanDeduct@172": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无改名+扣币支；扣币族另在 IGCN 主干", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "S13 扣币前也先查点再比大小，无行即回状态 3", "evidence": "DataServer/DataServer/CashShop.cpp:20"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_all_functions.c#sub_14001CA50", "diff": "★加固项、非原版语义：原版只比 WCoinP<decP || WCoinC<decC，不校验扣减额符号，负数会反向加币；我方额外要求 hasRow 且 dec>=0"},
+   "overall": "一致", "severity": "",
+   "note": "改名前置扣款判定：有行、两币够、且拒绝负扣减额才放行；比我方更严的部分已登记为加固项不升格。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CFamily0FHandlers2.cs::CCashShopMultiPointHandler::CanDeduct@478": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无 GoblinPoint+双币三腿联合扣款支", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+   "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "S13 亦逐币比较，任一不足即失败回状态", "evidence": "DataServer/DataServer/CashShop.cpp:20"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无点券域", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14001C720", "diff": "原版三段独立比较（goblin/coinP/coinC），任一不足 ⇒ status=3；我方额外拒负扣减额（加固，已登记）"},
+   "overall": "一致", "severity": "",
+   "note": "0x0F/13 三币联合扣款门：有行且 Goblin/WCoinP/WCoinC 三项都够、扣减额非负才 UPDATE。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::TruncateToInteger@45": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季 GetAsInteger 走 C 整型绑定，天然向零截断", "evidence": "DataServer/DSprotocol.cpp:2966"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:3024"},
+   "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCastleNpcInfo"], "verdict": "一致", "diff": "S13 列绑定到整型变量，同截断语义", "evidence": "DataServer/DataServer/CastleDBSet.cpp:677"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 MySQL 预处理按整型列直绑，无等价 CLR 型转换成员", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140017250", "diff": "真库 A/B(80-00-row) 判出 MONEY 123456.78 原版发 123456；本成员即用 Math.Truncate 复刻该向零截断（Convert 会四舍五入）"},
+   "overall": "一致", "severity": "",
+   "note": "攻城写侧取整数列时对 decimal 向零截断、null 回 fallback，目的就是把原版 money 列的截断行为对齐。",
+   "todo": ""
+  },
+   "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::IsValidSiegeGuildName@93": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 攻城写侧直接拼 SQL 打 WZ_CS_*，打 SQL 前无名字黑名单门（0x8500000000 掩码四季零命中）", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+   "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo"], "verdict": "旧季无对应", "diff": "S13 靠列绑定传名，无逐字节黑名单", "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"},
+   "s16": {"keys": ["Server_Link/CastleSiege.cpp::CastleSiege::LoadGuildRegister"], "verdict": "旧季无对应", "diff": "S16 攻城在册封/装载侧，无该名字门", "evidence": "Server_Link/CastleSiege.cpp:79"},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#FUN_140018700", "diff": "与原版 FUN_140018700/189d0/18ba0/18d60/18f90/191c0 同段：掩码 0x8500000000 只拒 0x20/0x22/0x27，空名与超 8 字节部分不判"},
+   "overall": "一致", "severity": "",
+   "note": "0x80 攻城写侧共用的行会名合法性判定，逐字节位图掩码复刻原版；旧季无该门，与原版一致。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::TryFindBlacklistedNameByte@100": {
+   "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无同段扫描", "evidence": ""},
+   "s12": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无同段扫描", "evidence": ""},
+   "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该门", "evidence": ""},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该门", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#FUN_140018700", "diff": "原版 for(i<strlen) 内联判位；我方先按 8 字节上限切再遇 NUL 停，等价且不改判集合；额外回带下标/字节只供日志"},
+   "overall": "一致", "severity": "",
+   "note": "名字黑名单的定位版：命中时带回下标与坏字节供逐 sub 审计，判定集合与原版逐位相同。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::TryAcceptSiegeGuildName@129": {
+   "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "S9.5 0x80 各支无打 SQL 前的拒收路径（恒拼串直发）", "evidence": "DataServer/DSprotocol.cpp:609"},
+   "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:618"},
+   "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该门", "evidence": ""},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该门", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#FUN_140018700", "diff": "原版命中即 return 1 ⇒ 不触库、result=0 回帧；我方以 SkipDatabaseException 走同一既有回帧路径，未发明新帧。短请求我方不越 req.Length 读（原版会读邻内存），属已接受越界拒绝"},
+   "overall": "一致", "severity": "",
+   "note": "各 0x80 写侧 sub 共用的名字门：命中则跳过 SQL 段、按基类既有路径回 result=0，与原版拒收支同形。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler.SaveRequest::SaveRequest@266": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季以 AccountID+WarehouseID 定位、Items 存 Items%d 列，无 AccountIndex/Number 维度（跨代存储模型演进）", "evidence": "DataServer/DSprotocol.cpp:287"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:288"},
+   "s13": {"keys": ["DataServer/DataServer/Warehouse.cpp::CWarehouse::GDWarehouseItemSaveRecv"], "verdict": "一致", "diff": "S13 用结构体入参承载同四件（Items/Money/pw/Number），键为 AccountID", "evidence": "DataServer/DataServer/Warehouse.cpp:117"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无 DS 仓库写侧（ServerLink 不载该职责）", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "字段逐一对应原版 case 0x05 写支的 req[23]/6024/6028/6032/6040 五件；纯数据载体"},
+   "overall": "一致", "severity": "",
+   "note": "0x05/0x30 写支请求切片 record，只带 Items/Money/pw/Number/AccountIndex 五项，无行为。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler::ParseSaveRequest@272": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季写支按 AccountID+Items%d 列取（无 6000B 定长 Items 列、无 Number），跨代帧宽与列制不同，动作同为\"把 GS 送来的仓库内容落库\"", "evidence": "DataServer/DSprotocol.cpp:319"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:320"},
+   "s13": {"keys": ["DataServer/DataServer/Warehouse.cpp::CWarehouse::GDWarehouseItemSaveRecv"], "verdict": "一致", "diff": "S13 同动作、键为 AccountID+Number", "evidence": "DataServer/DataServer/Warehouse.cpp:117"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该职责", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "偏移逐项抄自原版 case 0x05 写支（分发器内联，卡片 native_refs 不给 helper）；长度守卫 ≥6048 由 HandleAsync 前置，无越读"},
+   "overall": "一致", "severity": "",
+   "note": "纯解析：按原版偏移取 Items6000@23/Money@6024/pw@6028/Number@6032/AccountIndex@6040，不碰库。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler::HandleSaveAsync@291": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季写支另有\"未开仓即拒收\"的内存开仓状态门并自动关仓，S21 原版已无该门；我方按原版", "evidence": "DataServer/DSprotocol.cpp:287"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同 S9.5", "evidence": "DataServer/DataServer/DSprotocol.cpp:288"},
+   "s13": {"keys": ["DataServer/DataServer/Warehouse.cpp::CWarehouse::GDWarehouseItemSaveRecv"], "verdict": "一致", "diff": "S13 写支同为 Number≠0 ⇒ ExtWarehouse、否则 warehouse 的二表分流", "evidence": "DataServer/DataServer/Warehouse.cpp:117"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无仓库写侧", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "原版三条独立语句顺序执行、不查影响行数；我方包进一个事务并在 Items 腿 0 行时回滚并跳过 pw 腿（扩展仓行缺失时主仓库 pw 不再更新）——fail-closed/回滚强于原版，按已接受口径不升格。两支均不回帧，与原版同"},
+   "overall": "一致", "severity": "",
+   "note": "0x05/0x30 写支：Number 分流 warehouse/ExtWarehouse，再无条件写主仓 pw，全程不回帧，与原版逐腿同构。",
+   "todo": ""
+  },
+  "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler::AddBinary@420": {
+   "s95": {"keys": [], "verdict": "一致", "diff": "旧季用 sprintf+SQLBindParameter 绑 Items%d 列的二进制，同动作", "evidence": "DataServer/DSprotocol.cpp:319"},
+   "s12": {"keys": [], "verdict": "一致", "diff": "同上", "evidence": "DataServer/DataServer/DSprotocol.cpp:320"},
+   "s13": {"keys": ["DataServer/DataServer/Warehouse.cpp::CWarehouse::GDWarehouseItemRecv"], "verdict": "一致", "diff": "S13 亦按二进制列绑定 6000B 缓冲", "evidence": "DataServer/DataServer/Warehouse.cpp:35"},
+   "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该职责", "evidence": ""},
+   "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400296E0", "diff": "OdbcType.Binary 定长 6000 与原版 SQLBindParameter 的 6000 长度一致；参数名随机化仅为避免重名，无语义"},
+   "overall": "一致", "severity": "",
+   "note": "给仓库写支绑定 6000B 二进制 Items 参数，长度与原版 SQLBindParameter 申报同宽。",
+   "todo": ""
+  }
+ },
+ "defects": [],
+ "stats": {"functions": 16, "一致": 16, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

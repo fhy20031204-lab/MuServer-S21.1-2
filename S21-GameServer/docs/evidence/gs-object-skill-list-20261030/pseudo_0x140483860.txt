@@ -1,0 +1,165 @@
+============================================================================
+### 0x140483860   (shard: shard_017.json)   ���� 5614
+============================================================================
+// Hidden C++ exception states: #wind=1
+void __fastcall sub_140483860(ULONG_PTR *n13, __int16 *p_n5057, signed int n0x658F, int a4)
+{
+  __int64 p_n0x658F; // rbx
+  __int64 v8; // rax
+  __int64 v9; // rcx
+  int v10; // r8d
+  int v11; // edx
+  __int64 n40; // rcx
+  __int64 v13; // rdi
+  _WORD *BridgeFunction_OnValidateSkillUs; // rax
+  __int64 v15; // rcx
+  void *v16; // rcx
+  __int64 n0xBB8; // rax
+  __int64 v18; // r10
+  __int64 v19; // r8
+  int v20; // r9d
+  __int64 n0x10; // rax
+  int v22; // r9d
+  __int64 v23; // rcx
+  char v24; // [rsp+40h] [rbp-58h] BYREF
+  int v25[3]; // [rsp+44h] [rbp-54h] BYREF
+  char *v26; // [rsp+50h] [rbp-48h] BYREF
+  void *Block[2]; // [rsp+58h] [rbp-40h] BYREF
+  __int64 n33; // [rsp+68h] [rbp-30h]
+  unsigned __int64 n47; // [rsp+70h] [rbp-28h]
+
+  if ( n0x658F < 0 )
+    return;
+  if ( n0x658F >= 26000 )
+    return;
+  p_n0x658F = n0x658F_30[n0x658F];
+  if ( *(_DWORD *)(p_n0x658F + 24) != 3
+    || *(_WORD *)(p_n0x658F + 128) == 1 && (*(char *)(p_n0x658F + 30) > 0 || *(_BYTE *)(p_n0x658F + 3432)) )
+  {
+    return;
+  }
+  if ( *(_BYTE *)(p_n0x658F + 4660) )
+    return;
+  v8 = sub_1402A52E0((__int64)&p____7CMapClass__6B_, *(_WORD *)(p_n0x658F + 358));
+  v10 = *(__int16 *)(p_n0x658F + 352);
+  if ( v10 >= 0 )
+  {
+    v9 = *(unsigned int *)(v8 + 32);
+    if ( v10 < (int)v9 )
+    {
+      v11 = *(__int16 *)(p_n0x658F + 354);
+      if ( v11 >= 0 && v11 < *(_DWORD *)(v8 + 36) )
+      {
+        v9 = v10 + v11 * (int)v9;
+        if ( (*(_BYTE *)(v9 + *(_QWORD *)(v8 + 24)) & 1) != 0 )
+          return;
+      }
+    }
+  }
+  if ( sub_14034FC50(v9, n0x658F) || *(_BYTE *)(p_n0x658F + 560) && !dword_1444D44E0 )
+    return;
+  n40 = *((unsigned __int8 *)p_n5057 + 12) | (*((unsigned __int8 *)p_n5057 + 7) << 8);
+  if ( *(_WORD *)(p_n0x658F + 128) != 1 )
+  {
+    v13 = *(_QWORD *)(p_n0x658F + 1000) + 32LL * (unsigned int)n40;
+    if ( *(_WORD *)(v13 + 12) == 0xFFFF )
+      return;
+    goto LABEL_42;
+  }
+  v13 = sub_140464860(n40, p_n0x658F, n40);
+  if ( v13 )
+  {
+    v24 = 1;
+    v26 = &v24;
+    v25[0] = *(unsigned __int16 *)(v13 + 12);
+    v25[1] = *(_DWORD *)p_n0x658F;
+    *(_OWORD *)Block = 0;
+    n33 = 0;
+    n47 = 0;
+    BridgeFunction_OnValidateSkillUs = (_WORD *)sub_14000FCD0(0x30u);
+    Block[0] = BridgeFunction_OnValidateSkillUs;
+    n33 = 33;
+    n47 = 47;
+    qmemcpy(BridgeFunction_OnValidateSkillUs, "BridgeFunction_OnValidateSkillUs", 32);
+    v15 = (unsigned __int8)byte_140583B98;
+    BridgeFunction_OnValidateSkillUs[16] = (unsigned __int8)byte_140583B98;
+    sub_140084F00(v15, (const char *)Block, v25, &v26);
+    if ( n47 > 0xF )
+    {
+      if ( n47 + 1 < 0x1000 )
+      {
+        v16 = Block[0];
+      }
+      else
+      {
+        v16 = *((void **)Block[0] - 1);
+        if ( (unsigned __int64)((char *)Block[0] - (char *)v16 - 8) > 0x1F )
+          __fastfail(5u);
+      }
+      j_j_j_free_0(v16);
+    }
+    if ( v24 )
+    {
+      if ( sub_140463800((__int64)&n13_, p_n0x658F, v13, 0) )
+      {
+        n0xBB8 = *(unsigned __int16 *)(v13 + 12);
+        if ( (unsigned int)n0xBB8 < 0xBB8 )
+        {
+          v18 = *(unsigned __int16 *)(v13 + 12);
+          if ( *(_DWORD *)(2584 * n0xBB8 + n3000_0) <= 0xBB7u
+            && *(unsigned __int8 *)(p_n0x658F + 3456) >= *(int *)(2584 * n0xBB8 + n3000_0 + 304) )
+          {
+            v19 = 2584 * v18;
+            if ( *(_DWORD *)(2584 * v18 + n3000_0) < 0xBB8u )
+            {
+              if ( !*(_DWORD *)(v19 + n3000_0 + 308)
+                || (v20 = *(_DWORD *)(p_n0x658F + 724), (*(_DWORD *)(v19 + n3000_0 + 308) & 0x20) == v20)
+                || (*(_DWORD *)(v19 + n3000_0 + 308) & 0x40) == v20
+                || (*(_DWORD *)(v19 + n3000_0 + 308) & 0x80) == v20 )
+              {
+                n0x10 = *(unsigned __int16 *)(p_n0x658F + 180);
+                if ( (unsigned int)n0x10 < 0x10 )
+                {
+                  v22 = *(_DWORD *)(n3000_0 + 4 * (n0x10 + 646 * v18) + 344);
+                  if ( v22 )
+                  {
+                    if ( *(unsigned __int8 *)(p_n0x658F + 183) + 1 >= v22
+                      && *(__int16 *)(p_n0x658F + 184) >= *(_DWORD *)(v19 + n3000_0 + 292)
+                      && *(_DWORD *)(p_n0x658F + 244) + *(_DWORD *)(p_n0x658F + 292) >= *(_DWORD *)(v19 + n3000_0 + 296)
+                      && *(_DWORD *)(p_n0x658F + 248) + *(_DWORD *)(p_n0x658F + 296) >= *(_DWORD *)(v19 + n3000_0 + 300) )
+                    {
+LABEL_42:
+                      if ( *(_WORD *)(p_n0x658F + 128) != 1
+                        || (v23 = *(_QWORD *)(p_n0x658F + 3768)) != 0
+                        && sub_1402BC810(v23)
+                        && sub_1402BBC70(
+                             *(_QWORD *)(p_n0x658F + 3768),
+                             p_n0x658F,
+                             *(_WORD *)(v13 + 10),
+                             *(_WORD *)(v13 + 12),
+                             2u,
+                             a4) )
+                      {
+                        *(_DWORD *)(p_n0x658F + 1016) = 0;
+                        sub_1404657C0(
+                          (__int64)&n13_,
+                          *(_DWORD *)p_n0x658F,
+                          *((unsigned __int8 *)p_n5057 + 16) | (*((unsigned __int8 *)p_n5057 + 14) << 8),
+                          v13,
+                          *(_DWORD *)((char *)p_n5057 + 3),
+                          *((_DWORD *)p_n5057 + 2),
+                          *((_BYTE *)p_n5057 + 13),
+                          *((_BYTE *)p_n5057 + 17));
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

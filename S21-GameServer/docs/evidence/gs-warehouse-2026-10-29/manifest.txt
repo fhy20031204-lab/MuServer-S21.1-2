@@ -1,0 +1,164 @@
+# 0x24 旗 2 仓库取放 —— 一手证据清单（2026-10-29 · P0-6）
+
+伪码源：`ida_pseudo/GameServer_pseudo/shard_015.json` / `shard_018.json`
+脱壳镜像：`dump/GameServerU.exe`（.data 双精度直读）
+取证工具：`tools/gs_fn.py` / `tools/gs_callgraph.py`
+
+## 1. 分发器 sub_140397580（旗 2 门与回帧）
+
+```
+LABEL_43:
+  n3_3 = *(_BYTE *)(a2 + 3);              // 源旗
+  ...
+  if ( *(_BYTE *)(a2 + 3) == 2 || *(_BYTE *)(a2 + 21) == 2 )
+  {
+    v12 = (unsigned int)p_n0x658F[291];                    // +1164 接口状态字
+    if ( (v12 & 3) == 0
+      || (p_n0x658F[291] & 0xFFC0) != 0x180
+      || (v12 & 0x3C) == 0
+      || !p_n0x658F[453]                                   // 仓库已装载旗
+      || *((_BYTE *)p_n0x658F + 1236) == 1 )               // 仓库锁 != 1
+      goto LABEL_31;                                       // 直接发拒绝回帧
+  }
+```
+
+```
+case 2:  // 源旗 == 0 时的目标旗 2（背包→仓库）
+  BYTE4(v279) = sub_140395740(::n0x20, p_n0x658F, *(_WORD *)(a2 + 4), *(_WORD *)(a2 + 22));
+  if ( BYTE4(v279) != 0xFF )
+    sub_140392DA0(..., *((_QWORD *)p_n0x658F + 152) + 312LL * *(unsigned __int16 *)(a2 + 22));
+  //         ↑ 回帧 [8..22] = 仓库目标槽记录的 15B 外观
+  goto LABEL_195;
+```
+
+```
+else if ( n2_3 == 2 )        // 源旗 == 2
+{
+  n2_2 = *(_BYTE *)(a2 + 21);
+  if ( !n2_2 )               // 仓库→背包
+  {
+    v40 = sub_140394B80(::n0x20, p_n0x658F, *(_WORD *)(a2 + 4), *(_WORD *)(a2 + 22), 0);
+    goto LABEL_134;          // 外观 = 背包目标槽记录
+  }
+  if ( n2_2 == 2 )           // 仓内移动（旗 2↔2）
+  {
+    // 双槽 < 0xF0；目标槽 >= 0x78 需 p_n0x658F[501]（+2004 ExtWarehouse）>= 1；源 != 目标
+    // 防复制 sub_1404AED80 → 源记录快照 → sub_140392760(源,255) → sub_140392970(目标)
+    // 成功：清源记录 + sub_140378DE0 + 占格 + 审计 sub_1404BF730；失败：快照回写
+  }
+}
+```
+
+```
+LABEL_195:
+  if ( BYTE4(v279) != 0xFF ) WORD3(v279) = *(_WORD *)(a2 + 22);   // 成功改目标槽
+  sub_14048E280(n0x20, n26000_2, &v279, BYTE1(v279));             // 24B C3 18 4B
+```
+
+回帧初值（函数序言）：`LOWORD(v279)=6339`（`C3 18`）、`BYTE2(v279)=75`（`4B`）、
+`BYTE4(v279)=-1`、`WORD3(v279)=源槽`；[8..22] 按**源旗**选表 `sub_140392DA0`（旗 2 → `+1216` 仓记录）。
+
+## 2. 背包→仓库 sub_140395740（5040 字伪码）
+
+```
+if ( n0xCB > 0xCBu && (u16)(n0xCB - 236) > 2u || n0xF0 >= 0xF0u ) return -1;   // 源域 / 仓槽 < 240
+... 扩展行门 p_n0x658F[500]（+2000 InventoryLevel）1/2/3/4 阶梯 ...
+if ( n0xF0 >= 0x78u && p_n0x658F[501] < 1 ) return -1;                         // +2004 ExtWarehouse
+v7 = inventory(+1176) + 312*src;
+if ( itemIndex(v7+6) > 0x2BFF ) return -1;
+RB-tree i_34 按 itemIndex 查找 —— 命中 ⇒ -1                                    // LuckyItem 表（见 §6）
+if ( *((_BYTE *)v7 + 230) ) return -1;                                          // 时效物品拒
+if ( !sub_1404AED80(p, *v7) ) return -1;                                        // 防复制
+copy 312B → stack;  sub_140392970(stack, session, whSlot) == -1 ⇒ -1
+sub_140391CB0(session, src);  sub_140393B50(session, src);                      // 清源 + 重算
+（25 类宠物：遍历背包 +255.. 五槽，逐槽 sub_14040FE50/sub_140412530 清理 —— 未建模）
+sub_1404BF730(...);  return 2;
+```
+
+## 3. 仓库→背包 sub_140394B80（6178 字伪码）
+
+```
+if ( whSlot >= 0xF0 ) return -1;
+if ( target > 0xCB && (u16)(target - 236) > 2 ) return -1;
+if ( whSlot >= 0x78 && p[501] < 1 ) return -1;
+... 目标行扩展门 p[500] ...
+v8 = sub_1404B9DF0(sessionIdx, (s16)sess+184, (s16)sess+1234);                  // 手续费，见 §4
+if ( sess.Money(qword+216) < v8 && p[310](+1240 仓库钱) < v8 ) return -1;      // 双钱不足 ⇒ 拒
+if ( !sub_1404AED80(p, *whRecord) || sub_140379FA0(whRecord) && whRecord[248]==1 ) return -1;
+if ( (BYTE)itemGroup == 22 && durability(+36) == dword_14083F9D4(=254.0f) ) return -1;
+if ( !sub_140390730(0x40000000, p, whRecord, target) ) return -1;               // 目标槽门
+snapshot; sub_1403918E0(snapshot, session, target) == -1 ⇒ -1;                  // 入包
+sub_140392760(session, whSlot, 255);  sub_140378DE0(warehouse + 312*whSlot);    // 清仓槽/占格
+if ( sess.Money >= v8 ) { sess.Money -= v8; sub_14041FAD0(session); v50=p[310]; v51=低32(sess.Money); }
+else { if ( p[310] < v8 ) goto LABEL_40; p[310]-=v8; v50=p[310]; v51=sess.Money; }
+n28773569 = 28773569;  sub_14048E280(..., &n28773569, 12);                      // C1 0C B7 01 仓钱/角色钱
+LABEL_40: sub_140393B50(session, target); ... return a5(=0);
+```
+
+## 4. 手续费 sub_1404B9DF0（419 字）
+
+```
+n1000 = (int)((double)(a2 * a2) * qword_14083F878 * qword_14083F888);
+if ( a3 ) n1000 += 2 * a2;                       // a3 = (s16)sess+1234（仓库 PW）
+if ( n1000 <= 0 )    return 1;
+if ( n1000 >= 1000 ) return 100 * (n1000 / 100);
+if ( n1000 < 100 )   return n1000;
+return 10 * (n1000 / 10);
+```
+
+`dump/GameServerU.exe` .data（pefile 直读）：
+- `0x14083F878` = double `0.1`（9a9999999999b93f）
+- `0x14083F888` = double `0.4`（9a9999999999d93f）
+⇒ 系数 0.04。例：Level 350 → 4900；PW≠0 → +700 = 5600。
+
+## 5. 仓库插入 / 栅格
+
+`sub_140392970`（1711 字）：
+```
+if ( whSlot > 0xEF ) return -1;
+v7 = warehouse(+1216) + 312*whSlot;
+if ( *(_WORD *)(v7 + 6) <= 0x2BFFu ) return -1;                       // 目标必须空
+if ( itemIndex > 0x2BFF || i_66[136*idx] > 0x2BFF
+  || sub_1403928B0(544*idx, session, whSlot & 7, whSlot >> 3, width, height) == -1 ) return -1;
+copy 312B;  sub_140392760(session, whSlot, 1);  return whSlot;
+```
+
+`sub_1403928B0`（813 字，占格检查）：
+```
+n0x77 = col + 8*row;                       // col = slot & 7, row = slot >> 3
+if ( n0x77 <= 0x77 ) { if ( col + width > 8 ) return -1; row + height <= 15 才继续 }
+else                 { if ( col + width > 8 ) return -1; row + height <= 30 才继续 }
+若 height<=0 ⇒ 直接返回 n0x77（不占格）；否则逐格查 (+1224 占用表) == 0xFF
+```
+
+`sub_140392760`（1678 字）：按物品宽高把 `+1224` 占用表填 `a4`（1=占 / 255=清）。
+
+## 6. 装载与 LuckyItem 门
+
+`sub_1404BA590`（8482 字，DS 0x05/00 回程）：
+```
+j_memset(*((void **)v4 + 153), 255, 0xF0u);              // +1224 占用表 240B 全 0xFF
+for ( i = 0; i < 240; ++i ) {
+  sub_140378DE0(v60);  sub_140378DE0(warehouse + 312*i);
+  if ( sub_1403933B0(v17, v60, raw + 32 + 25*i) ) {      // 25B → 312B 解码 + 派生
+     copy 312B; sub_140392970(stack, session, i);        // 栅格插入（失败即弃）
+  }
+}
+... 逐槽 sub_140392DA0 组 C2 列表 ...
+```
+
+`i_34` = LuckyItem 全局 RB 树：加载器 `sub_1403AB6A0` 读 `LuckyMainItem/LuckyListItem/ItemList/Option0..6`；
+插入 `sub_1403ADE70`（key = dword itemIndex = `<Item Category> << 9 | <Item Index>`）。命中该树的物品**不可存仓**。
+★ 2026-10-30 已实装：`LuckyItemTable.cs` 解析 `LuckyListItem/*/ItemList/Item`，启动装载
+`Data/Item/Lucky Item - Settings/LuckySystem.xml`（S21.1-1 实测 143 项）；`WarehouseMoveExecutor.TryStore`
+在物品主码有效后、`+230` 门之前查表，命中 ⇒ 拒存。真 socket 用例：
+`WarehouseIntegrationSelfTest` 的「Lucky 拒存 + 源槽不变 + 清表后同次存入成功」。
+仍开：`LuckyMainItem/CardInfo` 进的是另一张 `i_57`（本表不消费）；个人商店上架 `0x1402448D0`
+也查 `i_34`，本仓该写链仍走 EXDS。
+
+## 7. 帧常量
+
+- 24B mover 回帧 `C3 18 4B`，[4]=结果（0xFF 拒 / 目标旗），[6..7]=槽（拒=源 / 成=目标），[8..22]=所选槽 15B 外观。
+- 12B 手续费/双余额帧 `C1 0C B7 01`，[4..7]=仓库钱，[8..11]=角色钱。
+- 22B 角色金钱帧 `C3 16 95 FE`，金额大端在 [7..10]（`sub_14041FAD0`）。
+- 开仓 `C3 0C B2 02`、列表 `C2 ⟨len⟩ 31`、密码 `C1 04 71 xx`、关仓 `C1 03 CA`（G-36/生命周期既有）。

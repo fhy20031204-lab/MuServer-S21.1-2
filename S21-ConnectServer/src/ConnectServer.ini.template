@@ -1,0 +1,154 @@
+[ConnectServerInfo]
+;==================================================
+; Basic Settings
+;==================================================
+ConnectServerPortTCP = 44405
+ConnectServerPortUDP = 55557
+
+; Per-IP concurrent connections (= native dword_14062BA80, the ini key name is
+; recovered from the shipped 0.ini/strings; 20 is the shipped value).
+; "0" semantics: S13, S16 and the S21 native agree that 0 = reject every IP
+; (S13 CIpManager::CheckIpAddress rejects in both branches). In this rewrite
+; 0 is clamped to 1 (functional-comparison 15a §S9), so the gate can neither
+; disappear nor close silently.
+MaxIpConnection = 20
+
+; Per-connection packets per 1-second window (= native word_14062BA78).
+; Exceeding it writes AntiDDos enabledType 3 (soft ban) and drops the socket.
+MaxPacketPerSecond = 15
+
+; = native dword_14062BA7C. 0 = the per-IP concurrency gate accepts everyone
+; (the native CF_ACCEPT short-circuit). The ban table stays armed either way.
+UseControlIP=1
+
+;==================================================
+; Join Server Settings
+;==================================================
+; CS dials this JoinServer TCP endpoint. With RequireJoinServerForList=1,
+; BOTH F4 06 (list) and F4 03 (selection) require a live TCP link, a fresh
+; JS UDP heartbeat (10 s), and JS load <= 1024. GS SHOW/heartbeat gates
+; always apply. This endpoint must match the deployed JS listener, and the
+; JS AllowableIpList.txt must include the CS source IP.
+; Only the first successful HWID registration per tracked IP sends C1 5D 50.
+; Sending uses a 512 KiB bounded async queue, discarded on link loss.
+; Reconnect uses engineering backoff 1/2/4/8/16/30 s, capped at 30 s;
+; it retries indefinitely. A link stable for 10 s resets the backoff.
+; Failure warnings are aggregated per 60 s. The native VM timer's exact
+; schedule remains unproven; these settings do not claim exact timing parity.
+JoinServerAddress = 127.0.0.1
+JoinServerPort = 55970
+
+;==================================================
+; DB Settings
+;==================================================
+ConnectServerODBC = MuOnline
+
+;==================================================
+; Client version gate (0x05)
+;==================================================
+; "1.02.03" style triple. Empty = gate OFF: 0x05 frames are logged, never
+; answered (the native carrier was never recovered - 15a §G8).
+; A longer value (e.g. "1.04.05.0") is parsed as its FIRST THREE numeric
+; segments and the server warns about the extra ones; before 2026-10-26 a
+; four-segment value silently disarmed the whole gate (审计 32 号 C-13).
+Version = 1.04.05
+
+; The five fields below are the C1 A8 announcement body, in the native's own
+; order and widths (runtime capture, CS-运行期抓帧.md §3.4):
+; HostURL[100] + FTPPort(u16 LE) + FTPLogin[20] + FTPPasswd[20] + VersionFile[20].
+; The values below are the binary's compile-time defaults, NOT the shipped ini
+; values: both shipped inis (S20.2-3 backup and the S21 one-key package) leave
+; these five keys EMPTY, so the announcement body is all-default there.
+HostURL = 192.168.1.2
+FTPPort = 21
+FTPLogin = muonline
+FTPPasswd = muonline
+VersionFile = version.dat
+
+; Optional 162-byte body (324 hex chars) of the C1 A8 version-mismatch
+; announcement. The envelope is fully recovered (C1 A8 05 ver[3] + 100B +
+; 2B + 20B + 20B, blobs XORed with {FC,CF,AB}); only the body is runtime-only
+; in the native image. Paste bytes captured from a live server to reproduce the
+; frame 1:1. Empty = mismatch is logged, nothing is sent (no invented text).
+VersionMismatchBodyHex =
+
+;==================================================
+; AntiDDos (native sub_1400013F0 / sub_140001920)
+;==================================================
+; Native ladder: the FIRST connection from an IP only inserts the record
+; (count = 1) and is accepted; every later connection raises the cumulative
+; count and (while enabledType is 0) the strike counter, and the hard ban
+; (type 4) fires on the connection where either reaches 5 - i.e. the SIXTH
+; connection, not the fifth. A registered HWID (type 1) does NOT exempt the
+; IP: it only skips the strike accounting, so the cumulative count still
+; bans it on the sixth connection.
+; The native has no switch - this one exists so an operator can turn it off.
+AntiDdosAutoBan = 1
+
+; = native dword_14062B990: verbose [AntiDDos] logging (HWID registration and
+; the per-connection dump line). Key name is the native one ("AntiDDosLogs",
+; plural, recovered from the binary's .rdata).
+AntiDDosLogs = 0
+
+; = native dword_14062B994 (E-13). Key name is the native one, including the
+; "Frist" typo (LauncherWEBZEN_enabledFristConnection; runtime-pinned 2026-10-28
+; with a 5-run matrix on the original binary - the dword follows this key 1:1,
+; LauncherSwitch has no effect, key absent = 0). 1 = a well-shaped 0x05 frame
+; (raw[1] == 6, before the version comparison) marks the sender's per-IP
+; AntiDDos record allowed (enabledType 2 - the 0x05 counterpart of the native
+; GUI "Allow IP" button; existing record only, missing = no-op). Strict == 1
+; compare in the native, value 2 = OFF. Default 0 = the native default.
+LauncherWEBZEN_enabledFristConnection = 0
+
+; Native: list and selection require JoinServer TCP + UDP readiness
+; (runtime capture, four-step add/remove proof). 1 = native behaviour;
+; 0 = bypass JS TCP/UDP/load gates for BOTH list and selection (rewrite-only).
+RequireJoinServerForList = 1
+
+; = native dword_14062B998. 1 = log every disconnect as
+; "[SocketManager][Disconnect] (caller,line)". Shipped inis leave it unset.
+DisconnectLog = 0
+
+; Optional operator ban list. EXTENSION: the native CS has no ban file at all
+; (its table is runtime-only and cleared on restart). One record per line:
+;   <Type> <IP>   or   <IP>   (bare IP = type 4, the enforcing type)
+; Lines exported by the native "Save IPS" button ("*<IP>") are accepted too.
+BannedIpListPath = BannedIpList.txt
+
+;==================================================
+; UDP heartbeat source gate (P0063, EXTENSION - native accepts every source)
+;==================================================
+; The native recvfrom never inspects the remote sockaddr, so any host that can
+; reach the UDP port can forge GS/JS heartbeats (spoofed load/online state).
+; List source IPs here (separators: comma, semicolon or space) to drop
+; datagrams from anywhere else before they reach the heartbeat parser; e.g.
+;   HeartbeatAllowList = 127.0.0.1, 192.168.200.10
+; Empty or missing = the native accept-all shape. Entries that fail to parse
+; as an IP are ignored (one typo must not disarm all real heartbeats).
+HeartbeatAllowList =
+
+;==================================================
+; Rewrite-specific notes (no native counterpart)
+;==================================================
+; The old "CaptureOnly" key was REMOVED (审计 32 号 CAP-01): it promised a
+; staged-rollout switch, but no protocol path ever read it - greeting, 0x05,
+; F4 06, F4 03, C1 A8 and the AntiDDos bans all ran regardless. A staged
+; deployment is done by listening on other ports, which needs no cooperation
+; from the protocol layer. Leave the key out of the ini; it is ignored.
+
+; Native CS frame-length gate: 0x800 (3..2048). A frame outside that range is
+; logged as "[1]/[2] Protocol size error" and the connection is closed (no ban);
+; a header that is neither C1 nor C2 is what writes enabledType 4.
+MaximumPacketSize = 2048
+; Diagnostic compatibility key only. Both protocol gates are fixed at 2048;
+; changing this value does not change accepted or emitted packet sizes.
+; An incomplete TCP frame has a fixed 5-second assembly deadline (no ban).
+
+; Outbound counterpart of the same gate (native DataSend, B-22): the F4 06
+; answer can carry at most 510 servers (7 + 4*510 = 2047 bytes). A larger list
+; would need a frame the native can never emit, so it is logged as
+; "[SocketManager] Max msg size (Type: 1, ...)" and NOT sent - the client then
+; receives no list response. The native builder's >510-entry policy remains
+; unproven; this is the rewrite's explicit conservative size policy.
+; Keep ServerList.dat at or below 510 SHOW entries.
+

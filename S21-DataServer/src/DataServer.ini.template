@@ -1,0 +1,135 @@
+; DataServer.ini 模板（2026-10-25 H 轮随 P0-3 入库）
+; 用法：复制为同目录 DataServer.ini 后按部署修改 —— 真 ini 被 .gitignore:52（敏感信息政策）刻意不入库，
+; 本模板即 fresh clone 的起点（DbPassword 恒空；口令走环境变量或部署机填写，勿写进任何受版本管理的文件）。
+; 与 ChatServer.ini.template 同一模式。
+[DataServerInfo]
+;==================================================
+; Basic Settings (rewrite defaults - see original ..\DataServer\DataServer.ini)
+;==================================================
+DataServerODBC = MuOnline
+DataServerPort = 55960
+EnableSymbolsOnName = 1
+
+;==================================================
+; Item Drop Limit Manager
+; (原版 ini 键，装载点 ds_all_functions.c sub_14004F680 + 闸门 sub_1400506C0)
+; 相对路径按 exe BaseDirectory 解析；装载失败 = 进程终止（原版同向）。
+; ★ D-06：本键**必填**。缺键时按原版取"缺省串=键名"（ds_all_functions.c:21307-21308），
+;   即路径字面量 ItemDropLimitPath ⇒ 文件不存在 ⇒ 装载失败 ⇒ 进程终止，不会退回部署真值。
+;==================================================
+ItemDropLimitPath="..\Data\Item\ItemDropLimit.xml"
+; 0 = 无行/NULL/零号回 80B 失败封套 [78]=1（默认，避免无效物品）；
+; 1 = 原版零号回包兼容模式（[78]=0）；数据库异常仍回失败封套。
+; 07 协议没有 nonce；GS 超时后不得自动重试或复用旧请求。
+ItemSerialLegacyZeroReply = 0
+
+;==================================================
+; Rewrite-specific settings
+;==================================================
+; CaptureOnly:
+;   1 = capture-first：只解析/计数/注册 GameServer，不落库、不回业务帧（普查态）。
+;   0 = 交付态：真写库、真回帧。
+; 命令行等价物：--capture-only 1（覆盖本行）。
+; 注意：置 0 后若启动日志出现 [DB] probe FAILED，服务仍会照常启动（原版就是逐语句
+;      报错继续跑），但每收到一个写包就会打一条 SQL 失败日志 —— 那是配置问题，不是崩溃。
+;      2026-11-04 空库首启已实测：`0 表 0 过程` 的库同样照常启动并监听 —— 原版 init
+;      （sub_14001E890）里一条 SELECT/EXEC 都没有 ⇒ 原版没有启动期 schema 门，也不会建表；
+;      probe 连通后另统计一次 sys.tables，表数为 0 时补一条 `[DB] 目标库表数=0 …` WARN
+;      （只观测、不改判、不终止；交付库实测 `probe tables=127`）。
+CaptureOnly = 0
+; 宿主连接总上限（注册槽仍固定 20）及注册前绝对期限；慢速分片不会延长期限。
+MaxConnections = 128
+RegistrationTimeoutSeconds = 15
+; 已注册连接无入站字节的空闲超时（秒）；0 = 关闭
+IdleTimeoutSeconds = 1800
+
+;==================================================
+; SQL endpoint
+; 代码直接构造 DataServerOptions 时 DbUseDsn 默认 false，使用 Driver/Server/Database 直接连接。
+; 原版部署 ini 常只提供 DataServerODBC（DSN 名）及可选 USER/PASS；Load 在没有 DbUseDsn 时兼容该 DSN 模式。
+; 显式 DbUseDsn=0 选择直接模式；此模式兼容 DataServerODBC→数据库名的重写侧 fallback。
+; DSN 模式默认不附加 Database=，让 DSN 决定数据库；仅 DbDatabase 显式配置时覆盖其默认数据库。
+; DbUseDsn=1 也可显式要求 DSN 模式。
+;
+; ★ 2026-11-04 两条真机实测（写进部署说明，别再靠猜）：
+;   ① **多实例机器上 127.0.0.1 ≠ localhost**。本机 `DbServer=127.0.0.1` 时 ODBC 报
+;      28000/18456|18452，而目标 SQL Server 实例的错误日志里一条登录失败都没有
+;      ⇒ 请求根本没到它；换成 `localhost,1433` 后同一条 `--isolated-db-test` 直接 PASSED。
+;      部署前用 `sqlcmd -S "<下面这串原样的值>" -E -Q "SELECT @@VERSION"` 确认打到哪个实例。
+;   ② **DbUser 与 DbPassword 同时留空 ⇒ 连接串发 `Trusted_Connection=yes`（Windows 集成认证）**，
+;      不再拼 `UID=;PWD=;` 去走 SQL 认证。判据：发行包
+;      `MUS2026\SERVER\DataServer\DataServer.ini` 里根本没有 USER/PASS 键而原版照样真落库。
+;      只给其中一半（例：只给口令）仍按 SQL 认证，不会静默降级。
+;      ⇒ 台架在"当前 Windows 账号已是该实例 sysadmin"的机器上**不需要任何口令**即可跑真库档。
+;==================================================
+DbUseDsn = 0
+DbDriver = SQL Server
+DbServer = localhost,1433
+DbDatabase = MuOnline
+DbUser =
+; DbPassword: 只在走 SQL 认证时才需要填写；**不要把真实口令写进任何被版本管理的文件**。
+; 与 DbUser 同时为空 = 集成认证（见上②），此时本行留空不是"配置缺失"。
+; ★ 2026-11-02：代码已实现环境变量覆盖（此前只有本文件承诺、代码没做，属文档/代码不一致）。
+;   键名固定：MUDS_DB_PASSWORD / MUDS_DB_USER / MUDS_DB_SERVER / MUDS_DB_DATABASE
+;   优先级：环境变量 > 本文件 > 缺省。口令不做 Trim（尾随空格有效），其余三项 Trim。
+;   台架/CI：SQL 认证机 $env:MUDS_DB_PASSWORD='…'；集成认证机什么都不用设。
+DbPassword =
+; ODBC 建连超时；仅重试建连，不重放任何 SQL 写入。0 = 不重试，范围 0..3。
+DbConnectionTimeoutSeconds = 15
+DbConnectRetryCount = 0
+
+;==================================================
+; RestoreOffline (0xFE/01) expiry window — original
+; [DataServerInfo] RestoreDay/RestoreHour/RestoreMinute.
+; Seconds = ((Hour + Day*24)*60 + Minute)*60. 缺键 ⇒ 0（原版缺省 0）。
+; 原版部署 ini 实测写的是 RestoreDay = 3（S20.2-3 部署件），这里的 0 是"缺省值显式化"，
+; 需要 3 天窗口就自行改成 3。
+;==================================================
+RestoreDay = 0
+RestoreHour = 0
+RestoreMinute = 0
+
+;==================================================
+; Monster Soul Converter weekly mission roll
+; (original keys, ds_all_functions.c:21289-21297 read, :21298 load)
+; ★ D-06：MonsterSoulConverterPath **必填**。缺键时原版把键名当缺省串 ⇒ 非法路径 ⇒ 装载失败；
+;   我方按既有装载链置 missionSize=0（任务位保持 -1）而**不是**启用部署文件，
+;   也不复制原版那个会阻断初始化尾段的模态错误框（2026-11-03 实测）。
+;==================================================
+MonsterSoulConverterPath="..\Data\Item\MonsterSoulConverter\MonsterSoulConversionMissionInfo.txt"
+MonsterSoulConverterDayOfWeekly=5
+MonsterSoulConverterHour=9
+MonsterSoulConverterMinute=30
+
+;==================================================
+; Imperial Guardian Renewal weekly roll (:21299-21304)
+;==================================================
+ImperialGuardianRenewalDayOfWeekly=5
+ImperialGuardianRenewalHour=9
+ImperialGuardianRenewalMinute=30
+
+;==================================================
+; BattlePass schedule file (:21311-21313). Root switch = <BattlePass Enabled="1"> in the XML.
+; Load failure terminates the process (original behaviour).
+; ★ D-06：本键**必填**；缺键按原版取缺省串 "BattlePassPath" ⇒ 装载失败 ⇒ 进程终止。
+;==================================================
+BattlePassPath="..\Data\Event\BattlePass\BattlePass.xml"
+
+;==================================================
+; IP allow list（准入控制开关）
+;
+; UseControlIP = 0  ⇒ 不装载、不校验 AllowableIpList.txt，**任何 IP 的 GameServer 都能连**。
+;   这是本部署的默认值：跟随原版部署目录交付的 AllowableIpList.txt 里只有 "127.0.0.1"，
+;   开着控制等于把所有非本机 GS 全部拒掉（P0-2 准入锁死）。
+; UseControlIP = 1  ⇒ 启用准入控制：把真实 GS 的 IP 写进 AllowableIpList.txt 再说。
+;   该文件原版格式严格三段（多一行注释就会解析错，别往里加）：
+;       首行 = 计数（解析器忽略，仅原版生成器写出）
+;       中间 = 带双引号的 IP，一行一个，例如 "192.168.1.10"
+;       末行 = end
+;   文件缺失 = 装载失败终止进程（原版 FUN_140008ba0 失败链 FUN_140066ca0）；
+;   文件存在但表为空 = 拒绝所有连接（原版查表不命中即拒）。
+;
+; 注：UseControlIP 是重构侧开关 —— 原版伪码里没有这个键（sub_14001E890:87 无条件装载
+;     AllowableIpList.txt），故此键缺省值沿用代码默认 true，交付 ini 里显式写 0。
+;==================================================
+UseControlIP = 0

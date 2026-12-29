@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "native_function": "0x1400296e0",
+  "basis": "S21 native dispatcher; P22 case extraction rechecked on 2026-10-26. Inventory keys, not a semantic completion percentage.",
+  "retired_aggregate_heads": ["05", "0C", "1A", "22", "23", "26", "E5", "E9", "F0", "F1", "F2"],
+  "added_keys": [
+    "05/40", "0C/30", "12/31", "12/34", "17/33", "18/07",
+    "1A/01", "1A/02", "1A/30", "1A/31", "22/4A", "23/32",
+    "26/00", "26/30", "E5/00", "E5/01", "E9/01", "E9/02",
+    "F0/01", "F1/01", "F2/02", "FF/-"
+  ],
+  "reviewed_branch_maps": {
+    "0D": {
+      "evidence": "sub_1400296E0 case 0xD (:907-934): sub0->sub_140056A80 / 30->sub_140056DD0 (MasterSkillTree read+save), 31->sub_140042740 / 60->sub_140042A50 (EnhanceSkillTree read+save); no other branch",
+      "branches": { "00": "sub_140056a80", "30": "sub_140056dd0", "31": "sub_140042740", "60": "sub_140042a50" }
+    },
+    "6F": {
+      "evidence": "case 0x6F (:3614-3678): sub0->sub_140064680 SELECT RestoreInven; sub1 inline SELECT-then-INSERT/UPDATE T_RestoreItem_Inventory; no other branch",
+      "branches": { "00": "sub_140064680", "01": "inline-insert-or-update" }
+    },
+    "7C": {
+      "evidence": "case 0x7C (:3975-3994): sub0->sub_14005F670 read, sub1->sub_14005FFC0 register, sub2->sub_140060990 delete; no other branch",
+      "branches": { "00": "sub_14005f670", "01": "sub_14005ffc0", "02": "sub_140060990" }
+    },
+    "90": {
+      "evidence": "case 0x90 (:4502-4529): sub0->sub_140011A40, sub1->sub_140012300 (BattlePass), sub0x20->sub_140069050, sub0x21->sub_140069300 (WingExchange); no other branch",
+      "branches": { "00": "sub_140011a40", "01": "sub_140012300", "20": "sub_140069050", "21": "sub_140069300" }
+    },
+    "EC": {
+      "evidence": "case 0xEC (:5074-5085): sub0->sub_140045170 SELECT * EventEntryLimit, sub1->sub_140045650 SELECT Name then INSERT/UPDATE; no other branch",
+      "branches": { "00": "sub_140045170", "01": "sub_140045650" }
+    }
+  },
+  "reviewed_effects": {
+    "24/-": {
+      "effect": "sub-agnostic-inline",
+      "evidence": "case 0x24 (:2521-2562) never reads the sub byte at [6]; replies 304B for every sub. Registered as head wildcard since 2026-10-30 (was exact 24/00, which dropped sub!=0)"
+    },
+    "12/31": {
+      "effect": "sql-update",
+      "evidence": "case 0x31 -> LABEL_212 -> LABEL_213; UPDATE MuRummyCard SET Slot,Status WHERE Name,Sequence",
+      "arguments": ["req[32]", "req[33]", "cstring(req+21)", "req[34]"]
+    },
+    "12/34": {
+      "effect": "sql-update",
+      "evidence": "case 0x34 -> LABEL_212 -> LABEL_213; same SQL, distinct parameter order; 12/33 DELETE cannot cover this key",
+      "arguments": ["req[32]", "req[34]", "cstring(req+21)", "req[33]"]
+    },
+    "17/33": {
+      "effect": "targeted-send",
+      "evidence": "40B frame; find active ServerCode=req.u16@28, fallback to requester on no match; sub_1400772F0"
+    },
+    "18/07": {
+      "effect": "sql-read-and-reply",
+      "evidence": "SELECT CashShopData WCoinP by AccountID; 280B reply; no UPDATE/INSERT"
+    },
+    "FF/-": {
+      "effect": "native-counter-only",
+      "evidence": "sub 254/255 increments qword_1401B6550; no business SQL or reply. Since 2026-10-26 (GAP-2) the main tree registers a head-level stub CUnknownHeadCounterHandler that counts exactly those two subs and stays silent otherwise, so this key is now registered rather than 'counter-only unmapped'"
+    }
+  },
+  "required_exact_keys": ["12/31", "12/34", "17/33", "18/07", "FF/-"],
+  "default_sub_branches": 20
+}

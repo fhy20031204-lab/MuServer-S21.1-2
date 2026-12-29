@@ -1,0 +1,47 @@
+{
+  "batch": "DSM22",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CCashShopInventoryHandler.cs::CCashShopInventoryHandler::BuildEcho@123": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 无 CashShopInventory 按 BaseItemCode 取商品详情支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5，无该支", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopItemNumRecv@190"], "verdict": "旧季无对应", "diff": "S13 的 0x18 族只有按账号+页取列表（0x03）与使用/赠送，无按 BaseItemCode 查详情；0x18/04 在 S13 是 ItemUse 的回执，业务动作不同", "evidence": "DataServer/DataServer/CashShop.cpp:190"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无商城库存详情查询", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400150A0", "diff": "帧头 0x38/长度/0xF9/sub/head 与 [10..22][24..31] 三段回显、[32]=1 无行哨兵、[36..39] 回带 BaseItemCode、[40..43]/[44..45]/[46] 三级后移回显逐一对齐；[23] 原版不写⇒本实现定 0（已接受口径）；req.Length>=43 的门是越界收紧"},
+      "overall": "一致",
+      "note": "组装 0x18/04 回帧的帧头、请求回显区、无行哨兵与查询键回带；旧季无该支，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCashShopPeriodicHandler.cs::CCashShopPeriodicHandler::BuildFrame@98": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 无 CashShopPeriodicItem 表与 0x18/05 支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CCashShop::GDCashShopPeriodicItemRecv@302"], "verdict": "一致", "diff": "旧季头为定长结构（index/account/count）后附 12B 行，本实现按原版整段回显 [10..39] 并把 [32] 覆成实际行数，净回帧内容同；行内容同为(回显槽, serial, time)", "evidence": "DataServer/DataServer/CashShop.cpp:320"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无周期道具计时支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_140015680", "diff": "基址 0x28、行宽 0xc、count 取 req[32]、行 = req[40+8i] / req[44+8i] / Time 三 i32，与伪码逐字同；发帧移出 try/catch 是 fail-soft 加强"},
+      "overall": "一致",
+      "note": "组装 0x18/05 回帧：40B 回显头 + 12B×N（回显槽/serial/Time），零条目仍回 40B，与 S13 与原版同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterAccountQueryHandler.cs::CCharacterAccountQueryHandler::ReadCharName@149": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1613"], "verdict": "一致", "diff": "旧季靠 char szName[11] + szName[10]=0 + memcpy 取定宽名槽，本实现按包偏移限长 11B 截 C 串，净取值范围同", "evidence": "DataServer/DSprotocol.cpp:1622"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1642"], "verdict": "一致", "diff": "同族写法", "evidence": "DataServer/DataServer/DSprotocol.cpp:1665"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterDeleteRecv@1030"], "verdict": "一致", "diff": "旧季直接把结构体 name 字段当 SQL 键（天然 NUL 收口），本实现显式 11B 上限防把 [68..] 业务字段并进键", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1054"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 走结构体字段与 prepared 绑定", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400144D0", "diff": "原版对 req[57] 起的 C 串不设上限，本实现 11B 封顶属安全网，不改变作为 SQL 键的取词语义"},
+      "overall": "一致",
+      "note": "从请求 [57] 取角色名作 Character.Name 查询键，定宽截断与四季取名习惯同，判一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterDeleteHandler.cs::CCharacterDeleteHandler::PlanCompaction@148": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1613"], "verdict": "旧季无对应", "diff": "S9.5 删角只 `UPDATE AccountCharacter SET GameID%d=NULL`（5 槽、无 CharacterIndex_ 列、无左移压实），压实职责不存在", "evidence": "DataServer/DSprotocol.cpp:1664"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGCharDelRequest@1642"], "verdict": "旧季无对应", "diff": "同 S9.5：仅置 NULL，不搬运后续槽", "evidence": "DataServer/DataServer/DSprotocol.cpp:1703"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterDeleteRecv@1030"], "verdict": "旧季无对应", "diff": "S13 虽同用 EXEC WZ_DeleteCharacter 并按槽查位，但命中后只 `GameID%d=NULL`，无 hole 之后左移、无 CharacterIndex_ 搬运", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1090"},
+      "s16": {"keys": ["Server_Link/ServerSocket.cpp::ServerSocket::CharacterDeleteRequest"], "verdict": "旧季无对应", "diff": "S16 是 MySQL 行删除模型（按 character id 级联 DELETE），无 GameID1..10 槽位列，天然不存在压实职责；级联清理非本支缺口", "evidence": "Server_Link/ServerSocket.cpp:376"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:22855", "diff": "逐条同构：搜索循环定位槽 at（未命中→整段跳过，连 GameID10=NULL 也不发）；`if (at<9)` 后 do-while 让 k 取 at..8；守卫 FUN_1400804ca 读的是**目的槽 k** 的现名长度>1；写列用 1-based k+1、源取槽 k+1 的名字与 CharacterIndex；循环外恒发 GameID10=NULL/CharacterIndex_10=-1。本实现三点全部复刻，旧实现的 gameIds[k+1] 差一守卫确已被纠正"},
+      "overall": "一致",
+      "note": "删角后把 hole 起各槽左移一列并搬 CharacterIndex，守卫按目的槽现名长度≥2；旧季无压实、原版有，本实现与原版同构。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 4, "一致": 4, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

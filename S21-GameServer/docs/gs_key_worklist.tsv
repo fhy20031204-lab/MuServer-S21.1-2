@@ -1,0 +1,540 @@
+# 接线工单（口径见 README §26：readers 仅计 RIP 相对读；indirect 为基址寄存器读的保守下界）
+key	slot_va	readers	kind	in_common_dat	deployed_value	in_rewrite_config	tier	indirect_reads
+ServerMaxUserNumber	0x1444D42A4	8	conditional	Y	2500	Y	modeled	0
+IsBattleCoreServer	0x1444D42A8	97	entry-gate	Y	0	Y	modeled	0
+IsMarketServer	0x1444D42B8	6	conditional	Y	0	Y	modeled	0
+IsArcaWarServer	0x1444D42BC	36	entry-gate	Y	0	Y	modeled	0
+IsInstanceServer	0x1444D42C0	94	entry-gate	Y	0	Y	modeled	0
+MainChecksum	0x1444D4360	1	entry-gate	-		-	deployed-default-0	0
+AntiSpeedEnable	0x1444D4364	1	conditional	Y	1	Y	modeled	0
+CloseGameServerSaveData	0x1444D4368	1	conditional	Y	1	Y	modeled	0
+MaxItemOption	0x1444D436C	7	conditional	Y	4	Y	modeled	0
+MaxWorkerThread	0x1444D4370	2	conditional	Y	16	Y	modeled	0
+PersonalCodeCheck	0x1444D4374	4	conditional	Y	0	Y	modeled	0
+PersonalCodeChange	0x1444D4378	5	conditional	-		Y	deployed-default-0	0
+MaxPacketPerSecond	0x1444D4444	1	conditional	Y	1500	Y	modeled	0
+MaxPacketPerSecondBannedSwitch	0x1444D4448	1	conditional	-		Y	deployed-default-0	0
+WriteChatLog	0x1444D4318	0	no-reader	Y	1	Y	unproven-native-dead	0
+WriteCommandLog	0x1444D431C	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteTradeLog	0x1444D4320	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteConnectLog	0x1444D4324	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteHackLog	0x1444D4328	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteCashShopLog	0x1444D432C	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteChaosMixLog	0x1444D4330	0	no-reader	Y	1	-	unproven-native-dead	0
+WriteAntiHackLog	0x1444D4334	6	conditional	Y	0	Y	modeled	0
+WriteItemOptionLog	0x1444D4338	0	no-reader	Y	0	-	unproven-native-dead	0
+WriteProtocolDebug	0x1444D433C	1	conditional	Y	0	Y	modeled	0
+UseControlIP	0x1444D437C	1	entry-gate	Y	1	-	WIRE-CANDIDATE	0
+AutoBanCheat	0x1444D4380	1	conditional	-		Y	deployed-default-0	0
+SendGlobalPostInCheatDetection	0x1444D4384	3	conditional	-		Y	deployed-default-0	0
+SpecialAntihackEnabled	0x1444D4388	3	conditional	-		Y	deployed-default-0	0
+ToleranceValueChainDriver	0x1444D438C	1	conditional	-		Y	deployed-default-0	0
+ToleranceValueBeastUppercut	0x1444D4390	1	conditional	-		Y	deployed-default-0	0
+ToleranceValueDragonSlayer	0x1444D4394	1	conditional	-		Y	deployed-default-0	0
+ToleranceValueDarkSide	0x1444D4398	0	no-reader	-		Y	unproven-native-dead	0
+AntihackGlobalAnnounceCheater	0x1444D439C	1	conditional	Y	0	Y	modeled	0
+AntihackDisconnectCharacter	0x1444D43A0	1	conditional	Y	0	Y	modeled	0
+AntihackBanCharacter	0x1444D43A4	1	conditional	Y	0	Y	modeled	0
+AntihackBanHardwareId	0x1444D43A8	1	conditional	Y	0	Y	modeled	0
+AntihackOnMoveDistanceX	0x1444D43AC	2	conditional	Y	15	Y	modeled	0
+AntihackOnMoveDistanceY	0x1444D43B0	1	conditional	Y	15	Y	modeled	0
+AntihackMoveDistanceOnWalk	0x1444D43B4	1	conditional	Y	3	Y	modeled	0
+AntihackMoveDistanceOnWalkTolerance	0x1444D43B8	1	conditional	Y	2	Y	modeled	0
+AntihackOnTeleportDistanceX	0x1444D43BC	1	conditional	Y	200	Y	modeled	0
+AntihackOnTeleportDistanceY	0x1444D43C0	1	conditional	Y	200	Y	modeled	0
+MonitorRunTimeStatus	0x1444D4314	0	no-reader	Y	0	-	unproven-native-dead	0
+SetItemAcceptHarmonySwitch	0x1444D4458	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+GameMasterAnnouncementSwitch	0x1444D445C	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+GameMasterAnnouncementLevel	0x1444D4460	1	conditional	Y	32	-	WIRE-CANDIDATE	0
+UserAnnouncementSwitch	0x1444D4464	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+HappyNewYears	0x1444D4468	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+MerryChristmas	0x1444D446C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+ConvertsSimpleModeStatus	0x1444D4470	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+AccountLockoutSwitch	0x1444D4474	23	entry-gate	Y	1	-	WIRE-CANDIDATE	0
+ChatWaitTime	0x1444D4478	1	conditional	-		Y	deployed-default-0	0
+MonsterLifeRate	0x1444D447C	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+MonsterReturnTime	0x1444D4484	1	conditional	Y	4	-	WIRE-CANDIDATE	0
+NonPK	0x1444D4488	4	conditional	Y	0	-	WIRE-CANDIDATE	0
+PKLimitFree	0x1444D448C	21	conditional	Y	0	-	WIRE-CANDIDATE	0
+PKDisableMove	0x1444D4490	3	conditional	Y	1	-	WIRE-CANDIDATE	0
+PKDownTime1	0x1444D4494	1	conditional	Y	3600	-	WIRE-CANDIDATE	0
+PKDownTime2	0x1444D4498	3	conditional	Y	3600	-	WIRE-CANDIDATE	0
+PKOpenStores	0x1444D449C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+PkPartyOpenStores	0x1444D44A0	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+PKMinPkOpenStores	0x1444D44A8	2	conditional	Y	4	-	WIRE-CANDIDATE	0
+PkLimitSwitch	0x1444D44AC	9	conditional	-		-	deployed-default-0	0
+PkLimitMaxCount	0x1444D44B0	4	conditional	-		-	deployed-default-0	0
+PkLimitAnnouncementSwitch	0x1444D44B4	1	conditional	-		-	deployed-default-0	0
+PkLimitAnnouncementOnlyGS	0x1444D44B8	2	conditional	-		-	deployed-default-0	0
+PKMoveLorencia	0x1444D44A4	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+PKPartyBlock	0x1444D44BC	4	conditional	Y	0	-	WIRE-CANDIDATE	0
+TradeSwitch	0x1444D44C0	1	conditional	Y	1	Y	modeled	0
+PersonalShopSwitch	0x1444D44C4	4	conditional	Y	1	Y	modeled	0
+PersonalShopMoneyCommisionRate	0x1444D44C8	1	conditional	Y	1	Y	modeled	0
+PersonalShopJewelCommisionRate	0x1444D44CC	2	conditional	Y	3	Y	modeled	0
+AllowUseMasterLevelInMoveAfterReset	0x1444D52AC	6	conditional	Y	0	-	WIRE-CANDIDATE	0
+PersonalShopMuunTaxSwitch	0x1444D44D0	0	no-reader	-		-	unproven-native-dead	0
+PersonalShopMuunTaxValue	0x1444D44D4	0	no-reader	-		-	unproven-native-dead	0
+PersonalShopMuunTaxType	0x1444D44D8	0	no-reader	-		-	unproven-native-dead	0
+DuelSwitch	0x1444D44DC	1	entry-gate	Y	1	Y	modeled	0
+DuelScoreRequiredToWin	0x1444D7400	1	conditional	-		-	deployed-default-0	0
+GuildWarMaxScore	0x1444D7408	1	conditional	Y	20	-	WIRE-CANDIDATE	0
+DisableMinLevelToCanAttack	0x1444D7404	1	conditional	-		-	deployed-default-0	0
+AttackInTeleport	0x1444D44E0	4	conditional	-		-	deployed-default-0	0
+AttackInTeleportKM	0x1444D44E4	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+AttackInTeleportDW	0x1444D44E8	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+DuelArenaAnnounceSwitch	0x1444D44EC	2	conditional	Y	0	-	WIRE-CANDIDATE	0
+GuildCreateSwitch	0x1444D44F0	1	conditional	Y	1	Y	modeled	0
+GuildDeleteSwitch	0x1444D44F4	1	conditional	Y	1	Y	modeled	0
+GuildCreateMinLevel	0x1444D44F8	2	conditional	Y	100	Y	modeled	0
+GuildCreateMinReset	0x1444D44FC	2	conditional	-		Y	deployed-default-0	0
+GuildInsertMaxUser1	0x1444D4578	2	conditional	Y	40	-	WIRE-CANDIDATE	0
+GuildInsertMaxUser2	0x1444D457C	2	conditional	Y	80	-	WIRE-CANDIDATE	0
+GuildAllianceMinUser	0x1444D4580	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+GuildAllianceMaxCount	0x1444D4584	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+GuildOwnerDestroyLimit	0x1444D4588	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+GuildMinLevelToJoin	0x1444D458C	3	conditional	-		-	deployed-default-0	0
+ElfBufferMaxLevel_AL0	0x1444D45B8	0	no-reader	Y	220	-	unproven-native-dead	0
+ElfBufferMaxLevel_AL1	0x1444D45BC	0	no-reader	Y	220	-	unproven-native-dead	0
+ElfBufferMaxLevel_AL2	0x1444D45C0	0	no-reader	Y	220	-	unproven-native-dead	0
+ElfBufferMaxLevel_AL3	0x1444D45C4	0	no-reader	Y	220	-	unproven-native-dead	0
+ElfBufferMaxReset_AL0	0x1444D45C8	0	no-reader	Y	10000	-	unproven-native-dead	0
+ElfBufferMaxReset_AL1	0x1444D45CC	0	no-reader	Y	10000	-	unproven-native-dead	0
+ElfBufferMaxReset_AL2	0x1444D45D0	0	no-reader	Y	10000	-	unproven-native-dead	0
+ElfBufferMaxReset_AL3	0x1444D45D4	0	no-reader	Y	10000	-	unproven-native-dead	0
+ElfBufferDamageConstA	0x1444D45D8	1	conditional	Y	50	-	WIRE-CANDIDATE	0
+ElfBufferDamageConstB	0x1444D45DC	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+ElfBufferDefenseConstA	0x1444D45E0	1	conditional	Y	45	-	WIRE-CANDIDATE	0
+ElfBufferDefenseConstB	0x1444D45E4	1	conditional	Y	3	-	WIRE-CANDIDATE	0
+ElfBufferTime	0x1444D45E8	1	conditional	Y	1800	-	WIRE-CANDIDATE	0
+ChristmasBufferMaxLevel_AL0	0x1444D45EC	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxLevel_AL1	0x1444D45F0	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxLevel_AL2	0x1444D45F4	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxLevel_AL3	0x1444D45F8	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxReset_AL0	0x1444D45FC	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxReset_AL1	0x1444D4600	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxReset_AL2	0x1444D4604	0	no-reader	-		-	unproven-native-dead	0
+ChristmasBufferMaxReset_AL3	0x1444D4608	0	no-reader	-		-	unproven-native-dead	0
+AddExperienceRate_AL0	0x1444D460C	0	no-reader	Y	10	-	unproven-native-dead	0
+AddExperienceRate_AL1	0x1444D4610	0	no-reader	Y	10	-	unproven-native-dead	0
+AddExperienceRate_AL2	0x1444D4614	0	no-reader	Y	10	-	unproven-native-dead	0
+AddExperienceRate_AL3	0x1444D4618	0	no-reader	Y	10	-	unproven-native-dead	0
+AddMasterExperienceRate_AL0	0x1444D461C	0	no-reader	Y	20	-	unproven-native-dead	0
+AddMasterExperienceRate_AL1	0x1444D4620	0	no-reader	Y	20	-	unproven-native-dead	0
+AddMasterExperienceRate_AL2	0x1444D4624	0	no-reader	Y	20	-	unproven-native-dead	0
+AddMasterExperienceRate_AL3	0x1444D4628	0	no-reader	Y	20	-	unproven-native-dead	0
+MinMasterExperienceMonsterLevel_AL0	0x1444D462C	0	no-reader	Y	95	-	unproven-native-dead	0
+MinMasterExperienceMonsterLevel_AL1	0x1444D4630	0	no-reader	Y	95	-	unproven-native-dead	0
+MinMasterExperienceMonsterLevel_AL2	0x1444D4634	0	no-reader	Y	95	-	unproven-native-dead	0
+MinMasterExperienceMonsterLevel_AL3	0x1444D4638	0	no-reader	Y	95	-	unproven-native-dead	0
+MinMasterExperienceExtMonsterLevel_AL0	0x1444D463C	0	no-reader	Y	160	-	unproven-native-dead	0
+MinMasterExperienceExtMonsterLevel_AL1	0x1444D4640	0	no-reader	Y	160	-	unproven-native-dead	0
+MinMasterExperienceExtMonsterLevel_AL2	0x1444D4644	0	no-reader	Y	160	-	unproven-native-dead	0
+MinMasterExperienceExtMonsterLevel_AL3	0x1444D4648	0	no-reader	Y	160	-	unproven-native-dead	0
+AddEventExperienceRate_AL0	0x1444D464C	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+AddEventExperienceRate_AL1	0x1444D4650	0	no-reader	Y	5	-	unproven-native-dead	0
+AddEventExperienceRate_AL2	0x1444D4654	0	no-reader	Y	5	-	unproven-native-dead	0
+AddEventExperienceRate_AL3	0x1444D4658	0	no-reader	Y	5	-	unproven-native-dead	0
+AddQuestExperienceRate_AL0	0x1444D465C	0	no-reader	Y	5	-	unproven-native-dead	0
+AddQuestExperienceRate_AL1	0x1444D4660	0	no-reader	Y	5	-	unproven-native-dead	0
+AddQuestExperienceRate_AL2	0x1444D4664	0	no-reader	Y	5	-	unproven-native-dead	0
+AddQuestExperienceRate_AL3	0x1444D4668	0	no-reader	Y	5	-	unproven-native-dead	0
+ItemDropTime	0x1444D466C	4	conditional	Y	30	Y	modeled	0
+ItemDropRate_AL0	0x1444D4670	0	no-reader	Y	40	-	unproven-native-dead	0
+ItemDropRate_AL1	0x1444D4674	0	no-reader	Y	40	-	unproven-native-dead	0
+ItemDropRate_AL2	0x1444D4678	0	no-reader	Y	40	-	unproven-native-dead	0
+ItemDropRate_AL3	0x1444D467C	0	no-reader	Y	40	-	unproven-native-dead	0
+MoneyDropTime	0x1444D4680	1	conditional	Y	30	Y	modeled	0
+MoneyAmountDropRate_AL0	0x1444D4684	0	no-reader	Y	50	-	unproven-native-dead	0
+MoneyAmountDropRate_AL1	0x1444D4688	0	no-reader	Y	50	-	unproven-native-dead	0
+MoneyAmountDropRate_AL2	0x1444D468C	0	no-reader	Y	50	-	unproven-native-dead	0
+MoneyAmountDropRate_AL3	0x1444D4690	0	no-reader	Y	50	-	unproven-native-dead	0
+WeaponDurabilityRate	0x1444D4694	3	conditional	Y	100	-	WIRE-CANDIDATE	0
+ArmorDurabilityRate	0x1444D4698	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+WingDurabilityRate	0x1444D469C	1	conditional	Y	100	Y	modeled	0
+GuardianDurabilityRate	0x1444D46A0	2	conditional	Y	100	-	WIRE-CANDIDATE	0
+PendantDurabilityRate	0x1444D46A4	1	conditional	Y	100	Y	modeled	0
+RingDurabilityRate	0x1444D46A8	1	conditional	Y	100	Y	modeled	0
+PetDurabilityRate_Horse	0x1444D46AC	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+PetDurabilityRate_Spirit	0x1444D46B0	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+FernirDurabilityRate	0x1444D46B4	1	conditional	-		-	deployed-default-0	0
+MuunDurabilityRate	0x1444D46B8	3	conditional	Y	100	-	WIRE-CANDIDATE	0
+GuardianMountDurabilityRate	0x1444D46BC	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+UseRestoreItemFeature	0x1444D46C0	5	entry-gate	Y	1	-	WIRE-CANDIDATE	0
+TradeItemBlock	0x1444D46C4	1	entry-gate	Y	0	-	WIRE-CANDIDATE	0
+TradeItemBlockExc	0x1444D46C8	2	conditional	Y	0	-	WIRE-CANDIDATE	0
+TradeItemBlockSet	0x1444D46CC	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+TradeItemBlockHarmony	0x1444D46D0	0	no-reader	Y	0	-	unproven-native-dead	0
+TradeItemBlockSell	0x1444D46D4	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+MaxLevelUp	0x1444D46D8	7	conditional	Y	1	-	WIRE-CANDIDATE	0
+MaxLevelUpEvent	0x1444D46DC	8	conditional	Y	1	-	WIRE-CANDIDATE	0
+MaxLevelUpQuest	0x1444D46E0	0	no-reader	Y	1	-	unproven-native-dead	0
+MaxStatPoint_AL0	0x1444D46E4	4	conditional	Y	65000	-	WIRE-CANDIDATE	3
+MaxStatPoint_AL1	0x1444D46E8	0	no-reader	Y	65000	-	unproven-native-dead	0
+MaxStatPoint_AL2	0x1444D46EC	0	no-reader	Y	65000	-	unproven-native-dead	0
+MaxStatPoint_AL3	0x1444D46F0	0	no-reader	Y	65000	-	unproven-native-dead	0
+PlusStatPoint	0x1444D4734	5	conditional	Y	1	-	WIRE-CANDIDATE	0
+CharacterCreateSwitch	0x1444D4738	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+MGCreateType	0x1444D473C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+DLCreateType	0x1444D4740	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+SUCreateType	0x1444D4744	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+RFCreateType	0x1444D4748	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+GLCreateType	0x1444D474C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+RWCreateType	0x1444D4750	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+SLCreateType	0x1444D4754	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+GCCreateType	0x1444D4758	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+LMCreateType	0x1444D475C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+KMCreateType	0x1444D4760	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+IKCreateType	0x1444D4764	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+ALCreateType	0x1444D4768	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+CSCreateType	0x1444D476C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+MGCreateLevel_AL0	0x1444D4778	0	no-reader	Y	0	-	unproven-native-dead	0
+MGCreateLevel_AL1	0x1444D477C	0	no-reader	Y	0	-	unproven-native-dead	0
+MGCreateLevel_AL2	0x1444D4780	0	no-reader	Y	0	-	unproven-native-dead	0
+MGCreateLevel_AL3	0x1444D4784	0	no-reader	Y	0	-	unproven-native-dead	0
+DLCreateLevel_AL0	0x1444D4788	0	no-reader	Y	0	-	unproven-native-dead	0
+DLCreateLevel_AL1	0x1444D478C	0	no-reader	Y	0	-	unproven-native-dead	0
+DLCreateLevel_AL2	0x1444D4790	0	no-reader	Y	0	-	unproven-native-dead	0
+DLCreateLevel_AL3	0x1444D4794	0	no-reader	Y	0	-	unproven-native-dead	0
+SUCreateLevel_AL0	0x1444D4798	0	no-reader	Y	0	-	unproven-native-dead	0
+SUCreateLevel_AL1	0x1444D479C	0	no-reader	Y	0	-	unproven-native-dead	0
+SUCreateLevel_AL2	0x1444D47A0	0	no-reader	Y	0	-	unproven-native-dead	0
+SUCreateLevel_AL3	0x1444D47A4	0	no-reader	Y	0	-	unproven-native-dead	0
+RFCreateLevel_AL0	0x1444D47A8	0	no-reader	Y	0	-	unproven-native-dead	0
+RFCreateLevel_AL1	0x1444D47AC	0	no-reader	Y	0	-	unproven-native-dead	0
+RFCreateLevel_AL2	0x1444D47B0	0	no-reader	Y	0	-	unproven-native-dead	0
+RFCreateLevel_AL3	0x1444D47B4	0	no-reader	Y	0	-	unproven-native-dead	0
+GLCreateLevel_AL0	0x1444D47B8	0	no-reader	Y	0	-	unproven-native-dead	0
+GLCreateLevel_AL1	0x1444D47BC	0	no-reader	Y	0	-	unproven-native-dead	0
+GLCreateLevel_AL2	0x1444D47C0	0	no-reader	Y	0	-	unproven-native-dead	0
+GLCreateLevel_AL3	0x1444D47C4	0	no-reader	Y	0	-	unproven-native-dead	0
+RWCreateLevel_AL0	0x1444D47C8	0	no-reader	Y	0	-	unproven-native-dead	0
+RWCreateLevel_AL1	0x1444D47CC	0	no-reader	Y	0	-	unproven-native-dead	0
+RWCreateLevel_AL2	0x1444D47D0	0	no-reader	Y	0	-	unproven-native-dead	0
+RWCreateLevel_AL3	0x1444D47D4	0	no-reader	Y	0	-	unproven-native-dead	0
+SLCreateLevel_AL0	0x1444D47D8	0	no-reader	Y	0	-	unproven-native-dead	0
+SLCreateLevel_AL1	0x1444D47DC	0	no-reader	Y	0	-	unproven-native-dead	0
+SLCreateLevel_AL2	0x1444D47E0	0	no-reader	Y	0	-	unproven-native-dead	0
+SLCreateLevel_AL3	0x1444D47E4	0	no-reader	Y	0	-	unproven-native-dead	0
+GCCreateLevel_AL0	0x1444D47E8	0	no-reader	Y	0	-	unproven-native-dead	0
+GCCreateLevel_AL1	0x1444D47EC	0	no-reader	Y	0	-	unproven-native-dead	0
+GCCreateLevel_AL2	0x1444D47F0	0	no-reader	Y	0	-	unproven-native-dead	0
+GCCreateLevel_AL3	0x1444D47F4	0	no-reader	Y	0	-	unproven-native-dead	0
+LMCreateLevel_AL0	0x1444D47F8	0	no-reader	Y	0	-	unproven-native-dead	0
+LMCreateLevel_AL1	0x1444D47FC	0	no-reader	Y	0	-	unproven-native-dead	0
+LMCreateLevel_AL2	0x1444D4800	0	no-reader	Y	0	-	unproven-native-dead	0
+LMCreateLevel_AL3	0x1444D4804	0	no-reader	Y	0	-	unproven-native-dead	0
+KMCreateLevel_AL0	0x1444D4808	0	no-reader	Y	0	-	unproven-native-dead	0
+KMCreateLevel_AL1	0x1444D480C	0	no-reader	Y	0	-	unproven-native-dead	0
+KMCreateLevel_AL2	0x1444D4810	0	no-reader	Y	0	-	unproven-native-dead	0
+KMCreateLevel_AL3	0x1444D4814	0	no-reader	Y	0	-	unproven-native-dead	0
+IKCreateLevel_AL0	0x1444D4818	0	no-reader	Y	0	-	unproven-native-dead	0
+IKCreateLevel_AL1	0x1444D481C	0	no-reader	Y	0	-	unproven-native-dead	0
+IKCreateLevel_AL2	0x1444D4820	0	no-reader	Y	0	-	unproven-native-dead	0
+IKCreateLevel_AL3	0x1444D4824	0	no-reader	Y	0	-	unproven-native-dead	0
+ALCreateLevel_AL0	0x1444D4828	0	no-reader	Y	0	-	unproven-native-dead	0
+ALCreateLevel_AL1	0x1444D482C	0	no-reader	Y	0	-	unproven-native-dead	0
+ALCreateLevel_AL2	0x1444D4830	0	no-reader	Y	0	-	unproven-native-dead	0
+ALCreateLevel_AL3	0x1444D4834	0	no-reader	Y	0	-	unproven-native-dead	0
+CSCreateLevel_AL0	0x1444D4838	0	no-reader	Y	0	-	unproven-native-dead	0
+CSCreateLevel_AL1	0x1444D483C	0	no-reader	Y	0	-	unproven-native-dead	0
+CSCreateLevel_AL2	0x1444D4840	0	no-reader	Y	0	-	unproven-native-dead	0
+CSCreateLevel_AL3	0x1444D4844	0	no-reader	Y	0	-	unproven-native-dead	0
+EarringFullDisableBlockSell	0x1444D4898	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+DisableAttackSpeedLimit	0x1444D5FB8	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+ShieldGaugeConstB	0x1444D4920	0	no-reader	Y	30	-	unproven-native-dead	0
+ShieldGaugeAttackRate	0x1444D4924	1	conditional	Y	2	-	WIRE-CANDIDATE	0
+ShieldGaugeAttackComboMiss	0x1444D4928	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+ShieldGaugeElementalRate	0x1444D492C	1	conditional	Y	95	-	WIRE-CANDIDATE	0
+MasterSkillTree	0x1444D4970	68	entry-gate	Y	1	Y	modeled	0
+MasterSkillTreePoint	0x1444D497C	3	conditional	Y	1	Y	modeled	0
+MasterSkillTreeMaxLevel	0x1444D4980	32	entry-gate	Y	400	Y	modeled	0
+EnableMasterInLevel1	0x1444D4974	5	entry-gate	-		-	deployed-default-0	0
+EnableSleepForAll	0x1444D4978	1	conditional	-		-	deployed-default-0	0
+EnhanceSkillTree	0x1444D4984	20	entry-gate	Y	1	Y	modeled	0
+EnhanceSkillTreePoint	0x1444D4988	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+EnhanceSkillTreeMaxLevel	0x1444D498C	4	conditional	Y	950	-	WIRE-CANDIDATE	0
+AbilityEnhacementCore	0x1444D4990	1	entry-gate	Y	1	-	WIRE-CANDIDATE	0
+AbilityEnhacementMinLevel	0x1444D4994	1	conditional	Y	1200	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamageRate_Nuke	0x1444D4998	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamageRate_Bolt	0x1444D499C	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamageRate_AoE	0x1444D49A0	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamagePercent_Nuke	0x1444D49A4	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamagePercent_Bolt	0x1444D49A8	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+AbilityEnhacementDamagePercent_AoE	0x1444D49AC	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+AbilityEnhacementTargetCount_Nuke	0x1444D49B0	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+AbilityEnhacementTargetCount_Bolt	0x1444D49B4	1	conditional	Y	2	-	WIRE-CANDIDATE	0
+AbilityEnhacementTargetCount_AoE	0x1444D49B8	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+GensSystemSwitch	0x1444D4A08	4	entry-gate	Y	1	-	WIRE-CANDIDATE	0
+GensSystemGuildLock	0x1444D4A0C	8	conditional	Y	0	-	WIRE-CANDIDATE	0
+GensSystemPartyLock	0x1444D4A10	8	conditional	Y	0	-	WIRE-CANDIDATE	0
+GensSystemInsertMinLevel	0x1444D4A18	1	conditional	Y	50	-	WIRE-CANDIDATE	0
+GensSystemContributionFloodTime	0x1444D4A1C	2	conditional	Y	30	-	WIRE-CANDIDATE	0
+GensSystemVictimContributionDecrease	0x1444D4A20	1	conditional	Y	3	-	WIRE-CANDIDATE	0
+GensSystemKillerContributionIncrease	0x1444D4A24	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+GensSystemVictimMinContributionDecrease	0x1444D4A28	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+GensSystemVictimMaxContributionDecrease	0x1444D4A2C	2	conditional	Y	15	-	WIRE-CANDIDATE	0
+GensSystemKillerMinContributionIncrease	0x1444D4A30	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+GensSystemKillerMaxContributionIncrease	0x1444D4A34	2	conditional	Y	15	-	WIRE-CANDIDATE	0
+GensSystemStartRewardDay	0x1444D4A38	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+GensSystemFinalRewardDay	0x1444D4A3C	1	conditional	Y	7	-	WIRE-CANDIDATE	0
+HelperSwitch	0x1444D4A40	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+HelperActiveLevel	0x1444D4A50	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+HelperActiveMessageBox	0x1444D4A54	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+HelperRunWithOpenInventory	0x1444D4A58	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+HelperActiveDelay	0x1444D4A5C	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+HelperActiveMoney1	0x1444D4A60	1	conditional	Y	20	-	WIRE-CANDIDATE	0
+HelperActiveMoney2	0x1444D4A64	0	no-reader	Y	50	-	unproven-native-dead	0
+HelperActiveMoney3	0x1444D4A68	0	no-reader	Y	80	-	unproven-native-dead	0
+HelperActiveMoney4	0x1444D4A6C	0	no-reader	Y	100	-	unproven-native-dead	0
+HelperActiveMoney5	0x1444D4A70	0	no-reader	Y	120	-	unproven-native-dead	0
+DisableCustomPartyExtended	0x1444D4A14	1	conditional	-		-	deployed-default-0	0
+HelperControlMandateSwitch	0x1444D4A74	3	conditional	Y	1	-	WIRE-CANDIDATE	0
+EventInventorySwitch	0x1444D4A7C	22	conditional	Y	1	Y	modeled	0
+EventInventoryExpireYear	0x1444D4A80	3	conditional	Y	2021	-	WIRE-CANDIDATE	0
+EventInventoryExpireMonth	0x1444D4A84	3	conditional	Y	12	-	WIRE-CANDIDATE	0
+EventInventoryExpireDay	0x1444D4A88	3	conditional	Y	31	-	WIRE-CANDIDATE	0
+MuRummySwitch	0x1444D4A8C	6	conditional	Y	1	-	WIRE-CANDIDATE	0
+MuRummySpecialSwitch	0x1444D4A90	0	no-reader	Y	1	-	unproven-native-dead	0
+MuRummyRewardScore1	0x1444D4A94	2	conditional	Y	250	-	WIRE-CANDIDATE	0
+MuRummyRewardScore2	0x1444D4A98	1	conditional	Y	400	-	WIRE-CANDIDATE	0
+MuRummyRewardScore3	0x1444D4A9C	1	conditional	Y	500	-	WIRE-CANDIDATE	0
+MuRummyRewardScore4	0x1444D4AA0	1	conditional	Y	1500	-	WIRE-CANDIDATE	0
+MuRummyRewardMoneyAmount	0x1444D4AA4	2	conditional	Y	500000	-	WIRE-CANDIDATE	0
+BombHuntSwitch	0x1444D4AAC	3	conditional	Y	1	Y	modeled	0
+JewelBingoSwitch	0x1444D4AA8	2	conditional	Y	1	Y	modeled	0
+BallsAndCowsSwitch	0x1444D4AB0	2	conditional	Y	1	Y	modeled	0
+BallsAndCowsStrike	0x1444D4AB4	1	conditional	Y	40	-	WIRE-CANDIDATE	0
+BallsAndCowsBalls	0x1444D4AB8	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+BallsAndCowsScoreA	0x1444D4AD0	1	conditional	Y	300	-	WIRE-CANDIDATE	0
+BallsAndCowsScoreB	0x1444D4AD4	1	conditional	Y	450	-	WIRE-CANDIDATE	0
+BallsAndCowsHomeRunA	0x1444D4ABC	0	no-reader	Y	600	-	unproven-native-dead	0
+BallsAndCowsHomeRunB	0x1444D4AC0	0	no-reader	Y	500	-	unproven-native-dead	0
+BallsAndCowsHomeRunC	0x1444D4AC4	0	no-reader	Y	400	-	unproven-native-dead	0
+BallsAndCowsHomeRunD	0x1444D4AC8	0	no-reader	Y	320	-	unproven-native-dead	0
+BallsAndCowsHomeRunE	0x1444D4ACC	0	no-reader	Y	285	-	unproven-native-dead	0
+PartyReconnectTime	0x1444D4B14	1	conditional	Y	300	-	WIRE-CANDIDATE	0
+PartyGeneralExperience1	0x1444D4B18	0	no-reader	Y	100	-	unproven-native-dead	0
+PartyGeneralExperience2	0x1444D4B1C	0	no-reader	Y	202	-	unproven-native-dead	0
+PartyGeneralExperience3	0x1444D4B20	0	no-reader	Y	303	-	unproven-native-dead	0
+PartyGeneralExperience4	0x1444D4B24	0	no-reader	Y	404	-	unproven-native-dead	0
+PartyGeneralExperience5	0x1444D4B28	0	no-reader	Y	505	-	unproven-native-dead	0
+MasterPartyGeneralExperience1	0x1444D4B6C	0	no-reader	-		-	unproven-native-dead	0
+MasterPartyGeneralExperience2	0x1444D4B70	0	no-reader	-		-	unproven-native-dead	0
+MasterPartyGeneralExperience3	0x1444D4B74	0	no-reader	-		-	unproven-native-dead	0
+MasterPartyGeneralExperience4	0x1444D4B78	0	no-reader	-		-	unproven-native-dead	0
+MasterPartyGeneralExperience5	0x1444D4B7C	0	no-reader	-		-	unproven-native-dead	0
+PartySpecialExperience1	0x1444D4B2C	0	no-reader	Y	100	-	unproven-native-dead	0
+PartySpecialExperience2	0x1444D4B30	0	no-reader	Y	200	-	unproven-native-dead	0
+PartySpecialExperience3	0x1444D4B34	0	no-reader	Y	305	-	unproven-native-dead	0
+PartySpecialExperience4	0x1444D4B38	0	no-reader	Y	406	-	unproven-native-dead	0
+PartySpecialExperience5	0x1444D4B3C	0	no-reader	Y	507	-	unproven-native-dead	0
+MasterPartySpecialExperience1	0x1444D4B80	0	no-reader	-		-	unproven-native-dead	0
+MasterPartySpecialExperience2	0x1444D4B84	0	no-reader	-		-	unproven-native-dead	0
+MasterPartySpecialExperience3	0x1444D4B88	0	no-reader	-		-	unproven-native-dead	0
+MasterPartySpecialExperience4	0x1444D4B8C	0	no-reader	-		-	unproven-native-dead	0
+MasterPartySpecialExperience5	0x1444D4B90	0	no-reader	-		-	unproven-native-dead	0
+PartyMaxLevelDiference	0x1444D4B94	4	conditional	Y	1500	-	WIRE-CANDIDATE	0
+PartyCalcExpByTopLevel	0x1444D4B98	1	conditional	-		Y	deployed-default-0	0
+PartyRenewelExpBonus	0x1444D4B40	1	conditional	Y	1	-	WIRE-CANDIDATE	0
+ApplePotionRate	0x1444D4B9C	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+SmallLifePotionRate	0x1444D4BA0	1	conditional	Y	20	-	WIRE-CANDIDATE	0
+MidleLifePotionRate	0x1444D4BA4	1	conditional	Y	30	-	WIRE-CANDIDATE	0
+LargeLifePotionRate	0x1444D4BA8	1	conditional	Y	40	-	WIRE-CANDIDATE	0
+SmallManaPotionRate	0x1444D4BAC	1	conditional	Y	20	-	WIRE-CANDIDATE	0
+MidleManaPotionRate	0x1444D4BB0	1	conditional	Y	30	-	WIRE-CANDIDATE	0
+LargeManaPotionRate	0x1444D4BB4	1	conditional	Y	40	-	WIRE-CANDIDATE	0
+SmallShieldPotionRate	0x1444D4BB8	1	conditional	Y	25	-	WIRE-CANDIDATE	0
+MidleShieldPotionRate	0x1444D4BBC	1	conditional	Y	35	-	WIRE-CANDIDATE	0
+LargeShieldPotionRate	0x1444D4BC0	1	conditional	Y	45	-	WIRE-CANDIDATE	0
+SmallCompoundPotionRate1	0x1444D4BC4	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+SmallCompoundPotionRate2	0x1444D4BC8	1	conditional	Y	5	-	WIRE-CANDIDATE	0
+MidleCompoundPotionRate1	0x1444D4BCC	1	conditional	Y	25	-	WIRE-CANDIDATE	0
+MidleCompoundPotionRate2	0x1444D4BD0	1	conditional	Y	10	-	WIRE-CANDIDATE	0
+LargeCompoundPotionRate1	0x1444D4BD4	1	conditional	Y	45	-	WIRE-CANDIDATE	0
+LargeCompoundPotionRate2	0x1444D4BD8	1	conditional	Y	20	-	WIRE-CANDIDATE	0
+EliteLifePotionRate	0x1444D4BDC	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+EliteMediumLifePotionRate	0x1444D4BE0	1	conditional	-		-	deployed-default-0	0
+EliteManaPotionRate	0x1444D4BE4	1	conditional	Y	100	-	WIRE-CANDIDATE	0
+EliteShieldPotionRate	0x1444D4BE8	1	conditional	Y	65	-	WIRE-CANDIDATE	0
+TransformationRing1	0x1444D4BEC	2	conditional	Y	2	-	WIRE-CANDIDATE	0
+TransformationRing2	0x1444D4BF0	2	conditional	Y	7	-	WIRE-CANDIDATE	0
+TransformationRing3	0x1444D4BF4	2	conditional	Y	14	-	WIRE-CANDIDATE	0
+TransformationRing4	0x1444D4BF8	2	conditional	Y	8	-	WIRE-CANDIDATE	0
+TransformationRing5	0x1444D4BFC	2	conditional	Y	9	-	WIRE-CANDIDATE	0
+TransformationRing6	0x1444D4C00	2	conditional	Y	41	-	WIRE-CANDIDATE	0
+SoulSuccessRate_AL0	0x1444D4C04	2	conditional	Y	50	-	WIRE-CANDIDATE	0
+SoulSuccessRate_AL1	0x1444D4C08	0	no-reader	Y	55	-	unproven-native-dead	0
+SoulSuccessRate_AL2	0x1444D4C0C	0	no-reader	Y	60	-	unproven-native-dead	0
+SoulSuccessRate_AL3	0x1444D4C10	0	no-reader	Y	65	-	unproven-native-dead	0
+LegendarySoulSuccessRate_AL0	0x1444D4C14	2	conditional	-		-	deployed-default-0	0
+LegendarySoulSuccessRate_AL1	0x1444D4C18	0	no-reader	-		-	unproven-native-dead	0
+LegendarySoulSuccessRate_AL2	0x1444D4C1C	0	no-reader	-		-	unproven-native-dead	0
+LegendarySoulSuccessRate_AL3	0x1444D4C20	0	no-reader	-		-	unproven-native-dead	0
+LifeSuccessRate_AL0	0x1444D4C24	0	no-reader	Y	50	-	unproven-native-dead	0
+LifeSuccessRate_AL1	0x1444D4C28	0	no-reader	Y	55	-	unproven-native-dead	0
+LifeSuccessRate_AL2	0x1444D4C2C	0	no-reader	Y	60	-	unproven-native-dead	0
+LifeSuccessRate_AL3	0x1444D4C30	0	no-reader	Y	65	-	unproven-native-dead	0
+HarmonySuccessRate_AL0	0x1444D4C34	0	no-reader	Y	50	-	unproven-native-dead	0
+HarmonySuccessRate_AL1	0x1444D4C38	0	no-reader	Y	50	-	unproven-native-dead	0
+HarmonySuccessRate_AL2	0x1444D4C3C	0	no-reader	Y	50	-	unproven-native-dead	0
+HarmonySuccessRate_AL3	0x1444D4C40	0	no-reader	Y	50	-	unproven-native-dead	0
+SmeltStoneSuccessRate1_AL0	0x1444D4C44	1	conditional	Y	50	-	WIRE-CANDIDATE	0
+SmeltStoneSuccessRate1_AL1	0x1444D4C48	0	no-reader	Y	50	-	unproven-native-dead	0
+SmeltStoneSuccessRate1_AL2	0x1444D4C4C	0	no-reader	Y	50	-	unproven-native-dead	0
+SmeltStoneSuccessRate1_AL3	0x1444D4C50	0	no-reader	Y	50	-	unproven-native-dead	0
+SmeltStoneSuccessRate2_AL0	0x1444D4C54	1	conditional	Y	70	-	WIRE-CANDIDATE	0
+SmeltStoneSuccessRate2_AL1	0x1444D4C58	0	no-reader	Y	70	-	unproven-native-dead	0
+SmeltStoneSuccessRate2_AL2	0x1444D4C5C	0	no-reader	Y	70	-	unproven-native-dead	0
+SmeltStoneSuccessRate2_AL3	0x1444D4C60	0	no-reader	Y	70	-	unproven-native-dead	0
+AddLuckSuccessRate1_AL0	0x1444D4C64	1	conditional	Y	25	-	WIRE-CANDIDATE	0
+AddLuckSuccessRate1_AL1	0x1444D4C68	0	no-reader	Y	25	-	unproven-native-dead	0
+AddLuckSuccessRate1_AL2	0x1444D4C6C	0	no-reader	Y	25	-	unproven-native-dead	0
+AddLuckSuccessRate1_AL3	0x1444D4C70	0	no-reader	Y	25	-	unproven-native-dead	0
+AddLuckSuccessRate2_AL0	0x1444D4C74	0	no-reader	Y	20	-	unproven-native-dead	0
+AddLuckSuccessRate2_AL1	0x1444D4C78	0	no-reader	Y	20	-	unproven-native-dead	0
+AddLuckSuccessRate2_AL2	0x1444D4C7C	0	no-reader	Y	20	-	unproven-native-dead	0
+AddLuckSuccessRate2_AL3	0x1444D4C80	0	no-reader	Y	20	-	unproven-native-dead	0
+FruitAddPointMin	0x1444D4C84	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+FruitAddPointMax	0x1444D4C88	1	conditional	Y	3	-	WIRE-CANDIDATE	0
+FruitAddPointSuccessRate_AL0	0x1444D4C8C	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitAddPointSuccessRate_AL1	0x1444D4C90	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitAddPointSuccessRate_AL2	0x1444D4C94	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitAddPointSuccessRate_AL3	0x1444D4C98	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitSubPointMin	0x1444D4C9C	2	conditional	Y	1	-	WIRE-CANDIDATE	0
+FruitSubPointMax	0x1444D4CA0	1	conditional	Y	9	-	WIRE-CANDIDATE	0
+FruitSubPointSuccessRate_AL0	0x1444D4CA4	1	conditional	Y	-1	-	WIRE-CANDIDATE	0
+FruitSubPointSuccessRate_AL1	0x1444D4CA8	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitSubPointSuccessRate_AL2	0x1444D4CAC	0	no-reader	Y	-1	-	unproven-native-dead	0
+FruitSubPointSuccessRate_AL3	0x1444D4CB0	0	no-reader	Y	-1	-	unproven-native-dead	0
+AllowSellQuestItem	0x1444D4A44	0	no-reader	Y	1	-	unproven-native-dead	0
+MaxExtendedInventory	0x1444D4A48	2	conditional	Y	4	-	WIRE-CANDIDATE	0
+MuunPremiumDoubleEquip	0x1444D4A4C	1	conditional	Y	0	-	WIRE-CANDIDATE	0
+EnablePVPInSelupan	0x1444D73F8	1	conditional	-		-	deployed-default-0	0
+DisableAdvantageLevelBonusForMove	0x1444D73FC	0	no-reader	-		-	unproven-native-dead	0
+DeathPenaltyEXPRecoverySwitch	0x1444D740C	1	conditional	-		-	deployed-default-0	0
+DeathPenaltyEXPRecoveryFreeCount	0x1444D7410	3	conditional	-		-	deployed-default-0	0
+AnnounceChaosMix	0x1444D73A8	2	conditional	-		-	deployed-default-0	0
+ConnectResetLimit	0x1444D4454	1	conditional	-		-	deployed-default-0	0
+MaxPkLevelRequiredToLogin	0x1444D4770	1	conditional	-		-	deployed-default-0	0
+CustomDebuffInRelog	0x1444D73B0	1	conditional	-		Y	deployed-default-0	0
+CustomNoTwistingInPvP	0x1444D73B4	1	conditional	-		Y	deployed-default-0	0
+CustomKeepBuffOnDie	0x1444D73B8	1	conditional	-		Y	deployed-default-0	0
+ControlPartyAllowMoveSafeZoneOffattack	0x1444D73BC	1	conditional	-		-	deployed-default-0	0
+Plus15BonusPercent	0x1444D73C0	0	no-reader	-		-	unproven-native-dead	0
+Plus14BonusPercent	0x1444D73D8	1	conditional	-		-	deployed-default-0	0
+Plus13BonusPercent	0x1444D73DC	1	conditional	-		-	deployed-default-0	0
+Plus12BonusPercent	0x1444D73E0	1	conditional	-		-	deployed-default-0	0
+Plus11BonusPercent	0x1444D73E4	1	conditional	-		-	deployed-default-0	0
+Plus10BonusPercent	0x1444D73E8	1	conditional	-		-	deployed-default-0	0
+DisableRFWingMix	0x1444D73EC	1	conditional	-		-	deployed-default-0	0
+DisableSUMWingMix	0x1444D73F0	1	conditional	-		-	deployed-default-0	0
+CustomSummonCanMovePk	0x1444D4D44	1	conditional	-		-	deployed-default-0	0
+GoldenCherryBlossomRequired	0x1444D4D48	1	conditional	-		-	deployed-default-0	0
+ItemCointValueEnabledSell	0x1444D4D4C	5	conditional	-		-	deployed-default-0	0
+ItemCointValueEnabledCreate	0x1444D4D50	1	conditional	-		-	deployed-default-0	0
+ItemCointValueMaxCoint	0x1444D4D54	1	conditional	-		-	deployed-default-0	0
+ItemCointValueEnableLog	0x1444D4D58	1	conditional	-		-	deployed-default-0	0
+BloodCastleMaxUser	0x1444D4CB4	5	entry-gate	-		-	deployed-default-0	0
+CustomMinRemainingTimeToGetReward	0x1444D4CB8	1	conditional	-		-	deployed-default-0	0
+BloodCastleNeedCloakToOpenInterface	0x1444D4CBC	1	conditional	-		-	deployed-default-0	0
+BonusManagerSwitch	0x1444D4CC0	1	conditional	-		-	deployed-default-0	0
+BloodCastleDeleteClassAdvantage	0x1444D4CC4	1	conditional	-		-	deployed-default-0	0
+DevilSquareDeleteClassAdvantage	0x1444D4CC8	0	no-reader	-		-	unproven-native-dead	0
+CastleDeepEvent	0x1444D4CCC	0	no-reader	-		-	unproven-native-dead	0
+CastleDeepEventTime	0x1444D4CD0	1	conditional	-		-	deployed-default-0	0
+CastleSiegeEvent	0x1444D4CD4	2	conditional	-		-	deployed-default-0	0
+CastleSiegeCycleStartYear	0x1444D4CD8	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeCycleStartMonth	0x1444D4CDC	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeCycleStartDay	0x1444D4CE0	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeStateStartYear	0x1444D4CE8	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeStateStartMonth	0x1444D4CEC	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeStateStartDay	0x1444D4CF0	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeStateStartHour	0x1444D4CF4	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeStateStartMinute	0x1444D4CF8	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeOffensiveWeaponDamage	0x1444D4CFC	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeDefensiveWeaponDamage	0x1444D4D00	1	conditional	-		-	deployed-default-0	0
+CastleSiegeDecayAccumulatedTimeValue	0x1444D4D04	1	conditional	-		-	deployed-default-0	0
+DisableHelperInCrownRoom	0x1444D4D08	0	no-reader	-		-	unproven-native-dead	0
+MaxDistanceToGetSwitch	0x1444D4D0C	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeLowerAccumulatedTimeValue	0x1444D4D10	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeMoveDarkHorseinCrown	0x1444D4D14	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeEnableCrownAssistantGuild	0x1444D4D18	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeMinMemberToReg	0x1444D4D20	0	no-reader	-		-	unproven-native-dead	0
+CastleSiegeRequireAlliance	0x1444D4D24	0	no-reader	-		-	unproven-native-dead	0
+BloodCastlePkCanEnter	0x1444D4D28	0	no-reader	-		-	unproven-native-dead	0
+DevilSquarePkCanEnter	0x1444D4D2C	3	conditional	-		-	deployed-default-0	0
+ChaosCastlePkCanEnter	0x1444D4D30	2	conditional	-		-	deployed-default-0	0
+DoubleGoerPkCanEnter	0x1444D4D34	3	conditional	-		-	deployed-default-0	0
+IllusionTemplePkCanEnter	0x1444D4D38	0	no-reader	-		-	unproven-native-dead	0
+ImperialGuardianPkCanEnter	0x1444D4D3C	0	no-reader	-		-	unproven-native-dead	0
+ChaosCastleEvent	0x1444D4D40	0	no-reader	-		-	unproven-native-dead	0
+ChaosCastleMinUser	0x1444D4D60	3	conditional	-		-	deployed-default-0	0
+ChaosCastleBlowUserRate	0x1444D4D64	1	conditional	-		-	deployed-default-0	0
+ChaosCastleSurvivalEvent	0x1444D4D68	1	conditional	-		-	deployed-default-0	0
+ChaosCastleSurvivalMinUser	0x1444D4D74	1	conditional	-		-	deployed-default-0	0
+ChaosCastleSurvivalBlowUserRate	0x1444D4D70	1	conditional	-		-	deployed-default-0	0
+ArcaBattleEvent	0x1444D4D78	1	conditional	-		-	deployed-default-0	0
+ArcaBattleGuildMinUser	0x1444D4D7C	0	no-reader	-		-	unproven-native-dead	0
+CrywolfEvent	0x1444D4D80	0	no-reader	-		-	unproven-native-dead	0
+CrywolfBenefitSwitch	0x1444D4D88	0	no-reader	-		-	unproven-native-dead	0
+CrywolfBenefitChaosRate	0x1444D4D8C	0	no-reader	-		-	unproven-native-dead	0
+CrywolfBenefitMonsterLife	0x1444D4D90	0	no-reader	-		-	unproven-native-dead	0
+CrywolfPenaltySwitch	0x1444D4D94	0	no-reader	-		-	unproven-native-dead	0
+CrywolfPenaltyJewelDrop	0x1444D4D98	0	no-reader	-		-	unproven-native-dead	0
+CrywolfPenaltyExperience	0x1444D4D9C	0	no-reader	-		-	unproven-native-dead	0
+DevilSquareMaxUser	0x1444D4DA0	4	entry-gate	-		-	deployed-default-0	0
+DoubleGoerEvent	0x1444D4DA4	1	conditional	-		-	deployed-default-0	0
+DoubleGoerDifficultRate	0x1444D4DA8	5	conditional	-		-	deployed-default-0	0
+DoubleGoerReqLevel	0x1444D4DAC	24	conditional	-		-	deployed-default-0	0
+DoubleGoerReqReset	0x1444D4DB0	0	no-reader	-		-	unproven-native-dead	0
+DoubleGoerContribute	0x1444D4DB4	0	no-reader	-		-	unproven-native-dead	0
+DoubleGoerLevelCaclValue	0x1444D4DB8	1	conditional	-		-	deployed-default-0	0
+IllusionTempleEvent	0x1444D4DBC	1	conditional	-		-	deployed-default-0	0
+IllusionTempleMinUser	0x1444D4DC0	3	conditional	-		-	deployed-default-0	0
+IllusionTempleMinPartyUser	0x1444D4DC4	4	conditional	-		-	deployed-default-0	0
+IllusionTempleRewardFenrirRate	0x1444D4DC8	3	conditional	-		-	deployed-default-0	0
+IllusionTempleLeagueEvent	0x1444D4DCC	0	no-reader	-		-	unproven-native-dead	0
+IllusionTempleLeagueMinUser	0x1444D4DD0	10	conditional	-		-	deployed-default-0	0
+ImperialGuardianEvent	0x1444D4DD8	3	conditional	-		-	deployed-default-0	0
+ImperialGuardianDifficultRate	0x1444D4DDC	4	entry-gate	-		-	deployed-default-0	0
+ImperialGuardianReqLevel	0x1444D4DE0	11	conditional	-		-	deployed-default-0	0
+ImperialGuardianReqReset	0x1444D4DE4	1	conditional	-		-	deployed-default-0	0
+InvasionManagerSwitch	0x1444D4DE8	0	no-reader	-		-	unproven-native-dead	0
+KanturuEvent	0x1444D4DEC	2	conditional	-		-	deployed-default-0	0
+MossMerchantEvent	0x1444D4DF0	5	conditional	-		-	deployed-default-0	0
+MossMerchantEventTime	0x1444D4DF4	0	no-reader	-		-	unproven-native-dead	0
+RaklionEvent	0x1444D4DF8	0	no-reader	-		-	unproven-native-dead	0
+TormentedSquareSwitch	0x1444D4DFC	2	conditional	-		-	deployed-default-0	0
+TormentedSquareBattleSwitch	0x1444D4E08	5	entry-gate	-		-	deployed-default-0	0
+TormentedSquareBattleMinUser	0x1444D4E00	5	entry-gate	-		-	deployed-default-0	0
+LabyrinthLeagueSwitch	0x1444D4E0C	8	entry-gate	-		-	deployed-default-0	0
+MapleLeafSwitch	0x1444D4E10	3	entry-gate	-		-	deployed-default-0	0
+20THAnniversarySwitch	0x1444D4AD8	1	conditional	-		-	deployed-default-0	0
+MonsterEggSwitch	0x1444D4ADC	5	entry-gate	-		-	deployed-default-0	0
+LunarNewYearSwitch	0x1444D4AE0	1	conditional	-		-	deployed-default-0	0
+MerryChristmasSwitch	0x1444D4AE4	1	conditional	-		-	deployed-default-0	0
+NewYearSwitch	0x1444D4AE8	1	conditional	-		-	deployed-default-0	0
+CherryBlossomSwitch	0x1444D4AEC	1	conditional	-		-	deployed-default-0	0
+ChickenSwitch	0x1444D4AF0	1	conditional	-		-	deployed-default-0	0
+BlessingBoxSwitch	0x1444D4AF4	1	conditional	-		-	deployed-default-0	0
+PlayTimeEventSwitch	0x1444D4AF8	1	conditional	-		-	deployed-default-0	0
+PlayTimeEventMaxRound	0x1444D4AFC	7	entry-gate	-		-	deployed-default-0	0
+PlayTimeEventMinLevel	0x1444D4B00	6	conditional	-		-	deployed-default-0	0
+PlayTimeEventPlayMulHour	0x1444D4B08	1	conditional	-		-	deployed-default-0	0
+PlayTimeEventRewardType	0x1444D4B0C	1	conditional	-		-	deployed-default-0	0
+BossBattleEventSwitch	0x1444D4B10	1	conditional	-		-	deployed-default-0	0
+BossBattleEventMinLevel	0x1444D4E14	2	conditional	-		-	deployed-default-0	0
+BossBattleMaxUser	0x1444D4E18	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldConstA	0x1444D6FA0	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldConstB	0x1444D6FA4	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldConstC	0x1444D6FA8	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldTimeConstA	0x1444D6FEC	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldTimeConstB	0x1444D6FF0	0	no-reader	-		-	unproven-native-dead	0
+ManaShieldMaxRate	0x1444D6FF4	0	no-reader	-		-	unproven-native-dead	0
+DefenseConstA	0x1444D6FF8	1	conditional	-		-	deployed-default-0	0
+DefenseTimeConstA	0x1444D6FFC	3	conditional	-		-	deployed-default-0	0
+HealConstA	0x1444D7000	0	no-reader	-		-	unproven-native-dead	0
+HealConstB	0x1444D7004	0	no-reader	-		-	unproven-native-dead	0
+GreaterDefenseConstA	0x1444D7008	0	no-reader	-		-	unproven-native-dead	0
+GreaterDefenseConstB	0x1444D700C	0	no-reader	-		-	unproven-native-dead	0

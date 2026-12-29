@@ -1,0 +1,22 @@
+0x140441500  lea      r9, [rbx + 0x660c]
+0x140441507  mov      qword ptr [rsp + 0x28], rdi
+0x14044150C  lea      r8, [rip + 0x3a165d]
+0x140441513  mov      dword ptr [rsp + 0x20], 0x100
+0x14044151B  lea      rdx, [rip + 0x3a163e]
+0x140441522  lea      rcx, [rip + 0x2e4fd7]
+0x140441529  call     qword ptr [rip + 0xd3c89]
+0x14044152F  lea      r9, [rbx + 0x670c]
+0x140441536  mov      qword ptr [rsp + 0x28], rdi
+0x14044153B  lea      r8, [rip + 0x3a1656]
+0x140441542  mov      dword ptr [rsp + 0x20], 0x100
+0x14044154A  lea      rdx, [rip + 0x3a162f]
+0x140441551  lea      rcx, [rip + 0x2e4fa8]
+0x140441558  call     qword ptr [rip + 0xd3c5a]
+0x14044155E  lea      r9, [rbx + 0x680c]
+0x140441565  mov      qword ptr [rsp + 0x28], rdi
+0x14044156A  lea      r8, [rip + 0x3a1657]
+0x140441571  mov      dword ptr [rsp + 0x20], 0x100
+0x140441579  lea      rdx, [rip + 0x3a1638]
+0x140441580  lea      rcx, [rip + 0x2e4f79]
+0x140441587  call     qword ptr [rip + 0xd3c2b]
+0x14044158D  lea      r9, [rbx + 0x690c]

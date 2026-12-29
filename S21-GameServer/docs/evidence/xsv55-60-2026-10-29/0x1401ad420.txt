@@ -1,0 +1,50 @@
+__int64 __fastcall sub_1401AD420(__int64 a1, unsigned int *a2)
+{
+  __int64 v2; // rax
+  char v3; // di
+  __int64 v4; // rbx
+  unsigned int n7; // r11d
+  int v6; // r10d
+  _BYTE *v7; // r9
+  __int64 v8; // rdx
+  unsigned __int8 v10; // [rsp+23h] [rbp-2025h]
+  char v11; // [rsp+25h] [rbp-2023h]
+  _BYTE v12[3]; // [rsp+30h] [rbp-2018h] BYREF
+  __int16 n12324; // [rsp+33h] [rbp-2015h]
+  char v14; // [rsp+35h] [rbp-2013h]
+  char v15; // [rsp+36h] [rbp-2012h]
+
+  v2 = *(_QWORD *)(a1 + 16);
+  v3 = 0;
+  v4 = *(_QWORD *)(a1 + 24);
+  n7 = 7;
+  if ( v2 != v4 )
+  {
+    a1 = v10;
+    do
+    {
+      v6 = *(_DWORD *)(v2 + 12);
+      if ( v6 >= 1 || *(int *)(v2 + 8) >= 1 )
+      {
+        v7 = &v12[n7];
+        n7 += 8;
+        ++v3;
+        *v7 = *(_BYTE *)v2;
+        v7[1] = *(_BYTE *)(v2 + 4);
+        *((_DWORD *)v7 + 1) = *(_DWORD *)(v2 + 8);
+        v7[2] = v6;
+        v7[3] = v10;
+      }
+      v2 += 20;
+    }
+    while ( v2 != v4 );
+  }
+  v8 = *a2;
+  v12[0] = -62;
+  v12[1] = BYTE1(n7);
+  v14 = v11;
+  v12[2] = n7;
+  n12324 = 12324;
+  v15 = v3;
+  return sub_14048E280(a1, v8, v12, n7);
+}

@@ -1,0 +1,41 @@
+金标向量：E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\tests\golden\frames.json
+  共 32 条
+  PASS list-record14-is-ctlcode-not-class [disasm] 53B
+  PASS list-class-encode-low3-eq-4 [disasm] 53B
+  PASS list-equipment-appearance-single-slot [disasm] 53B
+  PASS create-reply-46B-mechanical-map [disasm] 46B
+  PASS delete-reply-5B-passthrough [disasm] 5B
+  PASS select-reply-140B-attribute-slots [disasm] 140B
+  PASS join-auth-client-reply-code-1 [disasm] 5B
+  PASS addpoint-reply-52B-slot-map [disasm] 52B
+  PASS item-get-reply-22B-reject-or-full [disasm] 22B
+  PASS item-drop-reply-5B-reject [disasm] 5B
+  PASS item-drop-reply-5B-accept [disasm] 5B
+  PASS item-use-accept-24B-slot-map [disasm] 24B
+  PASS item-use-success-5B [disasm] 5B
+  PASS item-use-consume-partial-8B [disasm] 8B
+  PASS item-extra-notify-12B [disasm] 12B
+  PASS summon-ref-notify-6B [disasm] 6B
+  PASS item-slot-decode-typical [disasm] 312B（1 字节未断言: 260）
+  PASS item-slot-decode-empty-sentinel [disasm] 312B
+  PASS item-slot-decode-minimal [disasm] 312B（1 字节未断言: 260）
+  PASS item-slot-decode-itemindex-max [disasm] 312B（1 字节未断言: 260）
+  PASS item-appearance-encode-15B [disasm] 15B
+  PASS item-move-reply-reject-24B [disasm] 24B
+  PASS item-move-reply-success-24B [disasm] 24B
+  PASS item-move-broadcast-26B [disasm] 26B
+  PASS item-buy-reject-5B [disasm] 5B
+  PASS item-buy-receipt-21B [disasm] 21B
+  PASS item-sell-reject-8B [disasm] 8B
+  PASS item-sell-accept-8B [disasm] 8B
+  PASS item-repair-empty-8B [disasm] 8B
+  PASS item-get-gold-bag-22B [disasm] 22B
+  PASS live-join-auth-reply-code-1 [live-original] 5B
+  KNOWN-DIVERGENT live-character-list-amon-53B [live-original] —— 与原版仍有差异（已登记，非失败）
+       首个差异 @ 记录外偏移 30（40B 记录内偏移 17）
+       期望: C40035A05300FF00010A00050000616D6F6E000000000000000B0000F000FFFFFFF3000000F8000020FFFFFF000000FF03000000
+       实际: C40035A05300FF00010A00050000616D6F6E000000000000000B0000F000000000000000000000000000000000000000FF03000000
+
+  ℹ 其中 1 条是**已知偏差**（期望值=原版真实行为，重写版尚未对齐；已登记为修复靶子，不计失败）。
+  ℹ 另有 3 字节**未断言**（unassertedOffsets）—— 这些字节的原版取值由未建模的运行时表决定，反汇编推不出确定值。**未断言 ≠ 通过**，只是不主张；缺口清单见对应底稿。
+GOLDEN-TEST PASSED (31/32 通过, 1 已知偏差)  证据等级：disasm=30 · live-original=2

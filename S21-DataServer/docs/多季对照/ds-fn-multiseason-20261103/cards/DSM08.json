@@ -1,0 +1,326 @@
+{
+ "batch": "DSM08",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CPentagramSystemHandler.cs",
+   "lines": 687,
+   "heads_locate_only": [
+    "23"
+   ],
+   "sp": [],
+   "tables": [
+    "pentagramjewel"
+   ],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/PentagramSystem.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\PentagramSystem.cpp",
+      "score": 18.5,
+      "why": "同表 pentagramjewel",
+      "head_cases_hint": [],
+      "sp": [],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoRecv@16",
+        "line": 16,
+        "end_line": 72,
+        "owner": "CPentagramSystem",
+        "func": "GDPentagramJewelInfoRecv",
+        "sig": "void CPentagramSystem::GDPentagramJewelInfoRecv(SDHP_PENTAGRAM_JEWEL_INFO_RECV* lpMsg, int index)",
+        "body_lines": 57
+       },
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoSaveRecv@74",
+        "line": 74,
+        "end_line": 111,
+        "owner": "CPentagramSystem",
+        "func": "GDPentagramJewelInfoSaveRecv",
+        "sig": "void CPentagramSystem::GDPentagramJewelInfoSaveRecv(SDHP_PENTAGRAM_JEWEL_INFO_SAVE_RECV* lpMsg)",
+        "body_lines": 38
+       },
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInsertSaveRecv@113",
+        "line": 113,
+        "end_line": 145,
+        "owner": "CPentagramSystem",
+        "func": "GDPentagramJewelInsertSaveRecv",
+        "sig": "void CPentagramSystem::GDPentagramJewelInsertSaveRecv(SDHP_PENTAGRAM_JEWEL_INSERT_SAVE_RECV* lpMsg)",
+        "body_lines": 33
+       },
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelDeleteSaveRecv@147",
+        "line": 147,
+        "end_line": 159,
+        "owner": "CPentagramSystem",
+        "func": "GDPentagramJewelDeleteSaveRecv",
+        "sig": "void CPentagramSystem::GDPentagramJewelDeleteSaveRecv(SDHP_PENTAGRAM_JEWEL_DELETE_SAVE_RECV* lpMsg)",
+        "body_lines": 13
+       },
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::CPentagramSystem@8",
+        "line": 8,
+        "end_line": 10,
+        "owner": "CPentagramSystem",
+        "func": "CPentagramSystem",
+        "sig": "CPentagramSystem::CPentagramSystem()",
+        "body_lines": 3
+       },
+       {
+        "key": "DataServer/DataServer/PentagramSystem.cpp::CPentagramSystem::~CPentagramSystem@12",
+        "line": 12,
+        "end_line": 14,
+        "owner": "CPentagramSystem",
+        "func": "~CPentagramSystem",
+        "sig": "CPentagramSystem::~CPentagramSystem()",
+        "body_lines": 3
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x23",
+     "sub": "-",
+     "calls": [
+      "sub_14005F200",
+      "sub_140061E40",
+      "sub_140066D20"
+     ],
+     "sql": [
+      "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::DropAsync@143",
+     "line": 143,
+     "end_line": 147,
+     "owner": "CPentagramSystemHandler",
+     "func": "DropAsync",
+     "kind": "def",
+     "sig": "private Task DropAsync()",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ReadAsync@151",
+     "line": 151,
+     "end_line": 199,
+     "owner": "CPentagramSystemHandler",
+     "func": "ReadAsync",
+     "kind": "def",
+     "sig": "private async Task ReadAsync(byte[] b, ServerConnection connection, CancellationToken cancellationToken)",
+     "body_lines": 48,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildReadFrame@210",
+     "line": 210,
+     "end_line": 238,
+     "owner": "CPentagramSystemHandler",
+     "func": "BuildReadFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildReadFrame(ReadOnlySpan<byte> request, IReadOnlyList<PentagramRow> rows)",
+     "body_lines": 28,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::WriteRow@240",
+     "line": 240,
+     "end_line": 259,
+     "owner": "CPentagramSystemHandler",
+     "func": "WriteRow",
+     "kind": "def",
+     "sig": "private static void WriteRow(Span<byte> dst, in PentagramRow row)",
+     "body_lines": 19,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::SaveMultiAsync@263",
+     "line": 263,
+     "end_line": 322,
+     "owner": "CPentagramSystemHandler",
+     "func": "SaveMultiAsync",
+     "kind": "def",
+     "sig": "private async Task SaveMultiAsync(byte[] b, CancellationToken cancellationToken)",
+     "body_lines": 59,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ParseMultiSaveRows@328",
+     "line": 328,
+     "end_line": 346,
+     "owner": "CPentagramSystemHandler",
+     "func": "ParseMultiSaveRows",
+     "kind": "def",
+     "sig": "internal static PentagramRow[] ParseMultiSaveRows(ReadOnlySpan<byte> packet)",
+     "body_lines": 18,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::SaveSingleAsync@350",
+     "line": 350,
+     "end_line": 408,
+     "owner": "CPentagramSystemHandler",
+     "func": "SaveSingleAsync",
+     "kind": "def",
+     "sig": "private async Task SaveSingleAsync(byte[] b, CancellationToken cancellationToken)",
+     "body_lines": 58,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::DeleteAsync@412",
+     "line": 412,
+     "end_line": 439,
+     "owner": "CPentagramSystemHandler",
+     "func": "DeleteAsync",
+     "kind": "def",
+     "sig": "private async Task DeleteAsync(byte[] b, CancellationToken cancellationToken)",
+     "body_lines": 27,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.DeletePlan::DeletePlan@442",
+     "line": 442,
+     "end_line": 442,
+     "owner": "CPentagramSystemHandler.DeletePlan",
+     "func": "DeletePlan",
+     "kind": "decl",
+     "sig": "internal readonly DeletePlan(bool Executes, string Sql, string Account, string CharacterName, int Type, int Index)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::BuildDeletePlan@449",
+     "line": 449,
+     "end_line": 467,
+     "owner": "CPentagramSystemHandler",
+     "func": "BuildDeletePlan",
+     "kind": "def",
+     "sig": "internal static DeletePlan BuildDeletePlan(ReadOnlySpan<byte> packet)",
+     "body_lines": 18,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ExistsAsync@471",
+     "line": 471,
+     "end_line": 483,
+     "owner": "CPentagramSystemHandler",
+     "func": "ExistsAsync",
+     "kind": "def",
+     "sig": "private static async Task<bool> ExistsAsync(IDbConnection conn, string account, string? characterName, int type, int index, CancellationToken cancellationToken)",
+     "body_lines": 11,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::ReadCString@522",
+     "line": 522,
+     "end_line": 529,
+     "owner": "CPentagramSystemHandler",
+     "func": "ReadCString",
+     "kind": "def",
+     "sig": "internal static string ReadCString(ReadOnlySpan<byte> packet, int offset, int maxLength)",
+     "body_lines": 7,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::AddParam@531",
+     "line": 531,
+     "end_line": 533,
+     "owner": "CPentagramSystemHandler",
+     "func": "AddParam",
+     "kind": "def",
+     "sig": "private static void AddParam(OdbcCommand cmd, object value, OdbcType type)",
+     "body_lines": 3,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler::AddValues@535",
+     "line": 535,
+     "end_line": 552,
+     "owner": "CPentagramSystemHandler",
+     "func": "AddValues",
+     "kind": "def",
+     "sig": "private static void AddValues(OdbcCommand cmd, in PentagramRow row)",
+     "body_lines": 17,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::PentagramRow@575",
+     "line": 575,
+     "end_line": 598,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "PentagramRow",
+     "kind": "def",
+     "sig": "public PentagramRow(byte type, byte index, byte attribute, byte itemSection, ushort itemType, byte itemLevel, byte optionIndexRank1, byte optionLevelRank1, byte optionIndexRank2, byte optionLevelRank2",
+     "body_lines": 19,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::From@604",
+     "line": 604,
+     "end_line": 621,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "From",
+     "kind": "def",
+     "sig": "internal static PentagramRow From(DbDataReader reader)",
+     "body_lines": 18,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnByte@623",
+     "line": 623,
+     "end_line": 629,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "ColumnByte",
+     "kind": "def",
+     "sig": "private static byte ColumnByte(DbDataReader reader, string column, byte missing)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnUInt16@631",
+     "line": 631,
+     "end_line": 637,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "ColumnUInt16",
+     "kind": "def",
+     "sig": "private static ushort ColumnUInt16(DbDataReader reader, string column, ushort missing)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ColumnOrdinal@639",
+     "line": 639,
+     "end_line": 655,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "ColumnOrdinal",
+     "kind": "def",
+     "sig": "private static int ColumnOrdinal(DbDataReader reader, string column)",
+     "body_lines": 16,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs::CPentagramSystemHandler.PentagramRow::ToInt64@658",
+     "line": 658,
+     "end_line": 685,
+     "owner": "CPentagramSystemHandler.PentagramRow",
+     "func": "ToInt64",
+     "kind": "def",
+     "sig": "private static long ToInt64(object value)",
+     "body_lines": 27,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 20
+}

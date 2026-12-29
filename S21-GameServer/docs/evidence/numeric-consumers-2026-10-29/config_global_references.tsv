@@ -1,0 +1,656 @@
+family	base_key	base_slot	global	function	shard	line	reference
+Event	20THAnniversarySwitch	15739	dword_1444D4ADC	0x14000cd10	shard_001.json	56	if ( !dword_1444D4ADC )
+Event	20THAnniversarySwitch	15739	dword_1444D4ADC	0x14000d310	shard_001.json	11	if ( dword_1444D4ADC )
+Event	20THAnniversarySwitch	15739	dword_1444D4ADC	0x14000e4a0	shard_001.json	30	if ( dword_1444D4ADC )
+Event	20THAnniversarySwitch	15739	dword_1444D4ADC	0x14000e700	shard_001.json	27	if ( dword_1444D4ADC )
+ChaosMix	ArtifactSpiderRate_AL0	16164	dword_1444D5180	0x14019efd0	shard_009.json	267	n80 = dword_1444D5180[a2[503]];
+Event	BossBattleEventSwitch	15945	dword_1444D4E14	0x1401b4240	shard_010.json	25	if ( dword_1444D4E14 )
+Event	BossBattleMaxUser	15947	dword_1444D4E1C	0x1401b4240	shard_010.json	104	if ( (int)sub_1401B2ED0(n3_2) >= dword_1444D4E1C )
+Event	BloodCastlePkCanEnter	15887	dword_1444D4D2C	0x1401b4240	shard_010.json	110	v17 = dword_1444D4D2C == 0;
+Event	CastleSiegeOffensiveWeaponDamage	15876	dword_1444D4D00	0x1401b5570	shard_010.json	74	v15 = dword_1444D4D00;
+Event	CastleSiegeDefensiveWeaponDamage	15877	dword_1444D4D04	0x1401b5570	shard_010.json	80	v15 = dword_1444D4D04;
+Event	ChaosCastleSurvivalMinUser	15904	dword_1444D4D70	0x1401b6260	shard_010.json	40	if ( (int)sub_1401B7940(&off_14089D470) >= dword_1444D4D70 )
+Event	ChaosCastleSurvivalBlowUserRate	15906	dword_1444D4D78	0x1401b9210	shard_010.json	45	if ( v9 % 100 < dword_1444D4D78 )
+Event	ChaosCastleSurvivalEvent	15903	dword_1444D4D6C	0x1401b9920	shard_010.json	57	if ( dword_1444D4D6C && (n2_0 == 2 || dword_1444D42A8 == 1) && n0x6590 < 0x6590 )
+Event	ChaosCastleSurvivalMinLevel	15905	dword_1444D4D74	0x1401b9920	shard_010.json	126	if ( dword_1444D4D74 <= *((__int16 *)v3 + 92) )
+Event	DevilSquarePkCanEnter	15888	dword_1444D4D30	0x1401c4ce0	shard_010.json	46	v11 = dword_1444D4D30 == 0;
+Event	TormentedSquareSwitch	15942	dword_1444D4E08	0x1401d7a00	shard_010.json	16	if ( !dword_1444D4E08 || BYTE4(qword_1408A0018) )
+Event	ChaosCastlePkCanEnter	15889	dword_1444D4D34	0x1401e0ad0	shard_010.json	234	if ( !dword_1444D4D34 && n5 >= 5u )
+Event	TormentedSquareBattleMinUser	15941	dword_1444D4E04	0x1401e6f60	shard_010.json	112	return v3 >= dword_1444D4E04;
+Event	TormentedSquareBattleSwitch	15940	dword_1444D4E00	0x1401e7e30	shard_010.json	15	if ( !dword_1444D4E00 )
+Event	TormentedSquareBattleSwitch	15940	dword_1444D4E00	0x1401ed0a0	shard_010.json	36	if ( dword_1444D4E00 )
+Event	TormentedSquareBattleSwitch	15940	dword_1444D4E00	0x1401ed520	shard_010.json	111	if ( !dword_1444D4E00 )
+Event	DoubleGoerContribute	15922	dword_1444D4DB8	0x1401fa9d0	shard_010.json	410	v27 = (unsigned int)(dword_1444D4DB8 + (*(_DWORD *)(v26 + 1924) + *(__int16 *)(v26 + 184)) / dword_1444D4DBC);
+Event	DoubleGoerLevelCaclValue	15923	dword_1444D4DBC	0x1401fa9d0	shard_010.json	410	v27 = (unsigned int)(dword_1444D4DB8 + (*(_DWORD *)(v26 + 1924) + *(__int16 *)(v26 + 184)) / dword_1444D4DBC);
+Event	ChaosCastlePkCanEnter	15889	dword_1444D4D34	0x1401fbe10	shard_010.json	171	if ( !dword_1444D4D34 && n5 >= 5u )
+ChaosMix	ElementalTalismanOfLuckRate	16240	dword_1444D52B0	0x140204500	shard_010.json	261	v38 = dword_1444D52B0,
+ChaosMix	JewelOfHarmonyItemPurityMixRate_AL0	16086	dword_1444D5048	0x1402074a0	shard_010.json	313	v4[318] = v4[1344] + dword_1444D5048[v40];
+ChaosMix	ChaosItemMixRate_AL0	15948	dword_1444D4E20	0x14020f780	shard_010.json	155	n100 = dword_1444D4E20[p_n0x6590[503]];
+ChaosMix	ElementalTalismanOfLuckRate	16240	dword_1444D52B0	0x14020ff60	shard_010.json	311	v18 += dword_1444D52B0;
+ChaosMix	ChaosMachineEnabledDoubleTalisman	16238	dword_1444D52A8	0x14020ff60	shard_010.json	666	|| (dword_1444D52A8 ? (v84 = n2 <= 2) : (v84 = n2 <= 1), !v84) )
+ChaosMix	PlusItemLevelMixRate1_AL0	15980	dword_1444D4EA0	0x14020ff60	shard_010.json	675	v85 = dword_1444D4EA0[p_n0x6590[503]];
+ChaosMix	PlusItemLevelMixRate2_AL0	15984	dword_1444D4EB0	0x14020ff60	shard_010.json	678	v85 = dword_1444D4EB0[p_n0x6590[503]];
+ChaosMix	PlusItemLevelMixRate3_AL0	15988	dword_1444D4EC0	0x14020ff60	shard_010.json	681	v85 = dword_1444D4EC0[p_n0x6590[503]];
+ChaosMix	PlusItemLevelMixRate4_AL0	15992	dword_1444D4ED0	0x14020ff60	shard_010.json	684	v85 = dword_1444D4ED0[p_n0x6590[503]];
+ChaosMix	PlusItemLevelMixRate5_AL0	15996	dword_1444D4EE0	0x14020ff60	shard_010.json	687	v85 = dword_1444D4EE0[p_n0x6590[503]];
+ChaosMix	PlusItemLevelMixRate6_AL0	16000	dword_1444D4EF0	0x14020ff60	shard_010.json	690	v85 = dword_1444D4EF0[p_n0x6590[503]];
+ChaosMix	1stWingRelic_AL0	16243	dword_1444D52BC	0x140211940	shard_010.json	123	v18 = 5 * v14 + dword_1444D52BC[p_n0x6590[503]];
+ChaosMix	Wing1MixRate_AL0	16049	dword_1444D4FB4	0x140211f20	shard_010.json	179	v33 = dword_1444D4FB4[p_n0x6590[503]];
+ChaosMix	Wing1MaxRate	16053	dword_1444D4FC4	0x140211f20	shard_010.json	184	if ( v34 > dword_1444D4FC4 )
+ChaosMix	Wing1MaxRate	16053	dword_1444D4FC4	0x140211f20	shard_010.json	185	v34 = dword_1444D4FC4;
+ChaosMix	2stWingRelic_AL0	16247	dword_1444D52CC	0x1402126b0	shard_010.json	119	v20 = dword_1444D52CC[p_n0x6590[503]] + 20 * v16;
+ChaosMix	Wing2MixRate_AL0	16012	dword_1444D4F20	0x140212bb0	shard_010.json	157	v16 = dword_1444D4F20[p_n0x6590[503]];
+ChaosMix	Wing2MaxRate	16016	dword_1444D4F30	0x140212bb0	shard_010.json	161	if ( v16 > dword_1444D4F30 )
+ChaosMix	Wing2MaxRate	16016	dword_1444D4F30	0x140212bb0	shard_010.json	162	v16 = dword_1444D4F30;
+ChaosMix	3rdWingRelic_AL0	16251	dword_1444D52DC	0x140213850	shard_010.json	184	v22 = dword_1444D52DC[p_n0x6590[503]] + 20 * v18;
+ChaosMix	Wing3RelicMixRate_AL0	16142	dword_1444D5128	0x140214020	shard_010.json	126	v15 = dword_1444D5128[p_n0x6590[503]];
+ChaosMix	Wing3RelicMaxRate	16146	dword_1444D5138	0x140214020	shard_010.json	130	if ( (int)v15 > dword_1444D5138 )
+ChaosMix	Wing3RelicMaxRate	16146	dword_1444D5138	0x140214020	shard_010.json	131	v15 = (unsigned int)dword_1444D5138;
+ChaosMix	Wing3MixRate_AL0	16138	dword_1444D5118	0x1402146a0	shard_010.json	225	v27 = dword_1444D5118[p_n0x6590[503]];
+ChaosMix	Wing3MaxRate	16147	dword_1444D513C	0x1402146a0	shard_010.json	229	if ( v27 > dword_1444D513C )
+ChaosMix	Wing3MaxRate	16147	dword_1444D513C	0x1402146a0	shard_010.json	230	v27 = dword_1444D513C;
+ChaosMix	4thWingRelic_AL0	16255	dword_1444D52EC	0x1402153c0	shard_010.json	219	v23 = 5 * v19 + dword_1444D52EC[p_n0x6590[503]];
+ChaosMix	Wing4RelicMixRate_AL0	16153	dword_1444D5154	0x140215c80	shard_010.json	168	v20 = dword_1444D5154[p_n0x6590[503]];
+ChaosMix	Wing4RelicMaxRate	16157	dword_1444D5164	0x140215c80	shard_010.json	172	if ( v20 > dword_1444D5164 )
+ChaosMix	Wing4RelicMaxRate	16157	dword_1444D5164	0x140215c80	shard_010.json	173	v20 = dword_1444D5164;
+ChaosMix	Wing4MixRate_AL0	16148	dword_1444D5140	0x1402166e0	shard_010.json	260	v22 = dword_1444D5140[p_n0x6590[503]];
+ChaosMix	Wing4MaxRate	16152	dword_1444D5150	0x1402166e0	shard_010.json	264	if ( v22 > dword_1444D5150 )
+ChaosMix	Wing4MaxRate	16152	dword_1444D5150	0x1402166e0	shard_010.json	265	v22 = dword_1444D5150;
+ChaosMix	5thWingRelic_AL0	16259	dword_1444D52FC	0x140219320	shard_010.json	203	v23 = dword_1444D52FC[p_n0x6590[503]];
+ChaosMix	Wing5RelicMixRate_AL0	16158	dword_1444D5168	0x140219ef0	shard_010.json	179	v19 = dword_1444D5168[p_n0x6590[503]];
+ChaosMix	Wing5RelicMaxRate	16162	dword_1444D5178	0x140219ef0	shard_010.json	183	if ( v19 > dword_1444D5178 )
+ChaosMix	Wing5RelicMaxRate	16162	dword_1444D5178	0x140219ef0	shard_010.json	184	v19 = dword_1444D5178;
+ChaosMix	CrystalItemMix_AL0	16168	dword_1444D5190	0x14021a940	shard_010.json	171	n100 = dword_1444D5190[p_n0x6590[503]];
+ChaosMix	WingCorePurpleType1_AL0	16263	dword_1444D530C	0x14021b080	shard_010.json	144	n100_1 = dword_1444D530C[p_n0x6590[503]];
+ChaosMix	AbilityCardOptionType1_AL0	16267	dword_1444D531C	0x14021bd80	shard_010.json	128	n100 = dword_1444D531C[4 * n4 + (int)p_n0x6590[503]];
+ChaosMix	AbilityEliteCardBlue_AL0	16287	dword_1444D536C	0x14021c2d0	shard_010.json	138	n100 = dword_1444D536C[4 * n4 + (int)p_n0x6590[503]];
+ChaosMix	AbilitySkillCard_AL0	16299	dword_1444D539C	0x14021c820	shard_010.json	121	n100 = dword_1444D539C[p_n0x6590[503]];
+ChaosMix	AbilityEnhancementStone_AL0	16303	dword_1444D53AC	0x14021cd80	shard_010.json	167	n100 = dword_1444D53AC[p_n0x6590[503]];
+ChaosMix	LegendaryEnhancemetStage_AL0	16307	dword_1444D53BC	0x14021d2d0	shard_010.json	174	n100 = dword_1444D53BC[p_n0x6590[503]];
+ChaosMix	LegendaryEnhancemetStageElite_AL0	16311	dword_1444D53CC	0x14021da60	shard_010.json	119	n100 = dword_1444D53CC[p_n0x6590[503]];
+ChaosMix	LegendaryImperailEnhancemetStage_AL0	16315	dword_1444D53DC	0x14021dfe0	shard_011.json	174	n100 = dword_1444D53DC[p_n0x6590[503]];
+ChaosMix	LegendaryImperialEnhancemetStageElite_AL0	16319	dword_1444D53EC	0x14021e770	shard_011.json	155	n100 = dword_1444D53EC[p_n0x6590[503]];
+Event	IllusionTempleMinPartyUser	15926	dword_1444D4DC8	0x140227e40	shard_011.json	104	if ( (int)sub_1404E6930(&unk_14478EC40, *(unsigned int *)(*v5 + 692)) < dword_1444D4DC8 )
+Event	IllusionTempleMinPartyUser	15926	dword_1444D4DC8	0x140228310	shard_011.json	137	if ( v24 < dword_1444D4DC8 )
+Event	IllusionTempleEvent	15924	dword_1444D4DC0	0x140228310	shard_011.json	260	if ( dword_1444D4DC0 && (unsigned __int8)n5 < 5u )
+Event	IllusionTempleLeagueMinPartyUser	15930	dword_1444D4DD8	0x14022c240	shard_011.json	100	if ( (int)sub_1404E6930(&unk_14478EC40, *((unsigned int *)v7[1] + 173)) < dword_1444D4DD8 )
+Event	IllusionTempleLeagueMinPartyUser	15930	dword_1444D4DD8	0x14022cf60	shard_011.json	139	if ( v25 < dword_1444D4DD8 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x14022cf60	shard_011.json	281	if ( dword_1444D4DD0 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1402311b0	shard_011.json	46	if ( dword_1444D4DD0 == 1 )
+Event	IllusionTempleLeagueMinUser	15929	dword_1444D4DD4	0x1402314e0	shard_011.json	55	if ( *(_DWORD *)(a1 + 744) < dword_1444D4DD4 )
+Event	IllusionTempleLeagueMinUser	15929	dword_1444D4DD4	0x1402314e0	shard_011.json	115	if ( *(_DWORD *)(a1 + 744) < dword_1444D4DD4 )
+Event	IllusionTempleLeagueMinUser	15929	dword_1444D4DD4	0x1402314e0	shard_011.json	160	if ( *(_DWORD *)(a1 + 744) >= dword_1444D4DD4 )
+Event	IllusionTempleLeagueMinPartyUser	15930	dword_1444D4DD8	0x140231b60	shard_011.json	201	if ( v21 < dword_1444D4DD8 || v22 < dword_1444D4DD8 )
+Event	IllusionTempleLeagueMinPartyUser	15930	dword_1444D4DD8	0x140231b60	shard_011.json	201	if ( v21 < dword_1444D4DD8 || v22 < dword_1444D4DD8 )
+Event	IllusionTempleLeagueMinUser	15929	dword_1444D4DD4	0x140231b60	shard_011.json	221	if ( *(_DWORD *)(lpCriticalSection + 744) >= dword_1444D4DD4 && (_BYTE)v26 == 1 )
+Event	IllusionTempleMinUser	15925	dword_1444D4DC4	0x140237130	shard_011.json	54	if ( SLODWORD(lpCriticalSection[10].OwningThread) < dword_1444D4DC4 )
+Event	IllusionTempleMinUser	15925	dword_1444D4DC4	0x140237130	shard_011.json	114	if ( SLODWORD(lpCriticalSection[10].OwningThread) < dword_1444D4DC4 )
+Event	IllusionTempleMinUser	15925	dword_1444D4DC4	0x140237130	shard_011.json	159	if ( SLODWORD(lpCriticalSection[10].OwningThread) >= dword_1444D4DC4 )
+Event	IllusionTempleMinPartyUser	15926	dword_1444D4DC8	0x1402376e0	shard_011.json	231	if ( v26 < dword_1444D4DC8 || v27 < dword_1444D4DC8 )
+Event	IllusionTempleMinPartyUser	15926	dword_1444D4DC8	0x1402376e0	shard_011.json	231	if ( v26 < dword_1444D4DC8 || v27 < dword_1444D4DC8 )
+Event	ImperialGuardianEvent	15931	dword_1444D4DDC	0x14023b770	shard_011.json	98	if ( dword_1444D4DDC )
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f390	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 40)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f410	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 44)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f490	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 48)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f510	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 52)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f590	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 56)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f610	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 60)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f690	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 64)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f710	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 68)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f790	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 72)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f810	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 76)) * (float)dword_1444D4DE0)
+Event	ImperialGuardianDifficultRate	15932	dword_1444D4DE0	0x14023f890	shard_011.json	23	*(float *)&a3 = (float)((float)(*(float *)&a3 * *(float *)(i_1 + 80)) * (float)dword_1444D4DE0)
+Event	BloodCastlePkCanEnter	15887	dword_1444D4D2C	0x1402402a0	shard_011.json	26	v5 = dword_1444D4D2C == 0;
+Event	ImperialGuardianReqLevel	15933	dword_1444D4DE4	0x1402402a0	shard_011.json	34	v6 = dword_1444D4DE4[0];
+Event	ImperialGuardianReqLevel	15933	dword_1444D4DE4	0x1402402a0	shard_011.json	35	if ( *(int *)dword_1444D4DE4 <= *(_DWORD *)(v4 + 1924) + *(__int16 *)(v4 + 184) )
+Event	ImperialGuardianEvent	15931	dword_1444D4DDC	0x140240400	shard_011.json	13	if ( dword_1444D4DDC )
+Event	ImperialGuardianEvent	15931	dword_1444D4DDC	0x140240510	shard_011.json	71	if ( !dword_1444D4DDC && dword_1444D42C0 == 1 )
+ChaosMix	JewelOfHarmonyItemSmeltMixRate1_AL0	16090	dword_1444D5058	0x14024bfd0	shard_011.json	286	v49 = dword_1444D5058[v4[503]];
+ChaosMix	JewelOfHarmonyItemSmeltMixRate2_AL0	16094	dword_1444D5068	0x14024bfd0	shard_011.json	292	v49 = dword_1444D5068[v4[503]];
+Event	LabyrinthLeagueSwitch	15944	dword_1444D4E10	0x14024fdc0	shard_011.json	21	if ( !dword_1444D4E10 && !dword_1444D4E0C )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x14024fdc0	shard_011.json	21	if ( !dword_1444D4E10 && !dword_1444D4E0C )
+Event	LabyrinthLeagueSwitch	15944	dword_1444D4E10	0x14024ffb0	shard_011.json	41	if ( dword_1444D4E10 )
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027e950	shard_012.json	36	if ( !dword_1444D4AFC )
+Event	PlayTimeEventPlayRoundHour	15750	dword_1444D4B08	0x14027e950	shard_012.json	120	v22 = 3600 * dword_1444D4B08 * dword_1444D4B0C * (v21 + 1);
+Event	PlayTimeEventPlayMulHour	15751	dword_1444D4B0C	0x14027e950	shard_012.json	120	v22 = 3600 * dword_1444D4B08 * dword_1444D4B0C * (v21 + 1);
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027e950	shard_012.json	126	v23 = v21 == dword_1444D4B00;
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027ec60	shard_012.json	24	if ( dword_1444D4AFC )
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027ec60	shard_012.json	27	v8 = dword_1444D4B00;
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027ed10	shard_012.json	37	if ( dword_1444D4AFC && v5[1] != 1 )
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027ed10	shard_012.json	55	if ( v6 < dword_1444D4B00 )
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027ed10	shard_012.json	68	if ( dword_1444D4AFC )
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027ef80	shard_012.json	24	if ( dword_1444D4AFC )
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x14027f060	shard_012.json	36	if ( dword_1444D4AFC )
+Event	PlayTimeEventMinLevel	15749	dword_1444D4B04	0x14027f060	shard_012.json	50	v10 = (unsigned int)dword_1444D4B04;
+Event	PlayTimeEventMinLevel	15749	dword_1444D4B04	0x14027f060	shard_012.json	52	if ( dword_1444D4B04 <= v8 )
+Event	PlayTimeEventMinLevel	15749	dword_1444D4B04	0x14027f060	shard_012.json	63	v15 = dword_1444D4B04;
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027f060	shard_012.json	86	BYTE4(v16) = (_DWORD)v10 != dword_1444D4B00;
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027f060	shard_012.json	87	BYTE5(v16) = (_DWORD)v10 == dword_1444D4B00;
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027f220	shard_012.json	59	if ( *(unsigned __int8 *)(v4 + 2) < dword_1444D4B00 )
+Event	PlayTimeEventRewardType	15752	dword_1444D4B10	0x14027f220	shard_012.json	63	if ( !dword_1444D4B10 )
+Event	PlayTimeEventRewardType	15752	dword_1444D4B10	0x14027f220	shard_012.json	111	if ( dword_1444D4B10 == 1 )
+Event	PlayTimeEventMaxRound	15748	dword_1444D4B00	0x14027f220	shard_012.json	124	v8 = dword_1444D4B00;
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x14029bdd0	shard_012.json	55	if ( !dword_1444D4E0C && dword_1444D42C0 == 1 )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x14029c3d0	shard_012.json	34	if ( dword_1444D4E0C )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x14029c8e0	shard_012.json	21	if ( dword_1444D4E0C || dword_1444D42C0 != 1 )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x14029ca80	shard_012.json	15	if ( dword_1444D4E0C )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x1402a2780	shard_012.json	446	if ( dword_1444D4E0C )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x1402a2780	shard_012.json	465	if ( dword_1444D4E0C )
+Event	LabyrinthLeagueSwitch	15944	dword_1444D4E10	0x1402a33d0	shard_012.json	27	if ( dword_1444D4E10 )
+Event	LabyrinthSwitch	15943	dword_1444D4E0C	0x1402a33d0	shard_012.json	132	if ( dword_1444D4E0C )
+Character	DisableAttackSameGuild	16333	dword_1444D5424	0x1402bd460	shard_012.json	499	if ( dword_1444D5424 == 1 && v16 == 1 && n6_2 == 1 )
+Character	DisableAttackSameAlliance	16332	dword_1444D5420	0x1402bd460	shard_012.json	512	if ( dword_1444D5420 == 1 && v16 == 1 && n6_2 == 1 )
+Character	DisableAttackSameGuild	16333	dword_1444D5424	0x1402bd460	shard_012.json	515	if ( dword_1444D5424 )
+Custom	CustomNoTwistingInPvP	18354	dword_1444D73B8	0x1402bd460	shard_012.json	590	if ( dword_1444D73B8 == 1 && n41 == 41 && *((_WORD *)p_n0x658F_1 + 64) == 1 )
+Character	ReflectDamageRatePvP	16337	dword_1444D5434	0x1402bd460	shard_012.json	967	if ( *((_WORD *)p_n0x658F + 64) != 1 || (v175 = dword_1444D5434, *((_WORD *)p_n0x658F_1 + 64) != 1) )
+Character	ReflectDamageRatePvM	16338	dword_1444D5438	0x1402bd460	shard_012.json	968	v175 = dword_1444D5438;
+Character	DWDamageRatePvP	16347	dword_1444D545C	0x1402bd460	shard_012.json	991	n715827882 = dword_1444D545C[v179] * (dword_1444D542C * n0x7FFFFFFF / 100) / 100;
+Character	GeneralDamageRatePvP	16335	dword_1444D542C	0x1402bd460	shard_012.json	991	n715827882 = dword_1444D545C[v179] * (dword_1444D542C * n0x7FFFFFFF / 100) / 100;
+Character	DWDamageRateToDW	16379	dword_1444D54DC	0x1402bd460	shard_012.json	993	n0x7FFFFFFF = dword_1444D54DC[n716 + *((unsigned __int16 *)p_n0x658F_1 + 90)] * n715827882 / 100;
+Character	DuelDamageRate	16323	dword_1444D53FC	0x1402bd460	shard_012.json	1004	v181 = 1374389535LL * dword_1444D53FC * n0x7FFFFFFF;
+Character	GensDamageRate	16324	dword_1444D5400	0x1402bd460	shard_012.json	1014	v181 = 1374389535LL * dword_1444D5400 * n0x7FFFFFFF;
+Character	CustomArenaDamageRate	16325	dword_1444D5404	0x1402bd460	shard_012.json	1022	v181 = 1374389535LL * dword_1444D5404 * n0x7FFFFFFF;
+Character	ChaosCastleDamageRate	16326	dword_1444D5408	0x1402bd460	shard_012.json	1033	v181 = 1374389535LL * dword_1444D5408 * n0x7FFFFFFF;
+Character	ChaosCastleSurvivalDamageRate	16327	dword_1444D540C	0x1402bd460	shard_012.json	1039	v181 = 1374389535LL * dword_1444D540C * n0x7FFFFFFF;
+Character	IllusionTempleDamageRate	16328	dword_1444D5410	0x1402bd460	shard_012.json	1046	v181 = 1374389535LL * dword_1444D5410 * n0x7FFFFFFF;
+Character	DWDamageRatePvM	16363	dword_1444D549C	0x1402bd460	shard_012.json	1053	* dword_1444D549C[*((unsigned __int16 *)p_n0x658F + 90)]
+Character	GeneralDamageRatePvM	16336	dword_1444D5430	0x1402bd460	shard_012.json	1054	* (dword_1444D5430
+Character	CastleSiegeDamageRate3	16331	dword_1444D541C	0x1402bd460	shard_012.json	1073	v187 = (int)((unsigned __int64)(1374389535LL * dword_1444D541C * n0x7FFFFFFF) >> 32) >> 5;
+Skill	BloodHowlingConstA	18284	dword_1444D72A0	0x1402bd460	shard_012.json	1393	v257 = dword_1444D72A0 + (int)sub_1403B3A30(i_3, p_n0x658F, 567);
+Skill	BloodHowlingConstB	18285	dword_1444D72A4	0x1402bd460	shard_012.json	1415	SHIWORD(dword_1444D72A4),
+Skill	BloodHowlingConstB	18285	dword_1444D72A4	0x1402bd460	shard_012.json	1416	dword_1444D72A4,
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402bd460	shard_012.json	1725	if ( dword_1444D5440 == 1 && v330 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x1402bd460	shard_012.json	1725	if ( dword_1444D5440 == 1 && v330 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x1402bd460	shard_012.json	1726	v330 = dword_1444D544C;
+Skill	ReflectionBarrierRate	18358	dword_1444D73C8	0x1402bd460	shard_012.json	1759	if ( (int)v329 < dword_1444D73C8 )
+Skill	ReflectionBarrierDamageRate	18357	dword_1444D73C4	0x1402bd460	shard_012.json	1765	v338 = (float)((float)(dword_1444D73C4 * n715827882 / 100) * v336) / v91;
+Skill	ReflectionBarrierDamageRate	18357	dword_1444D73C4	0x1402bd460	shard_012.json	1768	(unsigned int)(dword_1444D73C4 * n715827882 / 100 - (int)v338),
+Skill	ReflectionBarrierDamageRate	18357	dword_1444D73C4	0x1402bd460	shard_012.json	1771	dword_1444D73C4 * n715827882 / 100 - (int)v338,
+Character	DWDamageStuckRateWithFenrir	16651	dword_1444D591C	0x1402bd460	shard_012.json	1847	v360 = (int)v325 < dword_1444D591C[n6693];
+Character	DWDamageStuckRate	16635	dword_1444D58DC	0x1402bd460	shard_012.json	1857	v360 = (int)v325 < dword_1444D58DC[n6693];
+Character	AddDamageSuccessRate	16339	dword_1444D543C	0x1402bd460	shard_012.json	2103	if ( v373 % 100 < dword_1444D543C )
+Custom	ComboBackSpringSwitch	15400	dword_1444D4590	0x1402bd460	shard_012.json	2249	&& dword_1444D4590 == 1
+Character	DisableDisconnectIfReceiveAttack	16334	dword_1444D5428	0x1402bd460	shard_012.json	2412	if ( dword_1444D5428 )
+Skill	CircleShieldConstB	18304	dword_1444D72F0	0x1402bd460	shard_012.json	2422	v267 = dword_1444D72F0;
+Skill	CircleShieldConstB	18304	dword_1444D72F0	0x1402bd460	shard_012.json	2427	v267 = dword_1444D72F0;
+Skill	CircleShieldConstB	18304	dword_1444D72F0	0x1402bd460	shard_012.json	2428	if ( v266 % 100 < dword_1444D72F0 )
+Skill	CircleShieldConstA	18303	dword_1444D72EC	0x1402bd460	shard_012.json	2431	v269 = (unsigned int)dword_1444D72EC;
+Skill	CircleShieldConstA	18303	dword_1444D72EC	0x1402bd460	shard_012.json	2432	if ( (int)(v268 - dword_1444D72EC) < 0 )
+Skill	CircleShieldConstB	18304	dword_1444D72F0	0x1402bd460	shard_012.json	2450	|| (v272 = rand(), v267 = dword_1444D72F0, v272 % 100 >= dword_1444D72F0) )
+Skill	CircleShieldConstB	18304	dword_1444D72F0	0x1402bd460	shard_012.json	2450	|| (v272 = rand(), v267 = dword_1444D72F0, v272 % 100 >= dword_1444D72F0) )
+Skill	CircleShieldConstA	18303	dword_1444D72EC	0x1402bd460	shard_012.json	2472	v277 = dword_1444D72EC + (int)v273;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402bd460	shard_012.json	2709	if ( dword_1444D5440 == 1 && v116 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x1402bd460	shard_012.json	2709	if ( dword_1444D5440 == 1 && v116 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x1402bd460	shard_012.json	2710	v116 = dword_1444D5448;
+Skill	DefenseTimeConstA	18115	dword_1444D6FFC	0x1402bd460	shard_012.json	2733	if ( TickCount - v121 < 1000 * dword_1444D6FFC )
+Skill	ApplyBastionEffectRate	18289	dword_1444D72B4	0x1402c1a30	shard_012.json	153	if ( (int)v36 < dword_1444D72B4 )
+Skill	ApplyBastionEffectTime	18290	dword_1444D72B8	0x1402c1a30	shard_012.json	155	v38 = 1000 * dword_1444D72B8;
+Skill	ApplyHemorrhageEffectRate	18291	dword_1444D72BC	0x1402c1a30	shard_012.json	173	if ( (int)v36 < dword_1444D72BC )
+Skill	ApplyHemorrhageEffectTime	18292	dword_1444D72C0	0x1402c1a30	shard_012.json	175	v41 = 1000 * dword_1444D72C0;
+Skill	ApplyParalysisEffectRate	18293	dword_1444D72C4	0x1402c1a30	shard_012.json	204	if ( (int)v36 < dword_1444D72C4 )
+Skill	ApplyParalysisEffectTime	18294	dword_1444D72C8	0x1402c1a30	shard_012.json	206	v43 = 1000 * dword_1444D72C8;
+Skill	ApplyBondageEffectRate	18295	dword_1444D72CC	0x1402c1a30	shard_012.json	220	if ( (int)v36 < dword_1444D72CC )
+Skill	ApplyBondageEffectTime	18296	dword_1444D72D0	0x1402c1a30	shard_012.json	222	v45 = 1000 * dword_1444D72D0;
+Skill	ApplyPunishEffectRate	18297	dword_1444D72D4	0x1402c1a30	shard_012.json	238	if ( (int)v36 < dword_1444D72D4 && !sub_1401CF5A0(v35, v34, (__int64)p_n0x658F_1, 3) )
+Skill	ApplyPunishEffectMaxDamage	18298	dword_1444D72D8	0x1402c1a30	shard_012.json	240	v47 = dword_1444D72D8;
+Skill	ApplyPunishEffectMaxDamage	18298	dword_1444D72D8	0x1402c1a30	shard_012.json	241	if ( dword_1444D72D8 == -1 )
+Skill	ApplyPunishEffectMaxDamage	18298	dword_1444D72D8	0x1402c1a30	shard_012.json	247	/ *(float *)&dword_14083F9BC) < dword_1444D72D8 )
+Skill	ApplyBlindnessEffectRate	18299	dword_1444D72DC	0x1402c1a30	shard_012.json	267	if ( (int)v36 < dword_1444D72DC )
+Skill	ApplyBlindnessEffectTime	18300	dword_1444D72E0	0x1402c1a30	shard_012.json	269	v51 = 1000 * dword_1444D72E0;
+Skill	ApplyBlindnessEffectTimeDuration	18301	dword_1444D72E4	0x1402c1a30	shard_012.json	277	dword_1444D72E4,
+Skill	ApplyElementalHPAbsorbRate	18287	dword_1444D72AC	0x1402c1a30	shard_012.json	383	if ( v63 % 100 < dword_1444D72AC )
+Character	DWElementalDamageRatePvM	17171	unk_1444D613C	0x1402c1a30	shard_012.json	524	v28 = 1374389535LL * *(_DWORD *)((char *)&unk_1444D613C + v24) * (dword_1444D60F8 * (int)n715827882_1 / 100);
+Character	GeneralElementalDamageRatePvM	17154	dword_1444D60F8	0x1402c1a30	shard_012.json	524	v28 = 1374389535LL * *(_DWORD *)((char *)&unk_1444D613C + v24) * (dword_1444D60F8 * (int)n715827882_1 / 100);
+Character	DWElementalDamageRateToDW	17187	dword_1444D617C	0x1402c1a30	shard_012.json	528	n715827882_6 = dword_1444D617C[16 * v23 + *((unsigned __int16 *)p_n0x658F_1 + 90)]
+Character	DWElementalDamageRatePvP	17155	unk_1444D60FC	0x1402c1a30	shard_012.json	529	* (*(_DWORD *)((char *)&unk_1444D60FC + v24)
+Character	GeneralElementalDamageRatePvP	17153	dword_1444D60F4	0x1402c1a30	shard_012.json	530	* (dword_1444D60F4
+Character	DuelElementalDamageRate	17146	dword_1444D60D8	0x1402c1a30	shard_012.json	541	v28 = 1374389535LL * dword_1444D60D8 * n715827882_6;
+Character	GensElementalDamageRate	17147	dword_1444D60DC	0x1402c1a30	shard_012.json	547	v28 = 1374389535LL * dword_1444D60DC * n715827882_7;
+Character	CustomArenaElementalDamageRate	17148	dword_1444D60E0	0x1402c1a30	shard_012.json	555	v28 = 1374389535LL * dword_1444D60E0 * n715827882_7;
+Character	ChaosCastleElementalDamageRate	17149	dword_1444D60E4	0x1402c1a30	shard_012.json	569	v28 = 1374389535LL * dword_1444D60E4 * n715827882_7;
+Character	IllusionTempleElementalDamageRate	17150	dword_1444D60E8	0x1402c1a30	shard_012.json	580	v28 = 1374389535LL * dword_1444D60E8 * n715827882_7;
+Character	SatanIncDamageConstA	16706	dword_1444D59F8	0x1402c2d20	shard_012.json	47	v11 = dword_1444D59F8;
+Character	DemonIncDamageConstA	16709	dword_1444D5A04	0x1402c2d20	shard_012.json	63	v11 = dword_1444D5A04;
+Character	SkeletonIncDamageConstA	16710	dword_1444D5A08	0x1402c2d20	shard_012.json	77	v11 = dword_1444D5A08;
+Character	AngelDecDamageConstA	16711	dword_1444D5A0C	0x1402c2d20	shard_012.json	93	v20 = 100 - dword_1444D5A0C;
+Character	MariaDecDamageConstA	16717	dword_1444D5A24	0x1402c2d20	shard_012.json	99	v20 = 100 - dword_1444D5A24;
+Character	DinorantIncDamageConstA	16707	dword_1444D59FC	0x1402c2f30	shard_012.json	58	*p_n715827882 = *p_n715827882 * (dword_1444D59FC + 100) / 100;
+Character	BlackFenrirIncDamageConstA	16708	dword_1444D5A00	0x1402c2f30	shard_012.json	75	*p_n715827882 = *p_n715827882 * (dword_1444D5A00 + 100) / 100;
+Character	DinorantDecDamageConstB	16713	dword_1444D5A14	0x1402c2f30	shard_012.json	94	v23 = dword_1444D5A14;
+Character	DinorantDecDamageConstA	16712	dword_1444D5A10	0x1402c2f30	shard_012.json	97	*p_n715827882 = *p_n715827882 * (100 - v23 - dword_1444D5A10) / 100;
+Character	BlueFenrirDecDamageConstA	16716	dword_1444D5A20	0x1402c2f30	shard_012.json	114	*p_n715827882 = *p_n715827882 * (100 - dword_1444D5A20) / 100;
+Skill	DragonSlayerConstB	18256	dword_1444D7230	0x1402c4b20	shard_012.json	208	LODWORD(v103) = (int)(p_n0x658F[73] + p_n0x658F[61]) % dword_1444D7230;
+Skill	DragonSlayerConstB	18256	dword_1444D7230	0x1402c4b20	shard_012.json	209	v104 = (int)(p_n0x658F[73] + p_n0x658F[61]) / dword_1444D7230 + dword_1444D722C;
+Skill	DragonSlayerConstA	18255	dword_1444D722C	0x1402c4b20	shard_012.json	209	v104 = (int)(p_n0x658F[73] + p_n0x658F[61]) / dword_1444D7230 + dword_1444D722C;
+Skill	DragonSlayerConstD	18258	dword_1444D7238	0x1402c4b20	shard_012.json	213	v106 = (int)(p_n0x658F[73] + p_n0x658F[61]) / dword_1444D7238 + dword_1444D7234;
+Skill	DragonSlayerConstC	18257	dword_1444D7234	0x1402c4b20	shard_012.json	213	v106 = (int)(p_n0x658F[73] + p_n0x658F[61]) / dword_1444D7238 + dword_1444D7234;
+Skill	DragonSlayerMaxRate	18259	dword_1444D723C	0x1402c4b20	shard_012.json	214	if ( v106 > dword_1444D723C )
+Skill	DragonSlayerMaxRate	18259	dword_1444D723C	0x1402c4b20	shard_012.json	215	v106 = dword_1444D723C;
+Skill	EarthPrisonConstA	18280	dword_1444D7290	0x1402c4b20	shard_012.json	294	if ( v111 % 100 < dword_1444D7290 )
+Skill	FireSlashConstB	18187	dword_1444D711C	0x1402c4b20	shard_012.json	484	v58 = (int)(p_n0x658F[58] + p_n0x658F[70]) / dword_1444D711C
+Skill	FireSlashConstA	18186	dword_1444D7118	0x1402c4b20	shard_012.json	486	+ dword_1444D7118;
+Skill	FireSlashMaxRate	18189	dword_1444D7124	0x1402c4b20	shard_012.json	487	if ( v58 > dword_1444D7124 )
+Skill	FireSlashMaxRate	18189	dword_1444D7124	0x1402c4b20	shard_012.json	488	v58 = dword_1444D7124;
+Skill	FireSlashTimeConstA	18188	dword_1444D7120	0x1402c4b20	shard_012.json	494	sub_140352EE0(v58, (_DWORD)a3, 0, v60, dword_1444D7120, v58, 0, 0, 0, 0, 0, 0, *p_n0x658F, 255);
+Skill	DrainLifeConstA	18202	dword_1444D7158	0x1402c4b20	shard_012.json	512	v63 = (float)(dword_1444D7158 * n715827882 / 100 + (int)(p_n0x658F[61] + p_n0x658F[73]) / dword_1444D715C)
+Skill	DrainLifeConstB	18203	dword_1444D715C	0x1402c4b20	shard_012.json	512	v63 = (float)(dword_1444D7158 * n715827882 / 100 + (int)(p_n0x658F[61] + p_n0x658F[73]) / dword_1444D715C)
+Skill	DrainLifeConstA	18202	dword_1444D7158	0x1402c4b20	shard_012.json	516	v64 = (float)(dword_1444D7158 * n715827882 / 100 + (int)(p_n0x658F[61] + p_n0x658F[73]) / dword_1444D715C)
+Skill	DrainLifeConstB	18203	dword_1444D715C	0x1402c4b20	shard_012.json	516	v64 = (float)(dword_1444D7158 * n715827882 / 100 + (int)(p_n0x658F[61] + p_n0x658F[73]) / dword_1444D715C)
+Skill	SahamuttConstA	18249	dword_1444D7214	0x1402c4b20	shard_012.json	538	v71 = (unsigned int)(dword_1444D7214 * n715827882);
+Skill	NeilConstA	18250	dword_1444D7218	0x1402c4b20	shard_012.json	562	v76 = dword_1444D7218 * n715827882 / 100;
+Character	ElectricSparkDamageConstA	16723	dword_1444D5A3C	0x1402c6ba0	shard_012.json	475	v79 = (int)(p_n0x658F[62] + p_n0x658F[74]) / dword_1444D5A3C + dword_1444D5A40;
+Character	ElectricSparkDamageConstB	16724	dword_1444D5A40	0x1402c6ba0	shard_012.json	475	v79 = (int)(p_n0x658F[62] + p_n0x658F[74]) / dword_1444D5A3C + dword_1444D5A40;
+Character	DLSkillDamageConstA	16725	dword_1444D5A44	0x1402c6ba0	shard_012.json	481	v78 = (int)(p_n0x658F[58] + p_n0x658F[70]) / dword_1444D5A44
+Character	DLSkillDamageConstB	16726	dword_1444D5A48	0x1402c6ba0	shard_012.json	482	+ (int)(p_n0x658F[61] + p_n0x658F[73]) / dword_1444D5A48;
+Character	BattleCombatSwitch	16341	dword_1444D5444	0x1402c6ba0	shard_012.json	545	if ( (unsigned __int8)sub_1402CAC80(v96, *((unsigned __int16 *)p_n0x658F + 90)) == 1 && dword_1444D5444 == 1 )
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402c6ba0	shard_012.json	570	if ( dword_1444D5440 == 1 )
+Character	MaxCriticalDamageRate	16345	dword_1444D5454	0x1402c6ba0	shard_012.json	573	if ( (int)v116 > dword_1444D5454 )
+Character	MaxCriticalDamageRate	16345	dword_1444D5454	0x1402c6ba0	shard_012.json	574	v117 = dword_1444D5454;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402c6ba0	shard_012.json	592	if ( dword_1444D5440 == 1 )
+Character	MaxExcellentDamageRate	16344	dword_1444D5450	0x1402c6ba0	shard_012.json	595	if ( (int)v124 > dword_1444D5450 )
+Character	MaxExcellentDamageRate	16344	dword_1444D5450	0x1402c6ba0	shard_012.json	596	v125 = dword_1444D5450;
+Character	EarthquakeDamageConstC	16722	dword_1444D5A38	0x1402c6ba0	shard_012.json	612	v80 = dword_1444D5A38 * *(_DWORD *)(312LL * (unsigned __int8)n0xEF + v71 + 240);
+Character	EarthquakeDamageConstB	16721	dword_1444D5A34	0x1402c6ba0	shard_012.json	615	v81 = (int)(p_n0x658F[62] + p_n0x658F[74]) / dword_1444D5A34
+Character	EarthquakeDamageConstA	16720	dword_1444D5A30	0x1402c6ba0	shard_012.json	616	+ (int)(p_n0x658F[58] + p_n0x658F[70]) / dword_1444D5A30;
+Character	EarthquakeDamageConstC	16722	dword_1444D5A38	0x1402c6ba0	shard_012.json	622	v82 = dword_1444D5A38 * *(_DWORD *)(312LL * (unsigned __int8)n0xEF + v71 + 240);
+Character	DWNovaDamageConstA	16727	dword_1444D5A4C	0x1402c7890	shard_012.json	171	* dword_1444D5A4C[*((unsigned __int16 *)p_n0x658F + 90)]
+Character	DWNovaDamageConstB	16743	dword_1444D5A8C	0x1402c7890	shard_012.json	172	* dword_1444D5A8C[*((unsigned __int16 *)p_n0x658F + 90)]
+Character	DWNovaDamageConstC	16759	dword_1444D5ACC	0x1402c7890	shard_012.json	173	+ (int)(p_n0x658F[58] + p_n0x658F[70]) / dword_1444D5ACC[*((unsigned __int16 *)p_n0x658F + 90)];
+Character	DWNovaDamageConstC	16759	dword_1444D5ACC	0x1402c7890	shard_012.json	180	v16 = dword_1444D5ACC[v15];
+Character	DWNovaDamageConstA	16727	dword_1444D5A4C	0x1402c7890	shard_012.json	186	v17 = (int)(p_n0x658F[58] + p_n0x658F[70]) / v16 + v14 * dword_1444D5A4C[v15] * dword_1444D5A8C[v15];
+Character	DWNovaDamageConstB	16743	dword_1444D5A8C	0x1402c7890	shard_012.json	186	v17 = (int)(p_n0x658F[58] + p_n0x658F[70]) / v16 + v14 * dword_1444D5A4C[v15] * dword_1444D5A8C[v15];
+Character	DKPlasmaStormDamageConstB	16845	dword_1444D5C24	0x1402c8e90	shard_012.json	53	v14 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C24
+Character	DKPlasmaStormDamageConstC	16846	dword_1444D5C28	0x1402c8e90	shard_012.json	54	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C28
+Character	DKPlasmaStormDamageConstD	16847	dword_1444D5C2C	0x1402c8e90	shard_012.json	55	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C2C;
+Character	DKPlasmaStormDamageConstA	16844	dword_1444D5C20	0x1402c8e90	shard_012.json	57	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C20;
+Character	DKPlasmaStormDamageConstA	16844	dword_1444D5C20	0x1402c8e90	shard_012.json	58	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C20 + v14;
+Character	FEPlasmaStormDamageConstB	16849	dword_1444D5C34	0x1402c8e90	shard_012.json	61	v15 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C34
+Character	FEPlasmaStormDamageConstC	16850	dword_1444D5C38	0x1402c8e90	shard_012.json	62	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C38
+Character	FEPlasmaStormDamageConstD	16851	dword_1444D5C3C	0x1402c8e90	shard_012.json	63	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C3C;
+Character	FEPlasmaStormDamageConstA	16848	dword_1444D5C30	0x1402c8e90	shard_012.json	65	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C30;
+Character	FEPlasmaStormDamageConstA	16848	dword_1444D5C30	0x1402c8e90	shard_012.json	66	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C30 + v15;
+Character	MGPlasmaStormDamageConstB	16853	dword_1444D5C44	0x1402c8e90	shard_012.json	69	v16 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C44
+Character	MGPlasmaStormDamageConstC	16854	dword_1444D5C48	0x1402c8e90	shard_012.json	70	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C48
+Character	MGPlasmaStormDamageConstD	16855	dword_1444D5C4C	0x1402c8e90	shard_012.json	71	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C4C;
+Character	MGPlasmaStormDamageConstA	16852	dword_1444D5C40	0x1402c8e90	shard_012.json	73	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C40;
+Character	MGPlasmaStormDamageConstA	16852	dword_1444D5C40	0x1402c8e90	shard_012.json	74	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C40 + v16;
+Character	DLPlasmaStormDamageConstB	16857	dword_1444D5C54	0x1402c8e90	shard_012.json	77	v17 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C54
+Character	DLPlasmaStormDamageConstC	16858	dword_1444D5C58	0x1402c8e90	shard_012.json	78	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C58
+Character	DLPlasmaStormDamageConstD	16859	dword_1444D5C5C	0x1402c8e90	shard_012.json	79	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C5C
+Character	DLPlasmaStormDamageConstE	16860	dword_1444D5C60	0x1402c8e90	shard_012.json	80	+ *((_DWORD *)p_n0x658F + 62) / dword_1444D5C60;
+Character	DLPlasmaStormDamageConstA	16856	dword_1444D5C50	0x1402c8e90	shard_012.json	82	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C50;
+Character	DLPlasmaStormDamageConstA	16856	dword_1444D5C50	0x1402c8e90	shard_012.json	83	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C50 + v17;
+Character	SUPlasmaStormDamageConstB	16862	dword_1444D5C68	0x1402c8e90	shard_012.json	86	v18 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C68
+Character	SUPlasmaStormDamageConstC	16863	dword_1444D5C6C	0x1402c8e90	shard_012.json	87	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C6C
+Character	SUPlasmaStormDamageConstD	16864	dword_1444D5C70	0x1402c8e90	shard_012.json	88	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C70;
+Character	SUPlasmaStormDamageConstA	16861	dword_1444D5C64	0x1402c8e90	shard_012.json	90	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C64;
+Character	SUPlasmaStormDamageConstA	16861	dword_1444D5C64	0x1402c8e90	shard_012.json	91	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C64 + v18;
+Character	RFPlasmaStormDamageConstB	16866	dword_1444D5C78	0x1402c8e90	shard_012.json	94	v19 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C78
+Character	RFPlasmaStormDamageConstC	16867	dword_1444D5C7C	0x1402c8e90	shard_012.json	95	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C7C
+Character	RFPlasmaStormDamageConstD	16868	dword_1444D5C80	0x1402c8e90	shard_012.json	96	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C80;
+Character	RFPlasmaStormDamageConstA	16865	dword_1444D5C74	0x1402c8e90	shard_012.json	98	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C74;
+Character	RFPlasmaStormDamageConstA	16865	dword_1444D5C74	0x1402c8e90	shard_012.json	99	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C74 + v19;
+Character	GLPlasmaStormDamageConstB	16870	dword_1444D5C88	0x1402c8e90	shard_012.json	102	v20 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C88
+Character	GLPlasmaStormDamageConstC	16871	dword_1444D5C8C	0x1402c8e90	shard_012.json	103	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C8C
+Character	GLPlasmaStormDamageConstD	16872	dword_1444D5C90	0x1402c8e90	shard_012.json	104	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C90;
+Character	GLPlasmaStormDamageConstA	16869	dword_1444D5C84	0x1402c8e90	shard_012.json	106	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C84;
+Character	GLPlasmaStormDamageConstA	16869	dword_1444D5C84	0x1402c8e90	shard_012.json	107	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C84 + v20;
+Character	RWPlasmaStormDamageConstB	16874	dword_1444D5C98	0x1402c8e90	shard_012.json	110	v21 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C98
+Character	RWPlasmaStormDamageConstC	16875	dword_1444D5C9C	0x1402c8e90	shard_012.json	111	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C9C
+Character	RWPlasmaStormDamageConstD	16876	dword_1444D5CA0	0x1402c8e90	shard_012.json	112	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CA0;
+Character	RWPlasmaStormDamageConstA	16873	dword_1444D5C94	0x1402c8e90	shard_012.json	114	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C94;
+Character	RWPlasmaStormDamageConstA	16873	dword_1444D5C94	0x1402c8e90	shard_012.json	115	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C94 + v21;
+Character	SLPlasmaStormDamageConstB	16878	dword_1444D5CA8	0x1402c8e90	shard_012.json	118	v22 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CA8
+Character	SLPlasmaStormDamageConstC	16879	dword_1444D5CAC	0x1402c8e90	shard_012.json	119	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CAC
+Character	SLPlasmaStormDamageConstD	16880	dword_1444D5CB0	0x1402c8e90	shard_012.json	120	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CB0;
+Character	SLPlasmaStormDamageConstA	16877	dword_1444D5CA4	0x1402c8e90	shard_012.json	122	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CA4;
+Character	SLPlasmaStormDamageConstA	16877	dword_1444D5CA4	0x1402c8e90	shard_012.json	123	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CA4 + v22;
+Character	GCPlasmaStormDamageConstB	16882	dword_1444D5CB8	0x1402c8e90	shard_012.json	126	v23 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CB8
+Character	GCPlasmaStormDamageConstC	16883	dword_1444D5CBC	0x1402c8e90	shard_012.json	127	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CBC
+Character	GCPlasmaStormDamageConstD	16884	dword_1444D5CC0	0x1402c8e90	shard_012.json	128	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CC0;
+Character	GCPlasmaStormDamageConstA	16881	dword_1444D5CB4	0x1402c8e90	shard_012.json	130	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CB4;
+Character	GCPlasmaStormDamageConstA	16881	dword_1444D5CB4	0x1402c8e90	shard_012.json	131	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CB4 + v23;
+Character	KMPlasmaStormDamageConstB	16890	dword_1444D5CD8	0x1402c8e90	shard_012.json	134	v24 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CD8
+Character	KMPlasmaStormDamageConstC	16891	dword_1444D5CDC	0x1402c8e90	shard_012.json	135	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CDC
+Character	KMPlasmaStormDamageConstD	16892	dword_1444D5CE0	0x1402c8e90	shard_012.json	136	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CE0;
+Character	KMPlasmaStormDamageConstA	16889	dword_1444D5CD4	0x1402c8e90	shard_012.json	138	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CD4;
+Character	KMPlasmaStormDamageConstA	16889	dword_1444D5CD4	0x1402c8e90	shard_012.json	139	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CD4 + v24;
+Character	LMPlasmaStormDamageConstB	16886	dword_1444D5CC8	0x1402c8e90	shard_012.json	142	v25 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CC8
+Character	LMPlasmaStormDamageConstC	16887	dword_1444D5CCC	0x1402c8e90	shard_012.json	143	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CCC
+Character	LMPlasmaStormDamageConstD	16888	dword_1444D5CD0	0x1402c8e90	shard_012.json	144	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CD0;
+Character	LMPlasmaStormDamageConstA	16885	dword_1444D5CC4	0x1402c8e90	shard_012.json	146	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CC4;
+Character	LMPlasmaStormDamageConstA	16885	dword_1444D5CC4	0x1402c8e90	shard_012.json	147	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CC4 + v25;
+Character	IKPlasmaStormDamageConstB	16894	dword_1444D5CE8	0x1402c8e90	shard_012.json	150	v26 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CE8
+Character	IKPlasmaStormDamageConstC	16895	dword_1444D5CEC	0x1402c8e90	shard_012.json	151	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CEC
+Character	IKPlasmaStormDamageConstD	16896	dword_1444D5CF0	0x1402c8e90	shard_012.json	152	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5CF0;
+Character	IKPlasmaStormDamageConstA	16893	dword_1444D5CE4	0x1402c8e90	shard_012.json	154	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CE4;
+Character	IKPlasmaStormDamageConstA	16893	dword_1444D5CE4	0x1402c8e90	shard_012.json	155	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CE4 + v26;
+Character	ALPlasmaStormDamageConstB	16898	dword_1444D5CF8	0x1402c8e90	shard_012.json	158	v27 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CF8
+Character	ALPlasmaStormDamageConstC	16899	dword_1444D5CFC	0x1402c8e90	shard_012.json	159	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5CFC
+Character	ALPlasmaStormDamageConstD	16900	dword_1444D5D00	0x1402c8e90	shard_012.json	160	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5D00;
+Character	ALPlasmaStormDamageConstA	16897	dword_1444D5CF4	0x1402c8e90	shard_012.json	162	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CF4;
+Character	ALPlasmaStormDamageConstA	16897	dword_1444D5CF4	0x1402c8e90	shard_012.json	163	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CF4 + v27;
+Character	CSPlasmaStormDamageConstB	16902	dword_1444D5D08	0x1402c8e90	shard_012.json	166	v28 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5D08
+Character	CSPlasmaStormDamageConstC	16903	dword_1444D5D0C	0x1402c8e90	shard_012.json	167	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5D0C
+Character	CSPlasmaStormDamageConstD	16904	dword_1444D5D10	0x1402c8e90	shard_012.json	168	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5D10;
+Character	CSPlasmaStormDamageConstA	16901	dword_1444D5D04	0x1402c8e90	shard_012.json	170	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5D04;
+Character	CSPlasmaStormDamageConstA	16901	dword_1444D5D04	0x1402c8e90	shard_012.json	171	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5D04 + v28;
+Character	DWPlasmaStormDamageConstB	16841	dword_1444D5C14	0x1402c8e90	shard_012.json	181	v11 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C14
+Character	DWPlasmaStormDamageConstC	16842	dword_1444D5C18	0x1402c8e90	shard_012.json	182	+ *((_DWORD *)p_n0x658F + 60) / dword_1444D5C18
+Character	DWPlasmaStormDamageConstD	16843	dword_1444D5C1C	0x1402c8e90	shard_012.json	183	+ *((_DWORD *)p_n0x658F + 61) / dword_1444D5C1C;
+Character	DWPlasmaStormDamageConstA	16840	dword_1444D5C10	0x1402c8e90	shard_012.json	185	LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C10;
+Character	DWPlasmaStormDamageConstA	16840	dword_1444D5C10	0x1402c8e90	shard_012.json	186	v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C10 + v11;
+Character	SatanIncDamageConstA	16706	dword_1444D59F8	0x1402caaa0	shard_012.json	22	*a3 = *a3 * (dword_1444D59F8 + 100) / 0x64;
+Character	SatanIncDamageConstA	16706	dword_1444D59F8	0x1402caaa0	shard_012.json	23	v6 = dword_1444D59F8;
+Character	DemonIncDamageConstA	16709	dword_1444D5A04	0x1402caaa0	shard_012.json	26	*a3 = *a3 * (dword_1444D5A04 + 100) / 0x64;
+Character	DemonIncDamageConstA	16709	dword_1444D5A04	0x1402caaa0	shard_012.json	27	v6 = dword_1444D5A04;
+Character	SkeletonIncDamageConstA	16710	dword_1444D5A08	0x1402caaa0	shard_012.json	30	*a3 = *a3 * (dword_1444D5A08 + 100) / 0x64;
+Character	SkeletonIncDamageConstA	16710	dword_1444D5A08	0x1402caaa0	shard_012.json	31	v6 = dword_1444D5A08;
+Character	DinorantIncDamageConstA	16707	dword_1444D59FC	0x1402caaa0	shard_012.json	52	*a3 = *a3 * (dword_1444D59FC + 100) / 0x64;
+Character	DinorantIncDamageConstA	16707	dword_1444D59FC	0x1402caaa0	shard_012.json	53	*a4 = *a4 * (dword_1444D59FC + 100) / 0x64;
+Character	BlackFenrirIncDamageConstA	16708	dword_1444D5A00	0x1402caaa0	shard_012.json	72	*a3 = *a3 * (dword_1444D5A00 + 100) / 0x64;
+Character	BlackFenrirIncDamageConstA	16708	dword_1444D5A00	0x1402caaa0	shard_012.json	73	v16 = *a4 * (dword_1444D5A00 + 100);
+Event	BloodCastleEvent	15857	dword_1444D4CB4	0x1402cf5f0	shard_013.json	89	if ( dword_1444D4CB4 )
+Event	BloodCastleEvent	15857	dword_1444D4CB4	0x1402d2480	shard_013.json	22	if ( dword_1444D4CB4 )
+Event	CustomMinRemainingTimeToGetReward	15859	dword_1444D4CBC	0x1402d2480	shard_013.json	41	&& (v8 = dword_1444D4CBC[0], SHIDWORD((&off_140B0F0F0)[v6 + 2]) / 60 >= *(int *)dword_1444D4CBC) )
+Event	CustomMinRemainingTimeToGetReward	15859	dword_1444D4CBC	0x1402d2480	shard_013.json	41	&& (v8 = dword_1444D4CBC[0], SHIDWORD((&off_140B0F0F0)[v6 + 2]) / 60 >= *(int *)dword_1444D4CBC) )
+Event	BloodCastleEvent	15857	dword_1444D4CB4	0x1402d2720	shard_013.json	35	if ( dword_1444D4CB4 )
+Event	BloodCastleNeedCloakToOpenInterface	15860	dword_1444D4CC0	0x1402d2720	shard_013.json	41	if ( dword_1444D4CC0 != 1 || (unsigned int)sub_14038FE90(v5, a3, 6674, n7 + 1) )
+Event	BloodCastleEvent	15857	dword_1444D4CB4	0x1402d35c0	shard_013.json	41	if ( !dword_1444D4CB4 && dword_1444D42C0 == 1 )
+Event	BloodCastleMaxUser	15858	dword_1444D4CB8	0x1402d35c0	shard_013.json	91	if ( (int)sub_1402D18D0(n0xEF, (__int64)v27) >= dword_1444D4CB8 )
+Event	BloodCastlePkCanEnter	15887	dword_1444D4D2C	0x1402d35c0	shard_013.json	99	if ( !dword_1444D4D2C && *(int *)(v6 + 344) >= 4 )
+Event	CastleDeepEventTime	15865	dword_1444D4CD4	0x1402e2b30	shard_013.json	124	v3 = 60 * dword_1444D4CD4 - n30;
+Event	CastleDeepEventTime	15865	dword_1444D4CD4	0x1402e2f50	shard_013.json	19	*(_DWORD *)(a1 + 12) = 60 * dword_1444D4CD4;
+ChaosMix	DevilSquareMixRate1_AL0	15952	dword_1444D4E30	0x1402e38e0	shard_013.json	217	a2[318] = dword_1444D4E30[a2[503]];
+ChaosMix	DevilSquareMixRate1_AL0	15952	dword_1444D4E30	0x1402e3fe0	shard_013.json	248	a2[318] = dword_1444D4E30[a2[503]];
+ChaosMix	FruitMixRate_AL0	16008	dword_1444D4F10	0x1402e4780	shard_013.json	153	a2[318] = dword_1444D4F10[a2[503]];
+ChaosMix	FruitMixRate_AL0	16008	dword_1444D4F10	0x1402e4c70	shard_013.json	213	a2[318] = dword_1444D4F10[a2[503]];
+ChaosMix	Wing2MixRate_AL0	16012	dword_1444D4F20	0x1402e53f0	shard_013.json	143	n90 = dword_1444D4F20[v20];
+ChaosMix	Wing2MixRate_AL0	16012	dword_1444D4F20	0x1402e53f0	shard_013.json	150	if ( dword_1444D4F20[v20] == -1 )
+Custom	DisableRFWingMix	18368	dword_1444D73F0	0x1402e53f0	shard_013.json	231	if ( !dword_1444D73F0 )
+ChaosMix	BloodCastleMixRate1_AL0	16017	dword_1444D4F34	0x1402e5bc0	shard_013.json	217	a2[318] = dword_1444D4F34[a2[503]];
+ChaosMix	BloodCastleMixRate1_AL0	16017	dword_1444D4F34	0x1402e62c0	shard_013.json	248	a2[318] = dword_1444D4F34[a2[503]];
+ChaosMix	PieceOfHornMixRate_AL0	16058	dword_1444D4FD8	0x1402e8460	shard_013.json	225	a2[318] = dword_1444D4FD8[a2[503]];
+ChaosMix	BrokenHornMixRate_AL0	16062	dword_1444D4FE8	0x1402e8ad0	shard_013.json	223	a2[318] = dword_1444D4FE8[a2[503]];
+ChaosMix	HornOfFenrirMixRate_AL0	16066	dword_1444D4FF8	0x1402e9110	shard_013.json	232	a2[318] = dword_1444D4FF8[a2[503]];
+ChaosMix	HornOfFenrirUpgradeMixRate_AL0	16070	dword_1444D5008	0x1402e97f0	shard_013.json	324	n80 = dword_1444D5008[v26];
+ChaosMix	HornOfFenrirUpgradeMixRate_AL0	16070	dword_1444D5008	0x1402e97f0	shard_013.json	345	if ( dword_1444D5008[v26] == -1 )
+ChaosMix	ShieldPotionMixRate1_AL0	16074	dword_1444D5018	0x1402ea070	shard_013.json	206	v26 = dword_1444D5018[a2[503]];
+ChaosMix	ShieldPotionMixRate2_AL0	16078	dword_1444D5028	0x1402ea070	shard_013.json	215	v26 = dword_1444D5028[a2[503]];
+ChaosMix	ShieldPotionMixRate3_AL0	16082	dword_1444D5038	0x1402ea070	shard_013.json	224	v26 = dword_1444D5038[a2[503]];
+ChaosMix	ShieldPotionMixRate1_AL0	16074	dword_1444D5018	0x1402ea650	shard_013.json	216	v28 = dword_1444D5018[a2[503]];
+ChaosMix	ShieldPotionMixRate2_AL0	16078	dword_1444D5028	0x1402ea650	shard_013.json	226	v28 = dword_1444D5028[a2[503]];
+ChaosMix	ShieldPotionMixRate3_AL0	16082	dword_1444D5038	0x1402ea650	shard_013.json	236	v28 = dword_1444D5038[a2[503]];
+ChaosMix	JewelOfHarmonyItemPurityMixRate_AL0	16086	dword_1444D5048	0x1402eacc0	shard_013.json	80	n100 = (unsigned int)dword_1444D5048[a2[503]];
+ChaosMix	JewelOfHarmonyItemPurityMixRate_AL0	16086	dword_1444D5048	0x1402eb1a0	shard_013.json	96	n100 = dword_1444D5048[a2[503]];
+ChaosMix	JewelOfHarmonyItemSmeltMixRate1_AL0	16090	dword_1444D5058	0x1402eb6f0	shard_013.json	71	v14 = (unsigned int)dword_1444D5058[v4[503]];
+ChaosMix	JewelOfHarmonyItemSmeltMixRate2_AL0	16094	dword_1444D5068	0x1402eb6f0	shard_013.json	75	v14 = (unsigned int)dword_1444D5068[v4[503]];
+ChaosMix	JewelOfHarmonyItemSmeltMixRate1_AL0	16090	dword_1444D5058	0x1402eba60	shard_013.json	114	v24 = (unsigned int)dword_1444D5058[a2[503]];
+ChaosMix	JewelOfHarmonyItemSmeltMixRate2_AL0	16094	dword_1444D5068	0x1402eba60	shard_013.json	118	v24 = (unsigned int)dword_1444D5068[a2[503]];
+ChaosMix	Item380MixRate2_AL0	16106	unk_1444D5098	0x1402ebf00	shard_013.json	175	v20 = (unsigned int *)&unk_1444D5098;
+ChaosMix	Item380MixRate1_AL0	16102	unk_1444D5088	0x1402ebf00	shard_013.json	177	v20 = (unsigned int *)&unk_1444D5088;
+ChaosMix	IllusionTempleMixRate1_AL0	16110	dword_1444D50A8	0x1402ec4a0	shard_013.json	219	a2[318] = dword_1444D50A8[a2[503]];
+ChaosMix	FeatherOfCondorMixRate_AL0	16134	dword_1444D5108	0x1402ecb60	shard_013.json	109	n60 = dword_1444D5108[v16];
+ChaosMix	FeatherOfCondorMixRate_AL0	16134	dword_1444D5108	0x1402ecb60	shard_013.json	116	if ( dword_1444D5108[v16] == -1 )
+ChaosMix	SummonScrollMixRate1_AL0	16180	dword_1444D51C0	0x1402ef100	shard_013.json	236	v19 = dword_1444D51C0[a2[503]];
+ChaosMix	SummonScrollMixRate2_AL0	16184	dword_1444D51D0	0x1402ef100	shard_013.json	244	v19 = dword_1444D51D0[a2[503]];
+ChaosMix	SummonScrollMixRate3_AL0	16188	dword_1444D51E0	0x1402ef100	shard_013.json	249	v19 = dword_1444D51E0[a2[503]];
+ChaosMix	LuckyItemRefineMixRate1_AL0	16192	unk_1444D51F0	0x1402eff60	shard_013.json	165	v24 = (unsigned int *)&unk_1444D51F0;
+ChaosMix	LuckyItemRefineMixRate2_AL0	16196	unk_1444D5200	0x1402eff60	shard_013.json	167	v24 = (unsigned int *)&unk_1444D5200;
+ChaosMix	TrophiesOfBattleMixRate_AL0	16224	dword_1444D5270	0x1402f0540	shard_013.json	274	v28 = dword_1444D5270[v26];
+ChaosMix	TrophiesOfBattleMixRateAdd_AL0	16228	dword_1444D5280	0x1402f0540	shard_013.json	276	v29 = (unsigned int)(dword_1444D5280[v26] * n100);
+ChaosMix	AbsoluteArchangelMixRate_AL0	16232	dword_1444D5290	0x1402f2260	shard_013.json	278	n100 = (unsigned int)dword_1444D5290[v25[503]];
+ChaosMix	GarudaFeatherGMOMode	16163	dword_1444D517C	0x1402f2b40	shard_013.json	199	if ( dword_1444D517C )
+ChaosMix	Wing4MixRate_AL0	16148	dword_1444D5140	0x1402f3140	shard_013.json	329	v28 = (unsigned int)dword_1444D5140[v27];
+ChaosMix	Wing4MixRate_AL0	16148	dword_1444D5140	0x1402f3140	shard_013.json	348	if ( dword_1444D5140[v27] == -1 )
+ChaosMix	ChaosCardMixSwitch	16241	dword_1444D52B4	0x1402f4730	shard_013.json	144	if ( dword_1444D52B4 == 1 && dword_1444D52B8 == *(unsigned __int16 *)(a2 + 3) )
+ChaosMix	ChaosCardMixHeader	16242	dword_1444D52B8	0x1402f4730	shard_013.json	144	if ( dword_1444D52B4 == 1 && dword_1444D52B8 == *(unsigned __int16 *)(a2 + 3) )
+Character	AngelDecDamageConstA	16711	dword_1444D5A0C	0x1402f5ae0	shard_013.json	40	v11 = 100 - dword_1444D5A0C;
+Character	MariaDecDamageConstA	16717	dword_1444D5A24	0x1402f5ae0	shard_013.json	52	v11 = 100 - dword_1444D5A24;
+Character	DinorantDecDamageConstB	16713	dword_1444D5A14	0x1402f5ae0	shard_013.json	102	v20 = dword_1444D5A14;
+Character	DinorantDecDamageConstA	16712	dword_1444D5A10	0x1402f5ae0	shard_013.json	105	v9 = (float)((float)(v20 - dword_1444D5A10 + 100) * v9) / *(float *)&v8;
+Character	BlueFenrirDecDamageConstA	16716	dword_1444D5A20	0x1402f5ae0	shard_013.json	122	v9 = (float)((float)(100 - dword_1444D5A20) * v9) / *(float *)&v8;
+Character	DinorantIncDamageConstA	16707	dword_1444D59FC	0x1402f5e30	shard_013.json	350	v17 = v17 + (float)dword_1444D59FC;
+Character	BlackFenrirIncDamageConstA	16708	dword_1444D5A00	0x1402f5e30	shard_013.json	368	v95 = v17 + (float)dword_1444D5A00;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402f5e30	shard_013.json	371	if ( dword_1444D5440 == 1 && (float)((float)(int)a2[637] + *((float *)a2 + 771)) > (float)dword_1444D5454 )
+Character	MaxCriticalDamageRate	16345	dword_1444D5454	0x1402f5e30	shard_013.json	371	if ( dword_1444D5440 == 1 && (float)((float)(int)a2[637] + *((float *)a2 + 771)) > (float)dword_1444D5454 )
+Character	MaxCriticalDamageRate	16345	dword_1444D5454	0x1402f5e30	shard_013.json	373	v97 = (float)dword_1444D5454;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402f5e30	shard_013.json	378	if ( dword_1444D5440 != 1 )
+Character	MaxExcellentDamageRate	16344	dword_1444D5450	0x1402f5e30	shard_013.json	381	if ( (float)((float)(int)a2[639] + *((float *)a2 + 773)) > (float)dword_1444D5450 )
+Character	MaxExcellentDamageRate	16344	dword_1444D5450	0x1402f5e30	shard_013.json	383	v98 = (float)dword_1444D5450;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402f5e30	shard_013.json	401	if ( dword_1444D5440 == 1 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x1402f5e30	shard_013.json	404	if ( v42 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x1402f5e30	shard_013.json	405	v43 = dword_1444D5448;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1402f5e30	shard_013.json	410	if ( dword_1444D5440 == 1 && (int)(a2[636] + a2[818]) > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x1402f5e30	shard_013.json	410	if ( dword_1444D5440 == 1 && (int)(a2[636] + a2[818]) > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x1402f5e30	shard_013.json	411	v104 = dword_1444D544C;
+ChaosMix	ElementalItemETCGMODownLevel	16237	dword_1444D52A4	0x1402fc8b0	shard_013.json	136	if ( dword_1444D52A4 && (v28 = v26 >> 4, v26 >> 4 < 7) )
+ChaosMix	PentagramJewelMixRate_AL0	16216	dword_1444D5250	0x1402fcdd0	shard_013.json	151	n100 = dword_1444D5250[a2[503]];
+ChaosMix	ElementConvertionEnabled	16236	dword_1444D52A0	0x1402fdda0	shard_013.json	50	if ( dword_1444D52A0 == 1 )
+Character	DisableDisconnectIfReceiveAttack	16334	dword_1444D5428	0x140309cc0	shard_013.json	23	if ( GetTickCount() - v6 < 0x7530 || dword_1444D5428 && (v8 = *(_DWORD *)(v5 + 688), GetTickCount() - v8 < 0x7530) )
+Custom	ItemCointValueEnabledCreate	15897	dword_1444D4D54	0x140313d10	shard_013.json	29	if ( (_BYTE)result && dword_1444D4D54 )
+Custom	ItemCointValueMaxCoint	15898	dword_1444D4D58	0x140313d10	shard_013.json	46	v11 = dword_1444D4D58[0];
+Custom	ItemCointValueMaxCoint	15898	dword_1444D4D58	0x140313d10	shard_013.json	47	if ( v9 > *(int *)dword_1444D4D58 )
+Custom	ItemCointValueItemIndex	15895	dword_1444D4D4C	0x140313f60	shard_013.json	58	dword_1444D4D4C,
+Character	MuunAttackSpeedConstA	16700	dword_1444D59E0	0x140317180	shard_013.json	52	*(_DWORD *)(v12 + 28) = dword_1444D59E0
+Character	MuunAttackSpeedConstB	16701	dword_1444D59E4	0x140317180	shard_013.json	53	+ dword_1444D59E4 * *(__int16 *)(*(_QWORD *)(v13 + 1320) + v9 + 8) / dword_1444D59E8;
+Character	MuunAttackSpeedConstC	16702	dword_1444D59E8	0x140317180	shard_013.json	53	+ dword_1444D59E4 * *(__int16 *)(*(_QWORD *)(v13 + 1320) + v9 + 8) / dword_1444D59E8;
+Character	MuunAttackSuccessRateConstA	16703	dword_1444D59EC	0x140317180	shard_013.json	54	*(_DWORD *)(v12 + 32) = dword_1444D59EC
+Character	MuunAttackSuccessRateConstB	16704	dword_1444D59F0	0x140317180	shard_013.json	55	+ dword_1444D59F0 * *(__int16 *)(*(_QWORD *)(v13 + 1320) + v9 + 8) / dword_1444D59F4;
+Character	MuunAttackSuccessRateConstC	16705	dword_1444D59F4	0x140317180	shard_013.json	55	+ dword_1444D59F0 * *(__int16 *)(*(_QWORD *)(v13 + 1320) + v9 + 8) / dword_1444D59F4;
+Character	MuunRangeAttackRate	16697	dword_1444D59D4	0x140317310	shard_013.json	39	if ( v11 % 100 >= dword_1444D59D4 )
+Character	MuunCriticalDamageRate	16698	dword_1444D59D8	0x1403176a0	shard_013.json	63	if ( (int)v27 >= dword_1444D59D8 )
+Character	MuunExcellentDamageRate	16699	dword_1444D59DC	0x1403176a0	shard_013.json	75	if ( v29 % 100 < dword_1444D59DC )
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x140317860	shard_013.json	546	if ( dword_1444D5440 == 1 && v61 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x140317860	shard_013.json	546	if ( dword_1444D5440 == 1 && v61 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x140317860	shard_013.json	547	v61 = dword_1444D5448;
+Skill	DefenseTimeConstA	18115	dword_1444D6FFC	0x140317860	shard_013.json	554	if ( GetTickCount() - v65 < 1000 * dword_1444D6FFC )
+Character	AngelDecDamageConstA	16711	dword_1444D5A0C	0x140317860	shard_013.json	582	v73 = 100 - dword_1444D5A0C;
+Character	MariaDecDamageConstA	16717	dword_1444D5A24	0x140317860	shard_013.json	588	v73 = 100 - dword_1444D5A24;
+Character	DinorantDecDamageConstB	16713	dword_1444D5A14	0x140317860	shard_013.json	608	v79 = dword_1444D5A14;
+Character	DinorantDecDamageConstA	16712	dword_1444D5A10	0x140317860	shard_013.json	611	n715827882 = n715827882 * (100 - v79 - dword_1444D5A10) / 100;
+Character	BlueFenrirDecDamageConstA	16716	dword_1444D5A20	0x140317860	shard_013.json	628	n715827882 = n715827882 * (100 - dword_1444D5A20) / 100;
+Character	DWDamageRatePvM	16363	dword_1444D549C	0x140317860	shard_013.json	656	n53 = (unsigned int)(dword_1444D549C[n40] * (dword_1444D5430 * n715827882 / 100));
+Character	GeneralDamageRatePvM	16336	dword_1444D5430	0x140317860	shard_013.json	656	n53 = (unsigned int)(dword_1444D549C[n40] * (dword_1444D5430 * n715827882 / 100));
+Character	DWDamageRatePvP	16347	dword_1444D545C	0x140317860	shard_013.json	660	v96 = dword_1444D545C[n40] * (dword_1444D542C * n715827882 / 100);
+Character	GeneralDamageRatePvP	16335	dword_1444D542C	0x140317860	shard_013.json	660	v96 = dword_1444D545C[n40] * (dword_1444D542C * n715827882 / 100);
+Character	DWDamageRateToDW	16379	dword_1444D54DC	0x140317860	shard_013.json	662	n53 = (unsigned int)(dword_1444D54DC[n40 + *((unsigned __int16 *)p_n0x658F_1 + 90)] * (v96 / 100));
+Character	DuelDamageRate	16323	dword_1444D53FC	0x140317860	shard_013.json	666	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D53FC * n715827882) >> 32;
+Character	GensDamageRate	16324	dword_1444D5400	0x140317860	shard_013.json	673	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5400 * n715827882) >> 32;
+Character	CustomArenaDamageRate	16325	dword_1444D5404	0x140317860	shard_013.json	681	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5404 * n715827882) >> 32;
+Character	ChaosCastleDamageRate	16326	dword_1444D5408	0x140317860	shard_013.json	689	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5408 * n715827882) >> 32;
+Character	ChaosCastleSurvivalDamageRate	16327	dword_1444D540C	0x140317860	shard_013.json	697	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D540C * n715827882) >> 32;
+Character	IllusionTempleDamageRate	16328	dword_1444D5410	0x140317860	shard_013.json	703	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5410 * n715827882) >> 32;
+Character	CastleSiegeDamageRate3	16331	dword_1444D541C	0x140317860	shard_013.json	740	n53 = (unsigned int)(dword_1444D541C * n715827882 / 100);
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x140317860	shard_013.json	970	if ( dword_1444D5440 == 1 && (int)v132 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x140317860	shard_013.json	970	if ( dword_1444D5440 == 1 && (int)v132 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x140317860	shard_013.json	971	LODWORD(v132) = dword_1444D544C;
+Character	DWDamageStuckRate	16635	dword_1444D58DC	0x140317860	shard_013.json	1048	v166 = dword_1444D58DC[v165];
+ChaosMix	ChaosMachineEnabledDoubleTalisman	16238	dword_1444D52A8	0x140333560	shard_013.json	37	v6 = dword_1444D52A8;
+Character	BattleCombatSwitch	16341	dword_1444D5444	0x140333870	shard_013.json	27	v2 = dword_1444D5444;
+Character	DarkSpiritRangeAttackRate	16681	dword_1444D5994	0x140338e20	shard_014.json	111	if ( (int)v21 >= dword_1444D5994 )
+Character	DarkSpiritRangeAttackRate	16681	dword_1444D5994	0x1403390e0	shard_014.json	37	if ( v10 % 100 >= dword_1444D5994 )
+Character	DarkSpiritAttackDamageMinConstA	16684	dword_1444D59A0	0x1403394b0	shard_014.json	50	*(_DWORD *)(a1 + 8) = dword_1444D59A0
+Character	DarkSpiritAttackDamageMinConstC	16686	dword_1444D59A8	0x1403394b0	shard_014.json	51	+ (*(_DWORD *)(v6 + 248) + *(_DWORD *)(v6 + 296)) / dword_1444D59A8
+Character	DarkSpiritAttackDamageMinConstB	16685	dword_1444D59A4	0x1403394b0	shard_014.json	52	+ *(_DWORD *)(a3 + 240) * dword_1444D59A4;
+Character	DarkSpiritAttackDamageMaxConstA	16687	dword_1444D59AC	0x1403394b0	shard_014.json	53	*(_DWORD *)(a1 + 12) = dword_1444D59AC
+Character	DarkSpiritAttackDamageMaxConstC	16689	dword_1444D59B4	0x1403394b0	shard_014.json	54	+ (*(_DWORD *)(v6 + 248) + *(_DWORD *)(v6 + 296)) / dword_1444D59B4
+Character	DarkSpiritAttackDamageMaxConstB	16688	dword_1444D59B0	0x1403394b0	shard_014.json	55	+ *(_DWORD *)(a3 + 240) * dword_1444D59B0;
+Character	DarkSpiritAttackSpeedConstD	16693	dword_1444D59C4	0x1403394b0	shard_014.json	56	*(_DWORD *)(a1 + 16) = (*(_DWORD *)(v6 + 248) + *(_DWORD *)(v6 + 296)) / dword_1444D59C4
+Character	DarkSpiritAttackSpeedConstA	16690	dword_1444D59B8	0x1403394b0	shard_014.json	57	+ dword_1444D59B8
+Character	DarkSpiritAttackSpeedConstB	16691	dword_1444D59BC	0x1403394b0	shard_014.json	58	+ *(_DWORD *)(a3 + 240) * dword_1444D59BC / dword_1444D59C0;
+Character	DarkSpiritAttackSpeedConstC	16692	dword_1444D59C0	0x1403394b0	shard_014.json	58	+ *(_DWORD *)(a3 + 240) * dword_1444D59BC / dword_1444D59C0;
+Character	DarkSpiritAttackSuccessRateConstA	16694	dword_1444D59C8	0x1403394b0	shard_014.json	59	LODWORD(v3) = dword_1444D59C8 + *(_DWORD *)(a3 + 240) * dword_1444D59CC / dword_1444D59D0;
+Character	DarkSpiritAttackSuccessRateConstB	16695	dword_1444D59CC	0x1403394b0	shard_014.json	59	LODWORD(v3) = dword_1444D59C8 + *(_DWORD *)(a3 + 240) * dword_1444D59CC / dword_1444D59D0;
+Character	DarkSpiritAttackSuccessRateConstC	16696	dword_1444D59D0	0x1403394b0	shard_014.json	59	LODWORD(v3) = dword_1444D59C8 + *(_DWORD *)(a3 + 240) * dword_1444D59CC / dword_1444D59D0;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x140339970	shard_014.json	490	if ( dword_1444D5440 == 1 && v57 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x140339970	shard_014.json	490	if ( dword_1444D5440 == 1 && v57 > dword_1444D5448 )
+Character	MaxDamageReductionRate	16342	dword_1444D5448	0x140339970	shard_014.json	491	v57 = dword_1444D5448;
+Skill	DefenseTimeConstA	18115	dword_1444D6FFC	0x140339970	shard_014.json	498	if ( GetTickCount() - v61 < 1000 * dword_1444D6FFC )
+Character	AngelDecDamageConstA	16711	dword_1444D5A0C	0x140339970	shard_014.json	526	v69 = 100 - dword_1444D5A0C;
+Character	MariaDecDamageConstA	16717	dword_1444D5A24	0x140339970	shard_014.json	532	v69 = 100 - dword_1444D5A24;
+Character	DWDamageRatePvM	16363	dword_1444D549C	0x140339970	shard_014.json	570	n53 = (unsigned int)(dword_1444D549C[n53_1] * (dword_1444D5430 * n715827882 / 100));
+Character	GeneralDamageRatePvM	16336	dword_1444D5430	0x140339970	shard_014.json	570	n53 = (unsigned int)(dword_1444D549C[n53_1] * (dword_1444D5430 * n715827882 / 100));
+Character	DWDamageRatePvP	16347	dword_1444D545C	0x140339970	shard_014.json	574	v84 = dword_1444D545C[n53_1] * (dword_1444D542C * n715827882 / 100);
+Character	GeneralDamageRatePvP	16335	dword_1444D542C	0x140339970	shard_014.json	574	v84 = dword_1444D545C[n53_1] * (dword_1444D542C * n715827882 / 100);
+Character	DWDamageRateToDW	16379	dword_1444D54DC	0x140339970	shard_014.json	576	n53 = (unsigned int)(dword_1444D54DC[n53_1 + *((unsigned __int16 *)p_n0x658F_1 + 90)] * (v84 / 100));
+Character	DuelDamageRate	16323	dword_1444D53FC	0x140339970	shard_014.json	580	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D53FC * n715827882) >> 32;
+Character	GensDamageRate	16324	dword_1444D5400	0x140339970	shard_014.json	587	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5400 * n715827882) >> 32;
+Character	CustomArenaDamageRate	16325	dword_1444D5404	0x140339970	shard_014.json	595	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5404 * n715827882) >> 32;
+Character	ChaosCastleDamageRate	16326	dword_1444D5408	0x140339970	shard_014.json	606	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5408 * n715827882) >> 32;
+Character	ChaosCastleSurvivalDamageRate	16327	dword_1444D540C	0x140339970	shard_014.json	614	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D540C * n715827882) >> 32;
+Character	IllusionTempleDamageRate	16328	dword_1444D5410	0x140339970	shard_014.json	623	LODWORD(n53) = (unsigned __int64)(1374389535LL * dword_1444D5410 * n715827882) >> 32;
+Character	CastleSiegeDamageRate3	16331	dword_1444D541C	0x140339970	shard_014.json	643	v87 = (int)((unsigned __int64)(1374389535LL * dword_1444D541C * n715827882) >> 32) >> 5;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x140339970	shard_014.json	863	if ( dword_1444D5440 == 1 && (int)v119 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x140339970	shard_014.json	863	if ( dword_1444D5440 == 1 && (int)v119 > dword_1444D544C )
+Character	MaxDamageReflectionRate	16343	dword_1444D544C	0x140339970	shard_014.json	864	LODWORD(v119) = dword_1444D544C;
+Character	DWDamageStuckRateWithFenrir	16651	dword_1444D591C	0x140339970	shard_014.json	944	v152 = dword_1444D591C[n6693];
+Character	DWDamageStuckRate	16635	dword_1444D58DC	0x140339970	shard_014.json	950	v152 = dword_1444D58DC[*((unsigned __int16 *)p_n0x658F_1 + 90)];
+Character	DarkSpiritCriticalDamageRate	16682	dword_1444D5998	0x14033af40	shard_014.json	61	if ( (float)(sub_1403B3A30((unsigned int)(v20 % 100), p_n0x658F_1, 530) + (float)dword_1444D5998) <= (float)(v20 % 100) )
+Character	DarkSpiritExcellentDamageRate	16683	dword_1444D599C	0x14033af40	shard_014.json	73	if ( (float)(sub_1403B3A30((unsigned int)(100 * (v25 / 100)), p_n0x658F_1, 534) + (float)dword_1444D599C) > (float)(v25 % 100) )
+Event	DevilSquareEvent	15916	dword_1444D4DA0	0x14033b820	shard_014.json	71	if ( dword_1444D4DA0 )
+Event	DevilSquareEvent	15916	dword_1444D4DA0	0x14033d230	shard_014.json	35	if ( dword_1444D4DA0 )
+Event	DevilSquareEvent	15916	dword_1444D4DA0	0x14033d5d0	shard_014.json	42	if ( !dword_1444D4DA0 && dword_1444D42C0 == 1 )
+Event	DevilSquareMaxUser	15917	dword_1444D4DA4	0x14033d5d0	shard_014.json	94	if ( (int)sub_14033CD20(n0xEF_1, (__int64)v26) >= dword_1444D4DA4 )
+Event	DevilSquarePkCanEnter	15888	dword_1444D4D30	0x14033d5d0	shard_014.json	101	v29 = dword_1444D4D30 == 0;
+Event	DoubleGoerEvent	15918	dword_1444D4DA8	0x14033e020	shard_014.json	67	if ( dword_1444D4DA8 )
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	108	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	113	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	118	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	126	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	131	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f320	shard_014.json	138	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	108	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	113	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	118	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	126	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	131	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033f810	shard_014.json	138	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	108	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	113	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	118	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	126	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	131	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x14033fd00	shard_014.json	138	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	109	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	114	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	119	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	127	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	132	* (float)dword_1444D4DAC)
+Event	DoubleGoerDifficultRate	15919	dword_1444D4DAC	0x1403402e0	shard_014.json	139	* (float)dword_1444D4DAC)
+Event	DoubleGoerEvent	15918	dword_1444D4DA8	0x140341200	shard_014.json	83	if ( !dword_1444D4DA8 && dword_1444D42C0 == 1 )
+Event	PlayTimeEventSwitch	15747	dword_1444D4AFC	0x140347eb0	shard_014.json	1367	if ( dword_1444D4AFC )
+Custom	CustomLeavePartyInRelog	18352	dword_1444D73B0	0x140347eb0	shard_014.json	1569	if ( dword_1444D73B0 == 1 )
+Custom	CustomDebuffInRelog	18353	dword_1444D73B4	0x140347eb0	shard_014.json	1582	if ( dword_1444D73B4 == 1 )
+Custom	ConnectResetLimit	15321	dword_1444D4454	0x140347eb0	shard_014.json	1611	v174 = dword_1444D4454[0];
+Custom	ConnectResetLimit	15321	dword_1444D4454	0x140347eb0	shard_014.json	1612	if ( p_n0x658F[580] >= *(int *)dword_1444D4454 )
+Custom	ConnectResetLimit	15321	dword_1444D4454	0x140347eb0	shard_014.json	1614	if ( *(_DWORD *)dword_1444D4454 )
+Custom	RestrictionPerPKLevelEnabled	15520	dword_1444D4770	0x140347eb0	shard_014.json	1625	&& dword_1444D4770 == 1
+Custom	MaxPkLevelRequiredToLogin	15521	dword_1444D4774	0x140347eb0	shard_014.json	1626	&& p_n0x658F[86] > dword_1444D4774 )
+Custom	ItemCointValueItemIndex	15895	dword_1444D4D4C	0x14034d990	shard_014.json	266	v12 = dword_1444D4D4C;
+Custom	ItemCointValueItemIndex	15895	dword_1444D4D4C	0x14034eea0	shard_014.json	43	v8 = dword_1444D4D4C;
+Event	MapleLeafSwitch	15738	dword_1444D4AD8	0x14035c4c0	shard_014.json	138	if ( dword_1444D4AD8 && v27 )
+Event	20THAnniversarySwitch	15739	dword_1444D4ADC	0x14035c4c0	shard_014.json	145	if ( dword_1444D4ADC && v27 )
+Event	MonsterEggSwitch	15740	dword_1444D4AE0	0x14035c4c0	shard_014.json	152	if ( dword_1444D4AE0 && v27 )
+Event	LunarNewYearSwitch	15741	dword_1444D4AE4	0x14035c4c0	shard_014.json	159	if ( dword_1444D4AE4 && v27 )
+Event	MerryChristmasSwitch	15742	dword_1444D4AE8	0x14035c4c0	shard_014.json	166	if ( dword_1444D4AE8 && v27 )
+Event	NewYearSwitch	15743	dword_1444D4AEC	0x14035c4c0	shard_014.json	173	if ( dword_1444D4AEC && v27 )
+Event	CherryBlossomSwitch	15744	dword_1444D4AF0	0x14035c4c0	shard_014.json	180	if ( dword_1444D4AF0 && v27 )
+Event	ChickenSwitch	15745	dword_1444D4AF4	0x14035c4c0	shard_014.json	187	if ( dword_1444D4AF4 && v27 )
+Event	BlessingBoxSwitch	15746	dword_1444D4AF8	0x14035c4c0	shard_014.json	194	if ( dword_1444D4AF8 )
+Event	InvasionManagerSwitch	15935	dword_1444D4DEC	0x140373860	shard_014.json	8	if ( dword_1444D4DEC )
+Event	InvasionManagerSwitch	15935	dword_1444D4DEC	0x1403738c0	shard_014.json	1837	if ( dword_1444D4DEC )
+Custom	ItemCointValueItemIndex	15895	dword_1444D4D4C	0x14039b160	shard_015.json	238	&& *((__int16 *)v23 + 3) == dword_1444D4D4C
+Custom	ItemCointValueEnabledSell	15896	dword_1444D4D50	0x14039b160	shard_015.json	239	&& dword_1444D4D50 )
+Custom	ItemCointValueEnableLog	15899	dword_1444D4D5C	0x14039b160	shard_015.json	274	if ( dword_1444D4D5C )
+Event	KanturuEvent	15936	dword_1444D4DF0	0x1403a4f80	shard_015.json	40	if ( !dword_1444D4DF0 )
+Event	KanturuEvent	15936	dword_1444D4DF0	0x1403a4f80	shard_015.json	85	if ( !dword_1444D4DF0 )
+Event	KanturuEvent	15936	dword_1444D4DF0	0x1403a4f80	shard_015.json	93	v8 = (dword_1444D4DF0 != 0) - 1;
+Event	KanturuEvent	15936	dword_1444D4DF0	0x1403a4f80	shard_015.json	110	v13 = -(dword_1444D4DF0 != 0);
+Event	KanturuEvent	15936	dword_1444D4DF0	0x1403a4f80	shard_015.json	121	if ( dword_1444D4DF0 )
+ChaosMix	LuckyItemRefineMixRate1_AL0	16192	unk_1444D51F0	0x1403ad470	shard_015.json	190	v21 = &unk_1444D51F0;
+ChaosMix	LuckyItemRefineMixRate2_AL0	16196	unk_1444D5200	0x1403ad470	shard_015.json	192	v21 = &unk_1444D5200;
+Custom	TopHitDamageLastHitMaxSeconds	15404	dword_1444D45A0	0x1403c5260	shard_015.json	62	if ( TickCount - *(_DWORD *)(v11 + 12 * n40 + 8) >= 1000 * dword_1444D45A0 )
+Custom	TopHitDamageLastHitMaxSeconds	15404	dword_1444D45A0	0x1403c5770	shard_015.json	27	TickCount - *(_DWORD *)(v5 + v6 + 8) > 1000 * dword_1444D45A0)
+Custom	TopHitDamageMaxDistance	15405	dword_1444D45A4	0x1403c5770	shard_015.json	29	|| (int)sub_1404A8AD0(a1, v9) > dword_1444D45A4 )
+Custom	TopHitDamageLastHitMaxSeconds	15404	dword_1444D45A0	0x1403c59b0	shard_015.json	28	if ( TickCount - *(_DWORD *)(v8 + v5 + 8) <= 1000 * dword_1444D45A0 )
+Custom	TopHitDamageMaxDistance	15405	dword_1444D45A4	0x1403c59b0	shard_015.json	33	&& (int)sub_1404A8AD0(p_n0x658F, v10) <= dword_1444D45A4 )
+Custom	TopHitDamageRateUseParty	15403	dword_1444D459C	0x1403c59b0	shard_015.json	35	if ( dword_1444D459C && (n0x658F = *(unsigned int *)(v10 + 692), (unsigned int)n0x658F <= 0x658F) )
+Custom	TopHitDamageLastHitMaxSeconds	15404	dword_1444D45A0	0x1403c5d10	shard_015.json	45	if ( TickCount - *(_DWORD *)(v12 + v6 + 8) <= 1000 * dword_1444D45A0 )
+Custom	TopHitDamageMaxDistance	15405	dword_1444D45A4	0x1403c5d10	shard_015.json	49	&& (int)sub_1404A8AD0(p_n0x658F, v13) <= dword_1444D45A4 )
+Event	BloodCastleEvent	15857	dword_1444D4CB4	0x1403d8ce0	shard_015.json	68	if ( dword_1444D4CB4 )
+Event	CastleDeepEvent	15864	dword_1444D4CD0	0x1403d8ce0	shard_015.json	79	if ( dword_1444D4CD0 )
+Event	ChaosCastleSurvivalEvent	15903	dword_1444D4D6C	0x1403d8ce0	shard_015.json	90	if ( dword_1444D4D6C && (n2_0 == 2 || dword_1444D42A8 == 1) )
+Event	DevilSquareEvent	15916	dword_1444D4DA0	0x1403d8ce0	shard_015.json	125	if ( dword_1444D4DA0 )
+Event	TormentedSquareSwitch	15942	dword_1444D4E08	0x1403d8ce0	shard_015.json	251	if ( dword_1444D4E08 == 1 && dword_1444D42B8 == 1 )
+Event	DoubleGoerEvent	15918	dword_1444D4DA8	0x1403d8ce0	shard_015.json	253	if ( dword_1444D4DA8 == 1 )
+Event	TormentedSquareBattleSwitch	15940	dword_1444D4E00	0x1403d8ce0	shard_015.json	285	if ( dword_1444D4E00 == 1 )
+Event	BossBattleEventSwitch	15945	dword_1444D4E14	0x1403d8ce0	shard_015.json	287	if ( dword_1444D4E14 )
+Custom	CustomSummonCanMovePk	15893	dword_1444D4D44	0x1403e4420	shard_016.json	194	if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 73) == 1 && !dword_1444D4D44 && *(int *)(a2 + 344) > 4 )
+Event	DoubleGoerEvent	15918	dword_1444D4DA8	0x1403ebe70	shard_016.json	286	if ( (unsigned int)n0x658F <= 0x658F && *(_DWORD *)(n0x658F_30[n0x658F] + 24) == 3 && dword_1444D4DA8 )
+Event	ImperialGuardianEvent	15931	dword_1444D4DDC	0x1403edb90	shard_016.json	9	if ( dword_1444D4DDC )
+Custom	CustomKeepBuffOnDie	18355	dword_1444D73BC	0x1403ef9a0	shard_016.json	631	if ( !(unsigned __int8)sub_1404E2140(&unk_14468BC40, 82) && !dword_1444D73BC )
+Event	TormentedSquareSwitch	15942	dword_1444D4E08	0x1403ef9a0	shard_016.json	1225	if ( dword_1444D4E08 == 1 && *((_WORD *)p_n0x658F + 179) == 79 && (_DWORD)n3_4 && !dword_1408A0058 )
+Character	DisableDisconnectIfReceiveAttack	16334	dword_1444D5428	0x1403f3830	shard_016.json	106	if ( GetTickCount() - v15 < 0x7530 || dword_1444D5428 && (v18 = p_n0x658F[172], GetTickCount() - v18 < 0x7530) )
+Character	SDRecoveryOnSafeZone	16839	dword_1444D5C0C	0x140400b70	shard_016.json	89	|| !dword_1444D5C0C
+Custom	Plus15BonusPercent	18362	dword_1444D73D8	0x1404018b0	shard_016.json	1278	v178 = dword_1444D73D8 * v177;
+Custom	Plus14BonusPercent	18363	dword_1444D73DC	0x1404018b0	shard_016.json	1291	v178 = dword_1444D73DC * v177;
+Custom	Plus13BonusPercent	18364	dword_1444D73E0	0x1404018b0	shard_016.json	1302	v178 = dword_1444D73E0 * v177;
+Custom	Plus12BonusPercent	18365	dword_1444D73E4	0x1404018b0	shard_016.json	1313	v178 = dword_1444D73E4 * v177;
+Custom	Plus11BonusPercent	18366	dword_1444D73E8	0x1404018b0	shard_016.json	1324	v178 = dword_1444D73E8 * v177;
+Custom	Plus10BonusPercent	18367	dword_1444D73EC	0x1404018b0	shard_016.json	1335	v178 = dword_1444D73EC * v177;
+Character	SpecialRateLimitSwitch	16340	dword_1444D5440	0x1404018b0	shard_016.json	1926	if ( dword_1444D5440 == 1 )
+Character	MaxMulShielDefenceRate	16346	dword_1444D5458	0x1404018b0	shard_016.json	1929	if ( v296 > dword_1444D5458 )
+Character	MaxMulShielDefenceRate	16346	dword_1444D5458	0x1404018b0	shard_016.json	1930	v296 = dword_1444D5458;
+Custom	ItemCointValueItemIndex	15895	dword_1444D4D4C	0x140405210	shard_016.json	2966	if ( *(__int16 *)(312 * ii + v411 + 6) == dword_1444D4D4C )
+Custom	LossAccumulatedTimeInDie	15406	dword_1444D45A8	0x140409170	shard_016.json	368	if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 168) == 1 && dword_1444D45A8 == 1 )
+Custom	ComboBackSpringSwitch	15400	dword_1444D4590	0x140409170	shard_016.json	992	if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 114) == 1 && dword_1444D4590 == 1 && n128 == 128 )
+Custom	ComboBackSpringDistance	15401	dword_1444D4594	0x140409170	shard_016.json	993	sub_1404B11F0(p_n0x658F, p_n26000, (unsigned int)dword_1444D4594);
+Event	IllusionTempleEvent	15924	dword_1444D4DC0	0x14041c5f0	shard_016.json	83	if ( !dword_1444D4DC0 )
+Event	RaklionEvent	15939	dword_1444D4DFC	0x140431d80	shard_016.json	51	if ( dword_1444D4DFC )
+Event	RaklionEvent	15939	dword_1444D4DFC	0x140431d80	shard_016.json	154	if ( dword_1444D4DFC )
+Event	BonusManagerSwitch	15861	dword_1444D4CC4	0x14043c7c0	shard_016.json	56	if ( dword_1444D4CC4 )
+Skill	SwordFuryConstA	18335	dword_1444D736C	0x1404619b0	shard_017.json	26	v12 = dword_1444D736C + v8 + (int)*(float *)&v11;
+Skill	SwordFuryConstB	18336	dword_1444D7370	0x140461b40	shard_017.json	21	v6 += dword_1444D7370;
+Skill	SwordFuryConstA	18335	dword_1444D736C	0x1404629e0	shard_017.json	33	v18 = dword_1444D736C + v14 + (int)*(float *)&v17;
+Skill	SwordFuryConstB	18336	dword_1444D7370	0x140462bf0	shard_017.json	22	v10 += dword_1444D7370;
+Skill	DisableSkillVerification	18361	dword_1444D73D4	0x1404644b0	shard_017.json	18	if ( *(_WORD *)(a2 + 128) == 1 && !dword_1444D73D4 )
+Skill	DisableSkillVerification	18361	dword_1444D73D4	0x140464920	shard_017.json	11	if ( *(_WORD *)(a2 + 128) == 1 && !dword_1444D73D4 )
+Skill	DisableSkillVerification	18361	dword_1444D73D4	0x140464ba0	shard_017.json	11	if ( *((_WORD *)p_n26000 + 64) == 1 && !dword_1444D73D4 )
+Skill	DisableSkillVerification	18361	dword_1444D73D4	0x140464eb0	shard_017.json	12	if ( *((_WORD *)p_n26000 + 64) == 1 && !dword_1444D73D4 )
+Skill	InvisibilityTimeConstA	18197	dword_1444D7144	0x140465c00	shard_017.json	1850	sub_140352EE0(v74, (__int64)p_n0x658F_13, 0, 18, dword_1444D7144, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	InfinityArrowTimeConstA	18199	dword_1444D714C	0x140465c00	shard_017.json	1943	sub_140352EE0(0, v99, 0, n0x1F3, dword_1444D714C, (int)*(float *)&v100, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	MagicDamageImmunityTimeConstA	18200	dword_1444D7150	0x140465c00	shard_017.json	1950	sub_140352EE0(v19, (__int64)v105, 0, 60, dword_1444D7150, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	PhysiDamageImmunityTimeConstA	18201	dword_1444D7154	0x140465c00	shard_017.json	1955	sub_140352EE0(v19, (__int64)v107, 0, 59, dword_1444D7154, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	SternTimeConstA	18194	dword_1444D7138	0x14046c990	shard_017.json	90	sub_140352EE0(0, v15, 0, 61, dword_1444D7138, 0, 0, 0, 0, 0, 0, 0, *(_DWORD *)v6, 255);
+Skill	GreaterManaTimeConstA	18196	dword_1444D7140	0x14046ccf0	shard_017.json	45	sub_140352EE0(0, v8, 0, n0x1F3, dword_1444D7140, word_1444D713C, 0, 0, 0, 0, 0, 0, n0x658F_1, 255);
+Skill	GreaterManaConstA	18195	word_1444D713C	0x14046ccf0	shard_017.json	45	sub_140352EE0(0, v8, 0, n0x1F3, dword_1444D7140, word_1444D713C, 0, 0, 0, 0, 0, 0, n0x658F_1, 255);
+Skill	GreaterManaTimeConstA	18196	dword_1444D7140	0x14046ccf0	shard_017.json	81	sub_140352EE0(0, v19, 0, n0x1F3_1, dword_1444D7140, word_1444D713C, 0, 0, 0, 0, 0, 0, *(_DWORD *)v8, 255);
+Skill	GreaterManaConstA	18195	word_1444D713C	0x14046ccf0	shard_017.json	81	sub_140352EE0(0, v19, 0, n0x1F3_1, dword_1444D7140, word_1444D713C, 0, 0, 0, 0, 0, 0, *(_DWORD *)v8, 255);
+Skill	BrandTimeConstA	18198	dword_1444D7148	0x14046cfa0	shard_017.json	22	sub_140352EE0(0, v7, 0, 19, dword_1444D7148, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	BrandTimeConstA	18198	dword_1444D7148	0x14046cfa0	shard_017.json	40	sub_140352EE0(0, v13, 0, 19, dword_1444D7148, 0, 0, 0, 0, 0, 0, 0, 0xFFFFFFFF, 255);
+Skill	BlessTimeConstA	18275	dword_1444D727C	0x14047cf10	shard_017.json	128	sub_140352EE0(0, v8, 0, n0x1F3, dword_1444D727C, v24, 0, 0, 0, 0, 0, 0, n0x6590_1, 255);
+Custom	ComboBackSpringSwitch	15400	dword_1444D4590	0x140484800	shard_017.json	31	&& dword_1444D4590 == 1
+Event	ChaosCastleSurvivalEvent	15903	dword_1444D4D6C	0x1404a1c20	shard_017.json	29	if ( dword_1444D4D6C && (n2_0 == 2 || dword_1444D42A8 == 1) )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	45	&& !dword_1444D4DD0
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	60	dword_1444D4DD0 = 1;
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	67	if ( sub_14022C180((__int64)&n2__1) == 2 && BYTE1(dword_144EA47C9) == 1 && n257 == 257 && dword_1444D4DD0 == 1 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	69	dword_1444D4DD0 = 0;
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	72	if ( sub_14022C180((__int64)&n2__1) == 3 && unk_144EA47CD == 1 && dword_1444D4DD0 == 1 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a1c20	shard_017.json	74	dword_1444D4DD0 = 0;
+Event	IllusionTempleEvent	15924	dword_1444D4DC0	0x1404a27c0	shard_017.json	153	if ( dword_1444D4DC0 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a27c0	shard_017.json	169	if ( dword_1444D4DD0 )
+Event	IllusionTempleLeagueEvent	15928	dword_1444D4DD0	0x1404a27c0	shard_017.json	190	dword_1444D4DD0 = 0;
+Event	TormentedSquareSwitch	15942	dword_1444D4E08	0x1404a27c0	shard_017.json	318	dword_1444D4E08 = 0;
+Event	DoubleGoerEvent	15918	dword_1444D4DA8	0x1404a27c0	shard_017.json	320	if ( dword_1444D4DA8 == 1 )
+Event	TormentedSquareBattleSwitch	15940	dword_1444D4E00	0x1404a27c0	shard_017.json	363	if ( dword_1444D4E00 )
+Skill	DefenseConstA	18114	dword_1444D6FF8	0x1404a79c0	shard_017.json	36	p_n0x658F[808] = dword_1444D6FF8;
+Event	TormentedSquareSwitch	15942	dword_1444D4E08	0x1404ad190	shard_017.json	221	if ( dword_1444D4E08 == 1 && n79 == 79 && (_DWORD)n3_4 && dword_1408A0050 == 1 )
+Custom	CycloneMoveSucessRate	15402	dword_1444D4598	0x1404b0df0	shard_017.json	128	if ( dword_1444D4598 <= (int)v24 )
+Custom	AnnounceChaosMix	18350	dword_1444D73A8	0x1404b36b0	shard_017.json	17	if ( dword_1444D73A8 )
+Custom	AnnounceChaosMix	18350	dword_1444D73A8	0x1404b36b0	shard_017.json	54	if ( dword_1444D73A8 == 1 )
+Event	ChaosCastleEvent	15900	dword_1444D4D60	0x1404d9290	shard_018.json	23	if ( dword_1444D4D60 )
+Event	ChaosCastleEvent	15900	dword_1444D4D60	0x1404db160	shard_018.json	8	if ( dword_1444D4D60 )
+Event	ChaosCastleEvent	15900	dword_1444D4D60	0x1404db750	shard_018.json	27	if ( dword_1444D4D60 )
+Event	ChaosCastleBlowUserRate	15902	dword_1444D4D68	0x1404db9d0	shard_018.json	51	if ( (int)sub_1404B46A0() % 100 < dword_1444D4D68 )
+Event	ChaosCastleMinUser	15901	dword_1444D4D64	0x1404dc460	shard_018.json	14	if ( (int)sub_1404DA990(a1, (__int64)a2) >= dword_1444D4D64 )

@@ -1,0 +1,255 @@
+{
+  "domain": "M",
+  "title": "S21 ChatServer 第二轮 · 反证组 M（对已判 有差/缺失/加严 条目的推翻尝试）",
+  "functions_considered": [
+    "0x140014870", "0x14000ac20", "0x14000a660", "0x14000a610", "0x14000b300", "0x14000af70", "0x14000b150",
+    "0x14000f180", "0x14000f5e0", "0x14000f7c0", "0x140010470", "0x140011510", "0x140011720", "0x140012bd0",
+    "0x140012e30", "0x140012ff0", "0x140013550", "0x140013610", "0x140015240", "0x140015a60", "0x1400165a0",
+    "0x140016950", "0x140016a90", "0x140016d90", "0x140016e50", "0x140016ec0", "0x1400170c0", "0x1400171c0",
+    "0x140006370", "0x140006490", "0x1400067c0", "0x1400087c0"
+  ],
+  "verdict_counts": { "一致": 2, "有差": 6, "缺失": 0, "加严": 4, "未复刻": 1, "证据不足": 0 },
+  "counter_status_counts": { "维持": 5, "降级": 5, "推翻": 3 },
+  "findings": [
+    {
+      "id": "CHAT2-M-R01",
+      "feature": "反证：CHAT2-H-04（C4 解出 C2 的认证/入房腿被 header 门拒）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:34-38,114-135（C4 分支）；pseudo/0x14000f5e0.c:5-13；pseudo/0x140015240.c:41-51（出站 C4 封装）；pseudo/0x14000ac20.c:36,45-49",
+        "behavior": "逐字节重算 C4→C2 重建：出站腿（0x140015240.c:45）把明文从 a3[2] 起加密到 out[3]，故明文首字节 = 被临时置 0xFF 的 sizeL 占位、次字节 = headcode。入站腿 0x140014870.c:116 用 0x14000F5E0 把解密结果写到 byte_1404C00F0[2]，随后 :120-122 写 F[0]=0xC2/F[1]=sizeHi/F[2]=sizeL，占位字节被覆盖、headcode 落在 F[3]、payload 落在 F[4..]。重建出的确实是良构 C2 帧（主 agent 行号 115-121 与「head 在 [3]」都对）。0x14000AC20 读 a1+4（u16 房号）与 a1+6..15（10B AuthIndex）是绝对偏移：C1 帧该两处 = payload[1]/payload[3]（payload 起点 [3]，[3] 是服务端不用的对齐字节），C2 帧该两处 = payload[0]/payload[2]（payload 起点 [4]）。两种头制各自自洽：C1 客户端在字段前多一个对齐字节，C2 客户端少一个；同一绝对偏移读法不区分它们。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:185-194；S21-ChatServer/src/ChatServerHost.cs:621-629",
+        "behavior": "TryReadAuthentication 第 185 行写死 frame.Header != ShortPlain 即 return false，且失败只走 host:625 的日志分支（连接保持、不入房、不断线），偏移仍按 Raw[4]/Raw[6] 固定读。"
+      },
+      "status": "降级",
+      "severity": "中",
+      "impact": "能力面：原版接受 C4 封装的入房帧并能认证成功（前提是该客户端按「字段保持绝对位置」的约定组帧）；主侧对该腿永久失败但只打日志不断线。原判 有差/高 过头：(1) 入房帧是定长 16B，不存在 >255B 逼出长头的尺寸压力；(2) 无任何活体证据显示客户端用 C4 送认证；(3) 主侧失败形态是温和忽略，不是断线。",
+      "confidence": "中",
+      "todo": "S21-ChatServer/src/ChatProtocol.cs:185 放宽为 frame.Header is ShortPlain or LongPlain 并保持 Raw[4]/Raw[6] 固定偏移（不要用 HeaderSize 推基址）。",
+      "notes": "最终应判规范状态：有差，severity 中（原判 有差/高 下调一级）。反证方向：主 agent 读 C4 重建帧布局没错，绝对偏移事实也没错；错在把「framer 容忍」直接等同于「协议兼容性缺口 · 高」。"
+    },
+    {
+      "id": "CHAT2-M-R02",
+      "feature": "反证：CHAT2-H-05（C4 解出 C2 的聊天广播腿被 header 门拒 + 抛异常断线）",
+      "original": {
+        "evidence": "pseudo/0x14000a660.c:29,68,72；pseudo/0x140014870.c:114-135；pseudo/0x140015240.c:21-28,67-74；pseudo/0x14000f7c0.c:11-27",
+        "behavior": "0x14000A660 对帧只做绝对偏移操作：msgLen = a1[4]、正文 = a1+5、发送者下标**写回 a1[3]**（:68），然后逐个成员调 sub_140015240(..., a1, a1[1])（:72）拿 a1[1] 当广播长度。传入 C2 帧（head 在 [3]、sizeHi 在 [1]）时：a1[3] = headcode 被成员下标 0..9 覆盖 ⇒ 广播帧头字节被改坏；a1[1] = sizeHi，对任何 < 65536B 的包恒为 0 ⇒ 0x140015240.c:28 拷 0 字节、WSASend 发 0 字节。msgLen 也从 payload[0]（C2 约定里的对齐/成员字节）读，正文起点也错一位。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:243-249；S21-ChatServer/src/ChatServerHost.cs:269-278,691",
+        "behavior": "ForwardChatMessage 对非 ShortPlain 抛 InvalidDataException，落到 host:269 记 [Protocol] 并在 finally 关闭会话；catch 里的 IP 撤销被 host:272-273 的双门（RoomMemberIndex is null 且 Decoder.InvalidHeaderRejected）挡住，不会锁 IP。"
+      },
+      "status": "推翻",
+      "severity": "低",
+      "impact": "「原版按 C4 送聊天能广播」不成立：原版的 C2/C4 聊天腿自己把 headcode 覆盖成成员下标、把广播长度取成 sizeHi=0，广播实际发不出任何有效字节 ⇒ 消息在两侧都投递不出去。按作业判据第 2 条（原版自身缺陷不算我们的缺口），这不构成协议兼容缺口；残余差异只有「原版保连接、主侧断连接」，属失败方向一致的加严。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：加严，severity 低（原判 有差/高）。原条目把「原版会广播」当能力，广播长度 a1[1] 的致命性只写在括号里当缺陷；据此定级不一致。主 agent 裁决表第 3 行把 H-04/H-05 合并保留 高，需按腿拆开：H-04 降 中，H-05 推翻。"
+    },
+    {
+      "id": "CHAT2-M-R03",
+      "feature": "反证：CHAT2-I-26（房间主名快照无条件覆写 ChatRoomRegistry.cs:273-277）",
+      "original": {
+        "evidence": "pseudo/0x140012bd0.c:17-39；pseudo/0x140012e30.c:9-17；pseudo/0x140013610.c:5-32；pseudo/0x14000a660.c:33-66；pseudo/0x140013550.c:10-18",
+        "behavior": "0x140012BD0 只在 i_1==0 且 +180 != 1 时写 +158、只在 i_1==1 且 +181 != 1 时写 +169（:27-39）；槽位下标由 :17-24 扫首个 *(a1+4i+8) < 0 得到。离开路径 0x140012E30.c:14 只把 *(a1+4v3+8) 抹成 -1 并自减计数，**不清 +180/+181、不清 +158/+169**；0x140013610 也只是转调 E30。0x14000A660.c:38-54 的补邀分支要求 slot[1]<0 且 +181==1（取 +169）或 slot[0]<0 且 +180==1（取 +158），并把该名字交给 0x140006010 发票，发完把状态改 2（:50,:64）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:265-277,285-301,192-212",
+        "behavior": "TryJoin 取首个未用下标（:265-268，与原版扫槽同），memberIndex < 2 时无条件 PrimaryNames[memberIndex]=grant.Name 且 PrimaryStates[memberIndex]=1（:273-277）；Leave（:285-301）同样不清状态，与原版一致；补邀侧（:193-200）门槛与原版一致（要求 PrimaryStates==1 且该槽无人）。"
+      },
+      "status": "维持",
+      "severity": "中",
+      "impact": "可达序列（4 步正常协议，无畸形输入）：A 入房拿槽0（+180=1,+158=A；D 拿槽1）→ A 离开（槽0=-1，+180 仍 1，+158 仍 A）→ B 入房扫到槽0（原版：+180==1 ⇒ 不写，+158 保持 A；主侧：PrimaryNames[0]=B）→ B 离开（槽0=-1）→ 槽1 的 D 发 0x04：房人数 1 < 2 且 slot[0]<0 且 +180==1 ⇒ 原版向 A 发票（A2 姓名=A），主侧向 B 发票。房在人数 ≥1 期间不会被 0x140013550 销毁（该清扫只收 count<1 的房），所以整条序列稳定可达。若 A 在授权表里已无有效条目，0x140006010 返回 <0 ⇒ 原版连 A2 都不发，主侧却发 ⇒ 分叉不止姓名不同，还有发/不发。",
+      "confidence": "高",
+      "todo": "S21-ChatServer/src/ChatRoomRegistry.cs:273-277 加条件：仅当 room.PrimaryStates[memberIndex] != 1 时才写名字与状态（保持 ==2 时可被重置为 1 的原版语义）。",
+      "notes": "最终应判规范状态：有差，severity 中。反证未成立：原判据「状态已是 1 时原版保留旧名」经 0x140012E30/0x140013610 复核成立且可被正常上游命中，裁决表第 7 行无需修改。"
+    },
+    {
+      "id": "CHAT2-M-R04",
+      "feature": "反证：CHAT2-I-23（raw[4] 声明长度越界，主侧抛异常断线）",
+      "original": {
+        "evidence": "pseudo/0x14000a660.c:28-29,68-73；pseudo/0x1400173c0.c；pseudo/0x140014870.c:138-152",
+        "behavior": "memset(v15,0,256) 后 sub_1400173C0(v15, a1+5, a1[4]) 不校验 a1[4] 与实收长度的关系（越界读派发缓冲残留，仅进日志），广播仍用原帧 a1 与 a1[1] ⇒ 长度字节虚高的合法 C1 帧照发全房、连接保持。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatProtocol.cs:241-249；S21-ChatServer/src/ChatServerHost.cs:269-278,691",
+        "behavior": "ForwardChatMessage 第 246 行 frame.Raw[4] + 5 > frame.Raw.Length 时抛 InvalidDataException；host:269 catch 记 [Protocol] 并 finally 关会话。IP 撤销需同时满足 host:272-273 的 session.RoomMemberIndex is null 与 session.Decoder.InvalidHeaderRejected == true。"
+      },
+      "status": "维持",
+      "severity": "中",
+      "impact": "不会升级为锁 IP：能走到 :691 的会话必然已通过入房（host:676 要求 RoomMemberIndex 非空），撤销的第一条件恒假；且 InvalidHeaderRejected 只在 ChatPacketStreamDecoder.cs:87 的「未知头字节」分支置位，畸形长度帧的帧头是合法 C1，置位不了；两者也互斥（解码器一抛异常接收循环就展开，不会再来一次 ForwardChatMessage）。所以本条仍是「断线 vs 保线」的中等级分叉，不升级。",
+      "confidence": "高",
+      "todo": "S21-ChatServer/src/ChatProtocol.cs:246 对超长声明改为按包内剩余裁短后照常广播（与原版保线方向一致），保留异常仅用于帧头本身非法。",
+      "notes": "最终应判规范状态：有差，severity 中（不升级为高）。"
+    },
+    {
+      "id": "CHAT2-M-R05",
+      "feature": "反证：CHAT2-F-12（运维 clear 全表清空导致自锁）",
+      "original": {
+        "evidence": "pseudo/0x140006b30.c:638-710,413-430；pseudo/0x140004400.c:14-28；pseudo/0x140004620.c:21-37",
+        "behavior": "原版人工清除动词只删选中的那一个节点；节点不在集合时 0x140004620 走未找到分支返回 1（放行），新连接由 0x140004400 以状态 0 重新入表 ⇒ 任何人工清除都只放宽、不可能收紧。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:42-48,59-62,23-40；S21-ChatServer/src/ChatServerHost.cs:868-871,212-217,462,876",
+        "behavior": "IsAllowed 只认 TryGetValue && Allowed，**没有空表放行/默认放行分支**；Clear() 把 _entries 整个清空；accept 门 host:212 是 ControlIpActive && !CaptureOnly && !IsAllowed ⇒ Dispose。Allow() 的调用点只有上游 0x50 授权（:462）与人工 allow（:876）。"
+      },
+      "status": "降级",
+      "severity": "低",
+      "impact": "「清空后所有新连接被拒」在这一瞬间成立（无空表放行分支），但不是永久自锁：每个玩家登录时 GameServer 会再发一次 0x50，host:462 的 Allow 会把该 IP 重新加回 ⇒ 自愈。真正无法恢复的是上游链路已断（不再有任何 0x50）时，除人工 allow 之外没有任何补表路径。触发面是本地运维误操作、不可被外部输入命中，且既有连接不受影响 ⇒ 属运维面。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：有差，severity 低（原判 有差/中；按判据 severity 定义「低=运维/可观测性」下调，并把影响描述从「自锁」修正为「需上游重新授权才自愈，上游断链时不可自愈」）。裁决表第 6 行的结论方向正确、影响面偏大。"
+    },
+    {
+      "id": "CHAT2-M-R06",
+      "feature": "反证：CHAT2-J-07（未鉴权连接 30s 不回收，主 agent 已升 高）",
+      "original": {
+        "evidence": "pseudo/0x1400171c0.c:5-11；pseudo/0x1400067c0.c:17-42；pseudo/0x140016950.c:18；pseudo/0x14000ac20.c:55；pseudo/0x140016ec0.c:31；pseudo/0x140016d90.c:12；pseudo/0x14000a610.c:5-18；pseudo/0x1400087c0.c:26-39",
+        "behavior": "1s reaper 0x1400067C0.c:19 的循环体被 sub_1400171C0(i) 门住，而 0x1400171C0.c:10 要求 *(obj+4) == 2。+4 的写入点全库只有三处：0x140016950.c:18 建连接时 = 1、0x14000AC20.c:55 **入房成功**后置 2、0x140016EC0.c:31 关闭时清 0。保活刷新 0x14000A610.c:10-15 同样先过 171C0 ⇒ 只有 state==2 才刷 +64。定时器分派 0x1400087C0.c:26-39 里 1s 只调 13F80/67C0/16E50，10s 只调 6670/6770/13550/6490；全库仅两处 0x7530（67C0.c:37 连接 30s、6490.c:13 票据 30s）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:435-446,584-591,656",
+        "behavior": "IdleLoopAsync 第 435 行 session.RequestedRoom is null ⇒ continue（不回收），RequestedRoom 只在入房成功时赋值（:656）；head 0x05 的保活刷新（:585-588）同样要求 RequestedRoom 非空。"
+      },
+      "status": "推翻",
+      "severity": "",
+      "impact": "原版同样不回收裸连接：state==1 的 socket 在 0x1400067C0 的循环里被 171C0 挡掉，+64 永不被读。主侧 RequestedRoom is null → continue 是对该门禁的**忠实复刻**，不是缺口；「连上不发包可把对象表堆到 9999」这一 DoS 面两侧等价（原版也只有 accept 上限 0x140016A90 兜底）。裸连接在原版只会被两条路收掉：对端 FIN（0x140015A60.c:16 的 a3==0 ⇒ 0x1400158C0）或发出非法头字节走 0x140014870.c:167 的 0x140004400 撤销路径。主侧另无 OS keepalive（全仓未搜到 SetSocketOption/KeepAliveValues），但与原版一致，不构成差异。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：一致（severity 清空）。裁决表第 2 行「对 i=0..9999 **全部** in-use 对象判 +64」读错了控制流：漏了 0x1400067C0.c:19 的 sub_1400171C0 门，而该门的语义是 state==2（入房）而非「槽位占用」；J 路原文称「A610 不要求已在房间」也是同一处误读。请撤回该行的高等级。"
+    },
+    {
+      "id": "CHAT2-M-R07",
+      "feature": "反证：CHAT2-H-10（长头帧最小长度阈值 3 vs 4）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:34-38,40-51,64-69,138-152；pseudo/0x14000f7c0.c:11-27；pseudo/0x14000f180.c:5-11；pseudo/0x140015a60.c:19-23",
+        "behavior": "最小长度门对四种头统一是 n3 < 3（:40），所以声明 size=3 的 C2 帧被当作完整帧消费：F180 拷 3 字节、F7C0 得 Size=3 且 n2=3 ⇒ 0x140010470 循环 i=2 > 3 不成立（不异或）、memcpy 3 字节、Size_0=3，随后 v10 += 3 继续解析后续字节（headcode 取的是越界一字节 a3[v10+3]）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:83-84,91,98；S21-ChatServer/src/ClientSession.cs:17",
+        "behavior": "长头 headerSize=4，packetSize < headerSize 且 waitOnShortSize=true ⇒ return false，既不消费也不报错，后续合法帧被这 3 字节永久卡住。"
+      },
+      "status": "维持",
+      "severity": "中",
+      "impact": "可被外部 3 字节命中（C2 00 03）。原版消费并派发畸形帧后继续解析，主侧把该连接接收流水线永久钉死（若客户端只发这 3 字节就静默，则因 J 路 R06 的结论——裸连接两侧都不回收——这条卡住的连接会一直占着一个对象槽）。注意 C1 声明 size<3 时两侧都停（原版 :40 报错 return 1 不消费，主侧 return false 不消费），分叉只在长头的 size==3 这一点上。",
+      "confidence": "高",
+      "todo": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:91,98：等待阈值改为统一的 packetSize < 3（与原版一致），长头声明 3 时按 packetSize 消费并派发。",
+      "notes": "最终应判规范状态：有差，severity 中。反证未成立（不是不可达分支，也不是加严：失败方向不同）。"
+    },
+    {
+      "id": "CHAT2-M-R08",
+      "feature": "反证：CHAT2-H-11（接收缓冲 2×max 抛异常 vs 原版钳读 9216）",
+      "original": {
+        "evidence": "pseudo/0x140015a60.c:19-23；pseudo/0x140014870.c:64-69,154-157",
+        "behavior": "每轮 WSARecv 的缓冲指针 = 基址 + 已累积字节数（:22），长度 = 9216 - 已累积（:23）⇒ 单连接滞留字节硬上限 9216，且不会因为「缓冲满」断线（最坏是逐字节等）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:52-55,91,103-106；S21-ChatServer/src/ChatServerOptions.cs:22；S21-ChatServer/src/ChatServerHost.cs:297,314",
+        "behavior": "Append 后判 _buffer.Count > _maximumPacketSize * 2（0x2400*2 = 18432）抛 InvalidDataException ⇒ host:269 断线；读取用固定 8192 缓冲，不钳到剩余容量。"
+      },
+      "status": "降级",
+      "severity": "低",
+      "impact": "原条目给的触发例（先声明 C2 24 00 = 9216 再慢慢喂）打不到这条：喂满 9216 时帧就完成并被消费，缓冲不可能越过 18432；而声明 > 9216 的包在 :91 就因 packetSize > _maximumPacketSize 抛断，走的是另一条腿。要让缓冲长到 18432，唯一路径是先落进 R07（H-10）的长头 size==3 死等，再持续灌数据 ⇒ 本条没有独立触发面，只是 H-10 的后果。另外主侧的字节上限（18432）比原版（9216）更宽，不是内存意义上的加严；真正差异只有「主侧最终会断线、原版永不断线」。",
+      "confidence": "高",
+      "todo": "并入 H-10 处理：修好 ChatPacketStreamDecoder.cs:91/98 的等待阈值后，把 :52 的 2×max 改为单倍 _maximumPacketSize 即自然复现原版「只等不断」。",
+      "notes": "最终应判规范状态：有差，severity 低，并标注为 CHAT2-H-10 的派生后果（不独立计一条缺口）。"
+    },
+    {
+      "id": "CHAT2-M-R09",
+      "feature": "反证：CHAT2-H-19（C3 重建 C1 帧 newSize>255 腰斩）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:94-107；pseudo/0x14000f180.c:5-11；pseudo/0x14000f7c0.c:11-27",
+        "behavior": "F180 把 v4+1（int）记进 obj+2456，但 :99 只把 (v4+1) 的低字节写进 byte_1404C00F0[1]；F7C0 不用 obj+2456，而从 obj+409 **重读 1 字节**当 Size ⇒ v4+1 = 299 时 Size 变 43：0x140010470 只异或到 [42]、memcpy 只拷 43 字节、Size_0 也记 43 ⇒ 帧被腰斩（因 v10 += n3 用的是外层 n3，不会造成后续脱帧）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatDesx.cs:179-191,209-214；S21-ChatServer/src/ChatServerHost.cs:336-351",
+        "behavior": "newSize 全程 int 并写进 MuPacketFrame.Size，重建头 [1] 同样写 (byte)newSize，但 XOR 与广播按完整 newSize 处理，不腰斩。"
+      },
+      "status": "降级",
+      "severity": "低",
+      "impact": "分叉只在入站 C3 的明文长 > 255 时出现（外层 C3 可到 9216，主侧到 2047）：原版向全房广播 43 字节、主侧广播 299 字节，属逐字节抓包才可见的差异；主侧不放大原版缺陷，是更安全的一侧。按判据第 2 条（原版自身缺陷不算缺口、不写 todo），本条不应作为 有差 缺口计账，也不应留 todo。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：加严，severity 低，并按 §3 清空 todo（原条目 有差/中 且带「如需逐字节一致…」的 todo，违反「原版缺陷不写 todo」）。严格说主侧并非更严而是更正确，登记为 加严 只是为把这条移出缺口账；请在合并时保留「原版 1 字节 size 字段缺陷」注记。"
+    },
+    {
+      "id": "CHAT2-M-R10",
+      "feature": "反证：CHAT2-K1-04（CQueue 接收派发队列，满时静默丢包）",
+      "original": {
+        "evidence": "pseudo/0x140011510.c:5-18；pseudo/0x140014870.c:111-112,134-135,151-152；pseudo/0x1400165a0.c:5-16；pseudo/0x140011720.c:5-14",
+        "behavior": "socketManager+112 是全局单条接收派发队列（非每连接），入队只在 count(queue+88) < 0x800（2048 条）时成功；入队失败时 0x140014870 不放信号量、继续 v10 += n3 消费 ⇒ 静默丢包、无日志、不断连。条目体 0x2010，含 {src, 头字节, 帧, 长度, 加密标志}。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:295-367",
+        "behavior": "无中间接收队列：每会话异步循环内就地 DESX 解包 + 内联派发，反压靠 TCP，不存在队满丢包路径。"
+      },
+      "status": "维持",
+      "severity": "",
+      "impact": "该队列是原版 1 接收线程 + 1 派发线程（THREAD_PRIORITY_HIGHEST + 信号量）的线程设施，不承载协议语义；满队丢包是原版自身的容量缺陷（无日志无处理），按判据 1/2 既不该升级为主侧缺口，也不该算「主侧更严」。判 未复刻（平台设施）成立。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：未复刻（可接受 一致）。K1 原文把 Type 1/2/4 归给发送函数而非本队列，这一点也复核正确（见 R11）。"
+    },
+    {
+      "id": "CHAT2-M-R11",
+      "feature": "反证：CHAT2-K1-05（发送水位 256KB + 主侧 5s 超时判 加严）",
+      "original": {
+        "evidence": "pseudo/0x140015240.c:26,53,57-59,89-97,98-108,112-118,120-125",
+        "behavior": "三条阈值：Type 4 = 入参 n8 >= 9216 ⇒ 仅日志 + return 0（**不断连**，:120-125）；Type 1 = 加密扩块后 n8 > 9216 ⇒ 日志 + sub_1400158C0 关该连接（:112-118）；Type 2 = 该连接有 pending（slot+9348 > 0）时，排队字节 + n8 <= 0x40000 才追加进 slot+9296 环形缓冲，超 0x40000 ⇒ 日志 + 0x1400158C0 只关该连接（:89-108）。无每发送超时。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:9,13,32-58；S21-ChatServer/src/ChatServerHost.cs:753-777,779-800",
+        "behavior": "MaximumQueuedSendBytes = 0x40000（:13）与原版同数；超限先回滚计数再 Client.Dispose() 抛 IOException（:34-38），SendToMemberAsync 捕获后 TryShutdown 仅关该接收者（host:792,798）；另有 5s 每发送超时（:9,42-43）。"
+      },
+      "status": "维持",
+      "severity": "",
+      "impact": "判 加严 站得住，但依据只能是那 5s 超时，不是 256KB：0x40000 两侧数值、方向（只关该连接、其余成员照发）完全等价，属 一致；主侧额外在接收者停读 5s 就关，而原版会先吸收数据到 256KB 才关，失败方向一致 ⇒ 整体 加严。Type 4 的「不关连接」分支在主侧无触发面（服务器自造帧与转发帧恒 < 9216，转发腿又被 ChatProtocol.cs:243 的 ShortPlain 门限到 255）；Type 1 对应主侧 :263 的 checked((byte)…) 与 BuildPendingChatMessage 的 250B 上限，方向仍是拒发。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：加严（severity 空）。"
+    },
+    {
+      "id": "CHAT2-M-R12",
+      "feature": "反证：CHAT2-F-04（1s/10s 定时器触发面「一致」）",
+      "original": {
+        "evidence": "pseudo/0x1400087c0.c:26-39；pseudo/0x140013550.c:10-18；pseudo/0x140006490.c:10-25；pseudo/0x140006370.c:10-26",
+        "behavior": "10s（timer 103）做四件事：DataServer/JoinServer 未连则重连+补注册、扫 5000 房销毁（count<1 且距上次活动 > 0x2710）、扫 5000 票据槽（state==1 且距 +24 > 0x7530 ⇒ 清槽并 --计数）。关键：票据的 30s 寿命**只在这条 10s 清扫里被检查**；消费侧 0x140006370.c:15 只判 state==1 与 AuthKey 相等，**完全不查 tick** ⇒ 原版票据实际可用寿命是 (30s, 40s]。同理房间销毁窗口是 [10s, 20s)。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:400-414,369-398；S21-ChatServer/src/ChatRoomRegistry.cs:61-67,231-235,331-356,418",
+        "behavior": "10s CleanupLoopAsync 调 CleanupExpired()（票据 ExpiresUtc = UtcNow+30s，房间 Members.Count==0 && LastActivityUtc < now-10s），且票据有效期在**使用点**也被硬判（:234 grant.ExpiresUtc < DateTime.UtcNow ⇒ UnknownToken），房间/票据清扫在每次会改动注册表的操作里也会顺带跑（:73,84,107,150,179,227）。上游重连自循环 + 连上立刻补注册（:56,96）方向一致。"
+      },
+      "status": "降级",
+      "severity": "低",
+      "impact": "两处窗口差可被外部观察：(1) 一张 30-40s 龄的票据，原版仍能入房成功（清扫未到点，消费侧不看 tick），主侧判 UnknownToken 失败；(2) 一个空置 10-20s 的房间，原版还在 10s 周期的等待里、房间仍在表里，主侧顺带清扫已把它销毁 ⇒ 后续针对该房号的动作得到 RoomMissing/room no used。两侧最终都会过期/都会销毁，方向一致，只是主侧卡在精确 30s/10s 刻度、原版带 ≤10s 的扫描滞后。",
+      "confidence": "中",
+      "todo": "",
+      "notes": "最终应判规范状态：加严，severity 低（原判 一致 抹掉了这两个扫描滞后窗口）。若合并方认为 10s 级窗口不可观察，可退回 一致 但须在 diff 里留注记。"
+    },
+    {
+      "id": "CHAT2-M-R13",
+      "feature": "反证：CHAT2-F-17（会话表容量 10000 vs MaximumClients=9999，差 1）",
+      "original": {
+        "evidence": "pseudo/0x140016a90.c:14-32；pseudo/0x140016e50.c:5-18；pseudo/0x140016950.c:9-18；pseudo/0x1400087c0.c:31",
+        "behavior": "分配入口 0x140016A90.c:16-17 的门是 if (n9999 >= 9999) return -1，而 n9999 由 0x140016E50.c:11-16 遍历 i=0..9999 统计 *(obj+4) != 0 得到 ⇒ **准入上限就是 9999 个在途会话**，不是 10000。10000 只是槽数组下标域（0x140016950.c:9 的 >= 10000 是越界防护，不是容量）。附带：n9999 只被 1s 定时器刷新（0x1400087C0.c:31），所以原版在 1s 窗口内可因计数滞后瞬时放到第 10000 个槽，属竞态。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:13,219-224,236,281",
+        "behavior": "const MaximumClients = 9999，_clients.Count >= 9999 即 Warn + Dispose 拒绝；id 从 0 起（Interlocked.Increment 先加后返），退出 TryRemove ⇒ 并发在途上限同样是 9999，且计数即时精确。"
+      },
+      "status": "推翻",
+      "severity": "",
+      "impact": "「原版能容纳 10000、第 10000 个连接在原版能被服务」不成立：原版在第 9999 个在途会话时就把 0x140016A90 的门关掉并返回 -1，与主侧 >= 9999 语义同一边界。唯一残余差异是原版的 n9999 有 ≤1s 陈旧窗口，可在同一次 1s 里多放几个（最放到数组上限 10000 后被 0x140016950.c:9 拦住）——那是原版自己的竞态，按判据 2 不算我们的缺口，也不是能力。",
+      "confidence": "高",
+      "todo": "",
+      "notes": "最终应判规范状态：一致（原判 有差/低 应撤回；「差 1」被误当成设计容量，实际设计容量两侧都是 9999）。裁决表第 17 行的 F-17/G 域并题可直接按等价结案。"
+    }
+  ],
+  "coverage": {
+    "considered": 13,
+    "declared_library_or_runtime": [],
+    "still_unjudged": [],
+    "note": "反证只重判 F/G/H/I/J/K 里点名的 13 条，未新开对照条目，未动第一轮 110 条。行号漂移体检（旧引用 -> 现行号，全部按当前源码实读复核）：ChatProtocol.cs:185-194 -> 181-195（185 TryReadAuthentication 的 ShortPlain 门，无漂移）；ChatProtocol.cs:241-254 -> 241-254（243 头门、246 长度门、248 throw，无漂移）；ChatProtocol.cs:209-220 -> 209-220；ChatProtocol.cs:11-17/314-330/351-364 -> 同（Xor32Key 11-17、Decrypt 323-330、GetHeadCodeOffset 351-364，H-06 引用 314-330 现落在 EncryptClientTransport 314-321 + Decrypt 323-330，可接受）；ChatProtocol.cs:139-151 -> 139-151；ChatProtocol.cs:260-268 -> 256-271。ChatServerHost.cs:269-278 -> 269-278（catch InvalidDataException 269，撤销双门 272-273）；:212-217 -> 212-217；:219-224 -> 219-224；:435-446 -> 435-446；:584-591 -> 584-591；:571-574 -> 571-583（switch 在 571，case 0x00 在 573-575）；:621-629 -> 621-629；:676-692 -> 676-691（BroadcastChatAsync 起于 671，:676 门禁、:691 ForwardChatMessage 调用）；:716-725 -> 716-725（A2 发送块仍在该区间）；:729 -> 729；:753-777 -> 753-777（SendToMembersAsync 定义 753，并发 sends.Add 770）；:779-800 -> 779-800（SendToMemberAsync 779，TryShutdown 792/798）；:295-367 -> 295-367；:297/314 -> 297/314；:336-351 -> 336-351；:400-414 -> 400-414；:868-871 -> 868-872；:892-946 -> 892-946；:13/236/281 -> 13/236/281；:462 -> 462；:876 -> 876。ChatRoomRegistry.cs:273-277 -> 273-277（无漂移）；:285-301 -> 285-301（Leave）；:192-212 -> 192-212（补邀门与 PrimaryStates[..]=2）；:331-357 -> 331-356；:61-67 -> 61-66；:46-59 -> 46-58；:418 -> 418（AddSeconds(30)）；:73/84/107/150/179/227 -> 同（CleanupExpiredUnsafe 调用点未变）。ChatPacketStreamDecoder.cs:52-55 -> 52-55；:69-101 -> 69-101；:87 -> 87（InvalidHeaderRejected 唯一置位点）；:91/:98/:103-106 -> 同；:30-42 -> 30-42；:14 -> 14。ClientSession.cs:9/13/17/32-58 -> 9/13/17/32-58（SendTimeout=5s 在 9，0x40000 在 13，waitOnShortSize 在 17，超限 Dispose+抛 IOException 在 34-38）；:34-36/:44-52/:56 -> 同。IpAccessManager.cs:42-48 -> 42-48（IsAllowed，无默认放行）；:59-62 -> 59-62（Clear）；:23-40 -> 23-40（Allow 唯一入口）；:64-70 -> 64-70（Snapshot）。ChatDesx.cs:179/188-214/200-206/98-104 -> 179（newSize）/187-207（重建头与拷贝，191 写 (byte)newSize）/209-214（构造 MuPacketFrame）；ChatDesx.cs:200-206 的「丢弃 plaintext[0]」现为 200-207 注释 + 206 copyOffset。ChatServerOptions.cs:15/41/22 -> 15/41/22（ControlIpActive 默认 true，ini 键 ControlIPActive，MaximumPacketSize=0x2400）。UpstreamConnection.cs:35-102/54-58/96/137 -> 41（TcpClient）/56（补发 BuildRegistration）/96（Task.Delay 10s）/137（上游腿 maximumPacketSize 0x80000），区间无漂移。结论：除 ChatProtocol.cs:314-330 与 ChatServerHost.cs:571-574 两处属「引用落在同函数相邻行」的轻微外，全部行号在当前源码仍然有效，无实质漂移；因此本轮所有降级/推翻的依据都是控制流与语义，不是行号过期。"
+  }
+}

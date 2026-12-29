@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ConnectServer.Rewrite</AssemblyName>
+    <RootNamespace>MuServer.ConnectServer</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SelfTest*.cs;IntegrationSelfTest.cs;TestJoinPeer.cs" />
+    <ProjectReference Include="..\..\Common\Protocol\src\MuServer.Protocol.csproj" />
+    <None Include="ConnectServer.ini" CopyToOutputDirectory="PreserveNewest" Condition="Exists('ConnectServer.ini')" />
+    <None Update="ConnectServer.ini.template" CopyToOutputDirectory="PreserveNewest" TargetPath="ConnectServer.ini" Condition="!Exists('ConnectServer.ini')" />
+    <None Include="ServerList.dat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

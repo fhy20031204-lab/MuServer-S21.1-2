@@ -1,0 +1,178 @@
+{
+  "batch": "DSM21",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CAMSDataHandler.cs::CAMSDataHandler::BuildReadReply@92": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 目录无 AMSData 字样；0xF8/00 AMS 读支在本季不存在（非归属搬迁，四季皆无）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 一功能一类，无 AMSData 类",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400247C0；ds_headmap_full.json 0xF8/00 → SELECT Data FROM AMSData WHERE Account='%s'",
+        "diff": "272B 回帧：[16] found?0:1、未命中 [17..271] 填 0xFF、命中时按 min(len,255) 拷贝数据、[12..15] 回显请求 [24..27]、[10..11] 留空 —— 与主侧 :95-104 逐项一致；未初始化尾段清填充属既有接受口径"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "AMS 数据读回帧构造。四季均无该职责，原版子函数逐项对得上 ⇒ 属忠实还原，不判旧季无对应。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CAnniversaryFamilyHandler.cs::CAnniversaryFamilyHandler::ScalarI32@129": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季取标量是\"成员缓冲 + atoi\"（非数字=0），无独立转换函数；把结果列取成 int 这一职责等价。缺行/NULL 时旧季沿用变量初值，主侧显式给 -1（非数字给 0）⇒ 哨兵来源不同，属调用点级差异，见本条 diff 备注",
+        "evidence": "DataServer/Query.cpp:92"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:92"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/QueryManager.cpp::CQueryManager"
+        ],
+        "verdict": "一致",
+        "diff": "S13 走列绑定取 int，等价职责；NULL 由绑定长度指示表达",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/ServerSocket.cpp::ServerSocket::ReadHandler"
+        ],
+        "verdict": "一致",
+        "diff": "S16 MySQL 结果绑定，等价职责",
+        "evidence": "Common/MuDatabase.cpp:23"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x10 族",
+        "diff": "非数字→0 与原版 atoi 语义一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "标量列转 int（脏值→0）。四季同职责、机制不同不判有差；NULL→-1 哨兵留待调用点级核对。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CArcaBattleHandler.cs::CArcaBattleHandler::ToStatusByte@87": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 atoi 后赋 char（8 位截断、非数字=0、不因脏值丢帧）；主侧 unchecked((byte)Convert.ToInt64) 同语义",
+        "evidence": "DataServer/Query.cpp:92"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:92"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/QueryManager.cpp::CQueryManager"
+        ],
+        "verdict": "一致",
+        "diff": "列绑定取整后赋 8 位字段，等价",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/ServerSocket.cpp::ServerSocket::ReadHandler"
+        ],
+        "verdict": "一致",
+        "diff": "prepared 结果按字段宽度落地，等价",
+        "evidence": "Common/MuDatabase.cpp:23"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xF8 族（阿卡状态列）",
+        "diff": "主侧注释已声明按原版 atoi→char 建模，含越界按 8 位截断"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "状态列转字节：脏值不丢整帧、越界 8 位截断。四季与原版同语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattleCoreHandler.cs::CBattleCoreHandler::ReadIntCol@175": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季按列名 Fetch 后 atoi；缺列时旧季直接报错/取空缓冲，主侧显式 fallback。读法差异，职责等价",
+        "evidence": "DataServer/Query.cpp:92"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:92"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/QueryManager.cpp::CQueryManager"
+        ],
+        "verdict": "一致",
+        "diff": "S13 列绑定 + 空值指示，等价",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/ServerSocket.cpp::ServerSocket::ReadHandler"
+        ],
+        "verdict": "一致",
+        "diff": "S16 绑定缓冲区，等价",
+        "evidence": "Common/MuDatabase.cpp:23"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xE7/00 → EXEC BattleCoreGetUserInfo",
+        "diff": "NULL→0 与原版空值缓冲 atoi=0 一致；缺列→fallback 是本仓多出的显式容错"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取 int（NULL→0、缺列→fallback）。四季与原版同职责，显式缺列回退属更严。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 4,
+    "一致": 4,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

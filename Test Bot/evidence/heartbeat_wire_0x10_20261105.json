@@ -1,0 +1,93 @@
+{
+  "case": "常驻会话首次实跑：60 秒整被踢 —— 根因是心跳发错码（wire 0x0E ≠ 心跳，正确是 wire 0x10）",
+  "when": "2026-11-05T10:16:45+08:00 ~ 10:29+08:00",
+  "environment": {
+    "gs": {"pid": 30572, "port": 55901, "exe": "MUPAK/MUS2026/SERVER/GameServer/GameServer.exe"},
+    "bot": {"account": "robot", "char": "bot1", "slot": 23000, "state": 3, "pos": [137, 148]},
+    "python": "3.11.2 / cryptography 50.0.2"
+  },
+
+  "symptom": {
+    "gs_log_2026-11-05": [
+      "10:16:45 [ObjectManager][23000] AddClient (127.0.0.1)",
+      "10:17:45 [60000] Game response error causes conclusion [23000][robot][bot1][127.0.0.1][385780234][385719671][60563]",
+      "10:17:45 [CloseClient] [fName:gObjSecondProc,line:6259]"
+    ],
+    "observed_by_bot": "ConnectionResetError(10054)；首帧 10:16:45，断开 10:17:45 —— 恰好 60s，一个字节都没多发。",
+    "first_attempt_heartbeat": "wire `c1 0e 0e 00` + 10×00（沿用 golden 的 heartbeat 用例），15s 一次，共 3 次 ⇒ 服务端无任何回帧，看门狗照样触发。"
+  },
+
+  "root_cause": {
+    "one_line": "「活跃帧」在 wire 上不是 0x0E。wire 0x0E 被重映射到内码 0x00（另一个 handler），既不刷新活跃 tick 也不回执。",
+    "watchdog_pseudo": {
+      "file": ".ida-mcp/_r140_consumers/sub_1404AF910.c",
+      "lines": "805-882",
+      "rule": "state<2 ⇒ 30000ms、否则 60000ms；超过即 `closesocket` + `[60000] Game response error causes conclusion`",
+      "field": "p_n0x658F[23] = obj + 0x5C（活跃 tick）"
+    },
+    "refresher_pseudo": {
+      "file": ".ida-mcp/_r100_0x0E_CGLiveClientRecv.c",
+      "line": 96,
+      "code": "v4[23] = GetTickCount();",
+      "gate": "line 31：`(unsigned int)(v4[6] - 2) <= 1` ⇒ state ∈ {2,3}",
+      "reply": "line 34-36：v26=961(0x03C1)/v27=14 ⇒ 回帧 `C1 03 0E`"
+    },
+    "remap": {
+      "table": "S21-GameServer/src/ClientCodeRemap.cs（原版 sub_1401A4420 的重映射表，wire → 内码）",
+      "pairs": {"wire 0x10": "内码 0x0E", "wire 0x0E": "内码 0x00", "wire 0xA2": "内码 0xD7", "wire 0x00": "内码 0x22"},
+      "consequence": "0x0E 与 0x10 是**两个不同 handler**；把心跳写成 0x0E 就等于发给了一个不相干的分支。"
+    },
+    "check_switches_are_off": {
+      "method": "读原版 GS 进程内存（只读）",
+      "values": {
+        "dword_1444D4340": 0,
+        "dword_1444D4344": 0,
+        "dword_1444D4348": 0,
+        "dword_1444D434C": 0
+      },
+      "meaning": "内码 0x0E 里的 latency 检查与 speed-hack 检查都关闭 ⇒ 心跳 payload 内容不影响「保活」语义（但换构建/开配置后要重新取证）"
+    }
+  },
+
+  "real_client_reference": {
+    "source": "S21-GameServer/docs/live_plain_L6_2026-10-17.json",
+    "uplink_frames": 66,
+    "head_0x10_count": 38,
+    "note": "真客户端上行里 38/66 是 wire 0x10 —— 它最频繁的上行包；链解码后形状 = `10 00` + 8B（整帧 12B：`C1 0C 10 00` + 8B），后 8B 语义未定（与 latency/speed 检查相关，但本构建两开关为 0）。"
+  },
+
+  "fix": {
+    "file": "Test Bot/bot_session.py",
+    "const": "HEARTBEAT_HEAD = 0x10；HEARTBEAT_PAYLOAD = 8×00；帧 = `C1 0C 10 00` + 8B",
+    "cadence": "config.HEARTBEAT_SECS = 20s（= 看门狗 1/3）",
+    "builder": "heartbeat_frame()（离线可测）"
+  },
+
+  "verification": {
+    "run": "python \"Test Bot/bot_session.py\" --minutes 5 --heartbeat 20 --pid 30572",
+    "result": {
+      "session_alive": "≥ 300s，reconnects = 0（此前 60s 必断）",
+      "heartbeat_tx": 5,
+      "ack_rx": "5 × `c1 03 0e`（1:1，head 0x0E，len 3）",
+      "watchdog_field": "obj+0x5C 与 GetTickCount 差 14375ms（20s 周期内的正常龄）",
+      "gs_log": "10:23:00 之后无 `Game response error`，无 CloseClient"
+    },
+    "method_note": "回执与内存龄两路互证：只看日志分不清「没刷新」和「刷新了但没回执」，只看回执又不能证明看门狗被喂到。"
+  },
+
+  "parity_gap_for_rewrite": {
+    "claim": "重写侧没有这条 60s 看门狗",
+    "evidence": [
+      "S21-GameServer/src/ClientListener.cs:1073 `public uint LastLiveTickMs { get; set; }` —— 唯一写点在 GameServerHost.cs:2382",
+      "全仓 grep：`LastLiveTickMs` 只写不读；`Game response` 字符串 0 命中",
+      "⇒ 原版「60s 无活跃帧即 close」在重写侧没有对应实现"
+    ],
+    "suggest": "登记为重写侧行为缺口（关服/挂死连接不会自清），并给 L6 台账加一条「会话级看门狗」判据"
+  },
+
+  "open": [
+    "真客户端心跳后 8B 的语义（本构建检查全关，不影响保活；开配置后需重取证）",
+    "同一连接内 0x10 与 0xA2 的混发节奏（真客户端 0x42 攻击帧的节奏里是否夹 0x10）",
+    "ACK `C1 03 0E` 是否对所有 state 都发（本机 state=3 有回执；state=2 未测）"
+  ]
+}

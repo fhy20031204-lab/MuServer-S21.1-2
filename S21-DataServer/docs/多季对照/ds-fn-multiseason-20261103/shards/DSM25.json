@@ -1,0 +1,174 @@
+{
+  "batch": "DSM25",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CQuestHandler.cs::CQuestHandler::ColI32ByName@107": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季取列也是按名（内部 stricmp 遍历）+ 文本缓冲转整；主侧 reader.GetName 大小写不敏感比对，缺列/NULL 同为 -1",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:186"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Quest.cpp::CQuest::GDQuestKillCountRecv"
+        ],
+        "verdict": "一致",
+        "diff": "S13 走列绑定取 int；按名定位这一职责等价",
+        "evidence": "DataServer/DataServer/Quest.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无任务击杀计数族",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x0C → sub_140061E40（SELECT * FROM QuestKillCount WHERE CharacterIndex=%I64d）",
+        "diff": "主侧注释声明的\"按列名 stricmp 循环找列、缺失 -1\"与原版取列形态一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取 i32，缺列与 NULL 均 -1。四季同职责、机制不同；S16 无该族。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler.Request::Request@25": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDQuestKillCountSaveRecv"
+        ],
+        "verdict": "一致",
+        "diff": "旧季直接用 PMSG 结构体收同样的字段集（Name + QuestIndex + 五组 MonsterClass/KillCount + CharacterIndex）；主侧改写成不可变记录，字段集等价",
+        "evidence": "DataServer/DSprotocol.cpp:653"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDQuestKillCountSaveRecv"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/Quest.cpp::CQuest::GDQuestKillCountSaveRecv"
+        ],
+        "verdict": "一致",
+        "diff": "S13 一功能一类，请求结构字段同集",
+        "evidence": "DataServer/DataServer/Quest.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无任务族",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x0C；主侧 :14-20 注释给出逐字段偏移",
+        "diff": "字段偏移 Name@23(11B)/QuestIndex@36/MonsterClass1..5@40..56/KillCount1..5@60..76/CharacterIndex i64@80 与原版入参读取一致；该支**无回帧**（原版 LABEL_182 只关游标），主侧亦不回"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "任务击杀保存请求的字段载体。四季同职责（S16 无），零回帧终态也与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler.RestoreRow::RestoreRow@53": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "IGCN 血缘 DS 无 0xFE 离线找回列表族",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 的找回族是背包物品找回（WZ_GETLOADRESTOREINVENTORY），未见离线列表支；职责面不同，不据此判我方缺",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xFE → sub_140061E40",
+        "diff": "三字段行载体（Account 11B / Name 11B / Type 1B，NUL 补齐）与主侧 :52 注释声明的帧内布局一致；纯载体不含分支与副作用"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xFE/01 离线找回列表的行载体。四季无该族、原版有 ⇒ 按原版裁定，属忠实还原。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs::CSiegeGuildSetHandler::BuildResponse@77": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqCastleSiegeGuildSet"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 0x87 支同样回定长结果帧并带组号与结果；字段承载集等价",
+        "evidence": "DataServer/DSprotocol.cpp:716"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqCastleSiegeGuildSet"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:716"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet"
+        ],
+        "verdict": "一致",
+        "diff": "S13 用 WZ_CS_SETSIEGEGUILDINFO 族并回结果帧，职责等价",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/CastleSiege.cpp::CastleSiege"
+        ],
+        "verdict": "一致",
+        "diff": "S16 攻城登记在同域实现；回帧形态按各自协议栈，职责等价",
+        "evidence": "Server_Link/CastleSiege.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x87 → sub_140026600（DELETE MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = %d）",
+        "diff": "20B 帧 [12..15]=result、[16..17]=MapSvrGroup 与原版栈帧一致；主侧注释记录曾把组号写到 [10..11]（帧头区），已纠"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x87 公会设定 20B 结果帧：result + 组号。四季与原版同职责，偏移以原版栈帧为准。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 4,
+    "一致": 4,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

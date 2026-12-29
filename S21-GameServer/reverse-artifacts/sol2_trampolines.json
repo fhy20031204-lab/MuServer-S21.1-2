@@ -1,0 +1,2669 @@
+[
+ {
+  "tramp": "0x1400f8fd0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 169,
+  "body": "__int64 __fastcall sub_1400F8FD0(__int64 a1)\n{\n  __int64 v2; // rax\n  __int64 v3; // rcx\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_1400FE970(v3, a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400f9000",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 169,
+  "body": "__int64 __fastcall sub_1400F9000(__int64 a1)\n{\n  __int64 v2; // rax\n  __int64 v3; // rcx\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_1400FEB10(v3, a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400f9030",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 169,
+  "body": "__int64 __fastcall sub_1400F9030(__int64 a1)\n{\n  __int64 v2; // rax\n  __int64 v3; // rcx\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_1400FECE0(v3, a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400f9060",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 205,
+  "body": "__int64 __fastcall sub_1400F9060(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return (*(__int64 (__fastcall **)(__int64, _QWORD))(v2 + 280))(a1, *(_QWORD *)(v2 + 296));\n}\n"
+ },
+ {
+  "tramp": "0x1400ff1d0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_1400FF1D0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_1400FF140(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400ff2f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_1400FF2F0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_1400FF260(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400ff3b0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_1400FF3B0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_1400FF320(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x1400ff460",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 193,
+  "body": "__int64 __fastcall sub_1400FF460(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return luaL_error(a1, aSolCannotWrite);\n}\n/* Orphan comments:\n\"sol: cannot write to a readonly property\"\n*/\n"
+ },
+ {
+  "tramp": "0x1400ff500",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_1400FF500(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_1400FF490(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010d290",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010D290(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010D200(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010d3b0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010D3B0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010D320(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010d4d0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010D4D0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010D440(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010d640",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010D640(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010D5D0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010d940",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010D940(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010D8D0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010dc40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010DC40(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010DBB0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010dd30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 200,
+  "body": "__int64 __fastcall sub_14010DD30(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return luaL_error(a1, aSolCannotWrite_0);\n}\n/* Orphan comments:\n\"sol: cannot write to a sol::readonly variable\"\n*/\n"
+ },
+ {
+  "tramp": "0x14010de50",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010DE50(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010DDC0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010df70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010DF70(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010DEF0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010e130",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010E130(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010E020(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010e250",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010E250(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010E1C0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010e370",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010E370(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010E2E0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010e590",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010E590(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010E480(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010e750",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010E750(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010E640(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010e910",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010E910(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010E800(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010e9d0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010E9D0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010E940(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010eae0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010EAE0(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010EA70(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010ed90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010ED90(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010ED10(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010ee30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_14010EE30(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_14010EDC0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14010f0f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010F0F0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010EFE0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010fdb0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010FDB0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010FCA0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14010ff70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14010FF70(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14010FE60(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140110430",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140110430(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140110320(a1);\n}\n"
+ },
+ {
+  "tramp": "0x1401105f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_1401105F0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_1401104E0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140110a90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 241,
+  "body": "__int64 __fastcall sub_140110A90(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  __int64 v5; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  sub_14011FE60(a1, 1, &v5);\n  return sub_14011E420(v3, v2, a1, 3);\n}\n"
+ },
+ {
+  "tramp": "0x140110d80",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140110D80(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140110C70(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140110f40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140110F40(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140110E30(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140111320",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140111320(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140111210(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140111550",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 148,
+  "body": "__int64 __fastcall sub_140111550(__int64 a1)\n{\n  int *v2; // rax\n\n  v2 = (int *)lua_touserdata(a1, 4293966294LL);\n  return sub_1401114C0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x140111990",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140111990(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140111880(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011d840",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 395,
+  "body": "__int64 __fastcall sub_14011D840(__int64 a1)\n{\n  unsigned __int8 (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (unsigned __int8 (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_140087AD0(a1, 1, &v5);\n  LODWORD(v2) = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14011d8b0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 234,
+  "body": "__int64 __fastcall sub_14011D8B0(__int64 a1)\n{\n  unsigned __int8 (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (unsigned __int8 (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_140117DF0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011d8e0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 369,
+  "body": "__int64 __fastcall sub_14011D8E0(__int64 a1)\n{\n  int (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v4; // rbx\n  __int64 v6; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (int (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  v3 = sub_140087AD0(a1, 1, &v6);\n  v4 = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v4);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14011d950",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 212,
+  "body": "__int64 __fastcall sub_14011D950(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_140117FC0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011da40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 250,
+  "body": "__int64 __fastcall sub_14011DA40(__int64 a1)\n{\n  unsigned __int8 (__fastcall **v2)(__int64, _QWORD, _QWORD); // rax\n\n  v2 = (unsigned __int8 (__fastcall **)(__int64, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_14011D980(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011da70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011DA70(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140118130(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011daa0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 318,
+  "body": "__int64 __fastcall sub_14011DAA0(__int64 a1)\n{\n  void (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (void (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_140087AD0(a1, 1, &v5);\n  (*v2)(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14011db00",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 228,
+  "body": "__int64 __fastcall sub_14011DB00(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, _QWORD, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_140118350(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011db30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_14011DB30(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_140087AD0(a1, 1, &v6);\n  return sub_140122800(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x14011db90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 236,
+  "body": "__int64 __fastcall sub_14011DB90(__int64 a1)\n{\n  unsigned __int8 (__fastcall **v2)(__int64, __int64); // rax\n\n  v2 = (unsigned __int8 (__fastcall **)(__int64, __int64))lua_touserdata(a1, 4293966294LL);\n  return sub_140118520(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011dbc0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011DBC0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140118630(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011e7f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011E7F0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14011FBE0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011ef60",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_14011EF60(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_140121D40();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011efa0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_14011EFA0(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_140121E80();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011efe0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_14011EFE0(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_140121FD0();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f020",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_14011F020(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_140122120();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f060",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_14011F060(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_140122260();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f280",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011F280(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140121190(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011f2b0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011F2B0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140120FF0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011f2e0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011F2E0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140120E50(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011f450",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011F450(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140120CB0(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011f7a0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_14011F7A0(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140120B10(a1);\n}\n"
+ },
+ {
+  "tramp": "0x14011f7d0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 212,
+  "body": "__int64 __fastcall sub_14011F7D0(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_14011E820(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f800",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 212,
+  "body": "__int64 __fastcall sub_14011F800(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_14011E920(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f830",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 212,
+  "body": "__int64 __fastcall sub_14011F830(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_14011EA20(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14011f860",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_14011F860(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_14011FD80(a1, 1, &v6);\n  return sub_1401226E0(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x14011f8c0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 395,
+  "body": "__int64 __fastcall sub_14011F8C0(__int64 a1)\n{\n  unsigned __int8 (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (unsigned __int8 (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14011f930",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 397,
+  "body": "__int64 __fastcall sub_14011F930(__int64 a1)\n{\n  unsigned __int16 (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (unsigned __int16 (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14011f9a0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 379,
+  "body": "__int64 __fastcall sub_14011F9A0(__int64 a1)\n{\n  __int64 (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (__int64 (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14011fa10",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 230,
+  "body": "__int64 __fastcall sub_14011FA10(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, char **, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, char **, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_14011EE10(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x14012b1b0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "WORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 955,
+  "body": "__int64 __fastcall sub_14012B1B0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int16 v6; // ax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_1400879F0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_WORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_1400879F0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int16 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012b090",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 951,
+  "body": "__int64 __fastcall sub_14012B090(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  char v6; // al\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_1400879F0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_BYTE *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_1400879F0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int8 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012af70",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 949,
+  "body": "__int64 __fastcall sub_14012AF70(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_1400879F0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_1400879F0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012ae80",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 766,
+  "body": "__int64 __fastcall sub_14012AE80(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  unsigned __int8 *v6; // rbx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v7 = 0;\n      v5 = sub_1400879F0(a1, 1, &v7);\n      *(_BYTE *)(v2 + v5) = (unsigned int)lua_toboolean(a1, 2) != 0;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v7 = 0;\n    v6 = (unsigned __int8 *)(sub_1400879F0(a1, 1, &v7) + v2);\n    lua_settop(a1, 0);\n    lua_pushboolean(a1, *v6);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012ad60",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 949,
+  "body": "__int64 __fastcall sub_14012AD60(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_140087AD0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_140087AD0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012ac40",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 951,
+  "body": "__int64 __fastcall sub_14012AC40(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  char v6; // al\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_140087AD0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_BYTE *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_140087AD0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int8 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012ab20",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "WORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 946,
+  "body": "__int64 __fastcall sub_14012AB20(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int16 v6; // ax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_140087AD0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_WORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_140087AD0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(__int16 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012aa00",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "WORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 955,
+  "body": "__int64 __fastcall sub_14012AA00(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int16 v6; // ax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_140087AD0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_WORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_140087AD0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int16 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a900",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "number"
+  ],
+  "body_len": 720,
+  "body": "__int64 __fastcall sub_14012A900(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  float v6; // xmm1_4\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v7 = 0;\n      v5 = sub_140087AD0(a1, 1, &v7);\n      v6 = lua_tonumberx(a1, 2, 0);\n      *(float *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v7 = 0;\n    sub_140087AD0(a1, 1, &v7);\n    lua_settop(a1, 0);\n    lua_pushnumber(a1);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a7e0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 940,
+  "body": "__int64 __fastcall sub_14012A7E0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_140087AD0(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_140087AD0(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a6f0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 766,
+  "body": "__int64 __fastcall sub_14012A6F0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  unsigned __int8 *v6; // rbx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v7 = 0;\n      v5 = sub_140087AD0(a1, 1, &v7);\n      *(_BYTE *)(v2 + v5) = (unsigned int)lua_toboolean(a1, 2) != 0;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v7 = 0;\n    v6 = (unsigned __int8 *)(sub_140087AD0(a1, 1, &v7) + v2);\n    lua_settop(a1, 0);\n    lua_pushboolean(a1, *v6);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a5d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 940,
+  "body": "__int64 __fastcall sub_14012A5D0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FF40(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FF40(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a530",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 460,
+  "body": "__int64 __fastcall sub_14012A530(__int64 a1)\n{\n  int v2; // ebx\n  __int64 v4; // rdi\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v5 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_gettop(a1) != 1 )\n    // \"sol: incorrect number of arguments to member variable function\"\n    return luaL_error(a1, aSolIncorrectNu);\n  v5 = 0;\n  v4 = sub_14011FE60(a1, 1, &v5);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, *(int *)(v4 + v2));\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14012a490",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 463,
+  "body": "__int64 __fastcall sub_14012A490(__int64 a1)\n{\n  int v2; // ebx\n  __int64 v4; // rdi\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v5 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_gettop(a1) != 1 )\n    // \"sol: incorrect number of arguments to member variable function\"\n    return luaL_error(a1, aSolIncorrectNu);\n  v5 = 0;\n  v4 = sub_14011FE60(a1, 1, &v5);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, *(_QWORD *)(v4 + v2));\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14012a370",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 940,
+  "body": "__int64 __fastcall sub_14012A370(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a260",
+  "refs": 1,
+  "kind": "string",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [
+   "1"
+  ],
+  "push_num": [],
+  "body_len": 897,
+  "body": "__int64 __fastcall sub_14012A260(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rsi\n  char *v6; // rax\n  char v7; // cl\n  unsigned __int8 *v8; // rbx\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      v6 = (char *)lua_tolstring(a1, 2, &v9);\n      if ( v9 )\n        v7 = *v6;\n      else\n        v7 = 0;\n      *(_BYTE *)(v2 + v5) = v7;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = (unsigned __int8 *)(sub_14011FE60(a1, 1, &v9) + v2);\n    lua_settop(a1, 0);\n    LOWORD(v9) = *v8;\n    lua_pushlstring(a1, &v9, 1);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a140",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "WORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 955,
+  "body": "__int64 __fastcall sub_14012A140(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int16 v6; // ax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_WORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int16 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x14012a020",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "DWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 949,
+  "body": "__int64 __fastcall sub_14012A020(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  int v6; // eax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_DWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned int *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129f00",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 951,
+  "body": "__int64 __fastcall sub_140129F00(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  char v6; // al\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_BYTE *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(unsigned __int8 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129de0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "WORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 946,
+  "body": "__int64 __fastcall sub_140129DE0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int16 v6; // ax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_WORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(__int16 *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129cc0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 947,
+  "body": "__int64 __fastcall sub_140129CC0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int64 v6; // rax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_QWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    lua_pushinteger(a1, *(_QWORD *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129bc0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "number"
+  ],
+  "body_len": 720,
+  "body": "__int64 __fastcall sub_140129BC0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  float v6; // xmm1_4\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v7 = 0;\n      v5 = sub_14011FE60(a1, 1, &v7);\n      v6 = lua_tonumberx(a1, 2, 0);\n      *(float *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v7 = 0;\n    sub_14011FE60(a1, 1, &v7);\n    lua_settop(a1, 0);\n    lua_pushnumber(a1);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129ab0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 989,
+  "body": "__int64 __fastcall sub_140129AB0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rsi\n  __int64 v6; // rax\n  __int64 *v7; // rbx\n  __int64 v8; // rbx\n  __int128 *v9; // rax\n  __int64 v10; // [rsp+48h] [rbp+10h] BYREF\n  __int64 v11; // [rsp+50h] [rbp+18h] BYREF\n\n  v10 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v10 = 0;\n      v11 = 0;\n      v5 = sub_14011FE60(a1, 1, &v10);\n      if ( (unsigned int)lua_type(a1, 2) )\n        v6 = sub_14011FE60(a1, 2, &v11);\n      else\n        v6 = 0;\n      *(_QWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v10 = 0;\n    v7 = (__int64 *)(sub_14011FE60(a1, 1, &v10) + v2);\n    lua_settop(a1, 0);\n    v8 = *v7;\n    v9 = sub_140113870();\n    return sub_14011DE10(a1, v9, v8);\n  }\n}\n"
+ },
+ {
+  "tramp": "0x1401299c0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "BYTE"
+  ],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 766,
+  "body": "__int64 __fastcall sub_1401299C0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  unsigned __int8 *v6; // rbx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v7 = 0;\n      v5 = sub_14011FE60(a1, 1, &v7);\n      *(_BYTE *)(v2 + v5) = (unsigned int)lua_toboolean(a1, 2) != 0;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v7 = 0;\n    v6 = (unsigned __int8 *)(sub_14011FE60(a1, 1, &v7) + v2);\n    lua_settop(a1, 0);\n    lua_pushboolean(a1, *v6);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129830",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1601,
+  "body": "__int64 __fastcall sub_140129830(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rax\n  __int64 v6; // rdx\n  __int64 v7; // rcx\n  __int64 v8; // rsi\n  __int128 *v9; // rax\n  __int64 v10; // rax\n  __int64 *v11; // rbx\n  const char *v12; // rax\n  __int64 v13; // [rsp+20h] [rbp-48h]\n  _QWORD v14[5]; // [rsp+40h] [rbp-28h] BYREF\n  __int64 v15; // [rsp+78h] [rbp+10h] BYREF\n  int v16; // [rsp+80h] [rbp+18h] BYREF\n  int n3; // [rsp+84h] [rbp+1Ch]\n\n  v15 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v16 = v2;\n  n3 = 3;\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v15 = 0;\n      v5 = sub_14011FE60(a1, 1, &v15);\n      return sub_14011E420(v7, v6, a1, 2u, v13, &v16, v5);\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v15 = 0;\n    v8 = sub_14011FE60(a1, 1, &v15) + v2;\n    lua_settop(a1, 0);\n    v9 = sub_1401143A0();\n    if ( *((_QWORD *)v9 + 3) > 0xFu )\n      v9 = *(__int128 **)v9;\n    v14[0] = a1;\n    v14[1] = v9;\n    v14[2] = sub_140141070;\n    if ( v8 )\n    {\n      v10 = lua_newuserdatauv(a1, 15, 1);\n      v11 = (__int64 *)(v10 + (-(int)v10 & 7));\n      if ( !v11 )\n      {\n        lua_settop(a1, 4294967294LL);\n        v12 = (const char *)sub_14011CE90();\n        if ( *((_QWORD *)v12 + 3) > 0xFu )\n          v12 = *(const char **)v12;\n        luaL_error(a1, \"cannot properly align memory for '%s'\", v12);\n      }\n      sub_14002AB70(v14);\n      *v11 = v8;\n    }\n    else\n    {\n      lua_pushnil(a1);\n    }\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x1401296d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [
+   "integer",
+   "number"
+  ],
+  "body_len": 1040,
+  "body": "__int64 __fastcall sub_1401296D0(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rdi\n  __int64 v6; // rax\n  double X; // xmm0_8\n  __int64 v8; // rdi\n  __int64 v9; // [rsp+38h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v9 = 0;\n      v5 = sub_14011FE60(a1, 1, &v9);\n      if ( (unsigned int)lua_isinteger(a1, 2) )\n      {\n        v6 = lua_tointegerx(a1, 2, 0);\n      }\n      else\n      {\n        X = lua_tonumberx(a1, 2, 0);\n        v6 = llround(X);\n      }\n      *(_QWORD *)(v2 + v5) = v6;\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v9 = 0;\n    v8 = sub_14011FE60(a1, 1, &v9);\n    lua_settop(a1, 0);\n    if ( *(_QWORD *)(v8 + v2) > 0x7FFFFFFFFFFFFFFFuLL )\n      lua_pushnumber(a1);\n    else\n      lua_pushinteger(a1, *(_QWORD *)(v8 + v2));\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140129530",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "DWORD",
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1762,
+  "body": "__int64 __fastcall sub_140129530(__int64 a1)\n{\n  int v2; // ebx\n  int v3; // eax\n  __int64 v5; // rsi\n  _DWORD *v6; // rax\n  _DWORD *v7; // r9\n  __int64 v8; // rdx\n  __int64 v9; // rsi\n  _QWORD *v10; // rax\n  __int64 v11; // rax\n  __int64 *v12; // rbx\n  __int64 v13; // rdx\n  __int64 v14; // rcx\n  __int64 v15; // r8\n  __int64 v16; // rax\n  _QWORD v17[7]; // [rsp+20h] [rbp-38h] BYREF\n  __int64 v18; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v19; // [rsp+70h] [rbp+18h] BYREF\n\n  v18 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = lua_gettop(a1) - 1;\n  if ( v3 )\n  {\n    if ( v3 == 1 )\n    {\n      v18 = 0;\n      v19 = 0;\n      v5 = sub_14011FE60(a1, 1, &v18);\n      v6 = (_DWORD *)sub_140121330(a1, 2, &v19);\n      v7 = v6 + 4;\n      v8 = 0;\n      do\n        *(_DWORD *)(v5 + v2 + 4 * v8++) = *v6++;\n      while ( v6 != v7 );\n      lua_settop(a1, 0);\n      return 0;\n    }\n    else\n    {\n      // \"sol: incorrect number of arguments to member variable function\"\n      return luaL_error(a1, aSolIncorrectNu);\n    }\n  }\n  else\n  {\n    v18 = 0;\n    v9 = sub_14011FE60(a1, 1, &v18) + v2;\n    lua_settop(a1, 0);\n    v10 = (_QWORD *)sub_14013F120();\n    if ( v10[3] > 0xFu )\n      v10 = (_QWORD *)*v10;\n    v17[0] = a1;\n    v17[1] = v10;\n    v17[2] = sub_1401411B0;\n    if ( v9 )\n    {\n      v11 = lua_newuserdatauv(a1, 15, 1);\n      v12 = (__int64 *)(v11 + (-(int)v11 & 7));\n      if ( !v12 )\n      {\n        lua_settop(a1, 4294967294LL);\n        v16 = sub_1401429C0(v14, v13, v15);\n        if ( *(_QWORD *)(v16 + 24) > 0xFu )\n          v16 = *(_QWORD *)v16;\n        luaL_error(a1, \"cannot properly align memory for '%s'\", (const char *)v16);\n      }\n      sub_14002AB70(v17);\n      *v12 = v9;\n    }\n    else\n    {\n      lua_pushnil(a1);\n    }\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140128f40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "DWORD",
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1771,
+  "body": "// Hidden C++ exception states: #wind=2\n__int64 __fastcall sub_140128F40(__int64 a1)\n{\n  int top; // esi\n  _QWORD *v3; // rax\n  _QWORD *v4; // rbx\n  int v5; // ebx\n  int n2; // esi\n  __int64 v7; // rbp\n  __int64 v8; // rcx\n  __int64 v9; // rbx\n  int v11; // [rsp+20h] [rbp-68h] BYREF\n  __int64 v12; // [rsp+28h] [rbp-60h]\n  _QWORD v13[3]; // [rsp+30h] [rbp-58h] BYREF\n  _QWORD v14[8]; // [rsp+48h] [rbp-40h] BYREF\n\n  if ( dword_144828AA8 > *(_DWORD *)(*(_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + 16LL) )\n  {\n    sub_1404FFB1C(&dword_144828AA8);\n    if ( dword_144828AA8 == -1 )\n    {\n      qword_144828AA0 = (__int64)sub_1401132F0();\n      sub_1404FFAB0(&dword_144828AA8);\n    }\n  }\n  top = lua_gettop(a1);\n  if ( top <= 0 )\n    goto LABEL_10;\n  v3 = sub_1401131C0();\n  v4 = v3;\n  if ( v3[3] > 0xFu )\n    v4 = (_QWORD *)*v3;\n  if ( (int)lua_gettop(a1) < 1 )\n    goto LABEL_10;\n  lua_getfield(a1, 4293966296LL, v4);\n  if ( (unsigned int)lua_compare(a1, 0xFFFFFFFFLL, 1, 0) != 1 )\n  {\n    lua_settop(a1, 4294967294LL);\nLABEL_10:\n    v5 = 0;\n    goto LABEL_11;\n  }\n  lua_settop(a1, 4294967294LL);\n  v5 = 1;\nLABEL_11:\n  n2 = top - v5;\n  v7 = sub_1401200F0(a1);\n  v12 = a1;\n  lua_pushvalue(a1, 0xFFFFFFFFLL);\n  v11 = luaL_ref(a1, 4293966296LL);\n  v8 = qword_144828AA0;\n  if ( *(_QWORD *)(qword_144828AA0 + 24) > 0xFu )\n    v8 = *(_QWORD *)qword_144828AA0;\n  v13[0] = a1;\n  v13[1] = v8;\n  v13[2] = sub_1401201B0;\n  lua_rotate(a1, 1, 1);\n  v14[0] = v7;\n  v14[1] = &v11;\n  v14[2] = v13;\n  sub_140120320((__int64)v14, a1, n2, v5 + 1);\n  v9 = v12;\n  if ( v12 )\n  {\n    lua_rawgeti(v12, 4293966296LL, v11);\n    if ( v9 != v12 )\n      lua_xmove(v12, v9, 1);\n  }\n  else\n  {\n    lua_pushnil(0);\n  }\n  if ( v12 && v11 != -2 )\n    luaL_unref(v12, 4293966296LL);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013cd90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 202,
+  "body": "__int64 __fastcall sub_14013CD90(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_14011E820(a1, (void (__fastcall **)(__int64, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x14013cd60",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 202,
+  "body": "__int64 __fastcall sub_14013CD60(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_14011E920(a1, (void (__fastcall **)(__int64, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x14013cd30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 202,
+  "body": "__int64 __fastcall sub_14013CD30(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_14011EA20(a1, (void (__fastcall **)(__int64, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x14013ccd0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 512,
+  "body": "__int64 __fastcall sub_14013CCD0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_14011FD80(a1, 1, &v8);\n  return sub_1401226E0(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (void (__fastcall **)(__int64, void **, _QWORD))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x14013cc60",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 382,
+  "body": "__int64 __fastcall sub_14013CC60(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*(unsigned __int8 (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013cbf0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 383,
+  "body": "__int64 __fastcall sub_14013CBF0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*(unsigned __int16 (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013cb80",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 374,
+  "body": "__int64 __fastcall sub_14013CB80(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_14011FD80(a1, 1, &v5);\n  LODWORD(v2) = (*(__int64 (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013cb50",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 211,
+  "body": "__int64 __fastcall sub_14013CB50(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_14011EE10(a1, (void (__fastcall **)(__int64, char **, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x140140e60",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 824,
+  "body": "__int64 __fastcall sub_140140E60(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  __int64 v9; // rbx\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v11 = 0;\n  v4 = (int (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v11);\n    v5 = HIDWORD(v11);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v4(v1, v7);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v9);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140fb0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 826,
+  "body": "__int64 __fastcall sub_140140FB0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned __int8 v7; // al\n  double X; // xmm0_8\n  __int64 v9; // rbx\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v11 = 0;\n  v4 = (int (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v11);\n    v5 = HIDWORD(v11);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v4(v1, v7);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v9);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140f20",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 487,
+  "body": "__int64 __fastcall sub_140140F20(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140e10",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 226,
+  "body": "__int64 __fastcall sub_140140E10(__int64 a1)\n{\n  int (*v2)(void); // rax\n  __int64 v3; // rbx\n\n  v2 = (int (*)(void))lua_touserdata(a1, 4293966294LL);\n  v3 = v2();\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v3);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140dd0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 221,
+  "body": "__int64 __fastcall sub_140140DD0(__int64 a1)\n{\n  __int64 sub_14003F030; // [rsp+38h] [rbp+10h] BYREF\n\n  sub_14003F030 = 0;\n  sub_14003F030 = lua_touserdata(a1, 4293966294LL);\n  return sub_1401449F0(a1, &sub_14003F030);\n}\n"
+ },
+ {
+  "tramp": "0x140140d40",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 458,
+  "body": "__int64 __fastcall sub_140140D40(__int64 a1)\n{\n  int (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  __int64 v5; // rbx\n\n  v2 = (int (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140c40",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1194,
+  "body": "__int64 __fastcall sub_140140C40(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, _QWORD, _QWORD); // rbx\n  int v5; // esi\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // esi\n  unsigned int v11; // r14d\n  unsigned int v12; // eax\n  double X_1; // xmm0_8\n  unsigned int v14; // ebx\n  __int64 v16; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v16 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v16 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v16);\n    v5 = HIDWORD(v16);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v7 + 1;\n  v11 = v8;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v12 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v10, 0);\n    v12 = llround(X_1);\n  }\n  v14 = v4(v1, v11, v12);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v14);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140ba0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 767,
+  "body": "__int64 __fastcall sub_140140BA0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, __int64); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  __int64 v8; // rax\n  double X; // xmm0_8\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v11 = 0;\n  v5 = (void (__fastcall *)(__int64, __int64))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v11);\n    v4 = HIDWORD(v11);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v5(v1, v8);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140140ad0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 908,
+  "body": "__int64 __fastcall sub_140140AD0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, __int64, __int64); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  __int64 v8; // rax\n  double X; // xmm0_8\n  __int64 v10; // r14\n  __int64 v11; // r8\n  __int64 v13; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v13 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v13 = 0;\n  v5 = (void (__fastcall *)(__int64, __int64, __int64))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v13);\n    v4 = HIDWORD(v13);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  LOBYTE(v11) = (unsigned int)lua_toboolean(a1, v7 + 1) != 0;\n  v5(v1, v10, v11);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401409e0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1097,
+  "body": "__int64 __fastcall sub_1401409E0(__int64 a1)\n{\n  __int64 v1; // r14\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, __int64, bool, __int64); // rbx\n  int v5; // ebp\n  __int64 v6; // rax\n  unsigned int v7; // ebp\n  __int64 v8; // rax\n  double X; // xmm0_8\n  __int64 v10; // r15\n  bool v11; // di\n  __int64 v12; // r9\n  unsigned int v13; // ebx\n  __int64 v15; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v15 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v15 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, __int64, bool, __int64))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v15);\n    v5 = HIDWORD(v15);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  v11 = (unsigned int)lua_toboolean(a1, v7 + 1) != 0;\n  LOBYTE(v12) = (unsigned int)lua_toboolean(a1, v7 + 2) != 0;\n  v13 = v4(v1, v10, v11, v12);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v13);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401408e0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 980,
+  "body": "__int64 __fastcall sub_1401408E0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, _QWORD, __int64, __int64); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // r14d\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // ebp\n  __int64 v9; // rdi\n  __int64 v10; // rax\n  __int64 v12; // [rsp+48h] [rbp+10h] BYREF\n\n  v12 = 0;\n  v2 = (void (__fastcall *)(_QWORD, _QWORD, __int64, __int64))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v12 = 0x200000001LL;\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  v9 = sub_140148AF0(a1, 3, &v12);\n  v10 = sub_140148AF0(a1, (unsigned int)(HIDWORD(v12) + 1), &v12);\n  v2(v5, v8, v9, v10);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401408a0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 175,
+  "body": "__int64 __fastcall sub_1401408A0(__int64 a1)\n{\n  void (*v2)(void); // rax\n\n  v2 = (void (*)(void))lua_touserdata(a1, 4293966294LL);\n  v2();\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140140800",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 772,
+  "body": "__int64 __fastcall sub_140140800(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, _QWORD); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned __int8 v8; // al\n  double X; // xmm0_8\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v11 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v11);\n    v4 = HIDWORD(v11);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v5(v1, v8);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140140770",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 466,
+  "body": "__int64 __fastcall sub_140140770(__int64 a1)\n{\n  __int64 v2; // rax\n  int (__fastcall *v3)(__int64); // rbx\n  __int64 v4; // rax\n  __int64 v5; // rbx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v7 = 0;\n  v3 = (int (__fastcall *)(__int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n    v4 = sub_140087AD0(a1, 1, &v7);\n  else\n    v4 = 0;\n  v5 = v3(v4);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401406a0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 754,
+  "body": "__int64 __fastcall sub_1401406A0(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // esi\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v2(v5, v6);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140560",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1298,
+  "body": "__int64 __fastcall sub_140140560(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, _QWORD, _QWORD, _QWORD); // r14\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  unsigned int v9; // eax\n  double X_2; // xmm0_8\n  unsigned int v11; // ebx\n  unsigned int v12; // eax\n  double X_3; // xmm0_8\n  unsigned int v14; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  if ( (unsigned int)lua_isinteger(a1, 3) )\n  {\n    v9 = lua_tointegerx(a1, 3, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, 3, 0);\n    v9 = llround(X_2);\n  }\n  v11 = v9;\n  if ( (unsigned int)lua_isinteger(a1, 4) )\n  {\n    v12 = lua_tointegerx(a1, 4, 0);\n  }\n  else\n  {\n    X_3 = lua_tonumberx(a1, 4, 0);\n    v12 = llround(X_3);\n  }\n  v14 = v2(v5, v8, v11, v12);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v14);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140470",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1094,
+  "body": "__int64 __fastcall sub_140140470(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, _QWORD, _QWORD); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // esi\n  unsigned int v11; // r14d\n  unsigned int v12; // eax\n  double X_1; // xmm0_8\n  __int64 v15; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v15 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v15 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v15);\n    v4 = HIDWORD(v15);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v7 + 1;\n  v11 = v8;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v12 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v10, 0);\n    v12 = llround(X_1);\n  }\n  v5(v1, v11, v12);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401403a0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 764,
+  "body": "__int64 __fastcall sub_1401403A0(__int64 a1)\n{\n  __int64 v2; // rax\n  int (__fastcall *v3)(__int64, __int64); // rbx\n  int v4; // eax\n  __int64 v5; // rbp\n  unsigned int v6; // esi\n  __int64 v7; // rax\n  __int64 v8; // rbx\n  __int64 v10; // [rsp+58h] [rbp+10h] BYREF\n\n  v10 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v10 = 0;\n  v3 = (int (__fastcall *)(__int64, __int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14014F600(a1, 1, &v10);\n    v4 = HIDWORD(v10);\n  }\n  else\n  {\n    v4 = 1;\n    v10 = 0x100000001LL;\n    v5 = 0;\n  }\n  v6 = v4 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v4 + 1)) )\n    v7 = sub_14014F600(a1, v6, &v10);\n  else\n    v7 = 0;\n  v8 = v3(v5, v7);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140310",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 466,
+  "body": "__int64 __fastcall sub_140140310(__int64 a1)\n{\n  __int64 v2; // rax\n  int (__fastcall *v3)(__int64); // rbx\n  __int64 v4; // rax\n  __int64 v5; // rbx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v7 = 0;\n  v3 = (int (__fastcall *)(__int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n    v4 = sub_14011FE60(a1, 1, &v7);\n  else\n    v4 = 0;\n  v5 = v3(v4);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140200",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 1095,
+  "body": "__int64 __fastcall sub_140140200(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, __int64, _QWORD); // rbx\n  int v5; // eax\n  __int64 v6; // r14\n  unsigned int v7; // esi\n  __int64 v8; // rax\n  unsigned int v9; // esi\n  unsigned int v10; // eax\n  double X; // xmm0_8\n  __int64 v12; // rbx\n  __int64 v14; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v14 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v14 = 0;\n  v4 = (int (__fastcall *)(__int64, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14014F600(a1, 1, &v14);\n    v5 = HIDWORD(v14);\n  }\n  else\n  {\n    v5 = 1;\n    v14 = 0x100000001LL;\n    v6 = 0;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v5 + 1)) )\n  {\n    v8 = sub_14014F600(a1, v7, &v14);\n    v7 = HIDWORD(v14);\n    v1 = v8;\n  }\n  v9 = v7 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v9) )\n  {\n    v10 = lua_tointegerx(a1, v9, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v9, 0);\n    v10 = llround(X);\n  }\n  v12 = v4(v6, v1, v10);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v12);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140140110",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1058,
+  "body": "__int64 __fastcall sub_140140110(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, __int64, _QWORD); // rbx\n  __int64 v6; // r14\n  __int64 v7; // rax\n  unsigned int v8; // esi\n  __int64 v9; // rax\n  unsigned int v10; // esi\n  unsigned int v11; // eax\n  double X; // xmm0_8\n  __int64 v14; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v14 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v14 = 0;\n  v5 = (void (__fastcall *)(__int64, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v7 = sub_14014F600(a1, 1, &v14);\n    v4 = HIDWORD(v14);\n    v6 = v7;\n  }\n  else\n  {\n    v14 = 0x100000001LL;\n    v6 = 0;\n  }\n  v8 = v4 + 1;\n  if ( (unsigned int)lua_type(a1, v8) )\n  {\n    v9 = sub_14014F600(a1, v8, &v14);\n    v8 = HIDWORD(v14);\n    v1 = v9;\n  }\n  v10 = v8 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v11 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v10, 0);\n    v11 = llround(X);\n  }\n  v5(v6, v1, v11);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140140000",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 1095,
+  "body": "__int64 __fastcall sub_140140000(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, __int64, _QWORD); // rbx\n  int v5; // eax\n  __int64 v6; // r14\n  unsigned int v7; // esi\n  __int64 v8; // rax\n  unsigned int v9; // esi\n  unsigned int v10; // eax\n  double X; // xmm0_8\n  __int64 v12; // rbx\n  __int64 v14; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v14 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v14 = 0;\n  v4 = (int (__fastcall *)(__int64, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v14);\n    v5 = HIDWORD(v14);\n  }\n  else\n  {\n    v5 = 1;\n    v14 = 0x100000001LL;\n    v6 = 0;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v5 + 1)) )\n  {\n    v8 = sub_14011FE60(a1, v7, &v14);\n    v7 = HIDWORD(v14);\n    v1 = v8;\n  }\n  v9 = v7 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v9) )\n  {\n    v10 = lua_tointegerx(a1, v9, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v9, 0);\n    v10 = llround(X);\n  }\n  v12 = v4(v6, v1, v10);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v12);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013ffc0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 221,
+  "body": "__int64 __fastcall sub_14013FFC0(__int64 a1)\n{\n  __int64 sub_14003F030; // [rsp+38h] [rbp+10h] BYREF\n\n  sub_14003F030 = 0;\n  sub_14003F030 = lua_touserdata(a1, 4293966294LL);\n  return sub_140144940(a1, &sub_14003F030);\n}\n"
+ },
+ {
+  "tramp": "0x14013f9a0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 770,
+  "body": "__int64 __fastcall sub_14013F9A0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, _QWORD); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v11 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v11);\n    v4 = HIDWORD(v11);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v5(v1, v8);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013ff60",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 203,
+  "body": "__int64 __fastcall sub_14013FF60(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n\n  lua_touserdata(a1, 4293966294LL);\n  sub_140148980(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013feb0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_14013FEB0(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // ecx\n  int v5; // r9d\n  __int64 v6; // rax\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v6 = 0;\n  }\n  v9 = v6;\n  sub_140148800(v4, v3, a1, v5);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013fe00",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_14013FE00(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // ecx\n  int v5; // r9d\n  __int64 v6; // rax\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v6 = 0;\n  }\n  v9 = v6;\n  sub_1401486A0(v4, v3, a1, v5);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013fcf0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1432,
+  "body": "__int64 __fastcall sub_14013FCF0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // edi\n  void (__fastcall *v5)(__int64, _QWORD, _QWORD, _QWORD); // r15\n  __int64 v6; // rax\n  unsigned int v7; // edi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // r14d\n  int v11; // eax\n  __int64 v12; // rdx\n  unsigned int v13; // eax\n  double X_1; // xmm0_8\n  unsigned int v15; // edi\n  unsigned int v16; // esi\n  unsigned int v17; // eax\n  double X_2; // xmm0_8\n  __int64 v20; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v20 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v20 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v20);\n    v4 = HIDWORD(v20);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  v11 = lua_isinteger(a1, v7 + 1);\n  v12 = v7 + 1;\n  if ( v11 )\n  {\n    v13 = lua_tointegerx(a1, v12, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v12, 0);\n    v13 = llround(X_1);\n  }\n  v15 = v7 + 2;\n  v16 = v13;\n  if ( (unsigned int)lua_isinteger(a1, v15) )\n  {\n    v17 = lua_tointegerx(a1, v15, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v15, 0);\n    v17 = llround(X_2);\n  }\n  v5(v1, v10, v16, v17);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013fbc0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1215,
+  "body": "__int64 __fastcall sub_14013FBC0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, _QWORD, _QWORD, _QWORD); // r14\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  unsigned int v9; // eax\n  double X_2; // xmm0_8\n  unsigned int v11; // edi\n  unsigned int v12; // eax\n  double X_3; // xmm0_8\n\n  v2 = (void (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  if ( (unsigned int)lua_isinteger(a1, 3) )\n  {\n    v9 = lua_tointegerx(a1, 3, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, 3, 0);\n    v9 = llround(X_2);\n  }\n  v11 = v9;\n  if ( (unsigned int)lua_isinteger(a1, 4) )\n  {\n    v12 = lua_tointegerx(a1, 4, 0);\n  }\n  else\n  {\n    X_3 = lua_tonumberx(a1, 4, 0);\n    v12 = llround(X_3);\n  }\n  v2(v5, v8, v11, v12);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013faf0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 725,
+  "body": "__int64 __fastcall sub_14013FAF0(__int64 a1)\n{\n  int (__fastcall *v2)(_QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // esi\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  __int64 v8; // rbx\n\n  v2 = (int (__fastcall *)(_QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v2(v5, v6);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013fa40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 717,
+  "body": "__int64 __fastcall sub_14013FA40(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edi\n  void (__fastcall *v4)(__int64, __int64); // rbx\n  __int64 v5; // rbp\n  __int64 v6; // rax\n  __int64 v7; // rax\n  __int64 v9; // [rsp+58h] [rbp+10h] BYREF\n\n  v9 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v3 = 1;\n  v9 = 0;\n  v4 = (void (__fastcall *)(__int64, __int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v9);\n    v3 = HIDWORD(v9);\n    v5 = v6;\n  }\n  else\n  {\n    v9 = 0x100000001LL;\n    v5 = 0;\n  }\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v3 + 1)) )\n    v7 = sub_14011FE60(a1, (unsigned int)(v3 + 1), &v9);\n  else\n    v7 = 0;\n  v4(v5, v7);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013f8c0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 941,
+  "body": "__int64 __fastcall sub_14013F8C0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, _QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  unsigned int v9; // eax\n  double X_2; // xmm0_8\n\n  v2 = (void (__fastcall *)(_QWORD, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  if ( (unsigned int)lua_isinteger(a1, 3) )\n  {\n    v9 = lua_tointegerx(a1, 3, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, 3, 0);\n    v9 = llround(X_2);\n  }\n  v2(v5, v8, v9);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013f880",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 297,
+  "body": "__int64 __fastcall sub_14013F880(__int64 a1)\n{\n  bool (__fastcall *sub_14003F130)(unsigned int, int); // [rsp+38h] [rbp+10h] BYREF\n\n  sub_14003F130 = nullptr;\n  sub_14003F130 = (bool (__fastcall *)(unsigned int, int))lua_touserdata(a1, 4293966294LL);\n  return sub_140144890(a1, &sub_14003F130);\n}\n"
+ },
+ {
+  "tramp": "0x14013f800",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 407,
+  "body": "__int64 __fastcall sub_14013F800(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n\n  v2 = (void (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v2(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013f780",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 415,
+  "body": "__int64 __fastcall sub_14013F780(__int64 a1)\n{\n  __int64 v2; // rax\n  void (__fastcall *v3)(__int64); // rbx\n  __int64 v4; // rax\n  __int64 v6; // [rsp+38h] [rbp+10h] BYREF\n\n  v6 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  v3 = (void (__fastcall *)(__int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n    v4 = sub_14011FE60(a1, 1, &v6);\n  else\n    v4 = 0;\n  v3(v4);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013f6c0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 674,
+  "body": "__int64 __fastcall sub_14013F6C0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // esi\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n\n  v2 = (void (__fastcall *)(_QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v2(v5, v6);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x14013f600",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 793,
+  "body": "__int64 __fastcall sub_14013F600(__int64 a1)\n{\n  __int64 v2; // rax\n  unsigned __int8 (__fastcall *v3)(__int64, __int64); // rbx\n  int v4; // eax\n  __int64 v5; // rbp\n  unsigned int v6; // esi\n  __int64 v7; // rax\n  unsigned int v8; // ebx\n  __int64 v10; // [rsp+58h] [rbp+10h] BYREF\n\n  v10 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v10 = 0;\n  v3 = (unsigned __int8 (__fastcall *)(__int64, __int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14011FE60(a1, 1, &v10);\n    v4 = HIDWORD(v10);\n  }\n  else\n  {\n    v4 = 1;\n    v10 = 0x100000001LL;\n    v5 = 0;\n  }\n  v6 = v4 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v4 + 1)) )\n    v7 = sub_14011FE60(a1, v6, &v10);\n  else\n    v7 = 0;\n  v8 = v3(v5, v7);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013f510",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1024,
+  "body": "__int64 __fastcall sub_14013F510(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, _QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  unsigned int v9; // eax\n  double X_2; // xmm0_8\n  unsigned int v11; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  if ( (unsigned int)lua_isinteger(a1, 3) )\n  {\n    v9 = lua_tointegerx(a1, 3, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, 3, 0);\n    v9 = llround(X_2);\n  }\n  v11 = v2(v5, v8, v9);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v11);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013f450",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 853,
+  "body": "__int64 __fastcall sub_14013F450(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  unsigned int v9; // ebx\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v11 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v11);\n    v5 = HIDWORD(v11);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v4(v1, v7);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v9);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013f380",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 754,
+  "body": "__int64 __fastcall sub_14013F380(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // esi\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v2(v5, v6);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x14013f2f0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 495,
+  "body": "__int64 __fastcall sub_14013F2F0(__int64 a1)\n{\n  __int64 v2; // rax\n  unsigned __int8 (__fastcall *v3)(__int64); // rbx\n  __int64 v4; // rax\n  unsigned int v5; // ebx\n  __int64 v7; // [rsp+38h] [rbp+10h] BYREF\n\n  v7 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v7 = 0;\n  v3 = (unsigned __int8 (__fastcall *)(__int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n    v4 = sub_14011FE60(a1, 1, &v7);\n  else\n    v4 = 0;\n  v5 = v3(v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140143420",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 597,
+  "body": "__int64 __fastcall sub_140143420(__int64 a1)\n{\n  __int64 v2; // rsi\n  __int64 v3; // rbp\n  __int64 v4; // rax\n  double X; // xmm0_8\n  unsigned int v6; // ebx\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_140087AD0(a1, 1, &v8);\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v4 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 2, 0);\n    v4 = llround(X);\n  }\n  v6 = (*(unsigned __int8 (__fastcall **)(__int64, __int64))((-(int)v2 & 7) + v2))(v3, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401433c0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 530,
+  "body": "__int64 __fastcall sub_1401433C0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_140087AD0(a1, 1, &v8);\n  return sub_140122800(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (unsigned __int8 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140143390",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 210,
+  "body": "__int64 __fastcall sub_140143390(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_140118350(a1, (void (__fastcall **)(__int64, _QWORD, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x140143330",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 316,
+  "body": "__int64 __fastcall sub_140143330(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_140087AD0(a1, 1, &v5);\n  (*(void (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140143300",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140143300(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140118130(a1);\n}\n"
+ },
+ {
+  "tramp": "0x1401432d0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 221,
+  "body": "__int64 __fastcall sub_1401432D0(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_14011D980(a1, (unsigned __int8 (__fastcall **)(__int64, _QWORD, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x140143240",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 532,
+  "body": "__int64 __fastcall sub_140143240(__int64 a1)\n{\n  __int64 v2; // rsi\n  __int64 v3; // rbp\n  unsigned int v4; // eax\n  double X; // xmm0_8\n  __int64 v7; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v7 = 0;\n  v3 = sub_140087AD0(a1, 1, &v7);\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v4 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 2, 0);\n    v4 = llround(X);\n  }\n  (*(void (__fastcall **)(__int64, _QWORD))((-(int)v2 & 7) + v2))(v3, v4);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401431d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 368,
+  "body": "__int64 __fastcall sub_1401431D0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rbx\n  __int64 v6; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  v3 = sub_140087AD0(a1, 1, &v6);\n  v4 = (*(int (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v4);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140143130",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 601,
+  "body": "__int64 __fastcall sub_140143130(__int64 a1)\n{\n  __int64 v2; // rsi\n  __int64 v3; // rbp\n  unsigned int v4; // eax\n  double X; // xmm0_8\n  unsigned int v6; // ebx\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_140087AD0(a1, 1, &v8);\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v4 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 2, 0);\n    v4 = llround(X);\n  }\n  v6 = (*(unsigned __int8 (__fastcall **)(__int64, _QWORD))((-(int)v2 & 7) + v2))(v3, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401430c0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 382,
+  "body": "__int64 __fastcall sub_1401430C0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_140087AD0(a1, 1, &v5);\n  LODWORD(v2) = (*(unsigned __int8 (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401481e0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 867,
+  "body": "__int64 __fastcall sub_1401481E0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, _QWORD, __int64); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  __int64 v9; // rax\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n\n  v11 = 0;\n  v2 = (void (__fastcall *)(_QWORD, _QWORD, __int64))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v11 = 0x200000001LL;\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  v9 = sub_14011FD80(a1, 3, &v11);\n  v2(v5, v8, v9);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401480f0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 995,
+  "body": "__int64 __fastcall sub_1401480F0(__int64 a1)\n{\n  int (__fastcall *v2)(_QWORD, _QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebp\n  unsigned int v6; // eax\n  double X_1; // xmm0_8\n  unsigned int v8; // esi\n  unsigned int v9; // eax\n  double X_2; // xmm0_8\n  __int64 v11; // rbx\n\n  v2 = (int (__fastcall *)(_QWORD, _QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v6;\n  if ( (unsigned int)lua_isinteger(a1, 3) )\n  {\n    v9 = lua_tointegerx(a1, 3, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, 3, 0);\n    v9 = llround(X_2);\n  }\n  v11 = v2(v5, v8, v9);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v11);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140148080",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 278,
+  "body": "__int64 __fastcall sub_140148080(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  unsigned int v5; // ebx\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = (unsigned __int8)sub_140148980(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147f70",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 710,
+  "body": "__int64 __fastcall sub_140147F70(__int64 a1)\n{\n  double X; // xmm0_8\n  int v3; // edx\n  int v4; // r9d\n  double X_1; // xmm0_8\n  unsigned int v6; // ebx\n  int v8; // [rsp+88h] [rbp+20h] BYREF\n  int n2; // [rsp+8Ch] [rbp+24h]\n\n  lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    llround(X);\n  }\n  v8 = 1;\n  n2 = 2;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    llround(X_1);\n  }\n  v6 = (unsigned __int8)sub_14014E380((unsigned int)&v8, v3, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147f00",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 278,
+  "body": "__int64 __fastcall sub_140147F00(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  unsigned int v5; // ebx\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = (unsigned __int8)sub_14014D460(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147e80",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_140147E80(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64); // rbx\n  __int64 v6; // rax\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v8 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v8 = 0;\n  v5 = (void (__fastcall *)(__int64))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n    v4 = HIDWORD(v8);\n    v1 = v6;\n  }\n  lua_tonumberx(a1, (unsigned int)(v4 + 1), 0);\n  v5(v1);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140147d30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1378,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140147D30(__int64 a1)\n{\n  void (__fastcall *v2)(__int64, _QWORD, void **); // r14\n  int v3; // edi\n  __int64 v4; // rsi\n  unsigned int v5; // edi\n  unsigned int v6; // eax\n  double X; // xmm0_8\n  unsigned int v8; // ebp\n  __int64 v9; // rax\n  void *v10; // rcx\n  __int64 v12; // [rsp+20h] [rbp-68h] BYREF\n  void *Block[2]; // [rsp+28h] [rbp-60h] BYREF\n  __int64 v14; // [rsp+38h] [rbp-50h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-48h]\n\n  v2 = (void (__fastcall *)(__int64, _QWORD, void **))lua_touserdata(a1, 4293966294LL);\n  v12 = 0;\n  v3 = 1;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v4 = sub_14011FE60(a1, 1, &v12);\n    v3 = HIDWORD(v12);\n  }\n  else\n  {\n    v4 = 0;\n  }\n  v5 = v3 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v5) )\n  {\n    v6 = lua_tointegerx(a1, v5, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v5, 0);\n    v6 = llround(X);\n  }\n  v8 = v6;\n  v9 = lua_tolstring(a1, v5 + 1, &v12);\n  *(_OWORD *)Block = 0;\n  v14 = 0;\n  n0xF = 0;\n  sub_14017B510(Block, v9, v12);\n  v2(v4, v8, Block);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v10 = Block[0];\n    }\n    else\n    {\n      v10 = *((void **)Block[0] - 1);\n      if ( (unsigned __int64)((char *)Block[0] - (char *)v10 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v10);\n  }\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140147c10",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean",
+   "integer"
+  ],
+  "body_len": 1276,
+  "body": "__int64 __fastcall sub_140147C10(__int64 a1)\n{\n  __int64 v1; // rbp\n  int v3; // esi\n  void (__fastcall *v4)(_DWORD *, __int64, _QWORD, _QWORD, __int64); // rbx\n  __int64 v5; // rax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  unsigned int v9; // esi\n  unsigned int v10; // r14d\n  unsigned int v11; // eax\n  double X_1; // xmm0_8\n  __int64 v14; // [rsp+20h] [rbp-38h] BYREF\n  _DWORD v15[2]; // [rsp+28h] [rbp-30h] BYREF\n  unsigned __int8 v16; // [rsp+30h] [rbp-28h]\n\n  v1 = 0;\n  v3 = 1;\n  v14 = 0;\n  v4 = (void (__fastcall *)(_DWORD *, __int64, _QWORD, _QWORD, __int64))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14011FE60(a1, 1, &v14);\n    v3 = HIDWORD(v14);\n    v1 = v5;\n  }\n  v6 = v3 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v6) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v6 + 1;\n  v10 = v7;\n  if ( (unsigned int)lua_isinteger(a1, v9) )\n  {\n    v11 = lua_tointegerx(a1, v9, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v9, 0);\n    v11 = llround(X_1);\n  }\n  v4(v15, v1, v10, v11, v14);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v16);\n  lua_pushinteger(a1, v15[1]);\n  lua_pushinteger(a1, v15[0]);\n  return 3;\n}\n"
+ },
+ {
+  "tramp": "0x140147b00",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1116,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140147B00(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, void **); // rsi\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // edi\n  __int64 v6; // rax\n  void *v7; // rcx\n  __int64 v9; // [rsp+20h] [rbp-58h] BYREF\n  void *Block[2]; // [rsp+28h] [rbp-50h] BYREF\n  __int64 v11; // [rsp+38h] [rbp-40h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-38h]\n\n  v9 = 0;\n  v2 = (void (__fastcall *)(_QWORD, void **))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  v6 = lua_tolstring(a1, 2, &v9);\n  *(_OWORD *)Block = 0;\n  v11 = 0;\n  n0xF = 0;\n  sub_14017B510(Block, v6, v9);\n  v2(v5, Block);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v7 = Block[0];\n    }\n    else\n    {\n      v7 = *((void **)Block[0] - 1);\n      if ( (unsigned __int64)((char *)Block[0] - (char *)v7 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v7);\n  }\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140147aa0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 203,
+  "body": "__int64 __fastcall sub_140147AA0(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n\n  lua_touserdata(a1, 4293966294LL);\n  sub_14014D2F0(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140147990",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 710,
+  "body": "__int64 __fastcall sub_140147990(__int64 a1)\n{\n  double X; // xmm0_8\n  int v3; // edx\n  int v4; // r9d\n  double X_1; // xmm0_8\n  unsigned int v6; // ebx\n  int v8; // [rsp+88h] [rbp+20h] BYREF\n  int n2; // [rsp+8Ch] [rbp+24h]\n\n  lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    llround(X);\n  }\n  v8 = 1;\n  n2 = 2;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    llround(X_1);\n  }\n  v6 = (unsigned __int8)sub_14014D170((unsigned int)&v8, v3, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401478d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 881,
+  "body": "__int64 __fastcall sub_1401478D0(__int64 a1)\n{\n  __int64 v1; // rbp\n  int v3; // esi\n  void (__fastcall *v4)(__int64 *, __int64, _QWORD); // rbx\n  __int64 v5; // rax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  __int64 v10; // [rsp+20h] [rbp-38h] BYREF\n  __int64 v11; // [rsp+28h] [rbp-30h] BYREF\n\n  v1 = 0;\n  v11 = 0;\n  v3 = 1;\n  v10 = 0;\n  v4 = (void (__fastcall *)(__int64 *, __int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14011FE60(a1, 1, &v10);\n    v3 = HIDWORD(v10);\n    v1 = v5;\n  }\n  v6 = v3 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v6) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v4(&v11, v1, v7);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, SHIDWORD(v11));\n  lua_pushinteger(a1, (int)v11);\n  return 2;\n}\n"
+ },
+ {
+  "tramp": "0x1401477d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 1165,
+  "body": "__int64 __fastcall sub_1401477D0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, _QWORD, _QWORD); // rbx\n  int v5; // esi\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // esi\n  unsigned int v11; // r14d\n  unsigned int v12; // eax\n  double X_1; // xmm0_8\n  __int64 v14; // rbx\n  __int64 v16; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v16 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v16 = 0;\n  v4 = (int (__fastcall *)(__int64, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v16);\n    v5 = HIDWORD(v16);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v7 + 1;\n  v11 = v8;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v12 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v10, 0);\n    v12 = llround(X_1);\n  }\n  v14 = v4(v1, v11, v12);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v14);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147690",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1582,
+  "body": "__int64 __fastcall sub_140147690(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // edi\n  void (__fastcall *v5)(__int64, _QWORD, _QWORD, _QWORD, bool); // r12\n  __int64 v6; // rax\n  unsigned int v7; // edi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // edi\n  unsigned int v11; // r15d\n  unsigned int v12; // eax\n  double X_1; // xmm0_8\n  unsigned int v14; // r14d\n  int v15; // eax\n  __int64 v16; // rdx\n  unsigned int v17; // eax\n  double X_2; // xmm0_8\n  unsigned int v19; // esi\n  bool v21; // [rsp+20h] [rbp-38h]\n  __int64 v22; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v22 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v22 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD, bool))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v22);\n    v4 = HIDWORD(v22);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v7 + 1;\n  v11 = v8;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v12 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v10, 0);\n    v12 = llround(X_1);\n  }\n  v14 = v12;\n  v15 = lua_isinteger(a1, v10 + 1);\n  v16 = v10 + 1;\n  if ( v15 )\n  {\n    v17 = lua_tointegerx(a1, v16, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v16, 0);\n    v17 = llround(X_2);\n  }\n  v19 = v17;\n  v21 = (unsigned int)lua_toboolean(a1, v10 + 2) != 0;\n  v5(v1, v11, v14, v19, v21);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x1401475d0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 675,
+  "body": "__int64 __fastcall sub_1401475D0(__int64 a1)\n{\n  void (__fastcall *v2)(__int64 *, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  __int64 v6; // [rsp+20h] [rbp-18h] BYREF\n  int v7; // [rsp+28h] [rbp-10h]\n  int v8; // [rsp+2Ch] [rbp-Ch]\n\n  v6 = 0;\n  v2 = (void (__fastcall *)(__int64 *, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v2(&v6, v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v8);\n  lua_pushinteger(a1, v7);\n  lua_pushinteger(a1, SHIDWORD(v6));\n  lua_pushinteger(a1, (int)v6);\n  return 4;\n}\n"
+ },
+ {
+  "tramp": "0x140147500",
+  "refs": 1,
+  "kind": "string",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 579,
+  "body": "__int64 __fastcall sub_140147500(__int64 a1)\n{\n  void (__fastcall *v2)(char **, __int64); // rbx\n  __int64 v3; // rax\n  char **v4; // rdx\n  __int64 v6; // [rsp+20h] [rbp-38h] BYREF\n  char *v7[4]; // [rsp+28h] [rbp-30h] BYREF\n\n  v6 = 0;\n  v2 = (void (__fastcall *)(char **, __int64))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_type(a1, 1) )\n    v3 = sub_14011FE60(a1, 1, &v6);\n  else\n    v3 = 0;\n  v2(v7, v3);\n  lua_settop(a1, 0);\n  v4 = v7;\n  if ( v7[3] > (char *)0xF )\n    v4 = (char **)v7[0];\n  lua_pushlstring(a1, v4, v7[2]);\n  sub_14001E500(v7);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147440",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean",
+   "integer"
+  ],
+  "body_len": 690,
+  "body": "__int64 __fastcall sub_140147440(__int64 a1)\n{\n  void (__fastcall *v2)(__int64 *, _QWORD); // rbx\n  unsigned __int16 v3; // ax\n  double X; // xmm0_8\n  __int64 v6; // [rsp+20h] [rbp-18h] BYREF\n  int v7; // [rsp+28h] [rbp-10h]\n  unsigned __int8 v8; // [rsp+2Ch] [rbp-Ch]\n\n  v6 = 0;\n  v2 = (void (__fastcall *)(__int64 *, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v2(&v6, v3);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v8);\n  lua_pushinteger(a1, v7);\n  lua_pushinteger(a1, SHIDWORD(v6));\n  lua_pushinteger(a1, (int)v6);\n  return 4;\n}\n"
+ },
+ {
+  "tramp": "0x140147320",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1173,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140147320(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, __int128 *); // rsi\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // edi\n  __int64 v6; // rax\n  unsigned int v7; // edi\n  void *v8; // r8\n  __int64 v10; // [rsp+20h] [rbp-58h] BYREF\n  __int128 v11; // [rsp+28h] [rbp-50h] BYREF\n  __int64 v12; // [rsp+38h] [rbp-40h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-38h]\n\n  v10 = 0;\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, __int128 *))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  v6 = lua_tolstring(a1, 2, &v10);\n  v11 = 0;\n  v12 = 0;\n  n0xF = 0;\n  sub_14017B510(&v11, v6, v10);\n  v7 = v2(v5, &v11);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v8 = (void *)v11;\n    }\n    else\n    {\n      v8 = *(void **)(v11 - 8);\n      if ( (unsigned __int64)(v11 - (_QWORD)v8 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v8);\n  }\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v7);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147210",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 966,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140147210(__int64 a1)\n{\n  __int64 (__fastcall *v2)(__int128 *); // rbx\n  __int64 v3; // rax\n  __int64 v4; // rbx\n  void *v5; // r8\n  __int128 *v6; // rax\n  __int64 v8; // [rsp+20h] [rbp-38h] BYREF\n  __int128 v9; // [rsp+28h] [rbp-30h] BYREF\n  __int64 v10; // [rsp+38h] [rbp-20h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-18h]\n\n  v8 = 0;\n  v2 = (__int64 (__fastcall *)(__int128 *))lua_touserdata(a1, 4293966294LL);\n  v3 = lua_tolstring(a1, 1, &v8);\n  v9 = 0;\n  v10 = 0;\n  n0xF = 0;\n  sub_14017B510(&v9, v3, v8);\n  v4 = v2(&v9);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v5 = (void *)v9;\n    }\n    else\n    {\n      v5 = *(void **)(v9 - 8);\n      if ( (unsigned __int64)(v9 - (_QWORD)v5 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v5);\n  }\n  v10 = 0;\n  n0xF = 15;\n  LOBYTE(v9) = 0;\n  lua_settop(a1, 0);\n  v6 = sub_140113870();\n  return sub_14011DE10(a1, v6, v4);\n}\n"
+ },
+ {
+  "tramp": "0x1401471a0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 278,
+  "body": "__int64 __fastcall sub_1401471A0(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  unsigned int v5; // ebx\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = (unsigned __int8)sub_14014D000(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147130",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 278,
+  "body": "__int64 __fastcall sub_140147130(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  unsigned int v5; // ebx\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = (unsigned __int8)sub_14014CEA0(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140147000",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1134,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140147000(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(__int128 *, _QWORD); // rdi\n  __int64 v3; // rax\n  unsigned __int8 v4; // al\n  double X; // xmm0_8\n  unsigned int v6; // edi\n  void *v7; // r8\n  __int64 v9; // [rsp+20h] [rbp-38h] BYREF\n  __int128 v10; // [rsp+28h] [rbp-30h] BYREF\n  __int64 v11; // [rsp+38h] [rbp-20h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-18h]\n\n  v9 = 0;\n  v2 = (unsigned __int8 (__fastcall *)(__int128 *, _QWORD))lua_touserdata(a1, 4293966294LL);\n  v3 = lua_tolstring(a1, 1, &v9);\n  v10 = 0;\n  v11 = 0;\n  n0xF = 0;\n  sub_14017B510(&v10, v3, v9);\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v4 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 2, 0);\n    v4 = llround(X);\n  }\n  v6 = v2(&v10, v4);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v7 = (void *)v10;\n    }\n    else\n    {\n      v7 = *(void **)(v10 - 8);\n      if ( (unsigned __int64)(v10 - (_QWORD)v7 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v7);\n  }\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146f00",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 899,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140146F00(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(__int128 *); // rbx\n  __int64 v3; // rax\n  unsigned int v4; // ebx\n  void *v5; // r8\n  __int64 v7; // [rsp+20h] [rbp-38h] BYREF\n  __int128 v8; // [rsp+28h] [rbp-30h] BYREF\n  __int64 v9; // [rsp+38h] [rbp-20h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-18h]\n\n  v7 = 0;\n  v2 = (unsigned __int8 (__fastcall *)(__int128 *))lua_touserdata(a1, 4293966294LL);\n  v3 = lua_tolstring(a1, 1, &v7);\n  v8 = 0;\n  v9 = 0;\n  n0xF = 0;\n  sub_14017B510(&v8, v3, v7);\n  v4 = v2(&v8);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v5 = (void *)v8;\n    }\n    else\n    {\n      v5 = *(void **)(v8 - 8);\n      if ( (unsigned __int64)(v8 - (_QWORD)v5 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v5);\n  }\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v4);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146e30",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 756,
+  "body": "__int64 __fastcall sub_140146E30(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD, _QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // esi\n  unsigned __int8 v6; // al\n  double X_1; // xmm0_8\n  unsigned int v8; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD, _QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v3;\n  if ( (unsigned int)lua_isinteger(a1, 2) )\n  {\n    v6 = lua_tointegerx(a1, 2, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, 2, 0);\n    v6 = llround(X_1);\n  }\n  v8 = v2(v5, v6);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146db0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 409,
+  "body": "__int64 __fastcall sub_140146DB0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD); // rbx\n  unsigned __int8 v3; // al\n  double X; // xmm0_8\n\n  v2 = (void (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v2(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146d50",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 203,
+  "body": "__int64 __fastcall sub_140146D50(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n\n  lua_touserdata(a1, 4293966294LL);\n  sub_14014CD20(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146c40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1434,
+  "body": "__int64 __fastcall sub_140146C40(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // edi\n  void (__fastcall *v5)(__int64, _QWORD, _QWORD, _QWORD); // r15\n  __int64 v6; // rax\n  unsigned int v7; // edi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // r14d\n  int v11; // eax\n  __int64 v12; // rdx\n  unsigned int v13; // eax\n  double X_1; // xmm0_8\n  unsigned int v15; // edi\n  unsigned int v16; // esi\n  unsigned __int8 v17; // al\n  double X_2; // xmm0_8\n  __int64 v20; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v20 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v20 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v20);\n    v4 = HIDWORD(v20);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  v11 = lua_isinteger(a1, v7 + 1);\n  v12 = v7 + 1;\n  if ( v11 )\n  {\n    v13 = lua_tointegerx(a1, v12, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v12, 0);\n    v13 = llround(X_1);\n  }\n  v15 = v7 + 2;\n  v16 = v13;\n  if ( (unsigned int)lua_isinteger(a1, v15) )\n  {\n    v17 = lua_tointegerx(a1, v15, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v15, 0);\n    v17 = llround(X_2);\n  }\n  v5(v1, v10, v16, v17);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146b90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_140146B90(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // ecx\n  int v5; // r9d\n  __int64 v6; // rax\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v6 = 0;\n  }\n  v9 = v6;\n  sub_14014CBB0(v4, v3, a1, v5);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146ae0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_140146AE0(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // ecx\n  int v5; // r9d\n  __int64 v6; // rax\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v6 = 0;\n  }\n  v9 = v6;\n  sub_14014CA40(v4, v3, a1, v5);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146a30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 545,
+  "body": "__int64 __fastcall sub_140146A30(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // ecx\n  int v5; // r9d\n  __int64 v6; // rax\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v6 = 0;\n  }\n  v9 = v6;\n  sub_14014C8C0(v4, v3, a1, v5);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146910",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1402,
+  "body": "__int64 __fastcall sub_140146910(__int64 a1)\n{\n  __int64 v1; // rsi\n  __int64 v3; // rax\n  void (__fastcall *v4)(__int64, _QWORD, __int64, _QWORD); // r15\n  int v5; // edi\n  __int64 v6; // rbp\n  __int64 v7; // rax\n  unsigned int v8; // edi\n  unsigned int v9; // eax\n  double X; // xmm0_8\n  unsigned int v11; // edi\n  unsigned int v12; // r14d\n  __int64 v13; // rax\n  unsigned int v14; // edi\n  unsigned __int8 v15; // al\n  double X_1; // xmm0_8\n  __int64 v18; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v18 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v18 = 0;\n  v4 = (void (__fastcall *)(__int64, _QWORD, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v7 = sub_14011FE60(a1, 1, &v18);\n    v5 = HIDWORD(v18);\n    v6 = v7;\n  }\n  else\n  {\n    v5 = 1;\n    v6 = 0;\n  }\n  v8 = v5 + 1;\n  LODWORD(v18) = 1;\n  HIDWORD(v18) = v8;\n  if ( (unsigned int)lua_isinteger(a1, v8) )\n  {\n    v9 = lua_tointegerx(a1, v8, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v8, 0);\n    v9 = llround(X);\n  }\n  v11 = v8 + 1;\n  v12 = v9;\n  if ( (unsigned int)lua_type(a1, v11) )\n  {\n    v13 = sub_14011FE60(a1, v11, &v18);\n    v11 = HIDWORD(v18);\n    v1 = v13;\n  }\n  v14 = v11 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v14) )\n  {\n    v15 = lua_tointegerx(a1, v14, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v14, 0);\n    v15 = llround(X_1);\n  }\n  v4(v6, v12, v1, v15);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146840",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 843,
+  "body": "__int64 __fastcall sub_140146840(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int v4; // esi\n  void (__fastcall *v5)(__int64, _QWORD); // rbx\n  __int64 v6; // rax\n  unsigned int v7; // esi\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // r14d\n  __int64 v12; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v12 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v4 = 1;\n  v12 = 0;\n  v5 = (void (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v12);\n    v4 = HIDWORD(v12);\n    v1 = v6;\n  }\n  v7 = v4 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  lua_tonumberx(a1, v7 + 1, 0);\n  v5(v1, v10);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140146730",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1217,
+  "body": "__int64 __fastcall sub_140146730(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, __int64, _QWORD); // rbx\n  int v5; // esi\n  __int64 v6; // r14\n  __int64 v7; // rax\n  unsigned int v8; // esi\n  __int64 v9; // rax\n  unsigned int v10; // esi\n  unsigned int v11; // eax\n  double X; // xmm0_8\n  unsigned int v13; // r15d\n  unsigned int v14; // ebx\n  __int64 v16; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v16 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v16 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v7 = sub_14011FE60(a1, 1, &v16);\n    v5 = HIDWORD(v16);\n    v6 = v7;\n  }\n  else\n  {\n    v5 = 1;\n    v16 = 0x100000001LL;\n    v6 = 0;\n  }\n  v8 = v5 + 1;\n  if ( (unsigned int)lua_type(a1, v8) )\n  {\n    v9 = sub_14011FE60(a1, v8, &v16);\n    v8 = HIDWORD(v16);\n    v1 = v9;\n  }\n  v10 = v8 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v11 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v10, 0);\n    v11 = llround(X);\n  }\n  v13 = v11;\n  lua_tonumberx(a1, v10 + 1, 0);\n  v14 = v4(v6, v1, v13);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v14);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401466f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 205,
+  "body": "__int64 __fastcall sub_1401466F0(__int64 a1)\n{\n  int v1; // ebx\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n\n  v1 = a1;\n  lua_touserdata(a1, 4293966294LL);\n  return sub_14014C740(v3, v2, v1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x1401465a0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1602,
+  "body": "__int64 __fastcall sub_1401465A0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  __int64 (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  __int64 v9; // rbx\n  _QWORD *v10; // rax\n  __int64 v12; // rax\n  __int64 *v13; // rsi\n  __int64 v14; // rdx\n  __int64 v15; // rcx\n  __int64 v16; // r8\n  __int64 v17; // rax\n  _QWORD v18[9]; // [rsp+20h] [rbp-48h] BYREF\n  __int64 v19; // [rsp+70h] [rbp+8h] BYREF\n\n  v1 = 0;\n  v19 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v19 = 0;\n  v4 = (__int64 (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v19);\n    v5 = HIDWORD(v19);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v4(v1, v7);\n  lua_settop(a1, 0);\n  v10 = (_QWORD *)sub_140179000();\n  if ( v10[3] > 0xFu )\n    v10 = (_QWORD *)*v10;\n  v18[0] = a1;\n  v18[2] = sub_140179310;\n  v18[1] = v10;\n  if ( v9 )\n  {\n    v12 = lua_newuserdatauv(a1, 15, 1);\n    v13 = (__int64 *)(v12 + (-(int)v12 & 7));\n    if ( !v13 )\n    {\n      lua_settop(a1, 4294967294LL);\n      v17 = sub_1401794C0(v15, v14, v16);\n      if ( *(_QWORD *)(v17 + 24) > 0xFu )\n        v17 = *(_QWORD *)v17;\n      luaL_error(a1, \"cannot properly align memory for '%s'\", (const char *)v17);\n    }\n    sub_14002AB70(v18);\n    *v13 = v9;\n    return 1;\n  }\n  else\n  {\n    lua_pushnil(a1);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140146470",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 1505,
+  "body": "__int64 __fastcall sub_140146470(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  int (__fastcall *v4)(__int64, _QWORD, _QWORD, _QWORD); // r15\n  int v5; // ebx\n  __int64 v6; // rax\n  unsigned int v7; // ebx\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // r14d\n  int v11; // eax\n  __int64 v12; // rdx\n  unsigned int v13; // eax\n  double X_1; // xmm0_8\n  unsigned int v15; // ebx\n  unsigned int v16; // esi\n  unsigned __int8 v17; // al\n  double X_2; // xmm0_8\n  __int64 v19; // rbx\n  __int64 v21; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v21 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v21 = 0;\n  v4 = (int (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v21);\n    v5 = HIDWORD(v21);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  v11 = lua_isinteger(a1, v7 + 1);\n  v12 = v7 + 1;\n  if ( v11 )\n  {\n    v13 = lua_tointegerx(a1, v12, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v12, 0);\n    v13 = llround(X_1);\n  }\n  v15 = v7 + 2;\n  v16 = v13;\n  if ( (unsigned int)lua_isinteger(a1, v15) )\n  {\n    v17 = lua_tointegerx(a1, v15, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v15, 0);\n    v17 = llround(X_2);\n  }\n  v19 = v4(v1, v10, v16, v17);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v19);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146340",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1532,
+  "body": "__int64 __fastcall sub_140146340(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, _QWORD, _QWORD, _QWORD); // r15\n  int v5; // ebx\n  __int64 v6; // rax\n  unsigned int v7; // ebx\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // r14d\n  int v11; // eax\n  __int64 v12; // rdx\n  unsigned int v13; // eax\n  double X_1; // xmm0_8\n  unsigned int v15; // ebx\n  unsigned int v16; // esi\n  unsigned int v17; // eax\n  double X_2; // xmm0_8\n  unsigned int v19; // ebx\n  __int64 v21; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v21 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v21 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v21);\n    v5 = HIDWORD(v21);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v8;\n  v11 = lua_isinteger(a1, v7 + 1);\n  v12 = v7 + 1;\n  if ( v11 )\n  {\n    v13 = lua_tointegerx(a1, v12, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v12, 0);\n    v13 = llround(X_1);\n  }\n  v15 = v7 + 2;\n  v16 = v13;\n  if ( (unsigned int)lua_isinteger(a1, v15) )\n  {\n    v17 = lua_tointegerx(a1, v15, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v15, 0);\n    v17 = llround(X_2);\n  }\n  v19 = v4(v1, v10, v16, v17);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v19);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146230",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1126,
+  "body": "__int64 __fastcall sub_140146230(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, __int64, _QWORD); // rbx\n  int v5; // eax\n  __int64 v6; // r14\n  unsigned int v7; // esi\n  __int64 v8; // rax\n  unsigned int v9; // esi\n  unsigned __int8 v10; // al\n  double X; // xmm0_8\n  unsigned int v12; // ebx\n  __int64 v14; // [rsp+48h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v14 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v14 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, __int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v14);\n    v5 = HIDWORD(v14);\n  }\n  else\n  {\n    v5 = 1;\n    v14 = 0x100000001LL;\n    v6 = 0;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v5 + 1)) )\n  {\n    v8 = sub_140176AE0(a1, v7, &v14);\n    v7 = HIDWORD(v14);\n    v1 = v8;\n  }\n  v9 = v7 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v9) )\n  {\n    v10 = lua_tointegerx(a1, v9, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v9, 0);\n    v10 = llround(X);\n  }\n  v12 = v4(v6, v1, v10);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v12);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146170",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 618,
+  "body": "__int64 __fastcall sub_140146170(__int64 a1)\n{\n  __int64 v2; // rax\n  int v3; // edx\n  int v4; // r9d\n  __int64 v5; // rax\n  unsigned int v6; // ebx\n  __int64 v8; // [rsp+68h] [rbp+10h] BYREF\n  __int64 v9; // [rsp+70h] [rbp+18h]\n  __int64 v10; // [rsp+78h] [rbp+20h]\n\n  v8 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v10 = v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14011FE60(a1, 1, &v8);\n  }\n  else\n  {\n    v8 = 0x100000001LL;\n    v5 = 0;\n  }\n  v9 = v5;\n  v6 = (unsigned __int8)sub_140148800((unsigned int)&v8, v3, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v6);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401460a0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 764,
+  "body": "__int64 __fastcall sub_1401460A0(__int64 a1)\n{\n  __int64 v2; // rax\n  int (__fastcall *v3)(__int64, __int64); // rbx\n  int v4; // eax\n  __int64 v5; // rbp\n  unsigned int v6; // esi\n  __int64 v7; // rax\n  __int64 v8; // rbx\n  __int64 v10; // [rsp+58h] [rbp+10h] BYREF\n\n  v10 = 0;\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v10 = 0;\n  v3 = (int (__fastcall *)(__int64, __int64))v2;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v5 = sub_14011FE60(a1, 1, &v10);\n    v4 = HIDWORD(v10);\n  }\n  else\n  {\n    v4 = 1;\n    v10 = 0x100000001LL;\n    v5 = 0;\n  }\n  v6 = v4 + 1;\n  if ( (unsigned int)lua_type(a1, (unsigned int)(v4 + 1)) )\n    v7 = sub_140176AE0(a1, v6, &v10);\n  else\n    v7 = 0;\n  v8 = v3(v5, v7);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v8);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140146010",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 489,
+  "body": "__int64 __fastcall sub_140146010(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD); // rbx\n  unsigned __int8 v3; // al\n  double X; // xmm0_8\n  unsigned int v5; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145f40",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "number"
+  ],
+  "body_len": 795,
+  "body": "__int64 __fastcall sub_140145F40(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  void (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  __int64 v10; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v10 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v10 = 0;\n  v4 = (void (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v10);\n    v5 = HIDWORD(v10);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v4(v1, v7);\n  lua_settop(a1, 0);\n  lua_pushnumber(a1);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145df0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "boolean"
+  ],
+  "body_len": 1682,
+  "body": "__int64 __fastcall sub_140145DF0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  unsigned __int8 (__fastcall *v4)(__int64, _QWORD, _QWORD, _QWORD, bool); // r12\n  int v5; // ebx\n  __int64 v6; // rax\n  unsigned int v7; // ebx\n  unsigned int v8; // eax\n  double X; // xmm0_8\n  unsigned int v10; // ebx\n  unsigned int v11; // r15d\n  unsigned int v12; // eax\n  double X_1; // xmm0_8\n  unsigned int v14; // r14d\n  int v15; // eax\n  __int64 v16; // rdx\n  unsigned int v17; // eax\n  double X_2; // xmm0_8\n  unsigned int v19; // esi\n  unsigned int v20; // ebx\n  bool v22; // [rsp+20h] [rbp-38h]\n  __int64 v23; // [rsp+68h] [rbp+10h] BYREF\n\n  v1 = 0;\n  v23 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v23 = 0;\n  v4 = (unsigned __int8 (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD, bool))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v6 = sub_14011FE60(a1, 1, &v23);\n    v5 = HIDWORD(v23);\n    v1 = v6;\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v7 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, v7) )\n  {\n    v8 = lua_tointegerx(a1, v7, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v7, 0);\n    v8 = llround(X);\n  }\n  v10 = v7 + 1;\n  v11 = v8;\n  if ( (unsigned int)lua_isinteger(a1, v10) )\n  {\n    v12 = lua_tointegerx(a1, v10, 0);\n  }\n  else\n  {\n    X_1 = lua_tonumberx(a1, v10, 0);\n    v12 = llround(X_1);\n  }\n  v14 = v12;\n  v15 = lua_isinteger(a1, v10 + 1);\n  v16 = v10 + 1;\n  if ( v15 )\n  {\n    v17 = lua_tointegerx(a1, v16, 0);\n  }\n  else\n  {\n    X_2 = lua_tonumberx(a1, v16, 0);\n    v17 = llround(X_2);\n  }\n  v19 = v17;\n  v22 = (unsigned int)lua_toboolean(a1, v10 + 2) != 0;\n  v20 = v4(v1, v11, v14, v19, v22);\n  lua_settop(a1, 0);\n  lua_pushboolean(a1, v20);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145d40",
+  "refs": 1,
+  "kind": "string",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 519,
+  "body": "__int64 __fastcall sub_140145D40(__int64 a1)\n{\n  void (__fastcall *v2)(char **, __int64); // rbx\n  __int64 v3; // rax\n  char **v4; // rdx\n  __int64 v6; // [rsp+20h] [rbp-38h] BYREF\n  char *v7[4]; // [rsp+28h] [rbp-30h] BYREF\n\n  v6 = 0;\n  v2 = (void (__fastcall *)(char **, __int64))lua_touserdata(a1, 4293966294LL);\n  v3 = sub_140087AD0(a1, 1, &v6);\n  v2(v7, v3);\n  lua_settop(a1, 0);\n  v4 = v7;\n  if ( v7[3] > (char *)0xF )\n    v4 = (char **)v7[0];\n  lua_pushlstring(a1, v4, v7[2]);\n  sub_14001E500(v7);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145bf0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1541,
+  "body": "__int64 __fastcall sub_140145BF0(__int64 a1)\n{\n  __int64 v1; // rbp\n  __int64 v3; // rax\n  __int64 (__fastcall *v4)(__int64, _QWORD); // rbx\n  int v5; // eax\n  unsigned int v6; // esi\n  unsigned int v7; // eax\n  double X; // xmm0_8\n  __int64 v9; // rbx\n  __int128 *v10; // rax\n  __int64 v12; // rax\n  __int64 *v13; // rsi\n  const char *v14; // rax\n  _QWORD v15[9]; // [rsp+20h] [rbp-48h] BYREF\n  __int64 v16; // [rsp+70h] [rbp+8h] BYREF\n\n  v1 = 0;\n  v16 = 0;\n  v3 = lua_touserdata(a1, 4293966294LL);\n  v16 = 0;\n  v4 = (__int64 (__fastcall *)(__int64, _QWORD))v3;\n  if ( (unsigned int)lua_type(a1, 1) )\n  {\n    v1 = sub_14011FE60(a1, 1, &v16);\n    v5 = HIDWORD(v16);\n  }\n  else\n  {\n    v5 = 1;\n  }\n  v6 = v5 + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(v5 + 1)) )\n  {\n    v7 = lua_tointegerx(a1, v6, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v6, 0);\n    v7 = llround(X);\n  }\n  v9 = v4(v1, v7);\n  lua_settop(a1, 0);\n  v10 = sub_1401159F0();\n  if ( *((_QWORD *)v10 + 3) > 0xFu )\n    v10 = *(__int128 **)v10;\n  v15[0] = a1;\n  v15[2] = sub_1401791D0;\n  v15[1] = v10;\n  if ( v9 )\n  {\n    v12 = lua_newuserdatauv(a1, 15, 1);\n    v13 = (__int64 *)(v12 + (-(int)v12 & 7));\n    if ( !v13 )\n    {\n      lua_settop(a1, 4294967294LL);\n      v14 = (const char *)sub_14011D100();\n      if ( *((_QWORD *)v14 + 3) > 0xFu )\n        v14 = *(const char **)v14;\n      luaL_error(a1, \"cannot properly align memory for '%s'\", v14);\n    }\n    sub_14002AB70(v15);\n    *v13 = v9;\n    return 1;\n  }\n  else\n  {\n    lua_pushnil(a1);\n    return 1;\n  }\n}\n"
+ },
+ {
+  "tramp": "0x140145b80",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 261,
+  "body": "__int64 __fastcall sub_140145B80(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v5; // rbx\n\n  lua_touserdata(a1, 4293966294LL);\n  v5 = (int)sub_14014C390(v3, v2, a1, v4);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145ab0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer",
+   "number"
+  ],
+  "body_len": 543,
+  "body": "__int64 __fastcall sub_140145AB0(__int64 a1)\n{\n  __int64 (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned __int64 v5; // rbx\n\n  v2 = (__int64 (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  if ( v5 > 0x7FFFFFFFFFFFFFFFLL )\n    lua_pushnumber(a1);\n  else\n    lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145a50",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 263,
+  "body": "__int64 __fastcall sub_140145A50(__int64 a1)\n{\n  __int64 (*v2)(void); // rbx\n\n  v2 = (__int64 (*)(void))lua_touserdata(a1, 4293966294LL);\n  lua_tonumberx(a1, 1, 0);\n  LODWORD(v2) = v2();\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, (unsigned int)v2);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401459c0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 489,
+  "body": "__int64 __fastcall sub_1401459C0(__int64 a1)\n{\n  unsigned __int16 (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebx\n\n  v2 = (unsigned __int16 (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140145930",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 487,
+  "body": "__int64 __fastcall sub_140145930(__int64 a1)\n{\n  unsigned __int8 (__fastcall *v2)(_QWORD); // rbx\n  unsigned int v3; // eax\n  double X; // xmm0_8\n  unsigned int v5; // ebx\n\n  v2 = (unsigned __int8 (__fastcall *)(_QWORD))lua_touserdata(a1, 4293966294LL);\n  if ( (unsigned int)lua_isinteger(a1, 1) )\n  {\n    v3 = lua_tointegerx(a1, 1, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, 1, 0);\n    v3 = llround(X);\n  }\n  v5 = v2(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v5);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401458e0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 239,
+  "body": "__int64 __fastcall sub_1401458E0(__int64 a1)\n{\n  __int64 (*v2)(void); // rax\n  unsigned int v3; // ebx\n\n  v2 = (__int64 (*)(void))lua_touserdata(a1, 4293966294LL);\n  v3 = v2();\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v3);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x1401457f0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 932,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_1401457F0(__int64 a1)\n{\n  void (__fastcall *v2)(_QWORD, void **); // rdi\n  unsigned int v3; // ebx\n  __int64 v4; // rax\n  void *v5; // rcx\n  __int64 v7; // [rsp+20h] [rbp-58h] BYREF\n  void *Block[2]; // [rsp+28h] [rbp-50h] BYREF\n  __int64 v9; // [rsp+38h] [rbp-40h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-38h]\n\n  v7 = 0;\n  v2 = (void (__fastcall *)(_QWORD, void **))lua_touserdata(a1, 4293966294LL);\n  v3 = lua_tointegerx(a1, 1, 0);\n  v4 = lua_tolstring(a1, 2, &v7);\n  *(_OWORD *)Block = 0;\n  v9 = 0;\n  n0xF = 0;\n  sub_14017B510(Block, v4, v7);\n  v2(v3, Block);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v5 = Block[0];\n    }\n    else\n    {\n      v5 = *((void **)Block[0] - 1);\n      if ( (unsigned __int64)((char *)Block[0] - (char *)v5 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v5);\n  }\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140149d70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "DWORD",
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1472,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140149D70(__int64 a1)\n{\n  const char *v2; // rbx\n  __int64 v3; // r8\n  __int128 class_std::basic_string_char_struct_std::char_traits_char__clas; // [rsp+28h] [rbp-30h] BYREF\n  __int64 n166; // [rsp+38h] [rbp-20h]\n  __int64 n175; // [rsp+40h] [rbp-18h]\n\n  v2 = (const char *)&qword_14A2A20C0;\n  if ( dword_14A2A20B8 > *(_DWORD *)(*(_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + 16LL) )\n  {\n    sub_1404FFB1C(&dword_14A2A20B8);\n    if ( dword_14A2A20B8 == -1 )\n    {\n      class_std::basic_string_char_struct_std::char_traits_char__clas = 0;\n      *(_QWORD *)&class_std::basic_string_char_struct_std::char_traits_char__clas = sub_14000FCD0(0xB0u);\n      n166 = 166;\n      n175 = 175;\n      strcpy(\n        (char *)class_std::basic_string_char_struct_std::char_traits_char__clas,\n        \"class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl sol::detail::ctt\"\n        \"i_get_type_name<struct sol::as_container_t<int>>(void)\");\n      sub_14002A500(\n        (__int64)&qword_14A2A20C0,\n        (char *)&class_std::basic_string_char_struct_std::char_traits_char__clas,\n        v3);\n      sub_1404FFDC0(sub_14050F590);\n      sub_1404FFAB0(&dword_14A2A20B8);\n    }\n  }\n  if ( (unsigned __int64)n0xF_158 > 0xF )\n    v2 = (const char *)qword_14A2A20C0;\n  return luaL_error(a1, \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\", v2);\n}\n"
+ },
+ {
+  "tramp": "0x140179770",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_140179770(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_1401797B0();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x140184a20",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_140184A20(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_1401858D0();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x140184a60",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140184A60(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140185480(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140184a90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184A90(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140185A20(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184af0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184AF0(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140185CF0(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184b50",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 318,
+  "body": "__int64 __fastcall sub_140184B50(__int64 a1)\n{\n  void (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (void (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_1401850F0(a1, 1, &v5);\n  (*v2)(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140184bb0",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 377,
+  "body": "__int64 __fastcall sub_140184BB0(__int64 a1)\n{\n  __int16 (__fastcall **v2)(__int64); // rbx\n  __int64 v3; // rax\n  __int64 v4; // rbx\n  __int64 v6; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = (__int16 (__fastcall **)(__int64))lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  v3 = sub_1401850F0(a1, 1, &v6);\n  v4 = (*v2)(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v4);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140184c20",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 210,
+  "body": "__int64 __fastcall sub_140184C20(__int64 a1)\n{\n  int (__fastcall **v2)(__int64, _QWORD); // rax\n\n  v2 = (int (__fastcall **)(__int64, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_1401842B0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x140184c50",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 230,
+  "body": "__int64 __fastcall sub_140184C50(__int64 a1)\n{\n  void (__fastcall **v2)(__int64, char **, _QWORD); // rax\n\n  v2 = (void (__fastcall **)(__int64, char **, _QWORD))lua_touserdata(a1, 4293966294LL);\n  return sub_1401843C0(a1, v2);\n}\n"
+ },
+ {
+  "tramp": "0x140184c80",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184C80(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140185DF0(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184ce0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184CE0(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140185EF0(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184d40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184D40(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140186000(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184da0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184DA0(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140186100(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184e00",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 205,
+  "body": "__int64 __fastcall sub_140184E00(__int64 a1)\n{\n  int v1; // ebx\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n\n  v1 = a1;\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140186340(v3, v2, v1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140184e40",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 113,
+  "body": "__int64 __fastcall sub_140184E40(__int64 a1)\n{\n  lua_touserdata(a1, 4293966294LL);\n  return sub_140184860(a1);\n}\n"
+ },
+ {
+  "tramp": "0x140184e70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 259,
+  "body": "__int64 __fastcall sub_140184E70(__int64 a1)\n{\n  int v2; // edx\n  int v3; // ecx\n  int v4; // r9d\n  __int64 v6; // [rsp+58h] [rbp+10h] BYREF\n\n  lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  sub_1401850F0(a1, 1, &v6);\n  return sub_140186220(v3, v2, a1, v4);\n}\n"
+ },
+ {
+  "tramp": "0x140188b90",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 268,
+  "body": "__int64 __fastcall sub_140188B90(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rcx\n  __int64 v5; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  sub_1401850F0(a1, 1, &v5);\n  return sub_140185A20(v3, v2 + (-(int)v2 & 7), a1);\n}\n"
+ },
+ {
+  "tramp": "0x140188b30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 518,
+  "body": "__int64 __fastcall sub_140188B30(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140185CF0(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (unsigned __int8 (__fastcall **)(__int64, __int128 *))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140188ad0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 316,
+  "body": "__int64 __fastcall sub_140188AD0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v5; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v5 = 0;\n  v3 = sub_1401850F0(a1, 1, &v5);\n  (*(void (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140188a60",
+  "refs": 1,
+  "kind": "number",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [
+   "integer"
+  ],
+  "body_len": 372,
+  "body": "__int64 __fastcall sub_140188A60(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rbx\n  __int64 v6; // [rsp+38h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v6 = 0;\n  v3 = sub_1401850F0(a1, 1, &v6);\n  v4 = (*(__int16 (__fastcall **)(__int64))((-(int)v2 & 7) + v2))(v3);\n  lua_settop(a1, 0);\n  lua_pushinteger(a1, v4);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140188a30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 201,
+  "body": "__int64 __fastcall sub_140188A30(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_1401842B0(a1, (int (__fastcall **)(__int64, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x140188a00",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 211,
+  "body": "__int64 __fastcall sub_140188A00(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  return sub_1401843C0(a1, (void (__fastcall **)(__int64, char **, _QWORD))(v2 + (-(int)v2 & 7)));\n}\n"
+ },
+ {
+  "tramp": "0x1401889a0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 506,
+  "body": "__int64 __fastcall sub_1401889A0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140185DF0(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (int (__fastcall **)(__int64, __int128 *))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140188940",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 504,
+  "body": "__int64 __fastcall sub_140188940(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140185EF0(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (void (__fastcall **)(__int64, void **))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x1401888e0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 510,
+  "body": "__int64 __fastcall sub_1401888E0(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140186000(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (__int64 (__fastcall **)(__int64, __int128 *))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140188880",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 513,
+  "body": "__int64 __fastcall sub_140188880(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140186100(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (void (__fastcall **)(__int64, char **, void **))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140188820",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 512,
+  "body": "__int64 __fastcall sub_140188820(__int64 a1)\n{\n  __int64 v2; // rbx\n  __int64 v3; // rax\n  __int64 v4; // rcx\n  __int64 v5; // r9\n  __int64 v7; // [rsp+20h] [rbp-28h]\n  __int64 v8; // [rsp+58h] [rbp+10h] BYREF\n\n  v2 = lua_touserdata(a1, 4293966294LL);\n  v8 = 0;\n  v3 = sub_1401850F0(a1, 1, &v8);\n  return sub_140186220(\n           v4,\n           v2 + (-(int)v2 & 7),\n           a1,\n           v5,\n           v7,\n           (void (__fastcall **)(__int64, _QWORD, void **))(v2 + (-(int)v2 & 7)),\n           v3);\n}\n"
+ },
+ {
+  "tramp": "0x140189db0",
+  "refs": 1,
+  "kind": "string",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1149,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_140189DB0(__int64 a1)\n{\n  __int64 v2; // rdi\n  __int64 v3; // rbx\n  const void *v4; // rax\n  void *v5; // rcx\n  char **v6; // rdx\n  size_t Size; // [rsp+20h] [rbp-78h] BYREF\n  void *Block[2]; // [rsp+28h] [rbp-70h] BYREF\n  __int64 v10; // [rsp+38h] [rbp-60h]\n  unsigned __int64 n0xF; // [rsp+40h] [rbp-58h]\n  char *v12[4]; // [rsp+48h] [rbp-50h] BYREF\n\n  Size = 0;\n  v2 = sub_14018A0B0(a1, 1, &Size);\n  Size = 0;\n  v3 = sub_1401850F0(a1, 2, &Size);\n  v4 = (const void *)lua_tolstring(a1, (unsigned int)(HIDWORD(Size) + 2), &Size);\n  *(_OWORD *)Block = 0;\n  v10 = 0;\n  n0xF = 0;\n  sub_14017B510(Block, v4, Size);\n  sub_14017C780(v2, v12, v3, (__int64)Block);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v5 = Block[0];\n    }\n    else\n    {\n      v5 = *((void **)Block[0] - 1);\n      if ( (unsigned __int64)((char *)Block[0] - (char *)v5 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v5);\n  }\n  lua_settop(a1, 0);\n  v6 = v12;\n  if ( v12[3] > (char *)0xF )\n    v6 = (char **)v12[0];\n  lua_pushlstring(a1, v6, v12[2]);\n  sub_14001E500(v12);\n  return 1;\n}\n"
+ },
+ {
+  "tramp": "0x140189ee0",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 842,
+  "body": "__int64 __fastcall sub_140189EE0(__int64 a1)\n{\n  __int64 v2; // rsi\n  __int64 v3; // rbp\n  unsigned int v4; // edi\n  int v5; // r14d\n  int ipar_1; // eax\n  double X; // xmm0_8\n  int ipar; // edi\n  _QWORD v10[5]; // [rsp+20h] [rbp-28h] BYREF\n  __int64 v11; // [rsp+58h] [rbp+10h] BYREF\n  __int64 v12; // [rsp+60h] [rbp+18h] BYREF\n\n  v12 = 0;\n  v11 = 0;\n  v2 = sub_140189FD0(a1, 1, &v12);\n  v3 = sub_1401850F0(a1, 2, &v11);\n  v4 = HIDWORD(v11) + 2;\n  v5 = HIDWORD(v11) + 1;\n  if ( (unsigned int)lua_isinteger(a1, (unsigned int)(HIDWORD(v11) + 2)) )\n  {\n    ipar_1 = lua_tointegerx(a1, v4, 0);\n  }\n  else\n  {\n    X = lua_tonumberx(a1, v4, 0);\n    ipar_1 = llround(X);\n  }\n  ipar = ipar_1;\n  v10[0] = lua_tolstring(a1, (unsigned int)(v5 + 2), &v11);\n  v10[1] = v11;\n  sub_14017C9A0(v2, v3, ipar, (__int64)v10);\n  lua_settop(a1, 0);\n  return 0;\n}\n"
+ },
+ {
+  "tramp": "0x140189d30",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_140189D30(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_14018A2B0();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x140189d70",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [
+   "QWORD"
+  ],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 319,
+  "body": "__int64 __fastcall sub_140189D70(__int64 a1)\n{\n  __int64 v2; // rax\n\n  v2 = sub_14018A440();\n  if ( *(_QWORD *)(v2 + 24) > 0xFu )\n    v2 = *(_QWORD *)v2;\n  return luaL_error(\n           a1,\n           \"sol: cannot call '__pairs/pairs' on type '%s': it is not recognized as a container\",\n           (const char *)v2);\n}\n"
+ },
+ {
+  "tramp": "0x14018a190",
+  "refs": 1,
+  "kind": "other",
+  "write_width": [],
+  "push_len": [],
+  "push_num": [],
+  "body_len": 1113,
+  "body": "// Hidden C++ exception states: #wind=1\n__int64 __fastcall sub_14018A190(__int64 a1)\n{\n  void (__fastcall *v2)(int *, void **, __int64); // rbx\n  const void *v3; // rax\n  void *v4; // rcx\n  unsigned int v5; // ebx\n  size_t Size; // [rsp+20h] [rbp-48h] BYREF\n  int v8; // [rsp+28h] [rbp-40h] BYREF\n  __int64 v9; // [rsp+30h] [rbp-38h]\n  void *Block[2]; // [rsp+38h] [rbp-30h] BYREF\n  __int64 v11; // [rsp+48h] [rbp-20h]\n  unsigned __int64 n0xF; // [rsp+50h] [rbp-18h]\n\n  Size = 0;\n  v2 = (void (__fastcall *)(int *, void **, __int64))lua_touserdata(a1, 4293966294LL);\n  v3 = (const void *)lua_tolstring(a1, 1, &Size);\n  *(_OWORD *)Block = 0;\n  v11 = 0;\n  n0xF = 0;\n  sub_14017B510(Block, v3, Size);\n  v2(&v8, Block, a1);\n  if ( n0xF > 0xF )\n  {\n    if ( n0xF + 1 < 0x1000 )\n    {\n      v4 = Block[0];\n    }\n    else\n    {\n      v4 = *((void **)Block[0] - 1);\n      if ( (unsigned __int64)((char *)Block[0] - (char *)v4 - 8) > 0x1F )\n        __fastfail(5u);\n    }\n    j_j_j_free_0(v4);\n  }\n  lua_settop(a1, 0);\n  v5 = sub_140087F60(&v8, a1);\n  if ( v9 && v8 != -2 )\n    luaL_unref(v9, 4293966296LL);\n  return v5;\n}\n"
+ }
+]

@@ -1,0 +1,336 @@
+# DataServer 协议枚举断点计划
+
+总计：296 个 handler
+
+## 断点列表（按 head 分组）
+
+| head | sub | 地址 | 函数名 | SQL族 | 目标数 |
+|------|-----|------|--------|-------|--------|
+| 0x00 | - | 0x14001f010 | S_ServerManager___d__ServerIn | GameServerInfo | 1 |
+| 0x01 | - | 0x14001f380 | select_Id | AccountCharacter | 1 |
+| 0x02 | - | 0x140020280 | select_AccountCharacter | AccountCharacter | 1 |
+| 0x03 | - | 0x140020b20 | WZ_DeleteCharacter | WZ_DeleteCharacter | 1 |
+| 0x04 | - | 0x1400210d0 | select_Character | Character | 1 |
+| 0x05 | - | 0x140061e40 | S_QueryManager__State___s___D, | warehouse | 2 |
+| 0x07 | - | 0x140022d60 | WZ_GetItemSerial,select_DropCo | WZ_GetItemSerial,Ite | 2 |
+| 0x08 | - | 0x140022e90 | select_OptionData | OptionData | 1 |
+| 0x09 | - | 0x140023490 | select_Pet_Level | T_PetItem_Info | 1 |
+| 0x0a | - | 0x1400772f0 |  |  | 1 |
+| 0x0b | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0c | - | 0x140061e40 | S_QueryManager__State___s___D, | QuestKillCount | 2 |
+| 0x0d | - | 0x140042740 | select_EnhanceSkillTree,select | EnhanceSkillTree,Mas | 4 |
+| 0x0e | 0x00 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0e | 0x01 | 0x14005c570 | select_Status | EventSantaClaus | 1 |
+| 0x0e | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0e | 0x31 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0f | 0x00 | 0x14001c000 | WZ_GetResetInfo | WZ_GetResetInfo | 1 |
+| 0x0f | 0x01 | 0x14001c260 | WZ_GetMasterResetInfo | WZ_GetMasterResetInf | 1 |
+| 0x0f | 0x02 | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0x0f | 0x03 | 0x14001ca50 | select_WCoinP | CashShopData | 1 |
+| 0x0f | 0x04 | 0x14004f1a0 | select_CashShopData | CashShopData | 1 |
+| 0x0f | 0x05 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0f | 0x06 | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0x0f | 0x07 | 0x14005dc50 | select_Name | MasterSkillTreeBack | 1 |
+| 0x0f | 0x08 | 0x14005de00 | select_MasterSkillTreeBack | MasterSkillTreeBack | 1 |
+| 0x0f | 0x10 | 0x14001c4c0 | WZ_GetEnhanceResetInfo | WZ_GetEnhanceResetIn | 1 |
+| 0x0f | 0x11 | 0x14001cd80 | select_memb__pwd | MEMB_INFO | 1 |
+| 0x0f | 0x12 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x0f | 0x13 | 0x14001c720 | select_GoblinPoint | CashShopData | 1 |
+| 0x10 | 0x00 | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0x10 | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x10 | 0x40 | 0x14005ac00 | select_MuQuestInfo | MuQuestInfo | 1 |
+| 0x10 | 0x41 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x10 | 0x50 | 0x140005030 | select_AnniversaryEvent | AnniversaryEvent | 1 |
+| 0x10 | 0x52 | 0x140061560 | select_PlayTimeEvent | PlayTimeEvent | 1 |
+| 0x10 | 0x53 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x10 | 0x54 | 0x140061870 | select_PlayTimeEvent | PlayTimeEvent | 1 |
+| 0x10 | 0x55 | 0x1400054c0 | select_AnniversaryEventReward | AnniversaryEventRewa | 1 |
+| 0x10 | 0x56 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x10 | 0x57 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x10 | 0x80 | 0x140062a70 | select_QuestGuide | QuestGuide | 1 |
+| 0x10 | 0x81 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x11 | 0x00 | 0x140046610 |  | Gens_Rank | 1 |
+| 0x11 | 0x01 | 0x140047280 | S_QueryManager__State___s___D |  | 3 |
+| 0x11 | 0x02 | 0x140046a40 | select_Family | Gens_Rank | 1 |
+| 0x11 | 0x03 | 0x140046d50 | update_Gens_Rank | Gens_Rank | 1 |
+| 0x11 | 0x04 | 0x140047020 |  | Gens_Reward | 1 |
+| 0x11 | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x00 | 0x14005b060 | select_TotalScore | MuRummyData | 1 |
+| 0x12 | 0x20 | 0x140013aa0 | WZ_BombHuntSetSelect | WZ_BombHuntSetSelect | 1 |
+| 0x12 | 0x21 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x22 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x23 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x32 | 0x14005b710 | select_Name | MuRummyData | 1 |
+| 0x12 | 0x33 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x12 | 0x35 | 0x14005b880 | select_Name | MuRummyData | 1 |
+| 0x17 | 0x00 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x17 | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x17 | 0x31 | 0x1400597e0 | select_MuHelperPlus | MuHelperPlus | 1 |
+| 0x17 | 0x32 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x17 | 0x34 | 0x140059d30 |  |  | 1 |
+| 0x18 | 0x00 | 0x140013d90 | select_CashShopData | CashShopData | 1 |
+| 0x18 | 0x01 | 0x140014180 | select_CashShopData | CashShopData | 1 |
+| 0x18 | 0x02 | 0x1400144d0 | select_AccountID | Character | 1 |
+| 0x18 | 0x03 | 0x1400149c0 | select_CashShopInventory | CashShopInventory | 1 |
+| 0x18 | 0x04 | 0x1400150a0 | select_CashShopInventory | CashShopInventory | 1 |
+| 0x18 | 0x05 | 0x140015680 | select_Time | CashShopPeriodicItem | 1 |
+| 0x18 | 0x06 | 0x140015950 | select_CashShopData | CashShopData | 1 |
+| 0x18 | 0x08 | 0x140015c10 | select_CashShopData | CashShopData | 1 |
+| 0x18 | 0x10 | 0x140015ee0 | select_CashShopInventory | CashShopInventory | 1 |
+| 0x18 | 0x30 | 0x140016860 | select_WCoinC | CashShopData | 1 |
+| 0x18 | 0x31 | 0x140016b80 | select_WCoinC | CashShopData | 1 |
+| 0x18 | 0x32 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x18 | 0x33 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x18 | 0x34 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x18 | 0x85 | 0x140016ec0 | select_CashShopData | CashShopData | 1 |
+| 0x1a | - | 0x140056580 | select_LuckyCoin,S_QueryManage | LuckyCoin | 2 |
+| 0x1e | - | 0x1400772f0 |  |  | 1 |
+| 0x1f | - | 0x1400237d0 | WZ_CW_InfoLoad | WZ_CW_InfoLoad | 1 |
+| 0x20 | - | 0x1400772f0 |  |  | 1 |
+| 0x21 | - | 0x14007f8a4 |  |  | 1 |
+| 0x22 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x23 | - | 0x14005f200 | select_Name,S_QueryManager__St | PentagramJewel | 3 |
+| 0x24 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0x26 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x27 | 0x00 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x27 | 0x01 | 0x14005ba10 | select_Time | MuunPeriodItem | 1 |
+| 0x27 | 0x02 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x27 | 0x03 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x27 | 0x30 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x28 | 0x00 | 0x14004b7f0 |  |  | 2 |
+| 0x28 | 0x01 | 0x14004bb30 |  |  | 2 |
+| 0x28 | 0x02 | 0x14004a7c0 |  |  | 1 |
+| 0x28 | 0x03 | 0x14004a7c0 |  |  | 2 |
+| 0x28 | 0x04 | 0x14004be90 |  |  | 1 |
+| 0x28 | 0x05 | 0x14004b090 |  |  | 3 |
+| 0x28 | 0x06 | 0x14001b2c0 |  |  | 5 |
+| 0x28 | 0x07 | 0x14007f8a4 |  |  | 1 |
+| 0x28 | 0x08 | 0x14004b090 |  |  | 2 |
+| 0x28 | 0x30 | 0x14004a7c0 |  |  | 2 |
+| 0x30 | - | 0x1400239d0 | update_Character | Character | 1 |
+| 0x31 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0x33 | - | 0x140023f30 | select_Name | OptionData | 1 |
+| 0x34 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x39 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3a | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3b | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3c | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3d | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3e | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x3f | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x40 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x42 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x49 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x4a | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x4b | - | 0x1400510b0 | select_AccountCharacter | AccountCharacter | 1 |
+| 0x4c | - | 0x14001a750 | select_AccountCharacter | AccountCharacter | 1 |
+| 0x4e | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x52 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x55 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x6f | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x70 | - | 0x14001b2c0 |  |  | 2 |
+| 0x71 | - | 0x14001b2c0 |  |  | 2 |
+| 0x72 | - | 0x14001b2c0 |  |  | 1 |
+| 0x75 | 0x00 | 0x14000c8a0 | select_ArtifactSystem | ArtifactSystem | 1 |
+| 0x75 | 0x01 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x75 | 0x02 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x75 | 0x03 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x75 | 0x04 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x75 | 0x05 | 0x1400679a0 |  | WingCoreItem | 1 |
+| 0x75 | 0x06 | 0x140067d70 |  | WingCoreItem | 1 |
+| 0x75 | 0x07 | 0x140005eb0 |  |  | 5 |
+| 0x75 | 0x08 | 0x1400686e0 |  | WingCoreItem | 1 |
+| 0x75 | 0x10 | 0x140005a10 |  | AbilityEnhancementCo | 1 |
+| 0x75 | 0x11 | 0x140005780 |  | AbilityEnhancementCo | 1 |
+| 0x77 | 0x00 | 0x140053800 | select_T_LabyrinthLeague | T_LabyrinthLeague | 1 |
+| 0x77 | 0x01 | 0x140053d80 | select_T_LabyrinthLeague | T_LabyrinthLeague | 1 |
+| 0x77 | 0x07 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0x77 | 0x08 | 0x140053f60 | select_TOP | T_LabyrinthLeague | 1 |
+| 0x77 | 0x09 | 0x140054400 | select_T_LabyrinthLeagueState | T_LabyrinthLeagueSta | 1 |
+| 0x7c | - | 0x14005f670 | select_PersonalShopRenewalList | PersonalShopRenewalL | 3 |
+| 0x80 | 0x00 | 0x140017250 | WZ_CS_GetCastleTotalInfo | WZ_CS_GetCastleTotal | 2 |
+| 0x80 | 0x01 | 0x140024ba0 |  |  | 1 |
+| 0x80 | 0x03 | 0x140024c20 | WZ_CS_ReqNpcBuy | WZ_CS_ReqNpcBuy | 1 |
+| 0x80 | 0x04 | 0x140024e50 |  |  | 1 |
+| 0x80 | 0x05 | 0x140024f00 | WZ_CS_ReqNpcUpgrade | WZ_CS_ReqNpcUpgrade | 1 |
+| 0x80 | 0x06 | 0x140025120 |  |  | 1 |
+| 0x80 | 0x07 | 0x140018280 | WZ_CS_ModifyTaxRate | WZ_CS_ModifyTaxRate | 2 |
+| 0x80 | 0x08 | 0x1400251a0 |  |  | 1 |
+| 0x80 | 0x09 | 0x140025260 | WZ_CS_ModifyCastleSchedule | WZ_CS_ModifyCastleSc | 1 |
+| 0x80 | 0x0a | 0x1400254b0 |  |  | 1 |
+| 0x80 | 0x0b | 0x140025560 | WZ_CS_ModifySiegeEnd | WZ_CS_ModifySiegeEnd | 1 |
+| 0x80 | 0x0c | 0x140025710 |  |  | 1 |
+| 0x80 | 0x0d | 0x1400257a0 |  |  | 1 |
+| 0x80 | 0x0e | 0x140025840 | WZ_CS_ResetCastleSiege | WZ_CS_ResetCastleSie | 1 |
+| 0x80 | 0x0f | 0x1400259f0 |  |  | 1 |
+| 0x80 | 0x10 | 0x140025ad0 |  |  | 1 |
+| 0x80 | 0x11 | 0x140025b80 |  |  | 1 |
+| 0x80 | 0x12 | 0x140025c10 |  |  | 1 |
+| 0x80 | 0x16 | 0x140025cb0 | WZ_CS_ReqNpcRemove | WZ_CS_ReqNpcRemove | 1 |
+| 0x80 | 0x17 | 0x1400772f0 |  |  | 1 |
+| 0x80 | 0x18 | 0x140025e70 |  |  | 1 |
+| 0x80 | 0x19 | 0x140025f20 | WZ_CS_ResetCastleTaxInfo | WZ_CS_ResetCastleTax | 1 |
+| 0x80 | 0x1a | 0x1400260d0 | WZ_CS_ResetSiegeGuildInfo | WZ_CS_ResetSiegeGuil | 1 |
+| 0x80 | 0x1b | 0x140026280 | WZ_CS_ResetRegSiegeInfo | WZ_CS_ResetRegSiegeI | 1 |
+| 0x80 | 0x1c | 0x140066d20 | S_8s__s |  | 3 |
+| 0x81 | - | 0x140017250 | WZ_CS_GetCastleTotalInfo | WZ_CS_GetCastleTotal | 4 |
+| 0x82 | - | 0x1400193f0 |  | WZ_CS_GetCastleNpcIn | 3 |
+| 0x83 | - | 0x1400199f0 | WZ_CS_GetAllGuildMarkRegInfo | WZ_CS_GetAllGuildMar | 3 |
+| 0x84 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x85 | - | 0x140019da0 | WZ_CS_GetCalcRegGuildList | WZ_CS_GetCalcRegGuil | 3 |
+| 0x86 | - | 0x140026430 |  |  | 1 |
+| 0x87 | - | 0x140026600 | delete_MuCastle_SIEGE_GUILDLIS | WZ_CS_SetSiegeGuildI | 1 |
+| 0x88 | - | 0x14001a3c0 | WZ_CS_GetSiegeGuildInfo | WZ_CS_GetSiegeGuildI | 3 |
+| 0x89 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0x90 | - | 0x140011a40 | select_BattlePassInfo | BattlePassInfo,WingE | 4 |
+| 0xbc | 0x10 | 0x14004c3a0 | WZ_HuntingRecordLoad |  | 1 |
+| 0xbc | 0x11 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xbc | 0x12 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xbc | 0x13 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xbc | 0x14 | 0x14004cf00 | WZ_HuntingRecordLoad_Current |  | 1 |
+| 0xbc | 0x15 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe0 | - | 0x140042ed0 | delete_GuildMember | GuildMember | 1 |
+| 0xe2 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe3 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe4 | 0x00 | 0x14001aac0 | select_TOP | ChaosCastleFinal_Ran | 1 |
+| 0xe4 | 0x01 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe4 | 0x02 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe4 | 0x03 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe4 | 0x04 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe4 | 0x05 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe5 | - | 0x140061e40 | S_QueryManager__State___s___D |  | 2 |
+| 0xe7 | 0x00 | 0x14000d0d0 | exec_BattleCoreGetUserInfo | BattleCoreGetUserInf | 1 |
+| 0xe7 | 0x01 | 0x14000d3a0 | exec_BattleCoreJoinUser | BattleCoreJoinUser | 1 |
+| 0xe7 | 0x02 | 0x14000d580 | insert_INTO | dbo | 1 |
+| 0xe7 | 0x03 | 0x14000dae0 | select_T_PetItem_Info | T_PetItem_Info | 1 |
+| 0xe7 | 0x04 | 0x14000dda0 | exec_BattleCoreGetChaosCastle | BattleCoreGetChaosCa | 1 |
+| 0xe7 | 0x05 | 0x14000e140 | exec_BattleCoreSetChaosCastle | BattleCoreSetChaosCa | 1 |
+| 0xe7 | 0x06 | 0x14000e2c0 | exec_BattleCoreCancelUser | BattleCoreCancelUser | 1 |
+| 0xe7 | 0x07 | 0x14000e700 | exec_BattleCoreGetRealName | BattleCoreGetRealNam | 1 |
+| 0xe7 | 0x08 | 0x1400772f0 |  |  | 1 |
+| 0xe8 | 0x01 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xe8 | 0x02 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xe8 | 0x03 | 0x1400424c0 | S_8s__s | WZ_PeriodBuffSelect | 3 |
+| 0xe8 | 0x04 | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xe8 | 0x05 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xe9 | - | 0x140013800 | select_BlockChat,S_QueryManage | BlockChat | 2 |
+| 0xea | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xec | - | 0x140045170 | select_EventEntryLimit,select_ | EventEntryLimit | 2 |
+| 0xed | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+| 0xee | - | 0x140047310 | select_EventChips,S_QueryManag | T_MU2003_EVENT | 2 |
+| 0xf0 | - | 0x1400772f0 |  |  | 1 |
+| 0xf1 | - | 0x140045a00 | WZ_EvolutionMonsterInfoLoad,S_ | WZ_EvolutionMonsterI | 2 |
+| 0xf2 | - | 0x140058ac0 | S_QueryManager__State___s___D | MonsterSoulConverter | 2 |
+| 0xf6 | - | 0x14005c2b0 | WZ_QuestExpUserInfoSave | WZ_QuestExpUserInfoS | 1 |
+| 0xf7 | - | 0x14005bcb0 | select_T_QUEST_EXP_INFO | T_QUEST_EXP_INFO | 1 |
+| 0xf8 | 0x00 | 0x1400247c0 | select_Data | AMSData | 1 |
+| 0xf8 | 0x01 | 0x1400249b0 | select_AMSData | AMSData | 1 |
+| 0xf8 | 0x2a | 0x1400093f0 | WZ_ArcaBattleGuildSelect |  | 1 |
+| 0xf8 | 0x30 | 0x1400095e0 | WZ_ArcaBattleGuildInsert |  | 1 |
+| 0xf8 | 0x32 | 0x1400097d0 | WZ_ArcaBattleGuildMemberInsert |  | 1 |
+| 0xf8 | 0x34 | 0x1400099c0 | WZ_ArcaBattleMemberSelect |  | 1 |
+| 0xf8 | 0x38 | 0x140009bb0 | WZ_ArcaBattleWinGuildInsert |  | 1 |
+| 0xf8 | 0x39 | 0x140009db0 |  |  | 1 |
+| 0xf8 | 0x3b | 0x14000a250 | WZ_ArcaBattleGuildGroupNumSele |  | 1 |
+| 0xf8 | 0x3d | 0x14000a450 | GDReqArcaBattleInfoDelete |  | 1 |
+| 0xf8 | 0x3e | 0x14000a560 | WZ_ArcaBattleProcInsert |  | 1 |
+| 0xf8 | 0x3f | 0x14000a710 | WZ_ArcaBattleProcSelect |  | 1 |
+| 0xf8 | 0x41 | 0x14000a880 | GDReqArcaBattleJoinMemberUnder |  | 1 |
+| 0xf8 | 0x43 | 0x14000ac90 | GDReqABLessGuildMemberCancel |  | 1 |
+| 0xf8 | 0x45 | 0x14000b220 |  |  | 1 |
+| 0xf8 | 0x47 | 0x14000b3c0 |  |  | 1 |
+| 0xf8 | 0x4b | 0x14000b460 |  |  | 1 |
+| 0xf8 | 0x4d | 0x14000b500 | WZ_ArcaBattleMarkCntSelect |  | 1 |
+| 0xf8 | 0x4f | 0x14000b660 | WZ_ArcaBattleMarkInsert |  | 1 |
+| 0xf8 | 0x51 | 0x14000b800 | WZ_ArcaBattleMarkRankSelect |  | 1 |
+| 0xf8 | 0x53 | 0x14000bca0 | WZ_ArcaBattleMarkRegDel |  | 1 |
+| 0xf8 | 0x54 | 0x14000bde0 | WZ_ArcaBattleMarkRankSelect |  | 1 |
+| 0xf8 | 0x57 | 0x14000bf70 | WZ_ArcaBattleGuildMarkInfoAllD |  | 1 |
+| 0xf8 | 0xe5 | 0x14000c440 | GDReqArcaBattleAllJoinUser |  | 1 |
+| 0xf8 | 0xf0 | 0x140024b20 |  |  | 1 |
+| 0xf8 | 0xfb | 0x14000c0f0 |  |  | 1 |
+| 0xf8 | 0xfd | 0x14000bfd0 | update_T_ARCA_BATTLE_GUILDMARK | T_ARCA_BATTLE_GUILDM | 1 |
+| 0xf8 | 0xfe | 0x14000c030 | delete_T_ARCA_BATTLE_MEMBER_JO | UNKNOWN | 2 |
+| 0xfb | 0xa1 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfb | 0xa2 | 0x14004d9e0 | WZ_ITL_UpdateUserPoint |  | 1 |
+| 0xfb | 0xa4 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfb | 0xa5 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfb | 0xa6 | 0x14004db90 | WZ_ITL_GetGuildRank |  | 1 |
+| 0xfb | 0xa7 | 0x14004df00 | WZ_ITL_GetTournament |  | 2 |
+| 0xfb | 0xa8 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfb | 0xa9 | 0x14004e380 | WZ_ITL_GetUserRewardList,S_8s_ |  | 3 |
+| 0xfb | 0xaa | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfb | 0xab | 0x14004e850 | WZ_ITL_GetGuildCnt |  | 1 |
+| 0xfb | 0xac | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfc | 0x00 | 0x1400275e0 | WZ_DevilSquareFinal_CanPartyEn |  | 1 |
+| 0xfc | 0x01 | 0x140066d20 | S_8s__s |  | 1 |
+| 0xfc | 0x02 | 0x140027820 | WZ_DevilSquareFinal_UpdatePart |  | 1 |
+| 0xfc | 0x03 | 0x140061e40 | S_QueryManager__State___s___D, |  | 3 |
+| 0xfc | 0x04 | 0x140066d20 | S_8s__s |  | 1 |
+| 0xfc | 0x05 | 0x1400279f0 |  |  | 1 |
+| 0xfc | 0x06 | 0x140066d20 | S_8s__s |  | 1 |
+| 0xfc | 0x07 | 0x140061e40 | S_QueryManager__State___s___D, |  | 2 |
+| 0xfd | 0x00 | 0x140024150 | select_Points | MuAds | 1 |
+| 0xfd | 0x01 | 0x140024250 | select_BlockTime | MuAds | 1 |
+| 0xfd | 0x02 | 0x1400243e0 | select_Points | MuAds | 1 |
+| 0xfd | 0x05 | 0x1400676c0 | select_webbank | MEMB_INFO | 1 |
+| 0xfd | 0x06 | 0x140067850 | select_webbank | MEMB_INFO | 1 |
+| 0xfd | 0x07 | 0x1400422b0 | select_DngPvP | DngPvP | 1 |
+| 0xfd | 0x08 | 0x1400244e0 | select_BanChatInfo | BanChatInfo | 1 |
+| 0xfd | 0x09 | 0x140024610 | select_BanPostInfo | BanPostInfo | 1 |
+| 0xfd | 0x10 | 0x140008130 | select_AccountLockout | AccountLockout | 1 |
+| 0xfd | 0x11 | 0x140008870 | select_AccountLockout | AccountLockout | 1 |
+| 0xfd | 0x17 | 0x140026d80 | select_DeathRecords | DeathRecords | 1 |
+| 0xfd | 0x18 | 0x140026fe0 | select_TOP | DeathRecords | 1 |
+| 0xfd | 0x20 | 0x1400458e0 |  |  | 1 |
+| 0xfd | 0x21 | 0x140045970 |  |  | 1 |
+| 0xfd | 0x22 | 0x14005a350 | select_MultiPostList | MultiPostList | 1 |
+| 0xfd | 0x23 | 0x14005a7a0 | select_MultiPostList | MultiPostList | 1 |
+| 0xfd | 0x26 | 0x14005c840 | select_OfflineHelper | OfflineHelper | 1 |
+| 0xfd | 0x27 | 0x14005cc80 | select_OfflineHelper | OfflineHelper | 1 |
+| 0xfd | 0x28 | 0x14005d1b0 | select_Character | Character | 1 |
+| 0xfd | 0x29 | 0x14005d460 | select_Character | Character | 1 |
+| 0xfd | 0x30 | 0x1400612a0 |  | Character | 1 |
+| 0xfd | 0x31 | 0x1400614a0 | select_Character | Character | 1 |
+| 0xfd | 0x50 | 0x140024740 | insert_INTO | GuildWarLog | 1 |
+| 0xfd | 0x51 | 0x1400698b0 | select_WossPvPRegistrationInfo | WossPvPRegistrationI | 1 |
+| 0xfd | 0x52 | 0x14006a400 | select_WossPvPBattleReward | WossPvPBattleReward | 1 |
+| 0xfd | 0x55 | 0x14001d940 | select_CustomRewardEveryday | CustomRewardEveryday | 1 |
+| 0xfd | 0x56 | 0x14004f360 |  | ItemCompensationLeve | 1 |
+| 0xfd | 0x57 | 0x14004f3d0 |  | ItemCompensationLeve | 1 |
+| 0xfd | 0x59 | 0x140062d10 | select_QuestWindows | QuestWindows | 1 |
+| 0xfd | 0x60 | 0x1400638f0 | select_QuestWindows | QuestWindows | 1 |
+| 0xfe | - | 0x140061e40 | S_QueryManager__State___s___D |  | 1 |
+
+## 预期捕获数据格式
+
+```
+Handler H0x00: Head=0x00 Sub=0xff
+Handler H0x01: Head=0x01 Sub=0xff
+Handler H0x04: Head=0x04 Sub=0xff
+...
+```
+
+## 已知高价值 handler（优先触发）
+
+- **0x01/-**: select_Id - AccountCharacter
+- **0x02/-**: select_AccountCharacter - AccountCharacter
+- **0x03/-**: WZ_DeleteCharacter - WZ_DeleteCharacter
+- **0x04/-**: select_Character - Character
+- **0x05/-**: S_QueryManager__State___s___D,select_AccountID - warehouse
+- **0x0c/-**: S_QueryManager__State___s___D,select_QuestKillCount - QuestKillCount
+- **0x0f/0x03**: select_WCoinP - CashShopData
+- **0x0f/0x04**: select_CashShopData - CashShopData
+- **0x0f/0x13**: select_GoblinPoint - CashShopData
+- **0x10/0x40**: select_MuQuestInfo - MuQuestInfo
+- **0x10/0x80**: select_QuestGuide - QuestGuide
+- **0x18/0x00**: select_CashShopData - CashShopData
+- **0x18/0x01**: select_CashShopData - CashShopData
+- **0x18/0x02**: select_AccountID - Character
+- **0x18/0x03**: select_CashShopInventory - CashShopInventory
+- **0x18/0x04**: select_CashShopInventory - CashShopInventory
+- **0x18/0x05**: select_Time - CashShopPeriodicItem
+- **0x18/0x06**: select_CashShopData - CashShopData
+- **0x18/0x08**: select_CashShopData - CashShopData
+- **0x18/0x10**: select_CashShopInventory - CashShopInventory

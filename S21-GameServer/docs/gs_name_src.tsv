@@ -1,0 +1,140 @@
+# 台账 136 码的**名字证据分级**（2026-10-18 刀2 立）
+# 分级定义写在 .ida-mcp/_l0_gen_names.py 头注；本表是它的产物，改分级先改脚本。
+# 用途：D 级与 A 级**不得同权引用**；`-` = 无名（容器码 0x3E 属此类，是正确状态）。
+code	name	name_src	evidence
+0x00	CGChatRecv	A-厂商	sub_140280270 case 0
+0x02	CGChatWhisperRecv	A-厂商	sub_140280270 case 2
+0x03	CGMainCheckRecv	A-厂商	sub_140280270 case 3
+0x0E	CGLiveClientRecv	A-厂商	sub_140280270 case 14
+0x10	CGPositionRecv	A-厂商	sub_140280270 case 16
+0x18	CGActionRecv	A-厂商	sub_140280270 case 24
+0x19	CGSkillAttackRecv	A-厂商	sub_140280270 case 25
+0x1B	CGSkillCancelRecv	A-厂商	sub_140280270 case 27
+0x1C	CGTeleportRecv	A-厂商	sub_140280270 case 28
+0x1E	CGDurationSkillAttackRecv	A-厂商	sub_140280270 case 30
+0x22	CGItemGetRecv	A-厂商	sub_140280270 case 34
+0x23	CGItemDropRecv	A-厂商	sub_140280270 case 35
+0x24	CGItemMoveRecv	A-厂商	sub_140280270 case 36
+0x26	CGItemUseRecv	A-厂商	sub_140280270 case 38
+0x29	CGNpcTalkTabChangeRecv	A-厂商	sub_140280270 case 41
+0x30	CGNpcTalkRecv	A-厂商	sub_140280270 case 48
+0x31	CGNpcTalkCloseRecv	A-厂商	sub_140280270 case 49
+0x32	CGItemBuyRecv	A-厂商	sub_140280270 case 50
+0x33	CGItemSellRecv	A-厂商	sub_140280270 case 51
+0x34	CGItemRepairRecv	A-厂商	sub_140280270 case 52
+0x35	CGDisassembleSystemDisassemblingRecv	A-厂商	sub_140280270 case 53
+0x36	CGTradeRequestRecv	A-厂商	sub_140280270 case 54
+0x37	CGTradeResponseRecv	A-厂商	sub_140280270 case 55
+0x3A	CGTradeMoneyRecv	A-厂商	sub_140280270 case 58
+0x3C	CGTradeOkButtonRecv	A-厂商	sub_140280270 case 60
+0x3D	CGTradeCancelButtonRecv	A-厂商	sub_140280270 case 61
+0x3E	-	-	无名字
+0x3F	-	-	无名字
+0x40	CGPartyRequestRecv	A-厂商	sub_140280270 case 64
+0x41	CGPartyRequestResultRecv	A-厂商	sub_140280270 case 65
+0x42	CGPartyListRecv	A-厂商	sub_140280270 case 66
+0x43	CGPartyDelMemberRecv	A-厂商	sub_140280270 case 67
+0x4A	CGRageFighterSkillAttackRecv	A-厂商	sub_140280270 case 74
+0x4B	CGSkillDarkSideRecv	A-厂商	sub_140280270 case 75
+0x4C	CGMiningStartRecv	A-厂商	sub_140280270 case 76
+0x4D	CGEventItemGetRecv	A-厂商	sub_140280270 case 77
+0x4E	CGMuunItemGetRecv	A-厂商	sub_140280270 case 78
+0x4F	CGGremoryCaseReqGetItemRecv	A-厂商	sub_140280270 case 79
+0x50	CGGuildRequestRecv	A-厂商	sub_140280270 case 80
+0x51	CGGuildResultRecv	A-厂商	sub_140280270 case 81
+0x52	CGGuildListRecv	A-厂商	sub_140280270 case 82
+0x53	CGGuildDeleteRecv	A-厂商	sub_140280270 case 83
+0x54	CGGuildMasterAnswerRecv	A-厂商	sub_140280270 case 84
+0x55	CGGuildMasterInfoSave	A-厂商	sub_140280270 case 85
+0x57	CGGuildMasterCreateCancel	A-厂商	sub_140280270 case 87
+0x59	GCSkillActionRecv	A-二进制	bin 0x657DB0
+0x61	GCGuildWarRequestSendRecv	A-厂商	sub_140280270 case 97
+0x66	GCGuildViewportInfo	A-厂商	sub_140280270 case 102
+0x6E	CGBlockChatRegisterUser	A-厂商	sub_140280270 case 110
+0x6F	CGReqQuitRestoreItemInterfaceRecv	A-厂商	sub_140280270 case 111
+0x70	CGLuckyItemRefineRecv	A-厂商	sub_140280270 case 112
+0x76	NixiesLake::EnterBossZone	C-构造	二进制只有 `NixiesLake`(0x69B3E1) 与 `EnterBossZone`，`::` 是我方拼接
+0x77	CGReqCheckLabyrinthEntering	A-厂商	sub_140280270 case 119
+0x78	CGSocketSystemCombination*	A-厂商	sub_140280270 case 120
+0x79	GCPlayTimeEventReq*	A-二进制前缀	bin 前缀命中 ≥1 条（族名，非单体协议）
+0x7C	CGPersonalShopRenewalShopListRecv	A-厂商	sub_140280270 case 124
+0x7E	CGEnhanceSkillTree*	A-厂商	sub_140280270 case 126
+0x81	Kin:Warehouse	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x82	CGWarehouseClose	A-二进制	bin 0x658740
+0x83	Kin:Warehouse	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x86	CGChaosMixRecv	A-二进制	bin 0x658770
+0x87	CGChaosMixCloseRecv	A-二进制	bin 0x658758
+0x88	CGChaosCheckEmptySpaceMultiMixRecv	A-二进制	bin 0x658788
+0x89	-	-	无名字
+0x8B	AntiHack::EffectBondAttack	C-构造	二进制只有 `EffectBond`(0x656F2A)，`AntiHack::` 与驼峰是我方加的
+0x8E	Kin:TeleportMove	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x90	Kin:DevilSquare	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x91	EventRequireInformation	C-构造	0x91 无标签，仅一条消息串 ⇒ 归一驼峰（原版拼写 Requiere 系原样）
+0x95	GoldenArcher	A-二进制	bin 0x7E26F0
+0x96	GCGetMutoNumRecv	A-二进制	bin 0x6586B8
+0x97	Kin:EndEventChip	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x98	GCUseRenaChangeZenRecv	A-二进制	bin 0x6586E8
+0x9A	Kin:BloodCastle	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0x9D	CGRequestLottoRegister	A-二进制	bin 0x658710
+0xA0	Kin:QuestInfo	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xA2	Kin:QuestState	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xA7	-	-	无名字
+0xA9	-	-	无名字
+0xAA	Kin:Effect	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xAB	-	-	无名字
+0xAC	-	-	无名字
+0xAE	Kin:Helper	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xAF	-	-	无名字
+0xB0	-	-	无名字
+0xB1	CGMapServerMoveAuthRecv	A-二进制	bin 0x658A58
+0xB2	-	-	无名字
+0xB3	-	-	无名字
+0xB4	-	-	无名字
+0xB5	-	-	无名字
+0xB7	-	-	无名字
+0xB9	-	-	无名字
+0xBC	-	-	无名字
+0xBD	-	-	无名字
+0xBE	-	-	无名字
+0xBF	-	-	无名字
+0xC0	CGFriendListRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC1	CGFriendAddRequestRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC2	CGFriendAddWaitingRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC3	CGFriendAddAnswerRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC4	CGFriendDelRequestRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC5	CGFriendMailSendRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC7	CGFriendMailReadRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC8	CGFriendMailEraseRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xC9	CGFriendMailListRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xCA	CGFriendOptionRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xCB	CGFriendChatRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xCD	-	-	无名字
+0xD0	-	-	无名字
+0xD1	-	-	无名字
+0xD2	Kin:CashShop	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xD3	Kin:Beattack	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xD7	AntiHack::MapMoveDistance	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xDB	GDReqCanPartyEnter	A-二进制	bin 0x659338
+0xDD	CGReqDSNEnter	A-二进制	bin 0x659380
+0xDF	-	-	无名字
+0xE1	Kin:GuildAssignStatus	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xE2	Kin:GuildAssignType	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xE5	Kin:RelationShipReq	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xE6	Kin:RelationShipAns	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xE7	Kin:MiniMapPos	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xE8	CGGoblinCombinationMixRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xE9	Kin:UnionList	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xEB	-	-	无名字
+0xEC	Kin:GuildMaster	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xED	Kin:GuildMatching	B-结构	_gs_cg_domains.tsv Kin 段（文件自认「非二进制 CG 名」）
+0xEF	PMATCHING	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xF1	-	-	无名字
+0xF3	-	-	无名字
+0xF4	-	-	无名字
+0xF6	-	-	无名字
+0xF7	CGImperialGuardianRenewalReqEnterRecv	D-不可查	伪码 ∪ 二进制双缺，且无出处交代
+0xF8	-	-	无名字
+0xFB	-	-	无名字
+0xFC	-	-	无名字
+0xFD	-	-	无名字
+0xFE	-	-	无名字

@@ -1,0 +1,263 @@
+PARTY EXPERIENCE SELF-TEST PASSED (26 assertions)
+20:49:22.050 [INFO] [ServerInfo] GameServer (code=20) serverPort=4715 registerUpstreams=True
+20:49:22.086 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+20:49:22.086 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+20:49:22.088 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+20:49:22.122 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+20:49:22.130 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+20:49:22.136 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+20:49:22.145 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+20:49:22.145 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+20:49:22.145 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+20:49:22.241 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+20:49:22.241 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+20:49:22.242 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+20:49:22.253 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+20:49:22.255 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+20:49:22.256 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+20:49:22.270 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+20:49:22.276 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+20:49:22.309 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.309 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+20:49:22.316 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.316 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+20:49:22.330 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.330 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+20:49:22.352 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.352 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+20:49:22.360 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.361 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+20:49:22.379 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.379 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+20:49:22.417 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.417 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+20:49:22.433 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.433 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+20:49:22.443 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.443 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+20:49:22.460 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.460 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+20:49:22.474 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.474 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+20:49:22.510 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.510 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+20:49:22.529 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.529 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+20:49:22.553 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.553 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+20:49:22.565 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.565 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+20:49:22.616 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.616 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+20:49:22.636 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.636 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+20:49:22.666 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.666 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+20:49:22.687 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+20:49:22.729 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+20:49:22.770 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+20:49:22.795 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+20:49:22.851 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+20:49:22.851 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+20:49:22.876 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+20:49:22.929 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+20:49:22.963 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+20:49:22.988 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+20:49:23.035 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+20:49:23.061 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+20:49:23.117 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+20:49:23.156 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+20:49:23.178 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+20:49:23.225 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+20:49:23.257 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+20:49:23.304 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+20:49:23.346 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+20:49:23.396 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+20:49:23.441 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+20:49:23.501 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+20:49:23.548 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+20:49:23.599 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+20:49:23.606 [INFO] [ConnectServerUdp] heartbeat -> 127.0.0.1:55557 every 5000 ms (native period unproven; only the 10 s upper bound is evidenced)
+20:49:23.612 [INFO] [CustomJewel] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Custom\CustomJewel.txt：6 颗宝石
+20:49:23.613 [INFO] [EXDataServer] Connected to 127.0.0.1:4714
+20:49:23.613 [INFO] [JoinServer] Connected to 127.0.0.1:4712
+20:49:23.613 [INFO] [DataServer] Connected to 127.0.0.1:4713
+20:49:23.613 [INFO] [DataServer] registration sent (C1 3A 00, code=20, port=4715)
+20:49:23.613 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=4715)
+20:49:23.613 [INFO] [JoinServer] registration sent (C1 3A 00, code=20, port=4715)
+20:49:23.616 [INFO] [CharacterCreationLimit] loaded Enable=True MaxCharacterCreateLimit=5 (E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Character\CharacterCreationLimit.xml)
+20:49:23.617 [INFO] [EXDataServer][Census] head=0x0E sub=0x00 size=4
+20:49:23.625 [WARN] [EXDataReply] ignored 4B: unsupported channel or short identity
+20:49:23.625 [INFO] [EXDataServer][Census] head=0xF9 sub=0x02 size=291
+20:49:23.625 [WARN] [EXDataReply] ignored 291B: unsupported channel or short identity
+20:49:23.625 [WARN] [EXDataServer] upstream closed the connection
+20:49:23.734 [INFO] [ItemTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Item\Item.xml：4701 项
+20:49:23.735 [INFO] [ItemValue] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Item\ItemValue.txt：258 行
+20:49:23.735 [WARN] [LuckyItem] ★ 未装载（..\Data\Item\Lucky Item - Settings\LuckySystem.xml 不存在）⇒ 仓库 LuckyItem 禁存门不生效。
+20:49:23.735 [WARN] [LuckyItem] ★ 空表 ⇒ 仓库存入不查 LuckyItem（原版 sub_140395740 的门静默失效）。试过的候选：..\Data\Item\Lucky Item - Settings\LuckySystem.xml | E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Item\Lucky Item - Settings\LuckySystem.xml
+20:49:23.737 [INFO] [ExperienceTable] 装载完成：0 行
+20:49:23.799 [INFO] [Shop] 装载完成：ShopManager 29 行 / 店 29 个 / tab 62 个 / 商品 1772 件（未登记文件跳过 0 · 无效项 0）
+20:49:23.806 [INFO] [380ItemType] loaded 40 records
+20:49:23.810 [INFO] [ItemDrop] 候选池 9719 条登记 / 选项权重表 179 行
+20:49:23.810 [WARN] [ItemDrop] ★ ItemDropRate_AL0..3 全为 0 ⇒ 普通掉落阈值恒 0，怪物不会掉任何物品。参考端 S21 Common.dat 四档均为 40；确认 GameServerInfo - Common.dat 已部署并含这四个键
+20:49:23.810 [INFO] [ItemGradeOption] 2 KindA / 22 option rows loaded
+20:49:23.812 [INFO] [MuunInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Item\Muun - Settings\MuunInfo.xml：386 条 muun 区段条目
+20:49:23.814 [INFO] [QuestTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Quest\\Quest.xml：15 条任务定义（16 职业列）
+20:49:23.815 [INFO] [QuestObjectiveTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Quest\\QuestObjective.txt：38 行（31 列 / 124 B；`*` 87 个）
+20:49:23.816 [INFO] [QuestRewardTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Quest\\QuestReward.xml：24 条奖励记录（116 B/条）
+20:49:23.829 [INFO] [CharacterInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\GameServerInfo - Character.dat：779/1203 键（落空 424，多为原版整族裁剪面）
+20:49:23.829 [INFO] [CharacterInfo] ★ Character.dat 装载完成：779 槽有值 / 1203 个站点（PvP 100 · PvM 100 · Duel 60 · MaxReduction 60）；⚠ 缺键 424（原版整族裁剪面）
+20:49:23.833 [INFO] [SkillInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\GameServerInfo - Skill.dat：251/263 键（落空 12：ManaShieldRateAL, ManaShieldRateCS, GreaterDefenseRateAL, GreaterDefenseRateCS, GreaterDamageRateAL, GreaterDamageRateCS, GreaterLifeRateAL, GreaterLifeRateCS, ReflectDamageRateAL, ReflectDamageRateCS, SynthesisRateMax, ConfusionStoneSummonTime）
+20:49:23.833 [INFO] [SkillInfo] ★ Skill.dat 装载完成：251 槽有值 / 263 个站点（ManaShield 10/50/200 · MaxRate 50 · Heal 5/5）；⚠ 缺键 12
+20:49:23.836 [INFO] [EventItemBagTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\EventItemBagManager.txt：410 行 / 已登记 410 个下标（拒收：Index 0 · MonsterClass 0 · SpecialValue 0 · 格式 0）
+20:49:23.840 [INFO] [EXDataServer] Connected to 127.0.0.1:4714
+20:49:23.840 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=4715)
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:400]（400 - Impreriam Guardiam Stone Statue I.xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:401]（401 - Gorgon Invasion Dungeon .xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:402]（402 - Ice Queen - Devias.xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:403]（403 - Melta Balrog - Losttower.xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:404]（404 - Hydra - Atlans.xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:405]（405 - Deep Dungeon Gorgon.xml）
+20:49:23.988 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:406]（406 - Zaikan - Tarkan.xml）
+20:49:24.002 [WARN] [EventItemBagTable] Manager 已登记但 EventItemBag 目录无件：4 个（439,440,441,442）⇒ 这些下标取不到袋
+20:49:24.003 [INFO] [EventItemBagTable] 目录=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\EventItemBag\\：文件 424 · 命名合法 424 · 装载袋 417（去重下标 406）· 未登记跳过 7 · 命名不合判据 0 · 坏件 0 · 重复 XML 声明修复 15 · 同下标覆盖 11 · 缺失登记 4
+20:49:24.008 [INFO] [ChaosMixInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\GameServerInfo - ChaosMix.dat：363/374 站点（落空 11）
+20:49:24.008 [INFO] [ChaosMixInfo] ★ ChaosMix.dat 装载完成：363/374 站点 · ChaosItemMixRate_AL0..3 = -1/-1/-1/-1；⚠ 缺键 11
+20:49:24.012 [INFO] [EventInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\GameServerInfo - Event.dat：32/102 站点（缺键 70 个，取第三参 0）
+20:49:24.012 [INFO] [EventInfo] ★ Event.dat 装载完成：32/102 站点 · Kanturu=1 · ImperialGuardian=1 · BossBattle=1 · PlayTime=1；⚠ 缺键 70（取第三参 0）
+20:49:24.016 [INFO] [CustomInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\GameServerInfo - Custom.dat：68/102 站点（缺键 34 个，取第三参）
+20:49:24.016 [INFO] [CustomInfo] ★ Custom.dat 装载完成：68/102 站点 · Arena=1 · CustomAttack=1 · CustomStore=1 · 未读键 26；⚠ 缺键 34（取第三参）
+20:49:24.020 [INFO] [SetItemType] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Item\SetItem - Settings\SetItemType.xml：1356 项
+20:49:24.022 [INFO] [EffectTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Effect.txt：395 行 / 绑定物品 108 行
+20:49:24.022 [INFO] [EffectTable] ★ Parameter 定义表已接线（sub_140352BB0）：395 条 / EffectTable 395 行（逐行对账一致）
+20:49:24.023 [INFO] [FormulaTable] 装载完成：18 段 / 1149 条公式；//SkillTree(type 3) = 335 条
+20:49:24.183 [INFO] [EnhanceSkillTree] 装载完成：Class 16 / 行 2610 ⇒ 记录 2548（Class 越界拒 0 · Skill 越界拒 62）；值块已装 2548 条 · 留空 0 条（ExtValue ≤ 0，原版退化支未取证）
+20:49:24.184 [INFO] [EnhanceSkillTree] 装载完成：记录 2548（值块已装 2548 · 留空 0 · Skill 越界拒 62）
+20:49:24.197 [INFO] [EnhanceSkillTreePassive] 装载完成：Class 16 / 行 128 ⇒ 记录 128（Class 越界拒 0 · Group 门拒 0 · Skill 越界拒 0）；公式段已装 256 · 留空 0
+20:49:24.198 [INFO] [EnhanceSkillTreePassive] 装载完成：记录 128（公式段已装 256 · 留空 0 · Group 门拒 0 · Skill 越界拒 0）
+20:49:24.199 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+20:49:24.200 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+20:49:24.204 [INFO] [Gate] 装载完成：行 615 ⇒ 门 615（Index 越界拒 0）
+20:49:24.205 [INFO] [Move] 装载完成：行 68 ⇒ 记录 68（Index 越界拒 0）
+20:49:24.206 [INFO] [ServerInfo] Move loaded successfully（Gate 615 / Move 68）
+20:49:24.207 [INFO] [MapAttribute] 装载完成：行 1 ⇒ 图 1（MapNumber 越界拒 0）
+20:49:24.208 [INFO] [Terrain] 装载完成：1 图进位图（缺失 0 图）
+20:49:24.208 [INFO] [ServerInfo] MapAttribute loaded successfully（Map 1 / 位图 1 / 缺失 0）
+20:49:24.310 [INFO] [SkillTable] 装载完成：记录头 973 / 大师树行 1054 ⇒ 记录 457 / 职业块 1054（类型门拒 0 · 无记录头拒 0 · 职业越界拒 0 · 技能号越界拒 0）；值块已装 1054 个职业（求值 1029） · 待装 0 槽 · ExtValue 查无公式 0 · 占位符多于实参 0
+20:49:24.330 [INFO] [SkillRecord] 装载 Skill.xml 已证字段：973 条（Index 越界拒 0 · 重复 Index 0）
+20:49:24.339 [INFO] [Chat] command words=71, GM accounts=0; empty GM table denies GM commands
+20:49:24.344 [INFO] [MonsterTable] MonsterManager rows=126 loaded=126 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.345 [INFO] [MonsterTable] EliteMonster rows=10 loaded=10 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.346 [INFO] [MonsterTable] BackSpining rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.347 [WARN] [MonsterTable] MonsterSkillElement rows=163 loaded=157 rejected=6 duplicates=6 outOfRange=0 end=True
+20:49:24.348 [INFO] [MonsterTable] MonsterSkillUnit rows=156 loaded=156 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.349 [INFO] [MonsterTable] MonsterSkill rows=138 loaded=138 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.350 [INFO] [MonsterTable] KanturuMonsterSetBase rows=87 loaded=87 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.350 [INFO] [MonsterTable] MovePath_35 rows=221 loaded=221 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.354 [INFO] [MonsterTable] MonsterAIAutomata rows=210 loaded=210 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.354 [INFO] [MonsterTable] MonsterAIElement rows=69 loaded=69 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.354 [INFO] [MonsterTable] MonsterAIGroup rows=81 loaded=81 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.354 [INFO] [MonsterTable] MonsterAIRule rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.354 [INFO] [MonsterTable] MonsterAIUnit rows=53 loaded=53 rejected=0 duplicates=0 outOfRange=0 end=True
+20:49:24.358 [INFO] [MonsterWorld] explicit legacy single-file configuration retained; set MonsterSetBaseMaps to opt into directory mode
+20:49:24.358 [INFO] [MonsterWorld] map=0 file=C:\Users\apple\AppData\Local\Temp\MuServer.GameServer.Tests\2b0c4178b713416b9a2f8b6140e841fe\Data\Monster\MonsterSetBase.xml rows=1 capacity=1 eventRowsDeferred=0
+20:49:24.372 [INFO] [Lua/murequire] loading [66] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\LuaCalc\Character\CharacterCalc.lua -> LuaCalc/Character/CharacterCalc.lua
+20:49:24.410 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+20:49:24.410 [INFO] [Lua/murequire] loading [68] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+20:49:24.451 [INFO] [Lua/murequire] loading [69] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+20:49:24.496 [INFO] [Lua/murequire] loading [70] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+20:49:24.554 [INFO] [Lua/murequire] loading [71] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+20:49:24.595 [INFO] [Lua/murequire] loading [72] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+20:49:24.618 [INFO] [JoinServer] user count report: cur=0/max=2500 percent=0 (C1 0A 20)
+20:49:24.639 [INFO] [Lua/murequire] loading [73] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+20:49:24.705 [INFO] [Lua/murequire] loading [74] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+20:49:24.739 [INFO] [Lua/murequire] loading [75] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+20:49:24.774 [INFO] [Lua/murequire] loading [76] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+20:49:24.833 [INFO] [Lua/murequire] loading [77] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+20:49:24.874 [INFO] [Lua/murequire] loading [78] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+20:49:24.912 [INFO] [Lua/murequire] loading [79] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+20:49:24.973 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+20:49:24.973 [INFO] [Lua/murequire] loading [81] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+20:49:25.007 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+20:49:25.009 [INFO] [MonsterWorld] maps=0 definitions=1 active=1/1 eventRowsDeferred=0; source=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Monster\MonsterSetBase
+20:49:25.045 [INFO] [ClientListener] listening on port 4715 (max users 2500)
+20:49:25.563 [INFO] [ClientListener] session 23000 connected from 127.0.0.1:12962 (total 1)
+20:49:25.568 [INFO] [Auth] session 23000: account=party_exp_ → JG C1 78 01 (120B, clientIndex=23000) sent (attempt 1)
+20:49:25.569 [INFO] [JoinServer][Census] head=0x01 sub=0x00 size=80
+20:49:25.570 [INFO] [Auth] session 23000: account=party_exp_l authenticated (result=1, state→LoggedIn)
+20:49:25.571 [INFO] [Client:23000] tx 5B hex=C10522FE01…
+20:49:25.580 [INFO] [CharOps] session 23000: select name='PExpLead' → DG C1 04/00 (48B DEVS) sent
+20:49:25.581 [INFO] [DataServer][Census] head=0x04 sub=0x00 size=9152
+20:49:25.599 [INFO] [JoinServer] account connected: session=23000 account=party_exp_l (C1 12 40)
+20:49:25.600 [INFO] [JoinServer] user count report: cur=1/max=2500 percent=0 (C1 0A 20)
+20:49:25.616 [INFO] [CharOps] session 23000: inventory loaded — 1/239 slot(s) occupied, grid rebuilt 0 region(s)
+20:49:25.616 [INFO] [CharOps] session 23000: select found=1 name='PExpLead' map=3 ctl=4 → CG C3 8C A0 07 (140B)
+20:49:25.616 [INFO] [Client:23000] tx 140B marker=0xC3 hex=C38CA0070000000000000000000004000000000000000000…
+20:49:25.624 [INFO] [QuestKillCount] submitted query session=23000 account=party_exp_l CharacterIndex=1 corr=1
+20:49:25.632 [INFO] [MasterSkillTree] session 23000: 0x0D/00 query sent CharacterIndex=1 corr=1
+20:49:25.635 [INFO] [Client:23000] tx 66B hex=C1420D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.635 [INFO] [Client:23000] tx 78B hex=C14E0D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.635 [INFO] [Client:23000] tx 68B hex=C1440D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.636 [INFO] [ClientListener] session 23001 connected from 127.0.0.1:12963 (total 2)
+20:49:25.637 [INFO] [Auth] session 23001: account=party_exp_ → JG C1 78 01 (120B, clientIndex=23001) sent (attempt 1)
+20:49:25.637 [INFO] [JoinServer][Census] head=0x01 sub=0x00 size=80
+20:49:25.637 [INFO] [Auth] session 23001: account=party_exp_m authenticated (result=1, state→LoggedIn)
+20:49:25.637 [INFO] [Client:23001] tx 5B hex=C10522FE01…
+20:49:25.637 [INFO] [CharOps] session 23001: select name='PExpMemb' → DG C1 04/00 (48B DEVS) sent
+20:49:25.637 [INFO] [DataServer][Census] head=0x04 sub=0x00 size=9152
+20:49:25.637 [INFO] [JoinServer] account connected: session=23001 account=party_exp_m (C1 12 40)
+20:49:25.637 [INFO] [JoinServer] user count report: cur=2/max=2500 percent=0 (C1 0A 20)
+20:49:25.638 [INFO] [CharOps] session 23001: inventory loaded — 1/239 slot(s) occupied, grid rebuilt 0 region(s)
+20:49:25.638 [INFO] [CharOps] session 23001: select found=1 name='PExpMember' map=3 ctl=4 → CG C3 8C A0 07 (140B)
+20:49:25.638 [INFO] [Client:23001] tx 140B marker=0xC3 hex=C38CA0070000000000000000000004000000000000000000…
+20:49:25.638 [INFO] [QuestKillCount] submitted query session=23001 account=party_exp_m CharacterIndex=1 corr=2
+20:49:25.638 [INFO] [MasterSkillTree] session 23001: 0x0D/00 query sent CharacterIndex=1 corr=2
+20:49:25.638 [INFO] [Client:23001] tx 66B hex=C1420D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.638 [INFO] [Client:23001] tx 78B hex=C14E0D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.639 [INFO] [Client:23001] tx 68B hex=C1440D000000000000000000003C464F4E5420636F6C6F72…
+20:49:25.640 [INFO] [Client:23001] tx 5B hex=C1054059D8…
+20:49:25.642 [INFO] [Client:23000] tx 93B hex=C15D420102504578704C6561640000000088010300000000…
+20:49:25.642 [INFO] [Client:23001] tx 93B hex=C15D420102504578704C6561640000000088010300000000…
+20:49:26.608 [INFO] [Client:23000] tx 73B hex=C200491201D9D90A0B000000000000000000000000000000…
+20:49:26.608 [INFO] [Client:23000] tx 33B hex=C2002113018000022B0A0A0A0A0000000000000000000100…
+20:49:26.609 [INFO] [Client:23001] tx 73B hex=C200491201D9D80A0B000000000000000000000000000000…
+20:49:26.609 [INFO] [Client:23001] tx 33B hex=C2002113018000022B0A0A0A0A0000000000000000000100…
+20:49:26.626 [INFO] [Client:23000] tx 9B hex=C109C559D800000000…
+20:49:26.626 [INFO] [Client:23001] tx 9B hex=C109C559D800000000…
+20:49:26.626 [INFO] [Client:23000] tx 9B hex=C109C559D800000000…
+20:49:26.628 [INFO] [Client:23000] tx 36B hex=C124F3000000000001000000000400000000000000000000…
+20:49:26.629 [INFO] [Client:23001] tx 36B hex=C124F3000000000001000000000400000000000000000000…
+20:49:26.629 [INFO] [Client:23000] tx 36B hex=C124F3000000000001000000000400000000000000000000…
+20:49:26.715 [INFO] [Client:23000] tx 9B hex=C109170000000059D8…
+20:49:26.715 [INFO] [Client:23001] tx 9B hex=C109170000000059D8…
+20:49:26.716 [INFO] [Client:23000] tx 6B hex=C10614010000…
+20:49:26.716 [INFO] [Client:23001] tx 6B hex=C10614010000…
+20:49:26.723 [INFO] [Client:23000] tx 52B hex=C134A0060200050064000000000000000000000000000000…
+20:49:26.723 [INFO] [Client:23000] tx 20B marker=0xC3 hex=C3149C0000000000000000000A00000000000000…
+20:49:26.723 [INFO] [Client:23001] tx 52B hex=C134A0060200050064000000000000000000000000000000…
+20:49:26.723 [INFO] [Client:23001] tx 20B marker=0xC3 hex=C3149C0000000000000000000A00000000000000…
+20:49:26.726 [INFO] [MonsterReward] monster=0/1 owner=23000 moneySeed=10 gold=10 groundSlot=0
+20:49:26.727 [INFO] [JoinServer] disconnect request: session=23001 account=party_exp_m accountIndex=0 (C1 38 02)
+20:49:26.727 [INFO] [JoinServer] disconnect request: session=23000 account=party_exp_l accountIndex=0 (C1 38 02)
+20:49:26.735 [INFO] [CharacterSave] submitted session=23000 reason=disconnect/shutdown size=9092; DB commit unconfirmed (no ACK)
+20:49:26.735 [INFO] [CharacterSave] submitted session=23001 reason=disconnect/shutdown size=9092; DB commit unconfirmed (no ACK)
+20:49:26.736 [INFO] [ClientListener] session 23000 slot released (total 0)
+20:49:26.736 [INFO] [ClientListener] session 23001 slot released (total 0)
+20:49:26.751 [INFO] [Census] total packets=13 distinct head/sub pairs=9
+20:49:26.754 [INFO] [Census] 0x01/0x00 count=2
+20:49:26.754 [INFO] [Census] 0x01/0x26 count=2
+20:49:26.754 [INFO] [Census] 0x04/0x00 count=2
+20:49:26.754 [INFO] [Census] 0x0E/0x00 count=1
+20:49:26.754 [INFO] [Census] 0x3A/0x59 count=1
+20:49:26.754 [INFO] [Census] 0x43/0x00 count=1
+20:49:26.754 [INFO] [Census] 0x4D/0x03 count=2
+20:49:26.754 [INFO] [Census] 0x86/0x01 count=1
+20:49:26.754 [INFO] [Census] 0xF9/0x02 count=1
+20:49:26.754 [INFO] GameServer (slice-1 skeleton) stopped.
+Unhandled exception. System.InvalidOperationException: Integration test failed: party-experience: the production death path independently places one public gold bag（实得 0，金袋起点 0，期望 1）
+   at MuServer.GameServer.IntegrationSelfTest.Assert(Boolean condition, String message) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.cs:line 5514
+   at MuServer.GameServer.IntegrationSelfTest.RunPartyExperienceTestAsync(Boolean renewal) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.PartyExperience.cs:line 199
+   at MuServer.GameServer.IntegrationSelfTest.RunPartyExperienceTestAsync(Boolean renewal) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.PartyExperience.cs:line 281
+   at MuServer.GameServer.IntegrationSelfTest.RunPartyExperienceTestAsync(Boolean renewal) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.PartyExperience.cs:line 281
+   at MuServer.GameServer.Program.Main(String[] args) in E:\MU单机\S20S21服务端逆向\S21-GameServer\src\Program.cs:line 202
+   at MuServer.GameServer.Program.<Main>(String[] args)

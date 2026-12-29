@@ -1,0 +1,944 @@
+// Hidden C++ exception states: #wind=3
+void __fastcall sub_140388E20(__int64 a1, const char *FileName)
+{
+  _QWORD *v3; // rbx
+  _QWORD *v4; // rcx
+  __int64 v5; // rax
+  __int64 v6; // rax
+  Stream *Stream; // rax
+  _QWORD *v8; // rbx
+  const char *Str2; // rdx
+  _QWORD *i; // rbx
+  __int64 v11; // rdx
+  __int64 n5; // rcx
+  char v13; // al
+  _QWORD *j; // r8
+  __int64 v15; // rdx
+  __int64 n6; // rcx
+  char v17; // al
+  const char *v18; // r9
+  unsigned __int8 *v19; // rax
+  __int64 k; // rcx
+  _BYTE *v21; // rdx
+  int n10; // r8d
+  _QWORD *m; // r8
+  __int64 v24; // rdx
+  __int64 n6_1; // rcx
+  char v26; // al
+  const char *v27; // r9
+  unsigned __int8 *v28; // rax
+  __int64 n; // rcx
+  _BYTE *v30; // rdx
+  int n10_1; // r8d
+  _QWORD *ii; // r8
+  __int64 v33; // rdx
+  __int64 n6_2; // rcx
+  char v35; // al
+  const char *v36; // r9
+  unsigned __int8 *v37; // rax
+  __int64 jj; // rcx
+  _BYTE *v39; // rdx
+  int n10_2; // r8d
+  _QWORD *kk; // r8
+  __int64 v42; // rdx
+  __int64 n8; // rcx
+  char v44; // al
+  const char *v45; // r9
+  unsigned __int8 *v46; // rax
+  __int64 mm; // rcx
+  _BYTE *v48; // rdx
+  int n10_3; // r8d
+  _QWORD *nn; // r8
+  __int64 v51; // rdx
+  __int64 n8_1; // rcx
+  char v53; // al
+  const char *v54; // r9
+  unsigned __int8 *v55; // rax
+  __int64 i1; // rcx
+  _BYTE *v57; // rdx
+  int n10_4; // r8d
+  _QWORD *i2; // r8
+  __int64 v60; // rdx
+  __int64 n8_2; // rcx
+  char v62; // al
+  const char *v63; // r9
+  unsigned __int8 *v64; // rax
+  __int64 i3; // rcx
+  _BYTE *v66; // rdx
+  int n10_5; // r8d
+  _QWORD *i4; // r8
+  __int64 v69; // rdx
+  __int64 n8_3; // rcx
+  char v71; // al
+  const char *v72; // r9
+  unsigned __int8 *v73; // rax
+  __int64 i5; // rcx
+  _BYTE *v75; // rdx
+  int n10_6; // r8d
+  _QWORD *i6; // r8
+  __int64 v78; // rdx
+  __int64 n8_4; // rcx
+  char v80; // al
+  const char *v81; // r9
+  unsigned __int8 *v82; // rax
+  __int64 i7; // rcx
+  _BYTE *v84; // rdx
+  int n10_7; // r8d
+  _QWORD *i8; // r8
+  __int64 v87; // rdx
+  __int64 n8_5; // rcx
+  char v89; // al
+  const char *v90; // r9
+  unsigned __int8 *v91; // rax
+  __int64 i9; // rcx
+  _BYTE *v93; // rdx
+  int n10_8; // r8d
+  _QWORD *i10; // r8
+  __int64 v96; // rdx
+  __int64 n8_6; // rax
+  char v98; // cl
+  const char *v99; // r9
+  unsigned __int8 *v100; // rax
+  __int64 i11; // rcx
+  _BYTE *v102; // rdx
+  int n10_9; // r8d
+  __int64 v104; // rdi
+  const char *Str2_1; // rdx
+  __int64 v106; // rdi
+  const char *Str2_2; // rdx
+  __int64 v108; // rdi
+  const char *Str2_4; // rdx
+  __int64 v110; // rdi
+  const char *Str2_5; // rdx
+  __int64 v112; // rdi
+  const char *Str2_6; // rdx
+  __int64 v114; // rdi
+  const char *Str2_7; // rdx
+  __int64 v116; // rdi
+  const char *Str2_8; // rdx
+  __int64 v118; // rdi
+  const char *Str2_9; // rdx
+  __int64 v120; // rcx
+  unsigned __int8 *v121; // r9
+  unsigned __int8 *v122; // rax
+  __int64 i12; // rcx
+  _BYTE *v124; // rdx
+  int n10_10; // r8d
+  __int64 v126; // rdi
+  const char *Str2_3; // rdx
+  unsigned __int8 *v128; // r9
+  unsigned __int8 *v129; // rax
+  __int64 i13; // rcx
+  _BYTE *v131; // rdx
+  int n10_11; // r8d
+  unsigned __int8 *v133; // r9
+  unsigned __int8 *v134; // rax
+  __int64 i14; // rcx
+  _BYTE *v136; // rdx
+  int n10_12; // r8d
+  unsigned __int8 *v138; // r9
+  unsigned __int8 *v139; // rax
+  __int64 i15; // rcx
+  _BYTE *v141; // rdx
+  int n10_13; // r8d
+  unsigned __int8 *v143; // r9
+  unsigned __int8 *v144; // rax
+  __int64 i16; // rcx
+  _BYTE *v146; // rdx
+  int n10_14; // r8d
+  unsigned __int8 *v148; // r9
+  unsigned __int8 *v149; // rax
+  __int64 i17; // rcx
+  _BYTE *v151; // rdx
+  int n10_15; // r8d
+  unsigned __int8 *v153; // r9
+  unsigned __int8 *v154; // rax
+  __int64 i18; // rcx
+  _BYTE *v156; // rdx
+  int n10_16; // r8d
+  unsigned __int8 *v158; // r9
+  unsigned __int8 *v159; // rax
+  __int64 i19; // rcx
+  _BYTE *v161; // rdx
+  int n10_17; // r8d
+  __int64 v163; // rcx
+  char *v164; // rax
+  __int128 v165; // [rsp+30h] [rbp-D0h]
+  __int128 v166; // [rsp+40h] [rbp-C0h]
+  __int128 v167; // [rsp+50h] [rbp-B0h]
+  __int128 v168; // [rsp+60h] [rbp-A0h]
+  __int64 v169; // [rsp+70h] [rbp-90h]
+  _DWORD v170[8]; // [rsp+80h] [rbp-80h] BYREF
+  _QWORD v171[5]; // [rsp+A0h] [rbp-60h] BYREF
+  _BYTE v172[161]; // [rsp+CFh] [rbp-31h] BYREF
+
+  v171[1] = 0;
+  v3 = (_QWORD *)((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL);
+  if ( ((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) != 0 )
+  {
+    *v3 = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 8) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x10) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x18) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x28) = 0;
+    v4 = (_QWORD *)((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL);
+  }
+  else
+  {
+    v4 = nullptr;
+  }
+  v4[4] = 0x8000;
+  v4[6] = v4;
+  v4[7] = 0;
+  v4[8] = 0;
+  v4[9] = 0;
+  v4[10] = 0;
+  v4[12] = 0;
+  v4[13] = 0;
+  v4[14] = v4;
+  v4[15] = 0x8000;
+  v4[16] = 0;
+  v4[17] = 0;
+  v171[0] = v4 + 6;
+  v4[11] = v4 + 6;
+  if ( v171[0] )
+    v5 = v171[0] + 64LL;
+  else
+    v5 = 0;
+  *v4 = v5;
+  sub_1402B72B0(v171);
+  if ( v3 )
+  {
+    *v3 = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 8) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x10) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x18) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x20) = 0;
+    *(_QWORD *)(((unsigned __int64)v172 & 0xFFFFFFFFFFFFFFE0uLL) + 0x28) = 0;
+  }
+  else
+  {
+    v3 = nullptr;
+  }
+  v3[4] = 0x8000;
+  v3[6] = v3;
+  v3[7] = 0;
+  v3[8] = 0;
+  v3[9] = 0;
+  v3[10] = 0;
+  v3[12] = 0;
+  v3[13] = 0;
+  v3[14] = v3;
+  v3[15] = 0x8000;
+  v3[16] = 0;
+  v3[17] = 0;
+  v171[0] = v3 + 6;
+  v3[11] = v3 + 6;
+  if ( v171[0] )
+    v6 = v171[0] + 64LL;
+  else
+    v6 = 0;
+  *v3 = v6;
+  Stream = fopen(FileName, Mode);               // "rb"
+  sub_1402B6BF0((__int64)v170, (int)v171, Stream);
+  if ( v170[0] )
+  {
+    v164 = sub_1402B7110(v170);
+    sub_1404B4820("Error - %s file load failed! (%s)", FileName, v164);
+    JUMPOUT(0x140389F18LL);
+  }
+  j_memset(&xmmword_142C0EFB8, 0, 0x34BC0u);
+  dword_142C43B78 = 0;
+  if ( v171[0] )
+  {
+    v8 = *(_QWORD **)(v171[0] + 32LL);
+    if ( v8 )
+    {
+      while ( 1 )
+      {
+        Str2 = (const char *)v8[2];
+        if ( Str2 )
+        {
+          if ( !j_strcmp(
+                  aItemdrop_0,                  // "ItemDrop"
+                  Str2) )
+            break;
+        }
+        v8 = (_QWORD *)v8[6];
+        if ( !v8 )
+          goto LABEL_305;
+      }
+      for ( i = (_QWORD *)v8[4]; i; i = (_QWORD *)i[6] )
+      {
+        v11 = i[2];
+        if ( v11 )
+        {
+          n5 = 0;
+          while ( 1 )
+          {
+            v13 = aInfo_41[n5++];               // "Info"
+            if ( v13 != *(_BYTE *)(v11 + n5 - 1) )
+              break;
+            if ( n5 == 5 )
+            {
+              do
+              {
+                for ( j = (_QWORD *)i[7]; j; j = (_QWORD *)j[4] )
+                {
+                  v15 = j[1];
+                  if ( v15 )
+                  {
+                    n6 = 0;
+                    while ( 1 )
+                    {
+                      v17 = aIndex_62[n6++];    // "Index"
+                      if ( v17 != *(_BYTE *)(v15 + n6 - 1) )
+                        break;
+                      if ( n6 == 6 )
+                      {
+                        v18 = (const char *)j[2];
+                        if ( !v18 )
+                          goto LABEL_42;
+                        v19 = (unsigned __int8 *)j[2];
+                        for ( k = *(unsigned __int8 *)v18; (byte_14069EBF0[k] & 8) != 0; k = *v19 )
+                          ++v19;
+                        v21 = v19 + 1;
+                        if ( (_BYTE)k != 45 )
+                          v21 = v19;
+                        if ( *v21 != 48 || (n10 = 16, ((v21[1] - 88) & 0xDF) != 0) )
+                          n10 = 10;
+                        LODWORD(v165) = strtol(v18, nullptr, n10);
+                        goto LABEL_43;
+                      }
+                    }
+                  }
+                }
+LABEL_42:
+                LODWORD(v165) = 0;
+LABEL_43:
+                for ( m = (_QWORD *)i[7]; m; m = (_QWORD *)m[4] )
+                {
+                  v24 = m[1];
+                  if ( v24 )
+                  {
+                    n6_1 = 0;
+                    while ( 1 )
+                    {
+                      v26 = aLevel_29[n6_1++];  // "Level"
+                      if ( v26 != *(_BYTE *)(v24 + n6_1 - 1) )
+                        break;
+                      if ( n6_1 == 6 )
+                      {
+                        v27 = (const char *)m[2];
+                        if ( !v27 )
+                          goto LABEL_58;
+                        v28 = (unsigned __int8 *)m[2];
+                        for ( n = *(unsigned __int8 *)v27; (byte_14069EBF0[n] & 8) != 0; n = *v28 )
+                          ++v28;
+                        v30 = v28 + 1;
+                        if ( (_BYTE)n != 45 )
+                          v30 = v28;
+                        if ( *v30 != 48 || (n10_1 = 16, ((v30[1] - 88) & 0xDF) != 0) )
+                          n10_1 = 10;
+                        DWORD1(v165) = strtol(v27, nullptr, n10_1);
+                        goto LABEL_59;
+                      }
+                    }
+                  }
+                }
+LABEL_58:
+                DWORD1(v165) = 0;
+LABEL_59:
+                for ( ii = (_QWORD *)i[7]; ii; ii = (_QWORD *)ii[4] )
+                {
+                  v33 = ii[1];
+                  if ( v33 )
+                  {
+                    n6_2 = 0;
+                    while ( 1 )
+                    {
+                      v35 = aGrade_5[n6_2++];   // "Grade"
+                      if ( v35 != *(_BYTE *)(v33 + n6_2 - 1) )
+                        break;
+                      if ( n6_2 == 6 )
+                      {
+                        v36 = (const char *)ii[2];
+                        if ( !v36 )
+                          goto LABEL_74;
+                        v37 = (unsigned __int8 *)ii[2];
+                        for ( jj = *(unsigned __int8 *)v36; (byte_14069EBF0[jj] & 8) != 0; jj = *v37 )
+                          ++v37;
+                        v39 = v37 + 1;
+                        if ( (_BYTE)jj != 45 )
+                          v39 = v37;
+                        if ( *v39 != 48 || (n10_2 = 16, ((v39[1] - 88) & 0xDF) != 0) )
+                          n10_2 = 10;
+                        DWORD2(v165) = strtol(v36, nullptr, n10_2);
+                        goto LABEL_75;
+                      }
+                    }
+                  }
+                }
+LABEL_74:
+                DWORD2(v165) = 0;
+LABEL_75:
+                for ( kk = (_QWORD *)i[7]; kk; kk = (_QWORD *)kk[4] )
+                {
+                  v42 = kk[1];
+                  if ( v42 )
+                  {
+                    n8 = 0;
+                    while ( 1 )
+                    {
+                      v44 = aOption0_5[n8++];   // "Option0"
+                      if ( v44 != *(_BYTE *)(v42 + n8 - 1) )
+                        break;
+                      if ( n8 == 8 )
+                      {
+                        v45 = (const char *)kk[2];
+                        if ( !v45 )
+                          goto LABEL_90;
+                        v46 = (unsigned __int8 *)kk[2];
+                        for ( mm = *(unsigned __int8 *)v45; (byte_14069EBF0[mm] & 8) != 0; mm = *v46 )
+                          ++v46;
+                        v48 = v46 + 1;
+                        if ( (_BYTE)mm != 45 )
+                          v48 = v46;
+                        if ( *v48 != 48 || (n10_3 = 16, ((v48[1] - 88) & 0xDF) != 0) )
+                          n10_3 = 10;
+                        HIDWORD(v165) = strtol(v45, nullptr, n10_3);
+                        goto LABEL_91;
+                      }
+                    }
+                  }
+                }
+LABEL_90:
+                HIDWORD(v165) = 0;
+LABEL_91:
+                for ( nn = (_QWORD *)i[7]; nn; nn = (_QWORD *)nn[4] )
+                {
+                  v51 = nn[1];
+                  if ( v51 )
+                  {
+                    n8_1 = 0;
+                    while ( 1 )
+                    {
+                      v53 = aOption1_5[n8_1++]; // "Option1"
+                      if ( v53 != *(_BYTE *)(v51 + n8_1 - 1) )
+                        break;
+                      if ( n8_1 == 8 )
+                      {
+                        v54 = (const char *)nn[2];
+                        if ( !v54 )
+                          goto LABEL_106;
+                        v55 = (unsigned __int8 *)nn[2];
+                        for ( i1 = *(unsigned __int8 *)v54; (byte_14069EBF0[i1] & 8) != 0; i1 = *v55 )
+                          ++v55;
+                        v57 = v55 + 1;
+                        if ( (_BYTE)i1 != 45 )
+                          v57 = v55;
+                        if ( *v57 != 48 || (n10_4 = 16, ((v57[1] - 88) & 0xDF) != 0) )
+                          n10_4 = 10;
+                        LODWORD(v166) = strtol(v54, nullptr, n10_4);
+                        goto LABEL_107;
+                      }
+                    }
+                  }
+                }
+LABEL_106:
+                LODWORD(v166) = 0;
+LABEL_107:
+                for ( i2 = (_QWORD *)i[7]; i2; i2 = (_QWORD *)i2[4] )
+                {
+                  v60 = i2[1];
+                  if ( v60 )
+                  {
+                    n8_2 = 0;
+                    while ( 1 )
+                    {
+                      v62 = aOption2_5[n8_2++]; // "Option2"
+                      if ( v62 != *(_BYTE *)(v60 + n8_2 - 1) )
+                        break;
+                      if ( n8_2 == 8 )
+                      {
+                        v63 = (const char *)i2[2];
+                        if ( !v63 )
+                          goto LABEL_122;
+                        v64 = (unsigned __int8 *)i2[2];
+                        for ( i3 = *(unsigned __int8 *)v63; (byte_14069EBF0[i3] & 8) != 0; i3 = *v64 )
+                          ++v64;
+                        v66 = v64 + 1;
+                        if ( (_BYTE)i3 != 45 )
+                          v66 = v64;
+                        if ( *v66 != 48 || (n10_5 = 16, ((v66[1] - 88) & 0xDF) != 0) )
+                          n10_5 = 10;
+                        DWORD1(v166) = strtol(v63, nullptr, n10_5);
+                        goto LABEL_123;
+                      }
+                    }
+                  }
+                }
+LABEL_122:
+                DWORD1(v166) = 0;
+LABEL_123:
+                for ( i4 = (_QWORD *)i[7]; i4; i4 = (_QWORD *)i4[4] )
+                {
+                  v69 = i4[1];
+                  if ( v69 )
+                  {
+                    n8_3 = 0;
+                    while ( 1 )
+                    {
+                      v71 = aOption3_5[n8_3++]; // "Option3"
+                      if ( v71 != *(_BYTE *)(v69 + n8_3 - 1) )
+                        break;
+                      if ( n8_3 == 8 )
+                      {
+                        v72 = (const char *)i4[2];
+                        if ( !v72 )
+                          goto LABEL_138;
+                        v73 = (unsigned __int8 *)i4[2];
+                        for ( i5 = *(unsigned __int8 *)v72; (byte_14069EBF0[i5] & 8) != 0; i5 = *v73 )
+                          ++v73;
+                        v75 = v73 + 1;
+                        if ( (_BYTE)i5 != 45 )
+                          v75 = v73;
+                        if ( *v75 != 48 || (n10_6 = 16, ((v75[1] - 88) & 0xDF) != 0) )
+                          n10_6 = 10;
+                        DWORD2(v166) = strtol(v72, nullptr, n10_6);
+                        goto LABEL_139;
+                      }
+                    }
+                  }
+                }
+LABEL_138:
+                DWORD2(v166) = 0;
+LABEL_139:
+                for ( i6 = (_QWORD *)i[7]; i6; i6 = (_QWORD *)i6[4] )
+                {
+                  v78 = i6[1];
+                  if ( v78 )
+                  {
+                    n8_4 = 0;
+                    while ( 1 )
+                    {
+                      v80 = aOption4_5[n8_4++]; // "Option4"
+                      if ( v80 != *(_BYTE *)(v78 + n8_4 - 1) )
+                        break;
+                      if ( n8_4 == 8 )
+                      {
+                        v81 = (const char *)i6[2];
+                        if ( !v81 )
+                          goto LABEL_154;
+                        v82 = (unsigned __int8 *)i6[2];
+                        for ( i7 = *(unsigned __int8 *)v81; (byte_14069EBF0[i7] & 8) != 0; i7 = *v82 )
+                          ++v82;
+                        v84 = v82 + 1;
+                        if ( (_BYTE)i7 != 45 )
+                          v84 = v82;
+                        if ( *v84 != 48 || (n10_7 = 16, ((v84[1] - 88) & 0xDF) != 0) )
+                          n10_7 = 10;
+                        HIDWORD(v166) = strtol(v81, nullptr, n10_7);
+                        goto LABEL_155;
+                      }
+                    }
+                  }
+                }
+LABEL_154:
+                HIDWORD(v166) = 0;
+LABEL_155:
+                for ( i8 = (_QWORD *)i[7]; i8; i8 = (_QWORD *)i8[4] )
+                {
+                  v87 = i8[1];
+                  if ( v87 )
+                  {
+                    n8_5 = 0;
+                    while ( 1 )
+                    {
+                      v89 = aOption5_5[n8_5++]; // "Option5"
+                      if ( v89 != *(_BYTE *)(v87 + n8_5 - 1) )
+                        break;
+                      if ( n8_5 == 8 )
+                      {
+                        v90 = (const char *)i8[2];
+                        if ( !v90 )
+                          goto LABEL_170;
+                        v91 = (unsigned __int8 *)i8[2];
+                        for ( i9 = *(unsigned __int8 *)v90; (byte_14069EBF0[i9] & 8) != 0; i9 = *v91 )
+                          ++v91;
+                        v93 = v91 + 1;
+                        if ( (_BYTE)i9 != 45 )
+                          v93 = v91;
+                        if ( *v93 != 48 || (n10_8 = 16, ((v93[1] - 88) & 0xDF) != 0) )
+                          n10_8 = 10;
+                        LODWORD(v167) = strtol(v90, nullptr, n10_8);
+                        goto LABEL_171;
+                      }
+                    }
+                  }
+                }
+LABEL_170:
+                LODWORD(v167) = 0;
+LABEL_171:
+                for ( i10 = (_QWORD *)i[7]; i10; i10 = (_QWORD *)i10[4] )
+                {
+                  v96 = i10[1];
+                  if ( v96 )
+                  {
+                    n8_6 = 0;
+                    while ( 1 )
+                    {
+                      v98 = aOption6_5[n8_6++]; // "Option6"
+                      if ( v98 != *(_BYTE *)(v96 + n8_6 - 1) )
+                        break;
+                      if ( n8_6 == 8 )
+                      {
+                        v99 = (const char *)i10[2];
+                        if ( !v99 )
+                          goto LABEL_186;
+                        v100 = (unsigned __int8 *)i10[2];
+                        for ( i11 = *(unsigned __int8 *)v99; (byte_14069EBF0[i11] & 8) != 0; i11 = *v100 )
+                          ++v100;
+                        v102 = v100 + 1;
+                        if ( (_BYTE)i11 != 45 )
+                          v102 = v100;
+                        if ( *v102 != 48 || (n10_9 = 16, ((v102[1] - 88) & 0xDF) != 0) )
+                          n10_9 = 10;
+                        DWORD1(v167) = strtol(v99, nullptr, n10_9);
+                        goto LABEL_187;
+                      }
+                    }
+                  }
+                }
+LABEL_186:
+                DWORD1(v167) = 0;
+LABEL_187:
+                v104 = i[7];
+                if ( !v104 )
+                  goto LABEL_191;
+                while ( 1 )
+                {
+                  Str2_1 = *(const char **)(v104 + 8);
+                  if ( Str2_1 )
+                  {
+                    if ( !j_strcmp(
+                            aDuration_7,        // "Duration"
+                            Str2_1) )
+                      break;
+                  }
+                  v104 = *(_QWORD *)(v104 + 32);
+                  if ( !v104 )
+                    goto LABEL_191;
+                }
+                v121 = *(unsigned __int8 **)(v104 + 16);
+                if ( v121 )
+                {
+                  v122 = *(unsigned __int8 **)(v104 + 16);
+                  for ( i12 = *v121; (byte_14069EBF0[i12] & 8) != 0; i12 = *v122 )
+                    ++v122;
+                  v124 = v122 + 1;
+                  if ( (_BYTE)i12 != 45 )
+                    v124 = v122;
+                  if ( *v124 != 48 || (n10_10 = 16, ((v124[1] - 88) & 0xDF) != 0) )
+                    n10_10 = 10;
+                  DWORD2(v167) = strtol(*(const char **)(v104 + 16), nullptr, n10_10);
+                }
+                else
+                {
+LABEL_191:
+                  DWORD2(v167) = 0;
+                }
+                v106 = i[7];
+                if ( v106 )
+                {
+                  while ( 1 )
+                  {
+                    Str2_2 = *(const char **)(v106 + 8);
+                    if ( Str2_2 )
+                    {
+                      if ( !j_strcmp(
+                              aDurability_4,    // "Durability"
+                              Str2_2) )
+                        break;
+                    }
+                    v106 = *(_QWORD *)(v106 + 32);
+                    if ( !v106 )
+                      goto LABEL_196;
+                  }
+                  v126 = i[7];
+                  if ( !v126 )
+                    goto LABEL_240;
+                  while ( 1 )
+                  {
+                    Str2_3 = *(const char **)(v126 + 8);
+                    if ( Str2_3 )
+                    {
+                      if ( !j_strcmp(
+                              aDurability_5,    // "Durability"
+                              Str2_3) )
+                        break;
+                    }
+                    v126 = *(_QWORD *)(v126 + 32);
+                    if ( !v126 )
+                      goto LABEL_240;
+                  }
+                  v128 = *(unsigned __int8 **)(v126 + 16);
+                  if ( v128 )
+                  {
+                    v129 = *(unsigned __int8 **)(v126 + 16);
+                    for ( i13 = *v128; (byte_14069EBF0[i13] & 8) != 0; i13 = *v129 )
+                      ++v129;
+                    v131 = v129 + 1;
+                    if ( (_BYTE)i13 != 45 )
+                      v131 = v129;
+                    if ( *v131 != 48 || (n10_11 = 16, ((v131[1] - 88) & 0xDF) != 0) )
+                      n10_11 = 10;
+                    HIDWORD(v167) = strtol(*(const char **)(v126 + 16), nullptr, n10_11);
+                  }
+                  else
+                  {
+LABEL_240:
+                    HIDWORD(v167) = 0;
+                  }
+                }
+                else
+                {
+LABEL_196:
+                  HIDWORD(v167) = -1;
+                }
+                v108 = i[7];
+                if ( !v108 )
+                  goto LABEL_201;
+                while ( 1 )
+                {
+                  Str2_4 = *(const char **)(v108 + 8);
+                  if ( Str2_4 )
+                  {
+                    if ( !j_strcmp(
+                            aMapnumber_14,      // "MapNumber"
+                            Str2_4) )
+                      break;
+                  }
+                  v108 = *(_QWORD *)(v108 + 32);
+                  if ( !v108 )
+                    goto LABEL_201;
+                }
+                v133 = *(unsigned __int8 **)(v108 + 16);
+                if ( v133 )
+                {
+                  v134 = *(unsigned __int8 **)(v108 + 16);
+                  for ( i14 = *v133; (byte_14069EBF0[i14] & 8) != 0; i14 = *v134 )
+                    ++v134;
+                  v136 = v134 + 1;
+                  if ( (_BYTE)i14 != 45 )
+                    v136 = v134;
+                  if ( *v136 != 48 || (n10_12 = 16, ((v136[1] - 88) & 0xDF) != 0) )
+                    n10_12 = 10;
+                  LODWORD(v168) = strtol(*(const char **)(v108 + 16), nullptr, n10_12);
+                }
+                else
+                {
+LABEL_201:
+                  LODWORD(v168) = 0;
+                }
+                v110 = i[7];
+                if ( !v110 )
+                  goto LABEL_206;
+                while ( 1 )
+                {
+                  Str2_5 = *(const char **)(v110 + 8);
+                  if ( Str2_5 )
+                  {
+                    if ( !j_strcmp(
+                            aMonsterclass_5,    // "MonsterClass"
+                            Str2_5) )
+                      break;
+                  }
+                  v110 = *(_QWORD *)(v110 + 32);
+                  if ( !v110 )
+                    goto LABEL_206;
+                }
+                v138 = *(unsigned __int8 **)(v110 + 16);
+                if ( v138 )
+                {
+                  v139 = *(unsigned __int8 **)(v110 + 16);
+                  for ( i15 = *v138; (byte_14069EBF0[i15] & 8) != 0; i15 = *v139 )
+                    ++v139;
+                  v141 = v139 + 1;
+                  if ( (_BYTE)i15 != 45 )
+                    v141 = v139;
+                  if ( *v141 != 48 || (n10_13 = 16, ((v141[1] - 88) & 0xDF) != 0) )
+                    n10_13 = 10;
+                  DWORD1(v168) = strtol(*(const char **)(v110 + 16), nullptr, n10_13);
+                }
+                else
+                {
+LABEL_206:
+                  DWORD1(v168) = 0;
+                }
+                v112 = i[7];
+                if ( !v112 )
+                  goto LABEL_211;
+                while ( 1 )
+                {
+                  Str2_6 = *(const char **)(v112 + 8);
+                  if ( Str2_6 )
+                  {
+                    if ( !j_strcmp(
+                            aMonsterlevelmi,    // "MonsterLevelMin"
+                            Str2_6) )
+                      break;
+                  }
+                  v112 = *(_QWORD *)(v112 + 32);
+                  if ( !v112 )
+                    goto LABEL_211;
+                }
+                v143 = *(unsigned __int8 **)(v112 + 16);
+                if ( v143 )
+                {
+                  v144 = *(unsigned __int8 **)(v112 + 16);
+                  for ( i16 = *v143; (byte_14069EBF0[i16] & 8) != 0; i16 = *v144 )
+                    ++v144;
+                  v146 = v144 + 1;
+                  if ( (_BYTE)i16 != 45 )
+                    v146 = v144;
+                  if ( *v146 != 48 || (n10_14 = 16, ((v146[1] - 88) & 0xDF) != 0) )
+                    n10_14 = 10;
+                  DWORD2(v168) = strtol(*(const char **)(v112 + 16), nullptr, n10_14);
+                }
+                else
+                {
+LABEL_211:
+                  DWORD2(v168) = 0;
+                }
+                v114 = i[7];
+                if ( !v114 )
+                  goto LABEL_216;
+                while ( 1 )
+                {
+                  Str2_7 = *(const char **)(v114 + 8);
+                  if ( Str2_7 )
+                  {
+                    if ( !j_strcmp(
+                            aMonsterlevelma,    // "MonsterLevelMax"
+                            Str2_7) )
+                      break;
+                  }
+                  v114 = *(_QWORD *)(v114 + 32);
+                  if ( !v114 )
+                    goto LABEL_216;
+                }
+                v148 = *(unsigned __int8 **)(v114 + 16);
+                if ( v148 )
+                {
+                  v149 = *(unsigned __int8 **)(v114 + 16);
+                  for ( i17 = *v148; (byte_14069EBF0[i17] & 8) != 0; i17 = *v149 )
+                    ++v149;
+                  v151 = v149 + 1;
+                  if ( (_BYTE)i17 != 45 )
+                    v151 = v149;
+                  if ( *v151 != 48 || (n10_15 = 16, ((v151[1] - 88) & 0xDF) != 0) )
+                    n10_15 = 10;
+                  HIDWORD(v168) = strtol(*(const char **)(v114 + 16), nullptr, n10_15);
+                }
+                else
+                {
+LABEL_216:
+                  HIDWORD(v168) = 0;
+                }
+                v116 = i[7];
+                if ( !v116 )
+                  goto LABEL_221;
+                while ( 1 )
+                {
+                  Str2_8 = *(const char **)(v116 + 8);
+                  if ( Str2_8 )
+                  {
+                    if ( !j_strcmp(
+                            aItembagindex_1,    // "ItemBagIndex"
+                            Str2_8) )
+                      break;
+                  }
+                  v116 = *(_QWORD *)(v116 + 32);
+                  if ( !v116 )
+                    goto LABEL_221;
+                }
+                v153 = *(unsigned __int8 **)(v116 + 16);
+                if ( v153 )
+                {
+                  v154 = *(unsigned __int8 **)(v116 + 16);
+                  for ( i18 = *v153; (byte_14069EBF0[i18] & 8) != 0; i18 = *v154 )
+                    ++v154;
+                  v156 = v154 + 1;
+                  if ( (_BYTE)i18 != 45 )
+                    v156 = v154;
+                  if ( *v156 != 48 || (n10_16 = 16, ((v156[1] - 88) & 0xDF) != 0) )
+                    n10_16 = 10;
+                  LODWORD(v169) = strtol(*(const char **)(v116 + 16), nullptr, n10_16);
+                }
+                else
+                {
+LABEL_221:
+                  LODWORD(v169) = 0;
+                }
+                v118 = i[7];
+                if ( !v118 )
+                  goto LABEL_226;
+                while ( 1 )
+                {
+                  Str2_9 = *(const char **)(v118 + 8);
+                  if ( Str2_9 )
+                  {
+                    if ( !j_strcmp(
+                            aDroprate_4,        // "DropRate"
+                            Str2_9) )
+                      break;
+                  }
+                  v118 = *(_QWORD *)(v118 + 32);
+                  if ( !v118 )
+                    goto LABEL_226;
+                }
+                v158 = *(unsigned __int8 **)(v118 + 16);
+                if ( v158 )
+                {
+                  v159 = *(unsigned __int8 **)(v118 + 16);
+                  for ( i19 = *v158; (byte_14069EBF0[i19] & 8) != 0; i19 = *v159 )
+                    ++v159;
+                  v161 = v159 + 1;
+                  if ( (_BYTE)i19 != 45 )
+                    v161 = v159;
+                  if ( *v161 != 48 || (n10_17 = 16, ((v161[1] - 88) & 0xDF) != 0) )
+                    n10_17 = 10;
+                  HIDWORD(v169) = strtol(*(const char **)(v118 + 16), nullptr, n10_17);
+                  v163 = 9LL * dword_142C43B78;
+                  *(__int128 *)((char *)&xmmword_142C0EFB8 + 8 * v163) = v165;
+                  *(__int128 *)((char *)&xmmword_142C0EFC8 + 8 * v163) = v166;
+                  *(__int128 *)((char *)&xmmword_142C0EFD8 + 8 * v163) = v167;
+                  *(__int128 *)((char *)&xmmword_142C0EFE8 + 8 * v163) = v168;
+                  qword_142C0EFF8[v163] = v169;
+                  ++dword_142C43B78;
+                }
+                else
+                {
+LABEL_226:
+                  v120 = 9LL * dword_142C43B78;
+                  *(__int128 *)((char *)&xmmword_142C0EFB8 + 8 * v120) = v165;
+                  *(__int128 *)((char *)&xmmword_142C0EFC8 + 8 * v120) = v166;
+                  *(__int128 *)((char *)&xmmword_142C0EFD8 + 8 * v120) = v167;
+                  *(__int128 *)((char *)&xmmword_142C0EFE8 + 8 * v120) = v168;
+                  qword_142C0EFF8[v120] = (unsigned int)v169;
+                  ++dword_142C43B78;
+                }
+                i = (_QWORD *)i[6];
+              }
+              while ( i );
+              goto LABEL_305;
+            }
+          }
+        }
+      }
+    }
+  }
+LABEL_305:
+  sub_1402B72B0(v171);
+}

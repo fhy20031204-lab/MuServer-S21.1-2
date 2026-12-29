@@ -1,0 +1,108 @@
+void __fastcall sub_1402DFAC0(__int64 a1, __int64 a2)
+{
+  const char *v3; // rdi
+  __int64 v4; // rax
+  __int64 v5; // rcx
+  double v6; // xmm0_8
+  double v7; // xmm1_8
+  double v8; // xmm0_8
+  int v9; // r8d
+  __int64 v10; // rdi
+  __int64 v11; // rcx
+  SOCKET s; // rcx
+  int Error; // eax
+  unsigned __int64 v14; // kr00_8
+  __int64 v15; // rax
+  unsigned __int64 v16; // [rsp+0h] [rbp-B8h] BYREF
+  __int64 v17; // [rsp+8h] [rbp-B0h]
+  _QWORD v18[2]; // [rsp+10h] [rbp-A8h] BYREF
+  __int64 v19; // [rsp+20h] [rbp-98h]
+  __int64 n182256858; // [rsp+28h] [rbp-90h]
+  __int64 n895; // [rsp+30h] [rbp-88h]
+  unsigned __int64 v22; // [rsp+38h] [rbp-80h]
+  int n30547393; // [rsp+70h] [rbp-48h] BYREF
+  char v24; // [rsp+74h] [rbp-44h]
+  double v25; // [rsp+75h] [rbp-43h]
+  double v26; // [rsp+7Dh] [rbp-3Bh]
+  double v27; // [rsp+85h] [rbp-33h]
+
+  if ( *(_WORD *)(a2 + 10) < 0x6590u
+    && (v3 = (const char *)*(&qword_14A0FAE30 + *(unsigned __int16 *)(a2 + 10) + 1), *((_DWORD *)v3 + 6))
+    && *(_BYTE *)(a2 + 12)
+    && !j_strcmp(v3 + 131, (const char *)(a2 + 12))
+    && (v4 = *((_QWORD *)v3 + 1), v4 != -1)
+    && ((v5 = *(_QWORD *)(a2 + 24), v5 == -2) || v4 == v5) )
+  {
+    *((_DWORD *)v3 + 542) = 0;
+    v6 = (double)(int)*(_QWORD *)(a2 + 40);
+    n30547393 = 30547393;
+    v24 = 0;
+    v7 = (double)(int)*(_QWORD *)(a2 + 48);
+    v25 = v6;
+    v8 = (double)(int)*(_QWORD *)(a2 + 56);
+    v26 = v7;
+    v27 = v8;
+    v9 = rand();
+    if ( v9 % 1000 < 20 )
+    {
+      v14 = __readeflags();
+      v22 = v14;
+      n895 = 895;
+      n182256858 = 182256858;
+      v19 = (unsigned int)(274877907 * v9);
+      v18[1] = a2;
+      v18[0] = v14;
+      v17 = v14;
+      v16 = v14;
+      v15 = _InterlockedExchange64((volatile __int64 *)&v16, (__int64)v18);
+      v17 = v19;
+      v16 = v19;
+      v17 = _InterlockedExchange64((volatile __int64 *)&v16, (__int64)&v16);
+      v16 = v15;
+      v19 = v15;
+      JUMPOUT(0x14ADB5751LL);
+    }
+    sub_14048E280((unsigned int)(1000 * (v9 / 1000)), *(unsigned int *)v3, &n30547393, 29);
+  }
+  else
+  {
+    sub_1404B48B0(
+      1,
+      "[DGCashShopPointRecv] Invalid Account [%d](%s)(%I64d)",
+      *(unsigned __int16 *)(a2 + 10),
+      (const char *)(a2 + 12),
+      *(_QWORD *)(a2 + 24));
+    v10 = *(unsigned __int16 *)(a2 + 10);
+    sub_1404B48B0(
+      0,
+      "[CloseClient] [fName:%s,line:%d]",
+      aCcashshopDgcas,                          // "CCashShop::DGCashShopPointRecv"
+      1169);
+    if ( (unsigned int)(v10 - 23000) <= 0xBB7 )
+    {
+      EnterCriticalSection(&lpCriticalSection__11);
+      v11 = (__int64)*(&qword_14A0FAE30 + v10 + 1);
+      if ( *(_DWORD *)(v11 + 24) )
+      {
+        s = *(_QWORD *)(v11 + 48);
+        if ( s != -1 )
+        {
+          if ( closesocket(s) != -1 || WSAGetLastError() == 10038 )
+          {
+            *((_QWORD *)*(&qword_14A0FAE30 + v10 + 1) + 6) = -1;
+            sub_1404A8540(
+              (unsigned int)v10,
+              aCcashshopDgcas,                  // "CCashShop::DGCashShopPointRecv"
+              1169);
+          }
+          else
+          {
+            Error = WSAGetLastError();
+            sub_1403AA500(&off_143263C20, 4, "[SocketManager] closesocket() failed with error: %d", Error);
+          }
+        }
+      }
+      LeaveCriticalSection(&lpCriticalSection__11);
+    }
+  }
+}

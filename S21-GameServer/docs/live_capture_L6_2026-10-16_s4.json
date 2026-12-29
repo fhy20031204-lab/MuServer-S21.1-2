@@ -1,0 +1,102 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55998",
+    "upstream": "127.0.0.1:55901",
+    "file": "E:\\MU单机\\S20S21服务端逆向\\S21-GameServer\\docs\\live_capture_L6_2026-10-16_s4.json",
+    "started": "2026-10-17T01:17:02",
+    "stopped": "2026-10-17T01:17:02",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:17:02.569",
+      "size": 0,
+      "hex": "",
+      "note": "#4 client=127.0.0.1:6068"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "5a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 1,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "0a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 2,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "39",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 3,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "1b",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 4,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "1a",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 5,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.570",
+      "size": 1,
+      "hex": "1b",
+      "parse_confident": false,
+      "synced": false,
+      "unframed_run": 6,
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-10-17T01:17:02.573",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-10-17T01:17:02.573",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-10-17T01:17:02.573",
+      "size": 0,
+      "hex": "",
+      "note": "#4 closed"
+    }
+  ]
+}

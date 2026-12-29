@@ -1,0 +1,38 @@
+﻿key	section	literal_rva	global	shipped_ini	our_impl	status	note
+ConnectServerInfo	[段名]	0x1c2e0	-	是	ConnectServerOptions.cs:152	已实现	全二进制仅此一个段名，无 [AntiDDos]/[ServerList] 等独立段
+CustomerName	ConnectServerInfo	0x1c2d0	-	否(破解版ini有)	-	故意不实现	MuDevs 授权链身份键；私服无授权体系
+CustomerHardwareId	ConnectServerInfo	0x1c2f8	-	否	-	故意不实现	授权链机器指纹
+ServerSerial	ConnectServerInfo	0x1c310	-	否	-	故意不实现	授权链序列号
+LauncherSwitch	ConnectServerInfo	0x1c320	-	否	-	未实现	作用未取证（字符串无静态 xref，位于 Themida 虚拟化段）
+ConnectServerPortTCP	ConnectServerInfo	0x1c378	-	是	ConnectServerOptions.cs:11 / :194	已实现	默认 44405
+ConnectServerPortUDP	ConnectServerInfo	0x1c390	-	是	ConnectServerOptions.cs:14 / :195	已实现	默认 55557
+JoinServerAddress	ConnectServerInfo	0x1c3a8	-	是	ConnectServerOptions.cs:37 / :198	已实现	原生确有主动 TCP 拨号（::s，timer g 每 2s 重拨）；重写版只读不拨 = 有意差异
+JoinServerPort	ConnectServerInfo	0x1c3c0	-	是	ConnectServerOptions.cs:38 / :199	已实现	默认 55970；原生用于出站拨号
+MaxIpConnection	ConnectServerInfo	0x1c3d0	-	是	ConnectServerOptions.cs:27 / :196	已实现	原生 0=全拒；我方 clamp 到 [1,10000]
+MaxCreateAccount	ConnectServerInfo	0x1c3e0	-	否	-	故意不实现	无 odbc32/sqlext32 导入，CS 从不建账号
+UseControlIP	ConnectServerInfo	0x1c3f8	dword_14062BA7C	是	ConnectServerOptions.cs:34 / :197	已实现	0 = 放开并发闸门（CF_ACCEPT 短路）
+CreateAccountUniqueHotmail	ConnectServerInfo	0x1c408	-	否	-	故意不实现	同 MaxCreateAccount，建号属 JoinServer
+ConnectServerODBC	ConnectServerInfo	0x1c428	-	是	ConnectServerOptions.cs:41 / :200	只读不用	仅回填属性，不建连接（无 ODBC 导入）
+ConnectServerUSER	ConnectServerInfo	0x1c440	-	否	-	故意不实现	同上
+ConnectServerPASS	ConnectServerInfo	0x1c458	-	否	-	故意不实现	同上
+MaxPacketPerSecond	ConnectServerInfo	0x1c470	-	是	ConnectServerOptions.cs:70 / :202	已实现	1s 固定窗，>= 触发（>= 边界已按原生订正）
+Version	ConnectServerInfo	0x1c490	-	是(空)	ConnectServerOptions.cs:127 / :204	已实现	编译期默认 1.05.91；重写版"未配=不闸"是有意差异（15a §G8）
+VersionFile	ConnectServerInfo	0x1c4a8	-	是(空)	ConnectServerOptions.cs:86 / :91 / :207	已实现	C1 A8 正文最后 20 B（客户端要拉的版本文件名）；服务端从不打开该文件
+HostURL	ConnectServerInfo	0x1c4c8	-	是(空)	ConnectServerOptions.cs:91 / :207	已实现	C1 A8 正文前 100 B（XOR 区 A）；编译期默认 192.168.1.2
+FTPLogin	ConnectServerInfo	0x1c4e0	-	是(空)	ConnectServerOptions.cs:95 / :208	已实现	C1 A8 正文 102..121（XOR 区 B）；编译期默认 muonline
+FTPPasswd	ConnectServerInfo	0x1c4f0	-	是(空)	ConnectServerOptions.cs:98 / :209	已实现	C1 A8 正文 122..141（XOR 区 C）；编译期默认 muonline
+FTPPort	ConnectServerInfo	0x1c500	-	是(空)	ConnectServerOptions.cs:101 / :210	已实现	C1 A8 正文 100..101，u16 LE 明文不进 XOR；编译期默认 21
+EuropeLicenseServer	ConnectServerInfo	0x1c508	-	否	-	故意不实现	读成 INT 后丢弃，纯兼容占位；不是地址
+NewLicenseServer	ConnectServerInfo	0x1c520	-	否(破解版ini=1)	-	故意不实现	INT→bool 的老/新授权协议开关；不是地址
+DisconnectLog	ConnectServerInfo	0x1c538	dword_14062B998	否	ConnectServerOptions.cs:80 / :206	已实现	=1 时输出 [SocketManager][Disconnect] (caller,line)；Host.cs:439-441 与 :504 实装，默认 0
+LauncherWEBZEN_enabledFristConnection	ConnectServerInfo	0x1c548	-	否	-	未实现	原生拼写即 Frist（保留原样）；launcher 首连开关
+AntiDDosLogs	ConnectServerInfo	0x1c570	dword_14062B990	否	ConnectServerOptions.cs:108 / :115 / :212-215	已实现	复数优先、单数回退；ini 模板 :76 现写原生复数名
+(ServerList.dat)	硬编码文件名	0x1c580	-	-	ConnectServerOptions.cs:44 / :164	非键	原生不是 ini 键，是写死的 MemScript 文件名；我方 ServerListPath 属扩展
+(.\ConnectServer.ini)	硬编码路径	0x1c2b8	-	-	Program.cs:27	命名不一致	原生 CWD 相对；我方用 AppContext.BaseDirectory
+ServerListPath	(我方扩展)	-	-	-	ConnectServerOptions.cs:44 / :164	扩展	原生无此键
+BannedIpListPath	(我方扩展)	-	-	-	ConnectServerOptions.cs:54 / :165	扩展	原生 CS 无 IP 名单文件；AllowableIpList.txt 属 JoinServer/DataServer
+AntiDdosAutoBan	(我方扩展)	-	-	-	ConnectServerOptions.cs:63 / :166	扩展	原生爬梯无开关
+CaptureOnly	(我方扩展)	-	-	-	ConnectServerOptions.cs:77 / :171	扩展	渐进上线用
+MaximumPacketSize	(我方扩展)	-	-	-	ConnectServerOptions.cs:81 / :172	扩展	原生写死 0x800
+VersionMismatchBodyHex	(我方扩展)	-	-	-	ConnectServerOptions.cs:102 / :174	扩展	C1 A8 报文正文的显式覆盖；默认由 HostURL/FTP* 五键生成
+RequireJoinServerForList	(我方扩展)	-	-	-	ConnectServerOptions.cs:72 / :205	扩展	默认 1=保真（四门含 JS 负载<=0x400）；0 会让 JS 死时列表仍在，只建议临时排障用

@@ -1,0 +1,47 @@
+{
+  "case": "动作帧 wire 0x42 / 内码 0x18 布局定案",
+  "when": "2026-11-04",
+  "method": "静态伪码 sub_14041C490（分发器 case 24）+ 原版 GS 活体写点验证",
+  "static": {
+    "dispatcher": "sub_1404162C0 case 24 → sub_14041C490（CGActionRecv）",
+    "shape": "C1 08 42 <dir> <action> <flag> <p6> <p7> —— 无 sub",
+    "fields": {
+      "p[3]": "方向 dir（0..7），写入 obj+356",
+      "p[4]": "动作号 action，写入 obj+536",
+      "p[5]": "反作弊标志。== 1 时调 sub_14018C1D0 = SetAnormalMain",
+      "p[6]": "原样进广播帧",
+      "p[7]": "原样进广播帧"
+    },
+    "action_special": {
+      "0x80": "obj+544 = 640",
+      "0x81": "obj+544 = 897",
+      "0x82": "obj+544 = 1154"
+    },
+    "gates": [
+      "obj+24(state) == 3",
+      "obj+128 ∈ {1, 6}",
+      "obj+30 <= 0（有符号）",
+      "obj+3432 == 0"
+    ],
+    "broadcast": "C1 09 C5 <slot_hi> <slot_lo> <dir> <action> <p6> <p7>，发视口 75 槽（obj+1120，6B/项，+1 ∈ {1,6} 有效）",
+    "antihack": "sub_14018C1D0：obj+5452=1、obj+5456=GetTickCount()、写 [AntiHackManager][SetAnormalMain] Attempt to modify main.dll / main.exe（受 dword_1444D4334 开关）"
+  },
+  "correction": {
+    "claim": "L6 采集 2026-10-17 §五记『点怪 → 0x42 家族 5 个子码』",
+    "verdict": "0x42 没有子码分派：分发器 case 24 是单一 handler，不 switch p[3]。观测到的『5 个子码』是 5 个不同的 action 值（p[4]），不是码族。",
+    "impact": "它被归到 CGActionRecv（动作/姿态广播），不改坐标、不造成伤害；不能当打怪帧用。"
+  },
+  "live": {
+    "gs": "original MUPAK 21.1.2 GameServer 55901 (pid 34504)",
+    "account": "robot / bot1",
+    "tx": "c1 08 42 03 01 00 00 00",
+    "before": {"o128": 1, "o30": "ff", "o3432": "00", "o536": 0, "o544": 0, "o356": 0},
+    "after": {"o536": 1, "o544": 0, "o356": 3},
+    "verdict": "handler 执行：obj+356 0→3(dir)、obj+536 0→1(action)；obj+544 未变（action=1 不在 0x80/0x81/0x82）",
+    "broadcast_note": "单客户端未收到 C1 09 C5 —— 视口表无有效条目（obj+1120 只装同视口他人），不影响 handler 已被执行的结论"
+  },
+  "next": {
+    "real_attack": "伤害不在 0x42。候选：wire 0x19→内码 0xCB→case 203→sub_14020DAA0；CGSkillAttackRecv sub_140483370 的目标槽编码为 (p[3]<<8)|p[5]（大端）",
+    "open": "action 值域与客户端语义（>=0x80 三个值对应的 UI 动作）未取证"
+  }
+}

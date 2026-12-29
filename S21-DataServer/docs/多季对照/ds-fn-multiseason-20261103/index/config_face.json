@@ -1,0 +1,85 @@
+{
+ "total": 62,
+ "in_binary": 3,
+ "not_in_binary": 59,
+ "in_by_section": {
+  "Common": [
+   "DataServerPort"
+  ],
+  "SQL": [
+   "Pass",
+   "User"
+  ]
+ },
+ "out_by_section": {
+  "Common": [
+   "ChatServerIP",
+   "ChatServerPort",
+   "ExDataServerPort",
+   "IsBattleCoreServer",
+   "JoinServerPort",
+   "MapServerInfoPath",
+   "UseDataServer",
+   "UseExDataServer",
+   "UseJoinServer"
+  ],
+  "SQL": [
+   "AccountDB",
+   "CharacterDB",
+   "EventDB",
+   "RankingDB",
+   "SQLServerName"
+  ],
+  "JoinServer": [
+   "AccountVerifyEmailAccNameColumn",
+   "AccountVerifyEmailCheckColumn",
+   "AccountVerifyEmailTable",
+   "AccountVerifyEnable",
+   "HWIDConnectionLimit_General_Group",
+   "HWIDConnectionLimit_OffPlayer_Group",
+   "IPConnectionLimit_General_Group",
+   "IPConnectionLimit_OffPlayer_Group",
+   "PasswordEncryptSalt",
+   "PasswordEncryptType"
+  ],
+  "DataServer": [
+   "AlchemistCreateMinLevel",
+   "AlchemistEnableCreateCheckType",
+   "CharacterCreateLimitPerDay",
+   "CharacterDeleteMaxLevel",
+   "CrusaderCreateMinLevel",
+   "CrusaderEnableCreateCheckType",
+   "DarkLordCreateMinLevel",
+   "DarkLordEnableCreateCheckType",
+   "GrowLancerCreateMinLevel",
+   "GrowLancerEnableCreateCheckType",
+   "GunCrusherCreateMinLevel",
+   "GunCrusherEnableCreateCheckType",
+   "IllusionKnightCreateMinLevel",
+   "IllusionKnightEnableCreateCheckType",
+   "LemuriaMageCreateMinLevel",
+   "LemuriaMageEnableCreateCheckType",
+   "LightWizardCreateMinLevel",
+   "LightWizardEnableCreateCheckType",
+   "MagicGladiatorCreateMinLevel",
+   "MagicGladiatorEnableCreateCheckType",
+   "RageFighterCreateMinLevel",
+   "RageFighterEnableCreateCheckType",
+   "RuneWizardCreateMinLevel",
+   "RuneWizardEnableCreateCheckType",
+   "SlayerCreateMinLevel",
+   "SlayerEnableCreateCheckType",
+   "SummonerCreateMinLevel",
+   "SummonerEnableCreateCheckType"
+  ],
+  "ExDataServer": [
+   "GensRankingPath",
+   "GensRankingUpdateTimeHour",
+   "GensReJoinDaysLimit",
+   "MonsterSoulPath",
+   "MuHelperPath",
+   "PersonalStoreCoinType",
+   "RealmItemDropPath"
+  ]
+ }
+}

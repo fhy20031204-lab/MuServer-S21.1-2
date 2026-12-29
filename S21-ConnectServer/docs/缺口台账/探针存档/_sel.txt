@@ -1,0 +1,100 @@
+### A-03 | 有差 | 低 | TCP 监听启动参数与线程模型（listen backlog/worker 数/成功日志）
+EVID: 原生：WSASocket→bind(0.0.0.0:port)→listen(s,5)（backlog 5）→CreateIoCompletionPort→accept 线程(StartAddress 0x140010DD0,THREAD_PRIORITY_HIGHEST)→min(dwNumberOfProcessors,16) 个 worker(0x140011050)→semaphore 线程(0x1400112C0)→成功时 sub_1400118A0(0,"[SocketManager] Server started at port [%d]",port)（level=0）。主侧：_tcpListener.Start(Options.MaxIpConnection*4)（:182，MaxIpConnection=20 时 backlog=80），成功日志 :183 逐字一致。分叉点=listen backlog（5 vs MaxIpConnection*4）与线程组织（IOCP/具名线程 vs async 任务）；backlog 只在 SYN 积压场景可观察。
+NOTE: IOCP/SetThreadPriority 无 .NET 对应属实现机制，不计差异；若要对齐 backlog，把 :182 改为固定 5 或新增配置。
+
+### A-08 | 有差 | 低 | ini 路径解析基准
+EVID: 原生 ini 路径字面量 0x1c2b8 = ".\ConnectServer.ini"（CWD 相对，已字节级复核：0x1c2b0 起 2e 5c 43 6f...）。主侧默认 Path.Combine(AppContext.BaseDirectory,"ConnectServer.ini")（:27，exe 目录），或 --config 显式指定（:26）。分叉点：从其他 CWD 启动时，原生读 CWD 的 ini、主侧读 exe 旁的 ini；直接双击/从 exe 目录启动时等价。
+NOTE: 订正 tsv 第 31 行：判定从"命名不一致"改为路径解析基准差异。
+
+### A-24 | 有差 | 低 | 监听/网络失败诊断日志行（[SocketManager]/*Udp failed 族）
+EVID: 原生起听/收包路径有 8+3 条具名失败行：[SocketManager] WSASocket()/bind()/listen()/socket()/CreateIoCompletionPort()/CreateThread()/SetThreadPriority()/CreateSemaphore() failed with error: %d（0x1ceb0-0x1d030，全在 sub_14000FE80）与 [SocketManagerUdp] WSASocket()/bind()/CreateThread() failed（0x1d430-0x1d498，sub_1400114B0）。主侧起听失败异常冒泡到 Program.cs:63-67，只打 "Fatal: "+异常（.NET SocketException 消息含 WSA 错误文本），无逐原语具名行。分叉点：按 ^[SocketManager].* failed 的 grep/告警规则在主侧失配；错误码信息部分保留在异常消息里。
+NOTE: IOCP/CreateSemaphore 原语无对应，但 bind/listen 失败可补具名行；建议最低成本对齐 bind()/listen() 两条。
+
+### A-25 | 一致 |  | LOG 行格式（HH:MM:SS 无级别 + CRLF）
+EVID: 原生 sub_1400118A0 用 asctime 取 %.8s（HH:MM:SS）拼 "%.8s %s" 入环形显示缓冲；落盘函数 sub_14000EA60 以 GetLocalTime 写 "%02d:%02d:%02d %s\r\n"——无毫秒、无级别列。主侧 ServerLog.Write：stamp=HH:mm:ss，writer.WriteLine($"{stamp} {message}")（:53-56），级别只留控制台 (warn) 后缀不落盘（:57-60）。行格式、无级别、CRLF（Windows Environment.NewLine）双侧一致。
+NOTE: Linux 部署时 StreamWriter 默认 \n，需显式 newline="\r\n" 才与原生字节级一致（当前目标为 Windows，登记备查）。
+
+### A-26 | 有差 | 低 | 日志文件命名与按日滚动
+EVID: 原生 sub_14000EA60 每写一行前比较系统日期与槽内缓存日期，跨日即 CloseHandle 并按 ".\%s\%04d-%02d-%02d.txt" 重开新文件（OPEN_ALWAYS+SetFilePointer END 追加）；不自动建目录（CreateFileA 失败即停用该槽）。主侧构造器一次性定名 LOG/yyyy-MM-dd.txt（:36-42，启动日），跨日仍写旧文件；且显式 CreateDirectory（:39-40）。分叉点：跨零点运行的文件归属；建目录属主侧增强。
+NOTE: 长时间运行（>24h）才可观察；对齐需在 Write 里做日期比较重开。
+
+### A-27 | 有差 | 中 | 双槽落盘结构（PACKET_LOG vs 原生第二槽）
+EVID: 原生日志管理器 off_140123140 有 2 槽（每槽 536B：启用标志+8/名称+12/路径+280/句柄+536，槽数在 +1080）：槽 0 名 "LOG"（0x1ce5c）收全部 sub_1400118A0 日志（含 [0xF4]/[DefPack]/invalid packet 等抓包行）；槽 1 的唯一写入者是 GUI 对话框 DialogFunc 的 Save IPS 按钮（0x1400043A0:96，对 enabledType 3/4 记录写 "*%s" IP），目录名字面量为 BANNED_IP（0x1ce60）。主侧双 StreamWriter：_main→LOG/、_packets→PACKET_LOG/（:31-32），Info/Warn 进主文件、Packet 进抓包文件（:45-49）。分叉点：①抓包类日志原生进主 LOG，主侧进独立 PACKET_LOG——按 ^[0-9]{2}:[0-9]{2}:[0-9]{2} \[SocketManager\] 抓原生日志的规则在主侧主文件里抓不到这些行；②PACKET_LOG 字面量全二进制 0 命中（已复核），属主侧独创。
+NOTE: 订正台账 §四："双槽"的第二槽不是抓包日志而是 BANNED_IP dump；台账"抓包与主日志同文件"半句正确，但暗示的双槽=LOG/PACKET_LOG 结构错了。
+
+### A-28 | 未复刻 |  | Save IPS 封禁名单导出（GUI）
+EVID: 原生 DialogFunc（菜单 32772 打开的 0x82 号对话框）按钮 1006：遍历 AntiDDos 记录，enabledType 3/4 者写 "*%s" 到日志槽 1（BANNED_IP 目录，0x1400043A0:96），完事 MessageBox "Save IPS sucefully"。主侧无 GUI、无导出；仅有 BannedIpListPath 只读载入（ConnectServerOptions.cs:54）。
+NOTE: 导出格式 *IP 与读入格式（<Type> <IP> 或裸 IP）不同侧，注意别混。
+
+### A-29 | 未复刻 |  | 39 项日志环形缓冲与级别槽
+EVID: 原生 sub_1400118A0 把 "HH:MM:SS message"（截断 169B）写入 39 项×176B 环形缓冲 unk_1401235A8，级别 a1 存 dword_140123654[44*n39]，n39 归 39 循环——这是 GUI 日志列表框的数据源。主侧无 GUI 列表框，只有控制台 echo。
+NOTE: 若日后要复刻 GUI 才需要；无头部署下无行为影响。
+
+### A-30 | 未复刻 |  | 控制台回显
+EVID: 原生是 GUI 应用（无 AllocConsole、无 stdout 日志路径），运行信息只进文件+窗口。主侧 Info/Warn 同步 echo 到控制台，Warn 加 "   (warn)" 后缀（:57-60）。属主侧独有设施（原版无对应物），不影响落盘对等性。
+NOTE: 与任务书口径一致：原版无对应设施⇒未复刻。
+
+### A-31 | 一致 |  | 关键日志文案逐字对账（started/online/offline/busy/Disconnect）
+EVID: 抽核 5 条主干文案：①[SocketManager] Server started at port [%d]（原生 0x14000FE80:112，level 0；主侧 :183 逐字）；②[ServerList] GameServer online (%s) (%d)（原生 %s=名、%d=code；主侧 :344-357）；③GameServer offline / JoinServer offline（原生 sub_140016000；主侧 :485/:493）；④[ServerList][CheckJoinServerState] joinserver is busy [%d/%d]（原生 sub_14001594F；主侧 :592 分母 1024）；⑤[SocketManager][Disconnect] (%s,%d)（原生 sub_140010900 门控；主侧 :462）。台账 §3.2 v10"全部已落地"复核成立。
+NOTE: 残留已知差异：原生 busy 一轮 3 行 vs 主侧 2 行（台账 §3.1 表下注，措辞已一致，属条数噪音）。
+
+### A-33 | 未复刻 |  | stop.request 文件设施
+EVID: 主侧运行时目录 runtime/stop.request：启动/退出各删一次（:41-42/:79），MonitorStopRequestAsync 每 250ms 轮询，见文件即打 "Graceful stop requested by local control panel." 并取消（:104-117）。原生无任何文件触发关停的设施（关停只走 GUI 菜单）。
+NOTE: 主侧独有运维设施，与任务书口径（原版无对应⇒未复刻）一致。
+
+### A-34 | 未复刻 |  | status.json 运行状态观测
+EVID: 主侧 RunAsync 起手写 runtime/status.json（tcpPort/udpPort/visibleServerCount/captureOnly/startedAt，:191/:535-558，UTF-8 无 BOM、失败降级 log.Warn）。原生对应物是窗口标题/模式灯/日志列表框（GUI），无文件型状态观测。
+NOTE: 按任务书口径判 未复刻；若要替代原生 GUI 观测面，建议字段后续补 JS 心跳年龄/连接数。
+
+### A-35 | 未复刻 |  | CLI 参数面（--self-test/--config/--port/--run-for-ms 等）
+EVID: 原生是 GUI 进程，命令行无用途（WinMain 不收参数）。主侧 7 个参数：--self-test/--integration-test（台架，:14-24）、--config（ini 路径覆盖，:26）、--port/--udp-port（端口覆盖 ini，:29-37）、--run-for-ms（限时自停，:43-47）。
+NOTE: --port/--udp-port/--config 会真实覆盖 ini 值（drop-in 无害但属扩展面）；台架类按任务书口径判 未复刻。
+
+### C-09 | 一致 |  | HWID 帧校验失败回执点：enabledType 4 + caller "CGHardwareIdRecv" + line 0x162（354）
+EVID: 原生正则不匹配 → sub_140001920(slot, IP串, 4, "CGHardwareIdRecv", 0x162)；匹配 → sub_140001CB0(slot, Str) 登记。主侧失败分支 NoteViolation(Address, AntiDdosGuard.HardBanType, "CGHardwareIdRecv", 354) + NoteDisconnect(...,354)，成功分支 Hwid=hwid + OnHardwareIdRegistered(this)。0x162=354 逐位对齐。
+NOTE: 只判帧校验结果的原生落点；type 4 的梯级/封禁语义归 CS-E lane。
+
+### C-15 | 证据不足 | P3 | FTPPort >65535 时的截断/回绕语义（原生 ini 写入者在 VM 内，未证）
+EVID: 原生 FTPPort 是 WORD（0x14062BA74），ini→WORD 的写入者在 Themida 虚拟化 init 模块，atoi 还是 strtoul、超 65535 是回绕还是截断均未证（运行期实测只覆盖 2121 与默认 21）。主侧 Math.Clamp(GetInt32, 0, 65535) 后写 u16LE：70000 → 65535，而原生若为 (WORD) 回绕则得 4464。
+NOTE: 仅在运维填写 >65535 的非法 FTPPort 时可辨；不记缺口（原生行为未证），联调时可补一次抓帧钉死。
+
+### D-13 | 有差 | P3 | 上/下线日志语义（online 复燃与未知 code）
+EVID: 原生 'GameServer online' 仅在 record 存在（sub_140015E60 命中）且 online 标志原为 0 时打印；该标志由 0x64 巡检超时清零、由热重载清零 ⇒ 每次超时恢复后/重载后首条心跳都会重打（槽位取证 §3.2 明示'重载后 online 会再打一遍'）。主侧以 !_gsHeartbeats.ContainsKey(code) 判首见（:400）且字典条目永不清除 ⇒ 超时恢复/重载后不再重打。离线日志（'[ServerList] GameServer offline (%s) (%d)' / '[ServerList] JoinServer offline'）两侧均只报一次、10s 阈值一致。另：原生对不在 .dat 的 code 完全静默，主侧会以 code 代名打 online/offline。
+NOTE: 纯日志口径差，不影响任何客户端可见行为（列表/回帧不经过日志路径）。
+
+### D-15 | 一致 | — | 定时器 0x64 健康巡检（10s 离线判定、只报一次）
+EVID: 原生 WM_TIMER id=100 → sub_140016510：JS 标志在且 now-tick>0x2710 ⇒ 清零 + '[ServerList] JoinServer offline'；遍历 record 表，online 标志在且 now-tick>0x2710 ⇒ 清零 + '[ServerList] GameServer offline (%s) (%d)'（name/code），标志清零保证只报一次。主侧 HeartbeatSweepAsync 同语义（_serverReportedOnline/_joinServerReportedOnline 门 + IsServerOnline/IsJoinServerOnline；<=10000ms 判在线与原生 >0x2710 判离线互补等价）。
+NOTE: 轮询粒度：主侧 2s；原生 timer 100 周期不在伪码库内（槽位取证 §五.2：无 SetTimer 语料）。绝对判定一致，上报延迟有界。
+
+### D-16 | 一致 | — | 定时器 'f' ConnectServerTimeoutProc（绝对连接寿命 0x493E0）
+EVID: 原生：10000 槽扫描，槽在册 && socket≠-1 && GetTickCount()-slot+88 > 0x493E0(300s) ⇒ sub_140010900(..., "ConnectServerTimeoutProc", 84) 断开；+88 建连时只写一次（每帧刷新的是 +92，timeout 从不读）。主侧 IdleSweepAsync：TickCount64 - ConnectTicks > 0x493E0 ⇒ LogDisconnect("ConnectServerTimeoutProc", 84) + Dispose；ConnectTicks 构造时只写一次（ClientSession.cs:66），LastActivityTicks 每帧维护但不参与判定——注释与实现一致（均用 ConnectTicks）。
+NOTE: 轮询粒度 30s vs 原生周期未证（同 D-15）；原生槽门（+8≤0x270F、+12≠0）对应主侧'活跃会话'集合，等价。
+
+### E-04 | 一致 |  | enabledType 语义集合 {0,1,2,3,4} 与 sub_140001920 全语义：无条件覆盖 type@128 + 内嵌断连 sub_140010900 + BA990 日志；未命中 IP=no-op；3=软封/4=硬封差别全在下游梯子
+EVID: 本轮全文闭合 sub_140001920(SocketMgr*, idx, IP, type, file, line)：①封禁表命中 ⇒ *(DWORD*)(node+128)=a4 无条件覆盖（1/2/3→4 或 4→3 均可，可升可降）；②⇒ sub_140010900(&off_140125100, idx, file, line) 断连——type 3/4 一视同仁断当次连接；③⇒ BA990==1 打 [AntiDDos][BannedManualIP][Type:%d][ip:%s][file:%s][line:%d]；④未命中 ⇒ 完全 no-op（不插节点/不断连/不打日志）。3 vs 4 真实差别：sub_1400013F0 见 type==4 直接 return 1（accept 层 CF_REJECT 硬封）；type==3 走梯子（count<5&&++strike<5 放行、触顶升 4）=软封。主侧 NoteViolation 无条件写 type+BanSource+日志，调用方负责断连（注释明示原生同形状）。
+NOTE: 主侧 GetOrAdd 会为未命中 IP 建记录（原生 no-op）——实际调用点 IP 必已在表（已连接），不可观测；UseControlIP=0 场景并入 E-08。type=2=手动解封（sub_140001B10：命中即写 2，不断连不清计数，未命中 no-op）。
+
+### E-05 | 一致 |  | 违规写入点五处：DataRecv 301(剩<3,type4) / 333(头非 C1C2,type4) / 353(非法 head/sub,type3) / 368(超速,type3) + CGHardwareIdRecv 354(HWID 正则败,type4)
+EVID: 本轮复核：五点调用点除 sub_140001920 外均无其他断连动作——断连完全内嵌于 1920（未命中 IP 时不断连，见 E-04）。主侧六处调用点（333 出现两次：137/202）逐一对齐，行号十进制换算全部吻合。
+NOTE: type 写的是槽 +16 的 15 字符截断 IP 串；主侧传 IPAddress（IPv4 最长 15 字符无截断差）。
+
+### E-07 | 一致 |  | 断连审计 sub_140010900 本体：加锁→边界(idx<=9999)→closesocket→并发表 --→清槽→HWID←"none"→+88/+104=GetTickCount→BA998(DisconnectLog) 日志；不碰封禁表
+EVID: 本轮全文逐行复核：EnterCriticalSection(+4211024) → idx<=0x270F 且槽 +12 已连接且 socket(+64)!=-1 → closesocket（失败且 WSAENOTSOCK(10038) 之外则打 closesocket() failed 不断连）→ sub_14000DF50(IP) 并发-- → +8=-1/+12=0/IP(+16) 清零/+64=-1 → +88=GetTickCount/+92..103=0/+104=GetTickCount → HWID(byte_14062BC10+16)←"none"（sub_1400021F0 4B）→ BA998==1 打 [SocketManager][Disconnect] (%s,%d)。调用点全表见 E-17。
+NOTE: 主侧 LogDisconnect：DisconnectLog 时打同格式行 + 一条自有 packet 诊断行（未冒原生标签）。+88 是连接建立时刻（绝对生命周期，连接期间不刷新），超时清扫依赖它。
+
+### E-08 | 有差 | P3 | UseControlIP=0 时原生 fnCondition 整体短路（梯子不插不判、1920 对未命中 IP no-op ⇒ 违规也不断连）；主侧 ban 表仍 armed
+EVID: 本轮补证：BA7C=0 时 fnCondition 首行 return 0 ⇒ sub_1400013F0 不被调 ⇒ 封禁表永不插节点 ⇒ 后续 DataRecv 违规调 sub_140001920 查无记录 ⇒ no-op ⇒ 连接不断、日志不打。即原生'关管控=同时关封禁与违规断连'。主侧 Admit 无条件执行（建记录/跑梯子/NoteViolation 照写/调用方照断），仅并发门看 UseControlIp。
+NOTE: 有意差异（ConnectServerHost.cs:247-249 注释 'that shape is deliberately not copied'）：关闸不关封禁记忆。运行时 ini 实测 AntiDDosLogs=0/UseControlIP=1，默认路径不受影响。
+
+### E-11 | 一致 |  | HWID 登记语义 sub_140001CB0：守卫 节点存在 && type@128==0 && HWID size@104==0 ⇒ 写 HWID（槽+32/节点+88）+ type=1 + 93B 授权帧 + BA990 日志；不动 count/strike/tick
+EVID: 本轮全文闭合：命中节点 && !*(DWORD*)(node+128) && !*(QWORD*)(node+104)（HWID string 长度 0）⇒ sub_1400021F0 写槽 +32 与节点 +88、type=1、93B 帧（sub_1400032F0→off_1400230E0）、BA990==1 打 [AntiDDos][SetHWIDInfo] HardwareId:%s - Ip:%s。**关键：全文无任何 +80/+124/+120 写入 ⇒ 注册 HWID 不重置、不洗白连接计数与 strike**。type=1 的真实效果是 sub_1400013F0 的 (type!=0) 分支跳过 strike 检查（count 仍 ++、可无限放行）=免 strike 消耗，非完全豁免。并发 map（::Block）与 HWID 登记完全无关（无接触点）。
+NOTE: 主侧 RegisterHardwareId 逐条件同构；但 AntiDdosGuard.cs:253-255 注释 'exempts it from the auto-ban ladder' 措辞不精确——建议订正为 'skips strike accounting (ConnectionCount still increments)'，行为无差。主侧 else 分支的 GUI dump 行是 _verbose 调试扩展（原生无对应调用）。
+
+### E-15 | 未复刻 | P3 | GUI 面板面（DialogFunc 0x1400043A0）：列表 dump 格式串 / Save IPS *%s（type∈{3,4}）/ Allow IP 置 type2 / MessageBox 文案——主侧无 GUI
+EVID: 本轮全文复核：v4==0（WM_INITDIALOG 272）分支逐节点 wsprintfA 'IPAddr:%s | HWID:%s | ConetCnt:%d | enabledType:%d | Tick:%d'（Tick 列=GetTickCount()-node+120 即已存在时长）；按钮 1005 刷新列表、1006 存盘（(type-3)<=1 筛选）、1004 关窗、另一支取选中项文本传 sub_140001B10 解封后 MessageBox 'Allow IP sucefully'。
+NOTE: 有意不复刻：GUI 是运维面板非协议面；错拼 'ConetCnt'/'suceful' 按原生保留在主侧 dump 日志格式里。
+
+### E-17 | 一致 |  | 断连调用点全表 7 处（全部经 sub_140010900，日志门 BA998）：AntiDDos 封禁/超时清扫 300s/DataSend 积压>4096/OnSend 失败/AcceptThread Recv 失败/WorkerThread 0 字节/OnRecv 失败
+EVID: 全库 --callers 0x140010900 得 7 处调用（去重 6 函数）：①0x140001920（file/line 由调用方传入，封禁后）；②0x140003E20 'ConnectServerTimeoutProc':84（超时清扫：槽活 && socket 有效 && GetTickCount()-(+88) > 0x493E0=300000ms）；③0x140010740 'CSocketManager::DataSend':450（发送积压 v13+n4_1>4096，n480=450）；④0x140010A50 'CSocketManager::OnSend':632（WSASend 失败）；⑤0x140010DD0 'CSocketManager::ServerAcceptThread':715（WSARecv 失败）；⑥0x140011050 'CSocketManager::ServerWorkerThread':754（NumberOfBytesTransferred==0，n754=754）；⑦0x140011050 'CSocketManager::OnRecv':555（WSARecv 失败，n537=555）。审计行统一 [SocketManager][Disconnect] (%s,%d) 且 BA998 门。主侧 IdleSweepAsync：IdleKickMilliseconds=0x493E0（ConnectServerHost.cs:31，与原版阈值逐位一致）+ ConnectTicks（连接建立时刻，不刷新）+ 30s 周期扫描 + LogDisconnect(session, "ConnectServerTimeoutProc", 84) 同标签同行号。
+NOTE: 超时是'连接绝对寿命'非 idle 计时（+88 连接期间不刷新，断连时顺手写 now 但槽已清不影响）。DataSend 积压断连/WSASend/WSARecv 失败等 IO 面断连在主侧由 socket 异常/会话 Dispose 路径承载（CS-A/CS-B lane 域），审计标签与行号已在 IdleSweep 一处逐位对齐。
+

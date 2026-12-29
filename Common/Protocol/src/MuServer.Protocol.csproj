@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MuServer.Protocol</AssemblyName>
+    <RootNamespace>MuServer.Protocol</RootNamespace>
+  </PropertyGroup>
+</Project>

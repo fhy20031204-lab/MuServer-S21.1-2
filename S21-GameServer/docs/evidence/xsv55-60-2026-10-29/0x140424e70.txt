@@ -1,0 +1,71 @@
+void __fastcall sub_140424E70(__int64 n916916417, __int64 a2)
+{
+  __int64 v3; // rbx
+  __int64 v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rdi
+  __int64 v7; // rcx
+  SOCKET s; // rcx
+  int Error; // eax
+
+  if ( *(_WORD *)(a2 + 32) < 0x6590u
+    && (v3 = (__int64)*(&qword_14A0FAE30 + *(unsigned __int16 *)(a2 + 32) + 1), *(_DWORD *)(v3 + 24))
+    && *(_BYTE *)(a2 + 10)
+    && !j_strcmp((const char *)(v3 + 131), (const char *)(a2 + 10))
+    && (v4 = *(_QWORD *)(v3 + 8), v4 != -1)
+    && ((v5 = *(_QWORD *)(a2 + 24), v5 == -2) || v4 == v5) )
+  {
+    if ( !*(_BYTE *)(v3 + 2352) )
+    {
+      if ( !*(_BYTE *)(a2 + 34) )
+      {
+        **(_WORD **)(v3 + 2344) = *(_WORD *)(a2 + 36);
+        *(_BYTE *)(*(_QWORD *)(v3 + 2344) + 4LL) = *(_BYTE *)(a2 + 40);
+        *(_WORD *)(*(_QWORD *)(v3 + 2344) + 2LL) = *(_WORD *)(a2 + 44);
+      }
+      *(_BYTE *)(v3 + 2352) = 1;
+      sub_140424C30((__int64 ***)&qword_14A07C018, (unsigned int *)v3);
+    }
+  }
+  else
+  {
+    sub_1404B48B0(
+      1,
+      "[GDQuestGuideReqQuestListRecv] Invalid Account [%d](%s)(%I64d)",
+      *(unsigned __int16 *)(a2 + 32),
+      (const char *)(a2 + 10),
+      *(_QWORD *)(a2 + 24));
+    v6 = *(unsigned __int16 *)(a2 + 32);
+    sub_1404B48B0(
+      0,
+      "[CloseClient] [fName:%s,line:%d]",
+      aCquestguideGdq,                          // "CQuestGuide::GDQuestGuideReqQuestListRecv"
+      990);
+    if ( (unsigned int)(v6 - 23000) <= 0xBB7 )
+    {
+      EnterCriticalSection(&lpCriticalSection__11);
+      v7 = (__int64)*(&qword_14A0FAE30 + v6 + 1);
+      if ( *(_DWORD *)(v7 + 24) )
+      {
+        s = *(_QWORD *)(v7 + 48);
+        if ( s != -1 )
+        {
+          if ( closesocket(s) != -1 || WSAGetLastError() == 10038 )
+          {
+            *((_QWORD *)*(&qword_14A0FAE30 + v6 + 1) + 6) = -1;
+            sub_1404A8540(
+              (unsigned int)v6,
+              aCquestguideGdq,                  // "CQuestGuide::GDQuestGuideReqQuestListRecv"
+              990);
+          }
+          else
+          {
+            Error = WSAGetLastError();
+            sub_1403AA500((__int64)&off_143263C20, 4, "[SocketManager] closesocket() failed with error: %d", Error);
+          }
+        }
+      }
+      LeaveCriticalSection(&lpCriticalSection__11);
+    }
+  }
+}

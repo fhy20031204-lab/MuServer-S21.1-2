@@ -1,0 +1,30 @@
+{
+  "changed_markdown": [
+    "README.md",
+    ".trae/documents/EX-04尾槽扩展帧风险5修法.md",
+    "Common/CrossServer.Tests/README.md",
+    "S21-EXDataServer/docs/EXDataServer_现状总账_2026-10-25.md",
+    "S21-EXDataServer/sql/README.md",
+    "S21-GameServer/docs/GS缺口总账_2026-10-25.md",
+    "文档/README.md",
+    "文档/S21跨服联动修复与验收_2026-10-26.md",
+    "文档/代码索引_2026-10-17.md",
+    "文档/现在做到哪.md",
+    "文档/跨服联动缺陷台账_2026-10-26.md"
+  ],
+  "new_markdown": [
+    "S21-EXDataServer/docs/EXDataServer_协议与持久化手册.md",
+    "S21-EXDataServer/docs/EXDataServer_修复归档_2026-10-30.md",
+    "S21-EXDataServer/docs/evidence/doc-cleanup-20261030/README.md"
+  ],
+  "before_bytes": 364240,
+  "after_bytes_including_new": 350370,
+  "broken_new_links": [],
+  "inherited_broken_links": [],
+  "new_table_errors": [],
+  "archive_originals": 11,
+  "archive_errors": [],
+  "source_drift": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": ""
+}

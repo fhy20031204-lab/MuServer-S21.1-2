@@ -1,0 +1,10 @@
+## 语言表 729..737（Data\Lang\English.xml 实测）
+		<Msg ID="729" Text="/coint" />
+		<Msg ID="730" Text="[Coin] You can not use it during trade" />
+		<Msg ID="731" Text="[Coin] Min: 1" />
+		<Msg ID="732" Text="[Coin] Max: %d" />
+		<Msg ID="733" Text="[Coin] Need 1 inv slot" />
+		<Msg ID="734" Text="[Coin] Coint (%d) created" />
+		<Msg ID="735" Text="Internal Error" />
+		<Msg ID="736" Text="[Coin] Insufficient coins" />
+		<Msg ID="737" Text="[Coin] Coin received." />

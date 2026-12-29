@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ChatServer.Rewrite</AssemblyName>
+    <RootNamespace>MuServer.ChatServer</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Protocol\src\MuServer.Protocol.csproj" />
+    <None Include="ChatServer.ini" CopyToOutputDirectory="PreserveNewest" Condition="Exists('ChatServer.ini')" />
+    <None Update="ChatServer.ini.template" Link="ChatServer.ini" TargetPath="ChatServer.ini"
+          CopyToOutputDirectory="PreserveNewest" Condition="!Exists('ChatServer.ini')" />
+  </ItemGroup>
+</Project>

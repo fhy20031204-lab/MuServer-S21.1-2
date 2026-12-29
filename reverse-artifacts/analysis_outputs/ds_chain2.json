@@ -1,0 +1,9 @@
+{
+ "imagebase": "0x140000000",
+ "nodes": {
+  "0x140029580": {
+   "callers": [],
+   "pc": "// attributes: thunk\n__int64 __fastcall sub_140029580(__int64 a1, __int64 a2)\n{\n  return sub_1400296E0(a1, a2);\n}\n"
+  }
+ }
+}

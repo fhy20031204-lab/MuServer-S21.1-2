@@ -1,0 +1,49 @@
+driver store #1 @0x140249c60
+   44887c24284489
+   442420458bc6e8
+driver store #2 @0x140249c65
+   4489442420458b
+   c6e82e00000048
+driver mov r8d,r14d @0x140249c6a
+   458bc6e82e0000
+   0048ffc34883fb
+driver call @0x140249c6d
+   e82e00000048ff
+   c34883fb0375c5
+applicator read #1 (gate) @0x140249ca0
+   807c2430008b4c
+   2428660f6ec966
+applicator read #2 (addend) @0x140249ca5
+   8b4c2428660f6e
+   c9660f70c90075
+=== APPLICATOR PSEUDOCODE HEAD ===
+__int64 __fastcall sub_140249CA0(__int64 a1, __int64 a2, int a3, int a4, signed int a5, char a6)
+{
+  __int64 result; // rax
+  __m128i v7; // xmm1
+  __int64 v8; // kr00_8
+  unsigned int v9; // r9d
+  unsigned int v10; // r9d
+  unsigned int v11; // r9d
+
+  v7 = _mm_shuffle_epi32(_mm_cvtsi32_si128(a5), 0);
+  if ( a6 == 0 )
+  {
+    if ( a3 == 1 && a4 == 1 )
+      return result;
+    result = (unsigned int)(a4 - 2);
+    if ( (unsigned int)result <= 1 || a3 == 2 && a4 == 1 )
+      return result;
+    if ( a3 == 4 && a4 == 1 )
+      return result;
+    if ( a3 == 3 )
+    {
+      if ( a4 == 1 )
+        return result;
+      goto LABEL_11;
+    }
+LABEL_27:
+    switch ( a3 )
+    {
+      case 1:
+        goto LABEL_52;

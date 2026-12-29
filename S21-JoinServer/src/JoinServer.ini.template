@@ -1,0 +1,157 @@
+; 发行模板：填写数据库用户名/口令后另存为 JoinServer.ini；现有本地配置优先。
+[JoinServerInfo]
+;==================================================
+; Basic Settings (rewrite defaults; see the original ..\JoinServer\JoinServer.ini)
+;
+; ⚠ 2026-10-24 二次订正（证据批次①，见 _功能面对照/22-JoinServer-证据缺口补证方案与首批结果-2026-10-24.md §2.2）：
+;   原结论「本 dump 没有 ini 读取器、6 个键名无二进制支撑」**已被脱壳镜像推翻** ——
+;   kernel32!GetPrivateProfileStringA / GetPrivateProfileIntA 都在导入表里，且键名整表可读
+;   （unpacked_JoinServer.exe 字符串区 0x222d8-0x22820）。下面这些键**全部是原生键名**；
+;   仍缺的只有各键的**缺省值**：2026-10-31 复核 GetPrivateProfileIntA/StringA 导入槽
+;   0x14001f138/0x14001f140 在已分析代码中无调用点，键串 0x140023900.. 无 xref/无指针表，
+;   reader 落在未析出代码；现按 JoinServerOptions 的声明缺省，待原版最小 INI 进程采样。
+;   ★ 2026-11-04 静态路径已穷尽：脱壳镜像全 11 段（含 .themida/.boot VM 段）raw 扫描，
+;   20 个键串与两个 IAT 槽全镜像零真引用（38 个 disp 命中逐条核为串前零填充/操作数巧合），
+;   键名表在 .rdata 0x1400238d0..0x140023e20（键+段+.\JoinServer.ini 三元组连排）⇒ reader
+;   在 Themida 虚拟化段内，静态无法再进一步；缺省值仍按 JoinServerOptions 声明值。
+;   （证据：.ida-mcp/_js_ini_probe1/；JS 总览 §三）
+;==================================================
+
+; 客户标识（原生键，仅进启动横幅；同区串 www.MuDevs.com / PREMIUM / FREE）
+; ⚠ JS26-10（缺口总账 2026-10-26 §三）：CustomerName / CustomerHardwareId /
+;   EuropeLicenseServer / NewLicenseServer / ConnectServerPort / ChangePersonalCode
+;   六个键读入后**无行为消费者**（横幅/回显），勿在文档里当"已实装面"引用。
+CustomerName =
+CustomerHardwareId =
+
+; 原生键。⚠ 2026-10-27（JS27-06）：它的真语义是 **DATABASE 名**（原版连接串
+;   DRIVER=SQL Server;Server=%s;DATABASE=%s;...），不是 DSN 名；未写 DbDatabase 时本键即库名。
+JoinServerODBC = MuOnline
+; 原生键 JoinServerUSER / JoinServerPASS 才是我方 Dale 用的账号口令；DbUser/DbPassword 是本轮新加的别名，
+; 两者都写的场合 DbUser/DbPassword 优先。⚠ 旧版只有 DbUser/DbPassword，把原版 ini 直接搬过来会读到空口令。
+JoinServerUSER =
+JoinServerPASS =
+JoinServerPort = 55970
+ConnectServerAddress = 127.0.0.1
+ConnectServerPortUdp = 55557
+; 原生 TCP 侧端口键（发行包 ini 里两者都是 55557）。⚠ 2026-10-27（JS27-01）：
+;   这是**第二条 TCP 监听**，与 JoinServerPort 完全同权（同准入/IP 门/槽表/派发）；
+;   原版实跑同秒两行 `Server started at port [55970]` / `[55557]`。0 = 由 OS 分配临时端口。
+ConnectServerPort = 55557
+MD5Encryption = 0
+; ⚠ JS26-10：读入后零消费者（原版镜像同样未恢复消费者），仅如实承载。
+ChangePersonalCode = 1
+; 授权服务器开关（原生键；消费者未取证，仅如实承载）
+EuropeLicenseServer = 0
+NewLicenseServer = 0
+
+; ⚠ JS26-05（缺口总账 2026-10-26 §二）：原版 fnCondition 对 IP 门**无条件生效**，
+;   本键读入后只影响启动横幅告警 —— 置 0 **不会**绕过 AllowableIpList 门
+;   （空表/缺文件 = 全拒，与原版同向 fail-closed）。
+UseControlIP = 1
+
+; ⚠ F-3（缺口总账 2026-10-26 §四）：三张名单的 headless 热重载开关。原版触发器在
+;   GUI/WndProc 区（WM_COMMAND 0x8004 → 三 loader）；headless 等价物 = 监听三个
+;   名单实际路径变更（最后一次事件后 500 ms 防抖），变更即原地重载并打 `*.txt reloaded` 行。
+;   0 = 只在启动时装载。
+ListHotReload = 1
+
+; Native CMemScript access lists (loaded from the executable directory).
+; 格式要点（2026-10-24 起与原生对齐）：块号独占或同行皆可、字符串值**必须加双引号**、
+; 结束符只认小写 end、注释只认 // —— 详见 AccessListScript.cs 顶部订正表。
+AllowableIpList = AllowableIpList.txt
+AllowConectionManagerList = AllowConectionManagerList.txt
+HardwareIdExceptionList = HardwareIdExceptionList.txt
+
+; Inter-server slot-table size. 原生是定长 400 槽数组，GetFreeServerIndex()==-1 即
+; closesocket。⚠ 2026-10-24 收窄：该门在 **accept 线程建对象之前**执行
+; （C:17994-18035 / C:18076），不是注册时；主侧因此同时用作连接上限（见 MaxConnections）。
+MaxServers = 400
+; 并发 TCP 连接上限（默认跟随 MaxServers）。第 N+1 条在 accept 后立即关闭。
+MaxConnections = 400
+; 原生「借最陈旧槽」规则（C:18005-18011）的收窄版：占满时只回收「从未注册、从未发帧、
+; 且静默超过该秒数」的连接。0 = 关闭回收（更保守）。
+SilentAcceptSlotReclaimSeconds = 10
+
+; Process-wide live-session cap (native dword_1402F7DB0; live value 9999).
+MaxAccountCount = 9999
+; 1 = restore response [32..45] comes from memb__pwd; 0 = sno__numb
+; (native byte_1402F7E63; no ini key recovered, default branch is 0).
+RestoreUsesMembPwd = 0
+
+;==================================================
+; Rewrite-specific settings
+;==================================================
+; 生产默认 = live：所有 head 派发、仓储走 SQL；只有抓包/离线取证才设 CaptureOnly=1。
+; CaptureOnly=1 的实际行为是「不读不写库」（仓储换成 OfflineAccountRepository）
+; + 只派发 DispatchHeadsWhileCaptureOnly 列出的 head，其余只记一行 [CaptureOnly] observed。
+; 注意：抓包模式下 0x01/0x03/0x04/0x40 默认不在白名单，账号链不可用。
+CaptureOnly = 0
+; 仅 CaptureOnly=1 时生效（十六进制，逗号分隔）。00 恒派发（注册帧不可关，
+; 否则没有服表）。灰度顺序（报告 §二 处置建议 2）：先 20/05（只读面），再 01，
+; 最后 03/04/40（写库面）。写库面前必须先确认写侧正确性（server name / 口令基准）。
+DispatchHeadsWhileCaptureOnly = 00,05,20
+; 1 = 0x01 严格照伪码：WZ_StateLoad 无记录就直接 return 不回帧（C:7790-7794）。
+; 默认 0 = 原版行为（2026-10-31 一手反汇编钉死：记录不存在 → 0x14000b6eb jz →
+;     0x14000b983 jmp 0x148CB827C 正常登录续体，与 2026-09-16 实机 A/B 观察一致；
+;     旧 C:7790-7794 的"静默 return"是 Ghidra 伪象）。1 = 严格兼容选择（无记录不回帧）。
+; 两条支路都有台架覆盖（集成台架第 18 段用第二个宿主跑严格支），切换只需改这一行。
+LoginRequiresStateRecord = 0
+; 1 = 0x01 请求 [0x76]（即帧 [118]）按原版语义对待：置位时跳过"已在线账号"的重复登录/
+;     顶号支，照常验证并回帧（一手反汇编 0x14000b6f1: cmp byte [r13+76h],0 / jnz，与
+;     "记录不存在"同目标 = 正常登录续体；旧 recovered.c:7791 的"静默阻塞"读法是 Ghidra
+;     把 jmp 0x148CB827C 渲染成调用+return 的伪象）。
+; ⚠ GS 侧同一字节是 MD5 模式戳（sub_14041D6A0: frame[118]=(dword_1444D42A8==1)，该全局
+;   97 读/0 写/初值 0 ⇒ 本构建恒写 0）。置位时明文重复口令检查必然失败，跳过正是为此。
+; 0 = 无视该字节（视为 0），重复登录支对所有登录照跑。两种取值都不吞帧、都回结果码。
+HonorLoginBlockedFlag = 1
+; 1 = 登录应答填 [24]/[32..42]/[48]/[54..73]（含多查一次 WZ_GetAccountLevel）。
+; ⚠ 这几个字节**原版从不写**（sub_14000B0D0 只写 [0..2]/[4..5]/[6..16]/[46]，其余是 stale stack）
+; ⇒ 默认 0 = 只写真实字段（报告 §7.2 Q3）。只有读该帧续期文本的旧季 GS 才需要开。
+LoginResponseLegacyFill = 0
+; Optional structured wire capture. Disabled by default; this is not replay.
+RecordPackets = 0
+CaptureOutputPath = runtime\\join-capture.json
+; SQL 端点。原版连接串为 DRIVER=SQL Server;Server=%s;DATABASE=%s;UID=%s;PWD=%s;（C:16830）。
+;   注：用户/口令优先取 DbUser/DbPassword，缺省回落到原生键 JoinServerUSER/JoinServerPASS（见文件头）；
+;   库名优先取 DbDatabase，缺省回落到原生键 JoinServerODBC（JS27-06，原版该键就是 DATABASE 名）。
+; ★ G13①（2026-11-04，联动台账跨服共用坑①）：端点写 localhost,1433 —— 多实例机器上
+;   127.0.0.1 与 localhost 可能不是同一个实例（DS 侧同机实测 127.0.0.1 报 28000/18456|18452、
+;   目标实例错误日志一条登录失败都没有 ⇒ 请求根本没到它；localhost,1433 直通）。
+;   部署前先核对打到哪个实例：sqlcmd -S "localhost,1433" -E -Q "SELECT @@VERSION"
+DbServer = localhost,1433
+DbDatabase = MuOnline
+; ★ G13②+G11（2026-11-04）：双空 ⇒ Windows 集成认证（原版发行包形态——原版 ini 根本没有
+;   USER/PASS 键照常真落库）。给了 DbUser/DbPassword（或原生键、或环境变量
+;   MUJS_DB_USER/MUJS_DB_PASSWORD/MUJS_DB_SERVER/MUJS_DB_DATABASE，优先级 环境变量>ini>缺省）
+;   之一才走 SQL 认证。⚠ 明文口令不进版本库（联动台账 G11）：口令走环境变量或部署机本地覆盖。
+DbUser =
+DbPassword =
+; UDP 心跳周期（秒）。⚠ 2026-10-27 订正（JS27-02）：原版实跑抓包 7 帧，相邻间隔 ≈ 1.000 s
+;   （未取证册 A-9），且伪码 sub_140009880 的发送在 WM_TIMER(wParam=100) 分支
+;   ⇒ 缺省就是 1 s，不要再按"ConnectServer 在线窗一半"放慢。
+;   帧 = C1 08 02 <stale> <QueueSize u32>，目标 = ConnectServerAddress:ConnectServerPortUDP（JS27-03）。
+StatusBroadcastSeconds = 1
+; head 0x03 限流（报告 §三.9）。原生**三张表就是下面六个键**、两个档位（req[0x35] ∈ {0,1}）。
+; ★ 2026-11-04 活体采样订正归属与单位（原版进程只读采样，.ida-mcp/_js_ini_probe1/）：
+;   PenaltyTime_N               -> DAT_1402f7e68  罚时**秒**（×1000 进毫秒比较；55 支剩余秒
+;                                                  =(e68*1000−elapsed)/1000 写响应[68..72)，C:8413）
+;   MaxSwitchCount_N            -> DAT_1402f7e70  窗内上限（e70<=count 进 55 门，C:8410）
+;   MaxSwitchServerTimeCheck_N  -> DAT_1402f7e78  计数窗（与毫秒裸比，C:8416-8420）
+; 原版发行包的 ini 里这六个键**一个都没写** ⇒ 运行期缺省已活体钉死=全 0：
+; elapsed<0 恒假 ⇒ 55 支不可达 = 限流默认关（旧「待 xref」的挂账闭）。这里默认写 0 与原生缺省一致。
+MaxSwitchServerTimeCheck_0 = 0
+MaxSwitchCount_0 = 0
+PenaltyTime_0 = 0
+MaxSwitchServerTimeCheck_1 = 0
+MaxSwitchCount_1 = 0
+PenaltyTime_1 = 0
+; 紧凑覆盖写法（实验用，配了的档位优先于上面六个键）：
+;   index:windowSeconds:maxCount:resetMilliseconds，分号分隔。留空 = 不覆盖。
+ConnectSwitchRateLimits =
+; 旧式单连接毫秒窗，仅在一条限流行都没配时生效（0 = 关闭）。
+ConnectShortRateLimitMs = 0
+; 单连接出站排队上限（字节）。原生 128 KB 界，越界即 closesocket + 走完整断连链。
+MaxPendingOutboundBytes = 131072
+; 单次发送超时（毫秒）。超时按原生「非 997 发送失败」处理：关链 + 断连链。
+SendTimeoutMilliseconds = 15000

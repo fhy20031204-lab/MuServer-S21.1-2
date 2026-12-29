@@ -1,0 +1,641 @@
+{
+  "face": "F4-个人商店与钱包",
+  "verdicts": {
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopFamilyAsync@21": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 EXDS 端口分派（DSprotocol.cpp:609 ProtocolCore case 表 0x00..0xF3）无 0x7C 头；唯一 0x7C 在 Sprotocol.cpp:551 是 JoinServer 协议 GJNotifyMaxUserCount，与商店无关", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5：DSprotocol.cpp:618 分派表无 0x7C（Sprotocol.cpp:558 亦为 GJNotifyMaxUserCount）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DataServerProtocol.cpp 分派按外层头 0x00..0x4F 无 0x7C；个人商店职责在 0x25 价格族与 0x18 商城族", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "0x7C 七子码 {00,01,02,04,05,10,20} 分派对齐原生 sub_140003FC0:176-207（调用点 184-202），未知子码静默同原生；三季旧季均无此族。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopRegisterAsync@61": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季个人商店 DS 腿仅价格行（0xE9/0xEB/0xEC/0xED，IGC_PShopItemValueInfo*），无 144B 物品记录注册/续期店", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5777"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（IGC_PShopItemValueInfo* 价格腿）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5832"},
+      "s13": {"keys": ["DataServer/PersonalShop.cpp::CPersonalShop::GDPShopItemValueSaveRecv@66"], "verdict": "旧季无对应", "diff": "S13 0x25/30 价格行 upsert（PShopItemValue 表 Name/Slot/Serial/Value/JoB/JoS/JoC）为 GS 本地店价格缓存；主侧 0x7C/00 是 144B 物品记录写入 PersonalShopRenewalList.Items，不同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:66"},
+      "overall": "一致",
+      "note": "0x7C/00 注册对齐原生 sub_14001A140（索引键 SELECT:332/INSERT:374/UPDATE:431、IsModify 只改三个价格 dword、槽在架拒绝）；槽越界防护为主侧确定性替代原生越界栈读。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopDeleteItemAsync@155": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构撤回；最接近的 GDDelPShopItemValue 只删价格行", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5820"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5875"},
+      "s13": {"keys": ["DataServer/PersonalShop.cpp::CPersonalShop::GDPShopItemValueDeleteSaveRecv@103"], "verdict": "旧季无对应", "diff": "S13 0x25/32 只 DELETE 价格行，无物品撤回/购买锁检查", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:103"},
+      "overall": "有差",
+      "severity": "低",
+      "note": "撤回对齐原生 sub_14001AC90（status=1 吞帧、SlotInUse 按显示槽、FF/清零模板），唯一残余分叉：畸形大槽位（uint≥0x80000000 或乘 144 回绕为负）时 AsSpan 负起点抛 ArgumentOutOfRangeException，逃出逐帧过滤器致该连接静默断开；原生同输入是栈上越界读垃圾后照答「Slot Dont Used」。见 defects。",
+      "todo": "S21-EXDataServer/src/EXDataServerHost.Shop.cs:178 在 (int) 截断前按 uint 与 ShopNode.SlotCount 比较（同 HandleShopRegisterAsync@106 的做法），0x7C/10 的 :1186 同改"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopProfileAsync@244": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无商店档案/开关店 DS 职责", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "0x25 族无档案/开闭店子码", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:328"},
+      "overall": "一致",
+      "note": "0x7C/02 对齐原生 sub_14001B660（三支 verdict 16/17/32/33/48/49/50、非 33/49 才 UPDATE ShopName/SellType、答 40B 后广播 0x7C/20），全程持店门。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::RunShopProfilePassAsync@280": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无合成档案腿（原生两个合成调用者：外层 0x71 离线与断链清扫 sub_140002730，旧季断链无商店步）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 断链清扫（GDDisconnectCharacterRecv）只处理角色表与好友扇出，无商店缓存步", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1990"},
+      "overall": "一致",
+      "note": "0x71 离线与套接字清扫共用的商店腿入口（suppressAnswer 只压 UPDATE+应答、保留 0x7C/20 广播），对齐原生 1B660 a4=1 门与 2730 步 1；F1 行 1695 的「商店半」由本行承担。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::RunShopProfilePassCoreAsync@291": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "1B660 本体（branch 0/1/2 分派→verdict→条件 UPDATE→suppress 期广播）对齐原生；原生此路不回写缓存 title/paytype，主侧同。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::ProbeShopNode@328": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无商店缓存概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无商店缓存", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "branch-0 缓存探测（命中 16 清 status、未命中 17 不建节点）对齐原生 1B660:109-115；「未命中不建节点」是 0x7C/04 店关 verdict 2 的前提。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::RebuildShopNodeAsync@346": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无节点重建职责（旧季无 2880B 物品 blob）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "branch-1 重建对齐原生 sub_140017F30（读 blob→20 块回填→Pentagram/WingCore 扩展 SELECT→status=1/title/payType，verdict 32；缺行 33）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::EnsureShopRowAsync@375": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "branch-2 对齐原生 sub_140019C90（缺行 INSERT 全空 20 块→49、缓存缺→50、行在缓存在→48 并 LoadDbItems）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::BroadcastShopSnapshotAsync@417": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/20 全店广播（旧季商店在 GS 内存，无 DS 广播）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "0x7C/20 广播对齐原生 sub_14001DFF0 尾（branch==1 才带非空 800B 块，发往全部有效连接槽 0..19）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopBuyAsync@444": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季个人商店购买为 GS 内部 zen 交易，DS 不参与；DS 的 InGameShop 族（0xD5 买商城道具：读 T_InGameShop_Point→比较→WZ_IBS_AddItem→UPDATE 点数）是商城直购域，与玩家间个人商店不同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3413"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（InGameShop 0xD5 商城直购为近域不同构）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3466"},
+      "s13": {"keys": ["DataServer/CashShop.cpp::CCashShop::GDCashShopItemBuyRecv@63"], "verdict": "旧季无对应", "diff": "S13 0x18/01 只读 CashShopData 三币与库存计数回 GS，不扣款不发货（扣费在 GS）；个人商店购买无 DS 腿", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:63"},
+      "overall": "一致",
+      "note": "0x7C/04 对齐原生 sub_14001B940：status 门→槽/显示槽界→读 CashShopData 三币→溢出/不足对（verdict 9/10/11/7/8/15）→SlotInUse 预留→业主服定位→120B 0x7C/05 下发；钱包条件扣款为 EX30-02 有意偏离（原生资金移动在买家 GS 上游 D6），verdict 与时序点不变。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::RejectBuyAsync@572": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/04 拒帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "32B 0x7C/04 拒绝帧对齐原生 1B940:65（[4]=4 常量、verdict@[28]）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopSettleAsync@583": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无跨服购买结算（结算与发货都在单服 GS 内完成）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:328"},
+      "overall": "一致",
+      "note": "0x7C/05 对齐原生 sub_14001CA00（switch 短路 864B 空块、占位/快照/回帧/重置全程店门内、五物品循环 Pentagram/WingCore/GremoryCase、答后 sub_1400171D0 重置块且不动 SlotInUse）；交付同事务+失败退款为 EX-W02 有意强于原生（总账 §四口径）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::ClaimShopWalletReservationAsync@769": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无钱包预留/认领概念；InGameShop 买是「查点→发→扣点」无预留", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3413"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3466"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无预留概念（扣款即 SubPoint 直减）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:432"},
+      "overall": "我们多实现",
+      "note": "预留认领（InFlight 原地占位、重启后按块价重收养、收养拒绝记 unbilled 审计）为 EX-W02/EX30-02 重写新增：旧季与 S21 原生都无（原生 EXDS 不持钱包）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::SettlePurchasedItemsAsync@826": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无结算发货腿；PentagramJewel/GremoryCase 写入在旧季由 GS 事件驱动（0xE0..0xE3 / 0x4F）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5415"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5470"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构（PentagramSystem/Gremory 为 GS 请求驱动）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:310"},
+      "overall": "一致",
+      "note": "五物品分类（ItemGroup25→Pentagram、6/106→WingCore、全部→GremoryCase）与块重建对齐原生 1CA00:301-380；整批事务+失败 BuyFailed 为 EX-W02 有意偏离，旧季无此职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::DeliverShopItemsIndividuallyAsync@923": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "非钱包形态的逐条交付保留原生「忽略 INSERT/UPDATE 结果照发 864」行为（1CA00 同款），仅告警不中断。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::ResetShopBlock@1001": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "对齐原生重置助手 sub_1400171D0（空块模板：首 dword 0xFFFFFFFF、物品区 0xFF、价格清零、25 个 18B 哨兵记录、40B wing 记录）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::InitializeShopExtensionDefaults@1018": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无扩展记录模板职责", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "空块扩展区哨兵（18B pentagram 记录 FF..01/00、600+40i wing 记录）按原生 1AC90:50-63/171D0 模板复原。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::BackfillShopExtensionAsync@1050": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 PentagramJewel 读取是角色镶嵌库存（0xE0 GDReqGetPentagramJewel），非商店架扩展回填", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5341"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5396"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 PentagramSystem 同为库存存取域", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PentagramSystem.cpp:32"},
+      "overall": "一致",
+      "note": "对齐原生 sub_140017F30 的两条扩展 SELECT（PentagramJewel 17 列按 Type/Index、WingCoreItem 按 coreSerial），布局 144+90i+18j 与 600+40i。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::WritePentagramExtension@1103": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PentagramSystem.cpp:1"},
+      "overall": "一致",
+      "note": "17 列→18B 记录布局（ItemType u16@4、其余逐字节跳位）按 17F30 回填序。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::WriteWingCoreExtension@1130": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 无 WingCoreItem 表（全树 grep 0 处）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（无 WingCoreItem）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 亦无 WingCoreItem", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1"},
+      "overall": "一致",
+      "note": "40B wing 记录（serial qword/slot/25B itemInfo）按 17F30:539 读面复原，列解析失败清零同原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopBuyDeleteAsync@1165": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无买家删货腿", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "有差",
+      "severity": "低",
+      "note": "0x7C/10 对齐原生 sub_14001D630（缺行不发帧、SlotInUse 按显示槽、清记录后 20B 释放广播）；畸形大槽位与 0x7C/01 同源：AsSpan 负起点抛异常逃出过滤器致连接静默断开，原生为栈越界读后静默返回。见 defects。",
+      "todo": "S21-EXDataServer/src/EXDataServerHost.Shop.cs:1186 与 :178 同一修法：uint 槽位先与 SlotCount 比较再截 int"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Shop.cs::EXDataServerHost::HandleShopBotBuyAsync@1238": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 MuHelper Bot 购买腿", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "0x7C/20 对齐原生 sub_14001BF50：读 CashShopData 只查 WCoinC（1BF50:98/188 atoi WCoinP 即弃的怪癖有意保留）、5 件入 GremoryCase、864B 答师 _System_；持卖家店门为 EX29-01 串行域。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.ShopGate.cs::ShopGateTable::AcquireAsync@107": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 无商店临界区（无商店族）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无商店族故无临界区", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "按店异步互斥 = 原生 lpCriticalSection__0（1CA00:145 进、485 出）的 async 等价物：键=店主名 Ordinal 同 ShopCache 键，取消等待归还租约不泄漏。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.ShopGate.cs::ShopGateTable::Retire@132": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "撤店时门退役（无人持有才移除销毁，飞行中请求不跨门）为原生临界区之上的生命周期细化；原生临界区常驻不销毁，语义不冲突。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.ShopGate.cs::ShopGateTable::Release@149": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "Release+Rent/Return 私有对：租约计数归零即摘除并销毁信号量，对应原生 LeaveCriticalSection 后临界区常驻的差仅为托管生命周期管理。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.ShopGate.cs::ShopGateLease::Dispose@203": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "IDisposable 租约保证成功/失败/取消三路都出临界区（原生 1CA00 的 Leave 在各出口），Interlocked 双交换防重复释放。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::ShopWalletPlanFor@75": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopItemBuy"], "verdict": "一致", "diff": "币种→列 switch 同构（CoinType 0/1/2→WCoinC/WCoinP/GoblinPoint，DSprotocol.cpp:3413 SELECT 与 :3501 UPDATE）；跨代差异：旧季 price 为帧内 int，主侧 price 为块内 uint", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3413"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopItemBuy"], "verdict": "一致", "diff": "同 S9.5（CoinType switch 同形）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3466"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 侧无币种选择开关：0x18/30/31 消息直接携带三列增量（AddWCoinC/AddWCoinP/AddGoblinPoint），映射在 GS 侧", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:397"},
+      "overall": "有差",
+      "severity": "低",
+      "note": "payType→列+增量计划映射本体对齐原生 1B940:131-144 读面；残余分叉：checked(-(int)gross) 对 >2^31-1 的块价在 0x7C/05 收养腿（预留缺失时按块价重扣）抛 OverflowException 逃出逐帧过滤器，原生按 64 位比较走溢出 verdict。见 defects。",
+      "todo": "S21-EXDataServer/src/EXDataServerHost.Wallet.cs:78 在构建计划前拒绝 gross>int.MaxValue（回同原生溢出 verdict 路径），勿用 checked 强转"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::CalculateShopNetWallet@86": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季个人商店为 zen 直付无佣金/净额概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "一致",
+      "note": "卖家净额=(100-税)*gross/100 的单精度浮点序对齐原生 GS D5 消费者（shard_012 0x14027C0E0:182，映像税率 0⇒net=gross）；主账 EX-W02 已声明该口径。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::BuildLedgerEntry@93": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 钱包操作无台账行（S9.5 InGameShop 扣款/加币不留 DS 侧行）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3578"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3634"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 有 CashShopDataLogSource 盲插流水（Add/SubPoint 内），但无 (ReserveKey,Kind) 台账行形状，非同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:403"},
+      "overall": "我们多实现",
+      "note": "(ReserveKey,Kind) 台账行构造为 EX30-01 重写新增：旧季与原生 EXDS 均无台账。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::DebitBuyerForShopPurchaseAsync@106": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 现金点数增减（T_InGameShop_Point）属商城域；个人商店购买从不触 DS 资金，预留+条件扣款不存在", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3413"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3466"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 SubPoint 直减无预留；个人商店购买无 DS 资金腿", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:432"},
+      "overall": "我们多实现",
+      "note": "买家预留扣款（台账先占+条件扣款同一事务，成功才入内存预留）为 EX30-02 有意偏离：原生 1B940 只读 CashShopData，扣款在买家 GS 上游 D6；总账 §四已声明。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::RefundOpenShopReservationsAsync@154": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无退款概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无退款概念", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:432"},
+      "overall": "我们多实现",
+      "note": "按（买家,店主,槽）批量退款为 EX30-01/02 补偿机制；原生失败路径留下「D6 丢失」孤儿类（EX29-02），旧季亦无。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::RefundShopReservationAsync@186": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "单发退款（TryRemove 原子认领→退款+Refund 行同一事务→成功才放 SlotInUse；失败标 RefundPending 留给 30s 扫描）为 EX30-01 补偿新增，全血统无对手。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::ReleaseShopReservationSlot@236": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "SlotInUse 位图本身是原生 0x7C/04 预留（旧季无此位图），「退款时释放」无对手", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "退款侧释放预留位（原生只有成功 0x7C/10/05 会动位图）是补偿机制新增半；位图语义本身与原生一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::SettleWalletCoreAsync@255": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无卖家入账 DS 腿（个人商店 zen 交易在 GS 结清）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "卖家净额入账+Settle 行同一事务、失败保留 SettlePending 由扫描重试，为 EX30-02 有意偏离（原生卖家入账在 GS D5 sub_14027C0E0，EXDS 无此步）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::SweepExpiredShopWalletReservesAsync@284": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无超时扫描概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "30s 扫描（InFlight 跳过、SettlePending 先重试入账、超 10 分钟先取店门再退款）为 EX30-01 补偿新增。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::ShopWalletSweeperAsync@335": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "PeriodicTimer 常驻扫描循环与异常吞噬，EX30-01 宿主件，全血统无对手。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Wallet.cs::EXDataServerHost::RecoverOpenShopWalletReservesAsync@365": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无启动恢复概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:1"},
+      "overall": "我们多实现",
+      "note": "启动恢复（开放 Reserve：带 Deliver 行改卖家入账、否则退买家，行与资金同一事务，失败留行下次重试）为 EX30-01 新增；监听前执行、店缓存为空无门竞争。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ShopHeader@49": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 0x7C 下行帧族（下行子码集 {00,01,02,04,05,06,10,20,50} 为 S21 原生独有）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "C2 大端长度+[3]=0x7C+[4]=子码常量（verdict 在每子码专属偏移）对齐原生 1A140:80/1AC90:30/1B660:26/1B940:65/1CA00:118/1D630:328/1DFF0 尾/19F30:37；含 8 个 *Prefix 构造（@26-47）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopRegister@95": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/00 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构（0x25 族为价格行帧）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.h:10"},
+      "overall": "一致",
+      "note": "入站布局（Account@5/Name@16/AccountIndex@32/CharacterIndex@40/Echo@48/IsModify@72/Record@76[144]/四尾块）按原生 1A140:62-78,300-370。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopRegisterAnswer@116": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "216B 应答对齐 1A140:449（verdict@26、四尾块回显、[212..215] 原生不写仍发送→主侧 FF 哨兵，总账 A/B 口径）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopDelete@145": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/01 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.h:43"},
+      "overall": "一致",
+      "note": "Account@5/raw@16/Name@24[12]/u16@36/slot@40 按 1AC90 帧读面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopDeleteAnswer@152": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "48B 应答对齐 1AC90:356,362（verdict@44、[24..35]/[38..39]/[45..47] 原生栈残→主侧 0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopProfile@190": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/02 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.h:10"},
+      "overall": "一致",
+      "note": "ShopName@48[45] SQL_NTS、branch@93、SellType@94 按 1B660 读面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopProfileAnswer@208": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "40B 应答对齐 1B660:26-40,142（[5..31] 回显、[38]=verdict、[39] 原生不写）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopBuy@259": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/04 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.h:943"},
+      "overall": "一致",
+      "note": "业主名@48[12]、槽@60 等按 1B940 读面；Echo28 即结算回显键。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopBuyReject@275": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:63"},
+      "overall": "一致",
+      "note": "32B 拒帧（verdict@28）对齐 1B940:65。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopPurchaseOrder@290": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无跨服购买下单帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "120B 0x7C/05 下发对齐 1B940:245-266（含 [58] 重叠写 [23]、[62..63] 不写的有意非紧凑布局；[116..119] 原生不写→主侧 0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopSettle@349": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/05 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "switch@32、业主对@56/67、目标槽@84、店槽@88 按 1CA00 读面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopSettlementAnswer@368": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "864B=64B 头+800B 块（[4]=6 常量、verdict@40）对齐 1CA00:118-204；成功/失败共用构造器。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildGremoryCasePush@391": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/50 push；S9.5 无 GremoryCase 族", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGremoryCaseAddItem"], "verdict": "旧季无对应", "diff": "S12 有 GremoryCase 族但为 GS 拉取应答 0x4F/01（IGC_GremoryCase_AddItem），非商店结算 push 0x7C/50", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:6167"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 S12：0x4F/01 应答属 GS 请求域，非 0x7C/50", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:3178"},
+      "overall": "一致",
+      "note": "72B push（[16..17]=4、[18]=GUID、[19..43] 物品、[48..51] AuthCode、[56..71] now/+604800）对齐原生 sub_140019F30:37-79。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopBuyDelete@412": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/10 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.h:43"},
+      "overall": "一致",
+      "note": "Account@5/Name@16/Echo23@23/槽@32 按 1D630 读面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopSlotReleased@419": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "20B 广播（名@5、释放显示槽@16）对齐 1D630:328-342 的全连接循环。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::ParseShopBotBuy@456": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/20 入站帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "卖家@48、PayType@59、144B 记录@60（+132 价格）按 1BF50 读面。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopBotBuyReject@473": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:63"},
+      "overall": "一致",
+      "note": "复用 32B 0x04 拒帧（[4]=4 虽请求为 0x20）对齐 1BF50:66-72。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopBotBuyAnswer@488": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "864B 答师（[41..51]=_System_、记录@[64..207]、余 656B 原生栈残→0）对齐 1BF50:149-170,277-290。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Shop.cs::ExProtocol::BuildShopBroadcast@516": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无 0x7C/20 广播帧", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:216"},
+      "overall": "一致",
+      "note": "68B 头（branch@5、名@6..15、店名@17..61、status@62、paytype@63、count@64）按 1DFF0:136-153 与机器码 14001E185/195/1A2 写点；branch!=1 仅头。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::BuildShopPseudoRequest@169": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无合成请求（旧季断链/离线无商店步）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1990"},
+      "overall": "一致",
+      "note": "148B 伪请求（名@32、u32@39、type@93=0）复原原生 case 113 复用应答帧作请求的栈布局（FC0:159-163）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::SendBareToSlotAsync@631": {
+      "s95": {"keys": ["DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同为裸帧直发 GS 连接（无 0xE1 隧道）；无效槽由发送层丢弃，主侧显式判槽+日志", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/Fprotocol.cpp:377"},
+      "s12": {"keys": ["DataServer/DataServer/Fprotocol.cpp::CFriendSystem::FriendListSend"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/Fprotocol.cpp:382"},
+      "s13": {"keys": ["DataServer/CSProtocol.cpp::CSDataSend@8"], "verdict": "一致", "diff": "S13 经 SocketManager.DataSend 直发，同效", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CSProtocol.cpp:24"},
+      "overall": "一致",
+      "note": "0x7C 族统一裸发（原生 sub_140023AA0 语义），越界/失效槽静默丢帧。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::LoadShopItemsAsync@791": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季同域腿是价格行 SELECT（IGC_PShopItemValueInfoLoad，6 列/条），非 2880B Items blob", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5777"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5832"},
+      "s13": {"keys": ["DataServer/PersonalShop.cpp::CPersonalShop::GDPShopItemValueRecv@25"], "verdict": "旧季无对应", "diff": "S13 同为价格行 SELECT（PShopItemValue 表），不同表不同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:25"},
+      "overall": "一致",
+      "note": "SELECT Items FROM PersonalShopRenewalList WHERE Account+Name 对齐原生 1AC90:40；LoadShopBlobAsync 按 VARBINARY 2880 定长缓冲读（原生 SQL_C_BINARY 同款）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::LoadShopItemsByIndexAsync@797": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构（旧季价格腿按 Name 键）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:25"},
+      "overall": "一致",
+      "note": "WHERE CharacterIndex+AccountIndex 对齐原生 1A140:332 的索引键 SELECT。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::InsertShopRowAsync@807": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 PersonalShopRenewalList（价格腿经 IGC_ 过程写别的表）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5806"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5861"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 写 PShopItemValue 价格行", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:66"},
+      "overall": "一致",
+      "note": "8 列 INSERT（Status=0、SellType=0、「Sell Item」店名硬编码）对齐原生 1A140:371-382；PadShopItems 补齐 2880B 同原生定长绑定。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::UpdateShopItemsAsync@826": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构（价格行 UPDATE 不同构）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:87"},
+      "overall": "一致",
+      "note": "UPDATE Items WHERE Account+Name 对齐原生 1AC90:345。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::UpdateShopItemsByIndexAsync@834": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:87"},
+      "overall": "一致",
+      "note": "索引键 UPDATE 对齐原生 1A140:431。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::UpdateShopProfileAsync@842": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PersonalShop.cpp:1"},
+      "overall": "一致",
+      "note": "UPDATE ShopName/SellType 对齐原生 1B660:135。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::LoadCashShopAsync@851": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同职能三币余额读；表名跨代（T_InGameShop_Point vs CashShopData），三列同名；旧季缺行先 INSERT 建户，主侧回 null 由信贷路径建行", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3548"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopPoint"], "verdict": "一致", "diff": "同 S9.5（T_InGameShop_Point 三列读+缺行建户）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3602"},
+      "s13": {"keys": ["DataServer/CashShop.cpp::CCashShop::GDCashShopRecievePointRecv@357"], "verdict": "一致", "diff": "同表同三列（CashShopData 的 WCoinC/WCoinP/GoblinPoint）；S13 缺行回 0 三币，主侧回 null", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:357"},
+      "overall": "一致",
+      "note": "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID 对齐原生 1B940:128-144 读面；列集与 S13 完全同名。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::AdjustCashShopAsync@878": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopAddPoint"], "verdict": "一致", "diff": "加币经 WZ_IBS_AddCoin 过程、扣币为 SELECT→UPDATE 两语句无事务；主侧单 UPDATE 条件扣/夹顶贷", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3578"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopAddPoint"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3634"},
+      "s13": {"keys": ["DataServer/CashShop.cpp::CCashShop::GDCashShopSubPointSaveRecv@432"], "verdict": "一致", "diff": "S13 SubPoint 为日志行+SELECT+UPDATE 三语句：扣款下限夹 0（可透支到 0）、信贷夹 0x7FFFFFFF；主侧扣款条件失败闭合（不够即拒）、信贷同夹 int.MaxValue 并缺行建户", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:432"},
+      "overall": "一致",
+      "note": "单 UPDATE 三列增减（bigint 扩展防列内溢出、借方条件 >=0、贷方夹顶+缺行 INSERT）为 1B940 读面配套的移动原语；当前无生产调用方（台架专用入口），生产路径走 ApplyShopWalletMovementAsync。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::ApplyShopWalletMovementAsync@902": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopItemBuy"], "verdict": "一致", "diff": "同职能「动钱+留痕」：S9.5 为查点→WZ_IBS_AddItem→UPDATE 点数三段无事务无幂等；主侧单事务+唯一索引幂等仲裁（EX-W01 有意强于）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3413"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ReqInGameShopItemBuy"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3466"},
+      "s13": {"keys": ["DataServer/CashShop.cpp::CCashShop::GDCashShopSubPointSaveRecv@432"], "verdict": "一致", "diff": "同职能：S13 流水行+SELECT+UPDATE 三语句无事务、扣款夹 0；主侧台账先占（plain INSERT 靠 UNIQUE 仲裁 2601/2627）+条件扣款同一事务，失败整体回滚", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:432"},
+      "overall": "一致",
+      "note": "资金移动+台账行一事务（EX-W01 台账先占/EX30-01 原子性）为有意强于全部前代；业务动作（三列增减+留痕）同构，差异只在前代无事务/无幂等。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::RecordShopWalletLedgerAsync@1050": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 钱包操作无台账行", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:3578"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:3634"},
+      "s13": {"keys": ["DataServer/CashShop.cpp::CCashShop::GDCashShopAddPointSaveRecv@397"], "verdict": "一致", "diff": "同职能最接近物：CashShopDataLogSource 盲插流水行（account/amountWC/WP/GP/source）；主侧 (ReserveKey,Kind) 幂等键+重复键视为已记账（EX-W01），S13 无键盲插", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:397"},
+      "overall": "我们多实现",
+      "note": "EXDSShopWalletLedger 记账（幂等键仲裁）为 EX30-01 重写新增；S13 流水行为近域表亲非同款（无 ReserveKey 语义）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::LoadOpenShopWalletReservesAsync@1073": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无开放预留查询概念", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构（其流水表只作日志无状态机）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CashShop.cpp:403"},
+      "overall": "我们多实现",
+      "note": "启动恢复查询（Reserve 且无 Settle/Refund，Deliver 行 EXISTS 判定已交付）为 EX30-01 新增。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::NextPentagramIndexAsync@1111": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 PentagramJewel 的 [Index] 由 GS 帧指定（IGC_PentagramInfoUpdate 直接带 btJewelPos），DS 不做 MAX 探序", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5415"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5470"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 按 GS 给定 [Index] 查存在性后 INSERT/UPDATE，无 TOP 1 ORDER BY DESC 探序", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PentagramSystem.cpp:82"},
+      "overall": "一致",
+      "note": "SELECT TOP 1 [Index] ... ORDER BY [Index] DESC 对齐原生结算探序 1CA00:314-316；无行 -1 由调用方按 0 起。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::InsertPentagramJewelAsync@1133": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInsertPentagramJewel"], "verdict": "一致", "diff": "同表同动作（INSERT PentagramJewel）；S9.5 走 IGC_PentagramInfoUpdate 过程、列集按旧 DDL（无 MasteryOptionIndex），索引由 GS 给定", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:5415"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInsertPentagramJewel"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:5470"},
+      "s13": {"keys": ["DataServer/PentagramSystem.cpp::CPentagramSystem::GDPentagramJewelInfoSaveRecv"], "verdict": "一致", "diff": "同表 18 列直插（无 MasteryOptionIndex，S21 DDL 演进列），存在性检查后 INSERT/UPDATE、索引 GS 给定", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PentagramSystem.cpp:85"},
+      "overall": "一致",
+      "note": "19 列 INSERT（18B 记录逐列绑定、[Index] 字节=分配序号）对齐原生 1CA00:358-380；列集演进只作 diff 说明。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::UpdateWingCoreAsync@1156": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "三季 DS 树均无 WingCoreItem 表（grep 0 处）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1"},
+      "overall": "一致",
+      "note": "UPDATE WingCoreItem SET lastCharacterIndex WHERE coreSerial 对齐原生 1CA00:404。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::DeliverShopPurchaseAsync@1172": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无结算交付腿；其成分（Pentagram/Gremory 写入）由 GS 事件独立驱动，无批事务无交付标记", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:310"},
+      "overall": "一致",
+      "note": "交付批（Pentagram 逐件分配索引→WingCore 迁移→逐件 GremoryCase→Deliver 标记）一事务对齐原生 1CA00:314-414 序；整批回滚+失败 BuyFailed 为 EX-W02 有意偏离（原生忽略写失败照发成功）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::AddGremoryCaseItemAsync@1336": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGremoryCaseAddItem"], "verdict": "一致", "diff": "同动作（过程入 GremoryCase 库、回读 ItemGUID+AuthCode）；S9.5/S12 的 IGC_GremoryCase_AddItem 传 22 个拆散字段（等级/耐久/选项/日期），主侧按 S21 原生 11 参传 25B 物品 blob+常量 4/0+DS 侧算 now/+604800", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:6079"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGremoryCaseAddItem"], "verdict": "一致", "diff": "同 S9.5（22 参拆散形态）", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:6167"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDReqGremoryCaseAddItem@3178"], "verdict": "一致", "diff": "S13 已是 blob 形态（GremoryCase_AddItem 7 参，物品经 BindParameterAsBinary 传入，回读 ItemGUID/Serial）；与主侧差仅参序/常量内联与日期来源（S13 由 GS 给，主侧 DS 侧 time64 同原生）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:3178"},
+      "overall": "一致",
+      "note": "EXEC GremoryCaseAddItem 11 参（StorageType=4/RewardSource=0/ItemKey/7 天期）对齐原生 sub_140019F30:43-55；触发域差异（旧季 GS 0x4F 事件奖励 vs 主侧结算/ Bot 交付）只作说明。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ItemDefinitionCatalog.cs::ItemDefinitionCatalog::Find@11": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 DS 无物品定义表（分类在 GS 的 item 文本/内部表）；S9.5 结算域不存在", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DS 无物品定义服务", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1"},
+      "overall": "一致",
+      "note": "物品定义查找（ItemGroup/KindA）对应原生 sub_14000CFC0 的分类消费面；Load@13 从 XML 装载（group<22/index<512）为原生 EXDS 内置表的替代源，缺表告警。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ItemDefinitionCatalog.cs::ItemDefinitionCatalog::ItemKey@33": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/DSprotocol.cpp:609"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/DSprotocol.cpp:618"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1"},
+      "overall": "一致",
+      "note": "DB25 编码键（[0]|[7]&0x80<<1|[9]&0xF0<<5|[9]&1<<13）按原生 1CA00:301-306/19F30 分类键；EX29-04 已闭证的 DB25/外观15B 分化中取前者。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-EXDataServer/src/EXDataServerHost.Shop.cs",
+      "line": 178,
+      "severity": "中",
+      "title": "0x7C/01、0x7C/10 槽位 uint→int 截断可为负，AsSpan 负起点异常逃出逐帧过滤器致连接静默断开",
+      "detail": "HandleShopDeleteItemAsync（EXDataServerHost.Shop.cs:178-181）与 HandleShopBuyDeleteAsync（:1186-1189）把帧内槽位 uint 直接 (int) 截断再乘 144：槽位 ≥0x80000000（或乘法回绕为负的区间）得到负 baseOffset，`baseOffset+4<=items.Length` 恒真后 items.AsSpan(baseOffset,4) 抛 ArgumentOutOfRangeException。该异常不在 HandleFrameAsync 的逐帧过滤器（EXDataServerHost.cs:249 只捕 IOException/SocketException/ObjectDisposedException/OCE/SqlException/InvalidOperationException）内，穿透连接循环使该连接任务静默 fault（无日志）。原生 sub_14001AC90:278-280 对同一输入是栈上越界读垃圾后通常照答「Slot Dont Used」继续运行。触发面：对端 GS 发畸形槽位帧（0x7C/01 槽@[40]、0x7C/10 槽@[32]）。修法：截 int 前按 uint 与 ShopNode.SlotCount 比较（同 HandleShopRegisterAsync@106 的既有做法）。"
+    },
+    {
+      "file": "S21-EXDataServer/src/EXDataServerHost.Wallet.cs",
+      "line": 78,
+      "severity": "低",
+      "title": "ShopWalletPlanFor 的 checked(-(int)gross) 对 >int.MaxValue 块价抛 OverflowException，0x7C/05 收养路径连接静默断开",
+      "detail": "ShopWalletPlanFor（EXDataServerHost.Wallet.cs:78-80）在 checked 上下文把 long 价强转 int：价格 dword >2147483647 时抛 OverflowException。0x7C/04 正常路径因 funds(≤int.MaxValue)<price 先被不足 verdict 拦下，不可达；但 0x7C/05 的预留收养腿（ClaimShopWalletReservationAsync@781 预留缺失时按块内 +132 价格重扣，含 EXDS 重启后重收养与伪造/重复结算帧）直接用块价进入该函数。OverflowException 不在逐帧过滤器内 → 连接静默 fault。原生同输入按 64 位比较走溢出 verdict（1B940 的 9/10/11）。修法：gross>int.MaxValue 时按原生溢出语义拒绝（回 WCoinOverflow 族 verdict），不要用 checked 强转。"
+    }
+  ],
+  "stats": {"functions": 77, "一致": 62, "有差": 3, "我们多实现": 12, "旧季无对应": 0, "证据不足": 0}
+}

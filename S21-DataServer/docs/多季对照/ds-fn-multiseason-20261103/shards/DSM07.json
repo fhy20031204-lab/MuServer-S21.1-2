@@ -1,0 +1,217 @@
+{
+  "batch": "DSM07",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRecord::Clone@41": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuild@893", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuild@26"], "verdict": "一致", "diff": "旧季只在写 map 时整记录赋值，读取返回活指针；我方每次解析给快照", "evidence": "DataServer/EDSprotocol.cpp:915"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuild@902"], "verdict": "一致", "diff": "同上（map 插入时整记录拷贝）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:902"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuild@201"], "verdict": "一致", "diff": "栈上 GUILD_INFO 整记录 push_back（含成员数组）", "evidence": "DataServer/DataServer/GuildManager.cpp:263"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::AddGuild@373"], "verdict": "旧季无对应", "diff": "guild_map 存堆指针，无记录副本职责", "evidence": "Server_Link/GuildMgr.cpp:375"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45571", "diff": "原版 FUN_140080482(dst,src,0x6c8) 整记录拷贝；本函数把它移到每次解析，属我方多线程安全网"},
+      "overall": "一致", "severity": "",
+      "note": "产出公会记录+成员槽的一致性快照，锁外读不再被并发字段写穿插；拷贝动作四季与原版都有，仅触发时机不同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRecord.Clone()::Duplicate@61": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@974"], "verdict": "一致", "diff": "旧季栈上 GUILD_MEMBER 赋值进 map，逐字段搬运", "evidence": "DataServer/EDSprotocol.cpp:989"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@986"], "verdict": "一致", "diff": "同族同名", "evidence": "DataServer/DataServer/EDSprotocol.cpp:986"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuildMember@307"], "verdict": "一致", "diff": "GuildMemberInfo.Clear()+逐字段填后落槽", "evidence": "DataServer/DataServer/GuildManager.cpp:331-345"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuildMembers@275"], "verdict": "一致", "diff": "对成员对象逐字段 Set，等价字段搬运", "evidence": "Server_Link/GuildMgr.cpp:337-340"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45653-45658", "diff": "原版整槽 20B 搬运（name/status/recordCode/LevelSum=0）"},
+      "overall": "一致", "severity": "",
+      "note": "纯载体：成员记录逐字段复制（含 LevelSum）。字段集与原版槽内载荷一致，recordCode 两位不参与本结构建模。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry.MemberLevelLegs::MemberLevelLegs@279": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@974"], "verdict": "旧季无对应", "diff": "旧季入会不取等级，G_Level 由 INSERT 常量给定", "evidence": "DataServer/EDSprotocol.cpp:974-993"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@986"], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/EDSprotocol.cpp:986"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuildMember@307"], "verdict": "旧季无对应", "diff": "S13 INSERT G_Level=1，无两条等级查询腿", "evidence": "DataServer/DataServer/GuildManager.cpp:321"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberAddRequest@460"], "verdict": "旧季无对应", "diff": "ServerLink 侧成员入会不带等级腿", "evidence": "Server_Link/GuildMgr.cpp:518"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46264-46305", "diff": "原版对 cLevel / MasterLevel 两腿各自独立判成败，本结构即那两位的载体"},
+      "overall": "一致", "severity": "",
+      "note": "纯载体：只承载两条等级查询腿的成败位。Both=false 不代表入会失败，与原版逐腿独立判定同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry.MemberLevelLegs::Both@281": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46307", "diff": "原版不合取两腿，末尾无条件调 FUN_14004a0d0；本访问器等价于调用方的日志位"},
+      "overall": "一致", "severity": "",
+      "note": "一行的与运算访问器，纯逻辑载体；调用方只用它记 WARN，不改结果码与均值发布时机。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::ComputeAverageLevel@291": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuild@893"], "verdict": "旧季无对应", "diff": "tagGUILD_INFO_STRUCT 无成员等级和/均值字段（字段清单见该函数）", "evidence": "DataServer/EDSprotocol.cpp:899-915"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuild@902"], "verdict": "旧季无对应", "diff": "同上，无均值字段", "evidence": "DataServer/DataServer/EDSprotocol.cpp:902"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::Init@26"], "verdict": "旧季无对应", "diff": "GUILD_INFO 只填名称/纹章/分数/会长/公告/序号/类型/rival/union，无等级和", "evidence": "DataServer/DataServer/GuildManager.cpp:38-56"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuilds@176"], "verdict": "旧季无对应", "diff": "Guild 对象字段清单无均值/等级和", "evidence": "Server_Link/GuildMgr.cpp:193-211"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46316-46492", "diff": "原版收非空槽→求和→整除成员数写记录 +0x84；0 成员走 NaN→cvttsd2si→0，与本函数 n<=0 返 0 同值"},
+      "overall": "一致", "severity": "",
+      "note": "公会均值算法：前 80 名非空成员 LevelSum 之和 ÷ 成员数，向零截断，空表落 0，与原版算法逐点同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::PublishOneLocked@304": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无公会均值内存态", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46357-46431", "diff": "原版按槽序 0..0x4F 且 slot[0]!=0 才收（会长 0 号槽计入、空槽不占分母），本函数同形；值改挂到按名字典 GuildExtraDword 而非记录 +0x84"},
+      "overall": "一致", "severity": "",
+      "note": "0x28 浏览行尾 dword 的唯一生产者：按槽序采非空成员等级和算均值并发布，采集口径与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::RepublishAverage@318": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46307", "diff": "原版把重算内联在 FUN_140049f00 末尾；我方做成显式入口（入会腿后无条件调用，见 CGuildE0Handler.cs:712-714），退会路径我方也重算、原版不重算；建会路径原版 FUN_140048c00 未直调 a0d0，发布时机差为待核线索"},
+      "overall": "一致", "severity": "",
+      "note": "按公会名重算并发布行尾均值；表内无该公会（未装载/装载失败）时返回 false 不发布，与原版取值落 0 同口径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::PublishTailDwords@329": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季装载腿只填 map，无收尾均值", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::Init@26"], "verdict": "旧季无对应", "diff": "S13 Init 装载成员后不做任何收尾重算", "evidence": "DataServer/DataServer/GuildManager.cpp:62-101"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuilds@176"], "verdict": "旧季无对应", "diff": "S16 装载收尾只清空公会", "evidence": "Server_Link/GuildMgr.cpp:222-234"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45226-45240", "diff": "原版装载成员后逐公会记录调 FUN_14004a0d0；我方逐公会发布并计数用于日志，等价"},
+      "overall": "一致", "severity": "",
+      "note": "装载期的批量发布腿：对每个已装载公会算并发布行尾均值，返回发布条数；等级投影失败则整批不发布。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::LoadMemberLevelAsync@365": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddDBGuildMember@1775"], "verdict": "旧季无对应", "diff": "旧季入会不查 Character/MasterSkillTree 等级", "evidence": "DataServer/EDSprotocol.cpp:1775"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@986"], "verdict": "旧季无对应", "diff": "同上", "evidence": "DataServer/DataServer/EDSprotocol.cpp:986"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuildMember@307"], "verdict": "旧季无对应", "diff": "S13 只 INSERT 常量等级，无取值腿", "evidence": "DataServer/DataServer/GuildManager.cpp:321"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberAddRequest@460"], "verdict": "旧季无对应", "diff": "S16 成员入会只登记 guid/名字/rank/slot", "evidence": "Server_Link/GuildMgr.cpp:518"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46250-46309", "diff": "同形：先把 LevelSum 清 0，再按名查 cLevel 与 MasterLevel 累加；我方把建连/SQL 异常收敛为“两腿皆不加”并记 WARN，绝不外抛（额外安全网，防已落库入会失联）"},
+      "overall": "一致", "severity": "",
+      "note": "入会当场取 cLevel+MasterLevel 填成员槽，无行/失败只影响该腿不加值，不改入会结果码，与原版同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::TryAddLevelAsync@396": {
+      "s95": {"keys": ["DataServer/Query.cpp::CDQuery::GetAsInteger@186"], "verdict": "旧季无对应", "diff": "旧季列访问器无“单腿成败”概念，失败只返回 0", "evidence": "DataServer/Query.cpp:186"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（同族 Query.cpp 列访问器）", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/QueryManager.cpp::::GetAsInteger"], "verdict": "旧季无对应", "diff": "S13 取列宏不做单腿吞异常", "evidence": "DataServer/DataServer/GuildManager.cpp:245"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 走 PrepareStatement，无该职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46266-46284", "diff": "原版 SQLFetch!=100 才取值、无行不加，与我方 reader.Read 为假不加同形；原版“列名查不到⇒累加 -1”一支在点名列下不可达，未复制；异常我方吞掉返 false"},
+      "overall": "一致", "severity": "",
+      "note": "单腿取一个等级列并累加进槽值；无行加 0、异常加 0 且返回失败位，语义与原版逐腿判定等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::NameParam@416": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::SaveNotice@1516"], "verdict": "一致", "diff": "旧季混用拼串与 SetAsBinary 绑定，我方统一绑定", "evidence": "DataServer/EDSprotocol.cpp:1534"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SaveNotice@1539"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1539"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::SetGuildNotice@731"], "verdict": "一致", "diff": "S13 已用 BindParameterAsString", "evidence": "DataServer/DataServer/GuildManager.cpp:737"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberStatusRequest@564"], "verdict": "一致", "diff": "S16 全量 setString/setUInt 绑定", "evidence": "Server_Link/GuildMgr.cpp:582"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46264", "diff": "原版 Name='%s' 拼串，我方参数化（已接受口径：参数化更严，不判差）"},
+      "overall": "一致", "severity": "",
+      "note": "纯载体：造一个 ODBC 名字参数。只承载值，无分支与门控，不改变任何取数语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::TryGetMember@437": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@56", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@76"], "verdict": "一致", "diff": "旧季按“公会+名”两级 map 取活指针；我方全局按名索引取快照", "evidence": "DataServer/EDSprotocol.cpp:56-74"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@58"], "verdict": "一致", "diff": "同族 map 取址", "evidence": "DataServer/DataServer/EDSprotocol.cpp:58"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::GetGuildMemberInfo@152"], "verdict": "一致", "diff": "S13 遍历所有公会成员数组按名定位", "evidence": "DataServer/DataServer/GuildManager.cpp:152-169"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberStatusRequest@564"], "verdict": "一致", "diff": "S16 GetMemberSlot(name)→GetMember(slot) 同职责", "evidence": "Server_Link/GuildMgr.cpp:574"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45388-45416", "diff": "原版 FUN_140048a20（名→公会记录）+ FUN_140048ad0（名→槽）合成同一“按名取成员”动作；快照另带 LevelSum，槽内 recordCode 两位不入本结构（组帧腿自带）"},
+      "overall": "一致", "severity": "",
+      "note": "全局按名取成员行的只读入口，返回一致快照；命中/未命中语义与原版两函数与四季一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::MembersForGuild@456": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGGuildMasterListSend@1141", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMemberCount@96"], "verdict": "一致", "diff": "旧季以 map 键序枚举（无槽序概念）；成员容量口径走 map size", "evidence": "DataServer/EDSprotocol.cpp:104"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@58"], "verdict": "一致", "diff": "同族 map 枚举", "evidence": "DataServer/DataServer/EDSprotocol.cpp:58"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::GetMemberGuildInfo@133"], "verdict": "一致", "diff": "S13 按 arGuildMember[n]=0..MAX 下标枚举，即槽序", "evidence": "DataServer/DataServer/GuildManager.cpp:137-146"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuildMembers@275"], "verdict": "一致", "diff": "S16 成员以 slot 下标定长存放，枚举即槽序", "evidence": "Server_Link/GuildMgr.cpp:330-340"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45229-45235", "diff": "原版成员表就是 +136 起 20B×0x50 的槽数组，装载/寻址/均值/列表广播(41398) 全按槽序；我方同序返回且跳过空槽，快照附带 LevelSum（组帧不用，核对用）"},
+      "overall": "一致", "severity": "",
+      "note": "按槽序返回公会成员快照列表（会长在 0 号槽故最前），与原版成员数组遍历序及 0x35/0x36 口径一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::SetMemberStatus@475": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateGuildMemberStatus@995"], "verdict": "一致", "diff": "旧季在同一函数里先落库再改内存；我方拆成调用方 SQL + 本函数内存同步", "evidence": "DataServer/EDSprotocol.cpp:1006-1024"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateGuildMemberStatus@1007"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1007"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::SetGuildMemberStatus@777"], "verdict": "一致", "diff": "S13 找不到成员返回 0，与 false 同义", "evidence": "DataServer/DataServer/GuildManager.cpp:779-796"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberStatusRequest@564"], "verdict": "一致", "diff": "S16 落库成功后 SetRanking 同步内存对象", "evidence": "Server_Link/GuildMgr.cpp:580-588"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41384-41403", "diff": "原版“取到槽→写内存→广播”同族模式（运行期该腿写槽内 recordCode，status 位在装载/入会写入）；我方两处字典同一实例，冗余双写不产生分叉"},
+      "overall": "一致", "severity": "",
+      "note": "成员状态位的内存同步入口：全局表与公会内层记录一并刷新，未命中返回 false，与四季同名职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::SetScore@497": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateScore@1490"], "verdict": "一致", "diff": "旧季 UPDATE 成功即按名找记录写 m_Score，同样不判影响行数", "evidence": "DataServer/EDSprotocol.cpp:1492-1506"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateScore@1512"], "verdict": "一致", "diff": "同族同名", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1512"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::SetGuildScore@709"], "verdict": "一致", "diff": "S13 无记录先返回 0，SQL 成功后 dwScore 同步", "evidence": "DataServer/DataServer/GuildManager.cpp:711-727"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::Score@656"], "verdict": "一致", "diff": "S16 为累加语义(GetScore()+score)，本侧按请求绝对值写，与原版 case 0x37 一致", "evidence": "Server_Link/GuildMgr.cpp:664-669"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41411-41425", "diff": "原版 G_Score 落库成功后直接 piVar17[3]=iVar9（记录 +12），本函数即该字段的锁内写"},
+      "overall": "一致", "severity": "",
+      "note": "写内存公会分数（对应记录 +12 / G_Score）；按名命中才写并返回命中位，与原版与其它季同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::SetType@508": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateGuildType@1027"], "verdict": "一致", "diff": "旧季同函数内落库+改内存；我方拆分", "evidence": "DataServer/EDSprotocol.cpp:1029-1049"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateGuildType@1039"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1039"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::SetGuildType@755"], "verdict": "一致", "diff": "S13 btType 为 BYTE，我方为 int（列宽差异不作判据）", "evidence": "DataServer/DataServer/GuildManager.cpp:761-773"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuilds@176"], "verdict": "旧季无对应", "diff": "本次取证范围 ServerLink 无运行期 G_Type setter（类型/纹章走建会队列）", "evidence": "Server_Link/GuildMgr.cpp:206-211"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45524", "diff": "原版 G_Type 走 UPDATE Guild SET G_Mark=?,G_Type=%d 并落在记录字段；本函数只承担内存同步腿，SQL 腿在调用方"},
+      "overall": "一致", "severity": "",
+      "note": "写内存公会类型（记录 +16 / G_Type），按名命中才写；与 S9.5/S12/S13 的同名职责与原版字段语义等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::SetNotice@519": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::SaveNotice@1516"], "verdict": "一致", "diff": "旧季 SaveNotice 只落库不同步内存，且对 % 提前返回（旧季自身问题）；我方多一步内存同步", "evidence": "DataServer/EDSprotocol.cpp:1516-1537"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SaveNotice@1539"], "verdict": "一致", "diff": "同族同样缺内存同步", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1539"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::SetGuildNotice@731"], "verdict": "一致", "diff": "S13 参数绑定公告后 memcpy 进记录", "evidence": "DataServer/DataServer/GuildManager.cpp:737-751"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::LoadGuilds@176"], "verdict": "旧季无对应", "diff": "ServerLink 公告字段只在装载腿出现，运行期保存腿未取到证据", "evidence": "Server_Link/GuildMgr.cpp:206"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45118-45122", "diff": "公告是公会记录的固有字段（装载自 G_Notice，长度 0x3b，缺列清 0）；本函数为运行期该字段的内存同步入口"},
+      "overall": "一致", "severity": "",
+      "note": "写内存公会公告（G_Notice）；按名命中才写并返回命中位，比旧季多了内存同步这一安全网，不判差。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::FirstFreeMemberSlot@591": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@974", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateGuildMatchingMemberCount@4513"], "verdict": "旧季无对应", "diff": "旧季成员是 map、无槽位寻位与超编哨兵；容量口径走 map size 计数", "evidence": "DataServer/EDSprotocol.cpp:984-992"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddGuildMember@986"], "verdict": "旧季无对应", "diff": "同族无槽模型", "evidence": "DataServer/DataServer/EDSprotocol.cpp:986"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuildMember@307", "DataServer/DataServer/GuildManager.cpp::CGuildManager::Init@26"], "verdict": "一致", "diff": "S13 for(n=1;n<MAX_GUILD_MEMBER) 找 IsEmpty 槽，与我方 1..79 完全同形", "evidence": "DataServer/DataServer/GuildManager.cpp:341-350"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberAddRequest@460"], "verdict": "一致", "diff": "S16 GetEmptySlot() 以 0 作“无空槽”哨兵，我方用 -1；职责相同", "evidence": "Server_Link/GuildMgr.cpp:476-482"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45634-45664", "diff": "原版入会从 v19=1 起、++v19>=0x50 判满 ⇒ 只试 1..79，0 号槽专属会长；超编返 4 时 INSERT 已执行不回滚，本侧调用方保持同序（原版边界保留）"},
+      "overall": "一致", "severity": "",
+      "note": "入会寻位：只在 1..79 找第一个空槽，0 号槽留给会长；无空槽返回 -1 对应原版结果码 4。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::FindMemberSlot@599": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@56", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::DelGuildMember@1968"], "verdict": "一致", "diff": "旧季按名在公会 map 里定位（无槽号），删除即 erase 键；我方返回槽号", "evidence": "DataServer/EDSprotocol.cpp:1968-1986"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetGuildMember@58"], "verdict": "一致", "diff": "同族 map 定位", "evidence": "DataServer/DataServer/EDSprotocol.cpp:58"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::GetGuildMemberInfo@152"], "verdict": "一致", "diff": "S13 遍历 n=0..MAX 找同名槽，与我方 0..79 同形", "evidence": "DataServer/DataServer/GuildManager.cpp:156-166"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberStatusRequest@564"], "verdict": "一致", "diff": "S16 GetMemberSlot(name) 返槽号，未命中用 uint8(-1) 哨兵", "evidence": "Server_Link/GuildMgr.cpp:574-576"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45400-45411", "diff": "原版 FUN_140048ad0 跨所有公会、槽 0..0x4F 按名比较；我方限定在成员所属公会内（成员名全局唯一 ⇒ 等价），命中后由调用方整槽清零"},
+      "overall": "一致", "severity": "",
+      "note": "按名取槽号（0..79，-1 表示不在槽内）；删员/改状态都靠它定位，保证槽可复用而非只删字典。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::SetRelation@643": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::RivalJoin@2361", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddUnion@2455", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::UpdateDBUnion@2530"], "verdict": "一致", "diff": "旧季把落库与内存写字在同一函数；我方拆两腿，且同时维护 UNION_DATA 容器", "evidence": "DataServer/EDSprotocol.cpp:2372-2373"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::RivalJoin@2396", "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddUnion@2494"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2396"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuildRelationship@369"], "verdict": "一致", "diff": "S13 按序号取记录后写 dwUnionNumber/dwRivalNumber（SQL 成功后）", "evidence": "DataServer/DataServer/GuildManager.cpp:429-440"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest@594"], "verdict": "一致", "diff": "S16 SetAlliance/SetHostil 成对写两条关系，落库走 UpdateRelationshipDB", "evidence": "Server_Link/GuildMgr.cpp:616-624"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45746-45758", "diff": "原版 UPDATE Guild SET G_Rival/G_Union 成功后直接 puVar[1]/puVar[2] 写字段（联盟首领写自指 :45836），本函数是同一次字段写；表内无该序号 ⇒ 空操作（SQL 兜底路径本就未装载）"},
+      "overall": "一致", "severity": "",
+      "note": "按公会序号写 G_Union/G_Rival 的内存位，与原版落库成功后直接写字段同形；自指由调用方传值表达。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry::CollectUnionMembers@663": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddUnion@2476", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::KickUnion@2497", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv@2199"], "verdict": "一致", "diff": "旧季用 UNION_DATA 容器增量维护成员（无 4 上限，靠入口门控）；我方每次现扫内存表并带 limit", "evidence": "DataServer/EDSprotocol.cpp:2490"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AddUnion@2516", "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::CreateRelationShipData@2089"], "verdict": "一致", "diff": "同族容器形态", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2516"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::GetUnionList@799"], "verdict": "一致", "diff": "S13 把首领放 lpUnionList[0] 再收集指向该首领的公会，count>=MAX_GUILD_UNION 停；我方不装首领、上限 4，集合等价", "evidence": "DataServer/DataServer/GuildManager.cpp:815-826"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::GetInvolvedGuilds@389", "Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest@594"], "verdict": "一致", "diff": "S16 同扫描但只回计数（<=2 决定解散），成员列表在服务器本体侧组装", "evidence": "Server_Link/GuildMgr.cpp:396-407"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45794-45824", "diff": "原版 for(记录指针; +=0x6c8) if(*p!=首领 && p[1]==首领) push，计数>4 即 break，首领自身落 local_1e8[0] 不入列表；本函数 limit=4 与“排除首领”两条同形"},
+      "overall": "一致", "severity": "",
+      "note": "扫内存表收集 G_Union 指向首领的公会序号，排除首领、上限 4（联盟满编 5），与原版采集循环与 S13 一致。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 21, "一致": 21, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

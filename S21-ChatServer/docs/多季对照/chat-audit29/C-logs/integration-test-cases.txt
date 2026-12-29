@@ -1,0 +1,155 @@
+### VerifyOptionsLoad  (line 35, asserts=2)
+    L39: Assert(defaults.DataServerPort == 55960 && defaults.MaxPacketPerSecond == 5,
+    L50: Assert(loaded.DataServerPort == 12345 && loaded.MaxPacketPerSecond == 7 && !loaded.ControlIpActive,
+
+### VerifyRoomAndPacketCore  (line 54, asserts=26)
+    L61: Assert((alice.Token & 0xFFFF) == alice.AuthSlot && (bob.Token & 0xFFFF) == bob.AuthSlot,
+    L76: Assert(rollbackObserved && rooms.RoomCount == roomsBeforeRollback &&
+    L82: Assert(rooms.TryJoin(roomId, bob.Token, 102, out JoinResult? first, out JoinFailure firstJoin, out _) &&
+    L85: Assert(first is { JoinedMember.Index: 0, ExistingMembers.Count: 0, AllMembers.Count: 1 },
+    L87: Assert(rooms.TryJoin(roomId, alice.Token, 101, out JoinResult? second, out JoinFailure secondJoin, out _) &&
+    L90: Assert(second is { JoinedMember.Index: 1, ExistingMembers.Count: 1, AllMembers.Count: 2 },
+    L92: Assert(!rooms.TryJoin(roomId, bob.Token, 103, out _, out JoinFailure replay, out _) &&
+    L95: Assert(rooms.ActiveGrantCount == 2 && rooms.PendingGrantCount == 0,
+    L99: Assert(secondRoom.Client.AuthSlot == 2 && secondRoom.Friend.AuthSlot == 3,
+    L107: Assert(decoder.TryRead(out MuPacketFrame? chatFrame) && chatFrame is not null, "chat frame did not decode");
+    L108: Assert(ChatProtocol.ReadChatMessage(chatFrame!) == "hello", "XOR3 chat roundtrip failed");
+    L113: Assert(Convert.ToHexString(transportAuthentication) == "C11000FEE6C5CA9ECD300C52FF61EBE4",
+    L116: Assert(transportAuthentication.SequenceEqual(plainAuthentication),
+    L121: Assert(wrapped.Length == 0x2D && wrapped[2] == 0xE1 && wrapped[3] == 0xA0,
+    L123: Assert(BinaryPrimitives.ReadUInt32LittleEndian(response.AsSpan(32, 4)) == alice.Token,
+    L125: Assert(BinaryPrimitives.ReadUInt32LittleEndian(response.AsSpan(36, 4)) == 0,
+    L133: Assert(ChatProtocol.ReadFixedString(tenNameResponse.AsSpan(6, 10)) == "ABCDEFGHIJ",
+    L138: Assert(bobLeave is { LeftMember.Index: 0, RemainingMembers.Count: 1 },
+    L141: Assert(rooms.TryCreateReinvite(roomId, aliceIndex, encryptedPayload, out AuthenticationGrant? firstReinvite) &&
+    L144: Assert(!rooms.TryCreateReinvite(roomId, aliceIndex, encryptedPayload, out _),
+    L149: Assert(reinvitePacket.Length == 0x78 && reinvitePacket[2] == 0xA2 &&
+    L154: Assert(rooms.TryJoin(
+    L160: Assert(pendingPacket[3] == aliceIndex && pendingPacket.AsSpan(5).SequenceEqual(encryptedPayload),
+    L163: Assert(rooms.Leave(101, roomId, alice.Token) is { RemainingMembers.Count: 1 },
+    L165: Assert(rooms.Leave(103, roomId, reinviteGrant.Token) is { RemainingMembers.Count: 0 },
+    L167: Assert(rooms.ActiveGrantCount == 0, "active authentication slots leaked after departure");
+
+### VerifyRoomSweepReleasesGrants  (line 175, asserts=3)
+    L179: Assert(rooms.RoomCount == 1 && rooms.PendingGrantCount == 2,
+    L184: Assert(rooms.RoomCount == 0 && rooms.PendingGrantCount == 0,
+    L188: Assert(recycled.RoomId == created.RoomId && rooms.PendingGrantCount == 2,
+
+### VerifyJoinFailureModes  (line 193, asserts=19)
+    L199: Assert(!mismatchRooms.TryJoin(
+    L203: Assert(mismatchRooms.PendingGrantCount == mismatchPending,
+    L205: Assert(mismatchRooms.TryJoin(
+    L209: Assert(!mismatchRooms.TryJoin(
+    L219: Assert(!missingRooms.TryJoin(
+    L224: Assert(missingRooms.PendingGrantCount == missingPending - 1,
+    L226: Assert(!missingRooms.TryJoin(
+    L233: Assert(duplicateRooms.TryJoin(
+    L237: Assert(!duplicateRooms.TryJoin(
+    L242: Assert(!duplicateRooms.TryJoin(
+    L249: Assert(casingRooms.TryJoin(casing.RoomId, casing.Client.Token, 230, out _, out _, out _) &&
+    L263: Assert(fullRooms.TryJoin(
+    L270: Assert(fullRooms.PendingGrantCount == 1,
+    L272: Assert(!fullRooms.TryJoin(
+    L277: Assert(fullRooms.PendingGrantCount == 0,
+    L279: Assert(!fullRooms.TryJoin(
+    L292: Assert(map is not null, "chat room state map is unavailable");
+    L303: Assert(map is not null && map.Contains(roomId), "chat room state is unavailable");
+    L308: Assert(property is { CanWrite: true }, "chat room activity timestamp is unavailable");
+
+### VerifyNativeAuthenticationResponses  (line 312, asserts=3)
+    L327: Assert(Convert.ToHexString(aliceResponse.AsSpan(0, 42)) == nativeAliceStable,
+    L329: Assert(Convert.ToHexString(bobResponse.AsSpan(0, 42)) == nativeBobStable,
+    L331: Assert(aliceResponse.AsSpan(42).IndexOfAnyExcept((byte)0) < 0 &&
+
+### VerifyConcurrentRegistry  (line 336, asserts=2)
+    L345: Assert(roomIds.Distinct().Count() == 100, "concurrent room creation produced duplicate ids");
+    L346: Assert(rooms.RoomCount == 100 && rooms.PendingGrantCount == 200,
+
+### VerifyIpAccessRevocation  (line 350, asserts=9)
+    L353: Assert(access.Allow(IPAddress.Loopback, "test"), "fresh IP allowance was ignored");
+    L354: Assert(access.IsAllowed(IPAddress.Loopback), "allowed IP was not accepted");
+    L356: Assert(!access.IsAllowed(IPAddress.Loopback), "revoked IP is still allowed");
+    L357: Assert(!access.Allow(IPAddress.Loopback, "Reallow"), "revoked IP was re-allowed");
+    L358: Assert(!access.IsAllowed(IPAddress.Loopback), "revoked IP became allowed again");
+    L359: Assert(access.Count == 0 && access.Snapshot() is [{ Allowed: false }],
+    L361: Assert(access.Allow(IPAddress.Loopback, "operator", manual: true) && access.IsAllowed(IPAddress.Loopback),
+    L365: Assert(access.Allow(other, "fresh"), "revocation blocked an unrelated address");
+    L366: Assert(access.IsAllowed(other) && access.Count == 1,
+
+### VerifyRateLimitDoesNotBanAsync  (line 370, asserts=2)
+    L396: Assert(await limited.GetStream().ReadAsync(buffer, cancellation.Token).ConfigureAwait(false) == 0,
+    L416: Assert(!closed, "packet rate limit banned the source IP (replacement connection closed)");
+
+### VerifyUpstreamRegistrationAsync  (line 429, asserts=6)
+    L455: Assert(registration[0] == 0xC1 && registration[1] == 0x3A && registration[2] == 0x00,
+    L457: Assert(registration[3] == 1, "registration id is invalid");
+    L458: Assert(BinaryPrimitives.ReadUInt16LittleEndian(registration.AsSpan(4, 2)) == 55980,
+    L460: Assert(ChatProtocol.ReadFixedString(registration.AsSpan(6, 50)) == "ChatServer",
+    L462: Assert(registration[56] == 0xFD && registration[57] == 0xFF,
+    L468: Assert(callbackFrame.HeadCode == 0x50, "upstream receive callback failed");
+
+### VerifyUpstreamBackpressureAsync  (line 480, asserts=10)
+    L507: Assert(registration[2] == 0x00, "backpressure registration header is invalid");
+    L524: Assert(stopwatch.Elapsed < TimeSpan.FromSeconds(1), "upstream SendAsync blocked on a slow reader");
+    L526: Assert(upstream.PendingSendBytes > 0, "slow upstream did not leave a pending backlog");
+    L531: Assert(upstream.Connected, "backpressured upstream disconnected before the queue drained");
+    L532: Assert(upstream.PendingSendBytes > 0, "backpressure did not survive the old 5s send timeout");
+    L536: Assert(received.AsSpan(0, first.Length).SequenceEqual(first), "queued upstream bytes were corrupted");
+    L537: Assert(received.AsSpan(first.Length).SequenceEqual(second), "upstream queue did not preserve send order");
+    L545: Assert(upstream.PendingSendBytes == 0, "upstream pending bytes did not drain");
+    L558: Assert(overflow, "upstream queue cap did not reject an oversized frame");
+    L565: Assert(!upstream.Connected, "upstream queue overflow did not close the connection");
+
+### VerifyEndToEndHostAsync  (line 578, asserts=51)
+    L612: Assert(BinaryPrimitives.ReadUInt16LittleEndian(dataRegistration.AsSpan(4, 2)) == options.ChatServerPort &&
+    L615: Assert(dataRegistration[56] == 0xFD && dataRegistration[57] == 0xFF &&
+    L627: Assert(emptyA.Length == 45 && emptyB.Length == 45 && emptyA[4] == 1 && emptyB[4] == 1 &&
+    L635: Assert(aliceResponse[2] == 0xE1 && aliceResponse[3] == 0xA0, "first wrapped auth response missing");
+    L636: Assert(bobResponse[2] == 0xE1 && bobResponse[3] == 0xA0, "second wrapped auth response missing");
+    L648: Assert(aliceList[0] == 0xC2 && aliceList[3] == 0x02 && aliceList[6] == 1 &&
+    L658: Assert(joined[2] == 0x01 && joined[3] == 0 && joined[4] == 1,
+    L660: Assert(bobList[0] == 0xC2 && bobList[3] == 0x02 && bobList[6] == 2 &&
+    L669: Assert(ReadChatText(aliceChat) == "hello Bob" && ReadChatText(bobChat) == "hello Bob",
+    L675: Assert(File.Exists(messageLogPath), "native MESSAGE_LOG daily file was not created");
+    L683: Assert(messageLog.Contains("=================== INIT =================== \r\n"),
+    L685: Assert(messageLog.Contains(
+    L688: Assert(messageLog.Contains("[Name:Alice][Room:0][MSG:hello Bob]\r\n"),
+    L690: Assert(messageLog.Contains("=================== END =================== \r\n"),
+    L692: Assert(messageLog.Split('\n').Where(line => line.Length > 0).All(line => line.Length > 9 &&
+    L707: Assert(ReadChatText(aliveEcho) == "still alive", "unknown head dropped the session (native keeps it)");
+    L709: Assert(ReadChatText(alivePeer) == "still alive", "liveness chat did not reach the peer");
+    L720: Assert(aliceOversized.Length == 8 && aliceOversized[2] == 0x04 && aliceOversized[4] == 0x64 &&
+    L727: Assert(ReadChatText(afterClamp) == "after clamp",
+    L730: Assert(ReadChatText(bobAfterClamp) == "after clamp",
+    L741: Assert(aliceC3[0] == 0xC1 && aliceC3[1] == 14 && ReadChatText(aliceC3) == "hello C3",
+    L743: Assert(ReadChatText(bobC3) == "hello C3", "C3 chat delivery did not reach the peer");
+    L752: Assert(alicePad[0] == 0xC1 && alicePad[1] == 10 &&
+    L763: Assert(aliceEmpty.Length == 5 && aliceEmpty[2] == 0x04 && aliceEmpty[4] == 0 &&
+    L774: Assert(reinvite.Length == 0x79 && reinvite[2] == 0xE1 && reinvite[3] == 0xA2,
+    L776: Assert(BinaryPrimitives.ReadUInt16LittleEndian(reinvite.AsSpan(5, 2)) == roomId &&
+    L780: Assert((bobReinviteToken & 0xFFFF) == (bobToken & 0xFFFF),
+    L784: Assert(ReadChatText(aliceWake) == "wake Bob", "single connected member did not receive its broadcast");
+    L794: Assert(bobRejoinedUpdate[2] == 0x01 && bobRejoinedUpdate[3] == 0 && bobRejoinedUpdate[4] == 1,
+    L796: Assert(bobRejoinedList[0] == 0xC2 && bobRejoinedList[3] == 0x02 && bobRejoinedList[6] == 2 &&
+    L799: Assert(ReadChatText(bobPendingChat) == "wake Bob" &&
+    L810: Assert(carolResponse[2] == 0xE1 && carolResponse[3] == 0xA0 &&
+    L830: Assert(carolList[0] == 0xC2 && carolList[3] == 0x02 && carolList[6] == 1,
+    L841: Assert(erinResponse[2] == 0xE1 && erinResponse[3] == 0xA0 &&
+    L854: Assert(ReadChatText(aliceStillRoom) == "still room zero",
+    L857: Assert(ReadChatText(bobStillRoom) == "still room zero",
+    L867: Assert(graceResponse[2] == 0xE1 && graceResponse[3] == 0xA0 &&
+    L879: Assert(graceList[0] == 0xC2 && graceList[3] == 0x02 && graceList[6] == 1,
+    L892: Assert(!shortFrame.Client.Poll(0, SelectMode.SelectRead) || shortFrame.Client.Available > 0,
+    L901: Assert(await oversized.GetStream().ReadAsync(eof, cancellation.Token).ConfigureAwait(false) == 0,
+    L903: Assert(hostAccess.IsAllowed(IPAddress.Loopback), "size error revoked shared IP");
+    L907: Assert(await bobRejoined.GetStream().ReadAsync(authenticatedEof, cancellation.Token).ConfigureAwait(false) == 0,
+    L909: Assert(hostAccess.IsAllowed(IPAddress.Loopback), "authenticated header error revoked shared IP");
+    L924: Assert(received == 0, "revoked IP was able to keep a new connection");
+    L940: Assert(received == 0, "revoked IP was re-allowed by a later 0x50 packet");
+    L962: Assert(mainLog.Contains("[SocketManager] [2] Protocol size error (Index: ", StringComparison.Ordinal) &&
+    L965: Assert(mainLog.Contains("] DelClient (127.0.0.1)", StringComparison.Ordinal),
+    L967: Assert(mainLog.Contains("] DelAccountInfo [AuthIndex:", StringComparison.Ordinal),
+    L969: Assert(!mainLog.Contains("[Diag]", StringComparison.Ordinal),
+    L1037: Assert(decoder.TryRead(out MuPacketFrame? frame) && frame is not null, "broadcast frame did not decode");
+    L1088: private static void Assert(bool condition, string message)
+

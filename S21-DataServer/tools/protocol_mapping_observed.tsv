@@ -1,0 +1,13 @@
+head	sub	hit_count	packet_types	static_addr	static_name	static_sql	is_impl	sample_bytes
+0x00	-	145	0x38	0x14001F010	S_ServerManager___d__ServerIn	GameServerInfo	YES	3844000000f90000
+0x01	-	17	0x38	0x14001F380	select_Id	AccountCharacter	YES	3810000000f90100
+0x02	-	18	0x38	0x140020280	select_AccountCharacter	AccountCharacter	YES	3815000000f90200
+0x03	-	14	0x38	0x140020B20	WZ_DeleteCharacter	WZ_DeleteCharacter	YES	3814000000f90300
+0x05	-	35	0x38	0x140061E40	S_QueryManager__State___s___D,select_AccountID	warehouse	YES	3814000000f90500
+0x09	-	7	0x38	0x140023490	select_Pet_Level	T_PetItem_Info	YES	3828000000f90900
+0x10	0x00	1	0x38	0x140061E40	S_QueryManager__State___s___D		YES	38b00e0000f91000
+0x30	-	28	0x38	0x1400239D0	update_Character	Character	YES	3858000000f93000
+0x39	-	7	0x38	0x140061E40	S_QueryManager__State___s___D		NO	380c000000f93900
+0x3e	-	7	0x38	0x140061E40	S_QueryManager__State___s___D		NO	380e000000f93e00
+0x3f	-	7	0x38	0x140061E40	S_QueryManager__State___s___D		NO	380a000000f93f00
+0xf0	-	7	0x38	0x1400772F0			NO	380e000000f9f000

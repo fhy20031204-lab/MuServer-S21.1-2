@@ -1,0 +1,327 @@
+{
+  "batch": "DSM18",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CHeartbeatHandler.cs::CHeartbeatHandler::OrdByName@139": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "旧季取列序号也是按名比对（stricmp 遍历列名），命中取序号；主侧 GetOrdinal + 缺列 -1 同职责",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/Query.cpp:186"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/QueryManager.cpp::CQueryManager"
+        ],
+        "verdict": "一致",
+        "diff": "S13 以绑定表把列名映射到序号，等价职责",
+        "evidence": "DataServer/DataServer/QueryManager.cpp:136"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无按名取序号的通用列访问器",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xF8 族",
+        "diff": "缺列返 -1 交由调用方落原版缺列默认值，与原版 SQLBindParameter/列计数为 0 时的处理同形"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取序号、缺列 -1。三季同职责，S16 无该访问器层。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CHeartbeatHandler.cs::CHeartbeatHandler::SendF0EchoAsync@145": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "AMS(0xF8) 族在 IGCN 两季 DS 不存在",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无 AMS 数据族",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0xF8/00-01 → sub_1400247C0/sub_1400249B0（AMSData 读写）",
+        "diff": "把请求 [10..] 整段原样回显成 0xF8/0xF0 DEVS 帧，长度不足 10 时回空段；与主侧 b.Length>10 判据一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xF8/0xF0 回显转发。四季无此族、原版有 ⇒ 忠实还原，不判旧季无对应。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs::COfflineDataMapHandler::BuildExpectedKey@378": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无狩猎记录族",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/HuntingRecord.cpp"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S13 虽有 HuntingRecord.cpp，但全文件 grep `ServerCode`/`<< 16`/`wMapNumber` 零命中 ⇒ 它不按\"ServerCode 高半 + userIndex 低半\"组合键比对，本组合键是本季形态",
+        "evidence": "DataServer/DataServer/HuntingRecord.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x71 族 → sub_14001B2C0/sub_14001B7E0",
+        "diff": "纯 dword 组装（serverCode<<16 | userIndex），与主侧注释声明的原版判据同形"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "离线映射比对键的构造。四季皆无此组合键判据，原版有 ⇒ 一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs::COfflineDataMapHandler::ReadRecordKey@382": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无狩猎记录族",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/HuntingRecord.cpp"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S13 记录取值的偏移布局不同，未在同位取该 dword（同上条 grep 依据）",
+        "evidence": "DataServer/DataServer/HuntingRecord.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x71 族",
+        "diff": "从 48B 记录 [32..35] 小端取 dword 与 BuildExpectedKey 比对；切片越界会抛，调用方负责长度门"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "记录侧比对键取值。与上一条同族，四季无、原版有。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CRenameHandler.cs::CRenameHandler::IsBlockedByList@46": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 的 Query.cpp 内 `SyntexCheck` 类助手 **0 命中**（本轮实测计数），即该季 DS 无集中式名字语法/禁用串检查助手",
+        "evidence": "DataServer/Query.cpp"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Query.cpp::CQuery::SqlSyntexCheck",
+          "DataServer/DataServer/Query.cpp::CQuery::SpaceSyntexCheck"
+        ],
+        "verdict": "一致",
+        "diff": "S12 的 Query.cpp 内 `SyntexCheck` 命中 2 处 —— 与 §1.4 量化结论一致（这两个助手是 S12 相对 S9.5 的新增）。同为\"按表逐子串判名字是否禁用\"，区分大小写 strstr 与主侧 Ordinal 比较同语义",
+        "evidence": "DataServer/DataServer/Query.cpp:490"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "证据不足",
+        "diff": "S13 的名字合法性多在 JoinServer/GameServer 侧，DS 内未定位到同职责助手；不据未搜到判差",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无名字禁用表",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "index/config_face_ours.json 与 §1.6：`BadSyntax` 标识在原版 DS 二进制邻域可见，我方 `DataServerOptions.cs`/`CCharacterCreateHandler.cs` 有生产承载",
+        "diff": "区分大小写子串命中即拦；空条目跳过，与主侧 b.Length>0 判据一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "禁用子串表命中判定。S12 有同职责助手、S9.5 无（§1.4 已量化），原版有该表 ⇒ 一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CRenameHandler.cs::CRenameHandler::ResultFromRow@56": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无改名 SP 支（该族属 IGCN 的改名/扣币面，未在本季 DS 协议内）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServerProtocol.cpp::DataServerProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "S13 同样 `EXEC WZ_RenameCharacter '%s','%s','%s'` 后以 Fetch()==SQL_NO_DATA 判有无行、再取结果列；主侧按**列 0** 取（NULL⇒0、非数字 atoi⇒0）与 S13 取第一列同形",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1520"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无改名族",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x0B → sub_140061E40；主侧注释记 A/B（0b-taken）判出的旧缺陷",
+        "diff": "该 SP 返回 `SELECT @Result` 无列名，原版读绑定缓冲第一列（atoi）；按列名 QueryResult 找会恒得 0 ⇒ 把\"新名已占\"也回成成功。主侧已改按列 0，与原版同形"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "改名结果码按列 0 取（该 SP 结果列无名）。S13 与原版同形；按列名取的历史缺陷已纠。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiegeInfoHandlers.cs::CSiegeListHandlerBase::EchoGroupAt10@30": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 0x82/0x83 系回帧同样把请求 [10..11] 的 MapSvrGroup 带回帧内；主侧用虚属性表达\"某些头不回显\"，是同一职责的声明式拆分",
+        "evidence": "DataServer/DSprotocol.cpp:716"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5（同族）",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:716"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet"
+        ],
+        "verdict": "一致",
+        "diff": "S13 攻城信息族回帧亦带组号；帧宽与偏移属代际表达差",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:687"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/CastleSiege.cpp::CastleSiege"
+        ],
+        "verdict": "一致",
+        "diff": "S16 攻城信息按自己的帧形态回组标识，职责等价",
+        "evidence": "Server_Link/CastleSiege.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x82/0x83/0x85/0x88 → sub_1400193F0 / sub_1400199F0 等",
+        "diff": "默认回显 [10..11]；个别头经实测不回显 ⇒ 派生类关掉。属把原版逐头差异显式化，非行为改动"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "攻城信息族\"是否回显组号\"的声明式开关。四季与原版都回组标识，职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiegeInfoHandlers.cs::CSiegeNpcInfoHandler::EchoGroupAt10@153": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol"
+        ],
+        "verdict": "一致",
+        "diff": "NPC 信息支（`EXEC WZ_CS_GetCastleNpcInfo %d`）在旧季同样存在；本条只声明该支不回显组号",
+        "evidence": "DataServer/DSprotocol.cpp:716"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:716"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet"
+        ],
+        "verdict": "一致",
+        "diff": "S13 有对应 NPC 信息支",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:687"
+      },
+      "s16": {
+        "keys": [
+          "Server_Link/CastleSiege.cpp::CastleSiege"
+        ],
+        "verdict": "一致",
+        "diff": "S16 攻城 NPC 表在同域实现，职责等价",
+        "evidence": "Server_Link/CastleSiege.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x82 → sub_1400193F0（EXEC WZ_CS_GetCastleNpcInfo %d）",
+        "diff": "该支回帧 [10..11] 不搬请求组号，与主侧 override 为 false 一致（注释标为已实测）"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "NPC 信息支不回显组号的单点声明；四季与原版同职责，差异在帧面而非行为。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 8,
+    "一致": 8,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

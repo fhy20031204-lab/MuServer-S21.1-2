@@ -1,0 +1,38 @@
+20:51:57.670 [CONNECT] [SocketManager] Server started at port [1608]
+20:51:57.672 [CONNECT] [SocketManager] Server started at port [1609]
+20:51:57.676 [INFO] [SocketManagerUdp] heartbeat target = 127.0.0.1:55557 period=3600s
+20:51:57.743 [INFO] mode=live dispatch-heads=all md5=False allow-ip=1 hwid-max=10 hwid-exempt=0 max-accounts=9999 max-connections=1 outbound-cap=131072 send-timeout=15000ms odbc=MuOnline
+20:51:57.743 [INFO] [CMemScript] AllowableIpList path="E:\MU单机\S20S21服务端逆向\build\js-review-20261029\ip.txt" exists=True entries=1
+20:51:57.743 [INFO] [CMemScript] AllowConectionManagerList path="E:\MU单机\S20S21服务端逆向\S21-JoinServer\docs\evidence\join-audit-20261029\bin\Release\net8.0\AllowConectionManagerList.txt" exists=True entries=1 hwid-limit=10 server-types=0
+20:51:57.743 [INFO] [CMemScript] HardwareIdExceptionList path="E:\MU单机\S20S21服务端逆向\S21-JoinServer\docs\evidence\join-audit-20261029\bin\Release\net8.0\HardwareIdExceptionList.txt" exists=True entries=0
+20:51:57.743 [INFO] [Config] customer=(unset) customer-hwid=(unset) license-eu=False license-new=False cs-tcp=0 switch-rate-rows=False
+20:51:57.761 [CONNECT] [ObjectManager][0] AddServerConnection (127.0.0.1:1611)
+20:51:57.761 [CONNECT] [ObjectManager][1] AddServerConnection (127.0.0.1:1610)
+20:51:57.791 [CONNECT] [ServerManager][0] DelServer (unregistered)
+20:51:57.834 [CONNECT] [ServerManager][1] DelServer (unregistered)
+CAP_PROBE maxConnections=1 peak=2 attempts=1 reproduced=True
+20:51:57.912 [INFO] JoinServer stopped.
+20:51:57.988 [CONNECT] [SocketManager] Server started at port [43796]
+20:51:57.988 [CONNECT] [SocketManager] Server started at port [43797]
+20:51:57.988 [INFO] [SocketManagerUdp] heartbeat target = 127.0.0.1:55557 period=3600s
+20:51:58.017 [INFO] mode=live dispatch-heads=all md5=False allow-ip=1 hwid-max=1 hwid-exempt=0 max-accounts=9999 max-connections=10 outbound-cap=131072 send-timeout=15000ms odbc=MuOnline
+20:51:58.017 [INFO] [CMemScript] AllowableIpList path="E:\MU单机\S20S21服务端逆向\build\js-review-20261029\ip.txt" exists=True entries=1
+20:51:58.017 [INFO] [CMemScript] AllowConectionManagerList path="E:\MU单机\S20S21服务端逆向\build\js-review-20261029\limits.txt" exists=True entries=5 hwid-limit=1 server-types=2
+20:51:58.017 [INFO] [CMemScript] HardwareIdExceptionList path="E:\MU单机\S20S21服务端逆向\S21-JoinServer\docs\evidence\join-audit-20261029\bin\Release\net8.0\HardwareIdExceptionList.txt" exists=True entries=0
+20:51:58.017 [INFO] [Config] customer=(unset) customer-hwid=(unset) license-eu=False license-new=False cs-tcp=0 switch-rate-rows=False
+20:51:58.017 [CONNECT] [ObjectManager][0] AddServerConnection (127.0.0.1:43798)
+20:51:58.070 [INFO] [ServerManager][0] ServerInfo (Probe) (55941) (20)
+20:51:58.072 [CONNECT] [ObjectManager][1] AddServerConnection (127.0.0.1:43799)
+20:51:58.111 [INFO] [ServerManager][1] ServerInfo (Probe) (55941) (21)
+20:51:58.120 [INFO] [AllowConectionManager][ADD][+][HWID:SAMEHWID][ConectionCount:1][Account:PROBEONE]
+20:51:58.120 [ACCOUNT] [AccountInfo][restore] Account connected (Account: probeone, IpAddress: 127.0.0.1, GameServerCode: 7)
+20:51:58.120 [INFO] [AllowConectionManager][ADD][=][HWID:SAMEHWID][ConectionCount:2][Account:PROBETWO]
+20:51:58.155 [ACCOUNT] [AccountInfo][restore] Account connected (Account: probetwo, IpAddress: 127.0.0.1, GameServerCode: 7)
+HWID_PROBE limit=1 results=1,1 count=2
+20:51:58.176 [CONNECT] [ServerManager][0] DelServer (index=0, name=Probe, ip=127.0.0.1:43798, port=55941, code=20)
+20:51:58.176 [CONNECT] [ServerManager][1] DelServer (index=1, name=Probe, ip=127.0.0.1:43799, port=55941, code=21)
+20:51:58.178 [INFO] [AllowConectionManager][DEL][OK][AccountInfo][HWID:SAMEHWID][ConectionCount:1][Account:PROBETWO]
+20:51:58.178 [INFO] [AllowConectionManager][DELALL][OK][AccountInfo][HWID:SAMEHWID][ConectionCount:0][Account:PROBEONE]
+20:51:58.179 [ACCOUNT] [AccountInfo] session cleanup reason=connection closed account=probetwo server=21 hwid=SAMEHWID
+20:51:58.179 [ACCOUNT] [AccountInfo] session cleanup reason=connection closed account=probeone server=20 hwid=SAMEHWID
+20:51:58.245 [INFO] JoinServer stopped.

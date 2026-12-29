@@ -1,0 +1,4049 @@
+[
+ {
+  "head": "0x00",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001F010"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001F010",
+    "sql": "SELECT ItemCount FROM GameServerInfo WHERE Number=0",
+    "grp": "GameServerInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x01",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001F380"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001F380",
+    "sql": "SELECT Id FROM AccountCharacter WHERE AccountIndex=%I64d",
+    "grp": "AccountCharacter"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x02",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140020280"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140020280",
+    "sql": "SELECT * FROM AccountCharacter WHERE Id='%s'",
+    "grp": "AccountCharacter"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x03",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140020B20"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140020B20",
+    "sql": "EXEC WZ_DeleteCharacter '%s','%s'",
+    "grp": "WZ_DeleteCharacter"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x04",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400210D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400210D0",
+    "sql": "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x05",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066F60"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140066F60",
+    "sql": "SELECT AccountID FROM warehouse WHERE AccountIndex=%I64d",
+    "grp": "warehouse"
+   }
+  ],
+  "cls": [
+   "CWarehouse"
+  ]
+ },
+ {
+  "head": "0x07",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140022D60",
+   "sub_1400506C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140022D60",
+    "sql": "EXEC WZ_GetItemSerial",
+    "grp": "WZ_GetItemSerial"
+   },
+   {
+    "fn": "sub_1400506C0",
+    "sql": "SELECT DropCount FROM ItemDropLimit WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeI",
+    "grp": "ItemDropLimit"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x08",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140022E90"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140022E90",
+    "sql": "SELECT * FROM OptionData WHERE CharacterIndex=%I64d",
+    "grp": "OptionData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x09",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140023490"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140023490",
+    "sql": "SELECT Pet_Level,Pet_Exp FROM T_PetItem_Info WHERE ItemSerial=%d",
+    "grp": "T_PetItem_Info"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0a",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0b",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0c",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40",
+   "sub_140062400"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140062400",
+    "sql": "SELECT * FROM QuestKillCount WHERE CharacterIndex=%I64d",
+    "grp": "QuestKillCount"
+   }
+  ],
+  "cls": [
+   "CQuest"
+  ]
+ },
+ {
+  "head": "0x0d",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140042740",
+   "sub_140042A50",
+   "sub_140056A80",
+   "sub_140056DD0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140042740",
+    "sql": "SELECT * FROM EnhanceSkillTree WHERE CharacterIndex=%I64d",
+    "grp": "EnhanceSkillTree"
+   },
+   {
+    "fn": "sub_140042A50",
+    "sql": "SELECT Name FROM EnhanceSkillTree WHERE CharacterIndex=%I64d",
+    "grp": "EnhanceSkillTree"
+   },
+   {
+    "fn": "sub_140056A80",
+    "sql": "SELECT * FROM MasterSkillTree WHERE CharacterIndex=%I64d",
+    "grp": "MasterSkillTree"
+   },
+   {
+    "fn": "sub_140056DD0",
+    "sql": "SELECT Name FROM MasterSkillTree WHERE CharacterIndex=%I64d",
+    "grp": "MasterSkillTree"
+   }
+  ],
+  "cls": [
+   "CEnhanceSkillTree",
+   "CMasterSkillTree"
+  ]
+ },
+ {
+  "head": "0x0e",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0e",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_14005C570"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005C570",
+    "sql": "SELECT Status, CONVERT(date, RewardDate) AS RewardDate FROM EventSantaClaus WHERE Name='%s'",
+    "grp": "EventSantaClaus"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0e",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0e",
+  "sub": "0x31",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14001C000"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001C000",
+    "sql": "EXEC WZ_GetResetInfo '%s','%s'",
+    "grp": "WZ_GetResetInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_14001C260"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001C260",
+    "sql": "EXEC WZ_GetMasterResetInfo '%s','%s'",
+    "grp": "WZ_GetMasterResetInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_14001CA50"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001CA50",
+    "sql": "SELECT WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_14004F1A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14004F1A0",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_14005DC50"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005DC50",
+    "sql": "SELECT Name FROM MasterSkillTreeBack WHERE Name='%s'",
+    "grp": "MasterSkillTreeBack"
+   }
+  ],
+  "cls": [
+   "CMasterSkillTree"
+  ]
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_14005DE00"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005DE00",
+    "sql": "SELECT * FROM MasterSkillTreeBack WHERE Name='%s'",
+    "grp": "MasterSkillTreeBack"
+   }
+  ],
+  "cls": [
+   "CMasterSkillTree"
+  ]
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_14001C4C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001C4C0",
+    "sql": "EXEC WZ_GetEnhanceResetInfo '%s','%s'",
+    "grp": "WZ_GetEnhanceResetInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x11",
+  "suboff": 6,
+  "calls": [
+   "sub_14001CD80"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001CD80",
+    "sql": "SELECT memb__pwd FROM MEMB_INFO WHERE memb___id='%s'",
+    "grp": "MEMB_INFO"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x12",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x0f",
+  "sub": "0x13",
+  "suboff": 6,
+  "calls": [
+   "sub_14001C720"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001C720",
+    "sql": "SELECT GoblinPoint, WCoinP,WCoinC FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x10",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_1400621D0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x40",
+  "suboff": 6,
+  "calls": [
+   "sub_14005AC00"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005AC00",
+    "sql": "SELECT * FROM MuQuestInfo WHERE CharacterIndex=%I64d",
+    "grp": "MuQuestInfo"
+   }
+  ],
+  "cls": [
+   "CMUQuest",
+   "CQuest"
+  ]
+ },
+ {
+  "head": "0x10",
+  "sub": "0x41",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x50",
+  "suboff": 6,
+  "calls": [
+   "sub_140005030"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140005030",
+    "sql": "SELECT * FROM AnniversaryEvent WHERE AccountIndex=%I64d",
+    "grp": "AnniversaryEvent"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x52",
+  "suboff": 6,
+  "calls": [
+   "sub_140061560"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140061560",
+    "sql": "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d",
+    "grp": "PlayTimeEvent"
+   }
+  ],
+  "cls": [
+   "CPlayTimeEvent"
+  ]
+ },
+ {
+  "head": "0x10",
+  "sub": "0x53",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x54",
+  "suboff": 6,
+  "calls": [
+   "sub_140061870"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140061870",
+    "sql": "SELECT * FROM PlayTimeEvent WHERE CharacterIndex=%I64d",
+    "grp": "PlayTimeEvent"
+   }
+  ],
+  "cls": [
+   "CPlayTimeEvent"
+  ]
+ },
+ {
+  "head": "0x10",
+  "sub": "0x55",
+  "suboff": 6,
+  "calls": [
+   "sub_1400054C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400054C0",
+    "sql": "SELECT * FROM AnniversaryEventReward WHERE AccountIndex=%I64d",
+    "grp": "AnniversaryEventReward"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x56",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x57",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x10",
+  "sub": "0x80",
+  "suboff": 6,
+  "calls": [
+   "sub_140062A70"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140062A70",
+    "sql": "SELECT * FROM QuestGuide WHERE CharacterIndex=%I64d",
+    "grp": "QuestGuide"
+   }
+  ],
+  "cls": [
+   "CQuest",
+   "CQuestGuide"
+  ]
+ },
+ {
+  "head": "0x10",
+  "sub": "0x81",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140046610"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140046610",
+    "sql": "SELECT * FROM Gens_Rank WHERE CharacterIndex=%I64d AND Family=%d",
+    "grp": "Gens_Rank"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140047280",
+   "sub_140061E40",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140046A40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140046A40",
+    "sql": "SELECT Family FROM Gens_Rank WHERE CharacterIndex=%I64d",
+    "grp": "Gens_Rank"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140046D50"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140046D50",
+    "sql": "UPDATE Gens_Rank SET Contribution=%d WHERE CharacterIndex=%I64d",
+    "grp": "Gens_Rank"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140047020"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140047020",
+    "sql": "SELECT Rank,Status FROM Gens_Reward WHERE CharacterIndex=%I64d",
+    "grp": "Gens_Reward"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x11",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14005B060"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005B060",
+    "sql": "SELECT TotalScore,GameType,SPUseCnt FROM MuRummyData WHERE Name='%s'",
+    "grp": "MuRummyData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x20",
+  "suboff": 6,
+  "calls": [
+   "sub_140013AA0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140013AA0",
+    "sql": "EXEC WZ_BombHuntSetSelect '%s', '%s'",
+    "grp": "WZ_BombHuntSetSelect"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x21",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x22",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x23",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x32",
+  "suboff": 6,
+  "calls": [
+   "sub_14005B710"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005B710",
+    "sql": "SELECT Name FROM MuRummyData WHERE Name='%s'",
+    "grp": "MuRummyData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x33",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x12",
+  "sub": "0x35",
+  "suboff": 6,
+  "calls": [
+   "sub_14005B880"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005B880",
+    "sql": "SELECT Name FROM MuRummyData WHERE Name='%s'",
+    "grp": "MuRummyData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x17",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x17",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x17",
+  "sub": "0x31",
+  "suboff": 6,
+  "calls": [
+   "sub_1400597E0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400597E0",
+    "sql": "SELECT * FROM MuHelperPlus WHERE CharacterIndex=%I64d",
+    "grp": "MuHelperPlus"
+   }
+  ],
+  "cls": [
+   "CHelper",
+   "CMuHelperPlus"
+  ]
+ },
+ {
+  "head": "0x17",
+  "sub": "0x32",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x17",
+  "sub": "0x34",
+  "suboff": 6,
+  "calls": [
+   "sub_140059D30"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x18",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140013D90"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140013D90",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140014180"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140014180",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_1400144D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400144D0",
+    "sql": "SELECT AccountID FROM Character WHERE Name=?",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x18",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_1400149C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400149C0",
+    "sql": "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d",
+    "grp": "CashShopInventory"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_1400150A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400150A0",
+    "sql": "SELECT * FROM CashShopInventory WHERE BaseItemCode=%d",
+    "grp": "CashShopInventory"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_140015680"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140015680",
+    "sql": "SELECT Time FROM CashShopPeriodicItem WHERE ItemSerial=%d",
+    "grp": "CashShopPeriodicItem"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140015950"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140015950",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_140015C10"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140015C10",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_140015EE0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140015EE0",
+    "sql": "SELECT * FROM CashShopInventory WHERE AccountID='%s' AND InventoryType=%d",
+    "grp": "CashShopInventory"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140016860"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140016860",
+    "sql": "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x31",
+  "suboff": 6,
+  "calls": [
+   "sub_140016B80"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140016B80",
+    "sql": "SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x18",
+  "sub": "0x32",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x18",
+  "sub": "0x33",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x18",
+  "sub": "0x34",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x18",
+  "sub": "0x85",
+  "suboff": 6,
+  "calls": [
+   "sub_140016EC0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140016EC0",
+    "sql": "SELECT * FROM CashShopData WHERE AccountID='%s'",
+    "grp": "CashShopData"
+   }
+  ],
+  "cls": [
+   "CCashShop"
+  ]
+ },
+ {
+  "head": "0x1a",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140056580",
+   "sub_140061E40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140056580",
+    "sql": "SELECT * FROM LuckyCoin WHERE AccountID='%s'",
+    "grp": "LuckyCoin"
+   }
+  ],
+  "cls": [
+   "CLuckyCoin"
+  ]
+ },
+ {
+  "head": "0x1e",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x1f",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400237D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400237D0",
+    "sql": "EXEC WZ_CW_InfoLoad '%d'",
+    "grp": "WZ_CW_InfoLoad"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x20",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x21",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14007F8A4"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x22",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x23",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14005F200",
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005F200",
+    "sql": "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d",
+    "grp": "PentagramJewel"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x24",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40",
+   "sub_1400621D0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x26",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x27",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x27",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_14005BA10"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005BA10",
+    "sql": "SELECT Time FROM MuunPeriodItem WHERE ItemSerial=%d",
+    "grp": "MuunPeriodItem"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x27",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x27",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x27",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14004B7F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_14004BB30",
+   "sub_14007F8A4"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_14004A7C0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_14004A7C0",
+   "sub_14004AEB0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_14004BE90"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_14004B090",
+   "sub_14004B530",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_14001B2C0",
+   "sub_14004A7C0",
+   "sub_14004B090",
+   "sub_14004C0D0",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_14007F8A4"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_14004B090",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x28",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_14004A7C0",
+   "sub_14004AA20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x30",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400239D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400239D0",
+    "sql": "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x31",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40",
+   "sub_14007CBA0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x33",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140023F30"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140023F30",
+    "sql": "SELECT Name FROM OptionData WHERE CharacterIndex=%I64d",
+    "grp": "OptionData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x34",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x39",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3a",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3b",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3c",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3d",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3e",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x3f",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x40",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x42",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x49",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x4a",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x4b",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400510B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400510B0",
+    "sql": "SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d",
+    "grp": "AccountCharacter"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x4c",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001A750"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001A750",
+    "sql": "SELECT * FROM AccountCharacter WHERE Id='%s'",
+    "grp": "AccountCharacter"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x4e",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x52",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x55",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x6f",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x70",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001B2C0",
+   "sub_14001B470"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x71",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001B2C0",
+   "sub_14001B7E0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x72",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001B2C0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14000C8A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000C8A0",
+    "sql": "SELECT * FROM ArtifactSystem WHERE CharacterIndex=%I64d",
+    "grp": "ArtifactSystem"
+   }
+  ],
+  "cls": [
+   "CArtifactSystem"
+  ]
+ },
+ {
+  "head": "0x75",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_1400679A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400679A0",
+    "sql": "SELECT * FROM WingCoreItem WHERE lastCharacterIndex=?",
+    "grp": "WingCoreItem"
+   }
+  ],
+  "cls": [
+   "CWingCore"
+  ]
+ },
+ {
+  "head": "0x75",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140067D70"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140067D70",
+    "sql": "SELECT * FROM WingCoreItem WHERE coreSerial=?",
+    "grp": "WingCoreItem"
+   }
+  ],
+  "cls": [
+   "CWingCore"
+  ]
+ },
+ {
+  "head": "0x75",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_140005EB0",
+   "sub_140079AC0",
+   "sub_14007A460",
+   "sub_14007AE20",
+   "sub_14007F5FC"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x75",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_1400686E0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400686E0",
+    "sql": "SELECT * FROM WingCoreItem WHERE coreSerial=?",
+    "grp": "WingCoreItem"
+   }
+  ],
+  "cls": [
+   "CWingCore"
+  ]
+ },
+ {
+  "head": "0x75",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_140005A10"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140005A10",
+    "sql": "SELECT * FROM AbilityEnhancementCore WHERE CharacterIndex=?",
+    "grp": "AbilityEnhancementCore"
+   }
+  ],
+  "cls": [
+   "CAbilityEnhancementCore"
+  ]
+ },
+ {
+  "head": "0x75",
+  "sub": "0x11",
+  "suboff": 6,
+  "calls": [
+   "sub_140005780"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140005780",
+    "sql": "SELECT * FROM AbilityEnhancementCore WHERE CharacterIndex=?",
+    "grp": "AbilityEnhancementCore"
+   }
+  ],
+  "cls": [
+   "CAbilityEnhancementCore"
+  ]
+ },
+ {
+  "head": "0x77",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140053800"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140053800",
+    "sql": "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d",
+    "grp": "T_LabyrinthLeague"
+   }
+  ],
+  "cls": [
+   "CLabyrinth"
+  ]
+ },
+ {
+  "head": "0x77",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140053D80"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140053D80",
+    "sql": "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d",
+    "grp": "T_LabyrinthLeague"
+   }
+  ],
+  "cls": [
+   "CLabyrinth"
+  ]
+ },
+ {
+  "head": "0x77",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x77",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_140053F60"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140053F60",
+    "sql": "SELECT TOP %d * FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d ORDER BY LeagueScore DESC, LastPlayDate ASC",
+    "grp": "T_LabyrinthLeague"
+   }
+  ],
+  "cls": [
+   "CLabyrinth"
+  ]
+ },
+ {
+  "head": "0x77",
+  "sub": "0x09",
+  "suboff": 6,
+  "calls": [
+   "sub_140054400"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140054400",
+    "sql": "SELECT * FROM T_LabyrinthLeagueState",
+    "grp": "T_LabyrinthLeagueState"
+   }
+  ],
+  "cls": [
+   "CLabyrinth"
+  ]
+ },
+ {
+  "head": "0x7c",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14005F670",
+   "sub_14005FFC0",
+   "sub_140060990"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005F670",
+    "sql": "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=%I64d",
+    "grp": "PersonalShopRenewalList"
+   },
+   {
+    "fn": "sub_14005FFC0",
+    "sql": "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+    "grp": "PersonalShopRenewalList"
+   },
+   {
+    "fn": "sub_140060990",
+    "sql": "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+    "grp": "PersonalShopRenewalList"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140017250",
+   "sub_1400772F0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140017250",
+    "sql": "EXEC WZ_CS_GetCastleTotalInfo %d, %d",
+    "grp": "WZ_CS_GetCastleTotalInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140024BA0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140024C20"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024C20",
+    "sql": "EXEC WZ_CS_ReqNpcBuy %d, %d, %d, %d, %d, %d, %d, %d, %d, %d",
+    "grp": "WZ_CS_ReqNpcBuy"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140024E50"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_140024F00"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024F00",
+    "sql": "EXEC WZ_CS_ReqNpcUpgrade %d, %d, %d, %d, %d",
+    "grp": "WZ_CS_ReqNpcUpgrade"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140025120"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_140018280",
+   "sub_1400772F0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140018280",
+    "sql": "EXEC WZ_CS_ModifyTaxRate %d, %d, %d",
+    "grp": "WZ_CS_ModifyTaxRate"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_1400251A0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x09",
+  "suboff": 6,
+  "calls": [
+   "sub_140025260"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140025260",
+    "sql": "EXEC WZ_CS_ModifyCastleSchedule %d, '%d-%d-%d 00:00:00', '%d-%d-%d 00:00:00'",
+    "grp": "WZ_CS_ModifyCastleSchedule"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0a",
+  "suboff": 6,
+  "calls": [
+   "sub_1400254B0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0b",
+  "suboff": 6,
+  "calls": [
+   "sub_140025560"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140025560",
+    "sql": "EXEC WZ_CS_ModifySiegeEnd %d, %d",
+    "grp": "WZ_CS_ModifySiegeEnd"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0c",
+  "suboff": 6,
+  "calls": [
+   "sub_140025710"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0d",
+  "suboff": 6,
+  "calls": [
+   "sub_1400257A0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0e",
+  "suboff": 6,
+  "calls": [
+   "sub_140025840"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140025840",
+    "sql": "EXEC WZ_CS_ResetCastleSiege %d",
+    "grp": "WZ_CS_ResetCastleSiege"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x0f",
+  "suboff": 6,
+  "calls": [
+   "sub_1400259F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_140025AD0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x11",
+  "suboff": 6,
+  "calls": [
+   "sub_140025B80"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x12",
+  "suboff": 6,
+  "calls": [
+   "sub_140025C10"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x16",
+  "suboff": 6,
+  "calls": [
+   "sub_140025CB0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140025CB0",
+    "sql": "EXEC WZ_CS_ReqNpcRemove %d, %d, %d",
+    "grp": "WZ_CS_ReqNpcRemove"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x17",
+  "suboff": 6,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x18",
+  "suboff": 6,
+  "calls": [
+   "sub_140025E70"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x19",
+  "suboff": 6,
+  "calls": [
+   "sub_140025F20"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140025F20",
+    "sql": "EXEC WZ_CS_ResetCastleTaxInfo %d",
+    "grp": "WZ_CS_ResetCastleTaxInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x1a",
+  "suboff": 6,
+  "calls": [
+   "sub_1400260D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400260D0",
+    "sql": "EXEC WZ_CS_ResetSiegeGuildInfo %d",
+    "grp": "WZ_CS_ResetSiegeGuildInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x1b",
+  "suboff": 6,
+  "calls": [
+   "sub_140026280"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140026280",
+    "sql": "EXEC WZ_CS_ResetRegSiegeInfo %d",
+    "grp": "WZ_CS_ResetRegSiegeInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x80",
+  "sub": "0x1c",
+  "suboff": 6,
+  "calls": [
+   "sub_140066D20",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x81",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140017250",
+   "sub_1400193F0",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140017250",
+    "sql": "EXEC WZ_CS_GetCastleTotalInfo %d, %d",
+    "grp": "WZ_CS_GetCastleTotalInfo"
+   },
+   {
+    "fn": "sub_1400193F0",
+    "sql": "EXEC WZ_CS_GetCastleNpcInfo %d",
+    "grp": "WZ_CS_GetCastleNpcInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x82",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400193F0",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400193F0",
+    "sql": "EXEC WZ_CS_GetCastleNpcInfo %d",
+    "grp": "WZ_CS_GetCastleNpcInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x83",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400199F0",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400199F0",
+    "sql": "EXEC WZ_CS_GetAllGuildMarkRegInfo %d",
+    "grp": "WZ_CS_GetAllGuildMarkRegInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x84",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x85",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140019DA0",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140019DA0",
+    "sql": "EXEC WZ_CS_GetCalcRegGuildList %d",
+    "grp": "WZ_CS_GetCalcRegGuildList"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x86",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140026430"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x87",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140026600"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140026600",
+    "sql": "DELETE MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = %d",
+    "grp": "WZ_CS_SetSiegeGuildInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x88",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14001A3C0",
+   "sub_1400772F0",
+   "sub_14007F8A4"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001A3C0",
+    "sql": "EXEC WZ_CS_GetSiegeGuildInfo %d",
+    "grp": "WZ_CS_GetSiegeGuildInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0x89",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0x90",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140011A40",
+   "sub_140012300",
+   "sub_140069050",
+   "sub_140069300"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140011A40",
+    "sql": "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "grp": "BattlePassInfo"
+   },
+   {
+    "fn": "sub_140012300",
+    "sql": "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "grp": "BattlePassInfo"
+   },
+   {
+    "fn": "sub_140069050",
+    "sql": "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?",
+    "grp": "WingExchangeItem"
+   },
+   {
+    "fn": "sub_140069300",
+    "sql": "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?",
+    "grp": "WingExchangeItem"
+   }
+  ],
+  "cls": [
+   "CBattlePass",
+   "CWingExchange"
+  ]
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_14004C3A0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x11",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x12",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x13",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x14",
+  "suboff": 6,
+  "calls": [
+   "sub_14004CF00"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xbc",
+  "sub": "0x15",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe0",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140042ED0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140042ED0",
+    "sql": "DELETE FROM GuildMember WHERE Name='%s'",
+    "grp": "GuildMember"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xe2",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe3",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14001AAC0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001AAC0",
+    "sql": "SELECT TOP 50 mName,mRank,mPoint FROM ChaosCastleFinal_Ranking WHERE mCCFType=%d ORDER BY mRank",
+    "grp": "ChaosCastleFinal_Ranking"
+   }
+  ],
+  "cls": [
+   "CChaosCastle"
+  ]
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe4",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe5",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_14000D0D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000D0D0",
+    "sql": "EXEC BattleCoreGetUserInfo '%s', '%s', %d, %d",
+    "grp": "BattleCoreGetUserInfo"
+   }
+  ],
+  "cls": [
+   "CBattleCore"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_14000D3A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000D3A0",
+    "sql": "EXEC BattleCoreJoinUser '%s', '%s', '%s', %d, %d, %d, %d",
+    "grp": "BattleCoreJoinUser"
+   }
+  ],
+  "cls": [
+   "CBattleCore"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_14000D580"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000D580",
+    "sql": "INSERT INTO [BattleCore].[dbo].EventInventory SELECT * FROM EventInventory WHERE Name='%s'",
+    "grp": "dbo"
+   }
+  ],
+  "cls": [
+   "CBattleCore",
+   "CEventInventory"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_14000DAE0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000DAE0",
+    "sql": "SELECT * FROM T_PetItem_Info WHERE ItemSerial=%d",
+    "grp": "T_PetItem_Info"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_14000DDA0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000DDA0",
+    "sql": "EXEC BattleCoreGetChaosCastleSurvivalReward '%s', '%s', %d",
+    "grp": "BattleCoreGetChaosCastleSurvivalReward"
+   }
+  ],
+  "cls": [
+   "CBattleCore",
+   "CChaosCastle"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_14000E140"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000E140",
+    "sql": "EXEC BattleCoreSetChaosCastleSurvivalGainReward '%s', '%s', %d",
+    "grp": "BattleCoreSetChaosCastleSurvivalGainReward"
+   }
+  ],
+  "cls": [
+   "CBattleCore",
+   "CChaosCastle"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_14000E2C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000E2C0",
+    "sql": "EXEC BattleCoreCancelUser '%s', '%s', %d",
+    "grp": "BattleCoreCancelUser"
+   }
+  ],
+  "cls": [
+   "CBattleCore"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_14000E700"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000E700",
+    "sql": "EXEC BattleCoreGetRealName '%s'",
+    "grp": "BattleCoreGetRealName"
+   }
+  ],
+  "cls": [
+   "CBattleCore"
+  ]
+ },
+ {
+  "head": "0xe7",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe8",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe8",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe8",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_1400424C0",
+   "sub_140066D20",
+   "sub_1400772F0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400424C0",
+    "sql": "EXEC WZ_PeriodBuffSelect '%s'",
+    "grp": "WZ_PeriodBuffSelect"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xe8",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe8",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xe9",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140013800",
+   "sub_140061E40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140013800",
+    "sql": "SELECT * FROM BlockChat WHERE CharacterIndex=%I64d",
+    "grp": "BlockChat"
+   }
+  ],
+  "cls": [
+   "CBlockChat"
+  ]
+ },
+ {
+  "head": "0xea",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xec",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140045170",
+   "sub_140045650"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140045170",
+    "sql": "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+    "grp": "EventEntryLimit"
+   },
+   {
+    "fn": "sub_140045650",
+    "sql": "SELECT Name FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+    "grp": "EventEntryLimit"
+   }
+  ],
+  "cls": [
+   "CEventEntryLimit"
+  ]
+ },
+ {
+  "head": "0xed",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xee",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140047310",
+   "sub_140061E40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140047310",
+    "sql": "SELECT EventChips, Check_Code, MuttoNumber FROM T_MU2003_EVENT WHERE AccountID='%s'",
+    "grp": "T_MU2003_EVENT"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xf0",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf1",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140045A00",
+   "sub_140061E40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140045A00",
+    "sql": "EXEC WZ_EvolutionMonsterInfoLoad '%s', '%s'",
+    "grp": "WZ_EvolutionMonsterInfoLoad"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xf2",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140058AC0",
+   "sub_140061E40"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140058AC0",
+    "sql": "SELECT * FROM MonsterSoulConverterWeeklyPurchases WHERE CharacterIndex=%I64d",
+    "grp": "MonsterSoulConverterWeeklyPurchases"
+   }
+  ],
+  "cls": [
+   "CMonsterSoulConverter"
+  ]
+ },
+ {
+  "head": "0xf6",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14005C2B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005C2B0",
+    "sql": "EXEC WZ_QuestExpUserInfoSave '%s', %d, %d, %d, %d, %d, ?, ?, ?",
+    "grp": "WZ_QuestExpUserInfoSave"
+   }
+  ],
+  "cls": [
+   "CQuest"
+  ]
+ },
+ {
+  "head": "0xf7",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_14005BCB0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005BCB0",
+    "sql": "SELECT * FROM T_QUEST_EXP_INFO WHERE CHAR_NAME='%s'",
+    "grp": "T_QUEST_EXP_INFO"
+   }
+  ],
+  "cls": [
+   "CQuest"
+  ]
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_1400247C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400247C0",
+    "sql": "SELECT Data FROM AMSData WHERE Account='%s'",
+    "grp": "AMSData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_1400249B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400249B0",
+    "sql": "SELECT * FROM AMSData WHERE Account='%s'",
+    "grp": "AMSData"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x2a",
+  "suboff": 6,
+  "calls": [
+   "sub_1400093F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_1400095E0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x32",
+  "suboff": 6,
+  "calls": [
+   "sub_1400097D0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x34",
+  "suboff": 6,
+  "calls": [
+   "sub_1400099C0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x38",
+  "suboff": 6,
+  "calls": [
+   "sub_140009BB0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x39",
+  "suboff": 6,
+  "calls": [
+   "sub_140009DB0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x3b",
+  "suboff": 6,
+  "calls": [
+   "sub_14000A250"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x3d",
+  "suboff": 6,
+  "calls": [
+   "sub_14000A450"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x3e",
+  "suboff": 6,
+  "calls": [
+   "sub_14000A560"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x3f",
+  "suboff": 6,
+  "calls": [
+   "sub_14000A710"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x41",
+  "suboff": 6,
+  "calls": [
+   "sub_14000A880"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x43",
+  "suboff": 6,
+  "calls": [
+   "sub_14000AC90"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x45",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B220"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x47",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B3C0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x4b",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B460"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x4d",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B500"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x4f",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B660"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x51",
+  "suboff": 6,
+  "calls": [
+   "sub_14000B800"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x53",
+  "suboff": 6,
+  "calls": [
+   "sub_14000BCA0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x54",
+  "suboff": 6,
+  "calls": [
+   "sub_14000BDE0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0x57",
+  "suboff": 6,
+  "calls": [
+   "sub_14000BF70"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0xe5",
+  "suboff": 6,
+  "calls": [
+   "sub_14000C440"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0xf0",
+  "suboff": 6,
+  "calls": [
+   "sub_140024B20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0xfb",
+  "suboff": 6,
+  "calls": [
+   "sub_14000C0F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xf8",
+  "sub": "0xfd",
+  "suboff": 6,
+  "calls": [
+   "sub_14000BFD0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000BFD0",
+    "sql": "UPDATE T_ARCA_BATTLE_GUILDMARK_REG SET MarkCnt=%d WHERE G_Number=%d",
+    "grp": "T_ARCA_BATTLE_GUILDMARK_REG"
+   }
+  ],
+  "cls": [
+   "CArcaBattle"
+  ]
+ },
+ {
+  "head": "0xf8",
+  "sub": "0xfe",
+  "suboff": 6,
+  "calls": [
+   "sub_14000C030",
+   "sub_140066D20"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14000C030",
+    "sql": "delete T_ARCA_BATTLE_MEMBER_JOIN_INFO",
+    "grp": "UNKNOWN"
+   }
+  ],
+  "cls": [
+   "CArcaBattle"
+  ]
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa1",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa2",
+  "suboff": 6,
+  "calls": [
+   "sub_14004D9E0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa4",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa5",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa6",
+  "suboff": 6,
+  "calls": [
+   "sub_14004DB90"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa7",
+  "suboff": 6,
+  "calls": [
+   "sub_14004DF00",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa8",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xa9",
+  "suboff": 6,
+  "calls": [
+   "sub_14004E380",
+   "sub_140066D20",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xaa",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xab",
+  "suboff": 6,
+  "calls": [
+   "sub_14004E850"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfb",
+  "sub": "0xac",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_1400275E0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_140027820"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x03",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20",
+   "sub_1400772F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x04",
+  "suboff": 6,
+  "calls": [
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_1400279F0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfc",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_140061E40",
+   "sub_140066D20"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x00",
+  "suboff": 6,
+  "calls": [
+   "sub_140024150"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024150",
+    "sql": "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'",
+    "grp": "MuAds"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x01",
+  "suboff": 6,
+  "calls": [
+   "sub_140024250"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024250",
+    "sql": "SELECT BlockTime FROM MuAds WHERE Account='%s' AND Name='%s'",
+    "grp": "MuAds"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x02",
+  "suboff": 6,
+  "calls": [
+   "sub_1400243E0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400243E0",
+    "sql": "SELECT Points FROM MuAds WHERE Account='%s' AND Name='%s'",
+    "grp": "MuAds"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x05",
+  "suboff": 6,
+  "calls": [
+   "sub_1400676C0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400676C0",
+    "sql": "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'",
+    "grp": "MEMB_INFO"
+   }
+  ],
+  "cls": [
+   "CWebBank"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x06",
+  "suboff": 6,
+  "calls": [
+   "sub_140067850"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140067850",
+    "sql": "SELECT webbank FROM MEMB_INFO WHERE memb___id='%s'",
+    "grp": "MEMB_INFO"
+   }
+  ],
+  "cls": [
+   "CWebBank"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x07",
+  "suboff": 6,
+  "calls": [
+   "sub_1400422B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400422B0",
+    "sql": "SELECT * FROM DngPvP WHERE Account='%s' AND Name='%s'",
+    "grp": "DngPvP"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x08",
+  "suboff": 6,
+  "calls": [
+   "sub_1400244E0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400244E0",
+    "sql": "SELECT * FROM BanChatInfo WHERE Name='%s'",
+    "grp": "BanChatInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x09",
+  "suboff": 6,
+  "calls": [
+   "sub_140024610"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024610",
+    "sql": "SELECT * FROM BanPostInfo WHERE Name='%s'",
+    "grp": "BanPostInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x10",
+  "suboff": 6,
+  "calls": [
+   "sub_140008130"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140008130",
+    "sql": "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d",
+    "grp": "AccountLockout"
+   }
+  ],
+  "cls": [
+   "CAccountLockout"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x11",
+  "suboff": 6,
+  "calls": [
+   "sub_140008870"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140008870",
+    "sql": "SELECT * FROM AccountLockout WHERE AccountIndex=%I64d",
+    "grp": "AccountLockout"
+   }
+  ],
+  "cls": [
+   "CAccountLockout"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x17",
+  "suboff": 6,
+  "calls": [
+   "sub_140026D80"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140026D80",
+    "sql": "SELECT * FROM DeathRecords WHERE CharacterIndex=%I64d AND KillerName='%s'",
+    "grp": "DeathRecords"
+   }
+  ],
+  "cls": [
+   "CDeathRecords"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x18",
+  "suboff": 6,
+  "calls": [
+   "sub_140026FE0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140026FE0",
+    "sql": "SELECT TOP %d * FROM DeathRecords WHERE CharacterIndex=%I64d ORDER BY Date DESC",
+    "grp": "DeathRecords"
+   }
+  ],
+  "cls": [
+   "CDeathRecords"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x20",
+  "suboff": 6,
+  "calls": [
+   "sub_1400458E0"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x21",
+  "suboff": 6,
+  "calls": [
+   "sub_140045970"
+  ],
+  "sql": [],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x22",
+  "suboff": 6,
+  "calls": [
+   "sub_14005A350"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005A350",
+    "sql": "SELECT * FROM MultiPostList WHERE name='%s' ",
+    "grp": "MultiPostList"
+   }
+  ],
+  "cls": [
+   "CMultiPostList"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x23",
+  "suboff": 6,
+  "calls": [
+   "sub_14005A7A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005A7A0",
+    "sql": "SELECT * FROM MultiPostList WHERE name='%s'",
+    "grp": "MultiPostList"
+   }
+  ],
+  "cls": [
+   "CMultiPostList"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x26",
+  "suboff": 6,
+  "calls": [
+   "sub_14005C840"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005C840",
+    "sql": "SELECT * FROM OfflineHelper WHERE Account='%s' AND Name='%s'",
+    "grp": "OfflineHelper"
+   }
+  ],
+  "cls": [
+   "CHelper"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x27",
+  "suboff": 6,
+  "calls": [
+   "sub_14005CC80"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005CC80",
+    "sql": "SELECT * FROM OfflineHelper WHERE Account='%s' AND Name='%s'",
+    "grp": "OfflineHelper"
+   }
+  ],
+  "cls": [
+   "CHelper"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x28",
+  "suboff": 6,
+  "calls": [
+   "sub_14005D1B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005D1B0",
+    "sql": "SELECT * FROM Character WHERE Name='%s'",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x29",
+  "suboff": 6,
+  "calls": [
+   "sub_14005D460"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14005D460",
+    "sql": "SELECT * FROM Character WHERE Name='%s'",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x30",
+  "suboff": 6,
+  "calls": [
+   "sub_1400612A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400612A0",
+    "sql": "SELECT PkLimitBlock,PkLimitServerCode FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "grp": "Character"
+   }
+  ],
+  "cls": [
+   "CPKLimit"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x31",
+  "suboff": 6,
+  "calls": [
+   "sub_1400614A0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400614A0",
+    "sql": "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'",
+    "grp": "Character"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x50",
+  "suboff": 6,
+  "calls": [
+   "sub_140024740"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140024740",
+    "sql": "INSERT INTO GuildWarLog (GuildWinName,ScoreWin,GuildLoseName,ScoreLose,AddGuildScore,ExitType,Date) VALUES ('%s',%d,'%s',%d,%d,%d,GetDate())",
+    "grp": "GuildWarLog"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x51",
+  "suboff": 6,
+  "calls": [
+   "sub_1400698B0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400698B0",
+    "sql": "SELECT * FROM WossPvPRegistrationInfo WHERE Room=%d",
+    "grp": "WossPvPRegistrationInfo"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x52",
+  "suboff": 6,
+  "calls": [
+   "sub_14006A400"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14006A400",
+    "sql": "SELECT * FROM WossPvPBattleReward WHERE Name='%s'",
+    "grp": "WossPvPBattleReward"
+   }
+  ],
+  "cls": []
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x55",
+  "suboff": 6,
+  "calls": [
+   "sub_14001D940"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14001D940",
+    "sql": "SELECT * FROM CustomRewardEveryday WHERE Account='%s'",
+    "grp": "CustomRewardEveryday"
+   }
+  ],
+  "cls": [
+   "CCustomReward"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x56",
+  "suboff": 6,
+  "calls": [
+   "sub_14004F360"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14004F360",
+    "sql": "INSERT INTO ItemCompensationLevel (Account,Name,rewardID,rewardIndex,rewardDate,CharacterIndex) VALUES ('%s','%s',%d,%d,GetDate(),%I64d)",
+    "grp": "ItemCompensationLevel"
+   }
+  ],
+  "cls": [
+   "CItemCompensationLevel"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x57",
+  "suboff": 6,
+  "calls": [
+   "sub_14004F3D0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_14004F3D0",
+    "sql": "SELECT * FROM ItemCompensationLevel WHERE CharacterIndex=%I64d",
+    "grp": "ItemCompensationLevel"
+   }
+  ],
+  "cls": [
+   "CItemCompensationLevel"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x59",
+  "suboff": 6,
+  "calls": [
+   "sub_140062D10"
+  ],
+  "sql": [
+   {
+    "fn": "sub_140062D10",
+    "sql": "SELECT * FROM QuestWindows WHERE CharacterIndex=%I64d",
+    "grp": "QuestWindows"
+   }
+  ],
+  "cls": [
+   "CQuest",
+   "CQuestWindows"
+  ]
+ },
+ {
+  "head": "0xfd",
+  "sub": "0x60",
+  "suboff": 6,
+  "calls": [
+   "sub_1400638F0"
+  ],
+  "sql": [
+   {
+    "fn": "sub_1400638F0",
+    "sql": "SELECT * FROM QuestWindows WHERE CharacterIndex=%I64d",
+    "grp": "QuestWindows"
+   }
+  ],
+  "cls": [
+   "CQuest",
+   "CQuestWindows"
+  ]
+ },
+ {
+  "head": "0xfe",
+  "sub": "-",
+  "suboff": null,
+  "calls": [
+   "sub_140061E40"
+  ],
+  "sql": [],
+  "cls": []
+ }
+]

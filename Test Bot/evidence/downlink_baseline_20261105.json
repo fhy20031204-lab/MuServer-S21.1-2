@@ -1,0 +1,467 @@
+{
+ "case": "P1/P2 基线（2026-11-05 第五版：0x14 订正为对象移除）",
+ "how": "python \"Test Bot/downlink.py\" --golden | --jsonl <logs>；同一套函数生成，可复算",
+ "registry": {
+  "0x01": {
+   "kind": "notice",
+   "status": "unverified"
+  },
+  "0x0D": {
+   "kind": "map_text",
+   "status": "unverified"
+  },
+  "0x0E": {
+   "kind": "live_ack",
+   "status": "settled"
+  },
+  "0x0F": {
+   "kind": "subcode",
+   "status": "unverified"
+  },
+  "0x10": {
+   "kind": "heartbeat",
+   "status": "settled"
+  },
+  "0x12": {
+   "kind": "player_appear",
+   "status": "settled"
+  },
+  "0x13": {
+   "kind": "object_appear",
+   "status": "settled"
+  },
+  "0x14": {
+   "kind": "viewport_removal",
+   "status": "settled"
+  },
+  "0x27": {
+   "kind": "stat_pair",
+   "status": "unverified"
+  },
+  "0x37": {
+   "kind": "health_sync",
+   "status": "settled"
+  },
+  "0x3D": {
+   "kind": "move_broadcast",
+   "status": "settled"
+  },
+  "0x55": {
+   "kind": "equip_notify",
+   "status": "unverified"
+  },
+  "0x59": {
+   "kind": "coord_pair_59",
+   "status": "unverified"
+  },
+  "0x79": {
+   "kind": "coord_pair_79",
+   "status": "unverified"
+  },
+  "0xD2": {
+   "kind": "coord_pair_d2",
+   "status": "unverified"
+  }
+ },
+ "corrections": {
+  "0x14": "viewport_removal（不是 damage）—— 依据 Viewport.BuildRemovalFrame 双锚 + 历史样本槽号"
+ },
+ "db_gold": {
+  "bot1": {
+   "Life": 66714,
+   "Mana": 66702,
+   "Shield": 164187,
+   "Strength": 33342,
+   "Dexterity": 33333,
+   "Vitality": 33333,
+   "Energy": 33333,
+   "Leadership": 0
+  }
+ },
+ "coverage": {
+  "golden_122": {
+   "total": 122,
+   "settled": 16,
+   "half": 42,
+   "unknown": 64,
+   "settled_pct": 13.1
+  },
+  "bot_session_p0.jsonl": {
+   "total": 246,
+   "settled": 100,
+   "half": 81,
+   "unknown": 65,
+   "settled_pct": 40.7
+  },
+  "world_check.jsonl": {
+   "total": 253,
+   "settled": 34,
+   "half": 89,
+   "unknown": 130,
+   "settled_pct": 13.4
+  },
+  "damage_watch.jsonl": {
+   "total": 147,
+   "settled": 20,
+   "half": 50,
+   "unknown": 77,
+   "settled_pct": 13.6
+  },
+  "ab_original.jsonl": {
+   "total": 124,
+   "settled": 16,
+   "half": 43,
+   "unknown": 65,
+   "settled_pct": 12.9
+  },
+  "ab_rewrite.jsonl": {
+   "total": 20,
+   "settled": 8,
+   "half": 4,
+   "unknown": 8,
+   "settled_pct": 40.0
+  }
+ },
+ "sources": {
+  "golden_122": {
+   "events": 122,
+   "by_kind": {
+    "unknown/unverified": 64,
+    "equip_notify/unverified": 14,
+    "health_sync/settled": 8,
+    "stat_pair/unverified": 8,
+    "coord_pair_59/unverified": 7,
+    "map_text/unverified": 6,
+    "equip_notify/settled": 4,
+    "coord_pair_d2/unverified": 3,
+    "player_appear/settled": 3,
+    "subcode/unverified": 2,
+    "coord_pair_79/unverified": 2,
+    "object_appear/settled": 1
+   },
+   "by_head": {
+    "A0": 19,
+    "55": 18,
+    "A7": 17,
+    "37": 8,
+    "27": 8,
+    "59": 7,
+    "0D": 6,
+    "D2": 3,
+    "12": 3,
+    "0F": 2,
+    "79": 2,
+    "49": 2,
+    "22": 2,
+    "0B": 2,
+    "EE": 2,
+    "CD": 2,
+    "7E": 2,
+    "32": 2,
+    "03": 1,
+    "C0": 1,
+    "BF": 1,
+    "24": 1,
+    "D3": 1,
+    "EF": 1,
+    "AE": 1,
+    "FB": 1,
+    "4E": 1,
+    "4F": 1,
+    "FD": 1,
+    "F6": 1,
+    "F4": 1,
+    "BE": 1,
+    "13": 1
+   },
+   "rate": {
+    "total": 122,
+    "settled": 16,
+    "half": 42,
+    "unknown": 64,
+    "settled_pct": 13.1
+   }
+  },
+  "bot_session_p0.jsonl": {
+   "events": 246,
+   "by_kind": {
+    "move_broadcast/settled": 70,
+    "unknown/unverified": 65,
+    "subcode/unverified": 20,
+    "equip_notify/unverified": 14,
+    "live_ack/settled": 14,
+    "map_text/unverified": 12,
+    "notice/unverified": 10,
+    "health_sync/settled": 8,
+    "stat_pair/unverified": 8,
+    "coord_pair_59/unverified": 7,
+    "coord_pair_79/unverified": 7,
+    "equip_notify/settled": 4,
+    "coord_pair_d2/unverified": 3,
+    "player_appear/settled": 2,
+    "heartbeat/settled": 1,
+    "object_appear/settled": 1
+   },
+   "by_head": {
+    "3D": 70,
+    "0F": 20,
+    "A0": 19,
+    "55": 18,
+    "A7": 17,
+    "0E": 14,
+    "0D": 12,
+    "01": 10,
+    "37": 8,
+    "27": 8,
+    "59": 7,
+    "79": 7,
+    "22": 3,
+    "D2": 3,
+    "49": 2,
+    "12": 2,
+    "0B": 2,
+    "EE": 2,
+    "CD": 2,
+    "7E": 2,
+    "32": 2,
+    "03": 1,
+    "10": 1,
+    "C0": 1,
+    "BF": 1,
+    "24": 1,
+    "D3": 1,
+    "EF": 1,
+    "AE": 1,
+    "FB": 1,
+    "4E": 1,
+    "4F": 1,
+    "FD": 1,
+    "F6": 1,
+    "F4": 1,
+    "BE": 1,
+    "13": 1
+   },
+   "rate": {
+    "total": 246,
+    "settled": 100,
+    "half": 81,
+    "unknown": 65,
+    "settled_pct": 40.7
+   }
+  },
+  "world_check.jsonl": {
+   "events": 253,
+   "by_kind": {
+    "unknown/unverified": 130,
+    "equip_notify/unverified": 28,
+    "health_sync/settled": 16,
+    "stat_pair/unverified": 16,
+    "map_text/unverified": 14,
+    "coord_pair_59/unverified": 14,
+    "equip_notify/settled": 8,
+    "subcode/unverified": 7,
+    "coord_pair_d2/unverified": 6,
+    "coord_pair_79/unverified": 4,
+    "player_appear/settled": 4,
+    "heartbeat/settled": 2,
+    "object_appear/settled": 2,
+    "live_ack/settled": 2
+   },
+   "by_head": {
+    "A0": 38,
+    "55": 36,
+    "A7": 34,
+    "37": 16,
+    "27": 16,
+    "0D": 14,
+    "59": 14,
+    "0F": 7,
+    "22": 6,
+    "D2": 6,
+    "79": 4,
+    "49": 4,
+    "12": 4,
+    "0B": 4,
+    "EE": 4,
+    "CD": 4,
+    "7E": 4,
+    "32": 4,
+    "03": 2,
+    "10": 2,
+    "C0": 2,
+    "BF": 2,
+    "24": 2,
+    "D3": 2,
+    "EF": 2,
+    "13": 2,
+    "AE": 2,
+    "FB": 2,
+    "4E": 2,
+    "4F": 2,
+    "FD": 2,
+    "F6": 2,
+    "F4": 2,
+    "BE": 2,
+    "0E": 2
+   },
+   "rate": {
+    "total": 253,
+    "settled": 34,
+    "half": 89,
+    "unknown": 130,
+    "settled_pct": 13.4
+   }
+  },
+  "damage_watch.jsonl": {
+   "events": 147,
+   "by_kind": {
+    "unknown/unverified": 77,
+    "equip_notify/unverified": 14,
+    "health_sync/settled": 8,
+    "stat_pair/unverified": 8,
+    "subcode/unverified": 8,
+    "map_text/unverified": 7,
+    "coord_pair_59/unverified": 7,
+    "equip_notify/settled": 4,
+    "live_ack/settled": 4,
+    "coord_pair_d2/unverified": 3,
+    "coord_pair_79/unverified": 3,
+    "player_appear/settled": 2,
+    "heartbeat/settled": 1,
+    "object_appear/settled": 1
+   },
+   "by_head": {
+    "A0": 19,
+    "55": 18,
+    "A7": 17,
+    "4C": 12,
+    "37": 8,
+    "27": 8,
+    "0F": 8,
+    "0D": 7,
+    "59": 7,
+    "0E": 4,
+    "22": 3,
+    "D2": 3,
+    "79": 3,
+    "49": 2,
+    "12": 2,
+    "0B": 2,
+    "EE": 2,
+    "CD": 2,
+    "7E": 2,
+    "32": 2,
+    "03": 1,
+    "10": 1,
+    "C0": 1,
+    "BF": 1,
+    "24": 1,
+    "D3": 1,
+    "EF": 1,
+    "AE": 1,
+    "FB": 1,
+    "4E": 1,
+    "4F": 1,
+    "FD": 1,
+    "F6": 1,
+    "F4": 1,
+    "BE": 1,
+    "13": 1
+   },
+   "rate": {
+    "total": 147,
+    "settled": 20,
+    "half": 50,
+    "unknown": 77,
+    "settled_pct": 13.6
+   }
+  },
+  "ab_original.jsonl": {
+   "events": 124,
+   "by_kind": {
+    "unknown/unverified": 65,
+    "equip_notify/unverified": 14,
+    "health_sync/settled": 8,
+    "stat_pair/unverified": 8,
+    "map_text/unverified": 7,
+    "coord_pair_59/unverified": 7,
+    "equip_notify/settled": 4,
+    "coord_pair_d2/unverified": 3,
+    "subcode/unverified": 2,
+    "coord_pair_79/unverified": 2,
+    "player_appear/settled": 2,
+    "heartbeat/settled": 1,
+    "object_appear/settled": 1
+   },
+   "by_head": {
+    "A0": 19,
+    "55": 18,
+    "A7": 17,
+    "37": 8,
+    "27": 8,
+    "0D": 7,
+    "59": 7,
+    "22": 3,
+    "D2": 3,
+    "0F": 2,
+    "79": 2,
+    "49": 2,
+    "12": 2,
+    "0B": 2,
+    "EE": 2,
+    "CD": 2,
+    "7E": 2,
+    "32": 2,
+    "03": 1,
+    "10": 1,
+    "C0": 1,
+    "BF": 1,
+    "24": 1,
+    "D3": 1,
+    "EF": 1,
+    "AE": 1,
+    "FB": 1,
+    "4E": 1,
+    "4F": 1,
+    "FD": 1,
+    "F6": 1,
+    "F4": 1,
+    "BE": 1,
+    "13": 1
+   },
+   "rate": {
+    "total": 124,
+    "settled": 16,
+    "half": 43,
+    "unknown": 65,
+    "settled_pct": 12.9
+   }
+  },
+  "ab_rewrite.jsonl": {
+   "events": 20,
+   "by_kind": {
+    "unknown/unverified": 8,
+    "object_appear/settled": 8,
+    "map_text/unverified": 4
+   },
+   "by_head": {
+    "13": 8,
+    "0D": 4,
+    "A0": 2,
+    "EE": 2,
+    "22": 1,
+    "6E": 1,
+    "FD": 1,
+    "F6": 1
+   },
+   "rate": {
+    "total": 20,
+    "settled": 8,
+    "half": 4,
+    "unknown": 8,
+    "settled_pct": 40.0
+   }
+  }
+ },
+ "when": "2026-11-05T11:14:15+0800"
+}

@@ -1,0 +1,375 @@
+=== DISASM sub_1402499C0 harmonyCategory 0x140249aa0
+0x1402499c0	test    edx, edx
+0x1402499c2	js      loc_140249A89
+0x1402499c8	cmp     edx, 0A00h
+0x1402499ce	jge     short loc_140249A31
+0x1402499d0	lea     eax, [rdx-807h]
+0x1402499d6	test    eax, 0FFFFFFF7h
+0x1402499db	jz      loc_140249A89
+0x1402499e1	mov     r8d, 2BFFh
+0x1402499e7	cmp     dx, r8w
+0x1402499eb	ja      short loc_140249A2B
+0x1402499ed	movsx   rax, dx
+0x1402499f1	imul    rdx, rax, 220h
+0x1402499f8	lea     rax, off_142C43B80
+0x1402499ff	add     rdx, rax
+0x140249a02	cmp     [rdx+8], r8d
+0x140249a06	ja      short loc_140249A2B
+0x140249a08	mov     eax, [rdx+0Ch]
+0x140249a0b	cmp     eax, 2Dh ; '-'
+0x140249a0e	ja      short loc_140249A2B
+0x140249a10	mov     rcx, 200000004002h
+0x140249a1a	bt      rcx, rax
+0x140249a1e	jnb     short loc_140249A2B
+0x140249a20	cmp     dword ptr [rdx+10h], 54h ; 'T'
+0x140249a24	mov     eax, 2
+0x140249a29	jz      short locret_140249A9F
+0x140249a2b	mov     eax, 1
+0x140249a30	retn
+0x140249a31	cmp     edx, 0C00h
+0x140249a37	jge     short loc_140249A89
+0x140249a39	mov     r8d, 2BFFh
+0x140249a3f	cmp     dx, r8w
+0x140249a43	ja      short loc_140249A83
+0x140249a45	movsx   rax, dx
+0x140249a49	imul    rdx, rax, 220h
+0x140249a50	lea     rax, off_142C43B80
+0x140249a57	add     rdx, rax
+0x140249a5a	cmp     [rdx+8], r8d
+0x140249a5e	ja      short loc_140249A83
+0x140249a60	mov     eax, [rdx+0Ch]
+0x140249a63	cmp     eax, 2Dh ; '-'
+0x140249a66	ja      short loc_140249A83
+0x140249a68	mov     rcx, 200000004002h
+0x140249a72	bt      rcx, rax
+0x140249a76	jnb     short loc_140249A83
+0x140249a78	cmp     dword ptr [rdx+10h], 0Eh
+0x140249a7c	mov     eax, 4
+0x140249a81	jz      short locret_140249A9F
+0x140249a83	mov     eax, 2
+0x140249a88	retn
+0x140249a89	lea     ecx, [rdx-0C00h]
+0x140249a8f	xor     eax, eax
+0x140249a91	cmp     ecx, 0BFFh
+0x140249a97	mov     edx, 3
+0x140249a9c	cmovbe  eax, edx
+0x140249a9f	retn
+=== DECOMPILE sub_1402499C0 0x1402499c0
+__int64 __fastcall sub_1402499C0(__int64 a1, int a2)
+{
+  void ***v2; // rdx
+  unsigned int v3; // eax
+  __int64 v4; // rcx
+  __int64 result; // rax
+  void ***v6; // rdx
+  unsigned int v7; // eax
+  __int64 v8; // rcx
+
+  if ( a2 < 0 )
+    goto LABEL_15;
+  if ( a2 < 2560 )
+  {
+    if ( ((a2 - 2055) & 0xFFFFFFF7) != 0 )
+    {
+      v2 = &(&off_142C43B80)[68 * (__int16)a2];
+      if ( *((_DWORD *)v2 + 2) > 0x2BFFu )
+        return 1;
+      v3 = *((_DWORD *)v2 + 3);
+      if ( v3 > 0x2D )
+        return 1;
+      v4 = 0x200000004002LL;
+      if ( !_bittest64(&v4, (unsigned __int8)v3) )
+        return 1;
+      result = 2;
+      if ( *((_DWORD *)v2 + 4) != 84 )
+        return 1;
+      return result;
+    }
+    goto LABEL_15;
+  }
+  if ( a2 >= 3072 )
+  {
+LABEL_15:
+    result = 0;
+    if ( (unsigned int)(a2 - 3072) <= 0xBFF )
+      return 3;
+    return result;
+  }
+  v6 = &(&off_142C43B80)[68 * (__int16)a2];
+  if ( *((_DWORD *)v6 + 2) > 0x2BFFu )
+    return 2;
+  v7 = *((_DWORD *)v6 + 3);
+  if ( v7 > 0x2D )
+    return 2;
+  v8 = 0x200000004002LL;
+  if ( !_bittest64(&v8, (unsigned __int8)v7) )
+    return 2;
+  result = 4;
+  if ( *((_DWORD *)v6 + 4) != 14 )
+    return 2;
+  return result;
+}
+
+=== XREF callers of sub_1402499C0 0x1402499c0
+  from 0x140249ab0  call    sub_1402499C0
+  from 0x140249c18  call    sub_1402499C0
+  from 0x14024a1c7  call    sub_1402499C0
+  from 0x14024addf  call    sub_1402499C0
+  from 0x140321164  call    sub_1402499C0
+=== XREF callers of sub_140249B80 0x140249b80
+  from 0x140401cbf  call    sub_140249B80
+  from 0x140403e25  call    sub_140249B80
+=== XREF callers of sub_140249CA0 0x140249ca0
+  from 0x140249c6d  call    sub_140249CA0
+STRING aHarmonyrefinem @0x14062f710 = b'[HarmonyRefinement][InsertOption] HARMONY_OPTION_TYPE_ARMOR_INCREASE_NONE_3'
+STRING aHarmonyrefinem_0 @0x14062f760 = b'[HarmonyRefinement][InsertOption] HARMONY_OPTION_TYPE_ARMOR_INCREASE_NONE_12'
+DATAREF 0x142c43b80 from 0x1402499f8
+    written/read from 0x140006651  sub_140006510
+    written/read from 0x14001dbc7  sub_14001D9A0
+    written/read from 0x14001f188  sub_14001F090
+    written/read from 0x14001f3e4  sub_14001F3A0
+    written/read from 0x140027873  sub_140027870
+    written/read from 0x140027bf4  sub_140027B20
+    written/read from 0x14003da63  sub_14003DA40
+    written/read from 0x14005c3fc  sub_14005C3A0
+    written/read from 0x14019f9bc  sub_14019F900
+    written/read from 0x14019fb44  sub_14019FA30
+    written/read from 0x1401ca1c5  sub_1401CA130
+    written/read from 0x1401cd654  sub_1401CD600
+    written/read from 0x1401fc8e4  sub_1401FC860
+    written/read from 0x1402021ae  sub_140201F90
+    written/read from 0x140202b84  sub_140202A00
+    written/read from 0x14020362c  sub_140202A00
+    written/read from 0x140204367  sub_140203840
+    written/read from 0x140204bf4  sub_140204500
+    written/read from 0x140205710  sub_140204F00
+    written/read from 0x140206170  sub_140205880
+    written/read from 0x14020699a  sub_140206460
+    written/read from 0x140207d5f  sub_1402074A0
+    written/read from 0x14020a226  sub_14020A020
+    written/read from 0x14020a35f  sub_14020A020
+    written/read from 0x14020f804  sub_14020F780
+    written/read from 0x14020fcdc  sub_14020F780
+    written/read from 0x140210014  sub_14020FF60
+    written/read from 0x140210182  sub_14020FF60
+    written/read from 0x1402102c5  sub_14020FF60
+    written/read from 0x140210384  sub_14020FF60
+    written/read from 0x1402104c9  sub_14020FF60
+    written/read from 0x140210574  sub_14020FF60
+    written/read from 0x1402106b9  sub_14020FF60
+    written/read from 0x14021076d  sub_14020FF60
+    written/read from 0x1402107ba  sub_14020FF60
+    written/read from 0x1402107d9  sub_14020FF60
+    written/read from 0x140210969  sub_14020FF60
+    written/read from 0x140210edd  sub_14020FF60
+    written/read from 0x1402119a8  sub_140211940
+    written/read from 0x140211c71  sub_140211940
+    written/read from 0x1402126fd  sub_1402126B0
+    written/read from 0x1402129f0  sub_1402126B0
+    written/read from 0x1402138d6  sub_140213850
+    written/read from 0x140213c75  sub_140213850
+    written/read from 0x140214c42  sub_1402146A0
+    written/read from 0x140215489  sub_1402153C0
+    written/read from 0x14021582c  sub_1402153C0
+    written/read from 0x140216a69  sub_1402166E0
+    written/read from 0x140216c6b  sub_1402166E0
+    written/read from 0x140216f34  sub_1402166E0
+    written/read from 0x1402175f0  sub_1402175A0
+    written/read from 0x1402179ee  sub_1402175A0
+    written/read from 0x140217b90  sub_140217B40
+    written/read from 0x140217fbe  sub_140217B40
+    written/read from 0x14021819f  sub_140218110
+    written/read from 0x14021869a  sub_140218110
+    written/read from 0x140218cd4  sub_140218950
+    written/read from 0x1402192a5  sub_140219040
+    written/read from 0x1402193e8  sub_140219320
+    written/read from 0x14021976f  sub_140219320
+    written/read from 0x14021ad3c  sub_14021A940
+    written/read from 0x14021b3f1  sub_14021B080
+    written/read from 0x14021b84d  sub_14021B7F0
+    written/read from 0x14021fbc0  sub_14021ECF0
+    written/read from 0x14022fd48  sub_14022FBA0
+    written/read from 0x14022fe7e  sub_14022FDA0
+    written/read from 0x140231971  sub_140231850
+    written/read from 0x1402327b9  sub_1402323B0
+    written/read from 0x140233d28  sub_140233BC0
+    written/read from 0x14023596c  sub_1402357B0
+    written/read from 0x140235a90  sub_1402359C0
+    written/read from 0x1402375d8  sub_1402374A0
+    written/read from 0x140238254  sub_140237E50
+    written/read from 0x1402397f0  sub_140239680
+    written/read from 0x14024428a  sub_140244230
+    written/read from 0x140244432  sub_140244230
+    written/read from 0x1402499f8  sub_1402499C0
+    written/read from 0x140249a50  sub_1402499C0
+    written/read from 0x14024c8d9  sub_14024BFD0
+    written/read from 0x140274d42  sub_140274BC0
+    written/read from 0x14027573c  sub_1402756A0
+    written/read from 0x14027593b  sub_1402756A0
+    written/read from 0x14027a7f6  sub_14027A630
+    written/read from 0x14027ae19  sub_14027A980
+    written/read from 0x140286d53  sub_140286D30
+    written/read from 0x140286eec  sub_140286D30
+    written/read from 0x140287039  sub_140286D30
+    written/read from 0x1402880df  sub_140287B20
+    written/read from 0x1402885ee  sub_140287B20
+    written/read from 0x1402a8079  sub_1402A8050
+    written/read from 0x1402ab7c4  sub_1402AB610
+    written/read from 0x1402aeec0  sub_1402AEE50
+    written/read from 0x1402b4eaf  sub_1402B4D60
+    written/read from 0x1402bcc0e  sub_1402BC930
+    written/read from 0x1402bccf0  sub_1402BC930
+    written/read from 0x1402c2a43  sub_1402C2990
+    written/read from 0x1402c331a  sub_1402C31B0
+    written/read from 0x1402c34a2  sub_1402C3380
+    written/read from 0x1402c35b1  sub_1402C3380
+    written/read from 0x1402c6bf4  sub_1402C6BA0
+    written/read from 0x1402c6c6f  sub_1402C6BA0
+    written/read from 0x1402c718e  sub_1402C6BA0
+    written/read from 0x1402c8b51  sub_1402C8810
+    written/read from 0x1402c9fee  sub_1402C9EF0
+    written/read from 0x1402ca0c4  sub_1402C9EF0
+    written/read from 0x1402ca540  sub_1402CA410
+    written/read from 0x1402d1f22  sub_1402D1DE0
+    written/read from 0x1402d203e  sub_1402D1F70
+    written/read from 0x1402d26aa  sub_1402D2480
+    written/read from 0x1402fc837  sub_1402FC700
+    written/read from 0x1402fc8d2  sub_1402FC8B0
+    written/read from 0x1402fd4f0  sub_1402FCDD0
+    written/read from 0x1402fdcbd  sub_1402FD5B0
+    written/read from 0x1402fde52  sub_1402FDDA0
+    written/read from 0x1402fe215  sub_1402FDDA0
+    written/read from 0x1402feba2  sub_1402FEAF0
+    written/read from 0x1402ff117  sub_1402FEAF0
+    written/read from 0x1402ff814  sub_1402FF750
+    written/read from 0x14030a8e7  sub_14030A850
+    written/read from 0x14030c236  sub_14030BF10
+    written/read from 0x14030c414  sub_14030BF10
+    written/read from 0x14031dcd1  sub_14031DB20
+    written/read from 0x14031e09c  sub_14031DEF0
+    written/read from 0x140323d67  sub_1403239A0
+    written/read from 0x1403241bb  sub_1403239A0
+    written/read from 0x14032fe25  sub_14032FE00
+    written/read from 0x140331c1f  sub_140331B10
+    written/read from 0x140345042  sub_1403423F0
+    written/read from 0x140349580  sub_140347EB0
+    written/read from 0x14034b285  sub_14034B160
+    written/read from 0x14034b385  sub_14034B160
+    written/read from 0x14034bab2  sub_14034B160
+    written/read from 0x14034bf41  sub_14034B160
+    written/read from 0x140377836  sub_140377800
+    written/read from 0x140377dbf  sub_140377D50
+    written/read from 0x140379175  sub_140379170
+    written/read from 0x140379495  sub_140379490
+    written/read from 0x140379935  sub_140379930
+    written/read from 0x140379ec5  sub_140379EC0
+    written/read from 0x140379fa5  sub_140379FA0
+    written/read from 0x14037a2e5  sub_14037A2E0
+    written/read from 0x14038ff04  sub_14038FE90
+    written/read from 0x140390798  sub_140390730
+    written/read from 0x1403910f0  sub_1403910E0
+    written/read from 0x1403919b6  sub_1403918E0
+    written/read from 0x140391ba4  sub_1403918E0
+    written/read from 0x140391e86  sub_140391E40
+    written/read from 0x140392005  sub_140391E40
+    written/read from 0x140392223  sub_140392170
+    written/read from 0x140393925  sub_140393900
+    written/read from 0x140393c8e  sub_140393C30
+    written/read from 0x140393eb6  sub_140393E20
+    written/read from 0x140393fc9  sub_140393F00
+    written/read from 0x140394438  sub_140394300
+    written/read from 0x1403953fa  sub_140395260
+    written/read from 0x1403958ac  sub_140395740
+    written/read from 0x1403961d5  sub_140395E60
+    written/read from 0x1403966a5  sub_140395E60
+    written/read from 0x1403966f3  sub_140395E60
+    written/read from 0x140396806  sub_140395E60
+    written/read from 0x140396b1e  sub_140395E60
+    written/read from 0x1403970f8  sub_140396E60
+    written/read from 0x14039807b  sub_140397580
+    written/read from 0x14039955b  sub_140399270
+    written/read from 0x14039985c  sub_1403995A0
+    written/read from 0x14039986d  sub_1403995A0
+    written/read from 0x14039abc9  sub_14039A780
+    written/read from 0x14039aec5  sub_14039A780
+    written/read from 0x14039b5b3  sub_14039B160
+    written/read from 0x14039b7e8  sub_14039B160
+    written/read from 0x1403a08b8  sub_1403A08B0
+    written/read from 0x1403ad141  sub_1403ACA60
+    written/read from 0x1403ad22a  sub_1403ACA60
+    written/read from 0x1403ad245  sub_1403ACA60
+    written/read from 0x1403ad250  sub_1403ACA60
+    written/read from 0x1403ad347  sub_1403ACA60
+    written/read from 0x1403adbbe  sub_1403AD470
+    written/read from 0x1403bebfa  sub_1403BEB60
+    written/read from 0x1403bedf2  sub_1403BEB60
+    written/read from 0x1403bef43  sub_1403BEB60
+    written/read from 0x1403befea  sub_1403BEB60
+    written/read from 0x1403bf13d  sub_1403BEB60
+    written/read from 0x1403bf41f  sub_1403BF3D0
+    written/read from 0x1403bf79d  sub_1403BF3D0
+    written/read from 0x1403bf843  sub_1403BF3D0
+    written/read from 0x1403bf8bc  sub_1403BF3D0
+    written/read from 0x1403ec158  sub_1403EBE70
+    written/read from 0x1404003d0  sub_140400300
+    written/read from 0x1404004dd  sub_140400300
+    written/read from 0x1404008db  sub_140400870
+    written/read from 0x140400a5b  sub_1404009F0
+    written/read from 0x14040fde3  sub_14040FDE0
+    written/read from 0x14041199b  sub_140411830
+    written/read from 0x1404123f7  sub_1404122A0
+    written/read from 0x1404164ff  sub_1404162C0
+    written/read from 0x14041651b  sub_1404162C0
+    written/read from 0x14041653a  sub_1404162C0
+    written/read from 0x140416556  sub_1404162C0
+    written/read from 0x1404165bd  sub_1404162C0
+    written/read from 0x1404165d9  sub_1404162C0
+    written/read from 0x1404165f5  sub_1404162C0
+    written/read from 0x140418ba2  sub_1404162C0
+    written/read from 0x140423add  sub_140423A70
+    written/read from 0x140423dcc  sub_140423CE0
+    written/read from 0x14042f642  sub_14042F400
+    written/read from 0x140435f2c  sub_140435AA0
+    written/read from 0x140435fd0  sub_140435AA0
+    written/read from 0x14043d9c8  sub_14043D8F0
+    written/read from 0x14045beb6  sub_14045BE30
+    written/read from 0x14045c282  sub_14045BE30
+    written/read from 0x140493cde  sub_1404939D0
+    written/read from 0x140493d97  sub_140493D70
+    written/read from 0x140496651  sub_1404960F0
+    written/read from 0x140496cc3  sub_1404960F0
+    written/read from 0x140497413  sub_1404960F0
+    written/read from 0x140497c35  sub_1404975D0
+    written/read from 0x140498313  sub_1404975D0
+    written/read from 0x140498666  sub_1404975D0
+    written/read from 0x140499fc0  sub_140499780
+    written/read from 0x14049a74e  sub_140499780
+    written/read from 0x14049ab10  sub_140499780
+    written/read from 0x14049ba73  sub_14049AC80
+    written/read from 0x14049bdd3  sub_14049AC80
+    written/read from 0x1404a33ed  sub_1404A31B0
+    written/read from 0x1404bb745  sub_1404BB680
+    written/read from 0x1404bb7e8  sub_1404BB680
+    written/read from 0x1404bb86f  sub_1404BB680
+    written/read from 0x1404bb8c9  sub_1404BB680
+    written/read from 0x1404bb93b  sub_1404BB680
+    written/read from 0x1404bfd61  sub_1404BFD20
+    written/read from 0x1404bfe5b  sub_1404BFD20
+    written/read from 0x1404c0233  sub_1404C00C0
+    written/read from 0x1404c0425  sub_1404C00C0
+    written/read from 0x1404c05cf  sub_1404C00C0
+    written/read from 0x1404c0779  sub_1404C0620
+    written/read from 0x1404c095b  sub_1404C0620
+    written/read from 0x1404c4eed  sub_1404C49B0
+    written/read from 0x1404d774e  sub_1404D6B30
+    written/read from 0x1404d7771  sub_1404D6B30
+    written/read from 0x1404dce25  sub_1404DCCB0
+    written/read from 0x1404dce44  sub_1404DCCB0
+    written/read from 0x1404e863d  sub_1404E7C40
+    written/read from 0x1404e86e5  sub_1404E7C40
+    written/read from 0x1404e89dc  sub_1404E7C40
+    written/read from 0x1404e8aa0  sub_1404E7C40
+    written/read from 0x1404ead24  sub_1404EAC60
+    written/read from 0x1404eb38a  sub_1404EB2B0
+    written/read from 0x1404eb3e0  sub_1404EB2B0
+    written/read from 0x140513007  sub_140513000

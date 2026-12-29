@@ -1,0 +1,117 @@
+A-01	A	一致		静态初始化族与连接槽池预分配
+A-02	A	一致		启动主体链（ini 装载→TCP/UDP 监听→后台任务→主循环）
+A-03	A	有差	低	TCP 监听启动参数与线程模型（listen backlog/worker 数/成功日志）
+A-04	A	一致		UDP 监听启动（socket/bind/收包线程）
+A-05	A	未复刻		GUI 窗口/标题横幅/STANDBY-ACTIVE 模式灯
+A-06	A	一致		30 分钟连接寿命踢出（timer 'f' ConnectServerTimeoutProc）
+A-07	A	未复刻		崩溃转储 minidump
+A-08	A	有差	低	ini 路径解析基准
+A-09	A	一致		ini 段名唯一性（ConnectServerInfo）
+A-10	A	一致		ini 读取 API 语义复刻（ANSI/base-0/注释/大小写/回退）
+A-11	A	一致		端口/并发/速率类键（TCP/UDP/MaxIpConnection/MaxPacketPerSecond/UseControlIP）
+A-12	A	有差	中	MaxIpConnection=0 语义（原生全拒 vs 我方 clamp 1）
+A-13	A	有差	低	布尔门控值语义（原生 cmp ...,1 vs 我方 !=0）
+A-14	A	有差	高	JoinServer 键的真实用途（出站 TCP 拨号 ::s）
+A-15	A	一致		ODBC/建号类键（死键面）
+A-16	A	一致		版本/更新类键读取（Version/VersionFile/HostURL/FTP*）
+A-17	A	有差	中	ini 模板缺省值与随盘 ini 的差异
+A-18	A	未复刻		授权类键（CustomerName/HardwareId/Serial/Europe/NewLicenseServer）
+A-19	A	证据不足		Launcher 类键（LauncherSwitch/LauncherWEBZEN_enabledFristConnection）
+A-20	A	一致		AntiDDosLogs 键（复数优先+单数回退）
+A-21	A	一致		DisconnectLog 键
+A-22	A	一致		ServerList.dat 硬编码文件名 vs ServerListPath 扩展键
+A-23	A	有差	低	我方扩展键面（7 键）
+A-24	A	有差	低	监听/网络失败诊断日志行（[SocketManager]/*Udp failed 族）
+A-25	A	一致		LOG 行格式（HH:MM:SS 无级别 + CRLF）
+A-26	A	有差	低	日志文件命名与按日滚动
+A-27	A	有差	中	双槽落盘结构（PACKET_LOG vs 原生第二槽）
+A-28	A	未复刻		Save IPS 封禁名单导出（GUI）
+A-29	A	未复刻		39 项日志环形缓冲与级别槽
+A-30	A	未复刻		控制台回显
+A-31	A	一致		关键日志文案逐字对账（started/online/offline/busy/Disconnect）
+A-32	A	有差	中	终止/关停流程（确认对话框 vs CancelKeyPress/stop.request）
+A-33	A	未复刻		stop.request 文件设施
+A-34	A	未复刻		status.json 运行状态观测
+A-35	A	未复刻		CLI 参数面（--self-test/--config/--port/--run-for-ms 等）
+B-01	B	一致	—	accept 后 greeting C1 04 00 01
+B-02	B	一致	—	accept 三门顺序（AntiDDos→MaxIpConnection→slot）
+B-03	B	加严	P2	UseControlIP=off 时原生连带短路 AntiDDos
+B-04	B	有差	P2	MaxIpConnection 边界与 0 语义
+B-05	B	一致	—	槽位池 10000×112B
+B-06	B	有差	P2	槽位选择策略（最旧>10s 优先+游标环形+满扫丢弃）
+B-07	B	一致	—	入口缓冲<3 → type4+close（line 301）
+B-08	B	一致	—	头非 C1/C2 → type4+close（line 333，无日志）
+B-09	B	一致	—	帧长<3 → [1] size error 日志+close（不写 type）
+B-10	B	一致	—	帧长>0x800 → [2] size error 日志+close（不写 type，两空格）
+B-11	B	有差	P1	非 C1/C2 头+坏尺寸的组合：门序倒置
+B-12	B	一致	—	白名单 head/sub 集合（0x01FF/0x05/0xF4 03|06/0xFE 00）
+B-13	B	一致	—	白名单拒绝 → invalid packet 日志+type3（line 353）
+B-14	B	一致	—	限速 1s 固定窗 + >= 边界（line 368，无日志）
+B-15	B	一致	—	限速位置：白名单之后、仅完整帧计数
+B-16	B	一致	—	0xFE keepalive：DefPack 日志+永不回帧
+B-17	B	未复刻	原版缺陷	C2 声明 3 短帧：原生读未初始化内存
+B-18	B	未复刻	原版缺陷	C1 声明 3 / 1-2 字节尾巴：同类原生越界读
+B-19	B	有差	P2	DataRecv 出口：2056B 队列+worker vs 内联分发
+B-20	B	有差	P2	decoder 缓冲阀 2×MaximumPacketSize（主侧独有）
+B-21	B	有差	P2	recv 缓冲容量（原生 2048B/槽 vs 主侧 0x2400+常驻）
+B-22	B	缺失	P2	DataSend 2048 上限 + Type1/Type2 日志 + 480/450 审计
+B-23	B	一致	—	WSARecv 失败路径（日志+715 审计）
+B-24	B	一致	—	断开即重置槽位（+88/+104/HWID/DisconnectLog 门）
+B-25	B	一致	—	槽位耗尽丢弃（静默 close，无 kick）
+B-26	B	一致	—	AntiDDos 与并发两套独立计数
+B-27	B	有差	P1	_ipCounts 在槽位耗尽路径不回滚（泄漏）
+B-28	B	一致	—	0x38 DEVS 帧在客户端面处置
+B-29	B	未复刻	P2	内部 [Connection] 链路 socket 工具族（2F70/2FB0/3160/32F0/34B0）
+B-30	B	一致	—	每 IP 并发计数时机（+1 槽初始化 / -1 断开）
+C-01	C	一致		0x05 版本闸门帧长门：仅 raw[1]==6（C1 06 05 v1 v2 v3）进入比较/回帧，其他长度静默 return
+C-02	C	一致		0x05 版本比较位：raw[3..5] vs sscanf(ini Version, "%u.%u.%u") 三元组，按帧起点偏移
+C-03	C	一致		版本匹配回帧：4 字节 C1 04 02 01（int 16909505 = 0x010204C1）
+C-04	C	一致		C1 A8 信封：C1 A8 05 ver[3] + 162B 正文；四段 XOR {FC,CF,AB}（0..99 / 102..121 / 122..141 / 142..161）相位分段重启；100..101 明文 u16LE
+C-05	C	一致		A8 正文五字段来源/顺序/容量：HostURL[100] | FTPPort u16LE 明文 | FTPLogin[20] | FTPPasswd[20] | VersionFile[20]，有界拷贝+强制 NUL
+C-06	C	一致		A8 正文静态不可得 ⇒ 主侧'不发明帧'姿态：信封照抄 + 正文走活体抓取 hex（VersionMismatchBodyHex）或 ini 五键回退
+C-07	C	一致		分发器入口：case 5 → sub_140004B90(整帧指针, slot, 5)，帧偏移从帧起点起算
+C-08	C	一致		HWID 帧解析：sub==0xFF 门 + 74B XOR {FD,48,FF} + C 串 + regex ^[0-9A-F]{8}(-[0-9A-F]{8}){7}$
+C-09	C	一致		HWID 帧校验失败回执点：enabledType 4 + caller "CGHardwareIdRecv" + line 0x162（354）
+C-10	C	一致		HWID regex 引擎簇（sub_140005110/0x140005350/0x1400053D0/0x140005510/0x140005580/0x1400055F0/0x1400058F0/0x140005DC0/0x140009390）= MSVC std::regex 实现，非 digest、非帧工具族
+C-11	C	一致		main.devs 客户端握手：CS 二进制零引用（客户端侧文件，非 CS 职责）
+C-12	C	一致		CS 向客户端传递服务器地址的机制 + 192.168.200.100:44405 承载链
+C-13	C	有差	P2	Version 键未配置时的闸门行为：原生回 A8（默认 1.05.91）vs 主侧只记日志（gate OFF）
+C-14	C	一致		version.dat 文件本体：服务端从不打开；VersionFile 仅是 A8 正文里的文件名字符串
+C-15	C	证据不足	P3	FTPPort >65535 时的截断/回绕语义（原生 ini 写入者在 VM 内，未证）
+D-01	D	一致	—	ServerList.dat 六 token 记录解析与 end 终止符
+D-02	D	一致	—	MemScript 词法（token 流：空白/注释/引号串）
+D-03	D	一致	—	PasiveServer 列语义（加载器 opaque；wire 侧携带已定案 → A-5 落码闭合 2026-11-04，剩真客户端对拍，见总账 §二）
+D-04	D	有差	P2	重复 server code 的首行胜出
+D-05	D	一致	—	ServerList.dat 编码（BOM/UTF-8/CP936 回退）
+D-06	D	一致	—	加载失败保留旧表与成功日志
+D-07	D	一致	—	F4 06 服务器列表帧布局
+D-08	D	一致	—	F4 06 四道门（与 F4 03 gate-for-gate）
+D-09	D	一致	—	F4 06 伴随帧 C2 00 08 FF 01 00 00 00
+D-10	D	一致	—	F4 03 连接信息帧布局（C1 16 + 16B 地址 + u16LE 端口）
+D-11	D	一致	—	F4 03 门禁与静默丢弃
+D-12	D	有差	P2	UDP 心跳接入（帧模型与字段）
+D-13	D	有差	P3	上/下线日志语义（online 复燃与未知 code）
+D-14	D	一致	—	CheckJoinServerState busy 日志与 0x400 阈值
+D-15	D	一致	—	定时器 0x64 健康巡检（10s 离线判定、只报一次）
+D-16	D	一致	—	定时器 'f' ConnectServerTimeoutProc（绝对连接寿命 0x493E0）
+D-17	D	有差	P2	热重载（触发方式与重载保留面）
+D-18	D	有差	P2	RequireJoinServerForList 开关（JS 门可关，有意分歧）
+D-19	D	缺失	P1	F4 门② ::s≠-1（CS→JS TCP 链）缺失
+D-20	D	证据不足	P3	F4 06 条目顺序（文件序 vs map 键序）
+E-01	E	一致		AntiDDos 双层表结构：封禁表（qword_14062BBE8，0x88B 节点，key=完整 IPv4 串）与并发表（::Block，0x58B 节点）互不同源
+E-02	E	一致		准入判定链 fnCondition：UseControlIP 总开关（0=CF_ACCEPT 全放行）→ 封禁表 type==4 拒 → 并发 count < MaxIpConnection（严格 <）
+E-03	E	一致		自动封禁梯子 sub_1400013F0：首见自插 count=1 直接放行（不耗 strike）；type==4 拒；(count<5||type!=0) 且 (type!=0||++strike<5) → count++ 放行；否则 type=4 拒（第 6 次连接）
+E-04	E	一致		enabledType 语义集合 {0,1,2,3,4} 与 sub_140001920 全语义：无条件覆盖 type@128 + 内嵌断连 sub_140010900 + BA990 日志；未命中 IP=no-op；3=软封/4=硬封差别全在下游梯子
+E-05	E	一致		违规写入点五处：DataRecv 301(剩<3,type4) / 333(头非 C1C2,type4) / 353(非法 head/sub,type3) / 368(超速,type3) + CGHardwareIdRecv 354(HWID 正则败,type4)
+E-06	E	一致		DataRecv 白名单 + 每连接 1s 定窗限速：窗口 >0x3E8 重置，++count >= word_14062BA78（MaxPacketPerSecond，实机 15）→ type3+断
+E-07	E	一致		断连审计 sub_140010900 本体：加锁→边界(idx<=9999)→closesocket→并发表 --→清槽→HWID←"none"→+88/+104=GetTickCount→BA998(DisconnectLog) 日志；不碰封禁表
+E-08	E	有差	P3	UseControlIP=0 时原生 fnCondition 整体短路（梯子不插不判、1920 对未命中 IP no-op ⇒ 违规也不断连）；主侧 ban 表仍 armed
+E-09	E	有差	P3	MaxIpConnection=0 的反向语义：原生=新 IP 一律拒（未命中 v14=(limit!=0)=false → return 1 REJECT）；主侧 clamp [1,10000]，0→1
+E-10	E	一致		每 IP 并发计数生命周期：::Block init（0x140001090）→握手 ++（sub_14000DC40 ← sub_140002CF0）→断线 --/erase（sub_14000DF50 ← sub_140010900，归零摘树）
+E-11	E	一致		HWID 登记语义 sub_140001CB0：守卫 节点存在 && type@128==0 && HWID size@104==0 ⇒ 写 HWID（槽+32/节点+88）+ type=1 + 93B 授权帧 + BA990 日志；不动 count/strike/tick
+E-12	E	未复刻	P3	HWID 登记成功后的 93B 授权链帧 C1 5D 50 + ip[16] + hwid[74]（sub_1400032F0 → off_1400230E0）未复刻
+E-13	E	未复刻	P2	0x05 版本路径的 IP 放行副作用：dword_14062B994==1 时 sub_140001B10(ip) 置 type=2（在版本比较之前，仅 raw[1]==6 帧）
+E-14	E	有差	P3	手动封禁表加载面：原版无 ban 文件、无加载器、无 AllowableIpList（唯一文件读=ServerList.dat；Save IPS=写日志通道；重启即清空）；主侧 BannedIpList.txt 为运营扩展
+E-15	E	未复刻	P3	GUI 面板面（DialogFunc 0x1400043A0）：列表 dump 格式串 / Save IPS *%s（type∈{3,4}）/ Allow IP 置 type2 / MessageBox 文案——主侧无 GUI
+E-16	E	一致		10000 槽池（112B/槽）与偷槽逻辑：原生先找断开>10s 的最旧槽、再找空槽、都没有才 close 新连接
+E-17	E	一致		断连调用点全表 7 处（全部经 sub_140010900，日志门 BA998）：AntiDDos 封禁/超时清扫 300s/DataSend 积压>4096/OnSend 失败/AcceptThread Recv 失败/WorkerThread 0 字节/OnRecv 失败

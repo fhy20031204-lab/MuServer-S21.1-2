@@ -1,0 +1,229 @@
+{
+  "batch": "DSM06",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildBroadcast31@44": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "旧季无对应", "diff": "S9.5 用 m_bGSHasData 惰性重推整张公会表，不发 31B 服务器组广播帧", "evidence": "DataServer/EDSprotocol.cpp:582"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5，无该帧", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 ESProtocol 无 31B 组播回显支", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 公会职责只到建会/成员/关系/积分/公告", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41006-41043 (sub_140042ED0 case 2, local_b8/local_b2=0xe00200)", "diff": "原版逐字节把 req[10..16]/req[17..20]/req[21..28]/req[29] 拼进帧 [10..29] 并 uStack_9a=0；主侧整段透传等价，且 req 短于 10 时不读（原版无此安全网）"},
+      "overall": "一致", "severity": "",
+      "note": "op2 的 31B 服务器组广播载荷：整段透传请求 [10..29]、尾字节清零，与原版 case 2 逐字段等价；20 槽广播由调用方负责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildAddMemberFrame@138": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildMemberAdd"], "verdict": "一致", "diff": "S9.5 用 pServer=本服码，S21 用离线记录里存的发送方 ServerCode，语义同", "evidence": "DataServer/EDSprotocol.cpp:1781-1830"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildMemberAdd"], "verdict": "一致", "diff": "同族同名，行号后移", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1808"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildMemberAdd"], "verdict": "一致", "diff": "S13 pMsg.pServer=GetServerCodeByName(MemberID) 与我方 recordCode 同源同义", "evidence": "DataServer/DataServer/ESProtocol.cpp:257-291"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberAddRequest"], "verdict": "一致", "diff": "S16 以 guild GUID + slot + result 表达同一事实，无名字回显（身份标识代际差）", "evidence": "Server_Link/GuildMgr.cpp:460-522"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41271-41323 (case 0x32 预填 + v17=sub_14001B2C0→帧[34..35])", "diff": "[10]result/[11]origin/[12..13]req[30..31]/[14..21]公会名/[22]名第9字节/[23..33]成员名/[34..35]recordCode(miss=0xFFFF) 逐项对上；原版未赋值区主侧清零属已接受漂移"},
+      "overall": "一致", "severity": "",
+      "note": "op50 加成员回帧 36B：结果+本服/别服标志+公会名+成员名+成员服务器码，信息集合与四季及原版等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildSnapshotFrame@163": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGGuildMasterListSend"], "verdict": "一致", "diff": "S9.5 头字段序（type/name/master/rival号+名/union号/Mark32/Number/score/count）与本帧同集合，偏移不同", "evidence": "DataServer/EDSprotocol.cpp:1141-1218"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGGuildMasterListSend"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1157"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::DGGuildMasterListRecv"], "verdict": "一致", "diff": "同一 0x36 职责（整会成员快照，按号取记录后广播）", "evidence": "DataServer/DataServer/ESProtocol.cpp:703"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无整会成员快照帧，公会数据随角色/成员事件增量下发", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42343-42714 (FUN_140044570)", "diff": "逐槽核对：[12..15]=Number、[16..24]=G_Name9、[25..35]=Master11、[36..67]=Mark32、[68..71]=Score、[72]=Type、[76..79]=Union、[80..83]=Rival、[84..92]=敌对会名9、[93]=行数、行 14B(名11+状态1+服码2) 全对齐；[10..11] 原版亦未赋值，两收件人形态相同"},
+      "overall": "一致", "severity": "",
+      "note": "op54/0x36 公会快照：96B 头 + 14B×N 成员行，承载字段集合与 S9.5/S12/S13 及原版一致，成员上限同为 80。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildRelationSnapshotFrame@192": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipListSend"], "verdict": "一致", "diff": "0xE7 EXSDHP_UNION_RELATIONSHIP_LIST 同样承载 关系类型+首领号+首领名+成员数+成员号数组；本仓帧长 428 与旧季结构长度差属表达差", "evidence": "DataServer/EDSprotocol.cpp:2542-2695"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipListSend"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2584"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::DGRelationShipListRecv"], "verdict": "一致", "diff": "btFlag 逐槽 (n==index?1:0) 即本帧 [10]origin，type/count/号数组同集合", "evidence": "DataServer/DataServer/ESProtocol.cpp:785-820"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 关系回执只回 result，不广播联盟/敌对名单快照", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42721-42816 (FUN_140044c60)", "diff": "[10]=槽是否请求方、[11]=type、[12]=count、[13..21]=记录+0x11 会名、[24..27]=GuildNumber、[28+4i]=号数组，type1≤5 / type2=1 全部对上；开放线索在本帧复核成立：本仓只在查询/快照支(404/413/860/867)调用，op229/230/235 成功路径未接此腿，且原版 416B 0xE8 关系通知(CGuildE0Handler.cs:1347 亦注明未接)在本仓无调用点"},
+      "overall": "一致", "severity": "",
+      "note": "0xE7 关系名单快照 428B：构造器与原版/旧季信息集合等价；缺口在调用侧腿数（已登记开放线索，不重复计）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::WriteHeader@208": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::PHeadSetW/PHeadSetB"], "verdict": "一致", "diff": "旧季用宏写 h.type/h.size，本仓直接落 38/len(LE u32)/F9/sub/tag7/head/0，职责同", "evidence": "DataServer/EDSprotocol.cpp:2548"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::PHeadSetW"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2590"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::pMsg.h.set"], "verdict": "一致", "diff": "S13 h.set(0xE9,0) 双字节长度拆分等价", "evidence": "DataServer/DataServer/ESProtocol.cpp:581"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::pMsg.h.get_size"], "verdict": "一致", "diff": "S16 SL_PACKET 头自洽，长度自算", "evidence": "Server_Link/GuildMgr.cpp:613"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42688-42689 (0x38/len/0xf9/0x36/0xe0 三元组)", "diff": "长度取 f.Length 实时值，帧头与实际帧长恒自洽，比原版更严"},
+      "overall": "一致", "severity": "",
+      "note": "0xE0 族帧头写入器：38·len·F9·00·tag7·E0·00，纯载体；四季同职责头设置设施。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::WriteFixed@215": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::strncpy(sz,src,n)"], "verdict": "一致", "diff": "旧季 strncpy 定长槽拷贝，本仓 GBK 编码后按槽截断/补零", "evidence": "DataServer/EDSprotocol.cpp:1157-1170"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::strncpy"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1170"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::memcpy(dst,src,sizeof(dst))"], "verdict": "一致", "diff": "S13 直接 memcpy 整槽，短名时带入源尾部；本仓补零更干净", "evidence": "DataServer/DataServer/ESProtocol.cpp:621"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::memcpy(&pMsg.to_add,&lpMsg->to_add)"], "verdict": "一致", "diff": "S16 名字随结构体整体拷贝", "evidence": "Server_Link/GuildMgr.cpp:465"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42395-42397 (8B+4B 分块写定长名槽)", "diff": "原版把记录里的裸字节搬进槽，本仓从字符串重编码；null 处理与越界拒绝是新增安全网，不改字段宽度"},
+      "overall": "一致", "severity": "",
+      "note": "定长名字槽写入器（GBK 编码、截断、补零），纯载体；value 为 null 时按空串处理，比原版更稳。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildRelationWriteFrame@245": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsJoin"], "verdict": "一致", "diff": "0xE5 RESULT 同集合：类型/双方公会号/双方用户索引/result/双方会名（会名仅在两会都命中时填）", "evidence": "DataServer/EDSprotocol.cpp:2078-2136"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsJoin"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2109"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDRelationShipReqJoin"], "verdict": "一致", "diff": "S13 失败即单发、成功才填两会名，与本仓 guildNameA/B 传 null 的口径同", "evidence": "DataServer/DataServer/ESProtocol.cpp:491-540"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest"], "verdict": "一致", "diff": "S16 用 operation 位把结盟/清关系合成一帧并广播全体，无会名回显（代际表达差）", "evidence": "Server_Link/GuildMgr.cpp:594-654"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41752-41778、41878-41909 (case 0xE5 帧基址 local_88, 48B)", "diff": "[10]origin/[12..15]两用户索引/[16]result/[17]类型/[20..27]A、B 公会号/[28..36]A 名/[37..45]B 名 逐段对上；开放线索复核成立：成功路径只发本帧，未接 428B 0xE7 快照腿与 416B 0xE8 关系通知"},
+      "overall": "一致", "severity": "",
+      "note": "op229 结盟/宣战回执 48B：结果+类型+双方公会号+双方会名+origin，与四季及原版承载集合等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildClearRelationFrame@275": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff"], "verdict": "一致", "diff": "0xE6 RESULT 同集合（类型/双方公会号/双方索引/result/flag），旧帧带两索引本仓以 [12..15] 回显", "evidence": "DataServer/EDSprotocol.cpp:2138-2197"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2170"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDUnionBreakOff"], "verdict": "一致", "diff": "职责同（退盟/停战回执 + result）", "evidence": "DataServer/DataServer/ESProtocol.cpp:541"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest"], "verdict": "一致", "diff": "S16 operation!=0 走 break 支，同一帧承载结盟与解盟", "evidence": "Server_Link/GuildMgr.cpp:620-650"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41779-41818 (case 0xE6 帧基址 local_b8, 28B)", "diff": "[10]origin/[12..15]索引回显/[16]result/[17]类型/[20..23]公会号/[24..27]对方号 对上；开放线索复核成立：本支成功路径同样未接 0xE7 名单与 0xE8 通知腿"},
+      "overall": "一致", "severity": "",
+      "note": "op230 清关系回执 28B：结果+类型+公会号对，承载集合与四季/原版等价，无额外字段。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildLeaveUnionFrame@303": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsKickOutUnionMember"], "verdict": "一致", "diff": "0xEB RESULT 同集合：类型/result/首领会名/成员会名/请求索引/flag", "evidence": "DataServer/EDSprotocol.cpp:2753-2807"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsKickOutUnionMember"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2798"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDRelationShipReqKickOutUnionMember"], "verdict": "一致", "diff": "pMsg.h.set(0xEB,0x01) 与本帧 [6]=0x01 同源；btFlag 逐槽即 origin", "evidence": "DataServer/DataServer/ESProtocol.cpp:644-676"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 联盟为二元结构，除盟走 RelationshipRequest 的 break 位，无按首领名除名的回执帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41822-41871 (case 0xEB, local_b2=0xe0eb01, 34B)", "diff": "[6]=1 门控、[10]origin、[12..13]索引、[14]类型、[15]result、[16..24]首领名、[25..33]成员名 全对上；[11] 原版未赋值⇒清零；开放线索复核成立：本支也未接 0xE7/0xE8 腿"},
+      "overall": "一致", "severity": "",
+      "note": "op235 联盟除名回执 34B：双会名+类型+结果+origin，帧头 [6]=1 与 S13/native 常量一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildDeleteMemberFrame@365": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildMemberDel"], "verdict": "一致", "diff": "0x33 RESULT 同集合：result/flag(=origin)/NumberH/L/公会名/成员名", "evidence": "DataServer/EDSprotocol.cpp:1987-2057"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildMemberDel"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2016"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildMemberDel"], "verdict": "一致", "diff": "pMsg.Flag=(n==index)?1:0 与本帧 [11]origin 同义", "evidence": "DataServer/DataServer/ESProtocol.cpp:293-325"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberDelRequest"], "verdict": "一致", "diff": "S16 回 guild GUID+成员 GUID 并 SendPacketAll，身份表达不同", "evidence": "Server_Link/GuildMgr.cpp:524-562"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41475-41520 区段 (sub_140042ED0 case 49, 34B, 帧基址 n56)", "diff": "[10]result/[11]origin/[12..13]req[10..11]/[14..33]=req[12..31] 连续回显（QWORD+BYTE+QWORD+DWORD 分段拼出），逐项对上"},
+      "overall": "一致", "severity": "",
+      "note": "op51 删成员回帧 34B：结果+origin+请求字段连续回显，承载集合与四季及原版等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateScoreFrame@385": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGGuildScoreUpdate"], "verdict": "一致", "diff": "旧季直接原样转发 aRecv（会名+积分）广播全体，同样无 result", "evidence": "DataServer/EDSprotocol.cpp:1539-1565"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGGuildScoreUpdate"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1562"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::DGGuildScoreUpdate"], "verdict": "一致", "diff": "写成功后广播 GuildName+Score，无 flag", "evidence": "DataServer/DataServer/ESProtocol.cpp:349-369"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::Score"], "verdict": "一致", "diff": "S16 落库后 SendPacketAll(Packet) 原样广播，形态完全相同", "evidence": "Server_Link/GuildMgr.cpp:656-677"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41560-41600 区段 (case 53, 24B, [10..17]QWORD+[18]+[20..23])", "diff": "无 result/无 origin 与原版一致；[19] 原版未赋值⇒主侧清零（已接受漂移）"},
+      "overall": "一致", "severity": "",
+      "note": "op55 积分回帧 24B：纯请求字段回显（会名+积分），四季与原版同为无结果码广播。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateNoticeFrame@405": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildNoticeSave"], "verdict": "一致", "diff": "旧季原样转发公告包并广播全体，无 result", "evidence": "DataServer/EDSprotocol.cpp:1567-1600"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildNoticeSave"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1590"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildNoticeSave"], "verdict": "一致", "diff": "广播会名+公告文本", "evidence": "DataServer/DataServer/ESProtocol.cpp:371-391"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::Notice"], "verdict": "一致", "diff": "S16 base64 落库后 SendPacketAll(Packet)，回帧形态同", "evidence": "Server_Link/GuildMgr.cpp:679-693"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41650-41690 区段 (case 54, 79B, 四段 OWORD/QWORD 拼成 req[10..78] 连续回显)", "diff": "本仓 69 次逐字节拷贝等价于原版分段拷贝，净效果同；无 result"},
+      "overall": "一致", "severity": "",
+      "note": "op56 公告回帧 79B：请求 [10..78] 连续回显，四季与原版都只广播不落结果码。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberStatusFrame@421": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildReqAssignStatus"], "verdict": "一致", "diff": "0xE1 RESULT 同集合：result/flag(=origin)/索引/新状态/类型/公会名/目标名", "evidence": "DataServer/EDSprotocol.cpp:1670-1713"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildReqAssignStatus"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1694"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildReqAssignStatus"], "verdict": "一致", "diff": "两支都广播、btFlag 逐槽，与本帧 origin 语义同", "evidence": "DataServer/DataServer/ESProtocol.cpp:435-463"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::MemberStatusRequest"], "verdict": "一致", "diff": "S16 按 guild GUID+name+status 广播，无索引回显", "evidence": "Server_Link/GuildMgr.cpp:564-592"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41520-41560 区段 (case 223, 38B, v146[0]=origin/v146[5]=result)", "diff": "[10]origin/[12..14]/[15]result/[16]新状态/[17..36]req[14..33] 连续回显 对上；[11][37] 原版未赋值⇒清零"},
+      "overall": "一致", "severity": "",
+      "note": "op225 成员状态回帧 38B：结果+origin+新状态+会名/目标名回显，与四季及原版承载等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildTypeFrame@446": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildReqAssignType"], "verdict": "一致", "diff": "0xE2 RESULT 同集合：result/flag/索引/新类型/公会名", "evidence": "DataServer/EDSprotocol.cpp:1715-1756"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildReqAssignType"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1740"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildReqAssignType"], "verdict": "一致", "diff": "广播全服 + btFlag 逐槽", "evidence": "DataServer/DataServer/ESProtocol.cpp:465-489"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 ServerLink 无公会类型(G_Type)写入回执职责，类型在建会/属性表内处理", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41480-41520 区段 (case 224, 26B, v146[5]=v105)", "diff": "[10]origin/[12..14]/[15]result/[16..24]req[13..21] 对上；扫不到也发帧由调用方保证；[11][25] 未赋值⇒清零"},
+      "overall": "一致", "severity": "",
+      "note": "op226 公会类型回帧 26B：结果+origin+新类型+会名回显，与 S9.5/S12/S13 及原版等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildRelay88Frame@470": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildServerGroupChattingSend", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDUnionServerGroupChattingSend"], "verdict": "一致", "diff": "旧季两支都是把收到的包原样转发给其余服务器（i!=aIndex），零解析", "evidence": "DataServer/EDSprotocol.cpp:1602-1644"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildServerGroupChattingSend"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1626"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDGuildServerGroupChattingSend", "DataServer/DataServer/ESProtocol.cpp::GDUnionServerGroupChattingSend"], "verdict": "一致", "diff": "S13 重建 RECV 结构（会号/联盟号+角色名+聊天文本）广播，字段集合与本帧透传的 75B 同", "evidence": "DataServer/DataServer/ESProtocol.cpp:393-433"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 公会族无 0x50/0x51 聊天中继 op（聊天走别的通道）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41706-41744、41745-41783 (case 78/79, 88B, 无 SQL/result/origin)", "diff": "[12..86] 连续透传 req[12..86] 与原版 75B 搬运等价；[10][11][87] 原版未赋值⇒清零；两 case 仅 tag7 之差"},
+      "overall": "一致", "severity": "",
+      "note": "op80/81 公会与联盟聊天 88B 中继帧：纯透传不构造授权信息，与四季同族中继职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberGuildFrame@492": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendGuildMemberInfo"], "verdict": "一致", "diff": "0x35 SDHP_GUILDMEMBER_INFO 同集合：会名/成员名/状态/类型/pServer(服务器码)；字段序不同属表达差", "evidence": "DataServer/EDSprotocol.cpp:1052-1119"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendGuildMemberInfo"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1065"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::DGGuildMemberInfo"], "verdict": "一致", "diff": "形参 (GuildName,MemberID,Status,Type,Server) 与本帧 [10..18]/[19..29]/[30]/[31]/[32] 一一对应", "evidence": "DataServer/DataServer/ESProtocol.cpp:678-700"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无按成员反查公会身份的 0x35 广播帧（角色登录时随 GuildMgr 结构同步）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42297-42337 (FUN_1400444b0, 34B)", "diff": "[10..18]=记录+0x11 会名9、[19..29]=成员名11（本重载取 req[12..22] 分段）、[30]=成员槽+11、[31]=记录+16、[32..33]=(u16)(u8)名字码 全对上；名字码=离线记录的服务器码，调用方传 ReadOfflineRecordCode(name)"},
+      "overall": "一致", "severity": "",
+      "note": "op53 身份广播 34B（请求源成员名）：会名+成员名+状态+类型+服务器码，与四季及原版承载等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberGuildFrame@504": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendGuildMemberInfo"], "verdict": "一致", "diff": "同 0x35 职责，名字以 C 串入参（旧季也是从内存记录取串）", "evidence": "DataServer/EDSprotocol.cpp:1078-1100"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendGuildMemberInfo"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1090"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::DGGuildMemberInfo"], "verdict": "一致", "diff": "同 0x35", "evidence": "DataServer/DataServer/ESProtocol.cpp:678-700"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无此回帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42297-42337 (FUN_1400444b0 param_3 由 case 0x30 传 req+19=Master)", "diff": "op48 用主名入参版与原版 a3=req+19 取 Master 的写法一致，帧布局同上；本重载无越界风险（CopyName 定长截断）"},
+      "overall": "一致", "severity": "",
+      "note": "op48 身份广播 34B（字符串主名入参）：与 492 重载同帧不同源，字段集合与原版/旧季等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames.UnionInfoRow::UnionInfoRow@522": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "一致", "diff": "旧行 = {btMemberNum, Mark[32], szGuildName}，本 record 三字段承载同集合", "evidence": "DataServer/EDSprotocol.cpp:2255-2270"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2232"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.h::EXSDHP_UNION_LIST"], "verdict": "一致", "diff": "struct{BYTE btMemberNum; BYTE Mark[32]; char szGuildName[9];} 与 (MemberCount,Mark,Name) 一一对应", "evidence": "DataServer/DataServer/ESProtocol.h:326-331"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无联盟名单行结构", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42229-42251 (row=FUN_140042cb0(记录)+记录+0x61..0x80+记录+0x11..0x19)", "diff": "纯载体 record struct，字段本身完备；实际消费宽度见 BuildUnionInfoFrame@547 判定"},
+      "overall": "一致", "severity": "",
+      "note": "op233 联盟行三元组（成员数/徽章/会名）：与四季结构与原版行源同集合，本条不自证缺陷。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUnionInfoFrame@547": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "有差", "diff": "头集合（count/result/请求索引/时间戳/联盟数/敌对数）等价，但行内 memcpy(lpList[i].Mark, m_Mark, 32) 发整枚 32B 徽章，本帧只发前 25B", "evidence": "DataServer/EDSprotocol.cpp:2232-2295"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "有差", "diff": "同 S9.5：行内 32B 徽章全量搬运", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2232"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDUnionListSend"], "verdict": "有差", "diff": "S13 行结构 Mark[32] 且 memcpy(UnionList.Mark, arMark, sizeof) 全量；本帧 row[26..32] 恒 0", "evidence": "DataServer/DataServer/ESProtocol.cpp:577-643"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无 0xE9 联盟名单帧职责", "evidence": ""},
+      "native": {"verdict": "有差", "evidence": "ds_all_functions.c:42146-42291 (FUN_140044260)", "diff": "头 [10]行数/[11]found/[12..13]req[10..11]/[16..19]显式清零/[20]敌对回指/[21]收集数 与 [14..15][22..23] 未赋值清零全部对上；但行内 :42235-42238 明确有源 uVar4/uVar5/local_6f/uVar6=记录+0x61/0x69/0x71/0x79（32B 徽章），:42247-42251 把其中 7 字节再写进 row[26..32] —— 本仓注释把它记成未取证并清零，判定为实质缺字段"},
+      "overall": "有差", "severity": "中",
+      "note": "op233 联盟/敌对信息帧（24B 头+42B×N）：头等价，但每行徽章只搬 25B，后 7B 恒 0，原版与四季都发整枚 32B 徽章。",
+      "todo": "S21-DataServer/src/Handlers/GuildFrames.cs:566 把 CopyMark(rows[i].Mark, f, o + 1, 25) 改为 32 并删除 :567 的 row[26..32] 清零说明；同时核对 :1122-1127 传入的 r.Mark 为完整 32B，并订正方法注释里『row[26..32] 未取证』的结论"
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::NewFrame@593": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::PHeadSetB/PHeadSetW"], "verdict": "一致", "diff": "旧季 ZeroMemory 结构体后设头，本仓 new byte[] 天然清零后设头", "evidence": "DataServer/EDSprotocol.cpp:2080-2090"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::PHeadSetB"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2111"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::pMsg.h.set"], "verdict": "一致", "diff": "S13 局部结构未清零即 set（可能带栈残留），本仓更严", "evidence": "DataServer/DataServer/ESProtocol.cpp:491-500"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::SL_GUILD_RELATIONSHIP pMsg(...)"], "verdict": "一致", "diff": "S16 用构造器组头", "evidence": "Server_Link/GuildMgr.cpp:598"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42265-42268 (malloc 缓冲后 *puVar8=0x38/len/f9/0xe0e900)", "diff": "原版未赋值区发栈残留、malloc 缓冲不清零；本仓一律清零 ⇒ 新增安全网，不改承载字段"},
+      "overall": "一致", "severity": "",
+      "note": "0xE0 族帧基座（头 + 全零载荷），纯载体；清零漂移属已接受口径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyMark@607": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "一致", "diff": "旧季整枚 memcpy 32B；本助手按传入 len 搬运并可补零，宽度由调用方决定", "evidence": "DataServer/EDSprotocol.cpp:2262"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGUnionListRecv"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2262"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::GDUnionListSend"], "verdict": "一致", "diff": "S13 按 sizeof(Mark)=32 拷贝", "evidence": "DataServer/DataServer/ESProtocol.cpp:617"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::Guild::Create"], "verdict": "一致", "diff": "S16 徽章按 32B 存内存后随结构体广播", "evidence": "Server_Link/GuildMgr.cpp:27"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42398-42405 (Mark 以 4×8B 分块写入 [36..67])", "diff": "助手本身语义正确（越界补零、不越界读）；缺陷在唯一调用点把 len 传成 25 而非 32，已在 @547 记差"},
+      "overall": "一致", "severity": "",
+      "note": "徽章定长搬运助手（源短补零），作为纯载体与原版分块拷贝等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyName@614": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::strncpy"], "verdict": "一致", "diff": "旧季 strncpy 到定长槽（会名 8/9、成员名 10/11），本仓同宽度截断且不写越界", "evidence": "DataServer/EDSprotocol.cpp:2100-2108"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::strncpy"], "verdict": "一致", "diff": "同族", "evidence": "DataServer/DataServer/EDSprotocol.cpp:2131"},
+      "s13": {"keys": ["DataServer/DataServer/ESProtocol.cpp::memcpy(pMsg.szRequestGuildName, ...->szName, sizeof)"], "verdict": "一致", "diff": "S13 memcpy 整槽（源短则带残留），本仓补零", "evidence": "DataServer/DataServer/ESProtocol.cpp:530-535"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::Guild::AddMember"], "verdict": "一致", "diff": "S16 名字随结构字段赋值", "evidence": "Server_Link/GuildMgr.cpp:51"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:42803-42804 (local_1ab=记录+0x11 8B, local_1a3=记录+0x19)", "diff": "8B+1B 拼 9 字节名槽的写法与本仓逐字节填充等价；GBK 编码 + 定长截断防越界为新增安全网"},
+      "overall": "一致", "severity": "",
+      "note": "名字定长写入助手（GBK 编码、截断、补零），纯载体，与原版名字槽搬运等价。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {"file": "S21-DataServer/src/Handlers/GuildFrames.cs", "line": 566, "severity": "中", "title": "0xE9 联盟行只搬徽章前 25 字节，row[26..32] 恒 0", "detail": "原版 FUN_140044260（ds_all_functions.c:42235-42251）用记录 +0x61..+0x80 的 4 个 8 字节块填满 row[1..32]（即整枚 32B G_Mark），S9.5/S12 DGUnionListRecv 用 memcpy(Mark,m_Mark,32)，S13 EXSDHP_UNION_LIST 为 BYTE Mark[32]；本仓 CopyMark(...,25) 只写 row[1..25]，并把 row[26..32] 记成『未取证⇒清零』。后果：请求方 GS 收到的联盟/敌对公会徽章缺后 7 字节（32B 徽章节流的尾部/第 4 段色块），跨服联盟面板与敌对面板的会徽图案与本服不一致；42B 行宽与字段序本身不受影响。"}
+  ],
+  "stats": {"functions": 22, "一致": 21, "有差": 1, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

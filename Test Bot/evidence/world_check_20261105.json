@@ -1,0 +1,176 @@
+{
+ "probe": "world_check：wire 世界模型 × 内存交叉验收",
+ "when": "2026-11-05T10:57:05+0800",
+ "endpoint": "127.0.0.1:55901",
+ "me": "bot1",
+ "pid": 30572,
+ "frames": 125,
+ "applied": 19,
+ "samples": [
+  {
+   "t": 2.0,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 7.1,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 12.2,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 17.3,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 22.2,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 27.3,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 32.2,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  },
+  {
+   "t": 37.3,
+   "wire_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148
+   },
+   "mem_me": {
+    "slot": 23001,
+    "x": 137,
+    "y": 148,
+    "state": 3
+   },
+   "wire_vitals": {
+    "life": 66714,
+    "shield": 164187,
+    "mana": 66702
+   },
+   "pos_match": true
+  }
+ ],
+ "verdict": {
+  "samples": 8,
+  "pos_match": 8,
+  "all_match": true
+ }
+}

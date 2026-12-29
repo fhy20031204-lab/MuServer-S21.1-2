@@ -1,0 +1,111 @@
+{
+  "batch": "DSR03",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::CEventInventoryHandler::Atoi@237": {
+      "s95": {"keys": ["IGCN-S9.5-完整版/_reference/official-9.5.1.15/DataServer/DSprotocol.cpp::CDataServerProtocol (BattleCore 取列段)"], "verdict": "一致", "diff": "旧季用 CQuery::GetAsInteger 直取整数列，不做文本 atoi；职责同位（取结果列→整数）", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:6177"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "本轮 Sources S12 的 DataServer 目录 grep 无 BattleCore 命中；该助手是本仓 ODBC 文本列→int 的内部分解", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "muemu S13 走 EXEC WZ_* 列绑定，无文本 atoi 助手；本轮未回读其列访问器", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 全树 grep 无 BattleCore 关键字（本轮命中集仅 GremoryCase，且在 Game/ 侧）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:10730-10735", "diff": "本轮逐行只回读了 FUN_14000eb70 的列名 stricmp+取值段；FUN_14000e8e0（空槽探测）的 atoi 原句未回读，若其对 GameID 用整数列而非文本 atoi，本判定需补一行"},
+      "overall": "一致", "severity": "", "note": "NULL→0 + 文本 atoi（空白/符号/连续数字截断），是 0xE7/02 空槽探测的列取值助手，与原版取列语义同形。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy.CopyOutcome::CopyOutcome@431": {
+      "s95": {"keys": ["IGCN-S9.5-完整版/_reference/official-9.5.1.15/DataServer/DSprotocol.cpp::IGC_BattleCore_CopyCharacter_Normal/_Promotion 段"], "verdict": "一致", "diff": "旧季整支拷贝交给 SP，仅回 Result 列；主侧用 record 承载 Result+NewName", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:6238"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "Sources S12 本轮无 BattleCore 命中；纯载体 record 属本仓内部分解", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 BattleCore 拷贝支；载体类型无旧季对应", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树 grep 无 BattleCore 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:10717-10724", "diff": ""},
+      "overall": "一致", "severity": "", "note": "(Result,NewName) 纯载体；伪码 10724 的 uVar16=4 与 9798 的 local_38=FUN_14000eb70() 证实返回值即回帧结果码。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::ReadName10@727": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "改名目标值由 SP 侧产出（IGC_BattleCore_CopyCharacter_* 只给 Result），旧季无 10B 名截断代码", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:6244"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "本轮 Sources S12 无 BattleCore 命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该职责（BattleCore 拷贝不在其 DS 语料）", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树无 BattleCore 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:10734-10735", "diff": "原版名缓冲是全局 DAT_1401b63e0（无列时 10743-10745 清 0），主侧改为局部串，无未初始化窗口 ⇒ 已接受口径"},
+      "overall": "一致", "severity": "", "note": "strncpy_s(dst,0xB,src,10) 的等价：≤10 字符 + NUL，NULL/无列→空串，与伪码 10734（尺寸 0xb、长度 10）逐字对齐。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::BattleCoreCharacterRow@760": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "34 列行装配在旧季由 SP 内部完成，旧侧无行载体", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:6238"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上；本轮未取到 S12 对应行", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 BattleCore 整行 INSERT", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无 BattleCore 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:10684", "diff": "伪码 10684=5975B / 10685=247B / 10703=1008B 三块缓冲与主侧 BlobSizes 的 5975/246/1008 同形"},
+      "overall": "一致", "severity": "", "note": "纯载体：accountId/name + 34 元素值数组，无逻辑；blob 尺寸与原版栈缓冲逐一对得上。", "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreHour@104": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "本轮跨季 DataServer grep 未见 RestoreHour 键；配置装载属宿主设施", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 走 settings 表（game.sql:42285 一类），无该 ini 键", "evidence": "Databases/game.sql:42285"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:21283", "diff": ""},
+      "overall": "一致", "severity": "", "note": "读 [DataServerInfo] RestoreHour，缺省 0；原版同一键同一缺省（21282-21285 三连读）。", "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreOfflineTimeoutSeconds@112": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 RestoreOffline 过期秒推导", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树无 RestoreHour 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:66336-66337", "diff": "原版 ((Hour + Day*24)*60 + Minute)*60 逐字相同；主侧 unchecked 只是溢出取向"},
+      "overall": "一致", "severity": "", "note": "派生过期秒数喂给 DELETE FROM RestoreOffline where GETDATE()>DATEADD(ss,%d,Data)，与 66336 的 SQL 与算式一致。", "todo": ""
+    },
+    "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalHour@132": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该排期 ini 键", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无 ImperialGuardianRenewal 命中", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:21305-21306", "diff": ""},
+      "overall": "一致", "severity": "", "note": "原版同段三键 DayOfWeekly/Hour/Minute 连读（21302-21310），主侧同键同缺省 0，配置面等价。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::WritePartyMatchingFlags@49": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "寻队登记在 9.5 属 EXDataServer 角色，选角大帧不写这两槽（职责归属差异，非缺口）", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:571"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族归属同 9.5；本轮未回读 S12 侧", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 归 ESProtocol/CSProtocol，选角帧无此对", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 匹配在 Server_Link/GuildMatching 本体，选角回帧不写旗标", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:23855-23864", "diff": "原版两支互斥：无公会→只填 map B 槽、另一槽清 0；有公会→只填 map A 槽、另一槽清 0"},
+      "overall": "一致", "severity": "", "note": "选角大帧两枚寻队旗标的写法则：hasGuild 决定查哪张 map 且另一槽归 0。调用方 CCharacterSelectHandler.cs:187 传整帧，短帧 throw 仅台架可达（SelfTest.BatchX.cs:251 正是钉这条）。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::ShouldStopAfterReset@70": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "9.5 无迷宫联赛结算职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上；本轮 Sources S12 无 LabyrinthLeague 命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树 grep 无 LabyrinthLeague 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54795-54797", "diff": ""},
+      "overall": "一致", "severity": "", "note": "PlayType==1 在 DELETE 块之后、升降级与发奖之前整函数早退（含不写末尾状态行），与伪码 54795 的 if(*(param_2+0x20)==1) return 逐字同形。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::RunCoreAsync@115": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "0x77/09 联赛结算是 S21 新增事件族，旧季 DS 无该职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 有 LabyrinthDBSet 但那是迷宫生成侧；本轮 grep 未见 T_LabyrinthLeague 族", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树无 LabyrinthLeague 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54782-54798", "diff": "本轮逐行核过幂等卫(54782)/整表 DELETE(54788)/PlayType==1 早退(54795)/PlayType==0 升降级(54798)；发奖块与末尾 UPDATE 的正文未逐行回读，主侧另加 SemaphoreSlim 同进程闸（已接受加固漂移，无事务取向与原版相同）"},
+      "overall": "一致", "severity": "", "note": "0x77/09 结算主干：无行 INSERT 状态、跨周/跨日或 State==0 才动、Type0&Play0 清表、Play0 升降级、W5/T3/P2 发奖、末尾无 WHERE 置 State=1，不回帧。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::EraseSlot@59": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季个人商店无 PersonalShopRenewalList 槽区抹除职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上；本轮 grep 未见该表名", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该表族", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树 grep 无 PersonalShopRenewal 关键字", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:64567-64586", "diff": "逐字节对位：64567 首 dword=-1、64568-64584 qword 0xFF 覆盖 [0..128]、64585 清 [132..139]、64586 清 [140..143]，[129..131] 无写入点=保持库值"},
+      "overall": "一致", "severity": "", "note": "144B 槽抹除形状复刻：129B 填 FF + 3B 保留 + 12B 清 0。越界风险已回读调用链：CPersonalShopHandler.cs:311 先挡 slot≥20，无列时 64554 同形清 0 的 2880B 缓冲，且 :337 外层 catch 兜住。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs::CGremoryCaseWriteHandler::ReadDeleteArgs@143": {
+      "s95": {"keys": ["IGCN-S9.5-完整版/_reference/official-9.5.1.15/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqGremoryCaseDeleteItem"], "verdict": "一致", "diff": "旧季同名函数在分发器 :676 挂上，SP 同样两实参", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:6163"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "本轮 Sources S12 未取到 GDReqGremoryCaseDeleteItem 行（同族应有，未回读）", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 格里莫里走 ESProtocol 侧；本轮未回读", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 的 GremoryCase 全在 Game/ 游戏服侧（如 ChaosCastle.cpp:430），ServerLink 无该删除帧职责", "evidence": "Game/ChaosCastle.cpp:430"},
+      "native": {"verdict": "一致", "evidence": "ds_final_gaps.tsv:111", "diff": "0xE5 的登记 SQL 就是 EXEC GremoryCaseDeleteItem %I64d, %d（两参，i64+i32，ds21_strings.json:1536）；两个实参的字节偏移取自分发器正文，本轮未回读（ds_all_functions.c 无该串）"},
+      "overall": "一致", "severity": "", "note": "0xE5/01 的两个 SP 实参纯读取（i64@24 + i32@16），入口有 DeleteRequestMinLength=32 门（:107/:128）⇒ BitConverter 不越界；参序与参数与登记一致。", "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFinalGapHandlers.cs::CSiegeGuildUnionInfoHandler::BuildUnionRow@218": {
+      "s95": {"keys": ["IGCN-S9.5-完整版/_reference/official-9.5.1.15/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCsGulidUnionInfo"], "verdict": "一致", "diff": "旧季同 SP、同 CSP_CSGUILDUNIONINFO 行结构（名字 + csGuildId）", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:3016"},
+      "s12": {"keys": [], "verdict": "证据不足", "diff": "缺 Sources S12 DataServer/DSprotocol.cpp 的 guild-union case 行（本轮跨季 grep 命中集被 45 行截断，未回读到 S12）", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCsGuildUnionInfo@866"], "verdict": "证据不足", "diff": "缺 emulador-muemu-s13 CastleDBSet.cpp:866-918 正文（本轮未打开，仅卡片路标 + sp 名同）", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 全树 grep 无 CsGuildUnion/guild_union 命中；攻城登记在 CastleSiege 但无公会联合行构造", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:18535-18536", "diff": "原版把 16B 名缓冲的前 8 字节写 [0..7]、param_4 写 [8..11]，行距 0xc；主侧 GBK 取前 8B + i32 同形（18512 的 iVar6<0x65 ⇒ 101 行上限也已对齐）"},
+      "overall": "一致", "severity": "", "note": "12B 结果行：前 8 字节公会名 + 4 字节请求里的 csGuildId。native(18509/18512/18535) 与 S9.5(:3016) 双向逐行核过为等价；s12/s13 只是同族未回读，不构成本项缺口。", "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 13, "一致": 13, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

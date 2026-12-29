@@ -1,0 +1,1146 @@
+02:54:27.639 [INFO] [EventActivity] Sync Start Time. [60] min remain（下一场 2026-10-30 19:00 → 2026-10-30 20:00 battleType=1）
+02:54:27.645 [INFO] [EventActivity] 阶段 Blank → Empty（battleType=1）
+02:54:27.645 [INFO] [EventActivity] 阶段 Empty → Stand（battleType=1）
+02:54:27.649 [INFO] [EventActivity] 阶段 Stand → Start（battleType=1）
+02:54:27.649 [INFO] [EventActivity] 阶段 Start → Clean（battleType=1）
+02:54:27.649 [INFO] [EventActivity] Sync Start Time. [1375] min remain（下一场 2026-10-30 21:05 → 2026-10-31 20:00 battleType=1）
+02:54:27.649 [INFO] [EventActivity] 阶段 Clean → Empty（battleType=1）
+02:54:27.650 [INFO] [EventActivity] 日清 2026-11-01：撤下 1 个入场限次槽
+02:54:27.651 [INFO] [EventActivity] 阶段 Empty → Stand（battleType=1）
+02:54:27.652 [INFO] [EventActivity] 阶段 Stand → Blank（battleType=0）
+02:54:27.652 [INFO] [EventActivity] 一键清零（台架模拟进程关停）：撤下 2 名在场角色 ⇒ SetState BLANK
+02:54:27.652 [INFO] [EventActivity] Sync Start Time. [5] min remain（下一场 2026-10-30 19:55 → 2026-10-30 20:00 battleType=1）
+02:54:27.652 [INFO] [EventActivity] 阶段 Blank → Stand（battleType=1）
+EVENT ACTIVITY SELF-TEST PASSED (79 assertions)
+02:54:27.828 [INFO] [ServerInfo] GameServer (code=20) serverPort=20546 registerUpstreams=True
+02:54:27.872 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:54:27.872 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:54:27.874 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:54:27.922 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:54:27.937 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:54:27.947 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:54:27.962 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:54:27.963 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:54:27.963 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:54:28.111 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:54:28.111 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+02:54:28.112 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+02:54:28.130 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:28.134 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+02:54:28.134 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+02:54:28.161 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+02:54:28.170 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+02:54:28.222 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.222 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+02:54:28.239 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.239 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+02:54:28.268 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.268 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+02:54:28.302 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.302 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+02:54:28.318 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.318 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+02:54:28.348 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.348 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+02:54:28.404 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.404 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+02:54:28.444 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.444 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+02:54:28.472 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.473 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+02:54:28.519 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.519 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+02:54:28.560 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.560 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+02:54:28.639 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.639 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+02:54:28.689 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.689 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+02:54:28.739 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.739 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+02:54:28.771 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.771 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+02:54:28.862 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.862 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+02:54:28.930 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:28.930 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+02:54:29.003 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:29.003 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+02:54:29.056 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+02:54:29.130 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+02:54:29.220 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+02:54:29.291 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+02:54:29.375 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:29.375 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+02:54:29.416 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+02:54:29.490 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+02:54:29.538 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+02:54:29.572 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+02:54:29.629 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+02:54:29.672 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+02:54:29.739 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+02:54:29.791 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+02:54:29.821 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+02:54:29.889 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+02:54:29.932 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+02:54:29.976 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+02:54:30.032 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+02:54:30.113 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+02:54:30.171 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+02:54:30.248 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+02:54:30.317 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+02:54:30.412 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+02:54:30.416 [WARN] [EventActivity] Family=None ⇒ <b>不</b>受 Event.dat 运行期开关门控。原生没有这一档：这一支只给「验收排期/限次机制、但不主张该活动真的开着」的台架用，生产配置里别写 —— 写了就等于把 0x1403D8CE0 那道门拆了
+02:54:30.417 [INFO] [EventActivity] 已建控制器：族=None ⇒ 不受件门控（台架档） 槽=1 日限=2 人数上限=0 等待期=1440min
+02:54:30.426 [INFO] [ConnectServerUdp] heartbeat -> 127.0.0.1:55557 every 5000 ms (native period unproven; only the 10 s upper bound is evidenced)
+02:54:30.433 [INFO] [EventLoop] loaded: enabled=True tickIntervalMs=1000 namedTasks=0 (C:\Users\apple\AppData\Local\Temp\MuServer.GameServer.Tests\event-entry-88ad9da9239d4dc183508b51c090c10b\GameServer.ini)
+02:54:30.434 [INFO] [EXDataServer] Connected to 127.0.0.1:20545
+02:54:30.434 [INFO] [DataServer] Connected to 127.0.0.1:20544
+02:54:30.434 [INFO] [JoinServer] Connected to 127.0.0.1:20543
+02:54:30.435 [INFO] [EventLoop] started: tickIntervalMs=1000 tasks=2 (enabled=2)
+02:54:30.435 [INFO] [JoinServer] registration sent (C1 3A 00, code=20, port=20546)
+02:54:30.435 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=20546)
+02:54:30.435 [INFO] [DataServer] registration sent (C1 3A 00, code=20, port=20546)
+02:54:30.437 [INFO] [CustomJewel] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Custom\CustomJewel.txt：6 颗宝石
+02:54:30.439 [INFO] [EXDataServer][Census] head=0x0E sub=0x00 size=4
+02:54:30.439 [INFO] [CharacterCreationLimit] loaded Enable=True MaxCharacterCreateLimit=5 (E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Character\CharacterCreationLimit.xml)
+02:54:30.449 [WARN] [EXDataReply] ignored 4B: unsupported channel or short identity
+02:54:30.449 [INFO] [EXDataServer][Census] head=0xF9 sub=0x02 size=291
+02:54:30.449 [WARN] [EXDataReply] ignored 291B: unsupported channel or short identity
+02:54:30.449 [WARN] [EXDataServer] upstream closed the connection
+02:54:30.614 [INFO] [ItemTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Item.xml：4701 项
+02:54:30.615 [INFO] [ItemValue] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\ItemValue.txt：258 行
+02:54:30.616 [WARN] [LuckyItem] ★ 未装载（..\Data\Item\Lucky Item - Settings\LuckySystem.xml 不存在）⇒ 仓库 LuckyItem 禁存门不生效。
+02:54:30.616 [WARN] [LuckyItem] ★ 空表 ⇒ 仓库存入不查 LuckyItem（原版 sub_140395740 的门静默失效）。试过的候选：..\Data\Item\Lucky Item - Settings\LuckySystem.xml | E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Lucky Item - Settings\LuckySystem.xml
+02:54:30.618 [INFO] [ExperienceTable] 装载完成：0 行
+02:54:30.655 [INFO] [EXDataServer] Connected to 127.0.0.1:20545
+02:54:30.655 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=20546)
+02:54:30.720 [INFO] [Shop] 装载完成：ShopManager 29 行 / 店 29 个 / tab 62 个 / 商品 1772 件（未登记文件跳过 0 · 无效项 0）
+02:54:30.729 [INFO] [380ItemType] loaded 40 records
+02:54:30.734 [INFO] [ItemDrop] 候选池 9719 条登记 / 选项权重表 179 行
+02:54:30.734 [WARN] [ItemDrop] ★ ItemDropRate_AL0..3 全为 0 ⇒ 普通掉落阈值恒 0，怪物不会掉任何物品。参考端 S21 Common.dat 四档均为 40；确认 GameServerInfo - Common.dat 已部署并含这四个键
+02:54:30.735 [INFO] [ItemGradeOption] 2 KindA / 22 option rows loaded
+02:54:30.738 [INFO] [MuunInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Muun - Settings\MuunInfo.xml：386 条 muun 区段条目
+02:54:30.741 [INFO] [QuestTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\Quest.xml：15 条任务定义（16 职业列）
+02:54:30.742 [INFO] [QuestObjectiveTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestObjective.txt：38 行（31 列 / 124 B；`*` 87 个）
+02:54:30.744 [INFO] [QuestRewardTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestReward.xml：24 条奖励记录（116 B/条）
+02:54:30.759 [INFO] [CharacterInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Character.dat：779/1203 键（落空 424，多为原版整族裁剪面）
+02:54:30.760 [INFO] [CharacterInfo] ★ Character.dat 装载完成：779 槽有值 / 1203 个站点（PvP 100 · PvM 100 · Duel 60 · MaxReduction 60）；⚠ 缺键 424（原版整族裁剪面）
+02:54:30.765 [INFO] [SkillInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Skill.dat：251/263 键（落空 12：ManaShieldRateAL, ManaShieldRateCS, GreaterDefenseRateAL, GreaterDefenseRateCS, GreaterDamageRateAL, GreaterDamageRateCS, GreaterLifeRateAL, GreaterLifeRateCS, ReflectDamageRateAL, ReflectDamageRateCS, SynthesisRateMax, ConfusionStoneSummonTime）
+02:54:30.765 [INFO] [SkillInfo] ★ Skill.dat 装载完成：251 槽有值 / 263 个站点（ManaShield 10/50/200 · MaxRate 50 · Heal 5/5）；⚠ 缺键 12
+02:54:30.769 [INFO] [EventItemBagTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBagManager.txt：410 行 / 已登记 410 个下标（拒收：Index 0 · MonsterClass 0 · SpecialValue 0 · 格式 0）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:400]（400 - Impreriam Guardiam Stone Statue I.xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:401]（401 - Gorgon Invasion Dungeon .xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:402]（402 - Ice Queen - Devias.xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:403]（403 - Melta Balrog - Losttower.xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:404]（404 - Hydra - Atlans.xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:405]（405 - Deep Dungeon Gorgon.xml）
+02:54:30.996 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:406]（406 - Zaikan - Tarkan.xml）
+02:54:31.017 [WARN] [EventItemBagTable] Manager 已登记但 EventItemBag 目录无件：4 个（439,440,441,442）⇒ 这些下标取不到袋
+02:54:31.018 [INFO] [EventItemBagTable] 目录=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBag\\：文件 424 · 命名合法 424 · 装载袋 417（去重下标 406）· 未登记跳过 7 · 命名不合判据 0 · 坏件 0 · 重复 XML 声明修复 15 · 同下标覆盖 11 · 缺失登记 4
+02:54:31.024 [INFO] [ChaosMixInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - ChaosMix.dat：363/374 站点（落空 11）
+02:54:31.025 [INFO] [ChaosMixInfo] ★ ChaosMix.dat 装载完成：363/374 站点 · ChaosItemMixRate_AL0..3 = -1/-1/-1/-1；⚠ 缺键 11
+02:54:31.030 [INFO] [EventInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Event.dat：32/102 站点（缺键 70 个，取第三参 0）
+02:54:31.030 [INFO] [EventInfo] ★ Event.dat 装载完成：32/102 站点 · Kanturu=1 · ImperialGuardian=1 · BossBattle=1 · PlayTime=1；⚠ 缺键 70（取第三参 0）
+02:54:31.035 [INFO] [CustomInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Custom.dat：68/102 站点（缺键 34 个，取第三参）
+02:54:31.035 [INFO] [CustomInfo] ★ Custom.dat 装载完成：68/102 站点 · Arena=1 · CustomAttack=1 · CustomStore=1 · 未读键 26；⚠ 缺键 34（取第三参）
+02:54:31.041 [INFO] [SetItemType] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\SetItem - Settings\SetItemType.xml：1356 项
+02:54:31.045 [INFO] [EffectTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Effect.txt：395 行 / 绑定物品 108 行
+02:54:31.046 [INFO] [EffectTable] ★ Parameter 定义表已接线（sub_140352BB0）：395 条 / EffectTable 395 行（逐行对账一致）
+02:54:31.051 [INFO] [FormulaTable] 装载完成：18 段 / 1149 条公式；//SkillTree(type 3) = 335 条
+02:54:31.320 [INFO] [EnhanceSkillTree] 装载完成：Class 16 / 行 2610 ⇒ 记录 2548（Class 越界拒 0 · Skill 越界拒 62）；值块已装 2548 条 · 留空 0 条（ExtValue ≤ 0，原版退化支未取证）
+02:54:31.322 [INFO] [EnhanceSkillTree] 装载完成：记录 2548（值块已装 2548 · 留空 0 · Skill 越界拒 62）
+02:54:31.342 [INFO] [EnhanceSkillTreePassive] 装载完成：Class 16 / 行 128 ⇒ 记录 128（Class 越界拒 0 · Group 门拒 0 · Skill 越界拒 0）；公式段已装 256 · 留空 0
+02:54:31.343 [INFO] [EnhanceSkillTreePassive] 装载完成：记录 128（公式段已装 256 · 留空 0 · Group 门拒 0 · Skill 越界拒 0）
+02:54:31.345 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:31.346 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:31.352 [INFO] [Gate] 装载完成：行 615 ⇒ 门 615（Index 越界拒 0）
+02:54:31.353 [INFO] [Move] 装载完成：行 68 ⇒ 记录 68（Index 越界拒 0）
+02:54:31.355 [INFO] [ServerInfo] Move loaded successfully（Gate 615 / Move 68）
+02:54:31.356 [INFO] [MapAttribute] 装载完成：行 145 ⇒ 图 145（MapNumber 越界拒 0）
+02:54:31.367 [INFO] [Terrain] 装载完成：125 图进位图（缺失 20 图：TerrainNull.att / Terrain35.att 等；同名文件多图复用，按图计）
+02:54:31.367 [INFO] [ServerInfo] MapAttribute loaded successfully（Map 145 / 位图 125 / 缺失 20）：TerrainNull.att / Terrain35.att 等（原版 fopen 失败像，空图放行）
+02:54:31.447 [INFO] [EventActivity] Sync Start Time. [1235] min remain（下一场 2026-10-31 02:54 → 2026-10-31 23:30 battleType=1）
+02:54:31.447 [INFO] [EventActivity] 阶段 Blank → Stand（battleType=1）
+02:54:31.521 [INFO] [SkillTable] 装载完成：记录头 973 / 大师树行 1054 ⇒ 记录 457 / 职业块 1054（类型门拒 0 · 无记录头拒 0 · 职业越界拒 0 · 技能号越界拒 0）；值块已装 1054 个职业（求值 1029） · 待装 0 槽 · ExtValue 查无公式 0 · 占位符多于实参 0
+02:54:31.565 [INFO] [SkillRecord] 装载 Skill.xml 已证字段：973 条（Index 越界拒 0 · 重复 Index 0）
+02:54:31.574 [INFO] [Chat] command words=71, GM accounts=0; empty GM table denies GM commands
+02:54:31.580 [INFO] [MonsterTable] MonsterManager rows=126 loaded=126 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.582 [INFO] [MonsterTable] EliteMonster rows=10 loaded=10 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.582 [INFO] [MonsterTable] BackSpining rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.584 [WARN] [MonsterTable] MonsterSkillElement rows=163 loaded=157 rejected=6 duplicates=6 outOfRange=0 end=True
+02:54:31.586 [INFO] [MonsterTable] MonsterSkillUnit rows=156 loaded=156 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.588 [INFO] [MonsterTable] MonsterSkill rows=138 loaded=138 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.589 [INFO] [MonsterTable] KanturuMonsterSetBase rows=87 loaded=87 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.590 [INFO] [MonsterTable] MovePath_35 rows=221 loaded=221 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.596 [INFO] [MonsterTable] MonsterAIAutomata rows=210 loaded=210 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.596 [INFO] [MonsterTable] MonsterAIElement rows=69 loaded=69 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.596 [INFO] [MonsterTable] MonsterAIGroup rows=81 loaded=81 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.596 [INFO] [MonsterTable] MonsterAIRule rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.596 [INFO] [MonsterTable] MonsterAIUnit rows=53 loaded=53 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:31.763 [INFO] [MonsterWorld] map=0 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\000 - Lorencia.xml rows=39 capacity=320 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=1 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\001 - Dungeon.xml rows=313 capacity=313 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=2 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\002 - Devias.xml rows=79 capacity=302 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=3 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\003 - Noria.xml rows=33 capacity=413 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=4 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\004 - Lost Tower.xml rows=596 capacity=596 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=5 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\005 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=6 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\006 - Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=7 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\007 - Atlans.xml rows=337 capacity=337 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=8 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\008 - Tarkan.xml rows=230 capacity=303 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=9 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\009 - Devil Square 1.xml rows=0 capacity=0 eventRowsDeferred=402
+02:54:31.763 [INFO] [MonsterWorld] map=10 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\010 - Icarus.xml rows=80 capacity=80 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=11 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\011 - Blood Castle 1.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:31.763 [INFO] [MonsterWorld] map=12 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\012 - Blood Castle 2.xml rows=1 capacity=1 eventRowsDeferred=37
+02:54:31.763 [INFO] [MonsterWorld] map=13 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\013 - Blood Castle 3.xml rows=1 capacity=1 eventRowsDeferred=42
+02:54:31.763 [INFO] [MonsterWorld] map=14 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\014 - Blood Castle 4.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:31.763 [INFO] [MonsterWorld] map=15 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\015 - Blood Castle 5.xml rows=1 capacity=1 eventRowsDeferred=36
+02:54:31.763 [INFO] [MonsterWorld] map=16 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\016 - Blood Castle 6.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:31.763 [INFO] [MonsterWorld] map=17 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\017 - Blood Castle 7.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:31.763 [INFO] [MonsterWorld] map=18 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\018 - Chaos Castle 1.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=19 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\019 - Chaos Castle 2.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=20 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\020 - Chaos Castle 3.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=21 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\021 - Chaos Castle 4.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=22 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\022 - Chaos Castle 5.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=23 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\023 - Chaos Castle 6.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=24 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\024 - Kalima 1.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=25 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\025 - Kalima 2.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=26 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\026 - Kalima 3.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=27 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\027 - Kalima 4.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=28 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\028 - Kalima 5.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=29 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\029 - Kalima 6.xml rows=69 capacity=69 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=30 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\030 - Castle Siege.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=31 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\031 - Land of Trials.xml rows=203 capacity=203 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=32 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\032 - Devil Square 2.xml rows=0 capacity=0 eventRowsDeferred=420
+02:54:31.763 [INFO] [MonsterWorld] map=33 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\033 - Aida.xml rows=259 capacity=259 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=34 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\034 - Crywolf.xml rows=188 capacity=188 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=35 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\035 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=36 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\036 - Kalima 7.xml rows=68 capacity=68 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=37 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\037 - Kanturu 1.xml rows=211 capacity=212 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=38 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\038 - Kanturu 2.xml rows=91 capacity=91 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=39 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\039 - Kanturu 3.xml rows=39 capacity=39 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=40 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\040 - Silent.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=41 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\041 - Barracks.xml rows=29 capacity=29 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=42 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\042 - Refuge.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=43 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\043 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=44 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\044 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=45 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\045 - Illusion Temple 1.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=46 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\046 - Illusion Temple 2.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=47 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\047 - Illusion Temple 3.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=48 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\048 - Illusion Temple 4.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=49 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\049 - Illusion Temple 5.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=50 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\050 - Illusion Temple 6.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:31.763 [INFO] [MonsterWorld] map=51 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\051 - Elbeland.xml rows=175 capacity=258 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=52 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\052 - Blood Castle 8.xml rows=1 capacity=1 eventRowsDeferred=95
+02:54:31.763 [INFO] [MonsterWorld] map=53 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\053 - Chaos Castle 7.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.763 [INFO] [MonsterWorld] map=54 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\054 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=55 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\055 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=56 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\056 - Swamp of Calmness.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:31.763 [INFO] [MonsterWorld] map=57 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\057 - Raklion 1.xml rows=126 capacity=126 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=58 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\058 - Raklion 2.xml rows=0 capacity=0 eventRowsDeferred=16
+02:54:31.764 [INFO] [MonsterWorld] map=59 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\059 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=60 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\060 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=61 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\061 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=62 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\062 - Santa Town.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=63 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\063 - Vulcanus.xml rows=246 capacity=266 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=64 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\064 - Duel Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=65 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\065 - Double Goer 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=66 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\066 - Double Goer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=67 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\067 - Double Goer 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=68 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\068 - Double Goer 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=69 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\069 - Imperial Guardian 1.xml rows=0 capacity=0 eventRowsDeferred=42
+02:54:31.764 [INFO] [MonsterWorld] map=70 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\070 - Imperial Guardian 2.xml rows=0 capacity=0 eventRowsDeferred=38
+02:54:31.764 [INFO] [MonsterWorld] map=71 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\071 - Imperial Guardian 3.xml rows=0 capacity=0 eventRowsDeferred=40
+02:54:31.764 [INFO] [MonsterWorld] map=72 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\072 - Imperial Guardian 4.xml rows=0 capacity=0 eventRowsDeferred=33
+02:54:31.764 [INFO] [MonsterWorld] map=73 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\073 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=74 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\074 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=75 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\075 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=76 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\076 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=77 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\077 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=78 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\078 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=79 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\079 - Loren Market.xml rows=34 capacity=34 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=80 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\080 - Karutan 1.xml rows=128 capacity=128 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=81 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\081 - Karutan 2.xml rows=133 capacity=133 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=82 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\082 - Double Goer Renew 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=83 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\083 - Double Goer Renew 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=84 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\084 - Double Goer Renew 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=85 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\085 - Double Goer Renew 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=86 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\086 - Double Goer Renew 5.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=87 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\087 - Double Goer Renew 6.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=88 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\088 - Double Goer Renew 7.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=89 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\089 - Double Goer Renew 8.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=90 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\090 - Double Goer Renew 9.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=91 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\091 - Acheron 1.xml rows=236 capacity=236 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=92 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\092 - Acheron 2.xml rows=1 capacity=1 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=93 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\093 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=94 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\094 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=95 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\095 - Deventer 1.xml rows=120 capacity=120 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=96 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\096 - Deventer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=97 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\097 - Chaos Castle Final.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:31.764 [INFO] [MonsterWorld] map=98 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\098 - Illusion Temple Final 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=99 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\099 - Illusion Temple Final 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=100 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\100 - Urk Mountain 1.xml rows=211 capacity=211 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=101 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\101 - Urk Mountain 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=102 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\102 - Devil Square Final.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=103 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\103 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=104 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\104 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=105 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\105 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=106 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\106 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=107 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\107 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=108 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\108 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=109 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\109 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=110 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\110 - Nars.xml rows=69 capacity=126 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=111 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\111 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=112 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\112 - Ferea.xml rows=107 capacity=362 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=113 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\113 - Nixies Lake.xml rows=104 capacity=336 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=114 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\114 - Instance Zone.xml rows=4 capacity=4 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=115 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\115 - Labyrinth of Dimensions.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=116 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\116 - Deep Dungeon 1.xml rows=185 capacity=340 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=117 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\117 - Deep Dungeon 2.xml rows=166 capacity=297 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=118 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\118 - Deep Dungeon 3.xml rows=190 capacity=330 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=119 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\119 - Deep Dungeon 4.xml rows=148 capacity=272 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=120 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\120 - Deep Dungeon 5.xml rows=327 capacity=637 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=121 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\121 - Trial Area.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:31.764 [INFO] [MonsterWorld] map=122 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\122 - Swamp of Darkness.xml rows=300 capacity=527 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=123 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\123 - Cubera Mine 1.xml rows=49 capacity=148 eventRowsDeferred=0
+02:54:31.765 [WARN] [MonsterWorld] map=123 duplicate map files ignored: 123 - Kubera Mine 1.xml
+02:54:31.765 [INFO] [MonsterWorld] map=124 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\124 - .xml rows=48 capacity=84 eventRowsDeferred=0
+02:54:31.765 [WARN] [MonsterWorld] map=124 duplicate map files ignored: 124 - Cubera Mine 2.xml
+02:54:31.765 [INFO] [MonsterWorld] map=125 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\125 - Cubera Mine 3.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:31.765 [WARN] [MonsterWorld] map=125 duplicate map files ignored: 125 - Kubera Mine 2.xml
+02:54:31.765 [INFO] [MonsterWorld] map=126 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\126 - Cubera Mine 4.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:31.765 [WARN] [MonsterWorld] map=126 duplicate map files ignored: 126 - Kubera Mine 3.xml
+02:54:31.765 [INFO] [MonsterWorld] map=127 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\127 - Cubera Mine 5.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:31.765 [WARN] [MonsterWorld] map=127 duplicate map files ignored: 127 - Kubera Mine 4.xml
+02:54:31.765 [INFO] [MonsterWorld] map=128 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\128 - Atlans Abyss 1.xml rows=341 capacity=341 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=129 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\129 - Atlans Abyss 2.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=130 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\130 - Atlans Abyss 3.xml rows=450 capacity=450 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=131 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\131 - Scorched Canyon.xml rows=417 capacity=417 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=132 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\132 - Crimson Icarus.xml rows=342 capacity=342 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=133 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\133 - Arenil Temple.xml rows=30 capacity=600 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=134 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\134 - Ashen Aida.xml rows=100 capacity=164 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=135 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\135 - Old Kethotum.xml rows=260 capacity=282 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=136 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\136 - Blaze Kethhotum.xml rows=280 capacity=301 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=137 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\137 - Kanturu Under Area.xml rows=292 capacity=411 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=138 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\138 - Ignis Volcano.xml rows=207 capacity=207 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=139 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\139 - Boss Battle Together.xml rows=2 capacity=2 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=140 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\140 - Blood Tarkan.xml rows=111 capacity=256 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=141 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\141 - Tormenta Island.xml rows=195 capacity=313 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=142 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\142 - Twisted Karutan.xml rows=202 capacity=320 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=143 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\143 - Kardamahal UnderGround Temple.xml rows=288 capacity=384 eventRowsDeferred=0
+02:54:31.765 [INFO] [MonsterWorld] map=144 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\144 - Swamp of Doom.xml rows=85 capacity=124 eventRowsDeferred=0
+02:54:32.434 [INFO] [JoinServer] user count report: cur=0/max=2500 percent=0 (C1 0A 20)
+02:54:33.327 [INFO] [Lua/murequire] loading [66] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Character\CharacterCalc.lua -> LuaCalc/Character/CharacterCalc.lua
+02:54:33.388 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:33.388 [INFO] [Lua/murequire] loading [68] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+02:54:33.465 [INFO] [Lua/murequire] loading [69] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+02:54:33.518 [INFO] [Lua/murequire] loading [70] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+02:54:33.575 [INFO] [Lua/murequire] loading [71] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+02:54:33.640 [INFO] [Lua/murequire] loading [72] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+02:54:33.737 [INFO] [Lua/murequire] loading [73] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+02:54:33.798 [INFO] [Lua/murequire] loading [74] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+02:54:33.867 [INFO] [Lua/murequire] loading [75] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+02:54:33.920 [INFO] [Lua/murequire] loading [76] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+02:54:33.992 [INFO] [Lua/murequire] loading [77] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+02:54:34.077 [INFO] [Lua/murequire] loading [78] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+02:54:34.159 [INFO] [Lua/murequire] loading [79] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+02:54:34.227 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:34.227 [INFO] [Lua/murequire] loading [81] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+02:54:34.319 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:34.323 [INFO] [MonsterWorld] maps=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144 definitions=900 active=14795/15086 eventRowsDeferred=2331; source=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase
+02:54:34.339 [INFO] [ClientListener] listening on port 20546 (max users 2500)
+02:54:35.287 [INFO] [ClientListener] session 23000 connected from 127.0.0.1:38872 (total 1)
+02:54:35.314 [INFO] [Auth] session 23000: account=evt_entry → JG C1 78 01 (120B, clientIndex=23000) sent (attempt 1)
+02:54:35.317 [INFO] [JoinServer][Census] head=0x01 sub=0x00 size=80
+02:54:35.331 [INFO] [Auth] session 23000: account=evt_entry authenticated (result=1, state→LoggedIn)
+02:54:35.333 [INFO] [Client:23000] tx 5B hex=C10522FE01…
+02:54:35.357 [INFO] [CharOps] session 23000: select name='EntryHer' → DG C1 04/00 (48B DEVS) sent
+02:54:35.359 [INFO] [DataServer][Census] head=0x04 sub=0x00 size=9152
+02:54:35.398 [INFO] [Skills] session 23000: MagicList（选角回包 +6091 起 246 B = 82 槽 × 3 B）装载 ⇒ 保留 1 槽（需求门零丢弃）
+02:54:35.399 [INFO] [JoinServer] account connected: session=23000 account=evt_entry (C1 12 40)
+02:54:35.401 [INFO] [JoinServer] user count report: cur=1/max=2500 percent=0 (C1 0A 20)
+02:54:35.424 [INFO] [CharOps] session 23000: inventory loaded — 1/239 slot(s) occupied, grid rebuilt 0 region(s)
+02:54:35.424 [INFO] [CharOps] session 23000: select found=1 name='EntryHero' map=3 ctl=4 → CG C3 8C A0 07 (140B)
+02:54:35.424 [INFO] [Client:23000] tx 140B marker=0xC3 hex=C38CA0070000000000000000000004000000000000000000…
+02:54:35.434 [INFO] [QuestKillCount] submitted query session=23000 account=evt_entry CharacterIndex=4242 corr=1
+02:54:35.442 [INFO] [MasterSkillTree] session 23000: 0x0D/00 query sent CharacterIndex=4242 corr=1
+02:54:35.446 [INFO] [Client:23000] tx 66B hex=C1420D000000000000000000003C464F4E5420636F6C6F72…
+02:54:35.446 [INFO] [Client:23000] tx 78B hex=C14E0D000000000000000000003C464F4E5420636F6C6F72…
+02:54:35.447 [INFO] [Client:23000] tx 68B hex=C1440D000000000000000000003C464F4E5420636F6C6F72…
+02:54:35.525 [INFO] [DataServer][Census] head=0xEC sub=0x00 size=28
+02:54:35.526 [WARN] [DataReply] unsupported head=0xEC sub=0 size=28; no state applied
+02:54:35.925 [INFO] [DataServer][Census] head=0xEC sub=0x00 size=28
+02:54:35.925 [INFO] [EventActivity] session=23000: 入场限次入账 CharacterIndex=4242 EventType=0 已用=2
+02:54:35.945 [INFO] [EventEntry] session 23000: 门序全过（eventType=0 slot=0 ticket=6703）⇒ 停在落点装配（落点记录表/50 次重试/sub_1403A3870 未建模）；控制器裁决=DailyLimitReached（角色键=4242；不落账、不发帧）
+INTEGRATION event-entry PASSED: 选角→0xEC/00 出站→串号回程被拒→正常回程入账→日限拦→入场腿同键读到日限
+02:54:35.960 [INFO] [JoinServer] disconnect request: session=23000 account=evt_entry accountIndex=0 (C1 38 02)
+02:54:35.971 [INFO] [CharacterSave] submitted session=23000 reason=disconnect/shutdown size=9092; DB commit unconfirmed (no ACK)
+02:54:35.972 [INFO] [ClientListener] session 23000 slot released (total 0)
+02:54:36.004 [INFO] [EventActivity] 阶段 Stand → Blank（battleType=0）
+02:54:36.005 [INFO] [EventLoop] stopped after 5 tick(s).
+02:54:36.019 [INFO] [Census] total packets=9 distinct head/sub pairs=8
+02:54:36.024 [INFO] [Census] 0x01/0x00 count=1
+02:54:36.024 [INFO] [Census] 0x01/0x26 count=1
+02:54:36.024 [INFO] [Census] 0x04/0x00 count=1
+02:54:36.024 [INFO] [Census] 0x0E/0x00 count=1
+02:54:36.024 [INFO] [Census] 0x4D/0x03 count=1
+02:54:36.024 [INFO] [Census] 0x81/0x00 count=1
+02:54:36.024 [INFO] [Census] 0xEC/0x00 count=2
+02:54:36.024 [INFO] [Census] 0xF9/0x02 count=1
+02:54:36.024 [INFO] GameServer (slice-1 skeleton) stopped.
+02:54:36.084 [INFO] [ServerInfo] GameServer (code=20) serverPort=38877 registerUpstreams=True
+02:54:36.086 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:54:36.086 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:54:36.087 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:54:36.092 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:54:36.094 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:54:36.096 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:54:36.098 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:54:36.099 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:54:36.099 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:54:36.105 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:54:36.105 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+02:54:36.105 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+02:54:36.111 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:36.112 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+02:54:36.112 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+02:54:36.126 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+02:54:36.130 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+02:54:36.162 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.162 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+02:54:36.170 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.170 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+02:54:36.188 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.188 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+02:54:36.258 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.258 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+02:54:36.265 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.266 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+02:54:36.285 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.285 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+02:54:36.309 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.309 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+02:54:36.329 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.329 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+02:54:36.337 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.337 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+02:54:36.390 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.390 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+02:54:36.410 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.410 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+02:54:36.435 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.435 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+02:54:36.454 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.454 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+02:54:36.483 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.483 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+02:54:36.493 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.494 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+02:54:36.537 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.537 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+02:54:36.579 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.579 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+02:54:36.611 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.612 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+02:54:36.641 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+02:54:36.673 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+02:54:36.759 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+02:54:36.793 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+02:54:36.844 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:36.845 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+02:54:36.890 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+02:54:36.963 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+02:54:37.012 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+02:54:37.053 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+02:54:37.106 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+02:54:37.167 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+02:54:37.217 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+02:54:37.260 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+02:54:37.286 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+02:54:37.354 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+02:54:37.397 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+02:54:37.436 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+02:54:37.505 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+02:54:37.561 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+02:54:37.619 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+02:54:37.701 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+02:54:37.765 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+02:54:37.825 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+02:54:37.825 [INFO] [ConnectServerUdp] heartbeat -> 127.0.0.1:55557 every 5000 ms (native period unproven; only the 10 s upper bound is evidenced)
+02:54:37.826 [INFO] [CustomJewel] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Custom\CustomJewel.txt：6 颗宝石
+02:54:37.826 [INFO] [EXDataServer] Connected to 127.0.0.1:38876
+02:54:37.826 [INFO] [JoinServer] Connected to 127.0.0.1:38874
+02:54:37.826 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=38877)
+02:54:37.826 [INFO] [CharacterCreationLimit] loaded Enable=True MaxCharacterCreateLimit=5 (E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Character\CharacterCreationLimit.xml)
+02:54:37.826 [INFO] [DataServer] Connected to 127.0.0.1:38875
+02:54:37.826 [INFO] [JoinServer] registration sent (C1 3A 00, code=20, port=38877)
+02:54:37.826 [INFO] [DataServer] registration sent (C1 3A 00, code=20, port=38877)
+02:54:37.826 [INFO] [EXDataServer][Census] head=0x0E sub=0x00 size=4
+02:54:37.826 [WARN] [EXDataReply] ignored 4B: unsupported channel or short identity
+02:54:37.827 [INFO] [EXDataServer][Census] head=0xF9 sub=0x02 size=291
+02:54:37.827 [WARN] [EXDataReply] ignored 291B: unsupported channel or short identity
+02:54:37.827 [WARN] [EXDataServer] upstream closed the connection
+02:54:38.028 [INFO] [EXDataServer] Connected to 127.0.0.1:38876
+02:54:38.028 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=38877)
+02:54:38.042 [INFO] [ItemTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Item.xml：4701 项
+02:54:38.042 [INFO] [ItemValue] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\ItemValue.txt：258 行
+02:54:38.042 [WARN] [LuckyItem] ★ 未装载（..\Data\Item\Lucky Item - Settings\LuckySystem.xml 不存在）⇒ 仓库 LuckyItem 禁存门不生效。
+02:54:38.042 [WARN] [LuckyItem] ★ 空表 ⇒ 仓库存入不查 LuckyItem（原版 sub_140395740 的门静默失效）。试过的候选：..\Data\Item\Lucky Item - Settings\LuckySystem.xml | E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Lucky Item - Settings\LuckySystem.xml
+02:54:38.043 [INFO] [ExperienceTable] 装载完成：0 行
+02:54:38.097 [INFO] [Shop] 装载完成：ShopManager 29 行 / 店 29 个 / tab 62 个 / 商品 1772 件（未登记文件跳过 0 · 无效项 0）
+02:54:38.099 [INFO] [380ItemType] loaded 40 records
+02:54:38.103 [INFO] [ItemDrop] 候选池 9719 条登记 / 选项权重表 179 行
+02:54:38.103 [WARN] [ItemDrop] ★ ItemDropRate_AL0..3 全为 0 ⇒ 普通掉落阈值恒 0，怪物不会掉任何物品。参考端 S21 Common.dat 四档均为 40；确认 GameServerInfo - Common.dat 已部署并含这四个键
+02:54:38.103 [INFO] [ItemGradeOption] 2 KindA / 22 option rows loaded
+02:54:38.104 [INFO] [MuunInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Muun - Settings\MuunInfo.xml：386 条 muun 区段条目
+02:54:38.105 [INFO] [QuestTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\Quest.xml：15 条任务定义（16 职业列）
+02:54:38.105 [INFO] [QuestObjectiveTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestObjective.txt：38 行（31 列 / 124 B；`*` 87 个）
+02:54:38.105 [INFO] [QuestRewardTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestReward.xml：24 条奖励记录（116 B/条）
+02:54:38.106 [INFO] [CharacterInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Character.dat：779/1203 键（落空 424，多为原版整族裁剪面）
+02:54:38.106 [INFO] [CharacterInfo] ★ Character.dat 装载完成：779 槽有值 / 1203 个站点（PvP 100 · PvM 100 · Duel 60 · MaxReduction 60）；⚠ 缺键 424（原版整族裁剪面）
+02:54:38.106 [INFO] [SkillInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Skill.dat：251/263 键（落空 12：ManaShieldRateAL, ManaShieldRateCS, GreaterDefenseRateAL, GreaterDefenseRateCS, GreaterDamageRateAL, GreaterDamageRateCS, GreaterLifeRateAL, GreaterLifeRateCS, ReflectDamageRateAL, ReflectDamageRateCS, SynthesisRateMax, ConfusionStoneSummonTime）
+02:54:38.106 [INFO] [SkillInfo] ★ Skill.dat 装载完成：251 槽有值 / 263 个站点（ManaShield 10/50/200 · MaxRate 50 · Heal 5/5）；⚠ 缺键 12
+02:54:38.107 [INFO] [EventItemBagTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBagManager.txt：410 行 / 已登记 410 个下标（拒收：Index 0 · MonsterClass 0 · SpecialValue 0 · 格式 0）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:400]（400 - Impreriam Guardiam Stone Statue I.xml）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:401]（401 - Gorgon Invasion Dungeon .xml）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:402]（402 - Ice Queen - Devias.xml）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:403]（403 - Melta Balrog - Losttower.xml）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:404]（404 - Hydra - Atlans.xml）
+02:54:38.191 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:405]（405 - Deep Dungeon Gorgon.xml）
+02:54:38.192 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:406]（406 - Zaikan - Tarkan.xml）
+02:54:38.199 [WARN] [EventItemBagTable] Manager 已登记但 EventItemBag 目录无件：4 个（439,440,441,442）⇒ 这些下标取不到袋
+02:54:38.200 [INFO] [EventItemBagTable] 目录=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBag\\：文件 424 · 命名合法 424 · 装载袋 417（去重下标 406）· 未登记跳过 7 · 命名不合判据 0 · 坏件 0 · 重复 XML 声明修复 15 · 同下标覆盖 11 · 缺失登记 4
+02:54:38.200 [INFO] [ChaosMixInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - ChaosMix.dat：363/374 站点（落空 11）
+02:54:38.200 [INFO] [ChaosMixInfo] ★ ChaosMix.dat 装载完成：363/374 站点 · ChaosItemMixRate_AL0..3 = -1/-1/-1/-1；⚠ 缺键 11
+02:54:38.201 [INFO] [EventInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Event.dat：32/102 站点（缺键 70 个，取第三参 0）
+02:54:38.201 [INFO] [EventInfo] ★ Event.dat 装载完成：32/102 站点 · Kanturu=1 · ImperialGuardian=1 · BossBattle=1 · PlayTime=1；⚠ 缺键 70（取第三参 0）
+02:54:38.201 [INFO] [CustomInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Custom.dat：68/102 站点（缺键 34 个，取第三参）
+02:54:38.201 [INFO] [CustomInfo] ★ Custom.dat 装载完成：68/102 站点 · Arena=1 · CustomAttack=1 · CustomStore=1 · 未读键 26；⚠ 缺键 34（取第三参）
+02:54:38.204 [INFO] [SetItemType] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\SetItem - Settings\SetItemType.xml：1356 项
+02:54:38.205 [INFO] [EffectTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Effect.txt：395 行 / 绑定物品 108 行
+02:54:38.205 [INFO] [EffectTable] ★ Parameter 定义表已接线（sub_140352BB0）：395 条 / EffectTable 395 行（逐行对账一致）
+02:54:38.206 [INFO] [FormulaTable] 装载完成：18 段 / 1149 条公式；//SkillTree(type 3) = 335 条
+02:54:38.442 [INFO] [EnhanceSkillTree] 装载完成：Class 16 / 行 2610 ⇒ 记录 2548（Class 越界拒 0 · Skill 越界拒 62）；值块已装 2548 条 · 留空 0 条（ExtValue ≤ 0，原版退化支未取证）
+02:54:38.442 [INFO] [EnhanceSkillTree] 装载完成：记录 2548（值块已装 2548 · 留空 0 · Skill 越界拒 62）
+02:54:38.459 [INFO] [EnhanceSkillTreePassive] 装载完成：Class 16 / 行 128 ⇒ 记录 128（Class 越界拒 0 · Group 门拒 0 · Skill 越界拒 0）；公式段已装 256 · 留空 0
+02:54:38.459 [INFO] [EnhanceSkillTreePassive] 装载完成：记录 128（公式段已装 256 · 留空 0 · Group 门拒 0 · Skill 越界拒 0）
+02:54:38.459 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:38.459 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:38.461 [INFO] [Gate] 装载完成：行 615 ⇒ 门 615（Index 越界拒 0）
+02:54:38.461 [INFO] [Move] 装载完成：行 68 ⇒ 记录 68（Index 越界拒 0）
+02:54:38.461 [INFO] [ServerInfo] Move loaded successfully（Gate 615 / Move 68）
+02:54:38.461 [INFO] [MapAttribute] 装载完成：行 145 ⇒ 图 145（MapNumber 越界拒 0）
+02:54:38.470 [INFO] [Terrain] 装载完成：125 图进位图（缺失 20 图：TerrainNull.att / Terrain35.att 等；同名文件多图复用，按图计）
+02:54:38.470 [INFO] [ServerInfo] MapAttribute loaded successfully（Map 145 / 位图 125 / 缺失 20）：TerrainNull.att / Terrain35.att 等（原版 fopen 失败像，空图放行）
+02:54:38.573 [INFO] [SkillTable] 装载完成：记录头 973 / 大师树行 1054 ⇒ 记录 457 / 职业块 1054（类型门拒 0 · 无记录头拒 0 · 职业越界拒 0 · 技能号越界拒 0）；值块已装 1054 个职业（求值 1029） · 待装 0 槽 · ExtValue 查无公式 0 · 占位符多于实参 0
+02:54:38.583 [INFO] [SkillRecord] 装载 Skill.xml 已证字段：973 条（Index 越界拒 0 · 重复 Index 0）
+02:54:38.587 [INFO] [Chat] command words=71, GM accounts=0; empty GM table denies GM commands
+02:54:38.587 [INFO] [MonsterTable] MonsterManager rows=126 loaded=126 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.588 [INFO] [MonsterTable] EliteMonster rows=10 loaded=10 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.588 [INFO] [MonsterTable] BackSpining rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.589 [WARN] [MonsterTable] MonsterSkillElement rows=163 loaded=157 rejected=6 duplicates=6 outOfRange=0 end=True
+02:54:38.592 [INFO] [MonsterTable] MonsterSkillUnit rows=156 loaded=156 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.593 [INFO] [MonsterTable] MonsterSkill rows=138 loaded=138 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.593 [INFO] [MonsterTable] KanturuMonsterSetBase rows=87 loaded=87 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.594 [INFO] [MonsterTable] MovePath_35 rows=221 loaded=221 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.596 [INFO] [MonsterTable] MonsterAIAutomata rows=210 loaded=210 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.596 [INFO] [MonsterTable] MonsterAIElement rows=69 loaded=69 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.596 [INFO] [MonsterTable] MonsterAIGroup rows=81 loaded=81 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.596 [INFO] [MonsterTable] MonsterAIRule rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.596 [INFO] [MonsterTable] MonsterAIUnit rows=53 loaded=53 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:38.660 [INFO] [MonsterWorld] map=0 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\000 - Lorencia.xml rows=39 capacity=320 eventRowsDeferred=0
+02:54:38.660 [INFO] [MonsterWorld] map=1 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\001 - Dungeon.xml rows=313 capacity=313 eventRowsDeferred=0
+02:54:38.660 [INFO] [MonsterWorld] map=2 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\002 - Devias.xml rows=79 capacity=302 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=3 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\003 - Noria.xml rows=33 capacity=413 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=4 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\004 - Lost Tower.xml rows=596 capacity=596 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=5 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\005 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=6 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\006 - Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=7 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\007 - Atlans.xml rows=337 capacity=337 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=8 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\008 - Tarkan.xml rows=230 capacity=303 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=9 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\009 - Devil Square 1.xml rows=0 capacity=0 eventRowsDeferred=402
+02:54:38.661 [INFO] [MonsterWorld] map=10 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\010 - Icarus.xml rows=80 capacity=80 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=11 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\011 - Blood Castle 1.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:38.661 [INFO] [MonsterWorld] map=12 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\012 - Blood Castle 2.xml rows=1 capacity=1 eventRowsDeferred=37
+02:54:38.661 [INFO] [MonsterWorld] map=13 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\013 - Blood Castle 3.xml rows=1 capacity=1 eventRowsDeferred=42
+02:54:38.661 [INFO] [MonsterWorld] map=14 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\014 - Blood Castle 4.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:38.661 [INFO] [MonsterWorld] map=15 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\015 - Blood Castle 5.xml rows=1 capacity=1 eventRowsDeferred=36
+02:54:38.661 [INFO] [MonsterWorld] map=16 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\016 - Blood Castle 6.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:38.661 [INFO] [MonsterWorld] map=17 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\017 - Blood Castle 7.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:38.661 [INFO] [MonsterWorld] map=18 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\018 - Chaos Castle 1.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=19 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\019 - Chaos Castle 2.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=20 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\020 - Chaos Castle 3.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=21 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\021 - Chaos Castle 4.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=22 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\022 - Chaos Castle 5.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=23 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\023 - Chaos Castle 6.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=24 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\024 - Kalima 1.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=25 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\025 - Kalima 2.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=26 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\026 - Kalima 3.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=27 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\027 - Kalima 4.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=28 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\028 - Kalima 5.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=29 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\029 - Kalima 6.xml rows=69 capacity=69 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=30 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\030 - Castle Siege.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=31 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\031 - Land of Trials.xml rows=203 capacity=203 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=32 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\032 - Devil Square 2.xml rows=0 capacity=0 eventRowsDeferred=420
+02:54:38.661 [INFO] [MonsterWorld] map=33 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\033 - Aida.xml rows=259 capacity=259 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=34 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\034 - Crywolf.xml rows=188 capacity=188 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=35 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\035 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=36 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\036 - Kalima 7.xml rows=68 capacity=68 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=37 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\037 - Kanturu 1.xml rows=211 capacity=212 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=38 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\038 - Kanturu 2.xml rows=91 capacity=91 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=39 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\039 - Kanturu 3.xml rows=39 capacity=39 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=40 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\040 - Silent.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=41 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\041 - Barracks.xml rows=29 capacity=29 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=42 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\042 - Refuge.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=43 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\043 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=44 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\044 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=45 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\045 - Illusion Temple 1.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=46 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\046 - Illusion Temple 2.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=47 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\047 - Illusion Temple 3.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=48 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\048 - Illusion Temple 4.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=49 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\049 - Illusion Temple 5.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=50 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\050 - Illusion Temple 6.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:38.661 [INFO] [MonsterWorld] map=51 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\051 - Elbeland.xml rows=175 capacity=258 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=52 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\052 - Blood Castle 8.xml rows=1 capacity=1 eventRowsDeferred=95
+02:54:38.661 [INFO] [MonsterWorld] map=53 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\053 - Chaos Castle 7.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.661 [INFO] [MonsterWorld] map=54 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\054 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=55 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\055 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=56 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\056 - Swamp of Calmness.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=57 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\057 - Raklion 1.xml rows=126 capacity=126 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=58 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\058 - Raklion 2.xml rows=0 capacity=0 eventRowsDeferred=16
+02:54:38.661 [INFO] [MonsterWorld] map=59 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\059 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=60 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\060 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=61 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\061 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=62 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\062 - Santa Town.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=63 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\063 - Vulcanus.xml rows=246 capacity=266 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=64 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\064 - Duel Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=65 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\065 - Double Goer 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=66 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\066 - Double Goer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.661 [INFO] [MonsterWorld] map=67 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\067 - Double Goer 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=68 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\068 - Double Goer 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=69 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\069 - Imperial Guardian 1.xml rows=0 capacity=0 eventRowsDeferred=42
+02:54:38.662 [INFO] [MonsterWorld] map=70 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\070 - Imperial Guardian 2.xml rows=0 capacity=0 eventRowsDeferred=38
+02:54:38.662 [INFO] [MonsterWorld] map=71 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\071 - Imperial Guardian 3.xml rows=0 capacity=0 eventRowsDeferred=40
+02:54:38.662 [INFO] [MonsterWorld] map=72 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\072 - Imperial Guardian 4.xml rows=0 capacity=0 eventRowsDeferred=33
+02:54:38.662 [INFO] [MonsterWorld] map=73 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\073 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=74 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\074 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=75 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\075 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=76 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\076 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=77 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\077 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=78 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\078 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=79 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\079 - Loren Market.xml rows=34 capacity=34 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=80 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\080 - Karutan 1.xml rows=128 capacity=128 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=81 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\081 - Karutan 2.xml rows=133 capacity=133 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=82 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\082 - Double Goer Renew 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=83 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\083 - Double Goer Renew 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=84 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\084 - Double Goer Renew 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=85 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\085 - Double Goer Renew 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=86 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\086 - Double Goer Renew 5.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=87 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\087 - Double Goer Renew 6.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=88 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\088 - Double Goer Renew 7.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=89 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\089 - Double Goer Renew 8.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=90 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\090 - Double Goer Renew 9.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=91 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\091 - Acheron 1.xml rows=236 capacity=236 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=92 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\092 - Acheron 2.xml rows=1 capacity=1 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=93 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\093 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=94 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\094 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=95 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\095 - Deventer 1.xml rows=120 capacity=120 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=96 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\096 - Deventer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=97 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\097 - Chaos Castle Final.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:38.662 [INFO] [MonsterWorld] map=98 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\098 - Illusion Temple Final 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=99 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\099 - Illusion Temple Final 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=100 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\100 - Urk Mountain 1.xml rows=211 capacity=211 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=101 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\101 - Urk Mountain 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=102 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\102 - Devil Square Final.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=103 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\103 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=104 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\104 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=105 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\105 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=106 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\106 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=107 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\107 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=108 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\108 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=109 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\109 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=110 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\110 - Nars.xml rows=69 capacity=126 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=111 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\111 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=112 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\112 - Ferea.xml rows=107 capacity=362 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=113 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\113 - Nixies Lake.xml rows=104 capacity=336 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=114 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\114 - Instance Zone.xml rows=4 capacity=4 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=115 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\115 - Labyrinth of Dimensions.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=116 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\116 - Deep Dungeon 1.xml rows=185 capacity=340 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=117 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\117 - Deep Dungeon 2.xml rows=166 capacity=297 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=118 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\118 - Deep Dungeon 3.xml rows=190 capacity=330 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=119 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\119 - Deep Dungeon 4.xml rows=148 capacity=272 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=120 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\120 - Deep Dungeon 5.xml rows=327 capacity=637 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=121 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\121 - Trial Area.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=122 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\122 - Swamp of Darkness.xml rows=300 capacity=527 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=123 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\123 - Cubera Mine 1.xml rows=49 capacity=148 eventRowsDeferred=0
+02:54:38.662 [WARN] [MonsterWorld] map=123 duplicate map files ignored: 123 - Kubera Mine 1.xml
+02:54:38.662 [INFO] [MonsterWorld] map=124 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\124 - .xml rows=48 capacity=84 eventRowsDeferred=0
+02:54:38.662 [WARN] [MonsterWorld] map=124 duplicate map files ignored: 124 - Cubera Mine 2.xml
+02:54:38.662 [INFO] [MonsterWorld] map=125 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\125 - Cubera Mine 3.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:38.662 [WARN] [MonsterWorld] map=125 duplicate map files ignored: 125 - Kubera Mine 2.xml
+02:54:38.662 [INFO] [MonsterWorld] map=126 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\126 - Cubera Mine 4.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:38.662 [WARN] [MonsterWorld] map=126 duplicate map files ignored: 126 - Kubera Mine 3.xml
+02:54:38.662 [INFO] [MonsterWorld] map=127 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\127 - Cubera Mine 5.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:38.662 [WARN] [MonsterWorld] map=127 duplicate map files ignored: 127 - Kubera Mine 4.xml
+02:54:38.662 [INFO] [MonsterWorld] map=128 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\128 - Atlans Abyss 1.xml rows=341 capacity=341 eventRowsDeferred=0
+02:54:38.662 [INFO] [MonsterWorld] map=129 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\129 - Atlans Abyss 2.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=130 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\130 - Atlans Abyss 3.xml rows=450 capacity=450 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=131 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\131 - Scorched Canyon.xml rows=417 capacity=417 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=132 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\132 - Crimson Icarus.xml rows=342 capacity=342 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=133 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\133 - Arenil Temple.xml rows=30 capacity=600 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=134 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\134 - Ashen Aida.xml rows=100 capacity=164 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=135 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\135 - Old Kethotum.xml rows=260 capacity=282 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=136 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\136 - Blaze Kethhotum.xml rows=280 capacity=301 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=137 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\137 - Kanturu Under Area.xml rows=292 capacity=411 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=138 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\138 - Ignis Volcano.xml rows=207 capacity=207 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=139 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\139 - Boss Battle Together.xml rows=2 capacity=2 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=140 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\140 - Blood Tarkan.xml rows=111 capacity=256 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=141 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\141 - Tormenta Island.xml rows=195 capacity=313 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=142 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\142 - Twisted Karutan.xml rows=202 capacity=320 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=143 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\143 - Kardamahal UnderGround Temple.xml rows=288 capacity=384 eventRowsDeferred=0
+02:54:38.663 [INFO] [MonsterWorld] map=144 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\144 - Swamp of Doom.xml rows=85 capacity=124 eventRowsDeferred=0
+02:54:38.829 [INFO] [JoinServer] user count report: cur=0/max=2500 percent=0 (C1 0A 20)
+02:54:39.380 [INFO] [Lua/murequire] loading [66] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Character\CharacterCalc.lua -> LuaCalc/Character/CharacterCalc.lua
+02:54:39.485 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:39.485 [INFO] [Lua/murequire] loading [68] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+02:54:39.531 [INFO] [Lua/murequire] loading [69] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+02:54:39.580 [INFO] [Lua/murequire] loading [70] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+02:54:39.660 [INFO] [Lua/murequire] loading [71] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+02:54:39.708 [INFO] [Lua/murequire] loading [72] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+02:54:39.761 [INFO] [Lua/murequire] loading [73] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+02:54:39.822 [INFO] [Lua/murequire] loading [74] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+02:54:39.872 [INFO] [Lua/murequire] loading [75] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+02:54:39.926 [INFO] [Lua/murequire] loading [76] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+02:54:40.019 [INFO] [Lua/murequire] loading [77] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+02:54:40.076 [INFO] [Lua/murequire] loading [78] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+02:54:40.138 [INFO] [Lua/murequire] loading [79] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+02:54:40.204 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:40.204 [INFO] [Lua/murequire] loading [81] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+02:54:40.258 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:40.260 [INFO] [MonsterWorld] maps=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144 definitions=900 active=14795/15086 eventRowsDeferred=2331; source=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase
+02:54:40.283 [INFO] [ClientListener] listening on port 38877 (max users 2500)
+02:54:41.089 [INFO] [ClientListener] session 23000 connected from 127.0.0.1:21236 (total 1)
+02:54:41.089 [INFO] [Auth] session 23000: account=evt_client → JG C1 78 01 (120B, clientIndex=23000) sent (attempt 1)
+02:54:41.090 [INFO] [JoinServer][Census] head=0x01 sub=0x00 size=80
+02:54:41.090 [INFO] [Auth] session 23000: account=evt_client authenticated (result=1, state→LoggedIn)
+02:54:41.090 [INFO] [Client:23000] tx 5B hex=C10522FE01…
+02:54:41.090 [INFO] [CharOps] session 23000: select name='EntryHer' → DG C1 04/00 (48B DEVS) sent
+02:54:41.090 [INFO] [DataServer][Census] head=0x04 sub=0x00 size=9152
+02:54:41.090 [INFO] [Skills] session 23000: MagicList（选角回包 +6091 起 246 B = 82 槽 × 3 B）装载 ⇒ 保留 1 槽（需求门零丢弃）
+02:54:41.090 [INFO] [JoinServer] account connected: session=23000 account=evt_client (C1 12 40)
+02:54:41.090 [INFO] [JoinServer] user count report: cur=1/max=2500 percent=0 (C1 0A 20)
+02:54:41.091 [INFO] [CharOps] session 23000: inventory loaded — 1/239 slot(s) occupied, grid rebuilt 0 region(s)
+02:54:41.091 [INFO] [CharOps] session 23000: select found=1 name='EntryHero2' map=3 ctl=4 → CG C3 8C A0 07 (140B)
+02:54:41.091 [INFO] [Client:23000] tx 140B marker=0xC3 hex=C38CA0070000000000000000000004000000000000000000…
+02:54:41.091 [INFO] [QuestKillCount] submitted query session=23000 account=evt_client CharacterIndex=1 corr=1
+02:54:41.092 [INFO] [MasterSkillTree] session 23000: 0x0D/00 query sent CharacterIndex=1 corr=1
+02:54:41.092 [INFO] [Client:23000] tx 66B hex=C1420D000000000000000000003C464F4E5420636F6C6F72…
+02:54:41.092 [INFO] [Client:23000] tx 78B hex=C14E0D000000000000000000003C464F4E5420636F6C6F72…
+02:54:41.092 [INFO] [Client:23000] tx 68B hex=C1440D000000000000000000003C464F4E5420636F6C6F72…
+02:54:41.092 [INFO] [EventEntry] session 23000: BloodCastleEvent=0 ∧ IsInstanceServer=1 ⇒ 原生整支不做事（无回帧）
+02:54:41.398 [INFO] [EventEntry] session 23000: 槽 0 主码 65535 不是入场券 6674/6703 ⇒ 回 C104C301
+02:54:41.398 [INFO] [Client:23000] tx 4B hex=C104C301…
+02:54:41.399 [INFO] [EventEntry] session 23000: 门序全过（eventType=0 slot=0 ticket=6703）⇒ 停在落点装配（落点记录表/50 次重试/sub_1403A3870 未建模）；控制器裁决=None（角色键=1；不落账、不发帧）
+02:54:41.707 [INFO] [EventEntry] session 23000: eventType=0 slot=205 越出类型域 [0,8) / 槽域 [0,203]∪[236,238] ⇒ 回 C104C301
+02:54:41.707 [INFO] [Client:23000] tx 4B hex=C104C301…
+02:54:41.709 [INFO] [EventEntry] session 23000: eventType=8 slot=0 越出类型域 [0,8) / 槽域 [0,203]∪[236,238] ⇒ 回 C104C301
+02:54:41.709 [INFO] [Client:23000] tx 4B hex=C104C301…
+02:54:41.710 [INFO] [EventEntry] session 23000: obj+1164 InterfaceWord=0x00000040 命中 sub_1404B3950 ⇒ 回 C104C301
+02:54:41.710 [INFO] [Client:23000] tx 4B hex=C104C301…
+INTEGRATION event-client-entry PASSED: 件驱动开关(静默) → C1 04 C3 01 上 socket → 券合法停在落点装配 → 槽/类型/1164 三门各回一帧 → 六出口等式
+02:54:41.710 [INFO] [JoinServer] disconnect request: session=23000 account=evt_client accountIndex=0 (C1 38 02)
+02:54:41.710 [INFO] [CharacterSave] submitted session=23000 reason=disconnect/shutdown size=9092; DB commit unconfirmed (no ACK)
+02:54:41.710 [INFO] [ClientListener] session 23000 slot released (total 0)
+02:54:41.737 [INFO] [Census] total packets=12 distinct head/sub pairs=8
+02:54:41.737 [INFO] [Census] 0x01/0x00 count=1
+02:54:41.737 [INFO] [Census] 0x01/0x26 count=1
+02:54:41.737 [INFO] [Census] 0x04/0x00 count=1
+02:54:41.737 [INFO] [Census] 0x0E/0x00 count=1
+02:54:41.737 [INFO] [Census] 0x4D/0x03 count=1
+02:54:41.737 [INFO] [Census] 0x81/0x00 count=5
+02:54:41.737 [INFO] [Census] 0x81/0x08 count=1
+02:54:41.737 [INFO] [Census] 0xF9/0x02 count=1
+02:54:41.737 [INFO] GameServer (slice-1 skeleton) stopped.
+02:54:41.803 [INFO] [ServerInfo] GameServer (code=20) serverPort=21240 registerUpstreams=True
+02:54:41.805 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts
+02:54:41.805 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+02:54:41.805 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+02:54:41.810 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+02:54:41.812 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+02:54:41.814 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+02:54:41.815 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+02:54:41.816 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+02:54:41.816 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+02:54:41.823 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+02:54:41.823 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+02:54:41.823 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+02:54:41.830 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:41.831 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+02:54:41.831 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+02:54:41.848 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+02:54:41.854 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+02:54:41.883 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.883 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+02:54:41.891 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.891 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+02:54:41.911 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.911 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+02:54:41.938 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.938 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+02:54:41.948 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.948 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+02:54:41.973 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:41.973 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+02:54:42.007 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.007 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+02:54:42.030 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.030 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+02:54:42.038 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.038 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+02:54:42.071 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.071 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+02:54:42.092 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.092 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+02:54:42.122 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.122 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+02:54:42.152 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.152 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+02:54:42.187 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.187 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+02:54:42.200 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.200 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+02:54:42.251 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.251 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+02:54:42.285 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.285 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+02:54:42.321 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.321 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+02:54:42.351 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+02:54:42.392 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+02:54:42.450 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+02:54:42.476 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+02:54:42.520 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+02:54:42.520 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+02:54:42.551 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+02:54:42.590 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+02:54:42.613 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+02:54:42.738 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+02:54:42.787 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+02:54:42.855 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+02:54:42.900 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+02:54:42.945 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+02:54:42.979 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+02:54:43.036 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+02:54:43.102 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+02:54:43.141 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+02:54:43.203 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+02:54:43.293 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+02:54:43.342 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+02:54:43.407 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+02:54:43.462 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+02:54:43.519 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+02:54:43.520 [INFO] [EventActivity] 已建控制器：族=BloodCastle ⇒ BloodCastleEvent=0（槽 15857 · 0x1403D8CE0 L71）⇒ 原生形状「非零」⇒ 关（SetState BLANK） 槽=1 日限=0 人数上限=2 等待期=1440min
+02:54:43.520 [INFO] [ConnectServerUdp] heartbeat -> 127.0.0.1:55557 every 5000 ms (native period unproven; only the 10 s upper bound is evidenced)
+02:54:43.520 [INFO] [EventLoop] loaded: enabled=True tickIntervalMs=1000 namedTasks=0 (C:\Users\apple\AppData\Local\Temp\MuServer.GameServer.Tests\event-instance-entry-c6075d45d18846669de846da7528456d\GameServer.ini)
+02:54:43.520 [INFO] [EventLoop] started: tickIntervalMs=1000 tasks=2 (enabled=2)
+02:54:43.520 [INFO] [EXDataServer] Connected to 127.0.0.1:21239
+02:54:43.520 [INFO] [DataServer] Connected to 127.0.0.1:21238
+02:54:43.521 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=21240)
+02:54:43.521 [INFO] [JoinServer] Connected to 127.0.0.1:21237
+02:54:43.521 [INFO] [DataServer] registration sent (C1 3A 00, code=20, port=21240)
+02:54:43.521 [INFO] [EXDataServer][Census] head=0x0E sub=0x00 size=4
+02:54:43.521 [WARN] [EXDataReply] ignored 4B: unsupported channel or short identity
+02:54:43.521 [INFO] [CustomJewel] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Custom\CustomJewel.txt：6 颗宝石
+02:54:43.521 [INFO] [JoinServer] registration sent (C1 3A 00, code=20, port=21240)
+02:54:43.521 [INFO] [CharacterCreationLimit] loaded Enable=True MaxCharacterCreateLimit=5 (E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Character\CharacterCreationLimit.xml)
+02:54:43.528 [INFO] [EXDataServer][Census] head=0xF9 sub=0x02 size=291
+02:54:43.528 [WARN] [EXDataReply] ignored 291B: unsupported channel or short identity
+02:54:43.528 [WARN] [EXDataServer] upstream closed the connection
+02:54:43.610 [INFO] [ItemTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Item.xml：4701 项
+02:54:43.611 [INFO] [ItemValue] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\ItemValue.txt：258 行
+02:54:43.611 [WARN] [LuckyItem] ★ 未装载（..\Data\Item\Lucky Item - Settings\LuckySystem.xml 不存在）⇒ 仓库 LuckyItem 禁存门不生效。
+02:54:43.611 [WARN] [LuckyItem] ★ 空表 ⇒ 仓库存入不查 LuckyItem（原版 sub_140395740 的门静默失效）。试过的候选：..\Data\Item\Lucky Item - Settings\LuckySystem.xml | E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Lucky Item - Settings\LuckySystem.xml
+02:54:43.611 [INFO] [ExperienceTable] 装载完成：0 行
+02:54:43.678 [INFO] [Shop] 装载完成：ShopManager 29 行 / 店 29 个 / tab 62 个 / 商品 1772 件（未登记文件跳过 0 · 无效项 0）
+02:54:43.679 [INFO] [380ItemType] loaded 40 records
+02:54:43.683 [INFO] [ItemDrop] 候选池 9719 条登记 / 选项权重表 179 行
+02:54:43.683 [WARN] [ItemDrop] ★ ItemDropRate_AL0..3 全为 0 ⇒ 普通掉落阈值恒 0，怪物不会掉任何物品。参考端 S21 Common.dat 四档均为 40；确认 GameServerInfo - Common.dat 已部署并含这四个键
+02:54:43.683 [INFO] [ItemGradeOption] 2 KindA / 22 option rows loaded
+02:54:43.684 [INFO] [MuunInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\Muun - Settings\MuunInfo.xml：386 条 muun 区段条目
+02:54:43.684 [INFO] [QuestTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\Quest.xml：15 条任务定义（16 职业列）
+02:54:43.684 [INFO] [QuestObjectiveTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestObjective.txt：38 行（31 列 / 124 B；`*` 87 个）
+02:54:43.685 [INFO] [QuestRewardTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Quest\\QuestReward.xml：24 条奖励记录（116 B/条）
+02:54:43.685 [INFO] [CharacterInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Character.dat：779/1203 键（落空 424，多为原版整族裁剪面）
+02:54:43.685 [INFO] [CharacterInfo] ★ Character.dat 装载完成：779 槽有值 / 1203 个站点（PvP 100 · PvM 100 · Duel 60 · MaxReduction 60）；⚠ 缺键 424（原版整族裁剪面）
+02:54:43.685 [INFO] [SkillInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Skill.dat：251/263 键（落空 12：ManaShieldRateAL, ManaShieldRateCS, GreaterDefenseRateAL, GreaterDefenseRateCS, GreaterDamageRateAL, GreaterDamageRateCS, GreaterLifeRateAL, GreaterLifeRateCS, ReflectDamageRateAL, ReflectDamageRateCS, SynthesisRateMax, ConfusionStoneSummonTime）
+02:54:43.685 [INFO] [SkillInfo] ★ Skill.dat 装载完成：251 槽有值 / 263 个站点（ManaShield 10/50/200 · MaxRate 50 · Heal 5/5）；⚠ 缺键 12
+02:54:43.686 [INFO] [EventItemBagTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBagManager.txt：410 行 / 已登记 410 个下标（拒收：Index 0 · MonsterClass 0 · SpecialValue 0 · 格式 0）
+02:54:43.740 [INFO] [EXDataServer] Connected to 127.0.0.1:21239
+02:54:43.740 [INFO] [EXDataServer] registration sent (C1 3A 00, code=20, port=21240)
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:400]（400 - Impreriam Guardiam Stone Statue I.xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:401]（401 - Gorgon Invasion Dungeon .xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:402]（402 - Ice Queen - Devias.xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:403]（403 - Melta Balrog - Losttower.xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:404]（404 - Hydra - Atlans.xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:405]（405 - Deep Dungeon Gorgon.xml）
+02:54:43.775 [WARN] [EventItemBagTable] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:406]（406 - Zaikan - Tarkan.xml）
+02:54:43.782 [WARN] [EventItemBagTable] Manager 已登记但 EventItemBag 目录无件：4 个（439,440,441,442）⇒ 这些下标取不到袋
+02:54:43.783 [INFO] [EventItemBagTable] 目录=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\EventItemBag\\：文件 424 · 命名合法 424 · 装载袋 417（去重下标 406）· 未登记跳过 7 · 命名不合判据 0 · 坏件 0 · 重复 XML 声明修复 15 · 同下标覆盖 11 · 缺失登记 4
+02:54:43.783 [INFO] [ChaosMixInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - ChaosMix.dat：363/374 站点（落空 11）
+02:54:43.783 [INFO] [ChaosMixInfo] ★ ChaosMix.dat 装载完成：363/374 站点 · ChaosItemMixRate_AL0..3 = -1/-1/-1/-1；⚠ 缺键 11
+02:54:43.783 [INFO] [EventInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Event.dat：32/102 站点（缺键 70 个，取第三参 0）
+02:54:43.783 [INFO] [EventInfo] ★ Event.dat 装载完成：32/102 站点 · Kanturu=1 · ImperialGuardian=1 · BossBattle=1 · PlayTime=1；⚠ 缺键 70（取第三参 0）
+02:54:43.783 [INFO] [CustomInfoTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\GameServerInfo - Custom.dat：68/102 站点（缺键 34 个，取第三参）
+02:54:43.783 [INFO] [CustomInfo] ★ Custom.dat 装载完成：68/102 站点 · Arena=1 · CustomAttack=1 · CustomStore=1 · 未读键 26；⚠ 缺键 34（取第三参）
+02:54:43.784 [INFO] [SetItemType] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Item\SetItem - Settings\SetItemType.xml：1356 项
+02:54:43.785 [INFO] [EffectTable] 已加载 E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Effect.txt：395 行 / 绑定物品 108 行
+02:54:43.785 [INFO] [EffectTable] ★ Parameter 定义表已接线（sub_140352BB0）：395 条 / EffectTable 395 行（逐行对账一致）
+02:54:43.789 [INFO] [FormulaTable] 装载完成：18 段 / 1149 条公式；//SkillTree(type 3) = 335 条
+02:54:44.044 [INFO] [EnhanceSkillTree] 装载完成：Class 16 / 行 2610 ⇒ 记录 2548（Class 越界拒 0 · Skill 越界拒 62）；值块已装 2548 条 · 留空 0 条（ExtValue ≤ 0，原版退化支未取证）
+02:54:44.044 [INFO] [EnhanceSkillTree] 装载完成：记录 2548（值块已装 2548 · 留空 0 · Skill 越界拒 62）
+02:54:44.062 [INFO] [EnhanceSkillTreePassive] 装载完成：Class 16 / 行 128 ⇒ 记录 128（Class 越界拒 0 · Group 门拒 0 · Skill 越界拒 0）；公式段已装 256 · 留空 0
+02:54:44.062 [INFO] [EnhanceSkillTreePassive] 装载完成：记录 128（公式段已装 256 · 留空 0 · Group 门拒 0 · Skill 越界拒 0）
+02:54:44.062 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:44.062 [INFO] [MagicField] 装载完成：Field 3 / Effect 6
+02:54:44.065 [INFO] [Gate] 装载完成：行 615 ⇒ 门 615（Index 越界拒 0）
+02:54:44.066 [INFO] [Move] 装载完成：行 68 ⇒ 记录 68（Index 越界拒 0）
+02:54:44.066 [INFO] [ServerInfo] Move loaded successfully（Gate 615 / Move 68）
+02:54:44.066 [INFO] [MapAttribute] 装载完成：行 145 ⇒ 图 145（MapNumber 越界拒 0）
+02:54:44.075 [INFO] [Terrain] 装载完成：125 图进位图（缺失 20 图：TerrainNull.att / Terrain35.att 等；同名文件多图复用，按图计）
+02:54:44.075 [INFO] [ServerInfo] MapAttribute loaded successfully（Map 145 / 位图 125 / 缺失 20）：TerrainNull.att / Terrain35.att 等（原版 fopen 失败像，空图放行）
+02:54:44.156 [INFO] [SkillTable] 装载完成：记录头 973 / 大师树行 1054 ⇒ 记录 457 / 职业块 1054（类型门拒 0 · 无记录头拒 0 · 职业越界拒 0 · 技能号越界拒 0）；值块已装 1054 个职业（求值 1029） · 待装 0 槽 · ExtValue 查无公式 0 · 占位符多于实参 0
+02:54:44.167 [INFO] [SkillRecord] 装载 Skill.xml 已证字段：973 条（Index 越界拒 0 · 重复 Index 0）
+02:54:44.169 [INFO] [Chat] command words=71, GM accounts=0; empty GM table denies GM commands
+02:54:44.169 [INFO] [MonsterTable] MonsterManager rows=126 loaded=126 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.169 [INFO] [MonsterTable] EliteMonster rows=10 loaded=10 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.169 [INFO] [MonsterTable] BackSpining rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.170 [WARN] [MonsterTable] MonsterSkillElement rows=163 loaded=157 rejected=6 duplicates=6 outOfRange=0 end=True
+02:54:44.171 [INFO] [MonsterTable] MonsterSkillUnit rows=156 loaded=156 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.173 [INFO] [MonsterTable] MonsterSkill rows=138 loaded=138 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.173 [INFO] [MonsterTable] KanturuMonsterSetBase rows=87 loaded=87 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.173 [INFO] [MonsterTable] MovePath_35 rows=221 loaded=221 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.179 [INFO] [MonsterTable] MonsterAIAutomata rows=210 loaded=210 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.179 [INFO] [MonsterTable] MonsterAIElement rows=69 loaded=69 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.179 [INFO] [MonsterTable] MonsterAIGroup rows=81 loaded=81 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.179 [INFO] [MonsterTable] MonsterAIRule rows=0 loaded=0 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.179 [INFO] [MonsterTable] MonsterAIUnit rows=53 loaded=53 rejected=0 duplicates=0 outOfRange=0 end=True
+02:54:44.228 [INFO] [MonsterWorld] map=0 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\000 - Lorencia.xml rows=39 capacity=320 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=1 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\001 - Dungeon.xml rows=313 capacity=313 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=2 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\002 - Devias.xml rows=79 capacity=302 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=3 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\003 - Noria.xml rows=33 capacity=413 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=4 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\004 - Lost Tower.xml rows=596 capacity=596 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=5 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\005 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=6 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\006 - Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=7 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\007 - Atlans.xml rows=337 capacity=337 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=8 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\008 - Tarkan.xml rows=230 capacity=303 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=9 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\009 - Devil Square 1.xml rows=0 capacity=0 eventRowsDeferred=402
+02:54:44.228 [INFO] [MonsterWorld] map=10 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\010 - Icarus.xml rows=80 capacity=80 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=11 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\011 - Blood Castle 1.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:44.228 [INFO] [MonsterWorld] map=12 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\012 - Blood Castle 2.xml rows=1 capacity=1 eventRowsDeferred=37
+02:54:44.228 [INFO] [MonsterWorld] map=13 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\013 - Blood Castle 3.xml rows=1 capacity=1 eventRowsDeferred=42
+02:54:44.228 [INFO] [MonsterWorld] map=14 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\014 - Blood Castle 4.xml rows=1 capacity=1 eventRowsDeferred=38
+02:54:44.228 [INFO] [MonsterWorld] map=15 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\015 - Blood Castle 5.xml rows=1 capacity=1 eventRowsDeferred=36
+02:54:44.228 [INFO] [MonsterWorld] map=16 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\016 - Blood Castle 6.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:44.228 [INFO] [MonsterWorld] map=17 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\017 - Blood Castle 7.xml rows=1 capacity=1 eventRowsDeferred=35
+02:54:44.228 [INFO] [MonsterWorld] map=18 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\018 - Chaos Castle 1.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=19 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\019 - Chaos Castle 2.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=20 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\020 - Chaos Castle 3.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=21 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\021 - Chaos Castle 4.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=22 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\022 - Chaos Castle 5.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=23 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\023 - Chaos Castle 6.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=24 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\024 - Kalima 1.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=25 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\025 - Kalima 2.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=26 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\026 - Kalima 3.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=27 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\027 - Kalima 4.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=28 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\028 - Kalima 5.xml rows=62 capacity=62 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=29 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\029 - Kalima 6.xml rows=69 capacity=69 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=30 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\030 - Castle Siege.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=31 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\031 - Land of Trials.xml rows=203 capacity=203 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=32 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\032 - Devil Square 2.xml rows=0 capacity=0 eventRowsDeferred=420
+02:54:44.228 [INFO] [MonsterWorld] map=33 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\033 - Aida.xml rows=259 capacity=259 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=34 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\034 - Crywolf.xml rows=188 capacity=188 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=35 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\035 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=36 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\036 - Kalima 7.xml rows=68 capacity=68 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=37 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\037 - Kanturu 1.xml rows=211 capacity=212 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=38 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\038 - Kanturu 2.xml rows=91 capacity=91 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=39 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\039 - Kanturu 3.xml rows=39 capacity=39 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=40 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\040 - Silent.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=41 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\041 - Barracks.xml rows=29 capacity=29 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=42 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\042 - Refuge.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=43 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\043 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=44 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\044 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=45 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\045 - Illusion Temple 1.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=46 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\046 - Illusion Temple 2.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=47 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\047 - Illusion Temple 3.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=48 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\048 - Illusion Temple 4.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=49 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\049 - Illusion Temple 5.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=50 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\050 - Illusion Temple 6.xml rows=4 capacity=4 eventRowsDeferred=32
+02:54:44.228 [INFO] [MonsterWorld] map=51 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\051 - Elbeland.xml rows=175 capacity=258 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=52 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\052 - Blood Castle 8.xml rows=1 capacity=1 eventRowsDeferred=95
+02:54:44.228 [INFO] [MonsterWorld] map=53 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\053 - Chaos Castle 7.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.228 [INFO] [MonsterWorld] map=54 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\054 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=55 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\055 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=56 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\056 - Swamp of Calmness.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=57 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\057 - Raklion 1.xml rows=126 capacity=126 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=58 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\058 - Raklion 2.xml rows=0 capacity=0 eventRowsDeferred=16
+02:54:44.228 [INFO] [MonsterWorld] map=59 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\059 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.228 [INFO] [MonsterWorld] map=60 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\060 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=61 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\061 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=62 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\062 - Santa Town.xml rows=9 capacity=9 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=63 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\063 - Vulcanus.xml rows=246 capacity=266 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=64 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\064 - Duel Arena.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=65 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\065 - Double Goer 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=66 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\066 - Double Goer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=67 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\067 - Double Goer 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=68 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\068 - Double Goer 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=69 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\069 - Imperial Guardian 1.xml rows=0 capacity=0 eventRowsDeferred=42
+02:54:44.229 [INFO] [MonsterWorld] map=70 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\070 - Imperial Guardian 2.xml rows=0 capacity=0 eventRowsDeferred=38
+02:54:44.229 [INFO] [MonsterWorld] map=71 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\071 - Imperial Guardian 3.xml rows=0 capacity=0 eventRowsDeferred=40
+02:54:44.229 [INFO] [MonsterWorld] map=72 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\072 - Imperial Guardian 4.xml rows=0 capacity=0 eventRowsDeferred=33
+02:54:44.229 [INFO] [MonsterWorld] map=73 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\073 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=74 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\074 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=75 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\075 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=76 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\076 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=77 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\077 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=78 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\078 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=79 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\079 - Loren Market.xml rows=34 capacity=34 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=80 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\080 - Karutan 1.xml rows=128 capacity=128 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=81 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\081 - Karutan 2.xml rows=133 capacity=133 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=82 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\082 - Double Goer Renew 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=83 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\083 - Double Goer Renew 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=84 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\084 - Double Goer Renew 3.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=85 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\085 - Double Goer Renew 4.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=86 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\086 - Double Goer Renew 5.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=87 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\087 - Double Goer Renew 6.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=88 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\088 - Double Goer Renew 7.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=89 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\089 - Double Goer Renew 8.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=90 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\090 - Double Goer Renew 9.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=91 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\091 - Acheron 1.xml rows=236 capacity=236 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=92 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\092 - Acheron 2.xml rows=1 capacity=1 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=93 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\093 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=94 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\094 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=95 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\095 - Deventer 1.xml rows=120 capacity=120 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=96 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\096 - Deventer 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=97 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\097 - Chaos Castle Final.xml rows=0 capacity=0 eventRowsDeferred=99
+02:54:44.229 [INFO] [MonsterWorld] map=98 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\098 - Illusion Temple Final 1.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=99 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\099 - Illusion Temple Final 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=100 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\100 - Urk Mountain 1.xml rows=211 capacity=211 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=101 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\101 - Urk Mountain 2.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=102 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\102 - Devil Square Final.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=103 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\103 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=104 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\104 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=105 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\105 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=106 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\106 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=107 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\107 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=108 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\108 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=109 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\109 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=110 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\110 - Nars.xml rows=69 capacity=126 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=111 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\111 - .xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=112 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\112 - Ferea.xml rows=107 capacity=362 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=113 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\113 - Nixies Lake.xml rows=104 capacity=336 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=114 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\114 - Instance Zone.xml rows=4 capacity=4 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=115 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\115 - Labyrinth of Dimensions.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=116 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\116 - Deep Dungeon 1.xml rows=185 capacity=340 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=117 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\117 - Deep Dungeon 2.xml rows=166 capacity=297 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=118 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\118 - Deep Dungeon 3.xml rows=190 capacity=330 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=119 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\119 - Deep Dungeon 4.xml rows=148 capacity=272 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=120 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\120 - Deep Dungeon 5.xml rows=327 capacity=637 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=121 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\121 - Trial Area.xml rows=0 capacity=0 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=122 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\122 - Swamp of Darkness.xml rows=300 capacity=527 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=123 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\123 - Cubera Mine 1.xml rows=49 capacity=148 eventRowsDeferred=0
+02:54:44.229 [WARN] [MonsterWorld] map=123 duplicate map files ignored: 123 - Kubera Mine 1.xml
+02:54:44.229 [INFO] [MonsterWorld] map=124 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\124 - .xml rows=48 capacity=84 eventRowsDeferred=0
+02:54:44.229 [WARN] [MonsterWorld] map=124 duplicate map files ignored: 124 - Cubera Mine 2.xml
+02:54:44.229 [INFO] [MonsterWorld] map=125 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\125 - Cubera Mine 3.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:44.229 [WARN] [MonsterWorld] map=125 duplicate map files ignored: 125 - Kubera Mine 2.xml
+02:54:44.229 [INFO] [MonsterWorld] map=126 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\126 - Cubera Mine 4.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:44.229 [WARN] [MonsterWorld] map=126 duplicate map files ignored: 126 - Kubera Mine 3.xml
+02:54:44.229 [INFO] [MonsterWorld] map=127 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\127 - Cubera Mine 5.xml rows=40 capacity=139 eventRowsDeferred=0
+02:54:44.229 [WARN] [MonsterWorld] map=127 duplicate map files ignored: 127 - Kubera Mine 4.xml
+02:54:44.229 [INFO] [MonsterWorld] map=128 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\128 - Atlans Abyss 1.xml rows=341 capacity=341 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=129 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\129 - Atlans Abyss 2.xml rows=294 capacity=294 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=130 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\130 - Atlans Abyss 3.xml rows=450 capacity=450 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=131 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\131 - Scorched Canyon.xml rows=417 capacity=417 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=132 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\132 - Crimson Icarus.xml rows=342 capacity=342 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=133 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\133 - Arenil Temple.xml rows=30 capacity=600 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=134 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\134 - Ashen Aida.xml rows=100 capacity=164 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=135 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\135 - Old Kethotum.xml rows=260 capacity=282 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=136 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\136 - Blaze Kethhotum.xml rows=280 capacity=301 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=137 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\137 - Kanturu Under Area.xml rows=292 capacity=411 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=138 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\138 - Ignis Volcano.xml rows=207 capacity=207 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=139 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\139 - Boss Battle Together.xml rows=2 capacity=2 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=140 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\140 - Blood Tarkan.xml rows=111 capacity=256 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=141 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\141 - Tormenta Island.xml rows=195 capacity=313 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=142 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\142 - Twisted Karutan.xml rows=202 capacity=320 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=143 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\143 - Kardamahal UnderGround Temple.xml rows=288 capacity=384 eventRowsDeferred=0
+02:54:44.229 [INFO] [MonsterWorld] map=144 file=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase\144 - Swamp of Doom.xml rows=85 capacity=124 eventRowsDeferred=0
+02:54:44.533 [INFO] [EventActivity] 门控（BloodCastle）：BloodCastleEvent=0（槽 15857 · 0x1403D8CE0 L71）⇒ 原生形状「非零」⇒ 关（SetState BLANK）
+02:54:44.534 [INFO] [JoinServer] user count report: cur=0/max=2500 percent=0 (C1 0A 20)
+02:54:44.907 [INFO] [Lua/murequire] loading [66] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Scripts\LuaCalc\Character\CharacterCalc.lua -> LuaCalc/Character/CharacterCalc.lua
+02:54:44.960 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:44.960 [INFO] [Lua/murequire] loading [68] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+02:54:45.007 [INFO] [Lua/murequire] loading [69] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+02:54:45.064 [INFO] [Lua/murequire] loading [70] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+02:54:45.151 [INFO] [Lua/murequire] loading [71] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+02:54:45.211 [INFO] [Lua/murequire] loading [72] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+02:54:45.264 [INFO] [Lua/murequire] loading [73] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+02:54:45.381 [INFO] [Lua/murequire] loading [74] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+02:54:45.442 [INFO] [Lua/murequire] loading [75] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+02:54:45.492 [INFO] [Lua/murequire] loading [76] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+02:54:45.566 [INFO] [Lua/murequire] loading [77] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+02:54:45.622 [INFO] [Lua/murequire] loading [78] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+02:54:45.679 [INFO] [Lua/murequire] loading [79] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+02:54:45.745 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:45.745 [INFO] [Lua/murequire] loading [81] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+02:54:45.803 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+02:54:45.804 [INFO] [MonsterWorld] maps=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144 definitions=900 active=14795/15086 eventRowsDeferred=2331; source=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Release\net8.0\Data\Monster\MonsterSetBase
+02:54:45.829 [INFO] [ClientListener] listening on port 21240 (max users 2500)
+02:54:46.733 [INFO] [ClientListener] session 23000 connected from 127.0.0.1:8069 (total 1)
+02:54:46.733 [INFO] [Auth] session 23000: account=evt_instan → JG C1 78 01 (120B, clientIndex=23000) sent (attempt 1)
+02:54:46.733 [INFO] [JoinServer][Census] head=0x01 sub=0x00 size=80
+02:54:46.733 [INFO] [Auth] session 23000: account=evt_instanc authenticated (result=1, state→LoggedIn)
+02:54:46.733 [INFO] [Client:23000] tx 5B hex=C10522FE01…
+02:54:46.734 [INFO] [CharOps] session 23000: select name='Instance' → DG C1 04/00 (48B DEVS) sent
+02:54:46.734 [INFO] [DataServer][Census] head=0x04 sub=0x00 size=9152
+02:54:46.734 [INFO] [Skills] session 23000: MagicList（选角回包 +6091 起 246 B = 82 槽 × 3 B）装载 ⇒ 保留 1 槽（需求门零丢弃）
+02:54:46.734 [INFO] [JoinServer] account connected: session=23000 account=evt_instanc (C1 12 40)
+02:54:46.734 [INFO] [JoinServer] user count report: cur=1/max=2500 percent=0 (C1 0A 20)
+02:54:46.735 [INFO] [CharOps] session 23000: inventory loaded — 1/239 slot(s) occupied, grid rebuilt 0 region(s)
+02:54:46.735 [INFO] [CharOps] session 23000: select found=1 name='InstanceHer' map=3 ctl=4 → CG C3 8C A0 07 (140B)
+02:54:46.735 [INFO] [Client:23000] tx 140B marker=0xC3 hex=C38CA0070000000000000000000004000000000000000000…
+02:54:46.735 [INFO] [QuestKillCount] submitted query session=23000 account=evt_instanc CharacterIndex=1 corr=1
+02:54:46.735 [INFO] [MasterSkillTree] session 23000: 0x0D/00 query sent CharacterIndex=1 corr=1
+02:54:46.736 [INFO] [Client:23000] tx 66B hex=C1420D000000000000000000003C464F4E5420636F6C6F72…
+02:54:46.736 [INFO] [Client:23000] tx 78B hex=C14E0D000000000000000000003C464F4E5420636F6C6F72…
+02:54:46.736 [INFO] [Client:23000] tx 68B hex=C1440D000000000000000000003C464F4E5420636F6C6F72…
+02:54:46.736 [INFO] [DataServer][Census] head=0xEC sub=0x00 size=28
+02:54:46.736 [INFO] [EventActivity] session=23000: 入场限次入账 CharacterIndex=1 EventType=0 已用=0
+02:54:46.736 [INFO] [EventActivity] 门控（BloodCastle）：BloodCastleEvent=1（槽 15857 · 0x1403D8CE0 L71）⇒ 原生形状「非零」⇒ 开
+02:54:46.736 [INFO] [EventActivity] Sync Start Time. [1235] min remain（下一场 2026-10-31 02:54 → 2026-10-31 23:30 battleType=1）
+02:54:46.736 [INFO] [EventActivity] 阶段 Blank → Stand（battleType=1）
+02:54:46.738 [INFO] [Client:23000] tx 5B hex=C105280C01…
+02:54:46.738 [INFO] [EventEntry] session 23000: 实例服入场成功 ⇒ Gate 66（档 0） ⇒ 回 C104C300
+02:54:46.738 [INFO] [Client:23000] tx 4B hex=C104C300…
+02:54:46.741 [INFO] [Client:23000] tx 12B marker=0xC3 hex=C30C1C0001000B000C070000…
+02:54:46.742 [INFO] [EventEntry] session 23000: 0xEC/01 已交 DataServer（40B，无 ACK）
+02:54:46.742 [INFO] [EventEntry] session 23000: 实例服入场完成 角色键=1 档=0 Gate=66 map=11 (12,7) 占位=1；0xEC/01 已交 DS（无 ACK）
+02:54:46.749 [INFO] [EventEntry] session 23000: BloodCastleMaxUser=0（部署件缺键/0）⇒ 原生 count>=0 人数门恒满 ⇒ 回 C104C305
+02:54:46.749 [INFO] [Client:23000] tx 4B hex=C104C305…
+02:54:46.749 [INFO] [EventEntry] session 23000: 请求档 1 > 应进档 0（sub_140209D60） ⇒ 回 C104C304
+02:54:46.749 [INFO] [Client:23000] tx 4B hex=C104C304…
+INTEGRATION event-instance-entry PASSED: 档 0 → 扣券 → C1 04 C3 00 → Gate 66(map11) → 占位 1 → DS 0xEC/01；档 1 ⇒ code 4 且券不扣
+02:54:46.749 [INFO] [JoinServer] disconnect request: session=23000 account=evt_instanc accountIndex=0 (C1 38 02)
+02:54:46.750 [INFO] [CharacterSave] submitted session=23000 reason=disconnect/shutdown size=9092; DB commit unconfirmed (no ACK)
+02:54:46.750 [INFO] [ClientListener] session 23000 slot released (total 0)
+02:54:46.752 [INFO] [EventActivity] 阶段 Stand → Blank（battleType=0）
+02:54:46.752 [INFO] [EventActivity] 一键清零（进程关停）：撤下 1 名在场角色 ⇒ SetState BLANK
+02:54:46.752 [INFO] [EventLoop] stopped after 3 tick(s).
+02:54:46.766 [INFO] [Census] total packets=10 distinct head/sub pairs=9
+02:54:46.766 [INFO] [Census] 0x01/0x00 count=1
+02:54:46.766 [INFO] [Census] 0x01/0x26 count=1
+02:54:46.766 [INFO] [Census] 0x04/0x00 count=1
+02:54:46.766 [INFO] [Census] 0x0E/0x00 count=1
+02:54:46.766 [INFO] [Census] 0x4D/0x03 count=1
+02:54:46.766 [INFO] [Census] 0x81/0x00 count=2
+02:54:46.766 [INFO] [Census] 0x81/0x01 count=1
+02:54:46.766 [INFO] [Census] 0xEC/0x00 count=1
+02:54:46.766 [INFO] [Census] 0xF9/0x02 count=1
+02:54:46.766 [INFO] GameServer (slice-1 skeleton) stopped.

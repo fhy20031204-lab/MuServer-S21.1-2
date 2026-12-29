@@ -1,0 +1,371 @@
+============================================================================
+### 0x1401b2250   (shard: shard_009.json)   长度 2387
+============================================================================
+__int64 sub_1401B2250()
+{
+  int v0; // ebx
+  __int64 n0x3E8; // rax
+  __time64_t Time2; // rax
+  double n30_2; // xmm0_8
+  int n30; // ecx
+  __int64 n30_1; // rcx
+  int n30_3; // ecx
+
+  v0 = dword_144CEFFAC;
+  n0x3E8 = GetTickCount() - v0;
+  if ( (unsigned int)n0x3E8 < 0x3E8 )
+    return n0x3E8;
+  dword_144CEFFAC = GetTickCount();
+  Time2 = time64(nullptr);
+  n30_2 = difftime64(Time1_1, Time2);
+  n0x3E8 = (unsigned int)(int)n30_2;
+  ::n30 = (int)n30_2;
+  switch ( n3_2 )
+  {
+    case 0:
+      return n0x3E8;
+    case 1:
+      return sub_1401B2490();
+    case 2:
+      sub_1401B2D80();
+      if ( (int)sub_1401B2ED0(&n3_2) >= 1 )
+      {
+        n30_3 = ::n30;
+        if ( ::n30 > 30 )
+        {
+          n0x3E8 = (unsigned int)::n0x3E8;
+        }
+        else
+        {
+          sub_1401B41D0((unsigned int)::n30, 30);
+          n30_3 = ::n30;
+          n0x3E8 = (unsigned int)--::n0x3E8;
+        }
+        if ( n30_3 <= 0 && (int)n0x3E8 < 0 )
+        {
+          dword_144CEFFB0 = 0;
+          dword_144CF0230 = 0;
+          byte_144CF0234 = 0;
+          n3_2 = 3;
+          ::n0x3E8 = 60 * dword_144CF0240;
+          dword_144CEFFB4 = -1;
+          sub_1401B30E0(&n3_2);
+          ::n30 = 60 * dword_144CF0240;
+          Time1_1 = ::n30 + time64(nullptr);
+          // "[Boss Battle Event] SetState START"
+          return sub_1404B48B0(0, aBossBattleEven_1);
+        }
+        return n0x3E8;
+      }
+      sub_1404B48B0(0, aBossBattleEven_0);      // "[Boss Battle Event] Not enough users"
+LABEL_12:
+      n3_2 = 1;
+      return sub_1401B2BA0(&n3_2);
+  }
+  if ( n3_2 != 3 )
+  {
+    if ( n3_2 == 4 )
+    {
+      sub_1401B2D80();
+      n30 = ::n30;
+      if ( ::n30 > 30 )
+      {
+        n0x3E8 = (unsigned int)::n0x3E8;
+      }
+      else
+      {
+        sub_1401B41D0((unsigned int)::n30, 34);
+        n30 = ::n30;
+        n0x3E8 = (unsigned int)--::n0x3E8;
+      }
+      if ( n30 <= 0 && (int)n0x3E8 < 0 )
+        goto LABEL_12;
+    }
+    return n0x3E8;
+  }
+  sub_1401B2D80();
+  if ( (int)sub_1401B2ED0(&n3_2) < 1 )
+  {
+    sub_1404B48B0(0, aBossBattleEven);          // "[Boss Battle Event] Not enough users"
+    goto LABEL_12;
+  }
+  n0x3E8 = sub_1401B3E30();
+  if ( dword_144CF0230 >= 1 )
+  {
+    if ( ::n30 > 0 )
+      return n0x3E8;
+    if ( !byte_144CF0234 )
+      sub_1401B41D0(n30_1, 33);
+  }
+  else
+  {
+    byte_144CF0234 = 1;
+  }
+  return sub_1401B2910(&n3_2, 4);
+}
+
+============================================================================
+### 0x1401b2490   (shard: shard_010.json)   长度 4194
+============================================================================
+// Hidden C++ exception states: #wind=4
+void sub_1401B2490()
+{
+  int n30; // ecx
+  int v1; // r8d
+  int v2; // eax
+  int v3; // ebx
+  void **v4; // rdx
+  int v5; // ecx
+  int v6; // eax
+  int v7; // eax
+  int n30_1; // ecx
+  char n56; // [rsp+60h] [rbp-A0h] BYREF
+  int n14; // [rsp+61h] [rbp-9Fh]
+  char v11; // [rsp+65h] [rbp-9Bh]
+  int n15728688; // [rsp+66h] [rbp-9Ah]
+  __int16 n264; // [rsp+6Ah] [rbp-96h]
+  __int16 v14; // [rsp+6Ch] [rbp-94h]
+  __int128 v15; // [rsp+80h] [rbp-80h]
+  _BYTE v16[144]; // [rsp+90h] [rbp-70h] BYREF
+  _OWORD v17[10]; // [rsp+130h] [rbp+30h] BYREF
+  int v18; // [rsp+1D0h] [rbp+D0h]
+  __int128 Src; // [rsp+1100h] [rbp+1000h] BYREF
+  __m128i si128; // [rsp+1110h] [rbp+1010h]
+  _OWORD v21[2]; // [rsp+1120h] [rbp+1020h] BYREF
+  void *v22[4]; // [rsp+1140h] [rbp+1040h] BYREF
+
+  Src = 0;
+  si128 = _mm_load_si128((const __m128i *)&Size);
+  LOBYTE(Src) = 0;
+  v21[0] = 0;
+  v21[1] = si128;
+  LOBYTE(v21[0]) = 0;
+  sub_14001E3E0((void **)&Src, &unk_14055BCDE, 0);
+  sub_14001E3E0((void **)v21, &unk_14055BCDD, 0);
+  sub_14001E3E0((void **)&Src, &unk_14055BD0A, 0);
+  sub_14001E3E0((void **)v21, &unk_14055BCDF, 0);
+  n30 = ::n30;
+  if ( ::n30 <= 0 )
+    goto LABEL_17;
+  if ( ::n30 <= 60 * dword_144CF0238 )
+  {
+    sub_1401B2D80();
+    n30 = ::n30;
+    v1 = ::n30 / 60 - 1;
+    if ( ::n30 != 60 * (::n30 / 60) )
+      v1 = ::n30 / 60;
+    if ( dword_144CEFFB4 != v1 )
+    {
+      dword_144CEFFB4 = v1;
+      n56 = 56;
+      v11 = -7;
+      n15728688 = 15728688;
+      n14 = 14;
+      n264 = 264;
+      if ( qword_14329D040 )
+        v2 = *(_DWORD *)(qword_14329D040 + 12);
+      else
+        LOWORD(v2) = -1;
+      v14 = v2;
+      sub_1404CA2E0(qword_144829228, &n56);
+      v3 = dword_144CEFFB4;
+      sub_14017B310(
+        &Src,
+        aInt,                                   // "(int*){"
+        7u);
+      sub_14017AFA0(v22, v3 + 1);
+      v4 = v22;
+      if ( v22[3] > (void *)0xF )
+        v4 = (void **)v22[0];
+      sub_14017B310(&Src, v4, (size_t)v22[2]);
+      sub_14001E500((char **)v22);
+      sub_14017B310(
+        &Src,
+        asc_1405B342C,                          // "}"
+        1u);
+      if ( qword_14329D040 )
+        v5 = *(_DWORD *)(qword_14329D040 + 12);
+      else
+        v5 = -1;
+      sub_14034D7C0(v5, 0, 0, 0, 0, 0, 0, (__int64)&xmmword_14055BDBF + 10, 938, &Src, 0);
+      n30 = ::n30;
+    }
+    dword_144CEFFB0 = 1;
+  }
+  if ( n30 <= 0 )
+  {
+LABEL_17:
+    n56 = 56;
+    v11 = -7;
+    n15728688 = 15728688;
+    n14 = 14;
+    n264 = 8;
+    if ( qword_14329D040 )
+      v6 = *(_DWORD *)(qword_14329D040 + 12);
+    else
+      LOWORD(v6) = -1;
+    v14 = v6;
+    sub_1404CA2E0(qword_144829228, &n56);
+    if ( qword_14329D040 )
+      v7 = *(_DWORD *)(qword_14329D040 + 12);
+    else
+      LOWORD(v7) = -1;
+    LOBYTE(v15) = 56;
+    BYTE5(v15) = -7;
+    *(_DWORD *)((char *)&v15 + 6) = 2162688;
+    *(_DWORD *)((char *)&v15 + 10) = (unsigned __int16)v7;
+    BYTE14(v15) = 0;
+    *(_WORD *)v16 = 0;
+    *(_DWORD *)&v16[4] = 0;
+    v16[8] = 0;
+    *(_OWORD *)&v16[9] = xmmword_14055BD5F;
+    strcpy(
+      &v16[25],
+      "ine-MultiVersion\\SourceCode\\Util\\mongo-c-driver-1.27.4\\src\\libbson\\src\\bson\\bson-atomic.h");
+    *(_WORD *)&v16[115] = WORD5(xmmword_14055BDBF);
+    *(_DWORD *)&v16[117] = HIDWORD(xmmword_14055BDBF);
+    *(_OWORD *)&v16[121] = xmmword_14055BDCF;
+    v16[137] = 0;
+    *(_DWORD *)&v16[140] = 939;
+    *(_DWORD *)((char *)&v15 + 1) = 164;
+    v17[0] = v15;
+    v17[1] = *(_OWORD *)v16;
+    v17[2] = *(_OWORD *)&v16[16];
+    v17[3] = *(_OWORD *)&v16[32];
+    v17[4] = *(_OWORD *)&v16[48];
+    v17[5] = *(_OWORD *)&v16[64];
+    v17[6] = *(_OWORD *)&v16[80];
+    v17[7] = *(_OWORD *)&v16[96];
+    v17[8] = *(_OWORD *)&v16[112];
+    v17[9] = *(_OWORD *)&v16[128];
+    v18 = 0;
+    sub_1404CA2E0(qword_144829228, v17);
+    sub_1401B41D0(n30_1, 31);
+    n3_2 = 2;
+    dword_144CEFFB0 = 0;
+    dword_144CEFFB4 = -1;
+    n0x3E8 = 30;
+    dword_144CF0230 = 0;
+    byte_144CF0234 = 0;
+    ::n30 = 60 * dword_144CF023C;
+    Time1_1 = ::n30 + time64(nullptr);
+    sub_1404B48B0(0, aBossBattleEven_2);        // "[Boss Battle Event] SetState STAND"
+  }
+  sub_14001E500((char **)v21);
+  sub_14001E500((char **)&Src);
+}
+
+============================================================================
+### 0x1401b2ed0   (shard: shard_010.json)   长度 2392
+============================================================================
+__int64 __fastcall sub_1401B2ED0(int *p_n3)
+{
+  unsigned int v1; // r8d
+  __int64 i; // rdx
+  int n26000; // r9d
+  int v4; // eax
+  unsigned int v5; // r9d
+  int n26000_1; // r8d
+  int v7; // eax
+  unsigned int v8; // r8d
+  int n26000_2; // r9d
+  int v10; // eax
+  unsigned int v11; // r9d
+  int n26000_3; // r8d
+  int v13; // eax
+  unsigned int v14; // r8d
+  int n26000_4; // r9d
+  int v16; // eax
+  unsigned int v17; // r9d
+  int n26000_5; // r8d
+  int v19; // eax
+  unsigned int v20; // r8d
+  int n26000_6; // r9d
+  int v22; // eax
+  unsigned int v23; // r9d
+  int n26000_7; // r8d
+  int v25; // eax
+  unsigned int v26; // r8d
+  int n26000_8; // r9d
+  int v28; // eax
+  unsigned int v29; // r9d
+  int n26000_9; // r8d
+  int v31; // eax
+
+  v1 = 0;
+  for ( i = 0; i != 50; i += 10 )
+  {
+    n26000 = p_n3[3 * i + 7];
+    v4 = 0;
+    if ( n26000 >= 0 )
+      LOBYTE(v4) = n26000 < 26000;
+    v5 = v1 + 1;
+    if ( !v4 )
+      v5 = v1;
+    n26000_1 = p_n3[3 * i + 10];
+    v7 = 0;
+    if ( n26000_1 >= 0 )
+      LOBYTE(v7) = n26000_1 < 26000;
+    v8 = v5 + 1;
+    if ( !v7 )
+      v8 = v5;
+    n26000_2 = p_n3[3 * i + 13];
+    v10 = 0;
+    if ( n26000_2 >= 0 )
+      LOBYTE(v10) = n26000_2 < 26000;
+    v11 = v8 + 1;
+    if ( !v10 )
+      v11 = v8;
+    n26000_3 = p_n3[3 * i + 16];
+    v13 = 0;
+    if ( n26000_3 >= 0 )
+      LOBYTE(v13) = n26000_3 < 26000;
+    v14 = v11 + 1;
+    if ( !v13 )
+      v14 = v11;
+    n26000_4 = p_n3[3 * i + 19];
+    v16 = 0;
+    if ( n26000_4 >= 0 )
+      LOBYTE(v16) = n26000_4 < 26000;
+    v17 = v14 + 1;
+    if ( !v16 )
+      v17 = v14;
+    n26000_5 = p_n3[3 * i + 22];
+    v19 = 0;
+    if ( n26000_5 >= 0 )
+      LOBYTE(v19) = n26000_5 < 26000;
+    v20 = v17 + 1;
+    if ( !v19 )
+      v20 = v17;
+    n26000_6 = p_n3[3 * i + 25];
+    v22 = 0;
+    if ( n26000_6 >= 0 )
+      LOBYTE(v22) = n26000_6 < 26000;
+    v23 = v20 + 1;
+    if ( !v22 )
+      v23 = v20;
+    n26000_7 = p_n3[3 * i + 28];
+    v25 = 0;
+    if ( n26000_7 >= 0 )
+      LOBYTE(v25) = n26000_7 < 26000;
+    v26 = v23 + 1;
+    if ( !v25 )
+      v26 = v23;
+    n26000_8 = p_n3[3 * i + 31];
+    v28 = 0;
+    if ( n26000_8 >= 0 )
+      LOBYTE(v28) = n26000_8 < 26000;
+    v29 = v26 + 1;
+    if ( !v28 )
+      v29 = v26;
+    n26000_9 = p_n3[3 * i + 34];
+    v31 = 0;
+    if ( n26000_9 >= 0 )
+      LOBYTE(v31) = n26000_9 < 26000;
+    v1 = v29 + 1;
+    if ( !v31 )
+      v1 = v29;
+  }
+  return v1;
+}
+

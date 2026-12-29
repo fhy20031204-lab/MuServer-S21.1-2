@@ -1,0 +1,726 @@
+﻿
+########## 0x0f|0x12 ##########
+        case 0x12:
+          v14 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+          sub_140061E40(
+            v14,
+            "WZ_MonsterKillCount '%s', '%s', %d, '%s' ,%d",
+            (const char *)(v3 + 10),
+            (const char *)(v3 + 21),
+            *(unsigned __int16 *)(v3 + 54),
+            (const char *)(v3 + 32),
+            *(unsigned __int16 *)(v3 + 52));
+          goto LABEL_182;
+
+
+########## 0x12|0x23 ##########
+        case 0x23:
+          v14 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+          sub_140061E40(
+            v14,
+            "EXEC WZ_BombHuntLogSetSave '%s', '%s', %d, %d",
+            (const char *)(v3 + 10),
+            (const char *)(v3 + 21),
+            *(unsigned __int16 *)(v3 + 32),
+            *(unsigned __int8 *)(v3 + 34));
+          goto LABEL_182;
+
+
+########## 0x12|0x33 ##########
+        case 0x33:
+          v96 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536));
+          sub_140061E40(v96, "DELETE MuRummyCard WHERE Name='%s'", (const char *)(v3 + 21));
+          SQLCloseCursor(v96[3]);
+          SQLFreeStmt(v96[3], 2u);
+          sub_140061E40(v96, "DELETE MuRummyData WHERE Name='%s'", (const char *)(v3 + 21));
+          SQLCloseCursor(v96[3]);
+          SQLFreeStmt(v96[3], 2u);
+          return 1;
+
+
+########## 0x18|0x34 ##########
+        case 0x34:
+          v118 = 2233544LL * *(int *)(a1 + 536);
+          v119 = (char *)&qword_1401B6790 + v118;
+          v120 = 0;
+          if ( *(_BYTE *)(v3 + 23) )
+          {
+            p_StatementHandle_3 = (SQLHSTMT *)(v119 + 24);
+            do
+            {
+              if ( !(unsigned __int8)sub_140061E40(
+                                       v119,
+                                       "SELECT ItemSerial FROM CashShopPeriodicItem WHERE ItemSerial=%d",
+                                       *(_DWORD *)(v3 + 8LL * v120 + 24))
+                || SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v118 + 24)) == 100 )
+              {
+                SQLCloseCursor(*p_StatementHandle_3);
+                SQLFreeStmt(*p_StatementHandle_3, 2u);
+                sub_140061E40(
+                  v119,
+                  "INSERT INTO CashShopPeriodicItem (ItemSerial,Time) VALUES (%d,%d)",
+                  *(_DWORD *)(v3 + 8LL * v120 + 24),
+                  *(_DWORD *)(v3 + 8LL * v120 + 28));
+                SQLCloseCursor(*p_StatementHandle_3);
+                SQLFreeStmt(*p_StatementHandle_3, 2u);
+              }
+              else
+              {
+                SQLCloseCursor(*p_StatementHandle_3);
+                SQLFreeStmt(*p_StatementHandle_3, 2u);
+                sub_140061E40(
+                  v119,
+                  "UPDATE CashShopPeriodicItem SET Time=%d WHERE ItemSerial=%d",
+                  *(_DWORD *)(v3 + 8LL * v120 + 28),
+                  *(_DWORD *)(v3 + 8LL * v120 + 24));
+                SQLCloseCursor(*p_StatementHandle_3);
+                SQLFreeStmt(*p_StatementHandle_3, 2u);
+                p_StatementHandle_3 = (SQLHSTMT *)(v119 + 24);
+              }
+              ++v120;
+            }
+            while ( v120 < *(unsigned __int8 *)(v3 + 23) );
+          }
+          return 1;
+
+
+########## 0x27|0x30 ##########
+        case 0x30:
+          v184 = 2233544LL * *(int *)(a1 + 536);
+          v14 = (char *)&qword_1401B6790 + v184;
+          if ( !(unsigned __int8)sub_140061E40(
+                                   (char *)&qword_1401B6790 + v184,
+                                   "SELECT Name FROM MuunInventory WHERE CharacterIndex=%I64d",
+                                   *(_QWORD *)(v3 + 2616))
+            || SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v184 + 24)) == 100 )
+          {
+            SQLCloseCursor(*((SQLHSTMT *)v14 + 3));
+            SQLFreeStmt(*((SQLHSTMT *)v14 + 3), 2u);
+            *((_QWORD *)v14 + 279093) = 2575;
+            SQLBindParameter(
+              *((SQLHSTMT *)v14 + 3),
+              1u,
+              1,
+              -2,
+              65533,
+              0xA0Fu,
+              0,
+              (SQLPOINTER)(v3 + 34),
+              0,
+              (SQLLEN *)v14 + 279093);
+            sub_140061E40(
+              (char *)&qword_1401B6790 + v184,
+              "INSERT INTO MuunInventory (Name,Items,CharacterIndex) VALUES ('%s',?,%I64d)",
+              (const char *)(v3 + 23),
+              *(_QWORD *)(v3 + 2616));
+          }
+          else
+          {
+            SQLCloseCursor(*((SQLHSTMT *)v14 + 3));
+            SQLFreeStmt(*((SQLHSTMT *)v14 + 3), 2u);
+            *((_QWORD *)v14 + 279093) = 2575;
+            SQLBindParameter(
+              *((SQLHSTMT *)v14 + 3),
+              1u,
+              1,
+              -2,
+              65533,
+              0xA0Fu,
+              0,
+              (SQLPOINTER)(v3 + 34),
+              0,
+              (SQLLEN *)v14 + 279093);
+            sub_140061E40(
+              (char *)&qword_1401B6790 + v184,
+              "UPDATE MuunInventory SET Items=? WHERE CharacterIndex=%I64d",
+              *(_QWORD *)(v3 + 2616));
+          }
+          break;
+        default:
+          return 1;
+      }
+LABEL_182:
+      StatementHandle_1 = *((void **)v14 + 3);
+      goto LABEL_183;
+
+
+########## 0x31| ##########
+    case 0x31:
+      v14 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+      *((_QWORD *)v14 + 279093) = 5975;
+      SQLBindParameter(
+        *((SQLHSTMT *)v14 + 3),
+        1u,
+        1,
+        -2,
+        -3,
+        0x1757u,
+        0,
+        (SQLPOINTER)(v3 + 34),
+        0,
+        (SQLLEN *)v14 + 279093);
+      if ( (unsigned __int8)sub_14007CBA0(&qword_1400B6150, 45) == 1 )
+      {
+        *((_QWORD *)v14 + 279094) = 1673;
+        SQLBindParameter(
+          *((SQLHSTMT *)v14 + 3),
+          2u,
+          1,
+          -2,
+          -3,
+          0x689u,
+          0,
+          (SQLPOINTER)(v3 + 6009),
+          0,
+          (SQLLEN *)v14 + 279094);
+        UPDATE_Character_SET_Inventory_?_InventoryCoint_?_WHERE_Account = aUpdateCharacte_3;// "UPDATE Character SET Inventory=?,InventoryCoint=? WHERE AccountID='%s' AND Name='%s'"
+      }
+      else
+      {
+        UPDATE_Character_SET_Inventory_?_InventoryCoint_?_WHERE_Account = aUpdateCharacte_4;// "UPDATE Character SET Inventory=? WHERE AccountID='%s' AND Name='%s'"
+      }
+      sub_140061E40(v14, UPDATE_Character_SET_Inventory_?_InventoryCoint_?_WHERE_Account, v3 + 12, v3 + 23);
+      goto LABEL_182;
+
+
+########## 0x75|0x04 ##########
+        case 4:
+          v91 = 2233544LL * *(int *)(a1 + 536);
+          cbColDef = *(_QWORD *)(v3 + 40);
+          *(_DWORD *)fSqlType = *(_DWORD *)(v3 + 48);
+          v93 = *(unsigned int *)(v3 + 56);
+          v94 = *(unsigned int *)(v3 + 52);
+          UPDATE_MuRummyCard_SET_Slot_%d_Status_%d_WHERE_Name__%s__AND_Se = aUpdateArtifact;// "UPDATE ArtifactSystem SET Slot=%d WHERE Slot=%d AND GroupIndex=%d AND CharacterIndex=%I64d"
+LABEL_213:
+          v14 = (char *)&qword_1401B6790 + v91;
+          sub_140061E40(
+            v14,
+            UPDATE_MuRummyCard_SET_Slot_%d_Status_%d_WHERE_Name__%s__AND_Se,
+            v94,
+            v93,
+            *(_QWORD *)fSqlType,
+            cbColDef);
+          goto LABEL_182;
+
+
+########## 0xbc|0x11 ##########
+        case 0x11:
+          v399 = 0;
+          if ( !*(_BYTE *)(v3 + 10) )
+            return 1;
+          v250 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+          while ( 1 )
+          {
+            v400 = 88LL * v399;
+            v401 = sub_140061E40(
+                     v250,
+                     "WZ_HuntingRecordInfoSave '%s', '%s', %d, %d, %d, %d, %d, %d, %I64d, %I64d, %d, %d, %I64d, %d, %d, %"
+                     "d, %d, %d, %d, %d,%I64d",
+                     (const char *)(v3 + 11),
+                     (const char *)(v3 + 22),
+                     *(unsigned __int16 *)(v400 + v3 + 48),
+                     *(_DWORD *)(v400 + v3 + 52),
+                     *(unsigned __int8 *)(v400 + v3 + 56),
+                     *(unsigned __int8 *)(v400 + v3 + 57),
+                     *(_DWORD *)(v400 + v3 + 60),
+                     *(_DWORD *)(v400 + v3 + 64),
+                     *(_QWORD *)(v400 + v3 + 72),
+                     *(_QWORD *)(v400 + v3 + 80),
+                     *(_DWORD *)(v400 + v3 + 88),
+                     *(_DWORD *)(v400 + v3 + 92),
+                     *(_QWORD *)(v400 + v3 + 96),
+                     *(_DWORD *)(v400 + v3 + 104),
+                     *(_DWORD *)(v400 + v3 + 108),
+                     *(_DWORD *)(v400 + v3 + 112),
+                     *(_DWORD *)(v400 + v3 + 116),
+                     *(_DWORD *)(v400 + v3 + 120),
+                     *(_DWORD *)(v400 + v3 + 124),
+                     *(_DWORD *)(v400 + v3 + 128),
+                     *(_QWORD *)(v3 + 40));
+            StatementHandle_3 = *((void **)v250 + 3);
+            if ( !v401 )
+              break;
+            SQLCloseCursor(StatementHandle_3);
+            SQLFreeStmt(*((SQLHSTMT *)v250 + 3), 2u);
+            if ( ++v399 >= *(unsigned __int8 *)(v3 + 10) )
+              return 1;
+          }
+          goto LABEL_499;
+
+
+########## 0xbc|0x12 ##########
+        case 0x12:
+          v320 = *(int *)(a1 + 536);
+          v402 = 2233544 * v320;
+          v403 = (__int16 *)((char *)&qword_1401B6790 + 2233544 * v320);
+          if ( (unsigned __int8)sub_140061E40(v403, "WZ_HuntingRecordInfoUserOpenLoad %I64d", *(_QWORD *)(v3 + 40))
+            && SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v402 + 24)) != 100 )
+          {
+            _8_[0] = 56;
+            _8_[5] = -7;
+            *(_DWORD *)&_8_[6] = 12320786;
+            n40 = 20;
+            *(_DWORD *)&_8_[1] = 20;
+            *(_DWORD *)&_8_[12] = *(_DWORD *)(v3 + 32);
+            v404 = 0;
+            if ( v403[68] <= 0 )
+              goto LABEL_834;
+            while ( stricmp(
+                      aUseropen,                // "UserOpen"
+                      (const char *)&v403[15 * v404 + 69]) )
+            {
+              if ( ++v404 >= v403[68] )
+                goto LABEL_834;
+            }
+            if ( v404 == -1 )
+LABEL_834:
+              v405 = -1;
+            else
+              v405 = atoi((const char *)&v403[11144 * v404 + 1569]);
+            _8_[16] = v405;
+            SQLCloseCursor(*(SQLHSTMT *)((char *)&qword_1401B6790 + v402 + 24));
+            SQLFreeStmt(*(SQLHSTMT *)((char *)&qword_1401B6790 + v402 + 24), 2u);
+            _8_[10] = 1;
+            goto LABEL_667;
+          }
+          SQLCloseCursor(*(SQLHSTMT *)((char *)&qword_1401B6790 + v402 + 24));
+          SQLFreeStmt(*(SQLHSTMT *)((char *)&qword_1401B6790 + v402 + 24), 2u);
+          break;
+
+
+########## 0xbc|0x13 ##########
+        case 0x13:
+          v14 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+          sub_140061E40(
+            v14,
+            "WZ_HuntingRecordInfoUserOpenSave '%s', '%s', %I64d, %d",
+            (const char *)(v3 + 10),
+            (const char *)(v3 + 21),
+            *(_QWORD *)(v3 + 40),
+            *(unsigned __int8 *)(v3 + 36));
+          goto LABEL_182;
+
+
+########## 0xbc|0x15 ##########
+        case 0x15:
+          v14 = (char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536);
+          sub_140061E40(
+            v14,
+            "WZ_HuntingRecordDelete %I64d, %d, %d, %d, %d",
+            *(_QWORD *)(v3 + 48),
+            *(unsigned __int16 *)(v3 + 36),
+            *(_DWORD *)(v3 + 40),
+            *(unsigned __int8 *)(v3 + 44),
+            *(unsigned __int8 *)(v3 + 45));
+          goto LABEL_182;
+        default:
+          return 1;
+      }
+      return 1;
+
+
+########## 0xe4|0x01 ##########
+        case 1:
+          v249 = 2233544LL * *(int *)(a1 + 536);
+          v250 = (char *)&qword_1401B6790 + v249;
+          sub_140061E40(
+            (char *)&qword_1401B6790 + v249,
+            "EXEC ChaosCastleFinal_Save '%s', %d, %d, %d, %d, %d",
+            (const char *)(v3 + 10),
+            *(_DWORD *)(v3 + 24),
+            *(_DWORD *)(v3 + 28),
+            *(_DWORD *)(v3 + 32),
+            *(_DWORD *)(v3 + 36),
+            *(unsigned __int8 *)(v3 + 40));
+          goto LABEL_496;
+
+
+########## 0xe4|0x02 ##########
+        case 2:
+          _8_[0] = 56;
+          _8_[5] = -7;
+          *(_DWORD *)&_8_[6] = 14942210;
+          n40 = 20;
+          *(_DWORD *)&_8_[1] = 20;
+          *(_DWORD *)&_8_[12] = *(_DWORD *)(v3 + 12);
+          v351 = *(int *)(a1 + 536);
+          v352 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * v351);
+          sub_140061E40(
+            v352,
+            "EXEC ChaosCastleFinal_GetPermission '%s', %d",
+            (const char *)(v3 + 16),
+            *(unsigned __int8 *)(v3 + 27));
+          *(_DWORD *)&_8_[16] = -1;
+          if ( SQLFetch(v352[3]) != 100 )
+            *(_DWORD *)&_8_[16] = atoi(&byte_1401B73D2[2233544 * v351]);
+          SQLCloseCursor(v352[3]);
+          SQLFreeStmt(v352[3], 2u);
+          v141 = 15 * v351;
+          goto LABEL_668;
+
+
+########## 0xe4|0x03 ##########
+        case 3:
+          v249 = 2233544LL * *(int *)(a1 + 536);
+          v250 = (char *)&qword_1401B6790 + v249;
+          sub_140061E40(
+            (char *)&qword_1401B6790 + v249,
+            "EXEC ChaosCastleFinal_Renew %d",
+            *(unsigned __int8 *)(v3 + 10));
+          goto LABEL_496;
+
+
+########## 0xe4|0x04 ##########
+        case 4:
+          v249 = 2233544LL * *(int *)(a1 + 536);
+          v250 = (char *)&qword_1401B6790 + v249;
+          sub_140061E40(
+            (char *)&qword_1401B6790 + v249,
+            "EXEC BattleCoreSetChaosCastleSurvivalReward '%s', %d, %d",
+            (const char *)(v3 + 10),
+            *(unsigned __int8 *)(v3 + 21),
+            *(unsigned __int8 *)(v3 + 22));
+          goto LABEL_496;
+
+
+########## 0xe4|0x05 ##########
+        case 5:
+          v249 = 2233544LL * *(int *)(a1 + 536);
+          v250 = (char *)&qword_1401B6790 + v249;
+          sub_140061E40(
+            (char *)&qword_1401B6790 + v249,
+            "EXEC BattleCoreSetChaosCastleReward '%s', %d",
+            (const char *)(v3 + 10),
+            *(unsigned __int8 *)(v3 + 21));
+          goto LABEL_496;
+        default:
+          return 1;
+      }
+      return 1;
+
+
+########## 0xe8|0x02 ##########
+        case 2:
+          v377 = 2233544LL * *(int *)(a1 + 536);
+          v378 = (SQLHSTMT *)((char *)&qword_1401B6790 + v377);
+          if ( !(unsigned __int8)sub_140061E40(
+                                   (char *)&qword_1401B6790 + v377,
+                                   "WZ_PeriodBuffDelete '%s', %d",
+                                   (const char *)(v3 + 14),
+                                   *(unsigned __int16 *)(v3 + 12))
+            || SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v377 + 24)) == 100 )
+          {
+            SQLCloseCursor(v378[3]);
+            SQLFreeStmt(v378[3], 2u);
+            v379 = -1;
+          }
+          else
+          {
+            v379 = atoi(&byte_1401B73D2[v377]);
+            SQLCloseCursor(v378[3]);
+            SQLFreeStmt(v378[3], 2u);
+            if ( v379 >= 0 )
+              return 1;
+          }
+          sub_140066D20(
+            1,
+            "[PeriodBuff][Error] [Delete] Name[%s] BuffIndex[%d] ReturnCode[%d] ",
+            (const char *)(v3 + 14),
+            *(unsigned __int16 *)(v3 + 12),
+            v379);
+          return 1;
+
+
+########## 0xfb|0xa1 ##########
+        case 0xA1:
+          v424 = *(_DWORD *)(v3 + 20);
+          v425 = *(unsigned __int8 *)(v3 + 27);
+          LODWORD(n10) = *(unsigned __int8 *)(v3 + 26);
+          LODWORD(Src_19) = *(unsigned __int8 *)(v3 + 25);
+          v585 = *(unsigned __int8 *)(v3 + 24);
+          v426 = 2233544LL * *(int *)(a1 + 536);
+          v427 = (SQLHSTMT *)((char *)&qword_1401B6790 + v426);
+          if ( (unsigned __int8)sub_140061E40(
+                                  (char *)&qword_1401B6790 + v426,
+                                  "WZ_ITL_UpdateGuildPoint '%s',%d,%d,%d,%d,%d",
+                                  (const char *)(v3 + 10),
+                                  v424,
+                                  v585,
+                                  (_DWORD)Src_19,
+                                  n10,
+                                  v425) )
+          {
+            n100_1 = SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v426 + 24));
+            if ( n100_1 == 100 || n100_1 == -1 )
+              sub_140066D20(
+                1,
+                "Error-L2 [IllusionTempleLeague] [WZ_SaveITLGuildPoint] %d, %s , %d",
+                n100_1,
+                aDGithubMuonlin_1,              // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\DataServer\\DataServer\\IllusionTempleLeague.cpp"
+                49);
+          }
+          else
+          {
+            sub_140066D20(
+              1,
+              "Error-L1[IllusionTempleLeague][WZ_ITL_UpdateGuildPoint]G.NAME:%s,Point:%d,Type:%d,Win:%d,Lose:%d,OccCnt:%d,EnterCnt:%d",
+              (const char *)(v3 + 10),
+              v424,
+              v585,
+              (_DWORD)Src_19,
+              n10,
+              v425,
+              cbValueMax);
+          }
+          SQLCloseCursor(v427[3]);
+          SQLFreeStmt(v427[3], 2u);
+          sub_140066D20(
+            0,
+            "[ITL][SaveITLGuildPoint] G.Name : %s, Type:%d %d, Win:%d, Lose:%d, OccCnt:%d , EnterCnt:%d",
+            (const char *)(v3 + 10),
+            *(_DWORD *)(v3 + 20),
+            *(unsigned __int8 *)(v3 + 24),
+            *(unsigned __int8 *)(v3 + 25),
+            *(unsigned __int8 *)(v3 + 26),
+            *(unsigned __int8 *)(v3 + 27),
+            cbValueMax);
+          return 1;
+
+
+########## 0xfb|0xa4 ##########
+        case 0xA4:
+          v429 = *(unsigned __int8 *)(v3 + 19);
+          v430 = 2233544LL * *(int *)(a1 + 536);
+          v431 = (SQLHSTMT *)((char *)&qword_1401B6790 + v430);
+          if ( (unsigned __int8)sub_140061E40(
+                                  (char *)&qword_1401B6790 + v430,
+                                  "WZ_ITL_UpdateGuildEnterCount '%s',%d ",
+                                  (const char *)(v3 + 10),
+                                  v429) )
+          {
+            n100_2 = SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v430 + 24));
+            if ( n100_2 == 100 || n100_2 == -1 )
+              sub_140066D20(
+                1,
+                "Error-L2 [IllusionTempleLeague] [WZ_SaveITLGuildPoint] %d, %s , %d",
+                n100_2,
+                aDGithubMuonlin_1,              // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\DataServer\\DataServer\\IllusionTempleLeague.cpp"
+                110);
+          }
+          else
+          {
+            sub_140066D20(
+              1,
+              "Error-L1 [IllusionTempleLeague][WZ_ITL_UpdateGuildEnterCount] G.NAME:%s,Count:%d",
+              (const char *)(v3 + 10),
+              v429);
+          }
+          SQLCloseCursor(v431[3]);
+          SQLFreeStmt(v431[3], 2u);
+          sub_140066D20(
+            0,
+            "[ITL][SaveITLGuildCount] GName : %s, Count : %d",
+            (const char *)(v3 + 10),
+            *(unsigned __int8 *)(v3 + 19));
+          return 1;
+
+
+########## 0xfb|0xa5 ##########
+        case 0xA5:
+          v433 = *(unsigned __int8 *)(v3 + 10);
+          v434 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536));
+          if ( !(unsigned __int8)sub_140061E40(v434, "WZ_ITL_RenewGuildRank %d ", v433) )
+            sub_140066D20(1, "Error-L1 [IllusionTempleLeague][WZ_ITL_RenewGuildRank] %d", v433);
+          SQLCloseCursor(v434[3]);
+          SQLFreeStmt(v434[3], 2u);
+          sub_140066D20(0, "[ITL][RenewITLGuildRank]%d", *(unsigned __int8 *)(v3 + 10));
+          return 1;
+
+
+########## 0xfb|0xa8 ##########
+        case 0xA8:
+          v437 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * *(int *)(a1 + 536));
+          if ( !(unsigned __int8)sub_140061E40(v437, aWzItlUserrewar) )// "WZ_ITL_UserRewardRenew"
+            sub_140066D20(1, aErrorL1RenewIt);  // "Error-L1 [Renew_ITLRewardList][WZ_ITL_UserRewardRenew]"
+          SQLCloseCursor(v437[3]);
+          SQLFreeStmt(v437[3], 2u);
+          sub_140066D20(0, aItlGdItlReward);    // "[ITL][GD_ITL_RewardRenew]"
+          break;
+
+
+########## 0xfb|0xaa ##########
+        case 0xAA:
+          v439 = (const char *)(v3 + 10);
+          v440 = 2233544LL * *(int *)(a1 + 536);
+          v441 = (SQLHSTMT *)((char *)&qword_1401B6790 + v440);
+          if ( (unsigned __int8)sub_140061E40((char *)&qword_1401B6790 + v440, "WZ_ITL_GiveReward '%s'", v439) )
+          {
+            n100_3 = SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v440 + 24));
+            if ( n100_3 == 100 || n100_3 == -1 )
+            {
+              sub_140066D20(
+                1,
+                "Error-L2 [IllusionTempleLeague] [WZ_ITL_GiveReward] %d, %s , %d",
+                n100_3,
+                aDGithubMuonlin_1,              // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\DataServer\\DataServer\\IllusionTempleLeague.cpp"
+                342);
+            }
+            else
+            {
+              v443 = atoi(&byte_1401B73D2[v440]);
+              if ( v443 )
+              {
+                sub_140066D20(1, "WZ_ITL_GiveReward return %d", v443);
+                sub_140066D20(1, aWzItlGiverewar_1);// "WZ_ITL_GiveReward 1==NoChar,2==AlreadyReward"
+              }
+            }
+          }
+          else
+          {
+            sub_140066D20(1, "Error-L1 [IllusionTempleLeague][WZ_ITL_GiveReward] NAME:%s", v439);
+          }
+          SQLCloseCursor(v441[3]);
+          SQLFreeStmt(v441[3], 2u);
+          sub_140066D20(0, "UpdateITL_RewardReceived %s", v439);
+          break;
+
+
+########## 0xfb|0xac ##########
+        case 0xAC:
+          _8_[0] = 56;
+          _8_[5] = -7;
+          *(_DWORD *)&_8_[6] = 8192005;
+          n40 = 20;
+          *(_DWORD *)&_8_[1] = 20;
+          v444 = 0;
+          n10 = *(int *)(a1 + 536);
+          v445 = 2233544 * n10;
+          v446 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * n10);
+          if ( (unsigned __int8)sub_140061E40(v446, "WZ_ITL_GetUserEnterCnt '%s'", (const char *)(v3 + 10)) )
+          {
+            n100_4 = SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v445 + 24));
+            if ( n100_4 == 100 || n100_4 == -1 )
+              sub_140066D20(
+                1,
+                "Error-L2 [IllusionTempleLeague] [WZ_ITL_GetUserEnterCnt] %d, %s , %d",
+                n100_4,
+                aDGithubMuonlin_1,              // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\DataServer\\DataServer\\IllusionTempleLeague.cpp"
+                421);
+            else
+              v444 = atoi(&byte_1401B73D2[v445]);
+          }
+          else
+          {
+            sub_140066D20(
+              1,
+              "Error-L1 [IllusionTempleLeague][WZ_ITL_GetUserEnterCnt] UserName:%s",
+              (const char *)(v3 + 10));
+          }
+          SQLCloseCursor(v446[3]);
+          SQLFreeStmt(v446[3], 2u);
+          _8_[16] = v444;
+          *(_DWORD *)&_8_[12] = *(_DWORD *)(v3 + 24);
+          v141 = 15 * n10;
+          goto LABEL_668;
+        default:
+          return 1;
+      }
+      return 1;
+
+
+########## 0xfc|0x03 ##########
+        case 3:
+          _8_[0] = 56;
+          _8_[5] = -7;
+          *(_DWORD *)&_8_[6] = 16515075;
+          *(_DWORD *)&_8_[1] = 11;
+          _8_[10] = 1;
+          v448 = *(unsigned __int8 *)(v3 + 17);
+          v449 = *(unsigned __int8 *)(v3 + 16);
+          v450 = *(_DWORD *)(v3 + 12);
+          LODWORD(n10) = *(unsigned __int8 *)(v3 + 10);
+          v451 = *(int *)(a1 + 536);
+          v452 = (char *)&qword_1401B6790 + 2233544 * v451;
+          v453 = sub_140061E40(v452, "WZ_DevilSquareFinal_RenewPartyRank %d, %d, %d, %d", n10, v450, v449, v448);
+          StatementHandle_6 = *((void **)v452 + 3);
+          if ( v453 )
+          {
+            SQLCloseCursor(StatementHandle_6);
+            SQLFreeStmt(*((SQLHSTMT *)v452 + 3), 2u);
+          }
+          else
+          {
+            SQLCloseCursor(StatementHandle_6);
+            SQLFreeStmt(*((SQLHSTMT *)v452 + 3), 2u);
+            sub_140066D20(
+              1,
+              "Error-L1 [DevilSquareFinal][WZ_DevilSquareFinal_RenewPartyRank %d, %d, %d, %d]",
+              n10,
+              v450,
+              v449,
+              v448);
+          }
+          sub_1400772F0(qword_142E71C30[15 * v451], _8_, 11);
+          sub_140066D20(0, "[DSF][RenewDSFPartyRank]%d", *(unsigned __int8 *)(v3 + 10));
+          return 1;
+
+
+########## 0xfc|0x07 ##########
+        case 7:
+          _8_[0] = 56;
+          _8_[5] = -7;
+          *(_DWORD *)&_8_[6] = 16515079;
+          *(_DWORD *)&_8_[1] = 20;
+          *(_DWORD *)&_8_[12] = *(_DWORD *)(v3 + 36);
+          n10 = *(int *)(a1 + 536);
+          v455 = 2233544 * n10;
+          v456 = (SQLHSTMT *)((char *)&qword_1401B6790 + 2233544 * n10);
+          if ( (unsigned __int8)sub_140061E40(
+                                  v456,
+                                  "WZ_DSF_GetReward '%s', '%s', %d, %d, %d, %d",
+                                  (const char *)(v3 + 10),
+                                  (const char *)(v3 + 21),
+                                  *(_DWORD *)(v3 + 32),
+                                  *(_DWORD *)(v3 + 40),
+                                  *(unsigned __int8 *)(v3 + 44),
+                                  *(unsigned __int8 *)(v3 + 45)) )
+          {
+            n100_5 = SQLFetch(*(SQLHSTMT *)((char *)&qword_1401B6790 + v455 + 24));
+            if ( n100_5 != 100 && n100_5 != -1 )
+            {
+              v458 = atoi(&byte_1401B73D2[v455]);
+              SQLCloseCursor(v456[3]);
+              SQLFreeStmt(v456[3], 2u);
+              goto LABEL_972;
+            }
+            sub_140066D20(
+              1,
+              "Error-L2 [DevilSquareFinal] [WZ_DSF_GetReward] %d, %s, %d",
+              n100_5,
+              aDGithubMuonlin_0,                // "D:\\GitHub\\MuOnline-MultiVersion\\SourceCode\\eMU\\DataServer\\DataServer\\DevilSquareFinal.cpp"
+              282);
+            SQLCloseCursor(v456[3]);
+            SQLFreeStmt(v456[3], 2u);
+          }
+          else
+          {
+            SQLCloseCursor(v456[3]);
+            SQLFreeStmt(v456[3], 2u);
+            sub_140066D20(1, aErrorWzDsfGetr);  // "Error WZ_DSF_GetReward m_DBQuery.Exec"
+          }
+          v458 = -1;
+LABEL_972:
+          _8_[16] = v458;
+          sub_1400772F0(qword_142E71C30[15 * n10], _8_, 20);
+          sub_140066D20(
+            0,
+            "[DSF][ReqGetReward]AccountId:%s, Name:%s, Result:%d",
+            (const char *)(v3 + 10),
+            (const char *)(v3 + 21),
+            v458);
+          break;
+        default:
+          return 1;
+      }
+      return 1;
+

@@ -1,0 +1,113 @@
+{
+  "domain": "K1",
+  "title": "CPacketManager 对象簇 + CQueue/CProtect 队列与临界区（静态不可达簇，伪码实判）",
+  "functions_considered": ["0x14000d7c0", "0x14000d960", "0x14000db00", "0x14000dc10", "0x14000dd60", "0x14000dda0", "0x14000de40", "0x14000df40", "0x14000dff0", "0x14000e1c0", "0x14000e1f0", "0x14000e250", "0x14000e380", "0x14000e420", "0x14000e460", "0x14000e4f0", "0x14000e530", "0x14000e5c0", "0x14000e600", "0x14000e650", "0x14000e7d0", "0x14000e7f0", "0x14000e970", "0x14000ea70", "0x14000ead0", "0x14000ee70", "0x14000ef20", "0x14000ef40", "0x14000ef90", "0x14000ef9c", "0x14000efa8", "0x14000efc0", "0x14000f000", "0x14000f050", "0x14000f0c0", "0x14000f100", "0x140010700", "0x140010720", "0x140010740", "0x1400108d0", "0x1400111b0", "0x140011480", "0x14000f1e0", "0x14000f230", "0x14000f2c0", "0x14000f330", "0x14000f380", "0x14000f430", "0x14000f4b0", "0x14000f6c0", "0x14000f930", "0x14000fdf0", "0x14000fe20", "0x14000fe70", "0x14000fef0", "0x14000ff10", "0x14000ff40", "0x14000ff70", "0x14000ffd0", "0x140010010", "0x1400102b0", "0x140010320", "0x140010520"],
+  "verdict_counts": {"一致": 4, "有差": 0, "缺失": 0, "加严": 1, "未复刻": 3, "证据不足": 1},
+  "findings": [
+    {
+      "id": "CHAT2-K1-01",
+      "feature": "CPacketManager 的归属：进程级单例，而非每连接对象（修正任务单前提）",
+      "original": {"evidence": "pseudo/0x140001120.c（CRT 静态初始化调用 sub_14000E1F0(&unk_1403D8218)）；pseudo/0x14000e1f0.c 写 *a1=&CPacketManager::vftable 并构造 sub_14000D960(a1+1)/sub_14000D7C0(a1+26)/sub_14000F9C0；pseudo/0x140014870.c 收包路径与 pseudo/0x140015240.c 发包路径都对同一全局 &unk_1403D8218 调 sub_14000F5E0/sub_14000F6F0/sub_14000F180/sub_14000F7C0；pseudo/0x14000ee70.c 为其标量删除析构（进程退出经 sub_14002952C 注册的 atexit）", "behavior": "全进程只有 1 个 CPacketManager（unk_1403D8218，紧邻 CProtect 单例 unk_1403D8BE0），在 CRT 初始化时构造一次；所有连接的 C3/C4 逐包 DESX 加解密都复用同一对象的两个 cipher holder 与 +408 起 2048 字节 scratch。它不是每连接对象。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatDesx.cs:11-14,218-230；S21-ChatServer/src/ChatServerHost.cs:325-334", "behavior": "ChatDesx 为静态类（进程级、无实例状态），每次 TryUnwrap/EncryptBlocks 现场创建 DES ECB 实例；收发路径对所有会话使用同一静态密钥。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端不可观察。原版没有任何每连接加密上下文，主侧未做多份上下文也没有少做。注意：原版 scratch(+408) 与计数(+2456) 是锁外全局，依赖完成/处理路径串行化；多线程并发调用理论上会互踩（原版自身缺陷，仅记 diff，不构成主侧缺口）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-02",
+      "feature": "CPacketManager 字段布局、子对象构造与容量",
+      "original": {"evidence": "pseudo/0x14000e1f0.c；pseudo/0x14000d960.c（+8：BlockCipherFinal<0,DES_XEX3>/ECB holder，size 0xB8，被发送侧 sub_14000F6F0 以 a1+16 使用=加密向）；pseudo/0x14000d7c0.c（+208：BlockCipherFinal<1,...>，被接收侧 sub_14000F5E0 以 a1+216 使用=解密向）；pseudo/0x14000dff0.c（holder 内两条容量 8 的 SecuredBlock 缓冲：+24/+64 区，各 8 块上限，-1/0 游标，+104=null）；pseudo/0x14000e250.c（a1[4]=-1,a1[5]=0,a1[6]=0 等未使用计数初始化）；pseudo/0x14000f9c0.c（SetKey 24 字节 v2[0..15]=W1||K、v2[16..23]=0；memset(a1+408,0,0x800)；a1+2456(DWORD)=0；a1+2460..2491=32 字节常量 XOR 表 AB 11 CD FE 18 23 C5 A3 36 C3 C1 D9 67 7B A3 93 22 15 32 1B 35 19 29 1D FE FD 51 40 26 4C 24）", "behavior": "构造初始化的子对象：2 个 DES_XEX3-ECB cipher holder（各 0xB8，内含 8 字节块缓冲各 1 对+key schedule 数组≤32×4 字节，见 sub_14000DB00 容量>8 判 0 / sub_14000DC10 容量>0x20 判 0）+ 2048 字节派发 scratch(+408，经 sub_14000F180 限 1..2047、sub_14000F7C0 读回) + scratch 长度计数(+2456) + 固定 32 字节 XOR 表(+2460)。对象总大小约 0x9C0。发送侧 sub_14000F6F0 补齐 8 的倍数并把 pad 字节明文追加在密文后；接收侧 sub_14000F5E0 解密后按末字节剥 pad。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatDesx.cs:42-71,143-216；S21-ChatServer/src/ChatProtocol.cs:10-13,319-328", "behavior": "主侧无集中的报文对象：DESX 为无状态静态函数（ChatDesx.EncryptBlocks/DecryptBlocks），pad 语义在 WrapClientFrame/TryUnwrap（ChatDesx.cs:99-101,161-173），XOR 常量表 32 字节与原版 +2460 表逐字节一致（ChatProtocol.cs:11-13 vs pseudo/0x14000f9c0.c v2 区），滚动异或链 packet[i]^=packet[i-1]^key[i%32] 在 ChatProtocol.cs:319/328。scratch 缓冲角色由每次调用的局部数组承担，2047 上限由 ChatServerHost.cs:336-342 检查。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "线路可观察的加解密/pad/XOR 行为等价。原版 pad 字节允许 0..7，剥 pad 后长度可为 1（0x14000F5E0 无 pad 值校验）；主侧 TryUnwrap 显式拒绝 padCount>7（ChatDesx.cs:166-170）——原版本就收不到合法对端会发的 pad>7 帧，判 diff 不判缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-03",
+      "feature": "每连接持久状态清单：是否存在原版有、主侧无的状态（跨帧密钥/半帧滞留/队列水位）",
+      "original": {"evidence": "pseudo/0x1400161a0.c:52-68（连接槽初始化：接收缓冲 +48/+56/+64/+68，容量 9216；发送队列 +9288..+9352、pending 计数 +9348、排队字节 +280716 全清零）；pseudo/0x140014870.c:53-59（半帧滞留：memmove 残余到缓冲头返回 1 等下一包）、:73-83（每秒包计数 socket+328 GetTickCount 1000ms 复位、+332 递增，达 dword_14039D2BC 断开）；密钥与 XOR 表见 pseudo/0x14000f9c0.c（编译期常量）", "behavior": "原版每连接持久状态共四类：①9216 字节原始接收缓冲与残余长度（半帧滞留）；②发送侧 pending WSASend 计数 + 256KB 排队字节水位 + 排队缓冲；③每秒包速率计数与时钟复位戳；④活动 tick。没有跨帧延续的加密上下文/滚动密钥——DESX 密钥、XOR 表为常量，逐包从零重推。"},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:12,17,21-23；S21-ChatServer/src/ChatPacketStreamDecoder.cs:11,44-56,103-106；S21-ChatServer/src/ChatServerHost.cs:297,314-315,802-814", "behavior": "主侧对应：①Decoder._buffer 半帧滞留（Append/TryRead 等待）；②_queuedSendBytes 水位（ClientSession.cs:34-39）；③PacketsInWindow/RateWindowStartedUtc 1 秒窗（ChatServerHost.cs:805-814）；④LastKeepAliveUtc 空闲踢。加密同样无每连接状态（ChatDesx 静态）。原版有、主侧无的每连接字段：无。", "confidence_note": ""},
+      "status": "一致",
+      "severity": "",
+      "impact": "不可观察差异。唯一量化分叉：主侧接收滞留缓冲上限为 2*MaximumPacketSize=0x4800（ChatPacketStreamDecoder.cs:52-55），原版为单块 9216；两者都远大于最大帧 9216/2047，触发不了行为差。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-04",
+      "feature": "接收派发队列 CQueue（socketManager+112）：入队条件、容量、满时行为、冲刷者",
+      "original": {"evidence": "pseudo/0x140011510.c（Enter CS queue+8；仅当 count(queue+88) < 0x800 才调 sub_140010A40 入队并返回 1，否则返回 0）；pseudo/0x140010a40.c（环形/向量槽位，每槽 0x2010 字节，count+1 超容量经 sub_1400118D0 扩容）；pseudo/0x140014870.c:114-160（入队成功才 ReleaseSemaphore(manager+208)；入队失败仅跳过，包被静默丢弃且不断连）；pseudo/0x140014630.c（CreateSemaphoreA(0,2048)+CreateThread(sub_1400165A0, THREAD_PRIORITY_HIGHEST)）；pseudo/0x1400165a0.c（消费者线程 Wait 后 sub_140011720 出队，索引无效或 >=0x2710 丢弃，否则 sub_14000B300 派发）", "behavior": "队列是 SocketManager 级（非每连接）的接收派发队列：条目 = {src 索引, 传输头字节, ≤0x2010 数据, 长度, 加密标志(dword_1404C44F8: C3/C4=1, C1/C2=0), 原始头字节}。容量水位 2048 条，满时返回 0 → 丢包、无日志、不断连（原版自身缺陷，记 diff）。所谓差别不是 Type 1/2/4：本队列只有加密标志 0/1 与头字节两态；Type 1/2/4 属发送函数 sub_140015240（见 K1-05）。冲刷者=最高优先级消费线程 + 信号量。", "extra": "CQueue 对象本体构造/析构判于 K1-06。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:295-360（ReceiveLoopAsync 就地解密并内联派发）", "behavior": "主侧没有中间接收队列：每会话异步接收循环内直接 ChatDesx.TryUnwrap → 处理，反压靠 TCP，不存在队满丢包路径。"},
+      "status": "未复刻",
+      "severity": "",
+      "impact": "该队列是原版 IOCP 单接收线程 + 单派发线程模型的线程设施（socketManager+112 全局、信号量+208、线程+216），不承载 ChatServer 协议语义；主侧 Task 模型等价替代。原版满队静默丢包为自身缺陷，按规范不升级为主侧缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-05",
+      "feature": "发送队列水位与 Type 1/2/4：256KB 上限、超限关闭、主侧 5s 超时是否引入分叉",
+      "original": {"evidence": "pseudo/0x140015240.c（发送主入口，CS manager+224 内）:36（入参 n8>=9216 → 日志 'Max msg size (Type: 4...)' 仅 return 0，不断连）；:52-83（该连接 pending 计数 slot+9348<=0 时直接 WSASend，失败经 sub_1400158C0 关闭连接 i）；:89-97（有 pending 时，排队字节 slot+280716 + n8 <= 0x40000 才追加进 slot+9296 排队缓冲并计数，返回 1）；:98-108（超 0x40000 → 日志 'Max msg size (Type: 2, Index, Size)' + sub_1400158C0 只关该连接 i）；:110-116（DESX 加密后 >9216 → 'Type: 1' + 关该连接）；pseudo/0x1400161a0.c:52-68（每连接字段：排队缓冲+9296..，pending+9348，水位+280716 清零）；冲刷：完成路径复位 pending（0x1400161a0.c 区段初始化 + IOCP 完成分发 0x1400166d0/0x140015a60 属 G/H 簇，本簇未逐行判其续发循环）", "behavior": "Type 语义：4=入参帧过大(≥9216)拒发不断连；1=加密扩块后过 9216 拒发并断开；2=在途发送未清时排队超 256KB 断开。超限断开只作用于目标接收者。无每发送超时：慢接收者最迟在灌满 256KB 后断开。主侧记 256KB 即源于此 0x40000。CQueue/CProtect 不参与发送排队——发送队列是每连接槽内联缓冲。"},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:9,13,32-58（SendTimeout=5s、MaximumQueuedSendBytes=0x40000、超限先回滚计数再 Client.Dispose() 抛 IOException）；ChatServerHost.cs:779-800（SendToMemberAsync 捕获 IOException/超时→TryShutdown 仅关该接收者）；ChatServerHost.cs:753-777（成员并发发送，单成员停滞不阻塞他人）", "behavior": "水位=在途 WriteAsync 字节和（等价于原版 pending>0 时的排队字节），超限关该连接、广播其它成员不受影响——与原版 Type 2 方向一致。分叉点：主侧另有 5 秒每发送超时（ClientSession.cs:9,42-43），接收者停读 5 秒即被 TryShutdown；原版无超时，靠 256KB 水位兜底。"},
+      "status": "加严",
+      "severity": "",
+      "impact": "触发条件：客户端 TCP 窗口冻结/不读但不断连。原版：继续吸收直到累计 256KB 才断；主侧：5 秒即断该慢连接。失败方向一致（都只关该连接、都有日志、不影响广播其余成员），故判加严不判有差。第一轮 G-08 修复未引入新分叉：原版 Type 2 本身就是关闭该连接（sub_1400158C0），主侧 Dispose+TryShutdown 与其等效；Type 4 的\"不关闭\"分支在主侧无对应触发面（服务器自造帧恒 <9216）。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-K1-06",
+      "feature": "CQueue 构造/析构与临界区（队列生命周期、锁语义）",
+      "original": {"evidence": "pseudo/0x1400111b0.c（*a1=&CQueue::vftable；sub_14000A500(a1+1)=CCriticalSection 构造→InitializeCriticalSection(a1+8)；a1[7..11]=0 后 sub_140010780(a1+7) 建哨兵节点；caller=0x140014080 socket 管理器启动）；pseudo/0x14000a500.c / 0x14000a540.c（CCriticalSection 构造/析构）；pseudo/0x140011480.c（析构：复位 vftable→sub_1400115D0 加锁清空→sub_1400112B0 逐槽释放(0x2010 槽经 sub_140012200/0x140012560 归还)→sub_14000A540 DeleteCriticalSection）；pseudo/0x1400115d0.c（Enter CS+8，splice 到临时哨兵再释放，Leave）；pseudo/0x140011510.c:12,17（入队全程在 CS 内）；pseudo/0x1400108d0.c（裸指针赋值原语，取 **a2 写入 *a1，无协议语义）", "behavior": "入队/清空/析构全部由队列自带 CCriticalSection 保护；容量满时（K1-04）拒绝入队返回标志，不存在阻塞式入队；析构先排空再释放锁，槽内存归还原子分配器。"},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:10,34,36,44-52,56（SemaphoreSlim(1,1) 串行化每连接写 + Interlocked.Add 水位）；ChatServerHost.cs:770-776（各成员并发发送）", "behavior": "主侧无共享接收队列故无队列锁；发送互斥=每连接 SemaphoreSlim + 无锁计数，与原版 CCriticalSection 互斥语义等价（判据规则 1：线程模型/原语不同不算差）。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "外部不可观察。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-07",
+      "feature": "CProtect 对象职责（紧邻全局 CPacketManager 的保护壳）",
+      "original": {"evidence": "pseudo/0x140010700.c 与 0x140010720.c（仅写 *a1=&CProtect::vftable，不初始化任何字段、不调 InitializeCriticalSection；分别由 CRT 初始化 0x140001150 构造于 unk_1403D8BE0 与栈上临时对象）；pseudo/0x140010740.c（委托构造+delete）", "behavior": "构造面判读到此为止：CProtect 是纯虚表壳，实际字段与加锁动作都在其 vftable 成员里，而 vftable 各槽指向的函数不在本簇地址清单内，已读伪码无法覆盖。", "evidence_needed": ""},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:10（无对应物；发送互斥用 SemaphoreSlim）", "behavior": "主侧不存在 CProtect 对应类型。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "暂不能判断 CProtect 是否等价于主侧某锁；若其方法只是 CRITICAL_SECTION RAII 包装则应归库/运行面。缺的证据：.rdata 中 CProtect::`vftable' 表体及其成员函数伪码（未在本簇清单），以及 unk_1403D8BE0 的取用点清单。",
+      "todo": "",
+      "confidence": "低"
+    },
+    {
+      "id": "CHAT2-K1-08",
+      "feature": "对象/虚表方法中是否藏协议语义（head 判定/长度截断/XOR/DES 调用）——任务问题 3",
+      "original": {"evidence": "pseudo/0x14000e380.c、0x14000e420.c、0x14000e460.c、0x14000e4f0.c、0x14000e530.c（逐行：写 CryptoPP::Exception/InvalidArgument/NotImplemented vftable + std_exception copy + string 赋值，无任何数据变换）；pseudo/0x14000e5c0.c、0x14000e600.c、0x14000e650.c、0x14000e7d0.c、0x14000e7f0.c、0x14000e970.c、0x14000ea70.c、0x14000ead0.c、0x14000d7c0.c、0x14000d960.c、0x14000db00.c、0x14000dc10.c、0x14000de40.c、0x14000df40.c、0x14000e1c0.c、0x14000dda0.c（逐行：SecuredBlock memset+free、容量 8/0x20 的 key-schedule 拷贝、CipherFinal Clone、string memset/strlen 构造）", "behavior": "结论：这批看着像 string/buffer 原语的成员方法全部是 CryptoPP 异常类构造与 SecBlock 安全清零/析构、DES_XEX3 holder 的构造/拷贝/Clone。head 判定与 ≤2047 长度截断在 sub_14000F180/sub_14000F7C0，XOR 在 sub_140010470，DES 调用在 sub_14000F5E0/sub_14000F6F0——均不在本簇，本簇无一处线路语义。唯一带业务色彩的是 0x14000e1f0/0x14000ee70（CPacketManager 构造/析构本身），已按 K1-01/02 判。", "extra": "0x14000e460/e530 被 0x140010200/0x14000f560 等失败分支引用，属错误文案构造。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatDesx.cs:20-23,34-36,232-238；ChatProtocol.cs:319-328", "behavior": "主侧长度/块校验内联在加密函数守卫与帧解析器里，不存在同类虚表原语层。"},
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无外部可观察面；给出归类依据：上述 32 个地址全部计入 coverage.declared_library_or_runtime。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K1-09",
+      "feature": "DES-XEX3 边界件归类：纯算法库自述 vs 逐包路径——任务问题 4（供 H 路与汇总引用）",
+      "original": {"evidence": "纯算法库（自述/克隆/注册/接口转发，无 ChatServer 语义）：pseudo/0x14000f1e0.c(AlgorithmName \"DES\")、0x14000f230.c(\"DES-XEX3\")、0x14000f330.c(\"C++\" DefaultNamespace)、0x14000f2c0.c、0x14000f380.c/0x14000f4b0.c/0x14000f430.c（CipherFinal Clone，new 0x70/0xB8）、0x14000f6c0.c/0x14000f930.c/0x14000fdf0.c/0x14000fe20.c/0x14000fe70.c/0x14000fef0.c/0x14000ff10.c/0x14000ff40.c/0x14000ff70.c/0x14000ffd0.c/0x1400102b0.c（Algorithm/BlockCipher 虚表转发：BlockSize/MinKeyLength/ValidKeyLength/TotalBytes 乘块宽等）、0x140010010.c（ObjectRegistry 注册）、0x140010320.c（拼 \"DES-XEX3/ECB\" 全名）、0x140010520.c（std::string SSO 取指针）", "behavior": "真正承载逐包 DESX 的路径不经上述边界件：解密= sub_14000F5E0 对全局 manager+216 的 vftable+64 ProcessData（块宽 8、pad 剥除），加密= sub_14000F6F0 对 manager+16 同槽调用（pad 追加），二者在 pseudo/0x140014870.c 收包与 pseudo/0x140015240.c 发包处直接虚调用。密钥装载唯一入口是 sub_14000F9C0（构造期一次性，24 字节常量）。异常件 0x14000e530/0xe460 仅经 0x14000f560/0x140010180 等失败分支可达。结论供 H 路引用：本批 21 个地址整体归类为 CryptoPP 库件，无需逐条功能对照；ChatServer 语义集中在 manager 单例的 +408/+2456/+2460 字段与 F180/F7C0/F5E0/F6F0 四个函数的组合。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatDesx.cs:16-40,42-71（DES.Create ECB 无填充 + 手写 whitening）", "behavior": "主侧用 BCL DES 直接实现同等块运算，无算法注册/自述需求。"},
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无线路行为面。归类依据逐地址落在 coverage.declared_library_or_runtime。",
+      "todo": "",
+      "confidence": "高"
+    }
+  ],
+  "coverage": {
+    "considered": 63,
+    "declared_library_or_runtime": ["0x14000d7c0", "0x14000d960", "0x14000db00", "0x14000dc10", "0x14000dd60", "0x14000dda0", "0x14000de40", "0x14000df40", "0x14000dff0", "0x14000e1c0", "0x14000e250", "0x14000e380", "0x14000e420", "0x14000e460", "0x14000e4f0", "0x14000e530", "0x14000e5c0", "0x14000e600", "0x14000e650", "0x14000e7d0", "0x14000e7f0", "0x14000e970", "0x14000ea70", "0x14000ead0", "0x14000ef20", "0x14000ef40", "0x14000ef90", "0x14000ef9c", "0x14000efa8", "0x14000efc0", "0x14000f000", "0x14000f050", "0x14000f0c0", "0x14000f100", "0x14000f1e0", "0x14000f230", "0x14000f2c0", "0x14000f330", "0x14000f380", "0x14000f430", "0x14000f4b0", "0x14000f6c0", "0x14000f930", "0x14000fdf0", "0x14000fe20", "0x14000fe70", "0x14000fef0", "0x14000ff10", "0x14000ff40", "0x14000ff70", "0x14000ffd0", "0x140010010", "0x1400102b0", "0x140010320", "0x140010520"],
+    "still_unjudged": [],
+    "note": "63 个地址全部逐函数读过伪码。55 个归入 declared_library_or_runtime（CryptoPP Exception/SecBlock/CipherFinal/ObjectRegistry/名字自述 + CRT deleting-dtor/thunk，依据见 CHAT2-K1-08/09，逐条有行级判读）。8 个承载业务/结构语义并成条判定：0x14000e1f0、0x14000ee70（CPacketManager 构造/析构，K1-01/02）、0x1400111b0、0x140011480、0x1400108d0（CQueue 生命周期与赋值原语，K1-06）、0x140010700、0x140010720、0x140010740（CProtect 构造面，判读已尽力、其方法语义记 K1-07 证据不足）。任务单主题标签『每连接 CPacketManager』与伪码不符，已按实际内容改判为进程单例（K1-01）；『CQueue 256KB 容量』属第一轮混记——CQueue 水位是 2048 条×0x2010 槽（K1-04），0x40000 字节上限在发送函数 0x140015240（K1-05）。原版缺陷仅记 diff 未升缺口：全局 scratch 锁外复用（依赖串行完成线程）、接收队满静默丢包、F5E0 不校验 pad 值域。"
+  }
+}

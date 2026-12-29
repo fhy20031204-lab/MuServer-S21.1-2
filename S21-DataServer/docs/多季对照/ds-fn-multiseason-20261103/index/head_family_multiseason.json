@@ -1,0 +1,1191 @@
+{
+ "heads": 72,
+ "season_object_index": {
+  "s95": {
+   "sp": 51,
+   "tables": 41
+  },
+  "s12": {
+   "sp": 51,
+   "tables": 44
+  },
+  "s13": {
+   "sp": 79,
+   "tables": 47
+  },
+  "s16": {
+   "sp": 0,
+   "tables": 15
+  }
+ },
+ "ours": {
+  "sp": 106,
+  "tables": 91,
+  "binary_sp": 106,
+  "binary_tables": 91
+ },
+ "rows": [
+  {
+   "head": "0x00",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0x01",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 6,
+   "objs": [
+    "accountcharacter",
+    "character",
+    "creactecharacterlimit",
+    "guildmember",
+    "masterskilltree"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x02",
+   "our_files": 1,
+   "sp": 1,
+   "tables": 3,
+   "objs": [
+    "WZ_CREATECHARACTER",
+    "accountcharacter",
+    "character",
+    "creactecharacterlimit"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x03",
+   "our_files": 1,
+   "sp": 1,
+   "tables": 1,
+   "objs": [
+    "WZ_DELETECHARACTER",
+    "accountcharacter"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x04",
+   "our_files": 1,
+   "sp": 3,
+   "tables": 7,
+   "objs": [
+    "WZ_GETENHANCERESETINFO",
+    "WZ_GETMASTERRESETINFO",
+    "WZ_GETRESETINFO",
+    "accountcharacter",
+    "banchatinfo",
+    "character",
+    "dngpvp",
+    "guild"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x05",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "extwarehouse",
+    "warehouse"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x07",
+   "our_files": 1,
+   "sp": 1,
+   "tables": 1,
+   "objs": [
+    "WZ_GETITEMSERIAL",
+    "t_petitem_info"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x08",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0x09",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "t_petitem_info"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x0A",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0x0B",
+   "our_files": 1,
+   "sp": 1,
+   "tables": 0,
+   "objs": [
+    "WZ_RENAMECHARACTER"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x0C",
+   "our_files": 2,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "questkillcount"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x0D",
+   "our_files": 2,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "enhanceskilltree",
+    "masterskilltree"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x0E",
+   "our_files": 2,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "eventleothehelper",
+    "eventsantaclaus"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x0F",
+   "our_files": 4,
+   "sp": 2,
+   "tables": 9,
+   "objs": [
+    "WZ_GETRESETINFO",
+    "WZ_RENAMECHARACTER",
+    "artifactsystem",
+    "cashshopdata",
+    "cashshopinventory",
+    "cashshopperiodicitem",
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x10",
+   "our_files": 8,
+   "sp": 0,
+   "tables": 6,
+   "objs": [
+    "anniversaryevent",
+    "anniversaryeventreward",
+    "muquestinfo",
+    "playtimeevent",
+    "questguide"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x11",
+   "our_files": 2,
+   "sp": 1,
+   "tables": 2,
+   "objs": [
+    "WZ_GETCHARACTERGENSINFO",
+    "gens_rank",
+    "gens_reward"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x12",
+   "our_files": 6,
+   "sp": 6,
+   "tables": 15,
+   "objs": [
+    "WZ_BOMBHUNTSETSAVE",
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "artifactsystem",
+    "cashshopdata",
+    "cashshopinventory",
+    "cashshopperiodicitem",
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x17",
+   "our_files": 5,
+   "sp": 5,
+   "tables": 11,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_HUNTINGRECORDINFOSAVE",
+    "cashshopdata",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x18",
+   "our_files": 9,
+   "sp": 2,
+   "tables": 8,
+   "objs": [
+    "WZ_QUESTEXPUSERINFOSAVE",
+    "WZ_RENAMECHARACTER",
+    "artifactsystem",
+    "cashshopdata",
+    "cashshopinventory",
+    "cashshopperiodicitem",
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x1A",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "luckycoin"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x1E",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_GUILDMEMBERBUFFDELETE"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x1F",
+   "our_files": 1,
+   "sp": 3,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_SETSIEGEGUILDINFO",
+    "WZ_CS_SETSIEGEGUILDOK",
+    "WZ_CW_INFOLOAD"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x20",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_GUILDMEMBERBUFFDELETE"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x21",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_GUILDMEMBERBUFFDELETE"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x22",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "luckyitem"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x23",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "pentagramjewel"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x24",
+   "our_files": 1,
+   "sp": 5,
+   "tables": 8,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_HUNTINGRECORDINFOSAVE",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata",
+    "muuninventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x26",
+   "our_files": 1,
+   "sp": 5,
+   "tables": 8,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_HUNTINGRECORDINFOSAVE",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata",
+    "muuninventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x27",
+   "our_files": 4,
+   "sp": 5,
+   "tables": 13,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_HUNTINGRECORDINFOSAVE",
+    "artifactsystem",
+    "cashshopinventory",
+    "cashshopperiodicitem",
+    "character",
+    "eventinventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x28",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0x30",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "accountcharacter",
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x31",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x33",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "optiondata"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x34",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "t_petitem_info"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x4B",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 8,
+   "objs": [
+    "accountcharacter",
+    "character",
+    "eventinventory",
+    "extwarehouse",
+    "gremorycase"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x4C",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "accountcharacter"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x6F",
+   "our_files": 2,
+   "sp": 6,
+   "tables": 8,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_EVOLUTIONMONSTERINFOSAVE",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata",
+    "muuninventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x71",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_HUNTINGRECORDDELETE",
+    "WZ_HUNTINGRECORDINFOUSEROPENSAVE",
+    "WZ_HUNTINGRECORDLOAD"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x72",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0x75",
+   "our_files": 4,
+   "sp": 0,
+   "tables": 8,
+   "objs": [
+    "abilityenhancementcore",
+    "artifactsystem",
+    "cashshopinventory",
+    "cashshopperiodicitem",
+    "character"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x77",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "t_labyrinthleague",
+    "t_labyrinthleaguestate"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x7C",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "personalshoprenewallist"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x80",
+   "our_files": 3,
+   "sp": 23,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_",
+    "WZ_CS_GETCASTLETAXINFO",
+    "WZ_CS_GETCASTLETOTALINFO"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x81",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETCASTLENPCINFO",
+    "WZ_CS_GETCASTLETOTALINFO"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x82",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETALLGUILDMARKREGINFO",
+    "WZ_CS_GETCALCREGGUILDLIST",
+    "WZ_CS_GETCASTLENPCINFO"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x83",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETALLGUILDMARKREGINFO",
+    "WZ_CS_GETCALCREGGUILDLIST",
+    "WZ_CS_GETCASTLENPCINFO"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x85",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETALLGUILDMARKREGINFO",
+    "WZ_CS_GETCALCREGGUILDLIST",
+    "WZ_CS_GETCASTLENPCINFO"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x86",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_GUILDMEMBERBUFFDELETE"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x87",
+   "our_files": 1,
+   "sp": 3,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_SETSIEGEGUILDINFO",
+    "WZ_CS_SETSIEGEGUILDOK",
+    "WZ_CW_INFOLOAD"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x88",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_CS_GETALLGUILDMARKREGINFO",
+    "WZ_CS_GETCALCREGGUILDLIST",
+    "WZ_CS_GETCASTLENPCINFO"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0x90",
+   "our_files": 2,
+   "sp": 0,
+   "tables": 3,
+   "objs": [
+    "battlepassdailymissioninfo",
+    "battlepassinfo",
+    "wingexchangeitem"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xBC",
+   "our_files": 1,
+   "sp": 4,
+   "tables": 0,
+   "objs": [
+    "WZ_HUNTINGRECORDDELETE",
+    "WZ_HUNTINGRECORDINFOUSEROPENSAVE",
+    "WZ_HUNTINGRECORDLOAD"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE0",
+   "our_files": 1,
+   "sp": 2,
+   "tables": 2,
+   "objs": [
+    "WZ_CS_CHECKSIEGEGUILDLIST",
+    "WZ_GUILDCREATE",
+    "guild",
+    "guildmember"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE4",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "chaoscastlefinal_ranking"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE5",
+   "our_files": 3,
+   "sp": 6,
+   "tables": 9,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_GETITEMSERIAL",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata",
+    "muuninventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE7",
+   "our_files": 4,
+   "sp": 4,
+   "tables": 4,
+   "objs": [
+    "WZ_HUNTINGRECORDDELETE",
+    "WZ_HUNTINGRECORDINFOUSEROPENSAVE",
+    "WZ_HUNTINGRECORDLOAD",
+    "battlecore",
+    "character",
+    "pentagramjewel",
+    "t_petitem_info"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE8",
+   "our_files": 3,
+   "sp": 4,
+   "tables": 1,
+   "objs": [
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_GUILDMEMBERBUFFDELETE",
+    "WZ_PERIODBUFFINSERT",
+    "guildmember"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xE9",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "blockchat"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xEC",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "evententrylimit"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xEE",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "t_blood_castle",
+    "t_mu2003_event"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xF0",
+   "our_files": 3,
+   "sp": 6,
+   "tables": 8,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_EVOLUTIONMONSTERINFOSAVE",
+    "character",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata",
+    "muuninventory"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xF1",
+   "our_files": 3,
+   "sp": 6,
+   "tables": 9,
+   "objs": [
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_EVOLUTIONMONSTERINFOLOAD",
+    "WZ_EVOLUTIONMONSTERINFOSAVE",
+    "character",
+    "deathexprecovery",
+    "eventinventory",
+    "favoritewarplist",
+    "helperdata"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xF2",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 3,
+   "objs": [
+    "deathexprecovery",
+    "monstersoulconverteritem",
+    "monstersoulconverterweeklypurchases"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xF6",
+   "our_files": 1,
+   "sp": 1,
+   "tables": 2,
+   "objs": [
+    "WZ_QUESTEXPUSERINFOSAVE",
+    "cashshopdata",
+    "t_arca_battle_guildmark_reg"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xF7",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 0,
+   "objs": [],
+   "s95": "纯内存/无SQL",
+   "s12": "纯内存/无SQL",
+   "s13": "纯内存/无SQL",
+   "s16": "纯内存/无SQL",
+   "binary": 0
+  },
+  {
+   "head": "0xF8",
+   "our_files": 5,
+   "sp": 23,
+   "tables": 3,
+   "objs": [
+    "WZ_ARCABATTLEALLJOINUSERSELECT",
+    "WZ_ARCABATTLEALLMARKCNTSELECT",
+    "WZ_ARCABATTLEGUILDGROUPNUMSELECT",
+    "amsdata",
+    "cashshopdata",
+    "t_arca_battle_guildmark_reg"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xFB",
+   "our_files": 1,
+   "sp": 11,
+   "tables": 0,
+   "objs": [
+    "WZ_ITL_GETGUILDCNT",
+    "WZ_ITL_GETGUILDRANK",
+    "WZ_ITL_GETTOURNAMENT"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xFC",
+   "our_files": 2,
+   "sp": 5,
+   "tables": 0,
+   "objs": [
+    "WZ_DEVILSQUAREFINAL_CANPARTYENTER",
+    "WZ_DEVILSQUAREFINAL_GETFINALPARTYLIST",
+    "WZ_DEVILSQUAREFINAL_RENEWPARTYRANK"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xFD",
+   "our_files": 18,
+   "sp": 0,
+   "tables": 15,
+   "objs": [
+    "accountlockout",
+    "character",
+    "customrewardeveryday",
+    "deathrecords",
+    "dngpvp"
+   ],
+   "s95": "有",
+   "s12": "有",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xFE",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 1,
+   "objs": [
+    "restoreoffline"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "无",
+   "s16": "无",
+   "binary": 0
+  },
+  {
+   "head": "0xFF",
+   "our_files": 1,
+   "sp": 0,
+   "tables": 2,
+   "objs": [
+    "cashshopdata",
+    "murummycard"
+   ],
+   "s95": "无",
+   "s12": "无",
+   "s13": "有",
+   "s16": "无",
+   "binary": 0
+  }
+ ]
+}

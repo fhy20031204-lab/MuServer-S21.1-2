@@ -1,0 +1,274 @@
+============================================================================
+### 0x14045be30   (shard: shard_017.json)   长度 7595
+============================================================================
+// Hidden C++ exception states: #wind=1
+void __fastcall sub_14045BE30(
+        __int64 a1,
+        int a2,
+        unsigned int n11264,
+        int n5,
+        int a5,
+        char a6,
+        char a7,
+        char a8,
+        int a9,
+        int a10,
+        int a11,
+        char a12,
+        char a13,
+        _BYTE *a14,
+        char a15,
+        __int64 a16,
+        __int64 a17,
+        int a18)
+{
+  void ***v20; // r13
+  _QWORD *v21; // r12
+  __int64 v22; // rbx
+  __int64 v23; // rdi
+  __int64 v24; // rcx
+  __int64 v25; // rax
+  char v26; // r15
+  _DWORD *v27; // rsi
+  __int64 n120; // rbp
+  __int64 i; // rsi
+  int v30; // esi
+  _QWORD *v31; // r14
+  int v32; // eax
+  BOOL v33; // ebp
+  __int64 v34; // rdi
+  __int64 v35; // rax
+  unsigned __int64 v36; // rbx
+  int v37; // ebp
+  int j; // r11d
+  __int64 v39; // rcx
+  int v40; // r8d
+  int v41; // edi
+  int v42; // r10d
+  int v43; // edx
+  unsigned __int8 n0x78; // si
+  __int64 v45; // rbp
+  int v46; // eax
+  int v47; // eax
+  __int64 n0x2BFF; // rax
+  __int64 v49; // r8
+  int v50; // edi
+  int k_1; // ecx
+  int v52; // r11d
+  int v53; // edx
+  int v54; // r10d
+  int k; // edx
+  _QWORD *v58; // [rsp+90h] [rbp-12608h] BYREF
+  __int64 v59; // [rsp+98h] [rbp-12600h]
+  __int64 v60; // [rsp+B0h] [rbp-125E8h]
+  int v61; // [rsp+C0h] [rbp-125D8h]
+  _BYTE v62[37564]; // [rsp+C4h] [rbp-125D4h] BYREF
+  _DWORD Src[9392]; // [rsp+9380h] [rbp-9318h] BYREF
+
+  v60 = a16;
+  if ( n11264 < 0x2C00 )
+  {
+    v20 = &(&n6784_)[68 * (int)n11264];
+    if ( *((_DWORD *)v20 + 2) <= 0x2BFFu )
+    {
+      v21 = (_QWORD *)(a1 + 8);
+      v22 = *(_QWORD *)(a1 + 8);
+      v23 = *(_QWORD *)(v22 + 8);
+      v24 = v22;
+      v25 = v23;
+      v26 = *(_BYTE *)(v23 + 25);
+      if ( !v26 )
+      {
+        do
+        {
+          if ( *(_DWORD *)(v25 + 28) >= a2 )
+          {
+            v24 = v25;
+            v25 = *(_QWORD *)v25;
+          }
+          else
+          {
+            v25 = *(_QWORD *)(v25 + 16);
+          }
+        }
+        while ( !*(_BYTE *)(v25 + 25) );
+      }
+      if ( *(_BYTE *)(v24 + 25) || a2 < *(_DWORD *)(v24 + 28) )
+        v24 = *(_QWORD *)(a1 + 8);
+      if ( v24 == v22 )
+      {
+        v27 = &Src[1];
+        n120 = 120;
+        do
+        {
+          sub_140378DE0((__int64)v27);
+          v27 += 78;
+          --n120;
+        }
+        while ( n120 );
+        for ( i = 0; i != 120; ++i )
+        {
+          sub_140378DE0((__int64)&Src[78 * i + 1]);
+          *((_BYTE *)&Src[9361] + i) = -1;
+        }
+        Src[0] = a2;
+        v61 = a2;
+        j_memcpy(v62, Src, sizeof(v62));
+        v30 = a2;
+        if ( v26 )
+        {
+          v33 = 0;
+          v31 = (_QWORD *)v23;
+        }
+        else
+        {
+          do
+          {
+            v31 = (_QWORD *)v23;
+            v32 = *(_DWORD *)(v23 + 28);
+            if ( v32 >= v30 )
+            {
+              v22 = v23;
+              v23 = *(_QWORD *)v23;
+            }
+            else
+            {
+              v23 = *(_QWORD *)(v23 + 16);
+            }
+            v33 = v32 >= v30;
+          }
+          while ( !*(_BYTE *)(v23 + 25) );
+        }
+        if ( *(_BYTE *)(v22 + 25) || v30 < *(_DWORD *)(v22 + 28) )
+        {
+          if ( v21[1] == 0x1BE33DA86A525LL )
+            std::_Xlength_error();
+          v34 = *v21;
+          v58 = v21;
+          v59 = 0;
+          v35 = sub_1404FFDD8(0x9307u);
+          if ( !v35 )
+            __fastfail(5u);
+          v36 = (v35 + 39) & 0xFFFFFFFFFFFFFFE0uLL;
+          *(_QWORD *)(v36 - 8) = v35;
+          *(_DWORD *)(v36 + 28) = v30;
+          j_memcpy((void *)(v36 + 32), v62, 0x92BCu);
+          *(_QWORD *)v36 = v34;
+          *(_QWORD *)(v36 + 8) = v34;
+          *(_QWORD *)(v36 + 16) = v34;
+          *(_WORD *)(v36 + 24) = 0;
+          v58 = v31;
+          LODWORD(v59) = v33;
+          v22 = sub_140018250(v21, (__int64)&v58, v36);
+        }
+      }
+      else
+      {
+        v22 = v24;
+      }
+      v37 = 0;
+      while ( 2 )
+      {
+        for ( j = 0; j < 8; ++j )
+        {
+          v39 = 8 * v37 + j;
+          if ( *(_BYTE *)(v39 + v22 + 37476) == 0xFF )
+          {
+            v40 = *((_DWORD *)v20 + 8);
+            if ( v40 + j <= 8 )
+            {
+              v41 = *((_DWORD *)v20 + 9);
+              if ( v41 + v37 <= 15 )
+              {
+                v42 = 0;
+                if ( v41 <= 0 )
+                {
+LABEL_41:
+                  n0x78 = j + 8 * v37;
+                  if ( n0x78 != 0xFF )
+                  {
+                    v45 = 312LL * n0x78;
+                    *(_WORD *)(v22 + v45 + 44) = n5;
+                    v46 = a5;
+                    if ( !a5 )
+                      v46 = sub_14038F810(v39, n11264, n5, a9, a10, a14, a17);
+                    *(float *)(v22 + v45 + 72) = (float)v46;
+                    *(_BYTE *)(v22 + v45 + 266) = a18 > 0;
+                    *(_BYTE *)(v22 + v45 + 267) = a18 > 0;
+                    v47 = 0;
+                    if ( a18 > 0 )
+                      v47 = a18;
+                    *(_DWORD *)(v22 + v45 + 268) = v47;
+                    sub_14037A450(v22 + v45 + 36, n11264, a6, a7, a8, a9, a10, a12, a13, (__int64)a14, a15, v60, a17);
+                    *(_DWORD *)(v22 + v45 + 216) = 0;
+                    if ( n0x78 < 0x78u )
+                    {
+                      n0x2BFF = *(__int16 *)(312LL * n0x78 + v22 + 42);
+                      if ( (unsigned __int16)n0x2BFF <= 0x2BFFu )
+                      {
+                        v49 = 68 * n0x2BFF;
+                        if ( LODWORD((&n6784_)[68 * n0x2BFF + 1]) <= 0x2BFF )
+                        {
+                          v50 = n0x78 & 7;
+                          k_1 = (int)(&n6784_)[v49 + 4];
+                          if ( v50 + k_1 <= 8 )
+                          {
+                            v52 = n0x78 >> 3;
+                            v53 = HIDWORD((&n6784_)[v49 + 4]);
+                            if ( v53 + v52 <= 15 )
+                            {
+                              v54 = 0;
+                              if ( v53 > 0 )
+                              {
+                                do
+                                {
+                                  if ( k_1 > 0 )
+                                  {
+                                    for ( k = 0; k < k_1; ++k )
+                                    {
+                                      *(_BYTE *)(k + v50 + 8 * (v54 + v52) + v22 + 37476) = 1;
+                                      k_1 = (int)(&n6784_)[v49 + 4];
+                                    }
+                                  }
+                                  ++v54;
+                                }
+                                while ( v54 < SHIDWORD((&n6784_)[v49 + 4]) );
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                    return;
+                  }
+                }
+                else
+                {
+                  while ( v40 <= 0 )
+                  {
+LABEL_40:
+                    if ( ++v42 >= v41 )
+                      goto LABEL_41;
+                  }
+                  v43 = 0;
+                  while ( 1 )
+                  {
+                    v39 = j + 8 * (v42 + v37) + v43;
+                    if ( *(_BYTE *)(v39 + v22 + 37476) != 0xFF )
+                      break;
+                    if ( ++v43 >= v40 )
+                      goto LABEL_40;
+                  }
+                }
+              }
+            }
+          }
+        }
+        if ( ++v37 < 15 )
+          continue;
+        break;
+      }
+    }
+  }
+}
+

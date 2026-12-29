@@ -1,0 +1,329 @@
+{
+  "domain": "G",
+  "title": "客户端接入 / 连接生命周期 / IP 准入 / 连接对象表（修复后复验）",
+  "functions_considered": [
+    "0x140003140", "0x140003960", "0x140004400", "0x140004620", "0x140004930",
+    "0x140016130", "0x1400141f0", "0x140014430", "0x140014630", "0x140016950",
+    "0x140016a90", "0x140016b80", "0x140016d90", "0x140016e50", "0x140016ec0",
+    "0x1400170c0", "0x1400171c0", "0x1400158c0", "0x140015a60", "0x140015cc0",
+    "0x1400161a0", "0x140014870", "0x140009540", "0x140006b30", "0x14000c010",
+    "0x1400067c0", "0x1400087c0", "0x14000ac20", "0x140012ff0", "0x140012e30",
+    "0x140013610", "0x140006200", "0x14000b150"
+  ],
+  "verdict_counts": {"一致": 10, "有差": 5, "缺失": 0, "加严": 3, "未复刻": 2, "证据不足": 0},
+  "findings": [
+    {
+      "id": "CHAT2-G-01",
+      "feature": "IP 准入判定方向（WSAAccept 条件函数：开关、无条目、Status 位）",
+      "original": {
+        "evidence": "pseudo/0x1400161a0.c:25-30（WSAAccept 恒定安装 fnCondition）；pseudo/0x140016130.c:10-17（dword_14039D2C0==1 才调用 sub_140004620，否则 result=false 直接返回）；pseudo/0x140004620.c:17-37（find==end ⇒ return 1；条目 *(_BYTE*)(node+140)==0 ⇒ return 1；否则 ++*(_DWORD*)(node+96)、*(_DWORD*)(node+136)=GetTickCount()、return 0）；pseudo/0x140003140.c:5-15（大小写无关 map::find）；pseudo/0x140009540.c:69-73（ControlIPActive 默认值 1）；交叉证据：pseudo/0x140006b30.c:313 列表文本 \"IPAddr:%s | HWID:%s | ConetCnt:%d | Status:%d | Tick:%d\"（+96=ConetCnt、+140=Status、+136=Tick），pseudo/0x140006b30.c:413-431（人工按钮把已存在条目的 +140 置 1 并弹 \"IP Allow sucefully\"），pseudo/0x14000c010.c:7 + pseudo/0x140004930.c:98-100（0x50 新建条目 Status=1）",
+        "behavior": "条件函数返回值按 Windows SDK 判定：CF_ACCEPT=0x0000、CF_REJECT=0x0001（C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.22621.0\\um\\winsock2.h:896-897）。因此 fnCondition 返回 true(1)=CF_REJECT=拒绝，返回 false(0)=CF_ACCEPT=接受。逐支：(a) ControlIPActive != 1 ⇒ 返回 0 ⇒ 全部接受（不限制）；(b) ControlIPActive == 1 且 IP 不在表 ⇒ 返回 1 ⇒ 拒绝；(c) 在表但 Status(+140)==0 ⇒ 返回 1 ⇒ 拒绝；(d) 在表且 Status!=0 ⇒ ++ConetCnt、Tick=now、返回 0 ⇒ 接受。即原版是**授权白名单**：条目只由 0x50（上游下发 IP+HWID）创建，表为空（重启后、无上游下发、无人 Allow）时所有连接一律被拒；开关关闭时一律放行。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:42-48（IsAllowed = 条目存在且 Allowed）；S21-ChatServer/src/ChatServerHost.cs:212-217（options.ControlIpActive && !CaptureOnly && !IsAllowed ⇒ Dispose）；S21-ChatServer/src/ChatServerOptions.cs:15,41（ControlIPActive 默认 true）；S21-ChatServer/src/ChatProtocol.cs:71-93（0x50 解析 IP+来源）",
+        "behavior": "开关开且非抓包模式时执行白名单：无条目 ⇒ 拒绝；条目 Allowed=false ⇒ 拒绝；开关关或 CaptureOnly ⇒ 全部放行。条目只由 0x50（或本地 ip-control.request 的 allow 命令）创建。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "外部可观察方向与原版逐支相同：ControlIPActive=1 且表空（重启后 / 无 JoinServer-DataServer 0x50 下发 / 无人手工 Allow）⇒ 未知 IP 一律拒；ControlIPActive=0 ⇒ 一律放行。主侧多一个原版没有的 CaptureOnly 旁路（S21-ChatServer/src/ChatServer.ini.template:16 默认 0，不改变默认行为）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-02",
+      "feature": "准入检查在连接建立生命周期中的时机与被拒形态",
+      "original": {
+        "evidence": "pseudo/0x1400161a0.c:25-31（WSAAccept(..., fnCondition, ...)，条件函数在 accept 阶段执行）；pseudo/0x140016130.c:10-17；pseudo/0x1400161a0.c:32-49（只有被 CF_ACCEPT 后才进临界区、分配槽位、建 IOCP）",
+        "behavior": "未授权 IP 在 WSAAccept 条件函数里就返回 CF_REJECT：不创建 socket、不占槽位、不进连接表，**也没有任何日志**（fnCondition/0x140004620 全程不调用 0x14000C370/0x140017240）；客户端侧表现为连接被拒（WSAECONNREFUSED 形态）。检查发生在收到首包之前（三次握手后、套接字创建前）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:83-89（AcceptTcpClientAsync 完成后才 TrackClient）；S21-ChatServer/src/ChatServerHost.cs:209-217（HandleAcceptedClientAsync 内取 RemoteEndPoint 后才判 IsAllowed，未通过则 client.Dispose()）",
+        "behavior": "TCP 连接先由监听队列完成并被 .NET 接受，取得 TcpClient 与 socket 句柄之后才做 IP 准入判定，不通过即 Dispose（立即关闭）。检查同样在首包之前，但发生在 accept 之后。"      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "客户端可观察：原版被拒方拿到\"连接被拒绝\"（CF_REJECT，无套接字），主侧被拒方拿到\"连接成功建立后立刻被关闭\"。运维可观察：主侧会打 \"[IP control] rejected unauthorized address\"，原版静默。触发条件相同（首包前、无授权条目或已撤销）。",
+      "todo": "若要严格对齐需在监听阶段过滤：ChatServerHost.cs:49-50 改用 Socket + P/Invoke mswsock!WSAAccept(带条件函数) 或 AcceptEx 前查表；成本较高，也可维持现状并在 S21-ChatServer/docs/2026-10-24-ChatServer-缺口修复与验收.md 标注\"拒绝形态差异（连接被拒 vs 连上即断）\"为已知平台差异。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-03",
+      "feature": "准入通过时的每 IP 连接次数与最近连接时间统计（+96 ConetCnt / +136 Tick）",
+      "original": {
+        "evidence": "pseudo/0x140004620.c:30-37（只有 Status!=0 的**放行**分支执行 ++*(_DWORD*)(node+96) 与 *(_DWORD*)(node+136)=GetTickCount()）；pseudo/0x140006b30.c:313（同一字段以 ConetCnt / Tick 展示）；pseudo/0x140004930.c:132-142（重复 0x50 也 ++同一字段）",
+        "behavior": "+96 是\"连接次数 + 授权下发次数\"的混合累计值：每次授权 IP 通过 accept 门控 +1，每收到一条重复 0x50 +1；+136 记录最后一次这样的时间。被拒（无条目 / Status==0）不累计（无条目时根本没有可累计的对象）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:5,23-40（AuthorizationCount 只在 Allow() 里递增，manual 时不递增）；S21-ChatServer/src/ChatServerHost.cs:212-246（放行路径不改动 IP 条目任何计数字段）",
+        "behavior": "AuthorizationCount 只统计 0x50 下发次数，连接被接受时不做任何 IP 侧累计；UpdatedUtc 只在条目新建时写。status.json 的 ipAccess 数组（ChatServerHost.cs:915-918）暴露这两个字段。"      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "仅运维/可观测面：原版 GUI 的 ConetCnt/Tick 含连接次数，主侧 status.json 的 AuthorizationCount/UpdatedUtc 只含授权下发次数；同一段时间内两侧数字不同。不影响任何协议帧或客户端行为。",
+      "todo": "S21-ChatServer/src/ChatServerHost.cs:212-217 之后（放行分支）补一次 IpAccessManager 的连接计数更新（新增 TouchAccepted(address)：++ConnectCount、UpdatedUtc=UtcNow），并在 IpAccessManager.cs:5 的 record 里把 AuthorizationCount 与 ConnectCount 分列，status.json（ChatServerHost.cs:915-918）一并输出。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-04",
+      "feature": "0x50 IP 授权：新 IP 条目的字段初始化",
+      "original": {
+        "evidence": "pseudo/0x14000c010.c:7（0x50 载荷：+3 起 16 字节 IP、+19 起 16 字节 HWID）；pseudo/0x140004930.c:75-85（find==end 判定）与 :87-130（新建分支：sub_140001580/0x1400051C0 默认构造，v51←a2（IP 串，0x230..0x24F）、v52=1（0x250 ⇒ value+32 = ConetCnt）、v53←a3（0x258..0x277 ⇒ value+40 = HWID）、TickCount=GetTickCount()（0x278 ⇒ value+72 = Tick）、v55=1（0x27C ⇒ value+76 = Status），再 0x140001820/0x140002B40 插入 map）",
+        "behavior": "新 IP ⇒ 插入 {key=IP, value={IP 串, ConetCnt=1, HWID=a3, Tick=now, Status=1}}；Status=1 之后该 IP 才能通过 0x140004620 的 accept 门控。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:459-471（TryParseIpAuthorization ⇒ _ipAccess.Allow）；S21-ChatServer/src/IpAccessManager.cs:37（新条目 new IpAccessEntry(address, source, DateTime.UtcNow) ⇒ Allowed=true、AuthorizationCount=1）；S21-ChatServer/src/ChatProtocol.cs:83-91",
+        "behavior": "新 IP ⇒ 建条目 Allowed=true、AuthorizationCount=1、UpdatedUtc=now，并保存第二个字符串（主侧命名为 source，原版语义是 HWID）。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "无可观察差异：字段集、初值（计数 1、状态=已授权、时间=now）与第二个字符串的落位逐一对应。仅字段命名（source vs HWID）不同，属码值/命名差异。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-05",
+      "feature": "0x50 IP 授权：重复 IP 与已被撤销 IP 的处置",
+      "original": {
+        "evidence": "pseudo/0x140004930.c:132-142（找到条目 ⇒ 唯一动作 result = *(DWORD*)(node+96)+1 并写回；完全不碰 +140 Status、+136 Tick、+40 HWID 串）；pseudo/0x140004400.c:23-27（撤销只写 +140=0）；pseudo/0x140006b30.c:462（Status==1 才算\"有效条目\"参与导出）",
+        "behavior": "重复 IP ⇒ 只 ++ConetCnt，不刷新 Tick、不改 Status、不覆盖 HWID。已被撤销（Status==0）的 IP 再收 0x50 ⇒ 依然只 ++ConetCnt，Status 仍为 0 ⇒ 仍然被拒（0x50 不能恢复撤销）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:27-35（存在 ⇒ AuthorizationCount += manual?0:1；Allowed = manual || existing.Allowed；UpdatedUtc/Source 用 with 保留）；S21-ChatServer/src/ChatServerHost.cs:462-469（Allow 返回值只用于日志 re-allowed / re-allow ignored (revoked)）",
+        "behavior": "非 manual 的 0x50 重复下发 ⇒ 只把 AuthorizationCount +1，Allowed 保持原值（撤销态不会被恢复），Source 与 UpdatedUtc 不被覆盖。与原版逐字段一致（主侧多两条日志）。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "G-03 修复项复验通过：外部不可观察差异。被撤销 IP 在两侧都持续被拒，直到人工 allow（主侧文件命令）或 GUI Allow（原版）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-06",
+      "feature": "人工 allow 命令的语义（条目不存在时、时间戳刷新）",
+      "original": {
+        "evidence": "pseudo/0x140006b30.c:383-410（find==end ⇒ 直接 return 0，不建条目）与 :413-431（条目存在 ⇒ *((_BYTE*)node+140)=1、*(_DWORD*)(node+136)=GetTickCount()、弹 \"IP Allow sucefully\"；不 ++ConetCnt）；pseudo/0x140006b30.c:638-705（case 1005 走 sub_140008A60 即 map::erase，弹 \"IP Clear\"）",
+        "behavior": "人工 allow 只能\"激活\"一条已由 0x50 建好的条目：置 Status=1 并把 Tick 刷成当前时间，计数不动；对不存在的手工 IP 不做任何事（不建条目、不授权）。原版另有单条 erase。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:873-881（ip-control.request 的 allow ⇒ _ipAccess.Allow(address, \"manual\", manual: true)）；S21-ChatServer/src/IpAccessManager.cs:23-40（不存在 ⇒ 第 37 行直接新建条目 Allowed=true；存在 ⇒ with{...} 未更新 UpdatedUtc）；S21-ChatServer/src/IpAccessManager.cs:59-62（只有整表 Clear）",
+        "behavior": "手工 allow 对不存在的路由器/客户端 IP 会凭空建一条 Allowed=true 的条目（等于绕过上游授权直接放行）；对存在条目恢复 Allowed=true 但保留 UpdatedUtc（不记录本次操作时间）。没有单条删除命令，只有 clear 清全表。"      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "运维面可观察，可由本地 ip-control.request 文件触发：主侧 allow 一个从未收到 0x50 的 IP 后该 IP 立即可以接入，原版同一操作会被忽略（表里没有条目）；status.json 的 UpdatedUtc 也不反映这次手工恢复。属主侧比原版\"更方便\"，但在准入方向上仍限同一 IP。",
+      "todo": "S21-ChatServer/src/IpAccessManager.cs:23-40：manual 分支在 TryGetValue 失败时返回 false（不新建条目），与原版一致；命中分支改为 existing with { Allowed = true, UpdatedUtc = DateTime.UtcNow }（原版会刷 Tick）。若判定\"手工建条目\"是有意的运维增强，则改为在文档与 status.json 里用 source 区分 manual/0x50，并保持现状。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-07",
+      "feature": "非法包头时对来源 IP 的处置（认证前/认证后两支、条目不存在时）",
+      "original": {
+        "evidence": "pseudo/0x140014870.c:159-168（扫描到非 C1-C4 首字节：if (*(DWORD*)(slot+4) >= 2) 只打 \"Protocol header error (Index, Header)\"；else sub_140004400(i, slot+24)；两支都 return 0）；pseudo/0x140004400.c:18-27（find；命中 ⇒ *(_BYTE*)(node+140)=0 后返回，**不 erase、不动 +96/+136**；未命中 ⇒ 什么都不做）；pseudo/0x140015a60.c:16-51（14870 返回 0 ⇒ sub_1400158C0 关闭）；pseudo/0x14000ac20.c:55（slot+4 在入房成功时置 2）",
+        "behavior": "认证前（state<2）遇到非法头 ⇒ 撤销该 IP 的授权状态（+140=0，条目仍存在、计数与时间戳保持），随后断线；认证后（state==2）⇒ 只记日志，不碰 IP 表，随后断线；条目本来不存在 ⇒ 无副作用（既不建条目也不记\"撤销\"）。原版语义是**清状态**，不是删除，也不是失效整条记录。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:269-278（catch InvalidDataException ⇒ 仅当 options.ControlIpActive && !CaptureOnly && session.RoomMemberIndex is null && Decoder.InvalidHeaderRejected 时 _ipAccess.Revoke(address)）；S21-ChatServer/src/IpAccessManager.cs:50-57（存在 ⇒ Allowed=false，其余字段保留；不存在 ⇒ 空操作）；S21-ChatServer/src/ChatPacketStreamDecoder.cs:86-88（非法头才置 InvalidHeaderRejected）；S21-ChatServer/src/ChatServerHost.cs:279-292（finally 统一 Dispose）",
+        "behavior": "未入房（RoomMemberIndex==null ⇒ 对应 state<2）且解码器标记为\"非法首字节\"时把条目的 Allowed 置 false，条目、计数与 UpdatedUtc 全部保留；已入房只断线不撤销；条目不存在时 Revoke 是空操作。断线对所有分支都发生。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "G-03 修复项复验通过，无外部可观察差异：撤销是\"清状态\"而非删除，因此该 IP 后续连接在两侧都被拒（原版 Status=0 ⇒ CF_REJECT；主侧 Allowed=false ⇒ IsAllowed false），且尺寸错误/解密失败不会被升级成 IP 惩罚（原版尺寸错误路径 pseudo/0x140014870.c:40-63 也不调用 0x140004400）。主侧多一行 \"[IP control] revoked ...\" 日志。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-08",
+      "feature": "IP 准入表的单条删除与手工落盘导出",
+      "original": {
+        "evidence": "pseudo/0x140006b30.c:638-705（case 1005：sub_140003140 定位条目后 sub_140008A60(&::i, it) 删除单条，弹 \"IP Clear\"）；pseudo/0x140006b30.c:439-531（case 1003：遍历全表筛 *(_BYTE*)(node+140)==1 的条目写盘，弹 \"Save IPS sucefully\"）；pseudo/0x140009540.c:30-73（启动只读 ChatServer.ini 的 8 个键，没有加载 IP 表文件）",
+        "behavior": "IP 表支持单条 erase 与\"把 Status=1 的条目保存到文件\"，但**没有任何启动期回读**：进程重启后表必然为空，全部连接被拒直到上游重新下发 0x50。这些操作只在窗口 GUI（DialogBoxParamA 0x81，pseudo/0x1400087c0.c:58）里可用。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/IpAccessManager.cs:50-62（Revoke 清状态 + Clear 清整表，无单条删除、无文件读写）；S21-ChatServer/src/ChatServerHost.cs:856-890（本地 ip-control.request 只支持 allow/revoke/clear）",
+        "behavior": "重启后同样从空表开始（一致）；提供整表 clear，不提供\"删除某一条 IP\"和\"导出当前允许表到文件\"；status.json 已把全表内容输出（ChatServerHost.cs:915-918），可当作导出替代。"      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "属原版 GUI 壳的运维便利，不是服务语义：客户端与上游都观察不到。差异仅在于人工无法从大表中摘掉单个 IP，只能整表 clear（clear 后连合法授权也一起失效，需要上游重新下发）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-09",
+      "feature": "连接对象表的标识分配：槽位复用 vs 单调 ID",
+      "original": {
+        "evidence": "pseudo/0x140016a90.c:14-32（先 sub_14000C8B0(&unk_14039D840,&v5,0,10000,0x2710) 从回收池取号，失败则从全局游标 ::n10000 起环形扫 10000 项取 *(_DWORD*)(slot+4)==0 的空槽，游标 0..9999 循环）；pseudo/0x140016b80.c:39-46（++::n10000 环形推进）；pseudo/0x140016950.c:9-22（槽位号即 client index，写 slot+0/+4/+16/+24，返回同一 index）；pseudo/0x140016ec0.c:31（断开时 slot+4=0 ⇒ 号可立即复用）；pseudo/0x1400161a0.c:40,52-68（IOCP 完成键 = 槽位号）；pseudo/0x14000b150.c:5,33-37 与 pseudo/0x140016ec0.c:21（协议帧里带的就是 *(_WORD*)slot，即槽位号低 16 位）",
+        "behavior": "标识是 0..9999 的**槽位号**，断开后回收重用；槽位号同时是协议里的客户端 Index（发房间成员更新时按 *(_WORD*)slot 传给其他成员）与日志 [ObjectManager][N] 的 N。原版 0x140016950 还要求目标槽 state==0 才接受（重复占用 ⇒ -1 ⇒ closesocket，pseudo/0x1400161a0.c:43-49）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:24（_nextClientId = -1）与 :236（Interlocked.Increment）；:245（_clients[id] = session）；:281（finally TryRemove(id)）；:664-667（BuildMemberUpdate / BuildMemberList((ushort)session.Id, ...)）；:765（按 SessionId(int) 查回会话）",
+        "behavior": "每个连接分配全局单调递增 int，永不复用；断开只从 _clients 移除，号不回收。会话号被 (ushort) 截断后写进成员列表帧（ChatServerHost.cs:666）。"      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "客户端可观察两处：(1) 日志/协议中的客户端 Index 取值范围不同（原版恒 0..9999 且短期重复使用，主侧随运行时长单调增长）；(2) 主侧累计连接数超过 65536 后 (ushort) 截断，两个不同会话可能拿到相同线上 Index，房间成员更新会指向错误成员（原版靠 10000 槽位天然不会）。另主侧不存在\"槽位被占用\"这一失败分支。",
+      "todo": "S21-ChatServer/src/ChatServerHost.cs:24,236：改为 0..9999 的槽位复用分配（ConcurrentDictionary<int,...> + 位图/空闲栈，_clients.Count 仍作上限守卫），使线上 Index 与原版同域；最小改动替代方案是把发帧处的 index 规约为 session.Id % 10000 并保证该值在房间内唯一（ChatServerHost.cs:664-667）。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-10",
+      "feature": "并发连接上限守卫（9999/10000 边界与计数新鲜度）",
+      "original": {
+        "evidence": "pseudo/0x140016a90.c:14-17（if (n9999 >= 9999) return -1）；pseudo/0x140016e50.c:10-17（::n9999 只由全表扫描重算）；pseudo/0x1400087c0.c:26-32 + pseudo/0x140009540.c:107（WM_TIMER wParam==101（SetTimer 0x65, 0x3E8=1s）里调 sub_140016E50）；pseudo/0x140016a90.c:18-32（取不到号 ⇒ -1）；pseudo/0x1400161a0.c:34-39（-1 ⇒ closesocket，无日志）",
+        "behavior": "两级：先用**最多滞后 1 秒**的 n9999 做 >= 9999 的软闸；再通过回收池/环形扫描真正找空槽，10000 个槽都占满才返回 -1 并 closesocket。因此突发场景下实际可并发到 10000（软闸用的是旧计数），拒绝时无任何日志。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:13（MaximumClients = 9999）与 :219-224（_clients.Count >= MaximumClients ⇒ Warn 日志 + Dispose）；:244-245（注册即占用，无槽位表）",
+        "behavior": "以实时 _clients.Count 做 >= 9999 判定，超限即拒并打 \"[ObjectManager] client table is full\"。上限严格 9999，无滞后窗口。"      },
+      "status": "加严",
+      "severity": "低",
+      "impact": "失败方向一致（都是拒绝新连接并丢弃其 socket），主侧更严：并发恒定不超过 9999，而原版在 1 秒窗口内突发可放到第 10000 个。可观察差异只在 9999~10000 并发这一格；主侧拒绝时多一条日志（原版静默）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-11",
+      "feature": "每连接状态字段的初始化（对象分配 + 逐字段清零/打时间戳）",
+      "original": {
+        "evidence": "pseudo/0x140016b80.c:15-48（槽对象缺失时 sub_1400292C0(0x150) 分配 336 字节并 memset 0，登记 {idx, 1, GetTickCount()} 到 unk_14039D840 容器，恒返回 1 ⇒ pseudo/0x140016950.c:13-14 的失败分支不可达）；pseudo/0x1400161a0.c:52-68（套接字缓冲对象：obj+0=socket、obj+8=idx、obj+16 起 32 字节 OVERLAPPED 清零、obj+48=9216、obj+56=&obj+72、obj+64/68=0、obj+9288=0、obj+9296 起 32 字节清零、obj+9328=9216、obj+9336=&obj+9352、obj+9344=1、obj+9348=0、obj+18568=0、obj+280716=0）；pseudo/0x140016d90.c:9-19（slot+332=0、slot+328=now、slot+64=now、slot+52=-1、memset(slot+40,0,11)、slot+68=0、memset(slot+69,0,0x100)、slot+325/326=0）",
+        "behavior": "新连接的确定初值：包计数 slot+332=0、速率窗口基准 slot+328=now、空闲基准 slot+64=now、AuthIndex slot+52=-1、账号名 slot+40..50 与 256 字节名/消息缓冲 slot+69..300 清零、待发标记 slot+68=0、slot+325/326=0；两个 9216 字节套接字缓冲（收 slot-obj+72、obj+9352）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:21-28（PacketsInWindow=0、RateWindowStartedUtc=UtcNow、LastKeepAliveUtc=UtcNow、RoomMemberIndex/AuthenticationToken/AuthSlot/RequestedRoom/RequestedName 均 null）、:17（Decoder 每会话新建）、:10-13（发送门与 0x40000 待发计数从 0 起）；S21-ChatServer/src/ChatServerHost.cs:244（new ClientSession 后即 AddClient 日志）；S21-ChatServer/src/ChatServerHost.cs:802-823（速率窗口用 RateWindowStartedUtc + PacketsInWindow）",
+        "behavior": "对应关系：slot+332↔PacketsInWindow、slot+328↔RateWindowStartedUtc、slot+64↔LastKeepAliveUtc、slot+52↔AuthSlot(null/-1)、slot+40/69↔RequestedName(null)、slot+68↔PendingChat(null)、两个 9216 缓冲↔Decoder 的 List<byte> 与每会话发送路径。新建即注册，无\"分配失败\"分支。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端/上游观察不到差异：所有判定用的初值语义等价（新连接视为未认证、计数为 0、两个时间基准为当下）。原版 0x140016950 的 \"0x140016B80 返回 0\" 分支是不可达冗余（0x140016b80.c:48 恒 return 1），主侧不必复刻。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-12",
+      "feature": "1 秒定时器：连接数重算、30 秒空闲踢人与 state==2 判定",
+      "original": {
+        "evidence": "pseudo/0x140016e50.c:10-17（**不是空闲检查**：0..9999 全表扫描 *(_DWORD*)(slot+4) 非零个数写入 ::n9999）；pseudo/0x1400087c0.c:26-32（WM_TIMER 101 ⇒ sub_140013F80 + sub_1400067C0 + sub_140016E50）；pseudo/0x140009540.c:107（SetTimer(0x65=101, 0x3E8=1000ms)）；pseudo/0x1400067c0.c:17-43（仅 sub_1400171C0(i) 为真的槽参与：slot+68==1 时补发缓存的聊天（0x140015240），GetTickCount()-slot+64 > 30000 ⇒ 打 \"30 second checked. close handle : %d\" 并 **直接 sub_140016EC0(i)**）；pseudo/0x1400171c0.c:9-10（0<=i<10000 且 slot+4 == 2）；pseudo/0x14000ac20.c:55（入房成功才置 2）",
+        "behavior": "空闲踢人只对 state==2（已完成票据认证并入房）的连接生效，基准是 slot+64（keepalive 刷新）；重算连接数与踢人同在 1s 节拍。缺陷：该路径调 DelClient 释放槽位却不调 closesocket ⇒ 被踢连接的 socket 句柄泄漏（socket 真正关闭只发生在 pseudo/0x1400158c0.c:16 那条路径）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:416-452（PeriodicTimer 1s）；:435-445（session.RequestedRoom is null ⇒ 跳过；now - LastKeepAliveUtc > 30s 且 TryMarkIdleClosed() ⇒ 打同文案 \"30 second checked. close handle : {id}\" 后 session.Client.Dispose()）；:428-432（PendingChat 补发，同 slot+68 语义）；:424（每拍 ProcessIpControlRequest）；:425/906（WriteStatus 里 clients=_clients.Count 实时值）",
+        "behavior": "同样 1 秒节拍、只对已入房会话踢 30 秒无 keepalive 的连接、同样先补发 pending 聊天；关闭走 Dispose ⇒ 套接字一定被释放；连接数不做\"滞后 1 秒的重算\"，直接实时 Count。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "外部可观察面一致（30s 无 0x05 keepalive 的已认证客户端在两侧都被服务端断开；未认证客户端两侧都不被这个定时器踢）。主侧修掉了原版的句柄泄漏（属原版缺陷，不计缺口）。注意：任务下发的\"0x140016e50 = 1s 空闲检查\"与伪码不符，实为连接数重算，空闲扫描在 0x1400067C0。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-13",
+      "feature": "断开时的房间注销、授权删除与成员状态广播",
+      "original": {
+        "evidence": "pseudo/0x140016ec0.c:10-33（边界 0..9999、slot+4==0 ⇒ 返回 -1 幂等；slot+56∈[0,5000) ⇒ sub_140013610(LogoutUser) + sub_140006200(AuthDelUser) + v4=sub_140012FF0(...)，v4>=0 时 sub_14000B150(room,1,name,v4,*(_WORD*)slot)；随后按 slot+40 是否非空打 DelAccountInfo，再打 DelClient(ip)，slot+4=0，调 sub_1400170C0）；pseudo/0x140013610.c:5-20 与 pseudo/0x140012e30.c:12-18（**先把成员槽的 index 置 -1 并把人数 --，再返回**）；pseudo/0x140012ff0.c:9-15（只匹配 index>=0 且同名的槽）；pseudo/0x140006200.c:12-27（按 (name, authIndex) 命中第一条授权记录并清零、总数 --）；pseudo/0x14000b150.c:20-37（CSRoomUserStateSend：向房间内 index>=0 且不等于离开者 slot+0 的成员发 C1/len=15 状态帧）",
+        "behavior": "断开时从房间摘除成员、删除对应授权记录；\"离开广播\"实际上**不会**发出：0x140012FF0 在 0x140012E30 已把该成员的 index 置 -1 之后才执行，正常场景找不到同名 index>=0 的槽 ⇒ 返回 -1 ⇒ 0x14000B150 不被调用。只有房间里残留同名成员时才会发出一帧多余的\"用户状态\"。DelClient 对同一 index 重复调用是幂等的（slot+4 已为 0 ⇒ 直接返回 -1）。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:733-751（HandleDeparture：需 RequestedRoom/RoomMemberIndex/AuthenticationToken 齐备 ⇒ _rooms.Leave，结果只用于日志 [Leave]，注释明确不发 0x01/type=1 广播）；S21-ChatServer/src/ChatRoomRegistry.cs:285-301（RemoveGrantUnsafe(token) + room.Members.Remove，空房间留给 10s 清扫）；S21-ChatServer/src/ChatServerHost.cs:281-289（finally 里 TryRemove + HandleDeparture + DecrementIp + Dispose）",
+        "behavior": "断开时删除授权记录并把成员移出房间，不向其他成员广播离开通知；房间对象由过期清扫稍后销毁。未认证连接（无 RoomMemberIndex）不做任何房间/授权动作。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端可观察结果一致：房间内其他成员收不到 abrupt-disconnect 的用户状态帧，脏成员要靠后续聊天（A2 重邀路径）或成员列表刷新才被纠正；这与主侧现状相同。原版\"同名残留才广播\"是自身缺陷，不列为缺口。差异仅在日志：主侧 [ObjectManager][id] DelClient 不带 IP（ChatServerHost.cs:289），原版带 (%s) 且多一行 DelAccountInfo。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-14",
+      "feature": "断开/接入的槽位记账与状态事件队列",
+      "original": {
+        "evidence": "pseudo/0x1400170c0.c:10-18（sub_14000CC00 组 {idx, 0, GetTickCount()}，若 sub_14000CA10 能在 unk_14039D840 找到该槽记录则写回并由 sub_14000CB40 入队；找不到则什么都不做）；pseudo/0x140016b80.c:15-25（接入时对称地登记 {idx, 1, now} 并入队/落位）；pseudo/0x140016a90.c:18（sub_14000C8B0 从同一容器取回收号，超时 0x2710）",
+        "behavior": "每个接入/断开都往 unk_14039D840 这个带 10 秒等待的槽位状态容器写一条 {index, state, tick} 记录：state=1 表示占用、state=0 表示归还；它同时充当 GUI 的连接事件/统计源与回收号池。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:281（_clients.TryRemove）与 :290（WriteStatus(\"running\")）；:900-927（status.json 每次输出 connections / clients / ipAccess 快照）",
+        "behavior": "没有独立的连接状态事件容器或号池（见 CHAT2-G-09 的单调 ID），改为在每次接入/断开与每个 1s 节拍把当前连接快照原子写入 runtime/status.json 供控制面板读取。"      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "属原版窗口程序的统计/号池设施，服务语义与协议帧都不依赖它；外部客户端观察不到。运维侧主侧用 status.json 提供等价可观测性，但没有\"按时间顺序的连接事件流水\"这一形态。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-G-15",
+      "feature": "主动关闭路径（closesocket 与 DelClient 的耦合条件）",
+      "original": {
+        "evidence": "pseudo/0x1400158c0.c:10-33（进临界区 a1+224；要求 0<=idx<10000 且 slot+16 != -1 且 slot+4 != 0；closesocket 成功或 WSAENOTSOCK(10038) ⇒ slot+16=-1、sub_140016EC0、出锁；closesocket 其它失败 ⇒ 只打 \"[SocketManager] closesocket() failed with error: %d\"，**不置 -1、不调 DelClient** ⇒ 槽位一直被占）；调用点：pseudo/0x1400161a0.c:87（WSARecv 失败）、pseudo/0x140015a60.c:43,49（收 0 字节 / 分帧返回 0 / WSARecv 失败）、pseudo/0x140015cc0.c:24,88（发送侧）",
+        "behavior": "所有\"服务端主动断开\"都收敛到 0x1400158C0：先关 socket 再释放槽位，且用 slot+16=-1 做二次关闭抑制；closesocket 真失败时保留槽位（连接数虚高、号不回收）。注意任务描述里\"原版不 closesocket\"只适用于 0x1400067C0 的空闲踢人直调 DelClient 那条路径（见 CHAT2-G-12），0x1400158C0 是关的。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:279-292（finally 无条件 _clients.TryRemove + HandleDeparture + DecrementIp + client.Dispose() + DelClient 日志）；:825-837（TryShutdown 吞 SocketException/ObjectDisposedException）；:788-799（发送失败 ⇒ 关对端 socket）；S21-ChatServer/src/ClientSession.cs:34-39（待发队列超限 ⇒ Client.Dispose()）",
+        "behavior": "关闭与会话注销不分成败耦合：Dispose 抛任何异常都被 catch 路径吸收，之后表项、每 IP 计数一定被释放。"      },
+      "status": "加严",
+      "severity": "低",
+      "impact": "断开触发面与原版一致（收 0 字节、分帧/解密失败、WSARecv/WSASend 失败、空闲踢人、发送失败），失败方向一致（都是丢连接）；主侧不会出现原版\"closesocket 失败 ⇒ 槽位永久占用、连接数虚高\"的状态，因此长期运行的可用槽位数不会像原版那样被吃掉。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-16",
+      "feature": "收完成返回值的处置（字节数、分帧返回值、重挂接收与失败关闭）",
+      "original": {
+        "evidence": "pseudo/0x140015a60.c:13-57（临界区 ⇒ idx 越界只出锁；a3==0 ⇒ 0x1400158C0；否则 *(int*)(obj+9288) += a3 累计已收长度，sub_140014870(a1, idx, obj+72) 分帧；返回 1 ⇒ obj+56 = obj+72+recvLen、obj+48 = 9216-recvLen、obj+64=0 后重挂 WSARecv；返回 0 ⇒ 0x1400158C0；WSARecv 非 997 失败 ⇒ 打 \"[SocketManager] WSARecv() failed with error: %d\" 再 0x1400158C0）；pseudo/0x140014870.c:22-23（缓冲 <3 字节直接 return 1 等更多数据）、:40-51（size<3 ⇒ 打 [1] 后 return 1，**不消费字节**）、:52-63（size>9216 ⇒ 打 [2] 后 return 0 ⇒ 断线）、:64-69（size 大于已缓冲 ⇒ 有条件 memmove 压缩后 return 1）",
+        "behavior": "0 字节（对端关闭）与分帧返回 0 都走关闭；\"太小的声明尺寸\"只记日志并保留原字节继续收（最终会把 9216 缓冲填满）；\"超过 9216 的声明尺寸\"直接断线。重挂接收用的是栈上的 NumberOfBytesRecvd/Flags（pseudo/0x140015a60.c:8-9,25-26）与 accept 路径同样的原版缺陷。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:300-314（ReadAsync 返回 0 ⇒ return 正常结束会话）；:315-334（TryRead 循环消费，Encrypted 帧解包失败 ⇒ SessionCloseException ⇒ 关闭）；S21-ChatServer/src/ChatPacketStreamDecoder.cs:58-108（_buffer.Count<2/<3 或 packetSize 未收齐 ⇒ return false 等更多数据；waitOnShortSize=true ⇒ 尺寸过小留缓冲不消费，见 :98）；:91-101（packetSize > MaximumPacketSize ⇒ 抛 ⇒ 关闭）；ChatServerHost.cs:251-278（各异常 ⇒ 统一 finally 关闭）",
+        "behavior": "0 字节 ⇒ 正常收束；帧未收齐 ⇒ 等待；声明尺寸过小 ⇒ 留缓冲继续等（ClientSession.cs:17 传 waitOnShortSize: true）；声明尺寸 > 9216 ⇒ 抛并断线；重挂读由 await 循环天然完成，无异步指针生命周期问题。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端可观察的失败时机一致：半包不断链、过小尺寸不消费、超大单包(>9216)断链。原版 size<3 会反复刷同一条错误并最终把缓冲填满而断链，主侧同样在超过单帧上限时断链（方向一致）。原版栈指针生命周期与压缩条件缺陷属原版问题，不计缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-17",
+      "feature": "接收缓冲容量与粘包上限（9216 单缓冲 vs 8192 读块 + 18432 解码缓冲）",
+      "original": {
+        "evidence": "pseudo/0x1400161a0.c:56-60（obj+16 起 OVERLAPPED、obj+48=9216、obj+56=&obj+72、obj+64/68=0 ⇒ 每连接一个 9216 字节的固定收缓冲）；pseudo/0x140015a60.c:22-23（重挂时 Length = 9216 - recvLen、Buffer = obj+72+recvLen ⇒ 缓冲被填满后 Length=0）；pseudo/0x140014870.c:64-69（仅当 a3[2304] <= 9216 - v10 才 memmove 压缩，否则原地不动）",
+        "behavior": "单连接未消费数据的物理上限是 9216 字节；粘包/半包超过该容量时无法继续（Length=0 的读或对不能压缩的残留直接停摆），必须靠分帧函数消费后才腾出空间。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:297-314（byte[8192] 读块 ⇒ Decoder.Append）；S21-ChatServer/src/ChatPacketStreamDecoder.cs:51-55（List<byte> 可增长，Count > _maximumPacketSize*2 才抛）；S21-ChatServer/src/ChatServerOptions.cs:22（MaximumPacketSize=0x2400 ⇒ 客户端侧阈值 18432）；S21-ChatServer/src/UpstreamConnection.cs:137（上游侧 0x80000 ⇒ 阈值 0x100000）",
+        "behavior": "读块大小 8192 与 9216 的差别对 TCP 流不可观察；解码缓冲可以长到 18432 字节（两倍），超过才以 InvalidDataException 结束会话；单帧声明尺寸上限仍是 9216（与原版同）。"      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "只在一条连接瞬时积压超过 9216 且不超过 18432 字节的未完成帧时可观察：原版无法承接（缓冲填满/残留压缩失败），主侧继续接收并正常分帧。主侧对合法客户端更宽松，不改变任何协议帧内容，也不改变 >9216 单帧的断链方向。",
+      "todo": "如需与原版严格同容量：ChatPacketStreamDecoder.cs:52 的 _maximumPacketSize * 2 改为 _maximumPacketSize（9216）。建议维持现状（原版的压缩条件 pseudo/0x140014870.c:66 本身有缺陷），并在修复档里注明这是容量放宽而非收紧。",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-G-18",
+      "feature": "发送续发泵与待发队列容量（0x140015CC0 的角色更正）",
+      "original": {
+        "evidence": "pseudo/0x140015cc0.c:16-91（**这是 WSASend 完成后的续发泵，不是收**：临界区 ⇒ idx 越界只出锁；a3==0 ⇒ 0x1400158C0；*(int*)(obj+9288) += a3；未发完 ⇒ Buffer=尾段、Length=剩余-已发；已发完 ⇒ 从 pending 计数 *(int*)(obj+271420) 与待发区 obj+9276 取下一段，pending<=0 时把 Length 置 0 直接返回（不发 WSASend），pending<=9216 整段搬入 obj+72 区，否则搬 0x2400 并把余下从 obj+18492 前移到 obj+9276、pending -= 9216；随后 WSASend，失败(非 997) 打 \"[SocketManager] WSASend() failed with error: %d\" 并 0x1400158C0）；pseudo/0x1400161a0.c:61-66（第二组 WSABUF/OVERLAPPED：obj+9296/9328/9336/9344=1/9348）",
+        "behavior": "每连接一个 9216 字节\"当前发送块\"加约 0x40000（262144）字节的待发积压区（obj+9276..obj+271420），块发完自动续发下一块；发送失败即关闭连接。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ClientSession.cs:10（SemaphoreSlim 串行化每连接写出）、:32-58（写满 5 秒超时；Interlocked 维护 _queuedSendBytes，超过 MaximumQueuedSendBytes=0x40000 ⇒ Client.Dispose() + IOException）；S21-ChatServer/src/ChatServerHost.cs:753-800（并发广播、单个慢接收者不阻塞其他人；发送失败 ⇒ TryShutdown 关对端）",
+        "behavior": "以 await 串行写取代 OVERLAPPED 续发泵；待发字节上限同样是 0x40000（256KB），超限即关闭该连接；发送失败/超时同样关连接。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "上游/客户端可观察面一致：慢客户端在两侧都会因发送失败或队列超限被断开；主侧 256KB 阈值与原版待发区容量（obj+9276..obj+271420 = 0x40000）同宽。原版的 WSASend 失败日志与关连接动作在主侧对应 \"[Send] client=... \" 日志 + TryShutdown。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-G-19",
+      "feature": "每 IP 并发连接上限（原版是否存在该职责）",
+      "original": {
+        "evidence": "pseudo/0x140009540.c:30-93（全部 INI 读取只有 10 处：DataServerAddress、DataServerPort、JoinServerAddress、JoinServerPort、ChatServerPort、ChatServerPortTCP、MaxPacketPerSecond、ControlIPActive、EuropeLicenseServer、NewLicenseServer，无 MaxIpConnection）；全 pseudo 语料 grep \"Maxipconn/MaxIPConnection\" 0 命中；pseudo/0x1400161a0.c:25-49 与 pseudo/0x140016a90.c:14-32（accept 到建表全程不看同 IP 的既有连接数）；pseudo/0x140004620.c:30-37（每 IP 只有 ConetCnt 统计，无任何比较阈值）",
+        "behavior": "原版只有全局 9999/10000 并发闸（CHAT2-G-10），完全没有\"同一 IP 多连接\"的限制；+96 那个每 IP 计数纯统计、不参与任何判定。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerOptions.cs:12-13（EnforceIpConnectionLimit 默认 false、MaxIpConnection 默认 20）与 :38-39；:22 未提供 MaximumPacketSize 的 INI 读取项；S21-ChatServer/src/ChatServerHost.cs:16（_connectionsPerIp）、:226-233（仅 EnforceIpConnectionLimit && !CaptureOnly 且 ipCount > MaxIpConnection 才拒）、:839-852（断开时 DecrementIp，0 才删键）；S21-ChatServer/src/ChatServer.ini:19（EnforceIpConnectionLimit = 0）",
+        "behavior": "计数始终维护但默认不应用；显式开启后按 IP 拒绝超额连接并写 \"[IP limit] rejected\"。"      },
+      "status": "加严",
+      "severity": "低",
+      "impact": "默认配置（EnforceIpConnectionLimit=0）下与原版行为完全相同：同一 IP 可无限制并发，直到撞上 9999 全局闸。开启后是主侧独有的收紧，失败方向与原版同类限制一致（丢弃该连接、不污染状态），因此不会与原版语义冲突；原版没有对应可观察面。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-G-20",
+      "feature": "监听器与 IOCP/工作线程的建立与拆除",
+      "original": {
+        "evidence": "pseudo/0x140014430.c:12-38（socket(AF_INET, SOCK_STREAM, 0) ⇒ 仅 IPv4；用它 CreateIoCompletionPort 得到 a1+16 后立即 closesocket 该句柄）；pseudo/0x140014630.c:13-47（CreateSemaphoreA(0,2048) 存 a1+208，起 sub_1400165A0 线程存 a1+216 并设 THREAD_PRIORITY_HIGHEST，失败各打一条 [SocketManager] 日志）；pseudo/0x1400141f0.c:10-49（拆除：TerminateThread a1+216、CloseHandle 信号量、sub_1400115D0(a1+112) 销毁队列、TerminateThread 8 个 worker(a1+40..95) 与 a1+32、CloseHandle IOCP、closesocket(a1+8) 并把 slot 置 -1）；pseudo/0x1400161a0.c:22-31（accept 线程 -1 且非 WSAEWOULDBLOCK(10035) 时 continue 重试）",
+        "behavior": "IPv4 only；一个 accept 线程 + 8 个 IOCP worker + 1 个高优先级发送线程 + 2048 上限的信号量；关停用 TerminateThread 强杀，不做优雅排空；监听 socket 关闭时置 -1。"      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:49-51（new TcpListener(IPAddress.Any, ListenPort) + Start(backlog:5) ⇒ 同样 IPv4 only）；:70-75（CleanupLoop/IdleLoop/上游任务）；:79-123（AcceptTcpClientAsync 循环，单个 accept 失败只 Warn 并重新挂）；:128-178（finally：Cancel ⇒ Stop 监听 ⇒ Dispose 所有会话 ⇒ 等 5 秒排空 client task ⇒ WriteStatus(\"stopped\")）",
+        "behavior": "异步 accept 循环 + 每连接一个任务；关停时取消令牌、排空客户端任务（最多 5 秒）后退出，不强杀。"      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端可观察面一致：仅 IPv4 可连、监听端口都取 ChatServerPortTCP(55980)、半开连接导致的单次 accept 失败都不会终止监听（原版靠 do/while 重试 WSAEWOULDBLOCK/错误，主侧 catch SocketException 后重新 AcceptTcpClientAsync）。主侧关停更温和（会排空而不 TerminateThread），方向上不改变\"服务端主动断开\"这一可观察事实。线程数/信号量属平台设施。",
+      "todo": "",
+      "confidence": "中"
+    }
+  ],
+  "coverage": {
+    "considered": 33,
+    "declared_library_or_runtime": [
+      "0x140003960", "0x1400059f0", "0x140001ec0", "0x140001ae0", "0x1400039b0", "0x140001bb0",
+      "0x140001820", "0x140002b40", "0x140001580", "0x1400051c0", "0x140003c40", "0x1400292c0"
+    ],
+    "still_unjudged": [
+      "0x14000c8b0", "0x14000ca10", "0x14000cb40", "0x14000c820", "0x14000cc00", "0x14000cc20",
+      "0x140008a60", "0x140015240", "0x1400115d0", "0x1400165a0", "0x1400166d0", "0x14000c370",
+      "0x140017240", "0x140016860", "0x140014380"
+    ],
+    "note": "本轮判定集覆盖 G 域 20 个必读函数 + 13 个直连的旁证函数（accept 循环 0x1400161A0、分帧出口 0x140014870、配置读取 0x140009540、IP 管理对话框 0x140006B30、0x50 处理 0x14000C010、1s 扫描 0x1400067C0/0x1400087C0、房间/授权摘除 0x140013610/0x140012E30/0x140012FF0/0x140006200/0x14000B150、状态置位 0x14000AC20）。declared_library_or_runtime 是 std::map/std::string 与 CRT 的 operator new/memcpy 原语，仅用于还原 IP 表条目布局（node+32 key、value+32 ConetCnt、value+72 Tick、value+76 Status），本身无服务语义。still_unjudged 分三类：(1) unk_14039D840 容器原语 0x14000C8B0/CA10/CB40/C820/CC00/CC20 与 map::erase 0x140008A60 —— 已被 CHAT2-G-09/14 作为机制引用，其内部实现属 F 域统计容器/H 域；(2) 0x140015240（发送入队）、0x1400165A0/0x1400166D0（IOCP worker/发送线程）—— 属 H 域分帧与缓冲簇；(3) 日志原语 0x14000C370/0x140017240 与监听初始化 0x140016860/0x140014380 —— 属 F 域宿主/日志簇。本轮不需要逐条判它们才能给出 G 域结论。"
+  }
+}

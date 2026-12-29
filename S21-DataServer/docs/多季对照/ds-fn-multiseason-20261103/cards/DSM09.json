@@ -1,0 +1,741 @@
+{
+ "batch": "DSM09",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/DataServerHost.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\DataServerHost.cs",
+   "lines": 1567,
+   "heads_locate_only": [],
+   "sp": [
+    "WZ_ARCABATTLEWINGUILDSELECT",
+    "WZ_BOMBHUNTSETSAVE",
+    "WZ_BOMBHUNTSETSELECT",
+    "WZ_CREATECHARACTER",
+    "WZ_CS_",
+    "WZ_CS_GETALLGUILDMARKREGINFO",
+    "WZ_CS_GETCALCREGGUILDLIST",
+    "WZ_CS_GETCASTLENPCINFO",
+    "WZ_CS_GETCASTLETAXINFO",
+    "WZ_CS_GETCASTLETOTALINFO",
+    "WZ_CS_GETCSGUILDUNIONINFO",
+    "WZ_CS_GETGUILDMARKREGINFO",
+    "WZ_CS_GETOWNERGUILDMASTER",
+    "WZ_CS_GETSIEGEGUILDINFO",
+    "WZ_CS_MODIFYCASTLEOWNERINFO",
+    "WZ_CS_MODIFYCASTLESCHEDULE",
+    "WZ_CS_MODIFYGUILDGIVEUP",
+    "WZ_CS_MODIFYGUILDMARKRESET",
+    "WZ_CS_MODIFYMONEY",
+    "WZ_CS_MODIFYSIEGEEND",
+    "WZ_CS_MODIFYTAXRATE",
+    "WZ_CS_REQNPCBUY",
+    "WZ_CS_REQNPCREMOVE",
+    "WZ_CS_REQNPCREPAIR",
+    "WZ_CS_REQNPCUPGRADE",
+    "WZ_CS_REQREGATTACKGUILD",
+    "WZ_CS_REQREGGUILDMARK",
+    "WZ_CS_RESETCASTLESIEGE",
+    "WZ_CS_RESETCASTLETAXINFO",
+    "WZ_CS_RESETREGSIEGEINFO",
+    "WZ_CS_RESETSIEGEGUILDINFO",
+    "WZ_CS_SETSIEGEGUILDINFO",
+    "WZ_CW_INFOLOAD",
+    "WZ_DELETECHARACTER",
+    "WZ_GETENHANCERESETINFO",
+    "WZ_GETMASTERRESETINFO",
+    "WZ_GETRESETINFO",
+    "WZ_GUILDMEMBERBUFFDELETE",
+    "WZ_HUNTINGRECORDINFOSAVE"
+   ],
+   "tables": [
+    "battlepassdailymissioninfo",
+    "battlepassschedule"
+   ],
+   "candidates": {
+    "s95": [
+     {
+      "path": "DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\IGCN-S9.5-完整版\\zSources\\DataServer\\DSprotocol.cpp",
+      "score": 595.9,
+      "why": "同过程 WZ_CREATECHARACTER,WZ_CS_GETALLGUILDMARKREGINFO,WZ_CS_GETCALCREGGUILDLIST,WZ_CS_GETCASTLENPCINFO",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 609,
+        "end_line": 1308,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 700
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 371,
+        "end_line": 607,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 237
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1679,
+        "end_line": 1903,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 225
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6362,
+        "end_line": 6572,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1326,
+        "end_line": 1527,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 202
+       },
+       {
+        "key": "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5162,
+        "end_line": 5262,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s12": [
+     {
+      "path": "DataServer/DataServer/DSprotocol.cpp",
+      "abs": "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\DSprotocol.cpp",
+      "score": 595.9,
+      "why": "同过程 WZ_CREATECHARACTER,WZ_CS_GETALLGUILDMARKREGINFO,WZ_CS_GETCALCREGGUILDLIST,WZ_CS_GETCASTLENPCINFO",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CW_INFOLOAD"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore",
+        "line": 618,
+        "end_line": 1345,
+        "owner": "CDataServerProtocol",
+        "func": "ProtocolCore",
+        "sig": "void CDataServerProtocol::ProtocolCore(int aIndex, BYTE HeadCode, LPBYTE aRecv, int iSize)",
+        "body_lines": 728
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::Init",
+        "line": 372,
+        "end_line": 616,
+        "owner": "CDataServerProtocol",
+        "func": "Init",
+        "sig": "BOOL CDataServerProtocol::Init()",
+        "body_lines": 245
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo",
+        "line": 1718,
+        "end_line": 1947,
+        "owner": "CDataServerProtocol",
+        "func": "JGGetCharacterInfo",
+        "sig": "void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST * aRecv)",
+        "body_lines": 230
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFGetReward",
+        "line": 6456,
+        "end_line": 6666,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqUBFGetReward",
+        "sig": "void CDataServerProtocol::GDReqUBFGetReward(int aIndex, PMSG_REQ_UBF_GET_REWARD * aRecv)",
+        "body_lines": 211
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::JGPGetCharList",
+        "line": 1363,
+        "end_line": 1565,
+        "owner": "CDataServerProtocol",
+        "func": "JGPGetCharList",
+        "sig": "void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)",
+        "body_lines": 203
+       },
+       {
+        "key": "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqQuestExpInfoSave",
+        "line": 5217,
+        "end_line": 5317,
+        "owner": "CDataServerProtocol",
+        "func": "GDReqQuestExpInfoSave",
+        "sig": "void CDataServerProtocol::GDReqQuestExpInfoSave(int aIndex, LPBYTE lpRecv)",
+        "body_lines": 101
+       }
+      ]
+     }
+    ],
+    "s13": [
+     {
+      "path": "DataServer/DataServer/CastleDBSet.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\CastleDBSet.cpp",
+      "score": 556.8,
+      "why": "同过程 WZ_CS_GETALLGUILDMARKREGINFO,WZ_CS_GETCALCREGGUILDLIST,WZ_CS_GETCASTLENPCINFO,WZ_CS_GETCASTLETAXINFO",
+      "head_cases_hint": [],
+      "sp": [
+       "WZ_CS_GETALLGUILDMARKREGINFO",
+       "WZ_CS_GETCALCREGGUILDLIST",
+       "WZ_CS_GETCASTLENPCINFO",
+       "WZ_CS_GETCASTLETAXINFO",
+       "WZ_CS_GETCASTLETOTALINFO",
+       "WZ_CS_GETCSGUILDUNIONINFO",
+       "WZ_CS_GETGUILDMARKREGINFO",
+       "WZ_CS_GETOWNERGUILDMASTER",
+       "WZ_CS_GETSIEGEGUILDINFO",
+       "WZ_CS_MODIFYCASTLEOWNERINFO",
+       "WZ_CS_MODIFYCASTLESCHEDULE",
+       "WZ_CS_MODIFYGUILDGIVEUP",
+       "WZ_CS_MODIFYGUILDMARKRESET",
+       "WZ_CS_MODIFYMONEY",
+       "WZ_CS_MODIFYSIEGEEND",
+       "WZ_CS_MODIFYTAXRATE",
+       "WZ_CS_REQNPCBUY",
+       "WZ_CS_REQNPCREMOVE",
+       "WZ_CS_REQNPCREPAIR",
+       "WZ_CS_REQNPCUPDATE",
+       "WZ_CS_REQNPCUPGRADE",
+       "WZ_CS_REQREGATTACKGUILD",
+       "WZ_CS_REQREGGUILDMARK",
+       "WZ_CS_RESETCASTLESIEGE",
+       "WZ_CS_RESETCASTLETAXINFO",
+       "WZ_CS_RESETREGSIEGEINFO",
+       "WZ_CS_RESETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDINFO",
+       "WZ_CS_SETSIEGEGUILDOK"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCalcRegGuildList@809",
+        "line": 809,
+        "end_line": 864,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryCalcRegGuildList",
+        "sig": "BOOL CCastleDBSet::DSDB_QueryCalcRegGuildList(int iMapSvrGroup, CSP_CALCREGGUILDLIST* lpCalcRegGuildList, int* lpiCount)",
+        "body_lines": 56
+       },
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCsLoadTotalGuildInfo@968",
+        "line": 968,
+        "end_line": 1021,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryCsLoadTotalGuildInfo",
+        "sig": "BOOL CCastleDBSet::DSDB_QueryCsLoadTotalGuildInfo(int iMapSvrGroup, CSP_CSLOADTOTALGUILDINFO* lpLoadTotalGuildInfo, int*",
+        "body_lines": 54
+       },
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCsGuildUnionInfo@866",
+        "line": 866,
+        "end_line": 918,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryCsGuildUnionInfo",
+        "sig": "BOOL CCastleDBSet::DSDB_QueryCsGuildUnionInfo(int iMapSvrGroup, char* lpszGuildName, int iCsGuildID, CSP_CSGUILDUNIONINF",
+        "body_lines": 53
+       },
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryAllGuildMarkRegInfo@727",
+        "line": 727,
+        "end_line": 776,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryAllGuildMarkRegInfo",
+        "sig": "BOOL CCastleDBSet::DSDB_QueryAllGuildMarkRegInfo(int iMapSvrGroup, CSP_GUILDREGINFO* lpGuildRegInfo, int* lpiCount)",
+        "body_lines": 50
+       },
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCastleNpcInfo@677",
+        "line": 677,
+        "end_line": 725,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryCastleNpcInfo",
+        "sig": "int CCastleDBSet::DSDB_QueryCastleNpcInfo(int iMapSvrGroup, CSP_NPCDATA* lpNpcData, int* lpiCount)",
+        "body_lines": 49
+       },
+       {
+        "key": "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo@301",
+        "line": 301,
+        "end_line": 344,
+        "owner": "CCastleDBSet",
+        "func": "DSDB_QueryGuildMarkRegInfo",
+        "sig": "BOOL CCastleDBSet::DSDB_QueryGuildMarkRegInfo(int iMapSvrGroup, char* lpszGuildName, CSP_ANS_GUILDREGINFO* lpGuildRegInf",
+        "body_lines": 44
+       }
+      ]
+     },
+     {
+      "path": "DataServer/DataServer/DataServerProtocol.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\DataServerProtocol.cpp",
+      "score": 113.5,
+      "why": "同过程 WZ_CREATECHARACTER,WZ_CW_INFOLOAD,WZ_DELETECHARACTER,WZ_GETMASTERRESETINFO",
+      "head_cases_hint": [
+       "00",
+       "01",
+       "02",
+       "03",
+       "04",
+       "05",
+       "06",
+       "07",
+       "08",
+       "09",
+       "0A",
+       "0B",
+       "0C",
+       "0D",
+       "0E",
+       "0F"
+      ],
+      "sp": [
+       "WZ_CREATECHARACTER",
+       "WZ_CUSTOMARENARANKING",
+       "WZ_CUSTOMMONSTERREWARD",
+       "WZ_CW_INFOLOAD",
+       "WZ_CW_INFOSAVE",
+       "WZ_DELETECHARACTER",
+       "WZ_GETITEMSERIAL",
+       "WZ_GETMASTERRESETINFO",
+       "WZ_GETRESETINFO",
+       "WZ_RENAMECHARACTER",
+       "WZ_SETMASTERRESETINFO",
+       "WZ_SETPKINFO",
+       "WZ_SETRESETINFO"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41",
+        "line": 41,
+        "end_line": 783,
+        "owner": "",
+        "func": "DataServerProtocolCore",
+        "sig": "void DataServerProtocolCore(int index, BYTE head, BYTE* lpMsg, int size)",
+        "body_lines": 743
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterInfoRecv@1100",
+        "line": 1100,
+        "end_line": 1263,
+        "owner": "",
+        "func": "GDCharacterInfoRecv",
+        "sig": "void GDCharacterInfoRecv(SDHP_CHARACTER_INFO_RECV* lpMsg, int index)",
+        "body_lines": 164
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterListRecv@813",
+        "line": 813,
+        "end_line": 955,
+        "owner": "",
+        "func": "GDCharacterListRecv",
+        "sig": "void GDCharacterListRecv(SDHP_CHARACTER_LIST_RECV* lpMsg, int index)",
+        "body_lines": 143
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957",
+        "line": 957,
+        "end_line": 1033,
+        "owner": "",
+        "func": "GDCharacterCreateRecv",
+        "sig": "void GDCharacterCreateRecv(SDHP_CHARACTER_CREATE_RECV* lpMsg, int index)",
+        "body_lines": 77
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDCreateItemRecv@1265",
+        "line": 1265,
+        "end_line": 1337,
+        "owner": "",
+        "func": "GDCreateItemRecv",
+        "sig": "void GDCreateItemRecv(SDHP_CREATE_ITEM_RECV* lpMsg, int index)",
+        "body_lines": 73
+       },
+       {
+        "key": "DataServer/DataServer/DataServerProtocol.cpp::::GDOptionDataRecv@1339",
+        "line": 1339,
+        "end_line": 1410,
+        "owner": "",
+        "func": "GDOptionDataRecv",
+        "sig": "void GDOptionDataRecv(SDHP_OPTION_DATA_RECV* lpMsg, int index)",
+        "body_lines": 72
+       }
+      ]
+     },
+     {
+      "path": "DataServer/DataServer/CommandManager.cpp",
+      "abs": "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\CommandManager.cpp",
+      "score": 45.7,
+      "why": "同过程 WZ_GETMASTERRESETINFO,WZ_GETRESETINFO",
+      "head_cases_hint": [],
+      "sp": [
+       "WZ_GETMASTERRESETINFO",
+       "WZ_GETRESETINFO"
+      ],
+      "functions": [
+       {
+        "key": "DataServer/DataServer/CommandManager.cpp::CCommandManager::GDCommandMasterResetRecv@48",
+        "line": 48,
+        "end_line": 73,
+        "owner": "CCommandManager",
+        "func": "GDCommandMasterResetRecv",
+        "sig": "void CCommandManager::GDCommandMasterResetRecv(SDHP_COMMAND_MASTER_RESET_RECV* lpMsg,int index)",
+        "body_lines": 26
+       },
+       {
+        "key": "DataServer/DataServer/CommandManager.cpp::CCommandManager::GDCommandResetRecv@25",
+        "line": 25,
+        "end_line": 46,
+        "owner": "CCommandManager",
+        "func": "GDCommandResetRecv",
+        "sig": "void CCommandManager::GDCommandResetRecv(SDHP_COMMAND_RESET_RECV* lpMsg,int index)",
+        "body_lines": 22
+       },
+       {
+        "key": "DataServer/DataServer/CommandManager.cpp::CCommandManager::CCommandManager@15",
+        "line": 15,
+        "end_line": 18,
+        "owner": "CCommandManager",
+        "func": "CCommandManager",
+        "sig": "CCommandManager::CCommandManager()",
+        "body_lines": 4
+       },
+       {
+        "key": "DataServer/DataServer/CommandManager.cpp::CCommandManager::~CCommandManager@20",
+        "line": 20,
+        "end_line": 23,
+        "owner": "CCommandManager",
+        "func": "~CCommandManager",
+        "sig": "CCommandManager::~CCommandManager()",
+        "body_lines": 4
+       }
+      ]
+     }
+    ],
+    "s16": []
+   },
+   "native_refs": [],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::BroadcastDevsFrameTaggedAsync@108",
+     "line": 108,
+     "end_line": 136,
+     "owner": "DataServerHost",
+     "func": "BroadcastDevsFrameTaggedAsync",
+     "kind": "def",
+     "sig": "internal async Task BroadcastDevsFrameTaggedAsync(byte[] frameForOthers, byte[]? frameForRequester, byte head, byte sub, byte tag7, int requesterConnectionId, CancellationToken cancellationToken)",
+     "body_lines": 27,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::SendToServerCodeAsync@142",
+     "line": 142,
+     "end_line": 159,
+     "owner": "DataServerHost",
+     "func": "SendToServerCodeAsync",
+     "kind": "def",
+     "sig": "internal async Task<bool> SendToServerCodeAsync(byte[] frame, byte head, byte sub, ushort serverCode, CancellationToken cancellationToken)",
+     "body_lines": 17,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::TryRelayToServerCodeAsync@163",
+     "line": 163,
+     "end_line": 171,
+     "owner": "DataServerHost",
+     "func": "TryRelayToServerCodeAsync",
+     "kind": "def",
+     "sig": "private async Task<bool> TryRelayToServerCodeAsync(byte[] frame, byte head, byte sub, ushort serverCode, CancellationToken cancellationToken)",
+     "body_lines": 7,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::ServerCodeOf@178",
+     "line": 178,
+     "end_line": 179,
+     "owner": "DataServerHost",
+     "func": "ServerCodeOf",
+     "kind": "def",
+     "sig": "internal ushort? ServerCodeOf(int connectionId)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::SendToSlotAsync@181",
+     "line": 181,
+     "end_line": 198,
+     "owner": "DataServerHost",
+     "func": "SendToSlotAsync",
+     "kind": "def",
+     "sig": "internal async Task<bool> SendToSlotAsync(byte[] frame, byte head, byte sub, ushort slot, CancellationToken cancellationToken)",
+     "body_lines": 17,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::BroadcastDevsFrameToGroupAsync@207",
+     "line": 207,
+     "end_line": 229,
+     "owner": "DataServerHost",
+     "func": "BroadcastDevsFrameToGroupAsync",
+     "kind": "def",
+     "sig": "internal async Task<int> BroadcastDevsFrameToGroupAsync(byte[] frame, byte head, byte sub, ushort group, CancellationToken cancellationToken)",
+     "body_lines": 22,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::UnknownHeadCounter@813",
+     "line": 813,
+     "end_line": 813,
+     "owner": "DataServerHost",
+     "func": "UnknownHeadCounter",
+     "kind": "def",
+     "sig": "public long UnknownHeadCounter",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::ProbeDatabase@825",
+     "line": 825,
+     "end_line": 844,
+     "owner": "DataServerHost",
+     "func": "ProbeDatabase",
+     "kind": "def",
+     "sig": "private string ProbeDatabase(IDbConnectionFactory factory, DataServerOptions options)",
+     "body_lines": 19,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::ResolveBattlePassPath@868",
+     "line": 868,
+     "end_line": 880,
+     "owner": "DataServerHost",
+     "func": "ResolveBattlePassPath",
+     "kind": "def",
+     "sig": "private static string ResolveBattlePassPath(string configured)",
+     "body_lines": 12,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::DispatchInventory@888",
+     "line": 888,
+     "end_line": 888,
+     "owner": "DataServerHost",
+     "func": "DispatchInventory",
+     "kind": "def",
+     "sig": "public IReadOnlyList<DispatchRegistration> DispatchInventory",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::RunCoreAsync@903",
+     "line": 903,
+     "end_line": 970,
+     "owner": "DataServerHost",
+     "func": "RunCoreAsync",
+     "kind": "def",
+     "sig": "private async Task RunCoreAsync(CancellationToken cancellationToken)",
+     "body_lines": 67,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::BattlePassLoopAsync@1134",
+     "line": 1134,
+     "end_line": 1214,
+     "owner": "DataServerHost",
+     "func": "BattlePassLoopAsync",
+     "kind": "def",
+     "sig": "private async Task BattlePassLoopAsync(CancellationToken cancellationToken)",
+     "body_lines": 80,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::EnsureScheduleRowAsync@1221",
+     "line": 1221,
+     "end_line": 1250,
+     "owner": "DataServerHost",
+     "func": "EnsureScheduleRowAsync",
+     "kind": "def",
+     "sig": "private async Task EnsureScheduleRowAsync(IDbConnection conn, BattlePassState state, CancellationToken ct)",
+     "body_lines": 29,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::DataServerHost::ResetSeasonMissionsAsync@1253",
+     "line": 1253,
+     "end_line": 1261,
+     "owner": "DataServerHost",
+     "func": "ResetSeasonMissionsAsync",
+     "kind": "def",
+     "sig": "private async Task ResetSeasonMissionsAsync(IDbConnection conn, uint oldId, CancellationToken ct)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::IpAllowList::Items@1317",
+     "line": 1317,
+     "end_line": 1318,
+     "owner": "IpAllowList",
+     "func": "Items",
+     "kind": "def",
+     "sig": "public IReadOnlyList<string> Items",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::IpAllowList::Disabled@1321",
+     "line": 1321,
+     "end_line": 1321,
+     "owner": "IpAllowList",
+     "func": "Disabled",
+     "kind": "def",
+     "sig": "public static IpAllowList Disabled()",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::IpAllowList::LoadOrThrow@1336",
+     "line": 1336,
+     "end_line": 1377,
+     "owner": "IpAllowList",
+     "func": "LoadOrThrow",
+     "kind": "def",
+     "sig": "public static IpAllowList LoadOrThrow(string path, ServerLog log)",
+     "body_lines": 41,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::ServerConnection::WriteFrameAsync@1484",
+     "line": 1484,
+     "end_line": 1495,
+     "owner": "ServerConnection",
+     "func": "WriteFrameAsync",
+     "kind": "def",
+     "sig": "private async Task WriteFrameAsync(ReadOnlyMemory<byte> frame, CancellationToken cancellationToken)",
+     "body_lines": 11,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerHost.cs::ServerConnection::SendRawAsync@1498",
+     "line": 1498,
+     "end_line": 1499,
+     "owner": "ServerConnection",
+     "func": "SendRawAsync",
+     "kind": "def",
+     "sig": "public Task SendRawAsync(ReadOnlyMemory<byte> frame, CancellationToken cancellationToken)",
+     "body_lines": 2,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 19
+}

@@ -1,0 +1,163 @@
+{
+ "probe": "八方向一步可走性",
+ "when": "2026-11-05T11:17:04+0800",
+ "start": [
+  137,
+  148
+ ],
+ "results": [
+  {
+   "dir": 0,
+   "name": "NW",
+   "from": [
+    137,
+    148
+   ],
+   "expect": [
+    136,
+    147
+   ],
+   "got": [
+    136,
+    147
+   ],
+   "moved": true,
+   "match_expect": true
+  },
+  {
+   "dir": 1,
+   "name": "N",
+   "from": [
+    136,
+    147
+   ],
+   "expect": [
+    136,
+    146
+   ],
+   "got": [
+    136,
+    146
+   ],
+   "moved": true,
+   "match_expect": true
+  },
+  {
+   "dir": 2,
+   "name": "NE",
+   "from": [
+    136,
+    146
+   ],
+   "expect": [
+    137,
+    145
+   ],
+   "got": [
+    137,
+    145
+   ],
+   "moved": true,
+   "match_expect": true
+  },
+  {
+   "dir": 3,
+   "name": "E",
+   "from": [
+    137,
+    145
+   ],
+   "expect": [
+    138,
+    145
+   ],
+   "got": [
+    137,
+    145
+   ],
+   "moved": false,
+   "match_expect": false
+  },
+  {
+   "dir": 4,
+   "name": "SE",
+   "from": [
+    137,
+    145
+   ],
+   "expect": [
+    138,
+    146
+   ],
+   "got": [
+    137,
+    145
+   ],
+   "moved": false,
+   "match_expect": false
+  },
+  {
+   "dir": 5,
+   "name": "S",
+   "from": [
+    137,
+    145
+   ],
+   "expect": [
+    137,
+    146
+   ],
+   "got": [
+    137,
+    146
+   ],
+   "moved": true,
+   "match_expect": true
+  },
+  {
+   "dir": 6,
+   "name": "SW",
+   "from": [
+    137,
+    146
+   ],
+   "expect": [
+    136,
+    147
+   ],
+   "got": [
+    136,
+    147
+   ],
+   "moved": true,
+   "match_expect": true
+  },
+  {
+   "dir": 7,
+   "name": "W",
+   "from": [
+    136,
+    147
+   ],
+   "expect": [
+    135,
+    147
+   ],
+   "got": [
+    135,
+    147
+   ],
+   "moved": true,
+   "match_expect": true
+  }
+ ],
+ "walkable": [
+  "NW",
+  "N",
+  "NE",
+  "S",
+  "SW",
+  "W"
+ ],
+ "verdict": "6/8 方向按方向表位移"
+}

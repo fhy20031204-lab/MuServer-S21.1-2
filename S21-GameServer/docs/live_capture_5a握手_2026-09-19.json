@@ -1,0 +1,920 @@
+{
+  "provenance": {
+    "tool": "S21-GameServer/tools/gs_wire_proxy.py",
+    "purpose": "GS 金标台架的 live-original 来源（真客户端 ↔ 原版 GameServer）",
+    "listen": "127.0.0.1:55999",
+    "upstream": "127.0.0.1:55901",
+    "started": "2026-09-18T23:57:01",
+    "stopped": "2026-09-19T00:19:47",
+    "note": "代理只转发不改包；未解析登录包内的账号口令"
+  },
+  "frames": [
+    {
+      "dir": "session",
+      "at": "2026-09-19T00:19:35.849",
+      "size": 0,
+      "hex": "",
+      "note": "#1 client=127.0.0.1:48883"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "0a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "39",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:35.850",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "13",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "02",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "1e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "3d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "78",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:35.893",
+      "size": 1,
+      "hex": "db",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "d5",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "4e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "67",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "64",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "8b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "cb",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "b7",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "be",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "0b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "bf",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "e1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "ce",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "01",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "88",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "94",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "c9",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "43",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "92",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "bf",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "7f",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "9d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "10",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "c0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "7d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "07",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "6c",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "5c",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "c0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "b2",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "e9",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "b0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "b1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 100,
+      "hex": "c2 64 fe 43 b2 b3 71 78 7d 65 38 52 dc bc e3 0e 74 10 97 a6 f7 cb f6 f7 c9 a8 2b eb 9b 8b 94 8b bf aa 30 30 68 6f 11 5a 69 f2 dd 58 d8 2b d4 93 49 76 e4 f8 ad 53 5b 8d 3c 44 d0 c0 57 92 35 17 62 2e d4 51 ad 91 87 4c 22 f0 de 19 e8 3e dd a9 bb 2d 49 c5 9f a6 be 3d 6c 63 33 88 f2 12 70 f2 be 84 98 c3",
+      "head": "0xC2",
+      "code": "0xFE",
+      "sub": "0x43"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "75",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "cd",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "b0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "41",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "6f",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "4a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "7d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "d1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "1d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:38.855",
+      "size": 1,
+      "hex": "1e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "58",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "08",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "e2",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "6e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "a5",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "39",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "65",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "e9",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "99",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "98",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "3c",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "17",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "cb",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "80",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "db",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "b3",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "b1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "bc",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:40.915",
+      "size": 1,
+      "hex": "1e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "d5",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "1a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "1b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "4e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "67",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "64",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "8b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "cb",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "b7",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "be",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "0b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "bf",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "e1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "ce",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "01",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "88",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "94",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "c9",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "43",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "92",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "bf",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "7f",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "9d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "10",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "c0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "7d",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "07",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "6c",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "5c",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "c0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "b2",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "e9",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "b0",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "b1",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 100,
+      "hex": "c2 64 fe 43 b2 b3 71 78 7d 65 38 52 dc bc e3 0e 74 10 97 a6 f7 cb f6 f7 c9 a8 2b eb 9b 8b 94 8b bf aa 30 30 68 6f 11 5a 69 f2 dd 58 d8 11 37 55 6e 62 32 af d8 53 5b 8d 3c 44 d0 c0 57 92 35 17 62 2e d4 51 ad 91 87 4c 22 f0 de 19 e8 b9 64 e9 cc 53 7a ac c3 68 94 d4 38 07 29 d3 67 d5 62 aa 86 a4 4f d7",
+      "head": "0xC2",
+      "code": "0xFE",
+      "sub": "0x43"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "5a",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "60",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "5b",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "14",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "76",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "d4",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "c7",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "ed",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "66",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:42.479",
+      "size": 1,
+      "hex": "1e",
+      "note": "unframed-byte"
+    },
+    {
+      "dir": "gs→client",
+      "at": "2026-09-19T00:19:47.486",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "client→gs",
+      "at": "2026-09-19T00:19:47.486",
+      "size": 0,
+      "hex": "",
+      "note": "recv-error"
+    },
+    {
+      "dir": "session",
+      "at": "2026-09-19T00:19:47.486",
+      "size": 0,
+      "hex": "",
+      "note": "#1 closed"
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "batch": "DSM09",
+  "verdicts": {
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::BroadcastDevsFrameTaggedAsync@108": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "遍历已注册 GS 广播=原版槽表广播；请求方 [11] 变体是原版建会成功支逐槽改写",
+        "evidence": "DataServer/DSprotocol.cpp:609"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:618"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "S13 广播为遍历 MAX_SERVER 活跃项 DataSend",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2520"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该发送装配原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c (FUN_140042ed0 遍历 20 槽广播; FUN_140043D90 逐槽改 [11])",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "把整帧以指定 tag7 广播给全部占槽 GS，请求方槽可发变体；广播职责四季与原版皆有，结构等价。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::SendToServerCodeAsync@142": {
+      "s95": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "季节按 ServerCode 查表定位 GS，我方按运行期槽表；语义同",
+        "evidence": "DataServer/MapServerManager.cpp:250"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/MapServerManager.cpp:250"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "S13 按连接下标定向 DataSend",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2524"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无按 ServerCode 定向单发",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c sub_1400458E0 (0xFD/20 按 ServerCode 只发一台，找不到不发)",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "按 ServerCode 定向单发，找不到完全不发并返回 false；与原版 0xFD/20 同语义。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::TryRelayToServerCodeAsync@163": {
+      "s95": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "按 ServerCode 定位目标 GS 后中继发送",
+        "evidence": "DataServer/MapServerManager.cpp:250"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/MapServerManager.cpp:250"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "S13 DataSend 到目标连接",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2524"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应中继回退原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c sub_1400458E0 (0xFD/20)",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "0x17/33 中继回退：目标槽缺失才回退，命中槽发送异常须上抛而非冒充未找到——比原版更严的健壮性。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::ServerCodeOf@178": {
+      "s95": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "反查连接→ServerCode 的登记项取值",
+        "evidence": "DataServer/ServerEngine.cpp:88"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/ServerEngine.cpp:88"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "gServerManager 项持 ServerCode",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2520"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无此反查原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:21632 (注册帧记 ServerCode，连接反查)",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "连接→ServerCode 反查（0x70 离线记录 [34..35] 用），未注册返回 null；纯取值，语义与原版一致。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::SendToSlotAsync@181": {
+      "s95": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "按槽/索引定向单发",
+        "evidence": "DataServer/MapServerManager.cpp:281"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/MapServerManager.cpp:281"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "S13 DataSend(n) 按下标",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2524"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无按槽定向单发",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c sub_140045970 (0xFD/21 以 req[16..17] 为槽下标取连接)",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "按槽号定向单发，槽无效/未占不发返回 false；与原版 0xFD/21 同。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::BroadcastDevsFrameToGroupAsync@207": {
+      "s95": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "季节按 GetMapSvrGroup 解析组，我方按 Extra 承接分组值",
+        "evidence": "DataServer/MapServerManager.cpp:281"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/MapServerManager.cpp:281"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 同族多播(0x80/0F)发往全部活跃 GS，非按组过滤",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2520"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_all_functions.c case 0x80/1C (GS_GDReqMapSvrMsgMultiCastIndex)",
+        "diff": "按 MapSvrGroup 过滤职责存在，但槽记录 +0x3C 分组值在注册帧的落位（[64]ServerCode 或 [66]Extra）静态不可辨识，需真机多 GS 帧定案；单 GS 部署行为与原版一致。"
+      },
+      "overall": "证据不足",
+      "note": "按 MapSvrGroup 多播（0x80/1C）：过滤职责四季与原版皆有且我方已实现；唯 group 落位字段静态不可辨，需真机多 GS 帧确认，单 GS 部署一致。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::UnknownHeadCounter@813": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无进程级未知 head 计数",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400296E0（分发器体内 _InterlockedIncrement64(&qword_1401b6550)；该全局在 ds_all_functions.c 0 命中，只在 ds_decomp.json 有 1 处 ⇒ 证据源须写前者）",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "暴露 head 0xFF 且 sub∈{FE,FF} 的累计帧数，镜像原版 qword_1401B6550；无读者，仅诊断，旧季无对应。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::ProbeDatabase@825": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无独立非致命 DB 探针",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c (init 期直开 DSN，无独立探针)",
+        "diff": "无离散探针物"
+      },
+      "overall": "旧季无对应",
+      "note": "启动期一次性非致命 DB 探针，返回 ok/failed/skipped 写日志而不抛；.NET 可观测性设施，四季与原版均无对应。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::ResolveBattlePassPath@868": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无 BattlePass",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:21317 (DataServerInfo/BattlePassPath 读取)",
+        "diff": "回退 BaseDirectory/Data/Event/BattlePass 是部署布局新增"
+      },
+      "overall": "一致",
+      "note": "把 ini 配置的 BattlePass 相对路径解析为可打开路径并回退部署布局；定位 BattlePass.xml 的职责与原版一致，回退目录是我方新增。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::DispatchInventory@888": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无派发注册表自省 API",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c (原版跳表无可自省快照)",
+        "diff": "无对应离散物"
+      },
+      "overall": "旧季无对应",
+      "note": "导出派发注册表快照供集成测试回归护栏；纯 .NET 台架设施，四季与原版皆无对应。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::RunCoreAsync@903": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季一 exe 扮三角色，监听/接受由 ServerEngine.cpp 承载，进程组织不同",
+        "evidence": "DataServer/ServerEngine.cpp:88"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同族，进程组织不同",
+        "evidence": "DataServer/DataServer/ServerEngine.cpp:88"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 单进程 DS 监听在 socket mgr，装配形态不同",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "只有 ServerLink",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c (宿主监听/关停编排为 .NET 侧装配)",
+        "diff": "监听/接受角色原版有，编排与关停顺序属 .NET 装配层"
+      },
+      "overall": "旧季无对应",
+      "note": "宿主主循环：绑监听口+backlog、接受连接、拉起各后台循环、有序关停（先停接受→释放连接→await 处理任务与各循环→落 status→dump 普查）。属 .NET 装配层，非漏实现。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::BattlePassLoopAsync@1134": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无 BattlePass 调度",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePass",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:12181 FUN_140011100;:11774 FUN_1400804c4(BattlePass 按名根开关)",
+        "diff": "装载期不广播与原版无发送器调用同向"
+      },
+      "overall": "一致",
+      "note": "10 秒 BattlePass 调度：查根开关 Enabled、开季/无季分别广播事件 1/2(0x90/0x02)；忠实还原原版 sub_140011100 族，旧季无该玩法。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::EnsureScheduleRowAsync@1221": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePassSchedule",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:12267 FUN_140011100 SELECT BattlePassSchedule;:12273 INSERT",
+        "diff": "SELECT 失败或无行同支 INSERT 系伪码原样(cVar4==0||sVar5==100)，非我方兜底；参数化替代 %d 拼接属已接受更严"
+      },
+      "overall": "一致",
+      "note": "SELECT BattlePassSchedule 失败或无行即 INSERT 计划行；两支合并为原版伪码原样，非我方加的兜底。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::ResetSeasonMissionsAsync@1253": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattlePassDailyMissionInfo",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:12070 UPDATE BattlePassDailyMissionInfo ... WHERE ID=%d (sub_140010DB0)",
+        "diff": "参数化替代 %d 拼接，已接受更严"
+      },
+      "overall": "一致",
+      "note": "开季支清旧季（切换前 ID）每日任务水位（UPDATE ...MissionStatus=0 WHERE ID=旧ID）；与原版 sub_140010DB0 同。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::IpAllowList::Items@1317": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 IP 明细 getter",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c (无供日志排序明细的离散 getter)",
+        "diff": "无对应物"
+      },
+      "overall": "旧季无对应",
+      "note": "返回排序后的准入 IP 明细供启动日志替代裸计数；.NET 可观测性 getter，四季与原版无对应。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::IpAllowList::Disabled@1321": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无空表工厂",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c (无对应离散物)",
+        "diff": "无"
+      },
+      "overall": "旧季无对应",
+      "note": "UseControlIP=false 时的空表工厂（宿主不查它）；.NET 侧装配辅助，无旧季/原版对应。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::IpAllowList::LoadOrThrow@1336": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "四季 DS 源码未见 AllowableIpList 装载",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:6487 FUN_140056ff0(AllowableIpList.txt); 缺文件终止链 FUN_140008ba0",
+        "diff": "装载失败抛→宿主构造期退出码 2，对应原版 ExitProcess；空表恒拒绝与原版查表不命中即拒一致；引号/计数头解析更严"
+      },
+      "overall": "一致",
+      "note": "装载 AllowableIpList.txt（计数头/带引号 IP/end 哨兵），缺文件即抛使宿主终止；与原版装载失败即终止、空表拒绝全链一致。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::ServerConnection::WriteFrameAsync@1484": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "季节经 IOC/CQueue 单写者发帧；我方加连接级发送闸，半帧异常即关连接禁残帧拼接，更严",
+        "evidence": "DataServer/DSprotocol.cpp:609"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:618"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "S13 gSocketManager.DataSend 整帧写",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:2524"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应发送闸原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c (发送器把整帧写入 socket)",
+        "diff": "连接级互斥闸与残帧边界是我方更严"
+      },
+      "overall": "一致",
+      "note": "在连接级互斥闸下整帧写入，半帧异常即释放连接边界防止后续帧接残帧；发帧职责四季与原版皆有，闸与边界属更严。"
+    },
+    "S21-DataServer/src/DataServerHost.cs::ServerConnection::SendRawAsync@1498": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 C1 应答原样发送，我方直委托 WriteFrame",
+        "evidence": "DataServer/DSprotocol.cpp:609"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"
+        ],
+        "verdict": "一致",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:618"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无 C1 兼容裸发路径",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c (非 DEVS 的旧 C1 应答裸发送)",
+        "diff": ""
+      },
+      "overall": "一致",
+      "note": "按原字节直发（旧季 C1 应答非 DEVS 帧，不能走帧头重写），薄委托 WriteFrameAsync；纯载体，与原版裸发送同语义。"
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 19,
+    "一致": 13,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 5,
+    "证据不足": 1
+  }
+}

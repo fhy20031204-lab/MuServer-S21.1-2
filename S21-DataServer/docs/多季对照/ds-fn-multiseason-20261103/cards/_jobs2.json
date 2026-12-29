@@ -1,0 +1,152 @@
+[
+ {
+  "job": "J01",
+  "batches": [
+   "DSM03"
+  ],
+  "functions": 27
+ },
+ {
+  "job": "J02",
+  "batches": [
+   "DSM04"
+  ],
+  "functions": 25
+ },
+ {
+  "job": "J03",
+  "batches": [
+   "DSM05"
+  ],
+  "functions": 25
+ },
+ {
+  "job": "J04",
+  "batches": [
+   "DSM06"
+  ],
+  "functions": 22
+ },
+ {
+  "job": "J05",
+  "batches": [
+   "DSM07"
+  ],
+  "functions": 21
+ },
+ {
+  "job": "J06",
+  "batches": [
+   "DSM08"
+  ],
+  "functions": 20
+ },
+ {
+  "job": "J07",
+  "batches": [
+   "DSM09"
+  ],
+  "functions": 19
+ },
+ {
+  "job": "J08",
+  "batches": [
+   "DSM10"
+  ],
+  "functions": 21
+ },
+ {
+  "job": "J09",
+  "batches": [
+   "DSM11"
+  ],
+  "functions": 24
+ },
+ {
+  "job": "J10",
+  "batches": [
+   "DSM12"
+  ],
+  "functions": 24
+ },
+ {
+  "job": "J11",
+  "batches": [
+   "DSM13"
+  ],
+  "functions": 17
+ },
+ {
+  "job": "J12",
+  "batches": [
+   "DSM14"
+  ],
+  "functions": 16
+ },
+ {
+  "job": "J13",
+  "batches": [
+   "DSM15"
+  ],
+  "functions": 12
+ },
+ {
+  "job": "J14",
+  "batches": [
+   "DSM16"
+  ],
+  "functions": 11
+ },
+ {
+  "job": "J15",
+  "batches": [
+   "DSM17"
+  ],
+  "functions": 8
+ },
+ {
+  "job": "J16",
+  "batches": [
+   "DSM18",
+   "DSM19",
+   "DSM20"
+  ],
+  "functions": 23
+ },
+ {
+  "job": "J17",
+  "batches": [
+   "DSM21"
+  ],
+  "functions": 4
+ },
+ {
+  "job": "J18",
+  "batches": [
+   "DSM22"
+  ],
+  "functions": 4
+ },
+ {
+  "job": "J19",
+  "batches": [
+   "DSM23"
+  ],
+  "functions": 4
+ },
+ {
+  "job": "J20",
+  "batches": [
+   "DSM24",
+   "DSM25"
+  ],
+  "functions": 8
+ },
+ {
+  "job": "J21",
+  "batches": [
+   "DSM26"
+  ],
+  "functions": 2
+ }
+]

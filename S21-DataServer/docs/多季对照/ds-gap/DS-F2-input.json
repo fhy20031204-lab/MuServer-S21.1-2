@@ -1,0 +1,1167 @@
+{
+ "lane": "F2-单sub长尾帧语义续审",
+ "count": 103,
+ "items": [
+  {
+   "head": "0x00",
+   "sub": "-",
+   "calls": [
+    "sub_14001F010"
+   ],
+   "sql": [
+    "SELECT ItemCount FROM GameServerInfo WHERE Number=0"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x01",
+   "sub": "-",
+   "calls": [
+    "sub_14001F380"
+   ],
+   "sql": [
+    "SELECT Id FROM AccountCharacter WHERE AccountIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x02",
+   "sub": "-",
+   "calls": [
+    "sub_140020280"
+   ],
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE Id='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x03",
+   "sub": "-",
+   "calls": [
+    "sub_140020B20"
+   ],
+   "sql": [
+    "EXEC WZ_DeleteCharacter '%s','%s'"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x04",
+   "sub": "-",
+   "calls": [
+    "sub_1400210D0"
+   ],
+   "sql": [
+    "SELECT * FROM Character WHERE AccountID='%s' AND Name='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x05",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40",
+    "sub_140066F60"
+   ],
+   "sql": [
+    "SELECT AccountID FROM warehouse WHERE AccountIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0x07",
+   "sub": "-",
+   "calls": [
+    "sub_140022D60",
+    "sub_1400506C0"
+   ],
+   "sql": [
+    "EXEC WZ_GetItemSerial",
+    "SELECT DropCount FROM ItemDropLimit WHERE DropType=%d AND [Index]=%d AND [Level]=%d AND IsLuck=%d AND IsSkill=%d AND IsSetItem=%d AND IsExeI"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x08",
+   "sub": "-",
+   "calls": [
+    "sub_140022E90"
+   ],
+   "sql": [
+    "SELECT * FROM OptionData WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x09",
+   "sub": "-",
+   "calls": [
+    "sub_140023490"
+   ],
+   "sql": [
+    "SELECT Pet_Level,Pet_Exp FROM T_PetItem_Info WHERE ItemSerial=%d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0a",
+   "sub": "-",
+   "calls": [
+    "sub_1400772F0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0b",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0c",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40",
+    "sub_140062400"
+   ],
+   "sql": [
+    "SELECT * FROM QuestKillCount WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0x0d",
+   "sub": "-",
+   "calls": [
+    "sub_140042740",
+    "sub_140042A50",
+    "sub_140056A80",
+    "sub_140056DD0"
+   ],
+   "sql": [
+    "SELECT * FROM EnhanceSkillTree WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM EnhanceSkillTree WHERE CharacterIndex=%I64d",
+    "SELECT * FROM MasterSkillTree WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM MasterSkillTree WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0e",
+   "sub": "0x00",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0e",
+   "sub": "0x01",
+   "calls": [
+    "sub_14005C570"
+   ],
+   "sql": [
+    "SELECT Status, CONVERT(date, RewardDate) AS RewardDate FROM EventSantaClaus WHERE Name='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0e",
+   "sub": "0x30",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x0e",
+   "sub": "0x31",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x17",
+   "sub": "0x00",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x17",
+   "sub": "0x30",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x17",
+   "sub": "0x31",
+   "calls": [
+    "sub_1400597E0"
+   ],
+   "sql": [
+    "SELECT * FROM MuHelperPlus WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x17",
+   "sub": "0x32",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x17",
+   "sub": "0x34",
+   "calls": [
+    "sub_140059D30"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x1a",
+   "sub": "-",
+   "calls": [
+    "sub_140056580",
+    "sub_140061E40"
+   ],
+   "sql": [
+    "SELECT * FROM LuckyCoin WHERE AccountID='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0x1e",
+   "sub": "-",
+   "calls": [
+    "sub_1400772F0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x1f",
+   "sub": "-",
+   "calls": [
+    "sub_1400237D0"
+   ],
+   "sql": [
+    "EXEC WZ_CW_InfoLoad '%d'"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x20",
+   "sub": "-",
+   "calls": [
+    "sub_1400772F0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x21",
+   "sub": "-",
+   "calls": [
+    "sub_14007F8A4"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x22",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x23",
+   "sub": "-",
+   "calls": [
+    "sub_14005F200",
+    "sub_140061E40",
+    "sub_140066D20"
+   ],
+   "sql": [
+    "SELECT Name FROM PentagramJewel WHERE Account='%s' AND Name='%s' AND Type=%d AND [Index]=%d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0x24",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40",
+    "sub_1400621D0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x26",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x27",
+   "sub": "0x00",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x27",
+   "sub": "0x01",
+   "calls": [
+    "sub_14005BA10"
+   ],
+   "sql": [
+    "SELECT Time FROM MuunPeriodItem WHERE ItemSerial=%d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x27",
+   "sub": "0x02",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x27",
+   "sub": "0x03",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x27",
+   "sub": "0x30",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x30",
+   "sub": "-",
+   "calls": [
+    "sub_1400239D0"
+   ],
+   "sql": [
+    "UPDATE Character SET cLevel=%d,Class=%d,LevelUpPoint=%d,Experience=%d,Strength=%d,Dexterity=%d,Vitality=%d,Energy=%d,Leadership=%d,Inventory"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x31",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40",
+    "sub_14007CBA0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x33",
+   "sub": "-",
+   "calls": [
+    "sub_140023F30"
+   ],
+   "sql": [
+    "SELECT Name FROM OptionData WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x34",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x39",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3a",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3b",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3c",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3d",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3e",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x3f",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x40",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x42",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x49",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x4a",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x4b",
+   "sub": "-",
+   "calls": [
+    "sub_1400510B0"
+   ],
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE AccountIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x4c",
+   "sub": "-",
+   "calls": [
+    "sub_14001A750"
+   ],
+   "sql": [
+    "SELECT * FROM AccountCharacter WHERE Id='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x4e",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x52",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x55",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x6f",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x70",
+   "sub": "-",
+   "calls": [
+    "sub_14001B2C0",
+    "sub_14001B470"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x71",
+   "sub": "-",
+   "calls": [
+    "sub_14001B2C0",
+    "sub_14001B7E0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x72",
+   "sub": "-",
+   "calls": [
+    "sub_14001B2C0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x77",
+   "sub": "0x00",
+   "calls": [
+    "sub_140053800"
+   ],
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x77",
+   "sub": "0x01",
+   "calls": [
+    "sub_140053D80"
+   ],
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeague WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x77",
+   "sub": "0x07",
+   "calls": [
+    "sub_140061E40",
+    "sub_140066D20"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x77",
+   "sub": "0x08",
+   "calls": [
+    "sub_140053F60"
+   ],
+   "sql": [
+    "SELECT TOP %d * FROM T_LabyrinthLeague WHERE LeagueType=%d AND LeagueGroup=%d ORDER BY LeagueScore DESC, LastPlayDate ASC"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x77",
+   "sub": "0x09",
+   "calls": [
+    "sub_140054400"
+   ],
+   "sql": [
+    "SELECT * FROM T_LabyrinthLeagueState"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x7c",
+   "sub": "-",
+   "calls": [
+    "sub_14005F670",
+    "sub_14005FFC0",
+    "sub_140060990"
+   ],
+   "sql": [
+    "SELECT * FROM PersonalShopRenewalList WHERE CharacterIndex=%I64d",
+    "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'",
+    "SELECT * FROM PersonalShopRenewalList WHERE Account='%s' AND Name='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0x81",
+   "sub": "-",
+   "calls": [
+    "sub_140017250",
+    "sub_1400193F0",
+    "sub_1400772F0",
+    "sub_14007F8A4"
+   ],
+   "sql": [
+    "EXEC WZ_CS_GetCastleTotalInfo %d, %d",
+    "EXEC WZ_CS_GetCastleNpcInfo %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x82",
+   "sub": "-",
+   "calls": [
+    "sub_1400193F0",
+    "sub_1400772F0",
+    "sub_14007F8A4"
+   ],
+   "sql": [
+    "EXEC WZ_CS_GetCastleNpcInfo %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x83",
+   "sub": "-",
+   "calls": [
+    "sub_1400199F0",
+    "sub_1400772F0",
+    "sub_14007F8A4"
+   ],
+   "sql": [
+    "EXEC WZ_CS_GetAllGuildMarkRegInfo %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x84",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x85",
+   "sub": "-",
+   "calls": [
+    "sub_140019DA0",
+    "sub_1400772F0",
+    "sub_14007F8A4"
+   ],
+   "sql": [
+    "EXEC WZ_CS_GetCalcRegGuildList %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x86",
+   "sub": "-",
+   "calls": [
+    "sub_140026430"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x87",
+   "sub": "-",
+   "calls": [
+    "sub_140026600"
+   ],
+   "sql": [
+    "DELETE MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x88",
+   "sub": "-",
+   "calls": [
+    "sub_14001A3C0",
+    "sub_1400772F0",
+    "sub_14007F8A4"
+   ],
+   "sql": [
+    "EXEC WZ_CS_GetSiegeGuildInfo %d"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x89",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0x90",
+   "sub": "-",
+   "calls": [
+    "sub_140011A40",
+    "sub_140012300",
+    "sub_140069050",
+    "sub_140069300"
+   ],
+   "sql": [
+    "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "SELECT * FROM BattlePassInfo WHERE CharacterIndex=%I64d AND ID=%d",
+    "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?",
+    "SELECT * FROM WingExchangeItem WHERE CharacterIndex=?"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x10",
+   "calls": [
+    "sub_14004C3A0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x11",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x12",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x13",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x14",
+   "calls": [
+    "sub_14004CF00"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xbc",
+   "sub": "0x15",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe0",
+   "sub": "-",
+   "calls": [
+    "sub_140042ED0"
+   ],
+   "sql": [
+    "DELETE FROM GuildMember WHERE Name='%s'"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe2",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe3",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x00",
+   "calls": [
+    "sub_14001AAC0"
+   ],
+   "sql": [
+    "SELECT TOP 50 mName,mRank,mPoint FROM ChaosCastleFinal_Ranking WHERE mCCFType=%d ORDER BY mRank"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x01",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x02",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x03",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x04",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe4",
+   "sub": "0x05",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe5",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40",
+    "sub_1400772F0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xe9",
+   "sub": "-",
+   "calls": [
+    "sub_140013800",
+    "sub_140061E40"
+   ],
+   "sql": [
+    "SELECT * FROM BlockChat WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0xea",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xec",
+   "sub": "-",
+   "calls": [
+    "sub_140045170",
+    "sub_140045650"
+   ],
+   "sql": [
+    "SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d",
+    "SELECT Name FROM EventEntryLimit WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  },
+  {
+   "head": "0xed",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xee",
+   "sub": "-",
+   "calls": [
+    "sub_140047310",
+    "sub_140061E40"
+   ],
+   "sql": [
+    "SELECT EventChips, Check_Code, MuttoNumber FROM T_MU2003_EVENT WHERE AccountID='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xf0",
+   "sub": "-",
+   "calls": [
+    "sub_1400772F0"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xf1",
+   "sub": "-",
+   "calls": [
+    "sub_140045A00",
+    "sub_140061E40"
+   ],
+   "sql": [
+    "EXEC WZ_EvolutionMonsterInfoLoad '%s', '%s'"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xf2",
+   "sub": "-",
+   "calls": [
+    "sub_140058AC0",
+    "sub_140061E40"
+   ],
+   "sql": [
+    "SELECT * FROM MonsterSoulConverterWeeklyPurchases WHERE CharacterIndex=%I64d"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xf6",
+   "sub": "-",
+   "calls": [
+    "sub_14005C2B0"
+   ],
+   "sql": [
+    "EXEC WZ_QuestExpUserInfoSave '%s', %d, %d, %d, %d, %d, ?, ?, ?"
+   ],
+   "has_write": true,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xf7",
+   "sub": "-",
+   "calls": [
+    "sub_14005BCB0"
+   ],
+   "sql": [
+    "SELECT * FROM T_QUEST_EXP_INFO WHERE CHAR_NAME='%s'"
+   ],
+   "has_write": false,
+   "g2_covered_branch_level": false
+  },
+  {
+   "head": "0xfe",
+   "sub": "-",
+   "calls": [
+    "sub_140061E40"
+   ],
+   "sql": [],
+   "has_write": false,
+   "g2_covered_branch_level": true
+  }
+ ]
+}

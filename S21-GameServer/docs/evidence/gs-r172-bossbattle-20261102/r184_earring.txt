@@ -1,0 +1,585 @@
+=== FUNC 0x1402870b0 0x1402876fc
+0x1402870b0	mov     [rsp+arg_8], rbx
+0x1402870b5	push    rdi
+0x1402870b6	sub     rsp, 20h
+0x1402870ba	cmp     [rsp+28h+arg_20], 0
+0x1402870bf	mov     rbx, rdx
+0x1402870c2	movd    xmm1, r9d
+0x1402870c7	pshufd  xmm1, xmm1, 0
+0x1402870cc	jnz     short loc_1402870E9
+0x1402870ce	cmp     r8d, 4
+0x1402870d2	jbe     loc_140287670
+0x1402870d8	cmp     r8d, 18h
+0x1402870dc	jnz     short loc_140287124
+0x1402870de	mov     rbx, [rsp+28h+arg_8]
+0x1402870e3	add     rsp, 20h
+0x1402870e7	pop     rdi
+0x1402870e8	retn
+0x1402870e9	test    r8d, r8d
+0x1402870ec	jz      loc_140287669; jumptable 0000000140287142 case 0
+0x1402870f2	cmp     r8d, 1
+0x1402870f6	jz      loc_140287657; jumptable 0000000140287142 case 1
+0x1402870fc	cmp     r8d, 3
+0x140287100	jz      loc_140287645; jumptable 0000000140287142 case 3
+0x140287106	cmp     r8d, 2
+0x14028710a	jz      loc_140287633; jumptable 0000000140287142 case 2
+0x140287110	cmp     r8d, 4
+0x140287114	jz      loc_1402873CE; jumptable 0000000140287142 case 4
+0x14028711a	cmp     r8d, 18h
+0x14028711e	jnz     loc_140287670
+0x140287124	cmp     r8d, 1Fh; switch 32 cases
+0x140287128	ja      def_140287142; jumptable 0000000140287142 default case, case 25
+0x14028712e	lea     rdx, cs:140000000h
+0x140287135	movsxd  rax, r8d
+0x140287138	mov     ecx, (jpt_140287142 - 140000000h)[rdx+rax*4]
+0x14028713f	add     rcx, rdx
+0x140287142	jmp     rcx; switch jump
+0x140287144	add     [rbx+34Ch], r9d; jumptable 0000000140287142 case 5
+0x14028714b	add     [rbx+354h], r9d
+0x140287152	mov     rbx, [rsp+28h+arg_8]
+0x140287157	add     rsp, 20h
+0x14028715b	pop     rdi
+0x14028715c	retn
+0x14028715d	add     [rbx+348h], r9d; jumptable 0000000140287142 case 6
+0x140287164	add     [rbx+350h], r9d
+0x14028716b	mov     rbx, [rsp+28h+arg_8]
+0x140287170	add     rsp, 20h
+0x140287174	pop     rdi
+0x140287175	retn
+0x140287176	mov     r8d, [rbx+338h]; jumptable 0000000140287142 case 7
+0x14028717d	mov     eax, 51EB851Fh
+0x140287182	mov     ecx, r8d
+0x140287185	imul    ecx, r9d
+0x140287189	imul    ecx
+0x14028718b	mov     eax, 51EB851Fh
+0x140287190	sar     edx, 5
+0x140287193	mov     ecx, edx
+0x140287195	shr     ecx, 1Fh
+0x140287198	add     edx, ecx
+0x14028719a	add     edx, r8d
+0x14028719d	mov     r8d, [rbx+33Ch]
+0x1402871a4	mov     [rbx+338h], edx
+0x1402871aa	mov     ecx, r8d
+0x1402871ad	imul    ecx, r9d
+0x1402871b1	imul    ecx
+0x1402871b3	sar     edx, 5
+0x1402871b6	mov     eax, edx
+0x1402871b8	shr     eax, 1Fh
+0x1402871bb	add     edx, eax
+0x1402871bd	add     edx, r8d
+0x1402871c0	mov     [rbx+33Ch], edx
+0x1402871c6	mov     rbx, [rsp+28h+arg_8]
+0x1402871cb	add     rsp, 20h
+0x1402871cf	pop     rdi
+0x1402871d0	retn
+0x1402871d1	movdqu  xmm0, xmmword ptr [rbx+348h]; jumptable 0000000140287142 case 8
+0x1402871d9	paddd   xmm0, xmm1
+0x1402871dd	movdqu  xmmword ptr [rbx+348h], xmm0
+0x1402871e5	mov     rbx, [rsp+28h+arg_8]
+0x1402871ea	add     rsp, 20h
+0x1402871ee	pop     rdi
+0x1402871ef	retn
+0x1402871f0	add     [rbx+39Ch], r9d; jumptable 0000000140287142 case 9
+0x1402871f7	add     [rbx+3A0h], r9d
+0x1402871fe	mov     rbx, [rsp+28h+arg_8]
+0x140287203	add     rsp, 20h
+0x140287207	pop     rdi
+0x140287208	retn
+0x140287209	add     [rbx+3A4h], r9d; jumptable 0000000140287142 case 10
+0x140287210	mov     rbx, [rsp+28h+arg_8]
+0x140287215	add     rsp, 20h
+0x140287219	pop     rdi
+0x14028721a	retn
+0x14028721b	add     [rbx+168h], r9d; jumptable 0000000140287142 case 11
+0x140287222	mov     rbx, [rsp+28h+arg_8]
+0x140287227	add     rsp, 20h
+0x14028722b	pop     rdi
+0x14028722c	retn
+0x14028722d	add     [rbx+16Ch], r9d; jumptable 0000000140287142 case 12
+0x140287234	mov     rbx, [rsp+28h+arg_8]
+0x140287239	add     rsp, 20h
+0x14028723d	pop     rdi
+0x14028723e	retn
+0x14028723f	add     [rbx+148h], r9d; jumptable 0000000140287142 case 13
+0x140287246	mov     rbx, [rsp+28h+arg_8]
+0x14028724b	add     rsp, 20h
+0x14028724f	pop     rdi
+0x140287250	retn
+0x140287251	movd    xmm0, r9d; jumptable 0000000140287142 case 14
+0x140287256	cvtdq2ps xmm0, xmm0
+0x140287259	addss   xmm0, dword ptr [rbx+0C50h]
+0x140287261	movss   dword ptr [rbx+0C50h], xmm0
+0x140287269	mov     rbx, [rsp+28h+arg_8]
+0x14028726e	add     rsp, 20h
+0x140287272	pop     rdi
+0x140287273	retn
+0x140287274	movd    xmm0, r9d; jumptable 0000000140287142 case 15
+0x140287279	cvtdq2ps xmm0, xmm0
+0x14028727c	addss   xmm0, dword ptr [rbx+0C0Ch]
+0x140287284	movss   dword ptr [rbx+0C0Ch], xmm0
+0x14028728c	mov     rbx, [rsp+28h+arg_8]
+0x140287291	add     rsp, 20h
+0x140287295	pop     rdi
+0x140287296	retn
+0x140287297	add     [rbx+0C10h], r9d; jumptable 0000000140287142 case 16
+0x14028729e	mov     rbx, [rsp+28h+arg_8]
+0x1402872a3	add     rsp, 20h
+0x1402872a7	pop     rdi
+0x1402872a8	retn
+0x1402872a9	movd    xmm0, r9d; jumptable 0000000140287142 case 17
+0x1402872ae	cvtdq2ps xmm0, xmm0
+0x1402872b1	addss   xmm0, dword ptr [rbx+0C14h]
+0x1402872b9	movss   dword ptr [rbx+0C14h], xmm0
+0x1402872c1	mov     rbx, [rsp+28h+arg_8]
+0x1402872c6	add     rsp, 20h
+0x1402872ca	pop     rdi
+0x1402872cb	retn
+0x1402872cc	add     [rbx+0C18h], r9d; jumptable 0000000140287142 case 18
+0x1402872d3	mov     rbx, [rsp+28h+arg_8]
+0x1402872d8	add     rsp, 20h
+0x1402872dc	pop     rdi
+0x1402872dd	retn
+0x1402872de	add     [rbx+0BF8h], r9d; jumptable 0000000140287142 case 19
+0x1402872e5	mov     rbx, [rsp+28h+arg_8]
+0x1402872ea	add     rsp, 20h
+0x1402872ee	pop     rdi
+0x1402872ef	retn
+0x1402872f0	movd    xmm0, r9d; jumptable 0000000140287142 case 20
+0x1402872f5	cvtdq2ps xmm0, xmm0
+0x1402872f8	addss   xmm0, dword ptr [rbx+0BFCh]
+0x140287300	movss   dword ptr [rbx+0BFCh], xmm0
+0x140287308	mov     rbx, [rsp+28h+arg_8]
+0x14028730d	add     rsp, 20h
+0x140287311	pop     rdi
+0x140287312	retn
+0x140287313	movd    xmm0, r9d; jumptable 0000000140287142 case 21
+0x140287318	cvtdq2ps xmm0, xmm0
+0x14028731b	addss   xmm0, dword ptr [rbx+0C04h]
+0x140287323	movss   dword ptr [rbx+0C04h], xmm0
+0x14028732b	mov     rbx, [rsp+28h+arg_8]
+0x140287330	add     rsp, 20h
+0x140287334	pop     rdi
+0x140287335	retn
+0x140287336	mov     rax, [rbx+498h]; jumptable 0000000140287142 case 22
+0x14028733d	movzx   ecx, word ptr [rax+13Eh]
+0x140287344	mov     eax, 0C00h
+0x140287349	sub     cx, ax
+0x14028734c	mov     eax, 1FFh
+0x140287351	cmp     cx, ax
+0x140287354	ja      loc_140287670
+0x14028735a	mov     r8d, [rbx+3A4h]
+0x140287361	mov     eax, 51EB851Fh
+0x140287366	mov     ecx, r8d
+0x140287369	imul    ecx, r9d
+0x14028736d	imul    ecx
+0x14028736f	sar     edx, 5
+0x140287372	mov     eax, edx
+0x140287374	shr     eax, 1Fh
+0x140287377	add     edx, eax
+0x140287379	add     edx, r8d
+0x14028737c	mov     [rbx+3A4h], edx
+0x140287382	mov     rbx, [rsp+28h+arg_8]
+0x140287387	add     rsp, 20h
+0x14028738b	pop     rdi
+0x14028738c	retn
+0x14028738d	movdqu  xmm0, xmmword ptr [rbx+348h]; jumptable 0000000140287142 case 23
+0x140287395	add     [rbx+338h], r9d
+0x14028739c	add     [rbx+33Ch], r9d
+0x1402873a3	paddd   xmm0, xmm1
+0x1402873a7	movdqu  xmmword ptr [rbx+348h], xmm0
+0x1402873af	mov     rbx, [rsp+28h+arg_8]
+0x1402873b4	add     rsp, 20h
+0x1402873b8	pop     rdi
+0x1402873b9	retn
+0x1402873ba	movdqu  xmm0, xmmword ptr [rbx+118h]; jumptable 0000000140287142 case 24
+0x1402873c2	paddd   xmm1, xmm0
+0x1402873c6	movdqu  xmmword ptr [rbx+118h], xmm1
+0x1402873ce	add     [rbx+128h], r9d; jumptable 0000000140287142 case 4
+0x1402873d5	mov     rbx, [rsp+28h+arg_8]
+0x1402873da	add     rsp, 20h
+0x1402873de	pop     rdi
+0x1402873df	retn
+0x1402873e0	movdqu  xmm0, xmmword ptr [rbx+348h]; jumptable 0000000140287142 case 26
+0x1402873e8	paddd   xmm0, xmm1
+0x1402873ec	movdqu  xmmword ptr [rbx+348h], xmm0
+0x1402873f4	add     [rbx+338h], r9d; jumptable 0000000140287142 case 27
+0x1402873fb	add     [rbx+33Ch], r9d
+0x140287402	add     [rbx+340h], r9d
+0x140287409	add     [rbx+344h], r9d
+0x140287410	mov     rbx, [rsp+28h+arg_8]
+0x140287415	add     rsp, 20h
+0x140287419	pop     rdi
+0x14028741a	retn
+0x14028741b	cmp     r9d, 18Fh; jumptable 0000000140287142 case 28
+0x140287422	ja      loc_140287670
+0x140287428	movsxd  rax, r9d
+0x14028742b	lea     rdi, dword_148AAF2B0
+0x140287432	lea     rcx, [rax+rax*4]
+0x140287436	cmp     dword ptr [rdi+rcx*8+23280h], 0FFFFFFFFh
+0x14028743e	jz      loc_140287590
+0x140287444	mov     [rsp+28h+arg_0], rsi
+0x140287449	lea     rsi, [rdi+23288h]
+0x140287450	cmp     qword ptr [rsi+rcx*8+18h], 0Fh
+0x140287456	lea     rsi, [rsi+rcx*8]
+0x14028745a	mov     rdx, rsi
+0x14028745d	jbe     short loc_140287462
+0x14028745f	mov     rdx, [rsi]
+0x140287462	mov     r8d, [rsp+28h+arg_28]
+0x140287467	mov     rcx, rdi
+0x14028746a	call    sub_140309210
+0x14028746f	cvttsd2si eax, xmm0
+0x140287473	add     [rbx+338h], eax
+0x140287479	cmp     qword ptr [rsi+18h], 0Fh
+0x14028747e	jbe     short loc_140287483
+0x140287480	mov     rsi, [rsi]
+0x140287483	mov     r8d, [rsp+28h+arg_28]
+0x140287488	mov     rdx, rsi
+0x14028748b	mov     rcx, rdi
+0x14028748e	call    sub_140309210
+0x140287493	mov     rsi, [rsp+28h+arg_0]
+0x140287498	cvttsd2si eax, xmm0
+0x14028749c	add     [rbx+33Ch], eax
+0x1402874a2	mov     rbx, [rsp+28h+arg_8]
+0x1402874a7	add     rsp, 20h
+0x1402874ab	pop     rdi
+0x1402874ac	retn
+0x1402874ad	cmp     r9d, 18Fh; jumptable 0000000140287142 case 29
+0x1402874b4	ja      loc_140287670
+0x1402874ba	movsxd  rax, r9d
+0x1402874bd	lea     rdi, dword_148AAF2B0
+0x1402874c4	lea     rcx, [rax+rax*4]
+0x1402874c8	cmp     dword ptr [rdi+rcx*8+23280h], 0FFFFFFFFh
+0x1402874d0	jz      loc_140287590
+0x1402874d6	lea     rdx, [rdi+23288h]
+0x1402874dd	cmp     qword ptr [rdx+rcx*8+18h], 0Fh
+0x1402874e3	lea     rdx, [rdx+rcx*8]
+0x1402874e7	jbe     short loc_1402874EC
+0x1402874e9	mov     rdx, [rdx]
+0x1402874ec	mov     r8d, [rsp+28h+arg_28]
+0x1402874f1	mov     rcx, rdi
+0x1402874f4	call    sub_140309210
+0x1402874f9	cvttsd2si eax, xmm0
+0x1402874fd	add     [rbx+0C18h], eax
+0x140287503	mov     rbx, [rsp+28h+arg_8]
+0x140287508	add     rsp, 20h
+0x14028750c	pop     rdi
+0x14028750d	retn
+0x14028750e	cmp     r9d, 18Fh; jumptable 0000000140287142 case 30
+0x140287515	ja      loc_140287670
+0x14028751b	movsxd  rax, r9d
+0x14028751e	lea     rdi, dword_148AAF2B0
+0x140287525	lea     rcx, [rax+rax*4]
+0x140287529	cmp     dword ptr [rdi+rcx*8+23280h], 0FFFFFFFFh
+0x140287531	jz      short loc_140287590
+0x140287533	lea     rdx, [rdi+23288h]
+0x14028753a	cmp     qword ptr [rdx+rcx*8+18h], 0Fh
+0x140287540	lea     rdx, [rdx+rcx*8]
+0x140287544	jbe     short loc_140287549
+0x140287546	mov     rdx, [rdx]
+0x140287549	mov     r8d, [rsp+28h+arg_28]
+0x14028754e	mov     rcx, rdi
+0x140287551	call    sub_140309210
+0x140287556	cvttsd2si eax, xmm0
+0x14028755a	add     [rbx+0C10h], eax
+0x140287560	mov     rbx, [rsp+28h+arg_8]
+0x140287565	add     rsp, 20h
+0x140287569	pop     rdi
+0x14028756a	retn
+0x14028756b	cmp     r9d, 18Fh; jumptable 0000000140287142 case 31
+0x140287572	ja      loc_140287670
+0x140287578	movsxd  rax, r9d
+0x14028757b	lea     rdi, dword_148AAF2B0
+0x140287582	lea     rcx, [rax+rax*4]
+0x140287586	cmp     dword ptr [rdi+rcx*8+23280h], 0FFFFFFFFh
+0x14028758e	jnz     short loc_1402875B1
+0x140287590	mov     r8d, 9
+0x140287596	lea     rdx, aFormulaalgorit; "[FormulaAlgorithm][GetFormulaInfo] nFor"...
+0x14028759d	mov     ecx, 1
+0x1402875a2	mov     rbx, [rsp+28h+arg_8]
+0x1402875a7	add     rsp, 20h
+0x1402875ab	pop     rdi
+0x1402875ac	jmp     sub_1404B48B0
+0x1402875b1	lea     rdx, [rdi+23288h]
+0x1402875b8	cmp     qword ptr [rdx+rcx*8+18h], 0Fh
+0x1402875be	lea     rdx, [rdx+rcx*8]
+0x1402875c2	jbe     short loc_1402875C7
+0x1402875c4	mov     rdx, [rdx]
+0x1402875c7	mov     r8d, [rsp+28h+arg_28]
+0x1402875cc	mov     rcx, rdi
+0x1402875cf	call    sub_140309210
+0x1402875d4	cvttsd2si eax, xmm0
+0x1402875d8	movdqu  xmm0, xmmword ptr [rbx+348h]
+0x1402875e0	movd    xmm1, eax
+0x1402875e4	pshufd  xmm1, xmm1, 0
+0x1402875e9	paddd   xmm1, xmm0
+0x1402875ed	movdqu  xmmword ptr [rbx+348h], xmm1
+0x1402875f5	add     [rbx+338h], eax
+0x1402875fb	add     [rbx+33Ch], eax
+0x140287601	add     [rbx+340h], eax
+0x140287607	add     [rbx+344h], eax
+0x14028760d	mov     rbx, [rsp+28h+arg_8]
+0x140287612	add     rsp, 20h
+0x140287616	pop     rdi
+0x140287617	retn
+0x140287618	lea     rdx, aEarringsystemI; jumptable 0000000140287142 default case, case 25
+0x14028761f	mov     ecx, 1
+0x140287624	mov     rbx, [rsp+28h+arg_8]
+0x140287629	add     rsp, 20h
+0x14028762d	pop     rdi
+0x14028762e	jmp     sub_1404B48B0
+0x140287633	add     [rbx+124h], r9d; jumptable 0000000140287142 case 2
+0x14028763a	mov     rbx, [rsp+28h+arg_8]
+0x14028763f	add     rsp, 20h
+0x140287643	pop     rdi
+0x140287644	retn
+0x140287645	add     [rbx+120h], r9d; jumptable 0000000140287142 case 3
+0x14028764c	mov     rbx, [rsp+28h+arg_8]
+0x140287651	add     rsp, 20h
+0x140287655	pop     rdi
+0x140287656	retn
+0x140287657	add     [rbx+11Ch], r9d; jumptable 0000000140287142 case 1
+0x14028765e	mov     rbx, [rsp+28h+arg_8]
+0x140287663	add     rsp, 20h
+0x140287667	pop     rdi
+0x140287668	retn
+0x140287669	add     [rbx+118h], r9d; jumptable 0000000140287142 case 0
+0x140287670	mov     rbx, [rsp+28h+arg_8]
+0x140287675	add     rsp, 20h
+0x140287679	pop     rdi
+0x14028767a	retn
+=== FUNC 0x140286d30 0x1402870ab
+0x140286d30	push    rbx
+0x140286d32	push    rbp
+0x140286d33	push    rsi
+0x140286d34	push    rdi
+0x140286d35	push    r12
+0x140286d37	push    r13
+0x140286d39	push    r14
+0x140286d3b	push    r15
+0x140286d3d	sub     rsp, 98h
+0x140286d44	xor     r14b, r14b
+0x140286d47	movaps  [rsp+0D8h+var_58], xmm6
+0x140286d4f	movzx   r12d, r8b
+0x140286d53	lea     r11, off_142C43B80
+0x140286d5a	mov     r8, cs:qword_1471228E8
+0x140286d61	xor     ebp, ebp
+0x140286d63	mov     r13, rdx
+0x140286d66	mov     r15d, 0FFFFFFFFh
+0x140286d6c	mov     ecx, 2C00h
+0x140286d71	mov     r10d, 2BFFh
+0x140286d77	xorps   xmm6, xmm6
+0x140286d7a	nop     word ptr [rax+rax+00h]
+0x140286d80	mov     r9, [r13+498h]
+0x140286d87	imul    rax, rbp, 138h
+0x140286d8e	cmp     [rax+r9+120DEh], r10w
+0x140286d97	ja      loc_140286EFE
+0x140286d9d	lea     rax, [rbp+0EDh]
+0x140286da4	imul    rsi, rax, 138h
+0x140286dab	movsx   rax, word ptr [r9+rsi+6]
+0x140286db1	mov     edx, eax
+0x140286db3	test    eax, eax
+0x140286db5	js      loc_140286EFE
+0x140286dbb	cmp     ax, cx
+0x140286dbe	jge     loc_140286EFE
+0x140286dc4	imul    rcx, rax, 220h
+0x140286dcb	cmp     [rcx+r11+8], r10d
+0x140286dd0	ja      loc_140286EF9
+0x140286dd6	cmp     dword ptr [rcx+r11+0Ch], 13h
+0x140286ddc	jnz     loc_140286EF9
+0x140286de2	mov     rax, [r8+8]
+0x140286de6	mov     rcx, r8
+0x140286de9	cmp     byte ptr [rax+19h], 0
+0x140286ded	jnz     short loc_140286E07
+0x140286def	nop
+0x140286df0	cmp     [rax+1Ch], edx
+0x140286df3	jge     short loc_140286DFB
+0x140286df5	add     rax, 10h
+0x140286df9	jmp     short loc_140286DFE
+0x140286dfb	mov     rcx, rax
+0x140286dfe	mov     rax, [rax]
+0x140286e01	cmp     byte ptr [rax+19h], 0
+0x140286e05	jz      short loc_140286DF0
+0x140286e07	cmp     byte ptr [rcx+19h], 0
+0x140286e0b	jnz     short loc_140286E12
+0x140286e0d	cmp     edx, [rcx+1Ch]
+0x140286e10	jge     short loc_140286E15
+0x140286e12	mov     rcx, r8
+0x140286e15	cmp     rcx, r8
+0x140286e18	jz      loc_140286EF9
+0x140286e1e	mov     eax, [rcx+60h]
+0x140286e21	movups  xmm0, xmmword ptr [rcx+30h]
+0x140286e25	mov     [rsp+0D8h+var_68], eax
+0x140286e29	mov     rax, [rcx+20h]
+0x140286e2d	movups  xmm1, xmmword ptr [rcx+40h]
+0x140286e31	shr     rax, 20h
+0x140286e35	cmp     eax, 8
+0x140286e38	movaps  [rsp+0D8h+var_98], xmm0
+0x140286e3d	movups  xmm0, xmmword ptr [rcx+50h]
+0x140286e41	lea     ebx, [rax-8]
+0x140286e44	movaps  [rsp+0D8h+var_88], xmm1
+0x140286e49	cmovl   ebx, eax
+0x140286e4c	movaps  [rsp+0D8h+var_78], xmm0
+0x140286e51	cmp     r15d, 0FFFFFFFFh
+0x140286e55	jz      short loc_140286E6D
+0x140286e57	cmp     r15d, ebx
+0x140286e5a	jnz     short loc_140286E70
+0x140286e5c	movss   xmm0, dword ptr [r9+rsi+24h]
+0x140286e63	comiss  xmm0, xmm6
+0x140286e66	jbe     short loc_140286E70
+0x140286e68	mov     r14b, 1
+0x140286e6b	jmp     short loc_140286E70
+0x140286e6d	mov     r15d, ebx
+0x140286e70	xor     edi, edi
+0x140286e72	mov     r10, [r13+498h]
+0x140286e79	add     r10, rsi
+0x140286e7c	movzx   eax, byte ptr [r10+rdi+0FFh]
+0x140286e85	cmp     al, 0FFh
+0x140286e87	jz      short loc_140286EDC
+0x140286e89	mov     r9, qword ptr cs:xmmword_147122910
+0x140286e90	mov     edx, eax
+0x140286e92	mov     r8d, eax
+0x140286e95	and     edx, 7
+0x140286e98	mov     rax, qword ptr cs:xmmword_147122910+8
+0x140286e9f	cmp     r9, rax
+0x140286ea2	jz      short loc_140286EC5
+0x140286ea4	mov     rcx, rax
+0x140286ea7	cmp     [r9], ebx
+0x140286eaa	jnz     short loc_140286EB9
+0x140286eac	cmp     [r9+4], edx
+0x140286eb0	jz      loc_140286F49
+0x140286eb6	mov     rax, rcx
+0x140286eb9	add     r9, 0Ch
+0x140286ebd	mov     rcx, rax
+0x140286ec0	cmp     r9, rax
+0x140286ec3	jnz     short loc_140286EA7
+0x140286ec5	mov     r9d, edx
+0x140286ec8	mov     r8d, ebx
+0x140286ecb	lea     rdx, aCalcearringite; "[CalcEarringItemOption][Normal] Table D"...
+0x140286ed2	mov     ecx, 1
+0x140286ed7	call    sub_1404B48B0
+0x140286edc	inc     rdi
+0x140286edf	cmp     rdi, 5
+0x140286ee3	jnz     short loc_140286E72
+0x140286ee5	mov     r8, cs:qword_1471228E8
+0x140286eec	lea     r11, off_142C43B80
+0x140286ef3	mov     r10d, 2BFFh
+0x140286ef9	mov     ecx, 2C00h
+0x140286efe	inc     rbp
+0x140286f01	cmp     rbp, 2
+0x140286f05	jnz     loc_140286D80
+0x140286f0b	cmp     r14b, 1
+0x140286f0f	jnz     loc_14028704A
+0x140286f15	cmp     r15d, 8
+0x140286f19	ja      loc_14028704A
+0x140286f1f	mov     rdi, cs:qword_1471228F8
+0x140286f26	mov     rax, qword ptr cs:xmmword_147122900
+0x140286f2d	cmp     rdi, rax
+0x140286f30	jz      loc_14028704A
+0x140286f36	cmp     [rdi], r15d
+0x140286f39	jz      short loc_140286F6C
+0x140286f3b	add     rdi, 1Ch
+0x140286f3f	cmp     rdi, rax
+0x140286f42	jnz     short loc_140286F36
+0x140286f44	jmp     loc_14028704A
+0x140286f49	movsx   eax, word ptr [r10+8]
+0x140286f4e	mov     rdx, r13
+0x140286f51	mov     r9d, [r9+8]
+0x140286f55	mov     [rsp+0D8h+var_B0], eax
+0x140286f59	shr     r8d, 3
+0x140286f5d	mov     [rsp+0D8h+var_B8], r12b
+0x140286f62	call    sub_1402870B0
+0x140286f67	jmp     loc_140286EDC
+0x140286f6c	test    rdi, rdi
+0x140286f6f	jz      loc_14028704A
+0x140286f75	xor     r14d, r14d
+0x140286f78	nop     dword ptr [rax+rax+00000000h]
+0x140286f80	mov     rcx, [r13+498h]
+0x140286f87	mov     esi, r14d
+0x140286f8a	imul    rax, rsi, 138h
+0x140286f91	cmp     [rax+rcx+120DEh], r10w
+0x140286f9a	ja      loc_140287036
+0x140286fa0	lea     rax, [r14+0EDh]
+0x140286fa7	imul    rbp, rax, 138h
+0x140286fae	movsx   rax, word ptr [rcx+rbp+6]
+0x140286fb4	cmp     ax, r10w
+0x140286fb8	ja      short loc_140287036
+0x140286fba	imul    rcx, rax, 220h
+0x140286fc1	cmp     [rcx+r11+8], r10d
+0x140286fc6	ja      short loc_140287036
+0x140286fc8	cmp     dword ptr [rcx+r11+0Ch], 13h
+0x140286fce	jnz     short loc_140287036
+0x140286fd0	xor     ebx, ebx
+0x140286fd2	mov     edx, [rdi+rbx*8+8]
+0x140286fd6	cmp     edx, 0FFFFFFFFh
+0x140286fd9	jz      short loc_140287027
+0x140286fdb	cmp     edx, 8
+0x140286fde	ja      short loc_140287010
+0x140286fe0	mov     r9, qword ptr cs:xmmword_147122910
+0x140286fe7	mov     rax, qword ptr cs:xmmword_147122910+8
+0x140286fee	cmp     r9, rax
+0x140286ff1	jz      short loc_140287010
+0x140286ff3	mov     rcx, rax
+0x140286ff6	cmp     [r9], r15d
+0x140286ff9	jnz     short loc_140287004
+0x140286ffb	cmp     [r9+4], edx
+0x140286fff	jz      short loc_140287066
+0x140287001	mov     rax, rcx
+0x140287004	add     r9, 0Ch
+0x140287008	mov     rcx, rax
+0x14028700b	cmp     r9, rax
+0x14028700e	jnz     short loc_140286FF6
+0x140287010	mov     r9d, edx
+0x140287013	mov     r8d, r15d
+0x140287016	lea     rdx, aCalcearringite_0; "[CalcEarringItemOption][Bonus] Table Do"...
+0x14028701d	mov     ecx, 1
+0x140287022	call    sub_1404B48B0
+0x140287027	inc     rbx
+0x14028702a	cmp     rbx, 3
+0x14028702e	jnz     short loc_140286FD2
+0x140287030	mov     r10d, 2BFFh
+0x140287036	inc     r14d
+0x140287039	lea     r11, off_142C43B80
+0x140287040	cmp     r14d, 2
+0x140287044	jl      loc_140286F80
+0x14028704a	movaps  xmm6, [rsp+0D8h+var_58]
+0x140287052	add     rsp, 98h
+0x140287059	pop     r15
+0x14028705b	pop     r14
+0x14028705d	pop     r13
+0x14028705f	pop     r12
+0x140287061	pop     rdi
+0x140287062	pop     rsi
+0x140287063	pop     rbp
+0x140287064	pop     rbx
+0x140287065	retn
+0x140287066	cmp     esi, 1
+0x140287069	jnz     short loc_140287080
+0x14028706b	mov     ecx, [rdi+rbx*8+4]
+0x14028706f	sub     ecx, 1Ch
+0x140287072	jz      short loc_140287080
+0x140287074	sub     ecx, esi
+0x140287076	jz      short loc_140287080
+0x140287078	sub     ecx, esi
+0x14028707a	jz      short loc_140287080
+0x14028707c	cmp     ecx, esi
+0x14028707e	jnz     short loc_140287027
+0x140287080	mov     rax, [r13+498h]
+0x140287087	mov     rdx, r13
+0x14028708a	mov     r9d, [r9+8]
+0x14028708e	mov     r8d, [rdi+rbx*8+4]
+0x140287093	movsx   ecx, word ptr [rax+rbp+8]
+0x140287098	mov     [rsp+0D8h+var_B0], ecx
+0x14028709c	mov     [rsp+0D8h+var_B8], r12b
+0x1402870a1	call    sub_1402870B0
+0x1402870a6	jmp     loc_140287027
+DATAREF 0x140000000 (?) from 0x14028712e | holders=sub_140008810,sub_140008810,sub_140008810,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160,sub_14000B160
+DATAREF 0x14028767c (jpt_140287142) from 0x140287138 | holders=sub_1402870B0
+DATAREF 0x148aaf2b0 (dword_148AAF2B0) from 0x14028742b | holders=sub_140004C50,sub_140019D90,sub_140019D90,sub_140019F90,sub_140019F90,sub_140027EF0,sub_140028090,sub_140028260,sub_140039A30,sub_140039B30,sub_140039B70,sub_140039BD0
+DATAREF 0x1406dbd90 (aFormulaalgorit) from 0x140287596 | holders=sub_1401A3D90,sub_140221F90,sub_140221F90,sub_1402870B0,sub_140288990,sub_140289840,sub_1402A8750,sub_140309360,sub_1403537F0,sub_1403537F0,sub_1403537F0,sub_1403537F0
+DATAREF 0x1406643f8 (aEarringsystemI) from 0x140287618 | holders=sub_1402870B0
+=== XREFS TO 0x1402870b0
+   from 0x140286f62 in sub_140286D30 | call    sub_1402870B0
+   from 0x1402870a1 in sub_140286D30 | call    sub_1402870B0
+=== XREFS TO 0x140286d30
+   from 0x140401d17 in sub_1404018B0 | call    sub_140286D30
+   from 0x14040402a in sub_1404018B0 | call    sub_140286D30

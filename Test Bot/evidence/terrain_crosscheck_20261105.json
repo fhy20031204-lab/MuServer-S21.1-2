@@ -1,0 +1,62 @@
+{
+  "case": "地形通行表 × 活体走路 × 双 bot wire 观测（2026-11-05）",
+  "verdict": "地形表可用（预测与两次活体一致）；双 bot 纯 wire 观测 3/3 命中",
+
+  "terrain_source": {
+    "file": "S21-GameServer/Data/Terrain/Terrain1.att（MapAttribute.xml: MapNumber 0 = Lorencia）",
+    "layout": "[0] 忽略 · [1] 宽−1 · [2] 高−1 · 随后 width×height 字节（实测 65,539 B = 3 + 256×256）",
+    "predicate": "(cell & 4) == 0 ∧ (cell & 8) == 0 可落；&1 = 安全区 —— 与重写 MapCollisionTables.cs 注释（原版 _teleport_gate.c 0x1404ad3a7）一致",
+    "stats": {"size": [256, 256], "safe_cells": 1539, "occupied_cells": 19624, "blocked_cells": 0}
+  },
+
+  "check_1_eight_direction_probe": {
+    "probe": "Test Bot/walk_dirs.py（活体，原版 55901）",
+    "origin_sequence": "(137,148) → NW → (136,147) → N → (136,146) → NE → (137,145)",
+    "live_results": [
+      {"dir": 0, "name": "NW", "from": [137, 148], "got": [136, 147], "moved": true},
+      {"dir": 1, "name": "N", "from": [136, 147], "got": [136, 146], "moved": true},
+      {"dir": 2, "name": "NE", "from": [136, 146], "got": [137, 145], "moved": true},
+      {"dir": 3, "name": "E", "from": [137, 145], "got": [137, 145], "moved": false},
+      {"dir": 4, "name": "SE", "from": [137, 145], "got": [137, 145], "moved": false},
+      {"dir": 5, "name": "S", "from": [137, 145], "got": [137, 146], "moved": true},
+      {"dir": 6, "name": "SW", "from": [136, 147], "got": [136, 147], "moved": true},
+      {"dir": 7, "name": "W", "from": [136, 147], "got": [135, 147], "moved": true}
+    ],
+    "prediction_at_137_145": {"walkable_dirs": [0, 1, 5, 6, 7], "blocked_dirs": [3, 4],
+                              "cell_138_145": "0x04（占位）", "cell_138_146": "0x04（占位）"},
+    "conclusion": "E/SE 被挡与地形表 cell&4 完全一致；S 可走也一致 ⇒ 表可信"
+  },
+
+  "check_2_side_effect_of_terrain": {
+    "observation": "damage_watch.py 在 (137,148) 连发南向 12 帧，位移 0",
+    "terrain_prediction_at_137_148": {"walkable_dirs": [0, 1, 7], "south": "不可落"},
+    "conclusion": "『南行 0 位移』不是协议问题，是该格南向被占位 —— 地形表一次解释清楚"
+  },
+
+  "check_3_dual_bot_wire_observation": {
+    "probe": "Test Bot/dual_walk_check.py --steps 3 --dir 5 --near 4",
+    "setup": "A=bot1（走者）把内存当标定器；B=amon（观察者）**完全不读内存**，只用 wire（0x12 出现 + 0x3D 广播）维护 WorldModel",
+    "approach": "A 用地形表 BFS 从 (92,129) 走到 (95,138)（9 步），B 停在 (95,142)",
+    "samples": [
+      {"step": 0, "walker_mem": [95, 139], "watcher_saw": {"slot": 23000, "x": 95, "y": 139, "name": "bot1"}, "match": true},
+      {"step": 1, "walker_mem": [95, 140], "watcher_saw": {"slot": 23000, "x": 95, "y": 140, "name": "bot1"}, "match": true},
+      {"step": 2, "walker_mem": [95, 141], "watcher_saw": {"slot": 23000, "x": 95, "y": 141, "name": "bot1"}, "match": true}
+    ],
+    "verdict": {"steps": 3, "match": 3, "all_match": true},
+    "note": "上一版用名字匹配会漏：对象被 0x14 移出视野后模型里只剩槽位，名字要等下一次 0x12 才补 ⇒ 判据改成按槽位取"
+  },
+
+  "check_4_viewport_edge_case": {
+    "observation": "首次尝试时 A 从 (95,132) 向 NW 连续 4 步走到 (92,129)，B 收到 `c1 06 14 01 59 d8` = 移除槽 23000",
+    "interpretation": "B 在 (95,142)，Δy=13 ⇒ A 走出视野，服务端按 0x14 移除 —— 与 §16 的 0x14 语义一致",
+    "note": "顺带得到视野纵向半径的粗界：Δy=13 被移除、Δy≤4 可见；横向未测"
+  },
+
+  "artifacts": [
+    "Test Bot/mapdata.py（地形表 + 8 方向 + BFS）",
+    "Test Bot/walk_dirs.py（8 方向活体探针）",
+    "Test Bot/dual_walk_check.py（双 bot：A 走、B 用 wire 看）",
+    "Test Bot/evidence/walk_dirs_20261105.json",
+    "Test Bot/evidence/dual_walk_check_20261105.json"
+  ]
+}

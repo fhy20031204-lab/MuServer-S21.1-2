@@ -1,0 +1,41 @@
+{
+  "case": "★ 安全区门：技能攻击在城镇内静默、出城后立刻可用",
+  "when": "2026-11-04",
+  "verdict": "confirmed",
+  "hypothesis_by": "user",
+  "evidence": {
+    "same_frame_same_char": true,
+    "skill": 45,
+    "char": "bot1 (slot 23000)",
+    "in_town": {
+      "pos": [137, 132],
+      "tx": "c1 07 32 03 00 04 2d  (target 772, d=0.0)",
+      "rx": [],
+      "note": "多轮尝试：换等级 / 写 obj+3456=255 / 写 obj+1020+1028 / 双开观察 —— 全部静默"
+    },
+    "out_of_town": {
+      "walk": "C1 07 A2 <x> <y> 51 50  ×16（方向 5 = 南）",
+      "pos_after": [137, 148],
+      "tx": "c1 07 32 16 00 f6 2d  (target 5878, d=1.0)",
+      "rx": "c1 08 3d 00 28 7f 93 00",
+      "note": "**第一次拿到技能相关回帧**"
+    }
+  },
+  "static_basis": {
+    "gate": "sub_140483370 里的地形判断：*(BYTE*)(地形 + x + y*宽) & 1",
+    "why_silent": "该分支与其它门一样是裸 return，既无回帧也无日志"
+  },
+  "reply_frame": {
+    "raw": "c1 08 3d 00 28 7f 93 00",
+    "head": "0x3D",
+    "len": 8,
+    "fields_unknown": "payload 6B 的语义待拆（slot? 目标槽? 伤害? 坐标?）",
+    "note": "0x3D 与走路广播同族（走路是 C1 08 3D <slot_be> <X> <Y> <dir<<4>），但这里值不同，需单独拆"
+  },
+  "lesson": "『技能/攻击不生效』在 MU 里有一个最常见的原因：**人站在安全区**。它不报错、不写日志、不发回帧。以后任何『发出去没反应』先看坐标在不在城里。",
+  "next": [
+    "拆 c1 08 3d 的字段",
+    "找怪物 HP 偏移，确认伤害真的落地",
+    "连续攻击到怪物死亡，看掉落 → 再走 pickup 0x00"
+  ]
+}

@@ -1,0 +1,30 @@
+# 行尾：提交侧统一归一为 LF，检出侧跟随平台。
+#
+# 例外是**判据料**：文档里以 sha256 前缀登记过的二进制 / 原版拷贝件，必须按字节存，
+# 否则「仓内 blob 与发行包逐字节全等」这句话在 clone 之后就不成立了。
+* text=auto
+
+# C# / 脚本 / 文档：按文本处理，diff 友好
+*.cs      text diff=csharp
+*.py      text diff=python
+*.md      text
+*.tsv     text
+*.json    text
+*.xml     text
+*.c       text
+*.h       text
+
+# 明确按字节存（不转换、不进 diff）
+*.png     binary
+*.jpg     binary
+*.bmp     binary
+*.zip     binary
+*.exe     binary
+*.dat     binary
+*.att     binary
+*.lua     text
+
+# Windows 批处理保留 CRLF
+*.cmd     text eol=crlf
+*.bat     text eol=crlf
+*.ps1     text eol=crlf

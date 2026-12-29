@@ -1,0 +1,17 @@
+# 配置基址 = 0x1444C54F0 —— 两处 lea rcx 站点（sub_14043B540 = sub_14044FB10 的包装）
+0x14035E1AD  lea      rcx, [rip + 0x416733c]
+0x14035E1B4  call     0x14043b4e0
+0x14035E1B9  lea      rcx, [rip + 0x4167330]
+0x14035E1C0  call     0x14043b540
+0x14035E1C5  lea      rcx, [rip + 0x4167324]
+0x14035E1CC  call     0x14043c7c0
+0x14035E1D1  lea      rcx, [rip + 0x4167318]
+0x14035E1D8  call     0x14043d440
+# 第二站点（case 分派表）
+0x14035FFFE  lea      rcx, [rip + 0x41654eb]
+0x140360005  call     0x14043b540
+0x14036000A  jmp      0x140360392
+0x14036000F  lea      rcx, [rip + 0x41654da]
+0x140360016  call     0x14043b850
+# Reload 分派器 case 0x8011 传 &off_1444C54F0
+0x14035F820  push     rbp

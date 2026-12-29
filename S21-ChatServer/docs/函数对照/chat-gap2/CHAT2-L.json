@@ -1,0 +1,278 @@
+{
+  "domain": "L",
+  "title": "S21 ChatServer 第二轮 · L 域：第一轮 16 号报告 §五 P3 登记项与 §八 剩余证据缺口逐条复验",
+  "functions_considered": ["0x140016950", "0x14000c8b0", "0x140016a90", "0x140016b80", "0x140016d90", "0x140016ec0", "0x1400170c0", "0x1400158c0", "0x140014870", "0x14000af70", "0x14000b980", "0x140012bd0", "0x140012ff0", "0x140006200", "0x1400067c0", "0x140004930", "0x140006b30", "0x140009540", "0x14000ac20", "0x14000b6b0", "0x14000bf80", "0x14000bf20", "0x1400161a0", "0x14000a660"],
+  "verdict_counts": {"一致": 10, "有差": 4, "缺失": 0, "加严": 1, "未复刻": 1, "证据不足": 8},
+  "findings": [
+    {
+      "id": "CHAT2-L-01",
+      "feature": "连接 ID 与对象槽分配（含 0x02 自索引的 u16 取值域与回绕后果）",
+      "original": {"evidence": "pseudo/0x140016a90.c:16-31; pseudo/0x140016950.c:9-22; pseudo/0x14000c8b0.c:13-28; pseudo/0x14000af70.c:26; _ab_chatserver/probe_original_2026-10-23_final.json 的 member_list bytes[4..5]=0/1/2", "behavior": "ID 就是对象槽号。0x140016A90 判 n9999>=9999 后用 0x14000C8B0 在 0..9999 中挑 `空闲且 GetTickCount()-tick > 0x2710(10s)` 的最久空闲槽，挑不到再从全局游标环形扫第一个空闲槽；0x140016950 再判 `(n&0x80000000)!=0 || n>=10000` 后 `return (unsigned __int16)n` 并写 `*(_DWORD*)obj=n`；0x14000AF70 把 `*(_WORD*)a1` 写进 0x02 的 [4..5]。ID 恒 0..9999，会复用，永不回绕。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:24, 236, 245, 666; src/ChatProtocol.cs:285-294; src/ChatRoomRegistry.cs:257-270; src/ChatServerHost.cs:13, 765", "behavior": "`_nextClientId` 从 -1 起 `Interlocked.Increment` 单调递增、永不复用；`_clients` 与 `room.Members` 都以 int sessionId 为键；0x02 自索引用 `BuildMemberList((ushort)session.Id,...)` 写 u16；`MaximumClients=9999` 只限并发不限累计。"},
+      "status": "有差",
+      "severity": "低",
+      "impact": "第一轮 P3 行成立但结论要收窄：①值域差异从累计第 10000 个连接就开始（主侧会发出原版永不出现的 [4..5]>9999），`[ObjectManager][N] AddClient/DelClient` 序号与原版不可比；②**u16 回绕不会把成员列表/成员条目写错**——条目 [8+11i] 用的是房间槽 0..9（ChatRoomRegistry.cs:265-268），count 用真实人数，广播/离房全按 int sessionId（:270、ChatServerHost.cs:765），int 计数 2^31 前无碰撞；③回绕只污染 0x02 的自索引字段本身（Id=65536→0），客户端拿它只做自身标识、不用于索引成员数组。属长跑触发，外部输入无法直接触发。",
+      "todo": "若要逐字对齐：ChatServerHost.cs:236 改 0..9999 空闲槽复用（配 ≥10s 空闲判据），或在 ChatServerHost.cs:666 前把 id 收敛进 0..9999；不建议复刻 10s 空闲槽回收。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-02",
+      "feature": "0x02 成员列表帧第 7 字节（8B 头里的对齐空洞）",
+      "original": {"evidence": "pseudo/0x14000af70.c:10-42（v5@rsp+40=C2、v6@+41、n8_1@+42、n2@+43=2、v9@+44..45=槽号、v10@+46=count、+47 无对应变量、`j_memcpy_0(v13,&v5,8u)`）", "behavior": "帧头 8 字节结构体只有 7 个字段被赋值，第 8 个字节（帧 [7]）是 rsp+46→rsp+48 之间的对齐填充，函数内从未赋值，却被 8 字节 memcpy 一起发出 ⇒ 未初始化栈字节。条目从 v13[8] 起按 11B 步长，size=n8=8+11*count。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatProtocol.cs:285-304; src/ChatServerHost.cs:666", "behavior": "`new byte[length]` 清零后只写 packet[0..6] 与 packet[8+11i]，索引 7 恒 0；条目布局与 size 计算逐项同构。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "原版此处是自身缺陷（外发未初始化栈字节），按硬规则 2 不算主侧缺口、不写 todo。客户端解析器只读 [3]head/[4..5]自索引/[6]count/[8..]条目，第 7 字节不进任何字段 ⇒ 无可观察行为差异。第一轮 P3 行\"A/B 一致是样本恰好为 0\"的措辞本身正确（样本统计见 CHAT2-L-17）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-03",
+      "feature": "全空格姓名的合法性（建房/邀请/入房的名字非空判据）",
+      "original": {"evidence": "pseudo/0x14000b980.c:29（`j_strlen(a1+3) && j_strlen(a1+13)`）; pseudo/0x140012bd0.c:12; pseudo/0x140006200.c:10", "behavior": "只判 strlen>0；全空格名（strlen=10）合法 ⇒ 照常建房出两票；真空名才走 error-L1 分支但仍发两帧。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:112, 143, 203, 380; src/ChatProtocol.cs:332-341", "behavior": "`CreateRoomForUpstream` 用 `clientName.Length > 0 && friendName.Length > 0`；Register/RegisterUnsafe/TryCreateReinvite 用 `string.IsNullOrEmpty`；ReadFixedString 只按 NUL 截断不 Trim ⇒ 全空格名合法并正常出票。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮写错了：P3 行称主侧用 `IsNullOrWhiteSpace` 拒绝全空格名。本轮检索 `S21-ChatServer/src` 全部 `IsNullOrWhiteSpace` 只剩 OriginalCompatibilityProbe.cs:64（解析命令行 --exe 参数），聊天链一处都没有 ⇒ 差异不存在，主侧与原版同为\"strlen>0 即合法\"，与 G-02 空名也出两帧的口径叠加后仍同构。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-04",
+      "feature": "ChatServer.ini 解析口径（路径基准、长度截断、编码/引号/注释、缺键告警）",
+      "original": {"evidence": "pseudo/0x140009540.c:30-36（GetPrivateProfileStringA，FileName=\".\\\\ChatServer.ini\"，缓冲 `0x10u`）、:37-73（键集与缺省 DataServerPort 55960/JoinServerPort 55970/ChatServerPort 55906/ChatServerPortTCP 55980/MaxPacketPerSecond 5/ControlIPActive 1）、:84-93（License 键）", "behavior": "走 Win32 profile API：按 CWD 相对路径打开；字符串值受调用方 16 字节缓冲限制（最多 15 字符）；BOM/UTF-16 探测与双引号剥离由系统实现完成；未列出的键不读；缺键静默取传入缺省值，全程不写任何日志。"},
+      "ours": {"evidence": "S21-ChatServer/src/Program.cs:41-43; src/IniDocument.cs:10-13, 16-39, 44-51; src/ChatServerOptions.cs:27-47", "behavior": "`--config` 或 `AppContext.BaseDirectory\\ChatServer.ini`；`File.ReadLines` 默认 UTF-8、无 BOM/UTF-16 探测；值='=' 之后整段 Trim，不剥双引号、不剥行尾 `;`/`#`；无长度上限；文件缺失或键缺失 ⇒ 静默回落缺省，无 WARN。"},
+      "status": "有差",
+      "severity": "低",
+      "impact": "部署面可观察，且主侧的失败方向是\"静默降级\"：①沿用原版分发包里 UTF-16/带 BOM 的 ini，主侧一个键都读不到 ⇒ 仍听 55980、上游仍 127.0.0.1:55960/55970、限速仍 5，日志无 WARN（原版由系统 API 正常解析）；②`DataServerAddress = \"10.0.0.1\"` 带引号时主侧把引号当主机名一部分；③值尾 `; 注释` 被并入值；④路径基准不同（主侧恒 exe 目录）⇒ 同一份 ini 放两处时两个二进制读的是不同文件；⑤长于 15 字符的地址原版被截断、主侧不截断（主侧更宽，属原版缺陷）。第一轮 P3 行的方向正确，只是\"需剥离 BOM/支持 UTF-16\"的建议现在仍未落地。",
+      "todo": "IniDocument.cs:16 之前加 BOM 探测（UTF-16LE/BE、UTF-8 BOM 跳过）；IniDocument.cs:37 剥双引号并按行尾 `;` 截断；ChatServerOptions.Load（:27 之后）对本仓认识的键缺失时 log.Warn。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-05",
+      "feature": "PACKET_LOG 全帧 wire/decoded 落盘与明文/磁盘留存风险",
+      "original": {"evidence": "pseudo/0x140009540.c:29（只 `sub_140013930(&unk_1404BE460, hWnd_0)` 注册日志设施）、:37-73（ini 无抓包开关）", "behavior": "原版只有 LOG/MESSAGE_LOG/(被丢弃的)BANNED_IP 三个槽，不存在每帧 wire+decoded 双份 hex 的抓包设施，也没有开关。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerOptions.cs:21, 31; src/ChatServer.ini:27; src/ServerLog.cs:27, 37, 50-53, 163-169; src/ChatServerHost.cs:352-356, 456-458, 545", "behavior": "`EnablePacketLog` 代码缺省 false、随包 ini 显式 0；`ServerLog.Packet` 未启用时直接 return 不写盘；但 PACKET_LOG 目录在构造时无条件创建（:37），三处调用点在关闭状态仍无条件拼 hex 字符串再传入。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮登记的风险已闭合：默认不写盘 ⇒ 聊天明文不留第二份、无 IO 放大；该设施为主侧独有诊断能力，关闭时对客户端/上游零可观察差异。两处残留属整洁/开销：空目录仍被创建（原版目录集合无它）、关闭时每帧仍多两次 hex 分配。开启后双份明文落 PACKET_LOG/yyyy-MM-dd.txt 且 AutoFlush=true（:167），届时留存风险才成立，且是显式运维选择。MESSAGE_LOG 无条件写聊天正文属原版同构行为，不在本条。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-06",
+      "feature": "TCP_NODELAY（客户端口与上游口的 Nagle 策略）",
+      "original": {"evidence": "全量伪码检索 ida_pseudo/ChatServer_pseudo/shard_*.json（4,097 函数）对 `setsockopt|WSAIoctl|TCP_NODELAY|FIONREAD` 零命中；pseudo/0x1400161a0.c:37-96 接受路径只有 closesocket 与对象登记", "behavior": "从不调用 setsockopt/WSAIoctl ⇒ 沿用 Winsock 默认 Nagle 开启，连续小回帧可能被 TCP 合并成段，未确认小包最多等约 40ms。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:235; src/UpstreamConnection.cs:41", "behavior": "客户端 accepted socket 与两条上游连接都显式 `NoDelay = true`，每帧立即出栈。"},
+      "status": "有差",
+      "severity": "低",
+      "impact": "只改 TCP 分段与时延，**不改字节流内容**：活体 A/B 的 `*_wire` 上线帧仍 BYTE-IDENTICAL（探针按帧头精确读长度、重装配后逐字相同），协议兼容无损。可观察面：主侧成员更新/回声少一次 Nagle 等待，抓包是一帧一段，原版可能多帧同段 ⇒ 按\"1 段=1 帧\"计数的取证脚本会与原版口径不同。第一轮 P3 行方向正确，现在仍未复刻（也不建议复刻）。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-07",
+      "feature": "每秒限速窗口起点（首包触发重置 vs 连接时刻起算）",
+      "original": {"evidence": "pseudo/0x140016d90.c:10-11（AddClient 时 `obj+332=0`、`obj+328=GetTickCount()`）; pseudo/0x140014870.c:71-89（`if(GetTickCount()-obj+328>0x3E8){+332=0;+328=GetTickCount();} ++(+332); if(+332>=dword_14039D2BC){log; return 0;}`）", "behavior": "窗口基线与计数器都在 AddClient 初始化（基线=连接时刻），不是首包才起算；首包只有在连接后已超 1000ms 时才触发滚窗。阈值判 `>=max`，超限 return 0 ⇒ 关 socket。"},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:21-22; src/ChatServerHost.cs:802-822", "behavior": "`RateWindowStartedUtc=DateTime.UtcNow` 在 session 构造时（ChatServerHost.cs:244，accept 后、收包循环前）设定；每包 `>1000ms` 滚窗并把基线置为当前包时刻；`PacketsInWindow >= MaxPacketPerSecond` 时打 `[PacketPerSecond]` 并抛 SessionCloseException 断线。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮写错了：P3 行\"原版=首包触发重置／主侧=连接时刻起算／首包在 0..1s 到达时首个窗口最多少 1s 配额\"不成立——原版基线就在 AddClient 写入 obj+328（0x140016D90 第 11 行），窗口判据 `>0x3E8`、计数 `>=max`、超限断连与主侧逐一同构 ⇒ 两侧都是连接时刻起算，无配额差、无可观察差异。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-08",
+      "feature": "未认证限速日志的 AuthIndex 取值（0 vs -1）",
+      "original": {"evidence": "pseudo/0x140016d90.c:13（`*(_DWORD *)(v2 + 52) = -1;`）; pseudo/0x140014870.c:83-87（日志第 3 参取 `*(_DWORD*)(obj+13*4)`=obj+52）; pseudo/0x14000ac20.c:38, 44, 51（认证成功后 `+52 = atoi(票据文本)`）", "behavior": "连接对象复位时把 AuthIndex(+52) **显式置 -1**（memset 只覆盖 +40..+50 与 +69 段，+52 由该行单独写 -1），未认证触发限速时日志即 `[AuthIndex:-1][Name:]`；认证成功后变成客户端呈上的票据号（原版值域 0..4999）。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:816-819, 660; src/ChatRoomRegistry.cs:401-421", "behavior": "`AuthIndex:{session.AuthSlot?.ToString() ?? \"-1\"}`；AuthSlot 仅在认证成功时写 `(ushort)(token & 0xFFFF)`，而 token 低 16 位就是全局 AuthSlot（ChatRoomRegistry.cs:409）⇒ 未认证打 -1、认证后打 0..4999 槽号。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮 §七 的\"订正\"本身错了（它断言\"原版连接对象清零后是 0，总账的 -1 应改成 0\"），本轮直读 0x140016D90 第 13 行坐实原版就是 -1 ⇒ 主侧 ChatServerHost.cs:819 正确、总账 §八.3 原文保留、该 P3 行应撤销。认证后两侧同为\"客户端呈上的票据号/全局槽号\"且值域一致；票据字段宽度与构造（原版 [32] 放小 index、主侧放 32 位复合 token）属 I 域房间/票据簇，本条不判。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-09",
+      "feature": "断线/未认证断线的对象日志条数与文案",
+      "original": {"evidence": "pseudo/0x140016ec0.c:23-30; pseudo/0x140006200.c:10-29; pseudo/0x140016950.c:21", "behavior": "DelClient 路径固定打第 2 条 `[ObjectManager][%d] DelClient (%s)`（带 obj+24 远端地址）；**仅当 `*(_BYTE*)(obj+40)` 非 0（名字非空）时**才先打第 1 条 `[ObjectManager][%d] DelAccountInfo [AuthIndex:%d][Name:%s]` ⇒ 已认证断线 2 条、未认证断线 1 条。0x140006200(AuthDel) 只在空名时打 `[AuthManager][DelUser] Name -> Invalid Format`，正常删票无日志。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:246, 289, 742-750", "behavior": "finally 里打 1 条 `[ObjectManager][{id}] DelClient`（**不带远端地址**）；已认证离房另打 1 条主侧自造文案 `[Leave] room=.. name=..`；AddClient 带地址（与原版同）。没有 DelAccountInfo 行，也没有 AuthIndex 字段。"},
+      "status": "有差",
+      "severity": "低",
+      "impact": "条数：未认证断线两侧各 1 条（第一轮 P3 行\"未认证断线也打 Logout/AuthDel 两条\"不准确，16EC0 的 DelAccountInfo 被名字判据挡住）；已认证断线两侧各 2 条但内容完全不同。真正可观察的是文案：主侧 DelClient 丢了原版必带的 `(%s)` 远端地址，且无 `DelAccountInfo [AuthIndex][Name]` ⇒ 按原版文案 grep/告警的运维脚本会漏匹配。不影响协议与客户端。",
+      "todo": "ChatServerHost.cs:289 补远端地址（`DelClient ({session?.RemoteEndPoint})`）；ChatServerHost.cs:748 之前按原版条件（RequestedName 非空）补 `[ObjectManager][{id}] DelAccountInfo [AuthIndex:{AuthSlot}][Name:{RequestedName}]`；或在文档明确标注日志文案不追求逐字一致。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-10",
+      "feature": "0x50 重复授权的计数语义（覆盖条目 vs 只加计数）",
+      "original": {"evidence": "pseudo/0x140004930.c:85-131（未命中 ⇒ key=a2、source=a3、`v52=1`、`GetTickCount()`、`v55=1` 插入）、:132-142（命中 ⇒ 只 `*(_DWORD*)(node+96) += 1` 后返回）", "behavior": "同一 IP 再来 0x50 时只把授权计数 +1，来源串、时间戳、放行状态全部保留（第一轮 §二.3\"头错误后 IP 不会被后续 0x50 自动恢复\"的结构根据正在这里）。"},
+      "ours": {"evidence": "S21-ChatServer/src/IpAccessManager.cs:5, 23-40; src/ChatServerHost.cs:459-471, 915-918", "behavior": "命中 ⇒ `existing with { AuthorizationCount = existing.AuthorizationCount + (manual?0:1), Allowed = manual || existing.Allowed }`，Source/UpdatedUtc 保持；未命中 ⇒ 新建 count=1；上游 0x50 走 manual:false；status.json 暴露 AuthorizationCount。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮 P3 行已过时（它写的是 `_entries[address] = new IpAccessEntry(...)` 整条覆盖）；当前源码已改为计数递增、不改写 Source/UpdatedUtc，与原版同构，重复 0x50 既不刷新时间戳也不会把被 Revoke 的 IP 自动放行（`Allowed = manual || existing.Allowed` 保持 false）。唯一附加差：主侧运维入口的 manual allow 只翻放行位、不 +1 计数，这是 GUI `Allow`（0x140006B30 壳设施）的等价物，不参与上游协议。客户端/上游无可观察差异。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-11",
+      "feature": "上游响应发送失败后的房间/票据回滚",
+      "original": {"evidence": "pseudo/0x14000b980.c:58-75（两个 44B 帧无条件各发一次，B740 返回值不参与状态机）、:42-43（只有第二票失败才删第一票）", "behavior": "发送失败不撤销已建房间、已发票据；房由 10s 定时器清扫、票由过期回收。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:494-495, 506-514, 548-564, 718-725; src/ChatRoomRegistry.cs:102-139, 425-430", "behavior": "`TrySendDataServerResponseAsync` 捕获 IO/Socket/Disposed/Cancel 只 log.Warn 并返回 false，不抛回 handler；建房两帧都尝试；邀请与重邀发送失败均不撤销票据；`CreateRoomForUpstream` 建票失败时不删房（交给清扫），仅第二票失败时 `RemoveGrantUnsafe(client.Token)`(:127)。事务型 `CreateRoomWithGrants`(:78-98) 仍回滚，但只被本地台架使用，不在上游 handler 路径。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "第一轮 P3 行描述的\"主侧建房/邀请/重邀发送失败立即回滚\"已被本轮修复改掉 ⇒ 现在与原版同构（房/票留到各自清扫）。可观察面只剩运维计数：status.json 的 roomCount/activeGrantCount（ChatServerHost.cs:923-925）在发送失败后短时偏高，方向与原版一致。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-12",
+      "feature": "上游 58B 注册帧名字字段 [17..55] 的残留区",
+      "original": {"evidence": "pseudo/0x14000bf80.c:11-17（`v1=0xC1`、`:[0]=0x3A`、`:[2]=1`、`:[3..4]=word_14039D2B4`、`strcpy_s(&:[5],0x32,\"ChatServer\")`、`v3=-3(0xFFFD)`、58B → `sub_140009FF0(&unk_14029D220)`=EX 路）、pseudo/0x14000b6b0.c:11-17（同构 → `unk_14019D1C0`=Join 路）; S21-ChatServer/docs/ChatServer_现状总账_2026-09-17.md:79（活体定案：差全在名字字段 [16..55]，25–28/32–36 像指针、48=0x0A）", "behavior": "55 字节栈数组从未整体初始化，strcpy_s 只覆盖帧 [6..15]（\"ChatServer\"+NUL）⇒ 帧 [17..55] 原样带出栈残留（活体可见像进程指针的值）。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatProtocol.cs:20-31, 343-349; src/UpstreamConnection.cs:56", "behavior": "`new byte[0x3A]` 全零 + `WriteFixedString` 先 Clear 再写 10 字节 ⇒ 帧 [16..55] 恒 0；两条上游同构造。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "属原版自身缺陷（外发未初始化内存），按硬规则 2 不算主侧缺口。接收端把名字当 C 串读（在 [15] 的 NUL 结束），残留不进入任何字段 ⇒ EX/Join 无可观察差异；活体 A/B 已把该差异归因为\"重写按设计清零\"并销案。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-13",
+      "feature": "C4 入站真包的活体证据",
+      "original": {"evidence": "pseudo/0x140014870.c:114-136（C4 支：`sub_14000F5E0(...,a3+v10+3, n3-3)` → `Size=v5+2` → 重构 C2 → 同一 0x14000F180/0x14000F7C0 门）", "behavior": "C4 与 C3 共用同一条 DESX 解密 + 尺寸重构链，只差头/长度宽度与 newSize 偏移。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatDesx.cs:143; src/ChatServerHost.cs:325-334; _ab_chatserver/probe_original*.json（4 份共 30/35 键，客户端侧只有 C1/C2 与 alice_c3_chat_request/alice_c3_chat_echo_wire/bob_c3_chat_delivery_wire）", "behavior": "主侧已实现 C4 入站并按 C2 重构；活体抓帧里没有任何一帧 C4 入站样本，只有自测（SelfTest/GapRegressionSelfTest 的 C3/C4 往返）。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "现状：不能写\"C4 入站与活体原版逐字一致\"，只能写\"与 C3 共用同一已验证链 + 自测通过\"——第一轮 §八.1 的挂账仍然成立。缺的证据：原版进程接收 C4 帧的活体抓帧（含回帧尺寸怪癖）。风险面有限（原生客户端 0x00/0x04 用 C1/C3，C4 主要是服务端→客户端大帧）。最小取证动作：用 OriginalCompatibilityProbe 把 alice 的 0x04 帧按 C4 封装（ChatDesx.WrapClientFrame 已支持 C3/C4），对原版与重写各跑一次，比对重构后的 dispatch head 与回帧长度。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-14",
+      "feature": "0x50 IP 授权帧的真实生产者",
+      "original": {"evidence": "pseudo/0x140004930.c:66-68, 92-97（入参 a2=IP 串、a3=来源串，均按 j_strlen）; pseudo/0x14000bf20（同一 handler 同时挂 EX `unk_14029D220` 与 Join `unk_14019D1C0`，只按 head 分发、无来源参数）; pseudo/0x140009540.c:30-48", "behavior": "ChatServer 只能看到\"某条上游送来 C1 ..50 + 16B IP + 来源串\"，二进制内部无法区分发送方。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatProtocol.cs:71-104; src/OriginalCompatibilityProbe.cs:95; _ab_chatserver/probe_original*.json 的 ip_authorization 键（Direction=probe-to-target）; S21-JoinServer/src/JoinProtocol.cs:50, 841（同值不同族：ConnectServer 登录回包）; S21-DataServer/src/DataServerHost.cs:314（0x50=CAnniversaryFamily）", "behavior": "本仓 ChatServer 只有解析器 + 探针自造的生产者；EXDS/JoinServer/DataServer 三个重写里都没有 ChatServer 族 0x50 的构造点。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "\"谁发 0x50\"仍未定，但本轮能新增一条边界事实：至今被观察到的 0x50 全部来自我方探针（A/B 时喂给原版的），所以第一轮 §八.2 的挂账不但没闭合，而且证据面比第一轮描述的更窄。已能排除的候选：本仓重写的 JoinServer/DataServer 里那些 0x50 都是别的协议族。缺的证据与最小动作：①在已有伪码语料 ida_pseudo/EXDataServer_pseudo、ida_pseudo/JoinServer_pseudo 里定位构造 C1 13/35 50 + 16B IP 串的函数（纯静态，可立即执行）；②或对原版 ChatServer↔EXDS 链路 pcap，过滤第 3 字节 0x50。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-15",
+      "feature": "0xA0 建房失败帧的精确字段是否仍需活体抓帧",
+      "original": {"evidence": "pseudo/0x14000b980.c:22-29（v5=-63/n44=44/v7=-96/v8=0，v2=v3=v4=0 初值）、:31-44（v4=建房返回、v2/v3=两张票的 AuthIndex、第二票失败才删第一票）、:58-74（v10/v11=名字互换、v12/v13=playerId/serverId、v9=v4、v14=v2 或 v3、v8=(v2>=0)/(v3>=0)、v15=0/1，两次 B740）", "behavior": "失败不是统一 success=0：空名 ⇒ v4=0、v2=v3=0 ⇒ 两帧都 success=1/auth=0；房满 ⇒ v4=-1（写进 u16 变 0xFFFF）而两票仍可成功；只失败第二票 ⇒ 第二帧 success=0 且第一票被删。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:102-139; src/ChatProtocol.cs:106-137; src/ChatServerHost.cs:480-497; S21-EXDataServer/src/ExProtocol.cs:306-314（EX 侧读 [3]Result/[4]Room/[6]Name/[16]Friend/[26]Number/[28]Route/[32]Ticket/[40]Type）", "behavior": "CreateRoomForUpstream 复刻初值 quirk：默认 grant Token=0、success=true；房满 ⇒ `roomId=ushort.MaxValue`；第一票失败 ⇒ clientSuccess=false 且第二票保持 0/success=1；第二票失败 ⇒ friendSuccess=false 并删第一票；两帧无条件发出。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "静态层面已同构（初值、删票时机、帧数、字段偏移都对得上），但字节级仍缺活体：4 份原版捕获里只有成功路径的 room_creation 与 authentication_response_1/2 各 1 键，四类失败帧一帧未抓，修复档 line 70-72 也自认没有重启原版做失败双跑 ⇒ 第一轮 §八.3 未闭合。风险有限（EX 侧解析字段位置两侧一致、失败触发面罕见）。最小取证动作（不需新工具）：①用现有探针把 0xA0 两名字之一置空即可立刻触发并抓两帧 44B，比对 [3]/[4..5]/[32..35]/[36..39]/[40]；②房满/Auth 满需连开 5000 房或连发 5000 票，可用同一探针循环造。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-16",
+      "feature": "原版 30s 空闲回收后的 socket 归属（句柄是否真泄漏）",
+      "original": {"evidence": "pseudo/0x1400067c0.c:17-41（1s tick 扫 0..9999，`GetTickCount()-obj+64 > 0x7530` ⇒ 打 `30 second checked. close handle : %d` 再 `sub_140016EC0(i)`）; pseudo/0x140016ec0.c:31-32（`obj+4=0` 后 `sub_1400170C0(i)`）; pseudo/0x1400170c0.c:9-18（只把 (i,0,tick) 回写空闲表）; pseudo/0x1400158c0.c:12-19（全语料里唯一的客户端 closesocket，调用方只有 0x140015240/15a60/15cc0/161a0，回收链不在其中）; pseudo/0x140016950.c:19（槽位复用时 `*(_QWORD*)(v5+16)=s` 直接覆盖旧句柄）", "behavior": "回收链 0x1400067C0 → 0x140016EC0 → 0x1400170C0 全程不 closesocket，只把对象标记为空闲；旧 SOCKET 句柄留在 obj+16，槽被复用后直接被新句柄覆盖 ⇒ 静态可断定旧句柄失去引用、无人关闭（僵尸连接）。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:442-445, 288; src/ClientSession.cs:60-65", "behavior": "同样打 `30 second checked. close handle : {id}` 后 `session.Client.Dispose()`；断线 finally 里再 Dispose 一次 ⇒ socket 真被关闭。"},
+      "status": "加严",
+      "severity": "",
+      "impact": "触发条件=客户端 30s 不发 0x05。静态伪码足以证明\"回收链不关 socket\"（这是原版缺陷，按硬规则 2 不写 todo、不登记为主侧缺口）；但\"句柄是否真泄漏到进程句柄表/客户端侧仍显示 ESTABLISHED\"仍需活体：启动原版 + 连一个客户端 + 静默 31s，再 `netstat -ano | findstr <pid>` 与任务管理器句柄数复验（预期原版的连接不消失、句柄数不减），对照主侧两者都归零。另需注意一个静态无法排除的次生风险：若旧 socket 的完成包在槽位被复用后才返回，0x1400158C0 按 index 关的是**新**句柄——只能靠活体验证是否真会发生。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-17",
+      "feature": "0x02 第 7 字节样本充分性",
+      "original": {"evidence": "_ab_chatserver/probe_original.json / probe_original_2026-10-23.json / probe_original_2026-10-23_r2.json / probe_original_2026-10-23_final.json 的 alice/bob/bob_rejoined member_list 与其 _wire（本轮逐帧解析：bytes[4..5]=0/1/2、[6]=1/2/2、**[7]=0x00 共 24/24 个样本**）; pseudo/0x14000af70.c:20-42（该字节是不可达填充）", "behavior": "原版根本不写第 7 字节，发的是栈上填充位的当前值。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatProtocol.cs:289-295（重写侧同键 24 个样本也全 0x00）", "behavior": "恒 0。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "第一轮 §八.5 说\"A/B 只有一次样本\"——数量已不足为凭：现在有 4 轮 × 3 帧 × 2（wire/decoded）= 24 个原版样本，全为 0x00。但样本再多也区分不了\"栈恰好为 0\"与\"固定写 0\"，因为静态已证明该位无写路径（0x14000AF70 从不赋值 +47），而 0..9999 槽号写入的是 [4..5]。要彻底区分只能在同一房反复进出几十次看是否出现非 0（属原版缺陷，不建议做）。结论：不影响任何功能判定，只影响\"BYTE-IDENTICAL 是否能证明该位语义\"这一措辞。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-18",
+      "feature": "GUI「Save IPS」分支反编译是否错位",
+      "original": {"evidence": "pseudo/0x140006b30.c:460-529（`if (*(_BYTE*)(node+140) == 1)` ⇒ 只推进红黑树后继、不写；`else` ⇒ `sub_14000C370(&unk_14039D400, 2, \"*%s\", ip)`；循环后 MessageBox `Save IPS sucefully`）", "behavior": "静态读出：Status(+140)==1（放行中）的 IP 被**跳过**，非 1 的以 `*` 前缀写到第 3 个日志槽。与\"保存放行列表\"的直觉相反。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:856-890（ip-control.request：allow/revoke/clear）与 :915-918（status.json 暴露 ipAccess 列表含 Allowed/AuthorizationCount）", "behavior": "主侧没有 Save IPS 等价物，改为请求文件 + status.json 快照；不存在把 IP 列表落盘的动作。"},
+      "status": "未复刻",
+      "severity": "",
+      "impact": "属原版 GUI/对话框壳设施，不属于聊天服务语义，无论分支是否错位都不影响协议与主侧判定。可静态确定的只有\"写到哪个槽、带不带 `*`\"；\"错位\"这一问法仍需活体：原版 GUI 点一次 Save IPS，看该日志文件里出现的到底是放行中的 IP 还是被吊销的 IP。补充一条否定证据：全 ChatServer 伪码里搜不到 `AllowableIpList`，而 dump/AllowableIpList.txt 内容是 `0 / \"127.0.0.1\" / end`（带引号的三行格式），说明那份文件不是本 GUI 分支的产物，不能当本项证据。日志槽数是否容得下第 3 槽由 F 域判定，本条不重判。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-19",
+      "feature": "LOG/MESSAGE_LOG 的 ACP 编码与中文样本",
+      "original": {"evidence": "pseudo/0x14000b980.c:32-57 等全部日志调用只传 char*（0x140017240/0x14000C370），字符集完全由进程 ACP 决定（简中=936 未坐实）", "behavior": "原版把收到的原始 char 字节直接落到 LOG/MESSAGE_LOG，非 ASCII 字节按系统 ACP 呈现。"},
+      "ours": {"evidence": "S21-ChatServer/src/ServerLog.cs:27, 33, 61-63, 126; src/MessageLog.cs:33-66, 133; src/ChatProtocol.cs:18, 332-341", "behavior": "协议串一律 Latin1 解码（单字节 1:1），legacy 模式主 LOG 与 MESSAGE_LOG 都用 Latin1 写回 ⇒ 输入字节可原样还原；非 legacy（缺省）主 LOG 用 UTF-8。控制台 `Console.OutputEncoding=UTF8`（Program.cs:23）。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "第一轮 §八.7 未闭合：4 份 A/B 捕获的名字全是 Alice/Bob，没有任何中文/0x80-0xFF 样本。静态能说的是\"主侧 legacy 模式在字节层面可 1:1 还原 GBK/936 正文（Latin1 往返）\"，但这与原版 ACP 是否等价仍需一份活体中文样本对拍；非 legacy 缺省下主 LOG 是 UTF-8，中文行字节必然与原版不同 ⇒ 按原版日志做检索/告警的脚本对中文会失配。最小取证动作：原版与重写各跑一次 0x04 正文塞 GBK \"测试\" 的聊天，比对 `MESSAGE_LOG/yyyy-MM-dd.txt` 与 `LOG` 同 `HH:MM:SS` 行的原始字节。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-20",
+      "feature": "真实客户端是否会发 0x38 或 size<3 的短帧",
+      "original": {"evidence": "pseudo/0x140014870.c:22（`a3[2304] < 3` 直接 return 1）、:40-51（`n3 < 3` ⇒ 打 `[SocketManager] [1] Protocol size error (Index,Header,Size,Head)` 后 return 1，**不关连接、不消费字节**）、:34-35 与 :159-167（非 C1..C4 ⇒ 已认证只记 Protocol header error；未认证调 0x140004400 后 return 0 关连接）", "behavior": "短帧挂起、非法头关闭；0x38 走非法头分支。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:86-101（非 C1..C4 置 InvalidHeaderRejected 并抛；`_waitOnShortSize && packetSize < headerSize` ⇒ return false 保留缓冲）; src/ClientSession.cs:17（客户端口 waitOnShortSize:true）; src/ChatServerHost.cs:269-278（只有 InvalidDataException + 未认证 + InvalidHeaderRejected 才 Revoke）", "behavior": "短帧不消费字节、不主动断线（与原版 return 1 同构）；0x38 按非法头断线，且只有未认证时才连带动 IP 放行状态。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "实现口径本轮已可静态判为与原版同构（H 域判几何校验、G 域判 IP 处置范围，此处不重判），但\"真实客户端是否会发出这两类帧\"仍无证据：4 份 A/B 里的入站帧全部由探针合成（Direction=probe-to-target），没有一条来自真实 GameClient ⇒ 这两条路径的实际触发面未知，也就无法给它们定风险等级。最小取证动作：真机 S21 客户端连原版 55980，pcap/ETW 统计入站首字节与 size 字段分布；或按第一轮 §八.8 用异常帧探针（0x38、size=2）直接喂原版，观察它是否保连接、是否清 IP。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-21",
+      "feature": "Join 来源是否代发 0xA0/0xA1",
+      "original": {"evidence": "pseudo/0x14000bf20（两条上游共用、只按 head 分发）; pseudo/0x14000b6b0.c:17 与 pseudo/0x14000bf80.c:17（两条连接的句柄变量 unk_14019D1C0=Join、unk_14029D220=EX）", "behavior": "0xA0/0xA1 从任一路上来都会执行，回帧固定走 EX 连接（unk_14029D220）。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatServerHost.cs:454-517, 534-546; S21-EXDataServer/src/ExProtocol.cs:180, 201; S21-JoinServer/src 全库检索无 0xA0/0xA1 构造点", "behavior": "`HandleUpstreamPacketAsync` 已不再判 `upstream != _dataServer`，两条上游送来的 0xA0/0xA1 都会执行；回帧仍只走 `_dataServer`（与原版固定回 EX 路同构）。本仓只有 EXDS 产生 A0/A1，JoinServer 不产生。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "\"线上 Join 是否代发\"仍无活体证据（原版 ChatServer 内部无法区分，本仓重写侧的反向证据只说明本仓不发）。但该项已不再是缺口：主侧现在两路都收 ⇒ 无论答案是\"是\"还是\"否\"，与原版（同样两路都执行）都不再分叉；第一轮 §三.1 G-04 的阻断风险随来源门一起消失。残留唯一分叉点：Join 送来的 A0/A1 其回帧仍走 EXDS，与原版固定 `B740 → unk_14029D220` 完全同构，不算差。最小取证动作：对原版部署的 Join↔ChatServer 链路 pcap，看是否出现 head 0xA0/0xA1。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-22",
+      "feature": "重复 0xA2 重邀在 EXDS/GS 侧的幂等性",
+      "original": {"evidence": "pseudo/0x14000a660（发 A2 后把房状态置 2）、pseudo/0x140012bd0.c:27-39（只有对应槽新增成员才 `*(_BYTE*)(a1+180/181)=1` 复位）、pseudo/0x140006200.c:12-23（AuthDel 不碰房状态）", "behavior": "原版是\"一次性\"重邀：票删了也不会再触发第二条 A2。因此重复 A2 场景在原版侧本就不该发生，EXDS/GS 是否有去重状态在 ChatServer 二进制内无从判断。"},
+      "ours": {"evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:212, 273-277, 425-430; S21-EXDataServer/src/EXDataServerHost.cs:386-388, 1092-1120; S21-EXDataServer/src/ExProtocol.cs:316-317", "behavior": "主侧 ChatServer 已只在成员真正入房时复位状态（不再周期性重发）。下游：EXDS 的 `HandleChatRoomReinvitationAsync` 对每条 A2 无条件 `Find(name)` 后再发一条 `BuildChatRoomCreateResult(type:2)`，**没有任何去重/计数状态**（房号被当作路由索引，ExProtocol.cs:316）；GS 侧对重复推送是否幂等未见证据。"},
+      "status": "证据不足",
+      "severity": "",
+      "impact": "可确定的部分：本仓 EXDS 对重复 A2 是\"照单全转\"，若上游真出现重复 A2，玩家会收到重复的建房/上线票据推送 ⇒ 幂等性风险不在 ChatServer 而在 EXDS/GS。不能确定的部分：原版 EXDS/GS 是否去重、GS 是否覆盖旧票据。由于主侧 ChatServer 已不再周期性重发，该风险不再由我方触发 ⇒ 第一轮 §八.10 可降级为\"下游观察项\"。最小取证动作：在原版 ChatServer + 原版 EXDS 环境里对同一离线成员手工连发两条 A2，看 GS/客户端是否收到两次 type=2 结果；或读 ida_pseudo/EXDataServer_pseudo 中 friend 0xA2 handler 是否带状态。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-L-23",
+      "feature": "旧册「202 函数/15 文件/100% 注释」这类文档失真是否已修",
+      "original": {"evidence": "_功能面对照/16-ChatServer…_2026-10-24.md:212（§七 判定 00 册\"202 函数/15 源文件/100% 注释\"过时，实际 17 个 .cs/4,780 行，仍列已删除的 AuthenticationRejectedException.cs）与 :239（§九.6 建议重生成）", "behavior": "第一轮要求按当前源码重跑该册。"},
+      "ours": {"evidence": "_函数对照表/S21-ChatServer/00-模块总览.md:3, 7, 13-32; _函数对照表/S21-ChatServer/10-当前源码索引.md:3-5; 实测 ls S21-ChatServer/src/*.cs = 20 个", "behavior": "00 册现写\"20 个 C# 文件 / 284 个 Roslyn 语法成员\"，:7 明确\"旧版 202 函数 / 15 文件 / 100% 注释结论废止\"，:13-32 的文件表 20 行与实测一致（含 ChatDesx/MessageLog/SessionCloseException，已无 AuthenticationRejectedException）；10 册同口径且标注\"解析错误文件数 0\"、\"数量不等于原版函数数量，也不表示语义对齐覆盖率\"。两册 mtime 2026-10-24 11:19。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "已闭合，且比第一轮的要求做得更严（显式废止旧结论 + 声明成员数≠原版函数数≠覆盖率）。两点残留：①\"20 个文件\"只统计 S21-ChatServer/src，不含 Common/Protocol/src 共享协议库（MuPacketFrame/MuPacketHeader/MuPacketStreamDecoder），引用者容易误读为全部依赖；②旧册 01–09 仍是修复前底稿，只在 00 册一句话降级，逐条引用 01–09 的行号仍会漂。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-L-24",
+      "feature": "ChatServer 是否还有 ChatPacketStreamDecoder 之外的公共 MuPacketStreamDecoder/skipLeadingGarbage 路径",
+      "original": {"evidence": "pseudo/0x140014870.c:25-35, 159-168（原版逐字节扫描只认 C1/C2/C3/C4，其余直接判头错误，没有任何\"跳过前导垃圾再重同步\"的逻辑）", "behavior": "上游与客户端共用同一套只认 4 个头的首字节判定，非法头即失败。"},
+      "ours": {"evidence": "S21-ChatServer/src/ClientSession.cs:17; src/UpstreamConnection.cs:137; src/ChatPacketStreamDecoder.cs:86-88; Common/Protocol/src/MuPacketStreamDecoder.cs:7-17; S21-ChatServer/src/SelfTest.cs:9, 46; src/IntegrationSelfTest.cs:99, 843; src/Program.cs:24-34", "behavior": "生产两条路都用私有解码器：客户端口 `new ChatPacketStreamDecoder(maximumPacketSize, waitOnShortSize:true)`，上游口 `new ChatPacketStreamDecoder(maximumPacketSize:0x80000)`；ChatPacketStreamDecoder 根本没有 skipLeadingGarbage 参数，非 C1..C4 直接置 InvalidHeaderRejected 并抛。公共 MuPacketStreamDecoder（缺省 `skipLeadingGarbage = true`）在 ChatServer 里只出现在 --self-test / --integration-test 台架。"},
+      "status": "一致",
+      "severity": "",
+      "impact": "已闭合（第一轮 G-15 建议的\"上游显式 skipLeadingGarbage:false\"已被\"上游改用私有解码器\"替代落实）。skipLeadingGarbage 现在对 ChatServer 运行时零影响：客户端口与上游口都把 0x38/前导垃圾按原版口径判为协议头错误，不再静默重同步。残留仅是台架仍引用公共解码器（SelfTest.cs:9/46、IntegrationSelfTest.cs:99/843），其中 SelfTest.cs:46 还专门验了 strict 模式，属测试自身，不构成主侧行为差异。",
+      "todo": "",
+      "confidence": "高"
+    }
+  ],
+  "coverage": {
+    "considered": 24,
+    "declared_library_or_runtime": ["0x140017240", "0x14000c370", "0x14000cc00", "0x14000ca10", "0x14000cb40", "0x14000c820", "0x14000c8b0"],
+    "still_unjudged": ["0x14000f5e0", "0x14000f180", "0x14000f7c0", "0x140010780", "0x140011510", "0x140012e30", "0x140013100", "0x140013460", "0x140013610", "0x140015240", "0x140015a60", "0x140015cc0", "0x1400161a0", "0x1400165a0", "0x1400166d0", "0x140016860"],
+    "note": "L 域只复验第一轮 §五 P3 与 §八 待证账，不重判 F/G/H/I/J 已认领的簇：0xA0/0xA1/0xA2 字段与失败分支归 I，IP 处置范围归 G，DESX/C4 header 门与接收缓冲 2×max 归 H，上游重连/日志槽数/minidump/legacy 日志/运维面归 F。上列 still_unjudged 均属这些簇或被本轮引用为旁证（0x140015240/0x1400158c0/0x1400161a0 仅用于坐实 closesocket 可达性、0x14000c8b0 系空闲槽选择例程，其对象表语义由 G 域判）。CRT/CryptoPP/std 与静态初始化件不在 L 域范围。"
+  }
+}

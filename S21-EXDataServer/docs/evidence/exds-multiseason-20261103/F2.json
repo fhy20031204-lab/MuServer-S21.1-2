@@ -1,0 +1,165 @@
+{
+  "face": "F2-接入注册与生命周期",
+  "verdicts": {
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::RunAsync@98": {
+      "s95": {"keys": ["DataServer/giocp.cpp::IocpServerStart"], "verdict": "一致", "diff": "单监听+接受循环+停机清退同构；S9.5 一进程三监听(JS/DS/EXDS)且槽表容量=MAX_SERVER*3，主侧单端口20槽（原生0x14）；S9.5 无 status 文件（重写自加运维件，不改协议行为）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:52-95"},
+      "s12": {"keys": ["DataServer/giocp.cpp::IocpServerStart"], "verdict": "一致", "diff": "同 S9.5；S12 主循环在 eDataServer.cpp，监听/接受/清退结构相同", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:52-95"},
+      "s13": {"keys": ["DataServer/SocketManager.cpp::CSocketManager::ServerAcceptThread@587"], "verdict": "一致", "diff": "CreateAcceptThread+WSAAccept 循环等价；S13 同为 20 槽（ServerManager.h:9 MAX_SERVER=20）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/SocketManager.cpp:172-260"},
+      "overall": "一致", "note": "监听/接受/停机四季同构；心跳保活四季皆无——S9.5/S12 的每2秒 MEMB_STAT 巡查(ServerEngine.cpp:150 gObjConnectStatSyncThread)挂在 JoinServer 侧账号表，不是 EXDS 链路保活，主侧无对应职责亦非缺失。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::TrackClient@172": {
+      "s95": {"keys": ["DataServer/giocp.cpp::gObjServerAddSearch"], "verdict": "一致", "diff": "接受后找空槽、无槽即 closesocket 拒绝（S9.5 打 error-L2 : ServerIndex = -1）同构；容量 30(3类共享) vs 20；主侧 _connectionTasks 以槽号为键存在复用竞态（见 defects）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:343-378"},
+      "s12": {"keys": ["DataServer/giocp.cpp::gObjServerAddSearch"], "verdict": "一致", "diff": "同 S9.5（同一 giocp 代码族）", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:343-378"},
+      "s13": {"keys": ["DataServer/SocketManager.cpp::CSocketManager::GetFreeServerIndex@593"], "verdict": "一致", "diff": "GetFreeServerIndex()==-1 即 closesocket，与主侧满员拒接同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/SocketManager.cpp:591-596"},
+      "overall": "一致", "note": "槽位分配与满员拒绝四季同构；S21 槽位数 20 与原生 S13 容量一致，S9.5/S12 容量为三端口共享的可配值，属跨代配置差。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleConnectionAsync@206": {
+      "s95": {"keys": ["DataServer/giocp.cpp::RecvDataParse"], "verdict": "一致", "diff": "接收循环+按 C1/C2 拆帧+坏帧整链拆除同构（S9.5 RecvDataParse 返0→CloseClient 断链，giocp.cpp:544-549/631-635；主侧 InvalidDataException→return 进 finally）；收尾次序同为 socket 先关再做清理（S9.5 CloseClient:965 closesocket→gObjServerDel:990）；S9.5 无 IP 门（本行不扣，见 IpAllowList 行）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:544-549,585-640,965-991"},
+      "s12": {"keys": ["DataServer/giocp.cpp::RecvDataParse"], "verdict": "一致", "diff": "同 S9.5（giocp.cpp:553/596；CloseClient:986→gObjServerDel:1011）", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:553,596-640,986-1011"},
+      "s13": {"keys": ["DataServer/SocketManager.cpp::CSocketManager::OnRecv@423"], "verdict": "一致", "diff": "OnRecv IoSize==0→Disconnect，DataRecv 解析失败→Disconnect→closesocket→DelServer，与主侧解码错断链同构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/SocketManager.cpp:423-455,390-416"},
+      "overall": "一致", "note": "连接壳（读循环/坏帧断链/socket先关再清扫）四季一致；断链清扫的内容差异单列 RemoveServerUsersAsync 行，IP 门单列 IpAllowList 行。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::CloseSlot@294": {
+      "s95": {"keys": ["DataServer/giocp.cpp::CloseClient"], "verdict": "一致", "diff": "清槽+closesocket 同构（S9.5 CloseClient(_PER_SOCKET_CONTEXT) 置 m_Socket=INVALID_SOCKET 后 gObjServerDel）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:965-991"},
+      "s12": {"keys": ["DataServer/giocp.cpp::CloseClient"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:986-1011"},
+      "s13": {"keys": ["DataServer/SocketManager.cpp::CSocketManager::Disconnect@390"], "verdict": "一致", "diff": "closesocket→DelServer(清槽) 次序一致", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/SocketManager.cpp:390-416"},
+      "overall": "一致", "note": "释放跳四季一致；主侧 ReferenceEquals 防双清属重写侧线程安全加固，无行为分歧。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFrameAsync@307": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore"], "verdict": "有差", "diff": "分支集不同：主侧={0x00,0xE1,0x17,0x70,0x71,0x72,0x7C,0xA4,0xBF,default警告}==原生 sub_140003FC0 九路；S9.5={0x00,0x02,0x30-39,0x50-53,0x60-74,0xA0,0xA3,0xA4子码,0xE1/E2/E5/E6/E9/EB,0xF8}，无 0x17/0x7C/0xBF、无外层 0x70-72（其 0x70-0x73 是 E1 端口上直挂的信件族）；S9.5 的 0x02/0x30-39/0x50-53 按 S21 原生伪码也没有→记旧季多实现（台账行88口径），不算主侧缺职责", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300-580; ida_pseudo/EXDataServer_pseudo shard_000 0x140003fc0 cases{0,23,112,113,114,124,164,191,225}"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore"], "verdict": "有差", "diff": "同 S9.5（EDSprotocol.cpp:305 起，case 集合与 0x70-0x73 信件语义相同）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305-580"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::DataServerProtocolCore@40"], "verdict": "有差", "diff": "S13 分派表几十路（0x00-0xBC+E0/E1 壳）；同码 0x17 在 S13=MuHelper 数据读写(DataServerProtocol.cpp:204)、0x72=全服私聊(534)、0x70/0x71=角色上下线登记(528/531)——0x70/0x71 同构对应，0x17/0x72 码撞语义不同；E0/E1 是 CS/ES 外壳而非 S21 的好友隧道", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:40-700,204-213,528-535"},
+      "overall": "有差", "severity": "低", "note": "主侧分支集与原生锚逐路一致；对旧季的分枝差按行88规则裁为旧季多实现/同码异义，主侧无需改动。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleFrameAsync@358": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "外层 0x72『玩家回连=登记+合成0x60走全链』在 S9.5 无此帧（其 0x72=FriendMemoReadReq 信件读取）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:424-427"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（0x72=信件读取）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:430-432"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 0x72=GDGlobalWhisperRecv 私聊；回连场景由 GS 重发 0x70 走 GDConnectCharacterRecv 的 upsert 收敛，但没有『先登记再合成 0x60 跑好友/PMATCHING 全链』这一跳", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:534-536,1999"},
+      "overall": "旧季无对应", "note": "0x72 分支=原生 case 114（4930 登记+v69 合成 0x60：Number@4、名[32..41]、[16]=本连接 ServerCode 低字节），主侧逐字节复刻；三旧季均无对应流程。0x60 链本体归 F1 判。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::HandleRegistrationAsync@391": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "有差", "diff": "S9.5 查重 ServerCode（重复回 Result=0 拒绝）并以帧 Type@3=1/2 区分 GS/ChatServer，GS 注册时还重置全部公会数据 m_bGSHasData=0；主侧按槽覆盖不查重、以 ServerCode==0xFFFD 识别 ChatServer、应答恒 C1 04 00 01——均与原生 case 0 一致（取证-C M1，台账#358改判），差异属跨季语义演进", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:583-630"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "有差", "diff": "同 S9.5（代码逐字相同）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:590-637"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDServerInfoRecv@805"], "verdict": "一致", "diff": "无查重、恒回成功、按槽 SetServerInfo(name,port,code) 同构；S13 应答附 GameServerInfo.ItemCount（DB 读）且无 ChatServer 识别——跨代帧扩展，不影响登记跳结构", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:805-831; ServerManager.cpp:144-153"},
+      "overall": "有差", "severity": "低", "note": "登记跳=先应答后落表。主侧与 S13 同构（不查重/恒成功）；与 S9.5/S12 的查重+Type 字段差异是旧季多出的防重语义，主侧随原生不采纳，双 GS 同码场景行为分叉但不破坏本栈数据一致性。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::ResolveChatServerSlot@1590": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetChatServer"], "verdict": "一致", "diff": "同为每次使用重扫槽表取最低匹配（S9.5 扫 m_State==SS_CHAT 返回最低 i，无则 -1）；识别凭据 0xFFFD vs 状态字属码值差异不作依据", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:2840-2854"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GetChatServer"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:2888-2902"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 DataServer 树内无 ChatServer 概念（全树无 SS_CHAT/GetChatServer），聊天房与聊天服不在此端口", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/（无匹配）"},
+      "overall": "一致", "note": "聊天服定位跳与 S9.5/S12 的 GetChatServer 同构（现扫现取最低位防槽重用陈值，注释即为此设计）；S13 无此职责。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::ResolveServer@1674": {
+      "s95": {"keys": ["DataServer/ServerEngine.cpp::gObjServerAdd"], "verdict": "一致", "diff": "槽位→服务器记录（m_ServerCode/m_State）同构；S9.5 为 g_Server[] 数组直取+gObjServerAdd/Del 维护", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/ServerEngine.cpp:67-94,96-118"},
+      "s12": {"keys": ["DataServer/ServerEngine.cpp::gObjServerAdd"], "verdict": "一致", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/ServerEngine.cpp:67-118"},
+      "s13": {"keys": ["DataServer/Util.cpp::FindServerByCode@145"], "verdict": "一致", "diff": "gServerManager[20] 槽位表+按码查服同构（SetServerInfo:144 落表）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/Util.cpp:145-155; ServerManager.cpp:144-153"},
+      "overall": "一致", "note": "服务器表四季同为『连接槽位→服务器记录』模型；主侧未实现 S13 的 GetServerCodeByName(Util.cpp:138)/FindServerByCode 按码查服不是缺职责——S21 原生栈内路由一律走连接槽位（A0/A1 回显槽号、0x71 门比对本连接码），无按用户查服的消费点。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::EXDataServerHost::RemoveServerUsersAsync@1695": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 EXDS 断链只 gObjServerDel 清槽（giocp.cpp:965-991），逐用户清理只由 0x02 角色关帧触发（记入 0x71 行）；主侧四步断链清扫按原生 sub_140002730 补齐：名字缓存按码清退→好友 0x62 0xFF 广播+节点摘除→组队槽断开+216B 快照重播→EXEC WZ_DeleteWaitPartyMatchingList→商店清扫(a4=1 静默)", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:965-991; ida_pseudo shard_000 0x140002730"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（giocp.cpp:986-1011）", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:986-1011"},
+      "s13": {"keys": ["DataServer/ServerManager.cpp::CServerManager::DelServer@109"], "verdict": "有差", "diff": "同属断链清扫：S13 按 ServerCode 清 character/guild-matching/party-matching 内存表（133-141 行五次 Clear*），但无好友 0x62 下线广播、无组队槽快照重播、无等待行 SQL、无商店清扫；主侧四步全做且与原生 2730 步序一致；另原生从不释放 960B 用户节点、主侧删除节点并合并 _members 扫描，属刻意的更严生命周期（有意偏离）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/ServerManager.cpp:109-141"},
+      "overall": "有差", "severity": "低", "note": "断链清扫主侧为原生忠实超集：S9.5/S12 断链不清用户（依赖 0x02 逐个关），S13 只清内存表不广播不落库；好友 0x62 广播帧本体归 F1，本行判清退跳。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::IpAllowList::Load@2084": {
+      "s95": {"keys": ["DataServer/ServerEngine.cpp::LoadAllowableIpList"], "verdict": "一致", "diff": "同为启动时读名单建表；格式不同（S9.5 用 pugixml 读 IGC_AllowedIPList.xml，DataServer.cpp:107 调用；主侧随原生 S21 的 CMemScript 三行 txt 格式，原生 sub_140001B90 亦读 AllowableIpList.txt），加载即建表行为等价", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/ServerEngine.cpp:119-143; DataServer.cpp:107"},
+      "s12": {"keys": ["DataServer/ServerEngine.cpp::LoadAllowableIpList"], "verdict": "一致", "diff": "同 S9.5（eDataServer.cpp:120 读 ./AllowedIPList.ini，内容仍是 XML 语法）", "evidence": "Sources S12/DataServer/DataServer/ServerEngine.cpp:123-147; eDataServer.cpp:120"},
+      "s13": {"keys": ["DataServer/AllowableIpList.cpp::CAllowableIpList::Load@23"], "verdict": "一致", "diff": "同为 CMemScript 三行 token 格式（计数行/逐行地址/end），与主侧解析规则逐条对应（引号剥离、end 截停、计数行跳过）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/AllowableIpList.cpp:23-81; DataServer.cpp:80"},
+      "overall": "一致", "note": "名单加载四季同构；主侧兼容注释行/缺文件回空表（空表=放行一切，保原口径），文件格式随原生 S21 三行 txt。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.cs::IpAllowList::IsAllowed@2123": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 名单只写不读：g_IpList 除加载外全树无消费点，WSAAccept 条件回调传 NULL（giocp.cpp:339），门从未生效", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:337-341; ServerEngine.cpp:15-17"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（g_IpList 只写不读，accept 无校验）", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:337-378"},
+      "s13": {"keys": ["DataServer/AllowableIpList.cpp::CAllowableIpList::CheckAllowableIp@85"], "verdict": "有差", "diff": "S13 门已挂接到 WSAAccept 条件回调（SocketManager.cpp:562 CF_REJECT/CF_ACCEPT）但 CheckAllowableIp 首行 return 1 短路恒放行（AllowableIpList.cpp:86）；主侧非空名单时真拒（HandleConnectionAsync:209-214），空/缺文件放行一切与原口径一致", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/AllowableIpList.cpp:85-96; SocketManager.cpp:558-570"},
+      "overall": "有差", "severity": "低", "note": "三旧季的 IP 门实际全部不生效（9.5/12 死数据、13 自禁用）；主侧为有意启用且空表放行保原口径——比旧季严的偏离已用『空/缺文件=放行』对齐原行为，非原生偏离。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::HandleNameRegistration@50": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "外层 0x70 名字/账号登记在 S9.5 无此帧（其 0x70=FriendMemoSend 信件发送）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:419-421"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（0x70=信件发送）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:424-426"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDConnectCharacterRecv@1955"], "verdict": "有差", "diff": "登记跳同构：命中即 return 不动记录（S13 GetCharacterInfo 命中 return :1958-1961 vs 主侧 4930:11 命中保持）、未命中插入 {name,account,帧序号,本连接 GameServerCode}（InsertCharacterInfo upsert CharacterManager.cpp:59-73）；差异=S13 插入后调 FriendStateRecv(name,0) 向在线好友推 0x62 上线广播，主侧 0x70 无任何推送（原生同构，广播由外层 0x72/内层 0x60 承担）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1955-1975; CSProtocol.cpp:593-631"},
+      "overall": "有差", "severity": "低", "note": "『命中不动、未命中插四元组』的登记语义与 S13 完全对应（且这是 0x71 门可信的前提）；S13 的上线广播在 S21 由 0x72/0x60 链承担，广播帧本体归 F1。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::HandlePlayerOfflineAsync@106": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"], "verdict": "有差", "diff": "同业务动作（角色下线→组队匹配清退+等待行 SQL 删除+好友下线广播+状态摘除）：S9.5 无名字缓存门直接执行（m_PartyMatchingEDS.DisconnectMember+EXEC IGC_DeleteWaitPartyMatchingList+FriendClose），主侧三重门（缓存命中+帧序号+本连接 ServerCode，原生 FC0:142-143）不过门则零副作用；S9.5 多公会成员清退+关帧向全网 GS 重放，少商店清扫（无该子系统）；过程前缀 IGC_ vs WZ_ 为世代命名差", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:632-668"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"], "verdict": "有差", "diff": "同 S9.5（代码逐字相同）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:640-676"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDDisconnectCharacterRecv@1977"], "verdict": "有差", "diff": "三重门同构（记录命中+帧序号==登记值+GameServerCode==本连接码，:1983-1993）；但 S13 命中后仅 RemoveCharacterInfo+FriendStateRecv(name,1) 好友下线广播，主侧再跑四步（缓存擦除、组队槽断开+快照重播、EXEC WZ_DeleteWaitPartyMatchingList、商店静默清扫）——S13 的组队匹配清退只在 DelServer 按 ServerCode 整批做，无单角色等待行 SQL", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:1977-1999"},
+      "overall": "有差", "severity": "低", "note": "下线跳主侧为原生五步忠实复刻；S13 门控同构但清退覆盖窄，S9.5/S12 无门控但多公会重放——门控与步骤差异均为世代演进，主侧随原生锚。0x62 广播帧本体归 F1。", "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::HandlePartyFamilyAsync@186": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 EXDS 分派表无 case 0x17（组队移交由 GS 侧自理）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:300-580"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:305-580"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 有 case 0x17 但语义=MuHelper 数据读写（GDHelperDataRecv/GDHelperDataSaveRecv），码撞语义不同，不构成对应", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:204-213"},
+      "overall": "旧季无对应", "note": "0x17 外层族为原生 S21 的 PMATCHING 续作（sub_140003FC0 case 23：子码经 C1?3:4 定位，{00,01} 两支、其余静默）；主侧与原生逐点一致，三旧季无此职责。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::HandlePartyStateAsync@211": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应帧/函数", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:（无 case 0x17）"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无对应帧/函数", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:（无 case 0x17）"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "0x17/00 在 S13=GDHelperDataRecv，语义不同", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:207-210"},
+      "overall": "旧季无对应", "note": "0x17/00=按成员名定位队伍槽、非队长时写槽+37=(帧17!=0) 并重播 216B 快照（原生 FC0:118-136→FB90），队长请求零副作用；主侧一致。"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::HandlePartyHandoverAsync@245": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应帧/函数", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:（无 case 0x17）"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无对应帧/函数", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:（无 case 0x17）"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "无对应帧/函数（S13 组队匹配走 PartyMatching.cpp 独立协议，无跨服移交协调帧）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:204-213"},
+      "overall": "旧季无对应", "note": "0x17/01=双槽号<5+ occupied/connected 门→同服判1带目标编号/跨服判2在请求槽盖章并把 14B 应答发请求者槽；四路全回 14B（原生 DB40:22-83，含 N-9 修正：请求者节点缺失时判 0）。主侧与原生一致，三旧季无此职责。"
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::TryParseRegistration@45": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "一致", "diff": "字段窗一致：h(3)+Type@3+Port@4..5+ServerName[50]@6..55+ServerCode@56..57（SDHP_SERVERINFO，prodef.h:215-224）；[3] 语义差（S9.5 Type=1/2 vs 主侧 Id 无读者）、[60] 主侧随原生读 Code60 而 S9.5 不读、[58..59] 两侧同为无读者", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/prodef.h:215-224; EDSprotocol.cpp:583-590"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "一致", "diff": "同 S9.5（prodef.h:224-232 逐字段相同）", "evidence": "Sources S12/DataServer/DataServer/prodef.h:224-232"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDServerInfoRecv@805"], "verdict": "一致", "diff": "SDHP_SERVER_INFO_RECV（DataServerProtocol.h:123-130）同窗少尾部（无 ServerVIP/MaxHWIDUseCount），type@3/port@4/name[50]@6/code@56 逐字段对齐；跨代帧长差不算缺字段", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.h:123-130"},
+      "overall": "一致", "note": "注册帧解析四季同窗（名@6/端口@4/服码@56）；主侧解析失败仅拒登记仍已先回 ack，与原生 case 0 的『先答后读』次序一致。"
+    },
+    "S21-EXDataServer/src/ExProtocol.cs::ExProtocol::BuildRegistrationAck@66": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "有差", "diff": "S9.5 应答为 SDHP_RESULT 5B 带判定位（重复码回 Result=0），主侧恒 4B 常量 C1 04 00 01（=原生 0x010004C1，无判定位）；跨代帧长差+判定语义差，主侧随原生", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:583-630"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::ExDataServerLogin"], "verdict": "有差", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:590-637"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDServerInfoRecv@805"], "verdict": "一致", "diff": "恒成功应答同构（S13 result=1 恒定）；S13 应答附 ItemCount 字段（GameServerInfo 表读数）为跨代扩展", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:807-827"},
+      "overall": "有差", "severity": "低", "note": "ack 语义分歧只存在于 S9.5/S12（可回失败），S13 与主侧同为恒成功；主侧帧型与原生锚一致，无改动项。", "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Extra.cs::ExProtocol::ParseNameRegistration@39": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无此帧（S9.5 0x70=信件发送帧，FHP_FRIEND_MEMO_SEND）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:419-421"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:424-426"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDConnectCharacterRecv@1955"], "verdict": "一致", "diff": "语义字段集等价（账号+名字+帧序号，均 11B 定长）；布局跨代差：S13 name@[17..27]/account@[6..16]/index@4（SDHP_CONNECT_CHARACTER_RECV），主侧随原生 name@[32..42]/account@[6..16]/serial@4 且多 token@24+portal@40（S13 无 token 区段）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.h:537-543"},
+      "overall": "一致", "note": "0x70 解析随原生读 {名@32(11), 账号@6(11), token@24(8), 序号@4, portal@40}；S13 同语义字段组但帧更紧凑、名字窗前移，属跨代布局差；主侧 portal 解出未消费与原生一致。"
+    },
+    "S21-EXDataServer/src/ExProtocol.Extra.cs::ExProtocol::ParsePlayerOffline@61": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"], "verdict": "有差", "diff": "同为『GS 通报角色下线』帧但字段窗完全不同：S9.5 SDHP_USERCLOSE=CharName[10]@3+GuildName[8]@13+Type@15（EDSprotocol.h:21-27，Type 驱动公会清退分支），主侧随原生=序号@4+名@17(10B)+商店令牌@24（驱动 0x71 门与商店清扫）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:21-27; EDSprotocol.cpp:632-640"},
+      "s12": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"], "verdict": "有差", "diff": "同 S9.5（EDSprotocol.h:21-27 相同结构）", "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:21-27"},
+      "s13": {"keys": ["DataServer/DataServerProtocol.cpp::GDDisconnectCharacterRecv@1977"], "verdict": "一致", "diff": "序号@4 与名@17 两窗逐字节对齐（SDHP_DISCONNECT_CHARACTER_RECV h3+index@4+account[11]@6+name[11]@17）；主侧多读 shopToken@24 且不读 account@6，S13 亦不消费 account——跨代字段差", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.h:545-551"},
+      "overall": "有差", "severity": "低", "note": "下线帧解析与 S13 对齐、与 S9.5/S12 仅同业务不同线型；主侧字段集=原生 case 113 所读，无增减。", "todo": ""
+    },
+    "S21-EXDataServer/src/ExServerState.cs::NameCache::TryGet@51": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无『名字/账号/序号/服码』缓存表（::i 等价物不存在；在线角色状态散在 FriendSystemEDS/PartyMatchingEDS 内部表）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/（无对应表）"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": "Sources S12/DataServer/DataServer/（无对应表）"},
+      "s13": {"keys": ["DataServer/CharacterManager.cpp::CCharacterManager::GetCharacterInfo@33"], "verdict": "一致", "diff": "小写键 map 查找、miss 返 0 同构（S13 先 tolower 再 find，CharacterManager.cpp:36-52）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CharacterManager.cpp:33-52"},
+      "overall": "一致", "note": "名字缓存查找与 S13 GetCharacterInfo 同构（主侧 OrdinalIgnoreCase 字典等价小写键 map）；9.5/12 无此表故 0x70/0x71 亦无（已在上文两行登记）。"
+    },
+    "S21-EXDataServer/src/ExServerState.cs::NameCache::Upsert@63": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/（无对应表）"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表", "evidence": "Sources S12/DataServer/DataServer/（无对应表）"},
+      "s13": {"keys": ["DataServer/CharacterManager.cpp::CCharacterManager::InsertCharacterInfo@59"], "verdict": "一致", "diff": "小写键命中覆盖/未命中插入同构（it->second = CharacterInfo 覆盖分支，CharacterManager.cpp:65-73）；与主侧 0x70『命中不动』门配合后行为一致（命中时 0x70 先 return，覆盖分支仅在 0x72/0x60 路径等效触发）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CharacterManager.cpp:59-75"},
+      "overall": "一致", "note": "插入/覆盖原语与 S13 同构；主侧空名拒插是对 sub_140002AC0 语义的安全化，不构成行为分歧。"
+    },
+    "S21-EXDataServer/src/ExServerState.cs::NameCache::Remove@74": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/（无对应表）"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表", "evidence": "Sources S12/DataServer/DataServer/（无对应表）"},
+      "s13": {"keys": ["DataServer/CharacterManager.cpp::CCharacterManager::RemoveCharacterInfo@77"], "verdict": "一致", "diff": "按名摘除同构（小写键 erase）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CharacterManager.cpp:77-95"},
+      "overall": "一致", "note": "单名摘除与 S13 同构；主侧在 0x71 第一步调用，对应原生 sub_140002DD0。"
+    },
+    "S21-EXDataServer/src/ExServerState.cs::NameCache::RemoveByServer@81": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表（S9.5 断链不清用户态）", "evidence": "IGCN-S9.5-完整版/zSources/DataServer/giocp.cpp:965-991"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无对应表", "evidence": "Sources S12/DataServer/DataServer/giocp.cpp:986-1011"},
+      "s13": {"keys": ["DataServer/CharacterManager.cpp::CCharacterManager::ClearServerCharacterInfo@16"], "verdict": "一致", "diff": "按 ServerCode 全表扫除同构（遍历 erase GameServerCode==code 项，CharacterManager.cpp:16-30）；主侧另加『未注册槽回退按 ConnSlot 匹配』与死码槽兜底，比 S13/原生更严（有意偏离，注记不判差）", "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/CharacterManager.cpp:16-30"},
+      "overall": "一致", "note": "按服码清退与 S13 ClearServerCharacterInfo 同构；原生 2730 只按 node+98 服码匹配，双服同码时波及他槽记录为原生固有行为，主侧保持同宽不另行收紧（仅对未注册槽用槽号兜底）。"
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-EXDataServer/src/EXDataServerHost.cs",
+      "line": 195,
+      "severity": "低",
+      "title": "_connectionTasks 以槽号为键，槽复用时旧连接的收尾延续可误删新连接的任务表项",
+      "detail": "TrackClient 用 _connectionTasks[connection.Id]=task 登记、任务完成后 TryRemove(connection.Id)。旧连接 A 的 finally 先释放槽 3，新连接 B 复用槽 3 并登记 _connectionTasks[3]=taskB；此后 A 的 continuation（ExecuteSynchronously 虽通常即时，但与 accept 线程并发）执行 TryRemove(3) 删掉的是 B 的表项。后果仅限停机等待：RunAsync 收尾 Task.WhenAll 可能漏等 taskB（其 socket 已在槽表清退中 Dispose，任务会自行退出），无状态损坏。改法：延续里捕获自身 task 并『值相等才移除』（如 TryRemove 前比对 _connectionTasks.TryGetValue(connection.Id, out var t)&&ReferenceEquals(t, ownTask)），或改以 connection 实例为键。"
+    }
+  ],
+  "stats": {"functions": 25, "一致": 13, "有差": 8, "我们多实现": 0, "旧季无对应": 4, "证据不足": 0}
+}

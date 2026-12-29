@@ -1,0 +1,22 @@
+============================================================================
+### 0x14043f0e0   (shard: shard_016.json)   长度 636
+============================================================================
+// Hidden C++ exception states: #wind=1
+void __fastcall sub_14043F0E0(__int64 a1)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+
+  EnterCriticalSection(&lpCriticalSection__9);
+  strcpy_s(Destination_6, 0x64u, Source_0);
+  strcat_s(Destination_6, 0x64u, (const char *)(a1 + 52748));
+  sub_14045CCF0(v2, Destination_6);
+  sub_14045D0C0();
+  sub_14045D3F0();
+  strcpy_s(Destination_6, 0x64u, Source_0);
+  strcat_s(Destination_6, 0x64u, (const char *)(a1 + 53260));
+  sub_140437DE0(v3, Destination_6);
+  sub_1404B48B0(3, aServerinfoShop);            // "[ServerInfo] Shop loaded successfully"
+  LeaveCriticalSection(&lpCriticalSection__9);
+}
+

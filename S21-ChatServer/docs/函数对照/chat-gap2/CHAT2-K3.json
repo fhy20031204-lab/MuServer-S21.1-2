@@ -1,0 +1,415 @@
+{
+  "domain": "K3",
+  "title": "S21 ChatServer 第二轮补波 K3：CLog/CMemoryAllocator 日志核心 + CServerDisplayer 显示与目录装配 + 房间表三个未判函数",
+  "functions_considered": [
+    "0x14000c050", "0x14000c080", "0x14000c100", "0x14000c140", "0x14000c370", "0x14000c700",
+    "0x14000c7b0", "0x14000c7e0", "0x14000c8b0", "0x14000ccd0", "0x14000ccf0", "0x14000ce80",
+    "0x140013700", "0x140013890", "0x1400138f0", "0x140013930", "0x1400139a0", "0x140013d30",
+    "0x140012bb0", "0x140012ee0", "0x140013300"
+  ],
+  "verdict_counts": {"一致": 17, "有差": 2, "缺失": 0, "加严": 0, "未复刻": 4, "证据不足": 0},
+  "findings": [
+    {
+      "id": "CHAT2-K3-01",
+      "feature": "日志全局对象的构造与槽位计数器复位",
+      "original": {
+        "evidence": "pseudo/0x14000c050.c:7-8（CLog::CLog：写 CLog vftable，+1080 槽数计数器清 0）；pseudo/0x1400010c0.c:7（CRT 全局初始化里对 &unk_14039D400 调 0x14000c050，故静态调用图不可达）",
+        "behavior": "全局 CLog 单例在 CRT 初始化阶段构造：只把槽位计数器置 0（槽数组 2×536B 位于 +8..+1079），不预开任何文件；槽的启用标记/目录名/日期/句柄都由后续 Open 填。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:27-44（构造：记录 baseDirectory、建目录、EnsureWriterUnsafe 开首槽写入器、new MessageLog）",
+        "behavior": "ServerLog 由 Program 用 using 构造一次（S21-ChatServer/src/Program.cs:49），构造即完成目录与当天文件打开；同样没有预建的第 3 槽结构。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "外部不可观察；两侧都是「单实例、构造只复位状态、文件在首次需要时才打开」。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-02",
+      "feature": "日志槽开启：目录创建、按日期命名日志文件、句柄追加定位",
+      "original": {
+        "evidence": "pseudo/0x14000c140.c:17-23（v4 = a1 + 536*count++ + 8；*(_DWORD*)v4 = a2 即「类型 id 兼启用标记」；strcpy_s(v4+4,0x100,Source)；CreateDirectoryA(v4+4)），pseudo/0x14000c140.c:24-40（GetLocalTime 写 +260/+264/+268 为 day/month/year，wsprintfA \".\\%s\\%04d-%02d-%02d.txt\"，CreateFileA(OPEN_ALWAYS,GENERIC_WRITE,share=FILE_READ_DATA)，失败则 *(_DWORD*)v4=0 停用该槽，成功则 SetFilePointer(FILE_END)，END==-1 时关句柄并停用）",
+        "behavior": "一次 Open = 建目录 + 建当天文件 + 记住日期 + 把写指针移到文件尾（追加语义）。启用标记用的是传入的类型 id（1/2/3），因此 id 为 0 的槽永远不会被打开。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:34-41（LOG / PACKET_LOG / MESSAGE_LOG / BANNED_IP 目录 + 首个写入器）、S21-ChatServer/src/ServerLog.cs:109-137（EnsureWriterUnsafe：按 now.Date 拼 yyyy-MM-dd.txt 并 Open）、S21-ChatServer/src/ServerLog.cs:163-169（FileMode.Append + AutoFlush + NewLine=\"\\r\\n\"）",
+        "behavior": "目录用绝对路径 baseDirectory 下的子目录（原版是相对 CWD 的 \".\\LOG\"），文件同为 yyyy-MM-dd.txt，打开即追加（FileMode.Append 天然定位到 EOF），打开失败被吞掉且下次写入重试。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "运维看到的仍是 LOG / MESSAGE_LOG 两个目录下按日切分的 .txt；相对路径 vs 绝对路径、追加实现方式差异属平台设施，不改变可观察产物。原版「CreateFileA 成功后仍把类型 id 当启用标记、失败即静默停用」的降级方向在主侧同样是不抛异常（ServerLog.cs:128-136）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-03",
+      "feature": "CLog 槽位数量闸门（2 槽）与第 3 槽 BANNED_IP 的真实结局 —— 独立复验 F 路结论",
+      "original": {
+        "evidence": "pseudo/0x14000c140.c:12-15（if(count>=0){ if(count<2){…} } —— 限制值 2 就写在 Open 自己的比较里，没有别的调用者参与），pseudo/0x14000c140.c:17（槽下标取自计数器，槽基址 = 8 + 536*idx，计数器在 +1080 = 8+536*2，即结构体本身只放得下 2 槽），pseudo/0x140013930.c:8-11（依次 Open(&CLog,1,\"LOG\")/Open(&CLog,2,\"MESSAGE_LOG\")/Open(&CLog,3,\"BANNED_IP\")），pseudo/0x14000c370.c:19（写入侧同样按 a2<count 过滤），pseudo/0x140006b30.c:502（禁封 IP 对话框对槽 2 调 C370(...,2,\"*%s\",ip)）",
+        "behavior": "限制者 = CLog::Open(0x14000c140)；限制值 = 2（硬编码立即数，非全局变量，且与 536B×2 的对象布局自洽）。第 1 次 Open 用槽 0(LOG)，第 2 次用槽 1(MESSAGE_LOG)，计数器变 2；第 3 次 Open(BANNED_IP) 因 count<2 不成立整块跳过 ⇒ 不写槽、不 strcpy_s、不 CreateDirectoryA、不 CreateFileA。此后 count 恒为 2，任何对槽 2/3 的写入又被 C370 的 a2<count 拦掉，所以 BANNED_IP 目录一次都不建、一次都不写。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:34-39（额外 Directory.CreateDirectory PACKET_LOG / BANNED_IP），S21-ChatServer/src/MessageLog.cs:19-20（同样再建 MESSAGE_LOG/BANNED_IP），S21-ChatServer/src/ChatServerHost.cs:856-890（ip-control.request 人工放行）、915-918（ipAccess 清单进 status.json）",
+        "behavior": "主侧落盘通道为 LOG(+可选 PACKET_LOG)/MESSAGE_LOG 三个可写流，BANNED_IP 只是空目录（无写入者），禁封/放行状态改由 status.json 的 ipAccess 数组与 ip-control.request 通道承载。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "结论：确认 F 路关于闸门的判断（限制者是 0x14000c140、限制值 2、BANNED_IP 连 CreateDirectoryA 都不执行），不推翻。但对 F 据此把「主侧创建 4 个目录」判 有差/低 一条，本域独立判为 一致：原版少建的目录来自它自身被 2 槽闸门丢弃的缺陷（作业说明第 4 节四条硬规则第 2 条不得记为主侧缺口），主侧多出的 PACKET_LOG 是可关的调试超集（ServerLog.cs:27-42 由 EnablePacketLog 控制）、BANNED_IP 是无写入者的空目录，两者都不构成职责分叉，运维侧也不会因此看到原版有而主侧无的产物。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-04",
+      "feature": "写日志时的跨日检测与日志文件重建",
+      "original": {
+        "evidence": "pseudo/0x14000c370.c:23-34（GetLocalTime 与槽内 +268/+272/+276 的 day/month/year 比较；不同则 CloseHandle 旧句柄并更新三个日期字段），pseudo/0x14000c370.c:35-55（重拼 \".\\%s\\%04d-%02d-%02d.txt\"、CreateFileA、失败停用槽、SetFilePointer(FILE_END) 失败则停用并关句柄）",
+        "behavior": "换日不是靠定时器，而是在每条写入前比较本地日期；跨日即关旧句柄、按新日期重开并追加。日期比较用 GetLocalTime（本地日期）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:60,75-79（每条写前取 DateTime.Now 并 EnsureWriterUnsafe）、109-121（writer is not null && date == now.Date 直接返回，否则 CloseWriterUnsafe + 按新日期 Open），S21-ChatServer/src/MessageLog.cs:61-64,81-96（同一套按日换文件）",
+        "behavior": "同样在写入路径上比较日期（DateTime.Now.Date，本地日期），跨日先 Dispose 再按 yyyy-MM-dd.txt 重开，无独立定时器。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端/上游不可观察；运维观察到的是同一件事：日志按本地日期切文件，换点后第一行写进新文件。两侧都不依赖定时器、都容忍换日打开失败。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-05",
+      "feature": "日志行的渲染与落盘（时间前缀、CRLF、长度上限、失败降级）",
+      "original": {
+        "evidence": "pseudo/0x14000c370.c:57-66（memset Buffer[1024]、_stdio_common_vsprintf_s(...,0x400,Format,va)、memset Str[1024]、wsprintfA Str=\"%02d:%02d:%02d %s\\r\\n\"、strlen 后 WriteFile），pseudo/0x14000c370.c:19-22（槽越界或未启用直接 return），pseudo/0x14000c370.c:50-55,68-71（CreateFileA/SetFilePointer 失败即停用槽并关句柄）",
+        "behavior": "格式 = \"HH:mm:ss <正文>\\r\\n\"，正文由 vsprintf_s 截到 1023B；写失败/打开失败 → 停用该槽（后续该槽不再产生任何日志），进程内不重试。原版缺陷：11 字节前缀 + 最长 1023 字节正文写进 Str[1024]，存在栈溢出边界风险。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:58-63（line = \"HH:mm:ss 正文\" 于 LegacyLogFormat 主日志；默认格式 \"HH:mm:ss.fff [LEVEL] 正文\"）、64-90（锁内 WriteLine，IOException/UnauthorizedAccess/ObjectDisposed 全吞），92-106（控制台回显在锁外），163-169（NewLine=\"\\r\\n\"，AutoFlush）",
+        "behavior": "主侧不截断行长、写失败只吞异常且下一条日志仍会重试打开；级别前缀/毫秒只在默认格式出现，LegacyLogFormat=true 时与原版逐字符同形。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "文案/毫秒/级别前缀/编码差异按判据不算缺口；实际聊天正文 ≤150B 量级，原版的 1024 截断在正常输入下不触发，两侧可观察产物（同一目录同一文件里的时间前缀行）相同。原版「停用后不再重试」在主侧被改成更稳的每写重试（超集，非缺口）。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-06",
+      "feature": "每一条界面行同时镜像进 LOG 日志槽",
+      "original": {
+        "evidence": "pseudo/0x140017240.c:26-31（time64+localtime64_s+asctime_s 取 \"HH:MM:SS\"，vsprintf_s 格式化后 wsprintfA(Str,\"%.8s %s\") 得带 9 字符时间前缀的一行，再调 0x1400139A0(a1=颜色, Str, len)），pseudo/0x1400139a0.c:25（sub_14000C370(&CLog, 0, \"%s\", a3 + 9)）",
+        "behavior": "所有业务侧的日志/界面输出统一走 0x140017240；0x1400139a0 把整行存进界面环后，剥掉前 9 个字符（\"HH:MM:SS \"）再以 LOG 槽 0 落盘，由 C370 重新加它自己的时间前缀 ⇒ 界面显示的每一行都必然进 LOG 文件，且只加一次时间戳。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:46-48（Info/Warn 都进 Write(echo:true)）、78（写文件）与 101（Console.WriteLine 同一 line）、S21-ChatServer/src/ChatServerHost.cs:221,246,464,694,748 等（业务事件一律经 log.Info/log.Warn）",
+        "behavior": "主侧同一条字符串同时写 LOG 文件并回显控制台，无「界面缓冲」与「文件」两套前缀需要剥离。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察等价：运维在 LOG 文件里能看到控制台看到的全部业务事件，反之亦然；不存在原版有而主侧没有的镜像职责。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-07",
+      "feature": "日志文件句柄在对象臂中关闭",
+      "original": {
+        "evidence": "pseudo/0x14000c080.c:10-17（臂：重设 vftable，遍历 count 个槽，启用标记非 0 就 CloseHandle(槽+536 句柄)），pseudo/0x14000c100.c:6-10（deleting 臂调 0x14000c080 后 free；callers 仅自身），pseudo/0x14000c050.c:7（构造者/臂同写 CLog vftable）",
+        "behavior": "关闭职责确实存在，但只有对象被显式臂掉才会跑；全局 CLog 单例无人臂（deleting 臂 0x14000c100 的 callers 只有它自己）⇒ 原版实际不释放这些句柄（原版缺陷，仅记录）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:139-161（CloseWriterUnsafe：Dispose 吞异常）、171-185（Dispose 关主/包写入器并 Dispose MessageLog），S21-ChatServer/src/Program.cs:49（using var log）/79-91（finally 取消并收敛），S21-ChatServer/src/MessageLog.cs:98-120,139-151",
+        "behavior": "退出/停止路径显式 Dispose，写入器带 AutoFlush=true，行不滞留缓冲。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "主侧行为不弱于原版；原版句柄泄漏属其自身缺陷，不构成主侧缺口。运维可观察点：停机后日志文件已刷新可立即读全。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-08",
+      "feature": "MESSAGE_LOG 聊天留档的四行块（INIT / USER_LIST / Name-Room-MSG / END）",
+      "original": {
+        "evidence": "pseudo/0x14000a660.c:74（C370 槽 1，\"=================== INIT =================== \"），:75-89（\"[USER_LIST][0:%s]…[9:%s]\"，十个名字取自房间记录 +48/+59/…/+147 即 10×11B 成员名槽），:89（\"[Name:%s][Room:%d][MSG:%s]\"，取自会话对象 +40 名字 / +56 房间号 / 解密后的正文），:91（END 行）",
+        "behavior": "每条被转发的聊天消息在 MESSAGE_LOG 里留下 4 行：块首、当时 10 个成员名槽快照、发送者+房间+正文、块尾；全部经 C370 槽 1 加 \"HH:mm:ss \" 前缀后写 .\\MESSAGE_LOG\\yyyy-MM-dd.txt。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/MessageLog.cs:43-50（同样的 4 行块，含 [USER_LIST][0:…]…[9:…]）、59-66（每行前缀 \"HH:mm:ss \" + \"\\r\\n\"）、122-137（Latin1 + Append 落 MESSAGE_LOG/yyyy-MM-dd.txt），S21-ChatServer/src/ServerLog.cs:55-56（Chat 转发），S21-ChatServer/src/ChatServerHost.cs:730（log.Chat(roomId, 会话名, GetSlotNames(roomId), message)），S21-ChatServer/src/ChatRoomRegistry.cs:321-329（GetSlotNames 取房间 10 个槽名）",
+        "behavior": "每次聊天在 MESSAGE_LOG 追加同一 4 行结构，成员名快照取自 RoomState.SlotNames[10]（对应原版 +48 起 10×11B）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "事后取证/人工读日志的运维看到同构内容；槽位为空时原版打印空串（memset 0 的 11 字节串首即 '\\0'），主侧 slots[i] ?? string.Empty 亦为空串，方向一致。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-09",
+      "feature": "对象分配器全局表结构（10000 条 24B 记录 + 临界区 + 游标）",
+      "original": {
+        "evidence": "pseudo/0x14000c700.c:11-17（CMemoryAllocator 构造：写 vftable、sub_14000A500(a1+8) 初始化 CCriticalSection/InitializeCriticalSection，见 pseudo/0x14000a500.c:5-9；对 +56 与 +80 起 10000 条 24B 记录各调 sub_14000CC00，最后 *(u32*)(a1+56)=0），pseudo/0x14000c8b0.c:11,13-27（EnterCriticalSection(a1+8) 下扫描 [i_1,i_2)；记录字段 +80=id、+84=占用标记、+88=释放 tick；LeaveCriticalSection），pseudo/0x1400010f0.c:7（CRT 全局初始化里构造该单例 ⇒ 调用图不可达的原因）",
+        "behavior": "固定容量 10000 的记录池，构造时一次性初始化全部记录并把游标归零；所有查询在临界区内完成。臂（0x14000c7b0/0x14000c7e0，pseudo/0x14000c7b0.c:6-7）只 Leave/删临界区，deleting 臂同样无人调用。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:13（MaximumClients=9999）、14-16（ConcurrentDictionary _clients/_clientTasks/_connectionsPerIp）、219-224（达上限直接拒接并写日志），S21-ChatServer/src/ChatRoomRegistry.cs:41-44,63（lock(_sync) 保护三张表）",
+        "behavior": "主侧不做定长记录池：以 ConcurrentDictionary 承载会话表、上限 9999 在接入处拒绝，锁语义由细粒度字典/lock 提供。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察的是容量边界与拒绝行为：原版 10000 槽 + 9999 现役上限，主侧 9999 上限 ⇒ 同一拒绝方向；无「原版有池、主侧无池」造成的功能缺失（池只是实现手段）。原版临界区/臂的销毁职责在主侧由 GC/lock 天然满足。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-10",
+      "feature": "已释放对象索引的延迟复用隔离期与索引取值域",
+      "original": {
+        "evidence": "pseudo/0x14000c8b0.c:14-23（候选必须 id∈[0,10000)、占用标记为 0、且 GetTickCount()-释放tick > 阈值 a5，取「空闲最久」的那个并回写 *a2），:28（return *a2 != -1），pseudo/0x140016a90.c:18（唯一消费者以 0..10000、阈值 0x2710=10000ms 调用它）与 :20-34（找不到才在 [0,10000) 环形扫描空闲位，返回值一律转成 unsigned __int16）",
+        "behavior": "断开会话后，其索引要经过 10 秒隔离期才可被再次分配；索引域硬约束在 [0,10000)，并作为 16 位值对外使用（0x140016a90.c:20,34）。目的是防止滞留的在途包/延迟转发落到刚被复用的索引上。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:24（_nextClientId = -1）、236（int id = Interlocked.Increment(ref _nextClientId)）、245（_clients[id] = session）、281（finally 里 TryRemove 后即彻底丢弃该 id），666（ChatProtocol.BuildMemberList((ushort)session.Id, …)），S21-ChatServer/src/ChatProtocol.cs:285,294（该 ushort 参数被 BinaryPrimitives.WriteUInt16LittleEndian 写进 0xC2/0x02 成员列表帧偏移 4）",
+        "behavior": "主侧索引单调递增、永不复用（因此不存在隔离期需求），但没有 [0,10000) 的值域约束：会话表上限只检查并发数（ChatServerHost.cs:219），id 可无限增长；成员列表帧里的索引字段是 16 位，靠 (ushort) 强制截断。"
+      },
+      "status": "有差",
+      "severity": "中",
+      "impact": "上游/客户端可观察：长时间运行累计接入超过 65536 后，成员列表帧（0xC2 0x02，偏移 4 的 16 位索引）回绕，同房间内两个会话可能被客户端识别成同一索引，破坏成员表一致性；原版索引恒在 [0,10000) 且有 10s 隔离，绝无此回绕。反向差异（主侧无隔离期）对运维不可见，因为「不复用」比「延迟复用」更保守。",
+      "todo": "S21-ChatServer/src/ChatServerHost.cs:236 把索引分配收进 [0,9999] 域（仿原版：先取 _clients 最小空闲位，空闲位需距上次移除 ≥10s），或在 :666 前把 id 映射到会话的 16 位线上索引；至少加断言 id < 10000 并复用检测。",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-K3-11",
+      "feature": "显示器的构造：39 行文本环、Times 字体、两个画刷、两条模式串",
+      "original": {
+        "evidence": "pseudo/0x140013700.c:9-11（CServerDisplayer 构造：39 行 × 176B，起始 +40，memset 0xB0），:12-26（CreateFontA(50, FW_THIN, pszFaceName=\"Times\") 存 +16），:27-28（CreateSolidBrush 0x696969 存 +24、0x78F06E 存 +32），:29-30（+6908 存 \"STANDBY MODE\"、+6972 存 \"ACTIVE MODE\"），pseudo/0x1400011b0.c:7（CRT 全局初始化构造 &unk_1404BE460 ⇒ 调用图不可达）",
+        "behavior": "纯 GUI 设施：GDI 字体/画刷资源 + 固定 39 行的滚动缓冲 + 两条模式文案。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:97-106（Console.WriteLine 即全部「显示」），S21-ChatServer/src/ChatServerHost.cs:901-927（状态改由 status.json 文档暴露）",
+        "behavior": "主侧是无窗口服务：没有字体/画刷、没有 39 行缓冲，控制台与 status.json 取代窗口客户区。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "纯 GUI 装饰（字体外观、画刷配色、行数上限）不属服务语义；运维要看的状态从 status.json/控制台读，无缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-12",
+      "feature": "界面列表行写入：环容量 39、行长钳到 169/170、颜色标记、游标回绕",
+      "original": {
+        "evidence": "pseudo/0x1400139a0.c:11-14（len>169 则截为 169），:15-17（按游标 *(a1+6904) 定位 176B 行：memset 0xAA(170) 后 memcpy 文本，色标写 +212），:18-24（游标 +1，到 39 归 0 ⇒ 环形覆盖最老行），:25（顺带把去掉时间前缀的行送 LOG 槽，已在 CHAT2-K3-06 判定）",
+        "behavior": "界面只保留最近 39 行、单行 170B，超出即覆盖/截断；色标只影响客户区着色。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:101（Console.WriteLine，无行环、无长度钳制），S21-ChatServer/src/ChatServerHost.cs:901-946（status.json 每次整体重写，无 39 行窗口限制）",
+        "behavior": "主侧的历史由控制台缓冲与 LOG 文件承担，无容量 39 的滚动缓冲，也没有色标。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "GUI 缓冲容量是原版窗口实现的限制（超长行会被截、老行会被覆盖）；主侧不丢这些信息反而更完整，属原版缺陷/装饰，不构成缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-13",
+      "feature": "GDI 资源（字体/画刷）在臂中释放",
+      "original": {
+        "evidence": "pseudo/0x140013890.c:7-10（臂：重设 vftable，DeleteObject 掉 +16 字体、+24/+32 两个画刷），pseudo/0x1400138f0.c:6-10（deleting 臂调 0x140013890 后 free；callers 仅自身 ⇒ 全局单例永不臂掉，GDI 句柄不释放，原版缺陷）",
+        "behavior": "销毁职责存在但实际不可达（全局对象无人臂）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ServerLog.cs:97-106（无 GDI 资源需要释放）",
+        "behavior": "主侧不创建 GDI 对象，因此没有对应的释放职责。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "GUI 平台设施，服务语义无影响；原版的「不释放」是其自身缺陷。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-14",
+      "feature": "STANDBY / ACTIVE 的切换条件（上游 DataServer 链路有效性）与运维指示覆盖",
+      "original": {
+        "evidence": "pseudo/0x140013d30.c:22（if(sub_140009A80(&unk_14029D220)) 走 ACTIVE 分支+绿画刷 0x78F06E，否则 STANDBY+灰画刷 0x696969；文本取自 +6972/+6908），pseudo/0x140009a80.c:7（判据 = *(qword*)(连接对象+16) != -1，即 socket 句柄有效），pseudo/0x14000a4a0.c:6-8（+16 = socket(AF_INET,SOCK_STREAM,0)），pseudo/0x14000a460.c:10-13（closesocket 后 +16 = -1），pseudo/0x140009ab0.c:23（connect 成功或返回 WSAEWOULDBLOCK(10035) 则保留句柄；:45-46 失败则记日志并 0x14000A460 置 -1），pseudo/0x1400065c0.c:7-9（&unk_14029D220 用 ReturnedString=DataServerAddress、word_14039D298=DataServerPort(默认 55960) 连接），pseudo/0x140009540.c:101-104（启动即连 + SetTimer(103,10000ms)）、:106-107（先绘一次 + SetTimer(101,1000ms)），pseudo/0x1400087c0.c:27-38（:27 wParam==101 → :29 调 0x140013F80 重绘；:33 wParam==103 → :35-36 调 0x140006670/0x140006770 重连、:37 调 0x140013550 房间清理），pseudo/0x140006670.c:5-7（重连前先判 *(+16)!=-1，已有效就不重连）",
+        "behavior": "不是按上游连接数、也不是按数据可达性：STANDBY/ACTIVE 完全由「全局 DataServer 链路对象的 socket 句柄是否 != INVALID_SOCKET」决定；该句柄在 socket() 成功时有效、connect() 明确失败或收到 FD_CLOSE 时置 -1，但非阻塞 connect 仍在握手中(10035)时也算有效。重连尝试的节奏是 10s 定时器，且仅在句柄为 -1 时才发起；重绘/判定在 1s 定时器里做。JoinServer 链路(&unk_14019D1C0)不参与该指示。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:41-54（new TcpClient→ConnectAsync 成功后 Volatile.Write(ref _connected,true)），:56-58（随即发注册帧），:74-92（finally 一律置 false），:94-96（失败后 10 秒重连），:25（Connected 只读暴露），S21-ChatServer/src/ChatServerHost.cs:377-397（DataServer/JoinServer 两个 UpstreamConnection），416-424（1s IdleLoop 每拍 WriteStatus），400-409（10s CleanupLoop），:920-921（status.json 写 dataServerConnected / joinServerConnected）",
+        "behavior": "主侧把同一事实（上游链路是否已建立）以两个布尔暴露进 status.json，1 秒节拍刷新，10 秒重连节奏与原版一致；判据是「TCP 已连上（并已发注册）」，即握手未完成时仍为 false。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "运维能力被等价覆盖：原版靠窗口顶部的绿/灰横幅回答「DataServer 链路在不在」，主侧用 status.json 的 dataServerConnected/joinServerConnected（1s 内更新）回答同一问题，且覆盖两个上游而非只看一个。彩色横幅本体在 CHAT2-K3-11 归未复刻。语义精度差异说明：原版把「connect 仍 pending」也算 ACTIVE（对不可达主机可能长期假 ACTIVE），主侧 Connected 必须连上才为 true，方向更保守，不是缺口。第一轮 G-10 只按「GUI 未复刻」带过的这一条，本域按条件来源（DataServer socket 句柄 + 10s 重试 + 1s 重绘）判清后仍不构成服务语义分叉。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-15",
+      "feature": "窗口标题栏文本装配（SetWindowTextA）",
+      "original": {
+        "evidence": "pseudo/0x140013fb0.c:15-23（wsprintfA \"[MuDevs:%s] ChatServer (Room : %d,User:%d,Auth:%d) [%s]\" 后 SetWindowTextA(*(a1+8))；*(a1+8) 的 HWND 由 pseudo/0x140013930.c:6 绑定），pseudo/0x140009540.c:20-28（启动时用 0,0,0 先置一次标题），pseudo/0x1400087c0.c:27-29（wParam==101 → 0x140013F80 → 0x140013FB0 每秒重拼）",
+        "behavior": "标题栏是纯窗口装饰，每秒重算一次；文案含品牌串 \"FREE\"/\"www.MuDevs.com\"。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/Program.cs:23（仅设置 Console.OutputEncoding，无窗口标题概念），S21-ChatServer/src/ChatServerHost.cs:901-927（计数写进 status.json 而非标题）",
+        "behavior": "主侧无窗口标题；等价信息走 status.json。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "窗口标题外观与授权品牌串属 GUI/授权壳，不属服务语义；其中的数字部分由 CHAT2-K3-16 单独判定覆盖情况。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-16",
+      "feature": "运行计数暴露（房间数 / 在线数 / 票据数）与刷新节拍",
+      "original": {
+        "evidence": "pseudo/0x140013fb0.c:11-14（v2=sub_140006350(&dword_14003D8B0) 取票据数、v3=dword_1404C8924 取在线数、v4=sub_140013300(dword_1403D8C70) 取房数），pseudo/0x140006350.c:7（票据数 = *(u32*)(票据表+1440000)，1440000 = 288B×5000 条之后的计数字段），pseudo/0x140006010.c:29（++ 计数字段）、0x140006200.c:19（--）、0x140006490.c:17（--，过期清扫），pseudo/0x140013550.c:10-16（10s 定时器扫 0x1388=5000 槽销毁空房），pseudo/0x140009540.c:104,107（10s 与 1s 两个定时器）",
+        "behavior": "三个计数在每秒的标题重绘里被读取（原版唯一读者是窗口标题），计数由票据增删/过期与房间增删就地维护；User 计数 dword_1404C8924 的写入者未出现在本轮伪码里（只有读取），属证据缺口但不影响「暴露运行计数」这一职责的判定。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:906（clients = _clients.Count）、:923（roomCount）、:924-925（pendingGrantCount/activeGrantCount），:418-424（1 秒节拍 WriteStatus）、:400-408（10 秒节拍清理后 WriteStatus），S21-ChatServer/src/ChatRoomRegistry.cs:46-49,51-54,56-59",
+        "behavior": "同一组运行计数以 JSON 字段每秒暴露（外加 pid/端口/IP 清单/连接明细，:908-918），10 秒清理后也立刻重写。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "控制塔/运维能读到与原版标题同源的三项数字，且票据被拆成 pending/active 两项（比原版的单一 Auth 计数更细）。原版只在标题里暴露、无文件化，属其局限。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-17",
+      "feature": "房间表槽位构造（188B × 5000 记录：使用标记、成员数、10 个成员索引与 10 个 11B 名字、两个主邀名与状态、空闲 tick）",
+      "original": {
+        "evidence": "pseudo/0x140012bb0.c:6-7（槽位构造器：调 sub_140012F10 后返回），pseudo/0x140012f10.c:8-20（+0 使用标记=0、+4 成员数=0、+184 tick=0；10 次循环把 +8.. 四个字节索引清 -1 并把 +48 起 11 字节名字清零；再清 +158/+169 两个 11B 名字与 +180/+181 两个字节），pseudo/0x140013090.c:6（sub_140029710(a1,188,5000,sub_140012BB0,sub_140004170)：以 188B/条×5000 装配整张房间表并把 0x140012BB0 注册为逐条构造回调），pseudo/0x140013550.c:12（成员数经 sub_140012F00 判空，见 pseudo/0x140012f00.c:7 读 +4），pseudo/0x14000a660.c:78（USER_LIST 十个名字取自 +48/+59/…）",
+        "behavior": "0x140012bb0 本身不含逻辑，是「表装配框架按 188B 步进逐条初始化房间」的构造回调：把房间记录复位成 未创建/0 成员/10 个 -1 空槽/空名字/tick=0。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:37-38（MaximumRooms=5000 / MaximumMembersPerRoom=10）、:42（Dictionary<ushort,RoomState> _rooms）、:359-371（CreateRoomUnsafe 在 [0,5000) 里取最小空闲号并 new RoomState）、:444-452（RoomState：Id / LastActivityUtc / Members(键=会话号) / SlotNames[10] / PrimaryNames[2] / PrimaryStates[2]）、:265-268（成员索引取 0..9 最小空闲）",
+        "behavior": "主侧按字典惰性建房，字段一一对应：使用标记+号 ↔ _rooms 键存在性；+4 成员数 ↔ Members.Count；+8/+48 十个索引与名字 ↔ Members 的 Index 与 SlotNames[10]；+158/+169 与 +180/+181 ↔ PrimaryNames[0..1] 与 PrimaryStates[0..1]；+184 tick ↔ LastActivityUtc。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "外部可观察的是房号取值域 [0,5000)、每房 10 人、成员号 0..9 取最小空闲 —— 两侧相同；记录内存布局差异属实现手段。原版把整表 5000 条一次性构造（占内存但无分配失败路径），主侧惰性创建，方向一致且更省。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-18",
+      "feature": "房间空闲时钟字段（+184）的读取者、刷新时机与 10 秒空房销毁",
+      "original": {
+        "evidence": "pseudo/0x140012ee0.c:5-7（getter：return *(u32*)(room+184)，callers 只有 0x140013550 与自身 ⇒ 静态图里看似无用的访问器），pseudo/0x140013550.c:10-16（每 10s 扫 5000 槽：使用标记非 0 且 sub_140012F00(成员数)<1 且 GetTickCount()-+184 > 0x2710(10000ms) 就 sub_1400131B0 销毁），pseudo/0x140012df0.c:8-12（建房：sub_140012F10 后 +184 = GetTickCount()，被 pseudo/0x140013100.c:12 调用），pseudo/0x140013070.c:9-10（刷新：+184 = GetTickCount()），pseudo/0x14000a660.c:32（唯一刷新点：聊天消息路由到房间时），pseudo/0x1400087c0.c:37（WM_TIMER 103 → 0x140013550）",
+        "behavior": "+184 = 房间「最后一次被建房或最后一条聊天消息」的 tick（u32 GetTickCount，49.7 天回绕）；成员进出并不刷新它。空房销毁只看 成员数==0 且距 +184 >10s。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:447（LastActivityUtc 初值 = 建房时刻）、:186（TryCreateReinvite 进入即刷新 LastActivityUtc，位置早于 :187 的成员数检查）、:344-349（CleanupExpiredUnsafe：Members.Count==0 且 LastActivityUtc < now-10s ⇒ RemoveRoomUnsafe），S21-ChatServer/src/ChatServerHost.cs:400-408（10 秒定时器调 _rooms.CleanupExpired()），:700（聊天消息处理里调 TryCreateReinvite）",
+        "behavior": "刷新点同样是「建房 + 聊天消息路由到该房」；进出成员不刷新。用 DateTime.UtcNow 单调无回绕。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "客户端可观察行为相同：房间在最后一条聊天 10 秒后（若已空）被回收，票据随之失效。原版 GetTickCount 的 49.7 天回绕与「进出成员不刷新」是原版实现细节/缺陷，主侧不受影响。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-19",
+      "feature": "存活房间计数（+940000）的维护与读取",
+      "original": {
+        "evidence": "pseudo/0x140013300.c:5-7（getter：return *(u32*)(表+940000)；940000 = 188B×5000 条之后的计数字段；callers 只有 0x140013fb0），pseudo/0x140013100.c:11-14（建房成功 → ++计数），pseudo/0x1400131b0.c:10-14（销房成功 → --计数 并写日志），pseudo/0x1400132a0.c:5-9（找最小空闲槽），pseudo/0x14000b980.c（0x140013100 的唯一业务调用方）",
+        "behavior": "计数是手工 ++/-- 维护的「当前存活房间数」，与 5000 槽表相邻放在表尾；只在 CreateRoom/DestroyRoom 成功路径变更，读侧仅标题重绘（每秒）。原版非原子自增属其实现缺陷。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:46-49（RoomCount => _rooms.Count，lock 下取字典计数）、:344-356（空房超时后 RemoveRoomUnsafe 即自然减少），:432-442（RemoveRoomUnsafe 连带清票据），S21-ChatServer/src/ChatServerHost.cs:923（roomCount 写进 status.json）",
+        "behavior": "主侧不维护独立计数器，直接从集合取长度；因此不存在「增减漏配导致漂移」的风险。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "运维读到的都是同一语义：当前存活房间数量，且都在固定容量 5000 之下；房号分配同为最小空闲。计数实现方式（手工字段 vs 集合长度）不是功能分叉。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-20",
+      "feature": "票据（Auth）计数的字段、增减点与口径",
+      "original": {
+        "evidence": "pseudo/0x140006350.c:5-7（getter 读票据表+1440000 = 288B×5000 之后的计数），pseudo/0x140006010.c:29（AuthAdd 成功 ++），pseudo/0x140006200.c:19（AuthDel --），pseudo/0x140006490.c:17（过期清扫 --），调用点 pseudo/0x14000b980.c:38-43 / pseudo/0x14000bcb0.c:38（发票据/回滚）、pseudo/0x14000ac20.c:73（入房即销票）、pseudo/0x140016ec0.c:18（断开销票）、pseudo/0x1400087c0.c:38（WM_TIMER 103 → 0x140006490 过期清扫）",
+        "behavior": "计数含义 = 票据表里当前仍存留的票据条数；被入房消费（AuthDel）或过期清扫时递减 ⇒ 等价于「未使用的在途票据数」。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatRoomRegistry.cs:51-54（PendingGrantCount = _grants.Count - _activeGrants.Count）、:56-59（ActiveGrantCount）、:331-341（CleanupExpiredUnsafe 先清过期未用票据，:418 票据 30s 过期）、:425-430（RemoveGrantUnsafe 同时从两张集合摘除）、S21-ChatServer/src/ChatServerHost.cs:924-925（两个口径都写进 status.json）、:211（TryJoin 成功后 _activeGrants.Add）",
+        "behavior": "主侧把原版单一计数拆成 pending 与 active 两项，pending 与原版计数同口径；清扫同样由 10s 清理循环（ChatServerHost.cs:400-408 → ChatRoomRegistry.cs:61-67）与各业务入口触发。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "运维可观察的在途票据数一致，主侧还多给一个 active 口径；票据容量 5000（原版 288B×5000 表 vs 主侧 MaximumAuthenticationGrants=5000，ChatRoomRegistry.cs:39）与 30s 有效期均可对齐。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-K3-21",
+      "feature": "崩溃转储的注册时机与唯一触发点",
+      "original": {
+        "evidence": "pseudo/0x14000ccd0.c:5-7（SetUnhandledExceptionFilter(lpTopLevelExceptionFilter)，callers 仅 pseudo/0x140009540.c:117），pseudo/0x140009540.c:108-117（该调用位于 while(GetMessageA) 消息循环**退出之后**、return 之前），pseudo/0x14000ccf0.c:1-4（callers/callees 皆空、reachable=False ⇒ 唯一入口就是那条 filter 注册）",
+        "behavior": "MiniDump 回调在原版里只有一处注册，且注册点在 GUI 消息循环结束之后：正常运行期并未安装未处理异常过滤器（崩溃走系统默认处置），只有停机/消息循环退出后的这一段才受保护。返回语义另一处缺陷：0x14000ccf0 成功时返回 1(EXCEPTION_CONTINUE_EXECUTION) 会让 CPU 重执行出错指令。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/Program.cs:10-11（AppDomain.CurrentDomain.UnhandledException += … CrashDump.TryWrite(runtime/dumps)），:12-18 与 :73-78（主流程 try/catch 里 WriteFatalStatus 落 exited 状态），S21-ChatServer/src/CrashDump.cs:12-27（TryWrite 全程 best-effort、失败返回 null 且不掩盖原异常）",
+        "behavior": "主侧在进程启动的第一件事就注册处理器，运行期任意线程未处理异常都会先转储再按 .NET 默认处置终止；转储失败不影响异常传播。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "「崩溃转储」这项运维能力主侧有且覆盖更全（原版运行期实际不装 filter，属其缺陷，依判据不得记为主侧缺口）。可观察差异方向为主侧更多：原版运行期崩溃多半只有 WER/无 .dmp，主侧稳定产出 runtime/dumps/*.dmp 并在 status.json 留下 exited/fatal 记录（Program.cs:154-174）。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-K3-22",
+      "feature": "崩溃转储的内容深度与异常上下文",
+      "original": {
+        "evidence": "pseudo/0x14000ccf0.c:13-21（GetLocalTime + wsprintfA \"%d-%d-%d_%dh%dm%ds.dmp\"，无前缀目录 ⇒ 落在 CWD；CreateFileA(CREATE_ALWAYS) 同名即覆盖），:22-38（ExceptionParam = {GetCurrentThreadId(), ExceptionInfo, ClientPointers=0}，MiniDumpWriteDump(hProcess, pid, hFile, MiniDumpScanMemory|MiniDumpWithIndirectlyReferencedMemory, &ExceptionParam, 0, 0)），:39-46（失败/成功分别返回 0/1，CloseHandle）",
+        "behavior": "转储类型 0x4|0x20 = 0x24：扫描内存 + 收集间接引用内存，并随带异常记录流（线程 id + EXCEPTION_POINTERS）⇒ 转储里能直接定位出错线程与异常记录。文件名只精确到秒且 CREATE_ALWAYS 覆盖。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/CrashDump.cs:19-24（Directory.CreateDirectory；文件名 ChatServer-{utc:yyyyMMdd-HHmmss-fffffff}-{pid}.dmp；FileStream FileMode.CreateNew；MiniDumpWriteDump(process.Handle, pid, handle, **0**, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero)），:30-33（Dbghelp PInvoke 声明）",
+        "behavior": "type = 0（MiniDumpNormal）且不传 MINIDUMP_EXCEPTION_INFORMATION ⇒ 无异常记录流、无内存扫描/间接引用收集；落 runtime/dumps 目录、命名含 100ns 与 pid 故不覆盖。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "运维/事后定位可观察：原版的 .dmp 能带异常流并含扫描到的间接内存，主侧 .dmp 只有默认最小快照（模块列表 + 栈），排查一次崩溃时需要额外符号/复现，定位能力低于原版。命名与目录差异（CWD 秒级同名覆盖 vs runtime/dumps 唯一名）本身不算缺口，但主侧 CreateNew 撞名时直接放弃转储（CrashDump.cs:22-24 catch 返回 null）。",
+      "todo": "S21-ChatServer/src/CrashDump.cs:23-24：把 type 由 0 改为 0x24（MiniDumpScanMemory|MiniDumpWithIndirectlyReferencedMemory），并在 UnhandledException 回调（Program.cs:10-11）里把 ExceptionRawInfo 的 EXCEPTION_POINTERS 与 GetCurrentThreadId 组装成 MINIDUMP_EXCEPTION_INFORMATION 传进第 5 参，与原版对齐。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K3-23",
+      "feature": "禁封 IP 清单落盘与人工放行通道（运维能力覆盖判定）",
+      "original": {
+        "evidence": "pseudo/0x140013930.c:11（试图为第 3 槽 Open(BANNED_IP)，见 CHAT2-K3-03 已被 count<2 闸门丢弃），pseudo/0x140006b30.c:502（对话框里对槽 2 写 C370(...,2,\"*%s\",ip) —— 被 pseudo/0x14000c370.c:19 的 a2<count 拦掉），pseudo/0x140006b30.c:313,603（清单只刷进对话框列表项 \"IPAddr:%s | HWID:%s | ConetCnt:%d | Status:%d | Tick:%d\"）",
+        "behavior": "原版想把禁封/受控 IP 逐条落盘到 BANNED_IP 日志，但该通道整条不可用 ⇒ IP 清单只在窗口对话框列表里可见，进程重启即无从追溯。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:856-890（runtime/ip-control.request：clear / allow <ip> / revoke <ip>，改名 processing 后消费、逐条 log）、:915-918（status.json 的 ipAccess 数组：address/source/updatedUtc/allowed/authorizationCount）、:212-217（ControlIpActive 未授权直接拒接）与 :272-277（未认证非法头 → 撤销该 IP），S21-ChatServer/src/IpAccessManager.cs（条目维护）",
+        "behavior": "主侧把「人工放行/撤销」做成文件指令通道（1 秒内被 IdleLoopAsync:423 消费），并把整份清单随 status.json 落盘。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "运维能力被覆盖且更强：原版做不到的清单落盘与人工放行，主侧用 ip-control.request + status.json.ipAccess 达成；原版第 3 日志槽不可用是其自身缺陷（依判据只在此说明，不写成主侧缺口）。",
+      "todo": "",
+      "confidence": "高"
+    }
+  ],
+  "coverage": {
+    "considered": 21,
+    "declared_library_or_runtime": [
+      "0x14000ce80",
+      "0x14000c6f0",
+      "0x14000a500",
+      "0x14000cc00"
+    ],
+    "still_unjudged": [],
+    "note": "本域指派的 21 个函数全部落到 finding：CLog(0x14000c050/c080/c100/c140/c370)、CMemoryAllocator(0x14000c700/c7b0/c7e0/c8b0)、minidump(0x14000ccd0/ccf0)、CServerDisplayer(0x140013700/13890/138f0/13930/139a0/13d30)、房间表(0x140012bb0/12ee0/13300)。声明为库/运行时的四项不需逐条判：0x14000ce80 是 CryptoPP AlgorithmBase 的异常消息串装配（调用点文本为 \": this object doesn't support resynchronization\" / \"ECB\" / \": IV length \"，见 pseudo/0x140010090.c:17、pseudo/0x140010320.c:19-20、pseudo/0x140019480.c:22、pseudo/0x140019860.c:54-70），0x14000c6f0 只是返回 CRT per-thread options 全局（pseudo/0x14000c6f0.c:5-7，供 _stdio_common_vsprintf_s 使用），0x14000a500/0x14000cc00 是 CCriticalSection 初始化与记录复位原语。两处证据缺口如实说明：(1) 0x14000ccd0 传给 SetUnhandledExceptionFilter 的是名为 lpTopLevelExceptionFilter 的数据符号，伪码未直接写出 0x14000ccf0 的地址（IDA 已把 0x14000ccf0 命名为 TopLevelExceptionFilter），要 100% 坐实需该数据符号的 IDA xrefs/取值；已在 CHAT2-K3-21 记 confidence=中。(2) 标题里的 User 计数 dword_1404C8924 在 0x140020000 以下伪码里只有读取点（pseudo/0x140013fb0.c:13）没有写入点，若要判定在线数递增/递减的确切时机需全量 xrefs 或活体观测；这只影响 CHAT2-K3-16 的辅助字段口径，不影响其「运行计数暴露」结论。此外，索引分配主链（0x140016a90/0x140016950 等）与聊天协议字段（0x14000ac20 等）分属 G/I 域，本域仅把它们当作 0x14000c8b0/0x140012ee0/0x140013300 的消费者证据引用，不重复判定其结论。"
+  }
+}

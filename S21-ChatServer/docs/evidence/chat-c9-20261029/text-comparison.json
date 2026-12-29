@@ -1,0 +1,35 @@
+{
+  "paths": [
+    "dump/s20_unpacked/ChatServerU.exe",
+    "dump/unpacked_chatserver.exe"
+  ],
+  "native_code_rva": "0x1000",
+  "text_sizes": [
+    172279,
+    176128
+  ],
+  "different_bytes": 18,
+  "different_rvas": [
+    "0x29aa0",
+    "0x29aa1",
+    "0x29aa2",
+    "0x29aa3",
+    "0x29aa4",
+    "0x29aa5",
+    "0x29aa6",
+    "0x29aa7",
+    "0x29aa8",
+    "0x29aa9",
+    "0x29aaa",
+    "0x29aab",
+    "0x29aac",
+    "0x29aad",
+    "0x29aae",
+    "0x29aaf",
+    "0x29ab0",
+    "0x29ab1"
+  ],
+  "compared_bytes": 172279,
+  "extra_s21_bytes": 3849,
+  "extra_s21_nonzero_bytes": 2619
+}

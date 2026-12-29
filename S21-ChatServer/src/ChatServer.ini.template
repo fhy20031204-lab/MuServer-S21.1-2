@@ -1,0 +1,52 @@
+[ChatServerInfo]
+; S21 ChatServer service defaults. Configure upstream endpoints for your installation.
+;
+; --- Configuration dual track (report #31 B-2) -------------------------------
+; CODE DEFAULT  = what the native loader falls back to when a key is missing
+;                 (GetPrivateProfileIntA/Str, sub_140009540): 5 pps / 55960 / 1.
+; SHIPPED VALUE = what MUDevs puts in the ini of every distributed build
+;                 (S18/S20/S21): 10 pps / 55981. Both are "correct"; they answer
+;                 different questions. This file ships the distributed value.
+; ----------------------------------------------------------------------------
+MaxIpConnection = 20
+MaxPacketPerSecond = 10
+; Native gate semantics (fnCondition 0x140016130): ONLY the exact value 1 admits
+; 0x50-authorized addresses; every other value (0, 2, -1, non-numeric) rejects EVERY
+; connection (the original binary does not "switch the whitelist off" and only
+; compares against 1). Report C8 P1-05 + C9-01; the old rewrite inverted 0 and read
+; 2/-1 as an active whitelist.
+ControlIPActive = 1
+; NON-NATIVE, default 0. Set 1 to get the retired rewrite semantics back
+; ("ControlIPActive=0 means admit everybody") - only for lab use, it is wide open.
+ControlIpDisabledAllowsAll = 0
+; NON-NATIVE escape hatch (EX-04 risk 5), disabled by default. When an address
+; has no 0x50 admission record - normally because the GS/EXDS tail-slot chain failed to
+; deliver one - 1 admits it anyway (with a clear WARN) instead of rejecting the connect.
+; Keep 0 in production: the strict reject is what surfaces a broken 0x50 chain.
+ControlIPFallbackAllow = 0
+
+ChatServerPortTCP = 55980
+ChatServerPort = 55906
+DataServerAddress = 127.0.0.1
+DataserverPort = 55981
+JoinServerAddress = 127.0.0.1
+JoinServerPort = 55970
+
+; Normal service. Explicitly set CaptureOnly=1 for passive diagnostics.
+CaptureOnly = 0
+EnableUpstreamConnections = 1
+; Optional non-native NAT connection cap, disabled by default.
+EnforceIpConnectionLimit = 0
+; Recovered MUDevs build sends 1. Some classical ExDB builds expect 2.
+UpstreamRegistrationId = 1
+; Native sub_14000B740 ALWAYS inserts the 0xE1 return-type byte and grows the frame by
+; one, so 0 is a NON-NATIVE debug switch: upstream frames then arrive one byte shorter
+; and the original DS/JS rejects them. Leave at 1 for production.
+WrapDataServerResponses = 1
+
+; Native LOG format = 1 (default): HH:MM:SS + message, ANSI bytes, CRLF - byte-identical
+; to the original LOG/ files. Set 0 only for the local HH:MM:SS.fff [INFO]/[WARN] surface,
+; which does NOT match the original and breaks line-by-line comparison.
+LegacyLogFormat = 1
+; Full wire/decoded dumps are opt-in. MESSAGE_LOG is unaffected.
+EnablePacketLog = 0

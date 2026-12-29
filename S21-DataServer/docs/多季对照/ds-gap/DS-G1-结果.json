@@ -1,0 +1,436 @@
+{
+  "lane": "G1",
+  "date": "2026-10-24",
+  "authority": "reverse-artifacts/analysis_outputs/ds_all_functions.c + ida_pseudo/ds_pseudo/shard_000.json(0x1400296e0) + ida_pseudo/GameServer_pseudo/shard_016.json(0x140405210)",
+  "summary": {
+    "judged_items": 45,
+    "P0": 0,
+    "P1": 1,
+    "P2": 13,
+    "verdicts": {
+      "一致": 39,
+      "有差": 5,
+      "我们多实现": 0,
+      "旧季无对应": 0,
+      "证据不足": 1
+    }
+  },
+  "items": [
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::HandleAsync@49",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "HandleAsync (0x90 二级分派)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "原版 0x1400296e0:4502-4518（sub-1==31⇒sub_140069050，sub-1-31==1⇒sub_140069300，其它静默）；主侧注册 DataServerHost.cs:188-189；旧季零命中"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::HandleReadAsync@71",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "HandleReadAsync (0x90/20)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "短包守卫 req.Length<56 为原版所无（原版无长度门）",
+      "evidence": "ds_all_functions.c:70469 SELECT * FROM WingExchangeItem WHERE CharacterIndex=?；:70474 参数 req+0x30 长 8；:70495-70499 SQLGetData 列 3..7；:70503 恒发 56B；:70450-70451 无连接时同样发帧"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::BuildReadFrame@112",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "BuildReadFrame (56B 回帧)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "[23]/[33..35] 原版栈残留⇒本实现 0（有意漂移）",
+      "evidence": "ds_all_functions.c:70434/70437([0]/[1..4]=0x38) 70435([5]=0xF9) 70436([6..9]=0x900020) 70441([10..11]) 70438-70439([12..22]) 70440([24..31]) 70442→70494([32] 1→0) 70495-70499([36]/[40]/[44]/[48]/[52])"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::ParseSaveRequest@153",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "ParseSaveRequest (0x90/21 切片)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "Account/Name 经 GBK 解码后交 ODBC，与原版裸 10 字节绑定存在中文编码风险（只登记不修）",
+      "evidence": "ds_all_functions.c:70593-70594(Account req+0xc 长 10) 70611-70612(Name req+0x17 长 10) 70646/70664/70682/70700/70718(五 int @36/40/44/48/52) 70560+70736-70747(CharacterIndex i64 @56 长 8)"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::HandleSaveAsync@163",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "HandleSaveAsync (0x90/21 写)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "短包守卫 req.Length<64 为原版所无",
+      "evidence": "ds_all_functions.c:70586-70588 INSERT 8 列；:70638-70640 UPDATE 5 列+WHERE CharacterIndex；:70578 判行失败/无行⇒INSERT；:70753-70760 执行后关游标 return，全函数无 FUN_1400772f0 ⇒ 无回帧"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::HasRowAsync@213",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "HasRowAsync (存在性探测)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:70555-70578：SELECT 失败(cVar4=='\\0') 或 取不到行(iVar5!=0) 均落到 INSERT 支 ⇒ 主侧 catch⇒exists=false⇒INSERT 同向"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::ColumnAsInt32@223",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "ColumnAsInt32 (1 基列取 i32)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "NULL⇒0；原版取列失败时缓冲留原值(未初始化)",
+      "evidence": "ds_all_functions.c:70495-70499 列号 3..7（1 基）、每次 4 字节 ⇒ 主侧 ordinal-1 映射同序"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler::Echo@231",
+      "file": "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+      "func": "Echo (请求回显)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "「请求短于该段则跳过」是原版没有的守卫",
+      "evidence": "等价于 ds_all_functions.c:70438-70441 的四段逐字段拷贝（[10..11]/[12..22]/[24..31]）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler::HandleAsync@65",
+      "file": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+      "func": "HandleAsync (0x0C/30 写)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（已推翻审计「0x0C/30 写支被吞」）",
+      "evidence": "shard_000 0x1400296e0:848-855(sub==0⇒sub_140062400 读支，!=48 直接 return 1)；:858-862 SELECT Name FROM QuestKillCount WHERE CharacterIndex=%I64d；:866-883 INSERT；:889-904 UPDATE；:906 goto LABEL_182，LABEL_182(:2823-2825) 仅取游标 ⇒ 原版确实无回包。主侧注册 DataServerHost.cs:264"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler::ParseRequest@49",
+      "file": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+      "func": "ParseRequest (13 实参切片)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "0x1400296e0:871-883 实参序 (v3+23)/36/40/60/44/64/48/68/52/72/56/76/i64@80 与 :868-870 列序 Name,QuestIndex,MC1,KC1,…,CharacterIndex 逐项对齐；:893-904 UPDATE 同序去 Name"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler::Request@23",
+      "file": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+      "func": "Request (载体 record)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无原版对手（纯数据载体），字段序与 SQL 列序一致",
+      "evidence": "0x1400296e0:868-870/871-883；旧季对手 S13 Quest.cpp:70-82（按 Name 主键，Quest.h:57，DataServerProtocol.cpp:95）、S9.5 zSources/GameServer/QuestInfo.cpp:427、MuEmu-CS MU.Network/OPCodes.cs:680"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler::HandleAsync@72",
+      "file": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+      "func": "短包门 req.Length<88",
+      "verdict": "有差",
+      "severity": "P2",
+      "gap": "原版无长度门，短包会拿越界字节写库；主侧整包丢弃只记 WARN ⇒ 畸形帧下方向由「存垃圾」变「不存」",
+      "evidence": "0x1400296e0:847-862 无门；最大消费偏移 i64@80 ⇒ 需 88B"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs::CQuestKillCountSaveHandler::ParseRequest@51",
+      "file": "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+      "func": "Name 取法 ReadStr(req,23,11)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "原版以 %s 传到 NUL 为止；主侧截到 11B 字段边界（收紧）",
+      "evidence": "0x1400296e0:871 (const char*)(v3+23)；S13 Quest.cpp:75 同 %s"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::HandleAsync@99",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "步① 过期 DELETE",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（已推翻审计「0xFE 过期清扫缺失」）",
+      "evidence": "ds_all_functions.c:66336-66337 DELETE FROM RestoreOffline where GETDATE()>DATEADD(ss,%d,Data)，%d=((DAT_1400b2844+DAT_1400b2840*0x18)*0x3c+_DAT_1400b2848)*0x3c；三键 RestoreDay/Hour/Minute 缺省 0（:21282-21285）；主侧 DataServerOptions.cs:61-62/80-82 逐字一致；原版返回值未检查⇒主侧 catch 后继续，同向"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::HandleAsync@110",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "步② SELECT ServerCode + 失败即 return",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "req.Length<16 守卫为原版所无",
+      "evidence": "ds_all_functions.c:66340-66345 SELECT * FROM RestoreOffline WHERE ServerCode=%d，参数 *(u32*)(param_2+0xc)；cVar4=='\\0' ⇒ 只关游标后 return(:66632-66633)，不回帧也不执行步⑤；主侧异常冒泡到外层 catch ⇒ 同向"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::HandleAsync@124",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "步③ Account/Name 双集合去重",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:66459-66462 第一个 set 插入（新账号才继续）；:66486-66568 第二个 set 查找/插入，命中⇒不追加，未命中⇒插入后追加(:66585 if(!bVar27))；主侧 accounts.Add 失败即跳、names.Add 失败即跳且 Name 仅在账号唯一时入集"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::HandleAsync@133",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "步④ 2MB 缓冲续帧",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "原版阈值越界后立刻发、单帧最长 0x1FFFFF；主侧按 (0x1FFFE8-12)/23 取整 ⇒ 巨表分界可差 1 行（RestoreOffline 单服不可能达该量级）",
+      "evidence": "ds_all_functions.c:66376 thunk_FUN_14007f5fc(0x200000)；:66586-66594 if(0x1fffe8<local_res18) 发帧后 local_res18=0xc、计数清 0；:66611-66618 收尾仅当计数≠0 才发；只发 (&DAT_142e71c30)[15*slot] 单连接 ⇒ 无广播"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::HandleAsync@143",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "步⑤ 收尾 UPDATE",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:66622-66623 UPDATE RestoreOffline SET Status=%d WHERE ServerCode=%d，实参为字面 0 与 *(u32*)(param_2+0xc)；无 Name/Account 条件、无行数判断 ⇒ 恒 0、仅按 ServerCode 正确"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::BuildFrame@62",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "BuildFrame (12B 头 + 23B×n)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:66587 [0]=0x38 / :66588 u32 长度@[1..4] / :66589 [5]=0xF9 / :66590 0xfe0001@[6..9] / :66591 u16 行数@[10..11]；:66596-66603 行=Account[11]+Name[11]+Type[1] 且 local_res18+=0x17"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::IncludeRowForStatus@59",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "IncludeRowForStatus (Status 门)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:66384-66397：按列名找 Status，找到且取值==0 ⇒ goto LAB_1400642a7(:66608) 跳行；列不存在 ⇒ 不跳"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::ReadStatus@160",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "ReadStatus",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "列为 NULL 时原版缓冲未定义(UB)，主侧取 0⇒跳行；证据不足项，见 md §五.4",
+      "evidence": "ds_all_functions.c:66391"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::ReadType@169",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "ReadType",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:66439-66453：按列名找 Type，取值入 Str[22]；未找到 ⇒ uStack_c2=0xff（主侧 :173 返 0xFF）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::ReadColumnString@179",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "ReadColumnString",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "10 字符截断 + 补 NUL 与原版 strncpy_s(dst,0xb,src,10) 一致；截断单位（字符 vs 字节）问题并入 WriteFixed 的 P1",
+      "evidence": "ds_all_functions.c:66405(Account)、:66425(Name)；缺列时原版清零(:66414-66416/:66434-66437)"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs::CRestoreOfflineListHandler::WriteFixed@189",
+      "file": "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+      "func": "WriteFixed (定宽落字节)",
+      "verdict": "有差",
+      "severity": "P1",
+      "gap": "用 Encoding.ASCII 写 Account/Name，非 ASCII（GBK 中文名）逐字符变 '?' 且字符数≠字节数 ⇒ 0xFE/01 下发的名字被破坏，按名匹配的离线恢复失效。修法：改 GBK 并按字节截 10。本轮只读未修",
+      "evidence": "原版 ds_all_functions.c:66405/66425 以 strncpy_s 搬 SQLGetData 原始字节，:66597-66602 原样拷进帧；旧季 S13 CRestoreItemDBSet.cpp:79 亦用 GetAsBinary 原样搬字节"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::ClaimAsync@67",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "ClaimAsync (状态机)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "上游风险按原版保留：领取查询无赛季过滤、原版全库对 T_LabyrinthLeagueReward 只有 INSERT(:55323)/SELECT(:55413)/UPDATE(:55464) 三处、无 DELETE，赛季重置只 DELETE T_LabyrinthLeague(:54788) ⇒ 跨季双发",
+      "evidence": "ds_all_functions.c:55399-55404 容量门 / :55407→:55474 status=2 发帧 / :55412-55414 奖励 SELECT / :55470→:55474 status=1 发帧 / :55456 逐行发帧 / :55463-55465 UPDATE 后 :55468 return；调用点 :54216 发 88B 之后 :54219 调用"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::GremoryCaseCapacity@58",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "容量门边界",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（订正旧模糊表述：是严格 >0x22，34 放行 / 35 拒，不是 >=）",
+      "evidence": "ds_all_functions.c:55404 `0x22 < iVar3`；主侧 :79 `count > GremoryCaseCapacity`"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::ClaimAsync@110",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "UPDATE RewardState=1 时机",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:55463-55465 仅在奖励 SELECT 成功支、全部 status=0 帧(:55456)发完之后执行；SELECT 失败支(:55470)完全不执行；零行时仍执行(影响 0 行)；原版 UPDATE 返回值未检查⇒主侧异常被 CLabyrinthHandler.cs:35 外层 try 吞掉，同向"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::BuildClaimFrame@122",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "BuildClaimFrame (44B 帧)",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "[10..11]/[17..19] 原版未初始化栈残留⇒主侧 0；status=1/2 时 [20..43] 原版栈残留⇒主侧 -1/全 0（有意漂移）",
+      "evidence": "ds_all_functions.c:55390 [0]=0x38 / :55393 local_57=0x2c ⇒ u32 44@[1..4] / :55391 [5]=0xF9 / :55392 0x770010 ⇒ [6]=0x10 [8]=0x77 / :55398 local_4c=param_4 ⇒ echo@[12..15] / :55395 local_48 ⇒ status@[16] / :55426,55434 local_44 ⇒ LeagueType@[20..23] / :55443-55444,55452-55454 local_40+uStack_38+local_30 ⇒ RewardDate 20B@[24..43]"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::TryCountGremoryCaseAsync@153",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "TryCountGremoryCaseAsync",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（查询失败/无行落空到奖励查询，不是错误支）",
+      "evidence": "ds_all_functions.c:55399-55404 SELECT count(*) FROM GremoryCase WHERE Account/Name AND StorageType=2，需 fetch!=100 且取列 1"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::ReadPendingRewardsAsync@185",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "ReadPendingRewardsAsync",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "原版 SQL 以 %s 裸拼（引号注入面），主侧参数化 ⇒ 有意收紧不判缺",
+      "evidence": "ds_all_functions.c:55412-55414 SELECT * … RewardState=0；LeagueType 按列名搜(:55422-55432)缺列⇒0xffffffff(:55434)；RewardDate 按列名搜(:55439-55450)缺列⇒20B 清零(:55452-55454)"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs::LabyrinthRewardClaim::FormatRewardDate@232",
+      "file": "S21-DataServer/src/Handlers/LabyrinthRewardClaim.cs",
+      "func": "FormatRewardDate",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "RewardDate 真实列类型与驱动渲染形态未证（md §五.3）；主侧固定 yyyy-MM-dd HH:mm:ss（19 字符）与 ODBC SQL_C_CHAR 串同形",
+      "evidence": "ds_all_functions.c:55443-55444 strncpy_s(dst,0x14,src,0x13) ⇒ ≤19 字符 + NUL"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::SaveRequestLength@17",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "SaveRequestLength = 9090",
+      "verdict": "证据不足",
+      "severity": "P2",
+      "gap": "9090 在 DS 侧不是观测常量，只是最大消费偏移 0x2381+1 推得的下界；缺 GS 侧 0x04/0x30 发送长度字面量",
+      "evidence": "shard_000 0x1400296e0:3224-3226（case 0x30 直调 sub_1400239D0，无长度门）；FUN_1400239d0:24526 起直接 SQLBindParameter；GameServer_pseudo 中 9090/0x2382 仅命中长数串噪音"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::SelectReplyLength@18",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "SelectReplyLength = 9152",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:23010 uVar17=0x23c0、:23021 local_24e7=0x23c0（sub_1400210D0 回帧长度）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::LastGateRequestOffset@19",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "LastGateRequestOffset = 9084",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（尾段字段不受 feature 45 门控，两支均无条件读）",
+      "evidence": "ds_all_functions.c:24623 *(u32*)(param_1+0x237c)；有/无 InventoryCoint 两支的 SQL 串分别在 :24588 / :24610，读取清单相同"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::GiantMountTypeRequestOffset@20",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "GiantMountTypeRequestOffset = 9088",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:24571 与 :24594 *(u1*)(param_1+0x2380)，实参落位 :24623"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::GiantMountStatusRequestOffset@21",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "GiantMountStatusRequestOffset = 9089",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "ds_all_functions.c:24572 与 :24594 *(u1*)(param_1+0x2381)"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::LastGateReplyOffset@22",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "LastGateReplyOffset = 9132",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "DS 写侧无 9132 字面量（通用列写器填充），判定完全依赖 GS 消费端；证据链缺口见 md §五.2",
+      "evidence": "GameServer_pseudo/shard_016.json 键 0x140405210 行 742 *(_DWORD*)(buf+9132)=0x3E7、行 2798 n0x3E7_44=*(int*)(buf+9132)；旧季无对应（S12/S13 GiantMount/LastGate 零命中）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::GiantMountTypeReplyOffset@23",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "GiantMountTypeReplyOffset = 9136",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（旧实现写 9140/9141 会被该消费端整段忽略，本轮确认现偏移正确）",
+      "evidence": "GameServer_pseudo/shard_016.json 键 0x140405210 行 2793 *(_BYTE*)(buf+9136) → 结构 +5504"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::GiantMountStatusReplyOffset@24",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "GiantMountStatusReplyOffset = 9137",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无",
+      "evidence": "GameServer_pseudo/shard_016.json 键 0x140405210 行 2794 *(_BYTE*)(buf+9137) → 结构 +5505；邻域佐证行 487 *(_QWORD*)(buf+9144)（主侧 CCharacterSelectHandler.cs:117 对齐）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::TryReadSaveTail@29",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "TryReadSaveTail (短包早退门)",
+      "verdict": "有差",
+      "severity": "P2",
+      "gap": "原版无门 ⇒ 畸形帧下原版写垃圾、主侧静默丢档；正常 9090B 帧路径无差（调用点 CCharacterSaveHandler.cs:48）",
+      "evidence": "shard_000 0x1400296e0:3224-3226 + ds_all_functions.c:24526 起无任何长度校验即 SQLBindParameter"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::WriteSelectTail@43",
+      "file": "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+      "func": "WriteSelectTail",
+      "verdict": "一致",
+      "severity": "P2",
+      "gap": "短缓冲抛 ArgumentException 为进程内自检（调用方缓冲恒 9152，不可达）",
+      "evidence": "写侧目标偏移由 GS 消费端证明（0x140405210 行 2793/2794/2798）；主侧调用点 CCharacterSelectHandler.cs:112"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/HexCodec.cs::HexCodec::Decode@27",
+      "file": "S21-DataServer/src/Handlers/HexCodec.cs",
+      "func": "Decode (hex→字节)",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无（原版有等价件 FUN_1400621d0，不是纯 .NET 设施类）",
+      "evidence": "ds_all_functions.c:65198 先清零(FUN_14008048e)、:65201 计数门、:65206/65215/65241 遇 '\\0' 停、:65209-65213 高位 (c<'A'?c:c-55)*16（c*16 模 256 恰等 (c-48)*16）、:65220-65232 低位 c-48/c-55 后 |=、:65235 计数+1；调用面 :9276/10937/22076/23200/52113/54165/59047 等（列缓冲 0xc42+0x5710*i）"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/HexCodec.cs::HexCodec::Decode@38",
+      "file": "S21-DataServer/src/Handlers/HexCodec.cs",
+      "func": "非法字符白名单",
+      "verdict": "有差",
+      "severity": "P2",
+      "gap": "主侧停在首个非法字节；原版对任何非 NUL 字符按 c-48/c-55 硬算出垃圾（'G'⇒16、':'⇒10、'!'⇒负）。已登记于 DataServer_零条目族取证_2026-10-17.md §三",
+      "evidence": "ds_all_functions.c:65228-65232 无显式白名单"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/HexCodec.cs::HexCodec::Decode@47",
+      "file": "S21-DataServer/src/Handlers/HexCodec.cs",
+      "func": "缓冲上界",
+      "verdict": "有差",
+      "severity": "P2",
+      "gap": "原版 :65201 门为 param_5<iVar5 且 :65213 在计数等于 Size 时仍先写一次 ⇒ 长串越界 1 字节(UB)；主侧先返回 ⇒ 收紧",
+      "evidence": "ds_all_functions.c:65201/65213"
+    },
+    {
+      "key": "S21-DataServer/src/Handlers/HexCodec.cs::HexCodec@接线",
+      "file": "S21-DataServer/src/Handlers/HexCodec.cs",
+      "func": "公共件接线核查",
+      "verdict": "一致",
+      "severity": "—",
+      "gap": "无死接线",
+      "evidence": "主侧消费点 CLabyrinthHandler.cs:68（FloorFristPlay 41B）、CPersonalShopHandler.cs:357/361/458；原版多调用者形态见 ds_all_functions.c 中 FUN_1400621d0 的 30+ 处出现"
+    }
+  ],
+  "doc_corrections": [
+    "audit/D §0/§3.2/§8.1「0x90 WingExchangeItem 四件套整体缺失」→ 已补且逐偏移复核通过（ds_all_functions.c:70469/70586/70639）",
+    "audit/D §6.2/§8.2、impl L69「0xFE RestoreOffline 过期清扫缺失」→ 已实现（CRestoreOfflineListHandler.cs:99，公式与 ini 三键同 ds_all_functions.c:66337/21282-21285）",
+    "audit/D「0x0C/30 写支被吞」→ 已拆精确键（DataServerHost.cs:264，13 实参同 0x1400296e0:871-883）",
+    "「0xFE/01 被 head 级 CGenericStubHandler(0xFE) 吞」→ 精确键优先（DataServerHost.cs:448 vs :177；原版 0x1400296e0:6061-6064）",
+    "审计 P1-5「0x77/08 末尾调用奖励领取」→ 唯一调用点在 0x77/00（ds_all_functions.c:54219）",
+    "批任务书「0x90/20 五字段放 [32..51]」→ [32] 为结果字节，五字段在 [36..55]（:70442/70495-70499）",
+    "旧实现 0x0C/30、0x90/21 回帧 → 两支原版均无发送（:70753-70760；:906→LABEL_182:2823-2825）",
+    "Labyrinth 容量门模糊表述 → 严格 >0x22（34 放行/35 拒）（:55404）",
+    "「奖励查询失败不回帧」→ status=1 经 :55474 合流点发帧"
+  ]
+}

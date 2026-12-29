@@ -1,0 +1,414 @@
+HIT-EXACT  Effect                               Effect.txt
+      ctx : Effect%d
+      ctx : [GiftNewbies] Error Effect Info Not Have Information Index:%d
+HIT-EXACT  MapManager                           MapManager.txt
+      ctx : [MapManager] Error Map Number:%d
+HIT-EXACT  MapServerInfo                        MapServerInfo.dat
+HIT-EXACT  MiniMap                              MiniMap.txt
+HIT-EXACT  Mining                               Mining.txt
+HIT-EXACT  HuntingRecord                        HuntingRecord.txt
+HIT-EXACT  ScoreBoard                           ScoreRanking.txt
+      ctx : [ScoreBoard] GCSendScoreUpdateValue, Not matching event type. (%d)(%d) - (%d)(%d)
+      ctx : [ScoreBoard][Error] GCSendScoreUpdateValue, aIndex is invalid. (%d)
+      ctx : [ScoreBoard][Error] GCSendUsingScoreBoard, aIndex is invalid. (%d)
+      FILE: [ScoreBoard] Not found event score type.Plz chekc 'ScoreRanking.txt' file
+HIT-EXACT  InstanceSystemInfo                   InstanceSystem.txt
+      ctx : [INSTANCE][ERROR] IsMapNumberInstanceArea, INVALID InstanceSystemInfo Data(%d)
+HIT-EXACT  ExportMix                            Mix.bmd
+HIT-EXACT  ExportMix_Text                       Text(kor).xml
+HIT-EXACT  CashShopPackage                      CashShop\\CashShopPackage.txt
+HIT-EXACT  CashShopProduct                      CashShop\\CashShopProduct.txt
+HIT-EXACT  DefaultClassInfo                     Character\\DefaultClassInfo.txt
+HIT-EXACT  Player                               Character\\Player.bmd
+      ctx : [Doppelganger] Leaved Player [%s][%s]
+      ctx : [AntiHack][CheckJuper][Type:%d] error position distance is to long [Distance:%d/%d] [Player:%d/%d] | try %d/%d | [Target:%d/%d] [Account:%s][Name:%s]
+      ctx : [AntiHack][CheckJuper][Type:%d] error position distance is to long [Distance:%d/%d] [Player:%d/%d] | try %d/%d [Account:%s][Name:%s]
+HIT-EXACT  AnimationInfo                        Character\\AnimationInfo.txt
+HIT-EXACT  GiftNewbies                          Character\\GiftNewbies.txt
+      ctx : [GiftNewbies] Type Item Error Type:%d
+      ctx : [GiftNewbies] Error Effect Info Not Have Information Index:%d
+      ctx : [GiftNewbies] Error Item Buff Not Have Information Index:%d
+HIT-EXACT  PkSystem                             Character\\PkSystem.txt
+      ctx : [PkSystem] ZenReduction Level Overflow [%d]
+      ctx : [PkSystem] ZenReduction Level Overflow [%d]
+      ctx : [PkSystem] ZenReduction Level Overflow [%d]
+HIT-EXACT  StatsSpecialize                      Character\\StatsSpecialize.txt
+HIT-EXACT  PlayGuide                            Character\\PlayGuide.xml
+HIT-EXACT  MuHelperPlus                         Character\\MuHelperPlus.xml
+HIT-EXACT  ItemCompensationLevel                Character\\ItemCompensationLevel.xml
+HIT-EXACT  CharacterSkillInit                   Character\\CharacterSkillInit.xml
+HIT-EXACT  CharacterCreationLimit               Character\\CharacterCreationLimit.xml
+HIT-EXACT  CustomArena                          Custom\\CustomArena.txt
+HIT-EXACT  CustomEventDrop                      Custom\\CustomEventDrop.txt
+HIT-EXACT  CustomJewel                          Custom\\CustomJewel.txt
+      ctx : [CustomJewel][GetCustomJewelNewOption #1] onTryCount:%d
+HIT-EXACT  CustomMonster                        Custom\\CustomMonster.txt
+HIT-EXACT  CustomWing                           Custom\\CustomWing.txt
+HIT-EXACT  CustomPvPZone                        Custom\\CustomPvPZone.txt
+HIT-EXACT  CustomMonsterKillSpeck               Custom\\CustomMonsterKillSpeck.txt
+HIT-EXACT  CustomRewardCashShopPoint            Custom\\CustomRewardCashShopPoint.txt
+HIT-EXACT  CustomMuAds                          Custom\\CustomMuAds.txt
+HIT-EXACT  CustomRing                           Custom\\CustomRing.txt
+HIT-EXACT  CustomMap                            Custom\\CustomMap.txt
+HIT-EXACT  CustomMonsterReward                  Custom\\CustomMonsterReward.txt
+HIT-EXACT  BotBuffer                            Custom\\Bots\\BotBuffer.txt
+HIT-EXACT  BotStore                             Custom\\Bots\\BotStore.xml
+HIT-EXACT  BotHide                              Custom\\Bots\\BotHide.xml
+      ctx : [BotHide][%d] (%s) SetState BLANK
+HIT-EXACT  CustomNpc                            Custom\\CustomNpc.txt
+HIT-EXACT  GainGPOnline                         Custom\\GainGPOnline.txt
+HIT-EXACT  CustomPet                            Custom\\CustomPet.txt
+MISS       CustomMount                          Custom\\CustomMount.txt
+HIT-EXACT  CustomMix                            Custom\\CustomMix.xml
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\CustomMix.cpp
+HIT-EXACT  RestoreOffline                       Custom\\RestoreOffline.xml
+      ctx : [RestoreOffline][RestoreOfflineConnectAllRecv][Type:%d][Account:%s][Name:%s] Fail To Get Index
+      ctx : [RestoreOffline][RestoreOfflineConnectAllRecv][Type:%d][Account:%s][Name:%s] AddOK: 
+      ctx : [RestoreOffline][RestoreOfflineConnectAllRecv][Ip:%s][Type:%d][Account:%s][Name:%s] gObjAdd() failed with error: %d
+HIT-EXACT  NoticeSystem                         Custom\\NoticeSystem.xml
+HIT-EXACT  CustomSellItem                       Custom\\CustomSellItem.xml
+HIT-EXACT  CustomMonsterResistance              Custom\\CustomMonsterResistance.xml
+HIT-EXACT  CustomJewelUpgradeSystem             Custom\\CustomJewelUpgradeSystem.xml
+HIT-EXACT  CustomItemSellSystem                 Custom\\CustomItemSellSystem.xml
+HIT-EXACT  CustomItemOptionSystem               Custom\\CustomItemOptionSystem.xml
+      ctx : [CustomItemOptionSystem][InsertOption] Option Index Unk [Index:%d]
+HIT-EXACT  CustomReward                         Custom\\CustomRewards.xml
+      ctx : [CustomReward][DGReqQuestListRecv] Invalid Account [%d](%s)(%I64d)
+HIT-EXACT  CustomCharacterIcon                  Custom\\CustomCharacterIcon.xml
+HIT-EXACT  ProtocolDebug                        Custom\\ProtocolDebug.xml
+HIT-EXACT  MonsterReturnExeptionList            Monster\\MonsterReturnExeptionList.txt
+HIT-EXACT  CustomRingTransformation             Custom\\CustomRingTransformation.xml
+HIT-EXACT  CustomSetItemDropException           Custom\\CustomSetItemDropException.xml
+HIT-EXACT  CustomQuestWindows                   Custom\\QuestWindows.xml
+HIT-EXACT  BloodCastle                          Event\\BloodCastle.dat
+HIT-EXACT  BonusManager                         Event\\BonusManager.dat
+HIT-EXACT  CastleDeepEvent                      Event\\CastleDeepEvent.dat
+HIT-EXACT  ChaosCastle                          Event\\ChaosCastle.dat
+HIT-EXACT  ChaosCastleSurvival                  Event\\ChaosCastleSurvival.dat
+HIT-EXACT  GoldenArcher                         Event\\GoldenArcher.dat
+      ctx : [GoldenArcher] Insufficient space to record the last Rena.
+HIT-CTX    Crywolf                              Event\\Crywolf.dat
+      ctx : [ Crywolf ][MVP] Barlgars TurnUp !!!
+      ctx : [ Crywolf ][MVP] Start Monster Rush !!!
+      ctx : [ Crywolf ][MVP] SUCCESS.......!!
+HIT-EXACT  DevilSquare                          Event\\DevilSquare.dat
+HIT-EXACT  DevilSquareFinalSchedule             Event\\TormentedSquare\\TormentedSquare.xml
+HIT-EXACT  DevilSquareFinalMonsters             Event\\TormentedSquare\\TormentedSquare_Monsters.xml
+HIT-EXACT  DevilSquareBattleSchedule            Event\\TormentedSquareBattle\\DevilSquareBattle.xml
+HIT-EXACT  DevilSquareBattleMonsters            Event\\TormentedSquareBattle\\DevilSquareBattleMonster.xml
+HIT-EXACT  DoubleGoer                           Event\\DoubleGoerRenewal\\DoppelGanger_EventInfo.xml
+HIT-EXACT  DoubleGoerMonsterPos                 Event\\DoubleGoerRenewal\\DoppelGanger_PositionInfo.xml
+HIT-EXACT  IllusionTemple                       Event\\IllusionTemple.dat
+      ctx : IllusionTemple:EnterUser Name:%s :Lv[%d]:Class[%d]:Evnet[%d]:IP[%s]
+      ctx : [ItemGet][Reject] [%s][%s] IllusionTemple Relics check
+HIT-EXACT  ImperialGuardian                     Event\\ImperialGuardian\\ImperialGuardian.dat
+HIT-EXACT  ImperialGuardianRenewal              Event\\ImperialGuardian\\ImperialGuardianRenewal.xml
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\ImperialGuardianRenewal.cpp
+      ctx : [ImperialGuardianRenewal][ERROR] (%s)(%d) %s, not connected obj.(%d)
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\ImperialGuardianRenewal.cpp
+HIT-EXACT  InvasionManager                      Event\\InvasionManager.xml
+      ctx : [InvasionManager][SetMonster][GetBoxPosition][Error][Group:%d][Value:%d][Class:%d][Map:%d][X:%d][Y:%d]
+      ctx : [InvasionManager][GetPosition][GetBoxPosition][Error][Class:%d][Map:%d][X:%d][Y:%d]
+      ctx : [InvasionManager][SetMonster][Group:%d][Value:%d][Class:%d][Map:%d][X:%d][Y:%d]
+HIT-EXACT  Kanturu                              Event\\Kanturu.dat
+HIT-EXACT  MossMerchant                         Event\\MossMerchant.dat
+      ctx : [MossMerchant][NpcMossMerchant][Error] insufficient Items [ItemReq[1]:%d/Cnt:%d]][Acount:%s][Name:%s] 
+      ctx : [MossMerchant][NpcMossMerchant][Error] Invalid Requisite [Acount:%s][Name:%s] 
+      ctx : [MossMerchant][NpcMossMerchant][Error] info.Status == FALSE [Acount:%s][Name:%s] 
+HIT-EXACT  Raklion                              Event\\Raklion.dat
+      ctx : [Raklion][Load] error max egg overflow [%d/%d]
+      ctx : [ RAKLION ][ Invalid User ] Invalid Raklion Boss Map User[%s][%s]
+HIT-EXACT  SummonScroll                         Event\\SummonScroll.dat
+HIT-EXACT  AcheronGuardian                      Event\\AcheronGuardian.dat
+      ctx : [AcheronGuardian] Obelisk PlayGroupNum %d
+      ctx : [AcheronGuardian] Sync Start Time. [%d] min remain
+      ctx : [AcheronGuardian] Acheron Event Play [%d]
+MISS       MuCastleData                         Event\\MuCastleData.dat
+HIT-EXACT  BattleCore                           Event\\BattleCore.dat
+      ctx : [BattleCore][BattleCoreCheckCopyCharacterInfo][Account:%s][Name:%s] Return = 1 -> Error Account No Have Info)
+      ctx : [BattleCore][BattleCoreCheckCopyCharacterInfo][Account:%s][Name:%s] Return = 2 -> Error Account Slot 1 Have Info)
+      ctx : [BattleCore][BattleCoreCheckRegistrerUser][Account:%s][Name:%s] Answer is To Join Battle Core ResultCode: %d (0:NewJoin Succ/1:ReJoin Succ/2:Joined State/3:Alre
+HIT-EXACT  EventMapPointIntegration             Event\\EventMapPointIntegration.xml
+HIT-EXACT  DngPvp                               Event\\DngPvp.dat
+HIT-EXACT  EventEntryLimit                      Event\\EventEntryLimit.dat
+      ctx : [EventEntryLimit] Unknown event type %d for [%s]
+HIT-EXACT  EventTimmer                          Event\\EventTimmer.dat
+      ctx : [EventTimmer] Index[%d] Dont Have Information!
+HIT-EXACT  FereaBoss                            Event\\WorldBoss\\FereaBoss.xml
+      ctx : [FereaBoss][Error] m_iMineCnt:%d m_iPosCnt:%d
+      ctx : [FereaBoss][Error][BuriedLandMines] Error!!! [Name:%s][Index:%d][PosX:%d][PosY:%d][bSelTar:%d]
+      ctx : [FereaBoss][BuriedLandMines] GetBoxPosition #1 FAIL!!! %s %d
+HIT-EXACT  NixiesLakeBoss                       Event\\WorldBoss\\NixiesLakeBoss.xml
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\NixiesLakeBoss.cpp
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\NixiesLakeBoss.cpp
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\NixiesLakeBoss.cpp
+HIT-EXACT  EvolutionMonsterEvent                Event\\EvolutionMonster\\EvolutionMonsterEvent.txt
+HIT-EXACT  EvolutionMonsterMapLevel             Event\\EvolutionMonster\\EvolutionMonsterMapLevel.txt
+HIT-EXACT  EvolutionMonsterBox                  Event\\EvolutionMonster\\EvolutionMonsterBox.txt
+HIT-EXACT  Labyrinth                            Event\\LabyrinthOfDimension\\LabyrinthOfDimension.xml
+      ctx : D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\GameServer\GameServer\Labyrinth.cpp
+      ctx : Labyrinth::AddLabyrinthMissionDataSet
+      ctx : Labyrinth::AddLabyrinthMissionDataSet
+HIT-EXACT  LabyrinthPath                        Event\\LabyrinthOfDimension\\LabyrinthOfDimension_Path.xml
+HIT-EXACT  LabyrinthLeague                      Event\\LabyrinthOfDimension\\LabyrinthOfDimension_League.xml
+      ctx : [LabyrinthLeague][SetLeagueReward] Error League Type Unk [LeagueType:%d][Date:%s][Account:%s][Name:%s]
+      ctx : [LabyrinthLeague][SetLeagueReward] Add Reward  [Index:%d][Count:%d][LeagueType:%d][Date:%s][Account:%s][Name:%s]
+HIT-EXACT  ArcaBattle                           Event\\ArcaBattle.xml
+      ctx : [ArcaBattle][BootyExchange] - Fail - Not Empty Inventory [%s][%s] CharClass[%d]
+      ctx : [ArcaBattle][MonsterGroupRegen] Invalid Obelisk groupNumber
+      ctx : [ArcaBattle][MonsterGroupRegen] Invalid Aura groupNumber
+HIT-EXACT  SwampOfDarknessBoss                  Event\\WorldBoss\\SwampOfDarknessBoss.xml
+HIT-EXACT  20thAnniversary                      Event\\20thAnniversary\\20thAnniversary.xml
+      ctx : [20thAnniversary][Load] error quest requeriment id is invalid :%d
+      ctx : [20thAnniversary][Load] error quest Reward buff id is invalid :%d
+      ctx : [20thAnniversary][Load] error quest Reward id is invalid :%d
+HIT-EXACT  DungeonLeague                        Event\\CustomDungeonLeagueEvent.xml
+      ctx : [DungeonLeague] Error when trying to generate the user's respawn position [Account:%s][Name:%s]
+HIT-EXACT  IllusionTempleRenewal                Event\\IllusionTempleRenewal\\IllusionTempleRenewal.xml
+      ctx : [IllusionTempleRenewal] (%d) IllusionTempleRenewal Quest Start (UserCount:%d)
+HIT-EXACT  IllusionTempleRenewalNPC             Event\\IllusionTempleRenewal\\IllusionTemple_Renewal_NPC.xml
+HIT-EXACT  IllusionTempleLeague                 Event\\IlusionTempleLeague\\IllusionTempleLeague.xml
+      ctx : Error : IllusionTempleLeague Day But StartTime size is 0
+      ctx : [ItemGet][Reject] [%s][%s] IllusionTempleLeague Relics check
+      ctx : [IllusionTempleLeague][GetEnterRemainTimeMin] onTryCount:%d
+HIT-EXACT  IllusionTempleLeagueNPC              Event\\IlusionTempleLeague\\IllusionTemple_League_NPC.xml
+HIT-EXACT  EventMapEntryInfoManager             Event\\EventMapEntryInfoManager.xml
+HIT-EXACT  BossBattleEvent                      Event\\BossBattleEvent.xml
+      ctx : [BossBattleEvent][CreateMonsters] onTryCount:%d
+HIT-EXACT  BattlePassEvent                      Event\\BattlePass\\BattlePass.xml
+HIT-EXACT  BossFightSystem                      Event\\BossFightSystem.xml
+      ctx : [BossFightSystem][LoadXML] error index overflow :%d
+      ctx : [BossFightSystem][SetMonster][GetBoxPosition][Error][Group:%d][Class:%d][Map:%d][X:%d][Y:%d]
+      ctx : [BossFightSystem][SetMonster][Group:%d][Class:%d][Map:%d][X:%d][Y:%d]
+HIT-EXACT  EventItemBagManager                  EventItemBagManager.txt
+      ctx : [ItemBagManager] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:%d]
+      FILE: [ItemBagManager] warning, it exists in the EventItemBag folder but not in the EventItemBagManager.txt [Itembag index:%d]
+HIT-EXACT  EventItemBag                         EventItemBag\\
+      ctx : [EventItemBag][%s] Dont Support Item [Section:%d][Type:%d]
+      ctx : [EventItemBag][%s] Dont Support Item [Section:%d][Type:%d]
+      ctx : [EventItemBag][%s] Dont Support Item [Section:%d][Type:%d]
+HIT-EXACT  380ItemOption                        Item\\380 Items - Setting\\380ItemOption.txt
+HIT-EXACT  380ItemType                          Item\\380 Items - Setting\\380ItemType.txt
+HIT-EXACT  Item                                 Item\\item.xml
+      ctx : [ArcaBattle] Monster Dropped ArcaBattle Item Booty To [%s][%s]
+      ctx : [ArcaBattle] [%s][%s] User Dropped ArcaBattle Item Booty [%s][%s]
+      ctx : [ArcaBattle][Mark] - Reg Mark Item Cnt Over [Account:%s][Name:%s] ItemCnt[%d]
+HIT-EXACT  ItemToolTipLevel                     Item\\ItemToolTipLevel.xml
+HIT-EXACT  ItemDrop                             Item\\ItemDrop.xml
+      ctx : [Doppelganger] MiddleTreasureBox ItemDrop Info RewardValue:%d ItemBagIndex:%d 
+      ctx : [Doppelganger] MiddleTreasureBox ItemDrop [%d][%d, %d]
+HIT-EXACT  ItemMove                             Item\\ItemMove.txt
+      ctx : [ItemMove Unk Metod] SourceFlag:%d | TargetFlag:%d
+HIT-EXACT  ItemOption                           Item\\ItemOption - Settings\\ItemOption.xml
+      ctx : [CalcSetItemAddStat] Unk ItemOption [Index:%d],
+      ctx : [SetItemOption][CalcSetItemStat] Option Attr Unk [ItemOption:%d][Character:%s]
+HIT-EXACT  ItemOptionWing                       Item\\ItemOptionWing.txt
+HIT-EXACT  ItemOptionRate                       Item\\ItemOptionRate.txt
+      ctx : [ItemOptionRate][MakeNewOption] onTryCount:%d
+HIT-EXACT  ItemStack                            Item\\ItemStack.xml
+HIT-EXACT  ItemValue                            Item\\ItemValue.txt
+      ctx : [ItemValue][Load]: error item index overflow :%d
+HIT-EXACT  JewelOfHarmonyOption                 Item\\JewelOfHarmony - Settings\\JewelOfHarmonyOption.txt
+      ctx : [ExchangeTradeItem][%s][%s] - (Account: %s, Name: %s, Index: %04d, Level: %02d, Durability: %.0f, Serial: %08X, Option1: %01d, Option2: %01d, Option3: %01d, New
+      ctx : [PersonalStoreRenewalAnsBuyItemRequest][%s][%s][%d][%d][SellType:%d] - (Account: %s, Name: %s, Value: %d, JoBValue: %d, JoSValue: %d, Index: %04d, Level: %02d, 
+      ctx : [SellPesonalShopItem][%s][%s] - (Account: %s, Name: %s, Value: %d, JoBValue: %d, JoSValue: %d, JoCValue: %d, Index: %04d, Level: %02d, Serial: %08X, Option1: %0
+HIT-EXACT  JewelOfHarmonyType                   Item\\JewelOfHarmony - Settings\\JewelOfHarmonyType.txt
+HIT-EXACT  HarmonyRefinement                    Item\\JewelOfHarmony - Settings\\HarmonyRefinementOption.xml
+      ctx : [HarmonyRefinement][InsertOption] HARMONY_OPTION_TYPE_ARMOR_INCREASE_NONE_3
+      ctx : [HarmonyRefinement][InsertOption] HARMONY_OPTION_TYPE_ARMOR_INCREASE_NONE_12
+HIT-EXACT  LuckyItem                            Item\\Lucky Item - Settings\\LuckySystem.xml
+HIT-EXACT  MuunOption                           Item\\Muun - Settings\\MuunOption.xml
+HIT-EXACT  MuunInfo                             Item\\Muun - Settings\\MuunInfo.xml
+HIT-EXACT  MuunAddOption                        Item\\Muun - Settings\\MuunAddOption.xml
+HIT-EXACT  MuunExchange                         Item\\Muun - Settings\\MuunExchange.txt
+      ctx : [MuunSystem][MuunExchange][CheckAndDelItemMuunExchange][ItemDelFail][%s][%s][%d]
+      ctx : [MuunSystem][MuunExchange][ItemSerialCreateSend] [Acount:%s][Name:%s] : Item:(%s)%d Level:%d op1:%d op2:%d op3:%d ExOp:%d
+HIT-EXACT  PentagramOption                      Item\\Pentagram - Settings\\PentagramOption.xml
+HIT-EXACT  PentagramJewelOption                 Item\\Pentagram - Settings\\PentagramJewelOption.xml
+HIT-EXACT  PentagramJewelMixRate                Item\\Pentagram - Settings\\PentagramJewelMixRate.txt
+HIT-EXACT  SetItemOption                        Item\\SetItem - Settings\\SetItemOption.xml
+      ctx : [SetItemOption][CalcSetItemStat] Option Attr Unk [ItemOption:%d][Character:%s]
+      ctx : [SetItemOption][InsertOption] Option Unk index:%d
+HIT-EXACT  SetItemType                          Item\\SetItem - Settings\\SetItemType.xml
+      ctx : [SetItemType][Load] error index overflow :%d
+HIT-EXACT  SocketItemOption                     Item\\Socket - Settings\\SocketItemOption.xml
+HIT-EXACT  SocketItemType                       Item\\Socket - Settings\\SocketItemType.xml
+      ctx : [SocketItemType][Load] error index overflow:%d
+HIT-EXACT  ElementalItemRefinemenMixRate        Item\\ElementalItemRefinemen - Settings\\ElementalItemRefinemenMixRate.xml
+HIT-EXACT  ItemDecomposition                    Item\\ItemDecomposition - Settings\\ItemDecomposition.xml
+      ctx : [ItemDecomposition][%s][%s] ItemDecomposition Success! - ResultItemType:%d, ItemCount:%d
+      ctx : [ItemDecomposition][%s][%s] ItemDecomposition Success! - ResultItemType:%d, ItemCount:%d
+HIT-EXACT  MasteryItem                          Item\\Mastery - Settings\\MasteryItem.txt
+      ctx : [MasteryItemChangeOption][Group:%d][Account:%s][Name:%s] Use MasteryItem [ID:%d] ChangeItem Pos: %d, nType: %d, Sn: %u
+      ctx : [MasteryItem][MakeMasteryExtOption] Error tryCount:%d
+      ctx : [MasteryItem][GetMasteryGroup] Error ItemGroup is not Mastery
+HIT-EXACT  MasteryItemOption                    Item\\Mastery - Settings\\MasteryOption.xml
+HIT-EXACT  MasteryItemOptionRate                Item\\Mastery - Settings\\MasteryOptionRate.xml
+HIT-EXACT  MasteryChangeItemOption              Item\\Mastery - Settings\\MasteryChangeOption.xml
+HIT-EXACT  MasteryItemMix                       Item\\Mastery - Settings\\MasteryItemMix.xml
+      ctx : [MasteryItemMix][Success][%s][%s] - (ChaosSuccessRate: %d, ChaosMoney: %d)
+      ctx : [MasteryItemMix] Insuficient Zen! [Money:%d - ChaosMoney:%d][Type:%d]
+      ctx : [MasteryItemMix][Failure][%s][%s] - (ChaosSuccessRate: %d, ChaosMoney: %d)
+HIT-EXACT  SocketSystemCombinationMix           Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMix.xml
+HIT-EXACT  SocketSystemCombinationUpgrade       Item\\SocketSystemCombination - Settings\\SocketSystemCombinationMixUpgrade.xml
+HIT-EXACT  MagicStone                           Item\\MagicStone.txt
+HIT-EXACT  WingAttribute                        Item\\WingAttribute.txt
+      ctx : [WingAttribute][CGWingAttributeLevelUpRecv][Account:%s][Name:%s] is Already Opening PShop, EnhanceEarrings Failed
+      ctx : [WingAttribute][CGWingAttributeLevelUpRecv][Account:%s][Name:%s] Inventory MixLock ON! - Cannot EnhanceEarrings.
+      ctx : [WingAttribute][CGWingAttributeLevelUpRecv][Account:%s][Name:%s] Interface ON! - Result:%d
+HIT-EXACT  MonsterSoulConverter                 Item\\MonsterSoulConverter\\MonsterSoulConversion.txt
+HIT-EXACT  MonsterSoulConverterMission          Item\\MonsterSoulConverter\\MonsterSoulConversionMissionInfo.txt
+HIT-EXACT  EarringSystem                        Item\\EarringItemOption.txt
+      ctx : [EarringSystem][MakeEarringOptions] onTryCount:%d
+      ctx : [EarringSystem][InsertOption] OptionIndex Invalid:%d
+      ctx : [EarringSystem][MakeEarringOptions] ERROR RandomManager is Empy...
+HIT-EXACT  PeriodExtendableItem                 Item\\PeriodExtendableItem.txt
+HIT-EXACT  ItemGradeOption                      Item\\ItemGradeOption.xml
+      ctx : [ItemGradeOption][LoadXML] error optionIndex overflow [optionIndex:%d]
+      ctx : [ItemGradeOption][LoadXML] error optionIndex overflow [optionIndex:%d]
+      ctx : [ItemGradeOption][MakeGradeOption] ItemKind dont have info [KindA:%d]
+HIT-EXACT  GuardianMix                          Item\\Guardian - Settings\\GuardianMix.txt
+HIT-EXACT  GuardianOption                       Item\\Guardian - Settings\\GuardianOption.txt
+HIT-EXACT  ElementalUpdrade                     Item\\ElementalItemRefinemen - Settings\\ElementalUpgrade.xml
+HIT-EXACT  ErrtelMastery                        Item\\Pentagram - Settings\\ErrtelMastery.xml
+      ctx : [ErrtelMastery][InsertOption] Option Unk index:%d
+HIT-EXACT  MonsterDropManager                   Item\\MonsterDropManager\\
+HIT-EXACT  ItemEquipment                        Item\\ItemEquipment.xml
+HIT-EXACT  RingDurabilityDecrease               Item\\RingDurabilityDecrease.xml
+      ctx : [RingDurabilityDecrease] error itemIndex overflow itemIndex:%d 
+HIT-EXACT  ArchangelUpgrade                     Item\\ArchangelUpgrade - Setting\\ArchangelUpgradeMix.xml
+HIT-EXACT  ArtifactSystem                       Item\\ArtifactSystem - Settings\\ArtifactSystem.xml
+      ctx : [ArtifactSystem][CreateArtifactOptions] onTryCount:%d
+      ctx : [ArtifactSystem][CGArtifactSystemArtifactLevelUpRecv][Account:%s][Name:%s] Can not CloseType %d
+      ctx : [ArtifactSystem][CGArtifactSystemArtifactLevelUpRecv][Account:%s][Name:%s] Inven Mix Not Enough Money [%d] need zen [%d]
+HIT-EXACT  ArtifactSystemFiles                  Item\\ArtifactSystem - Settings\\Files\\
+HIT-EXACT  CollectItemCount                     Item\\CollectItemCount.xml
+HIT-EXACT  WingExchange                         Item\\WingExchange.xml
+HIT-EXACT  GoblinCombination                    Item\\GoblinCombination - Settings\\GoblinCombination.xml
+      ctx : [GoblinCombination][CombinationProc][ID:%d] error in combination... [Account:%s][Name:%s][HWID:%s]
+      ctx : [GoblinCombination][CombinationProc][ID:%d] CreateMixMaterial error... [Account:%s][Name:%s][HWID:%s]
+HIT-EXACT  WingCore                             Item\\WingCore.xml
+      ctx : [WingCore][DGWingCoreReqItemCoreListRecv] InsertItem Error [%d](%s)(%s) (serial:%I64d,type:%d,slot:%d,interface:%d,itemindex:%d,itemlevel:%d)
+HIT-EXACT  LegendaryItem                        Item\\LegendaryItem.xml
+      ctx : [LegendaryItem][LoadXML] error LegendaryItemSetType option overflow:%d
+      ctx : [LegendaryItem][LoadXML] error LegendaryWeaponOptionList item group overflow:%d
+HIT-EXACT  LangManager                          LangManager.xml
+HIT-EXACT  LangManagerParce                     Lang\\
+HIT-EXACT  MonsterAIAutomata                    Monster\\AI\\MonsterAIAutomata.txt
+HIT-EXACT  MonsterAIElement                     Monster\\AI\\MonsterAIElement.txt
+HIT-EXACT  MonsterAIGroup                       Monster\\AI\\MonsterAIGroup.txt
+HIT-EXACT  MonsterAIRule                        Monster\\AI\\MonsterAIRule.txt
+HIT-EXACT  MonsterAIUnit                        Monster\\AI\\MonsterAIUnit.txt
+HIT-EXACT  Monster                              Monster\\Monster.xml
+      ctx : [ArcaBattle][MonsterGroupRegen] Invalid Monster groupNumber
+      ctx : [ArcaBattle][MonsterGroupRegen] Invalid Monster groupNumber
+      ctx : [ArcaBattle][MonsterGroupRegen] Invalid Monster groupNumber
+HIT-EXACT  MonsterManager                       Monster\\MonsterManager.txt
+HIT-EXACT  KanturuMonsterSetBase                Monster\\MonsterSetBase\\KanturuMonsterSetBase.txt
+HIT-EXACT  MonsterSetBaseParce                  Monster\\MonsterSetBase\\
+HIT-EXACT  MonsterSetBase                       Monster\\MonsterSetBase.txt
+MISS       MonsterSetBaseCS                     Monster\\MonsterSetBaseCS.txt
+HIT-EXACT  MonsterSkillElement                  Monster\\Skill\\MonsterSkillElement.txt
+HIT-EXACT  MonsterSkillUnit                     Monster\\Skill\\MonsterSkillUnit.txt
+HIT-EXACT  MonsterSkill                         Monster\\Skill\\MonsterSkill.txt
+HIT-EXACT  BackSpining                          Monster\\BackSpining.txt
+      ctx : [BackSpining][Load] error class overflow :%d
+HIT-EXACT  EliteMonster                         Monster\\EliteMonster.txt
+      ctx : [ApplyDebuffEliteMonster] EliteMonster Debuff Type:%d Unk
+HIT-EXACT  Gate                                 Move\\Gate.xml
+      ctx : [LABYRINTH][ERROR] %s, Gate Position Error. [%s][%s](%d)(%d)
+      ctx : [FavoriteWarpList][CGFavoriteWarpListRecv][Error] Gate Not Have Info [WarpIndex:%d][Account:%s][Name:%s]
+      ctx : [FavoriteWarpList][DGFavoriteWarpListReqRecv][Error] Gate Not Have Info [WarpIndex:%d][Account:%s][Name:%s]
+HIT-EXACT  Move                                 Move\\Move.txt
+      ctx : [ArcaBattle] The arca war has ended. Move to the village after %d seconds.
+      ctx : [ImperialGuardianRenewal] Move to Event Area [Account:%s][Name:%s][Map:%d][ZoneLevel:%d][ZoneLevel:%d]
+      ctx : [%s][%s][Mu Rummy]%s Slot[5] - Move Slot[%d] %c : %d
+HIT-EXACT  MoveSummon                           Move\\MoveSummon.txt
+HIT-EXACT  FreeChannelSwitch                    Move\\FreeChannelSwitch.xml
+      ctx : [FreeChannelSwitch] [Add Server] [ServerCode:%d][cur:%d/max:%d]
+HIT-EXACT  MapAttribute                         Move\\MapAttribute.xml
+      ctx : [MapAttribute][Load] error map number overflow [Number:%d]
+HIT-EXACT  Quest                                Quest\\Quest.xml
+      ctx : [C20thAnniversary][CGQuestReqGetReward] error Quest Level Invalid [QuestLevel:%d - RewardLevel:%d] [Account:%s][Name:%s]
+      ctx : [DoppelGangerRenewal] (%d) DoppelRenewal Quest Start (UserCount:%d)
+      ctx : [IllusionTempleRenewal] (%d) IllusionTempleRenewal Quest Start (UserCount:%d)
+HIT-EXACT  QuestObjective                       Quest\\QuestObjective.txt
+HIT-EXACT  QuestReward                          Quest\\QuestReward.xml
+HIT-EXACT  QuestWorld                           QuestWorld\\QuestWorld.txt
+HIT-EXACT  QuestWorldObjective                  QuestWorld\\QuestWorldObjective.txt
+HIT-EXACT  QuestWorldReward                     QuestWorld\\QuestWorldReward.txt
+HIT-EXACT  QuestGuide                           QuestGuide\\QuestGuide.txt
+      ctx : [QuestGuide] [%s][%s] Completed Quest (QuestIndex:%d)
+HIT-EXACT  Quest4Th                             Quest\\Quest4Th.xml
+      ctx : [Quest4Th][MoveInstanceZone] - Move to Instance Zone [Account:%s][Name:%s]
+HIT-EXACT  MUQuest                              MuQuest\\MuQuest.xml
+      ctx : [MUQuest] Monster Kill Quest Item Drop - MonsterName[%s]: [Account:%s][Name:%s] ItemNum[%d]
+HIT-EXACT  QuestInstanceManager                 Quest\\QuestInstanceManager.xml
+      ctx : [QuestInstanceManager][%s][%d] - It's unknown class value (%d) [Account:%s][Name:%s]
+      ctx : [QuestInstanceManager][%s][%d] - Failed get instance index number (%d) [Account:%s][Name:%s]
+      ctx : [QuestInstanceManager][%s][%d] - Failed get instance index number (%d) [Account:%s][Name:%s]
+MISS       PcPoint                              PcPoint.txt
+HIT-EXACT  ShopManager                          ShopManager.txt
+HIT-EXACT  ShopManagerParce                     Shop\\
+HIT-EXACT  RuudShop                             ShopRuud\\RuudShop.txt
+      ctx : [RuudShop] [Successfully] Ruud Item Buy Account[%s] Name[%s]
+      ctx : [RuudShop] Saving Ruud Money Account[%s] Name[%s] RuudMoney[%d]
+HIT-EXACT  SkillElect                           Skill\\SkillElect.hit
+HIT-EXACT  Skill                                Skill\\Skill.xml
+      ctx : [ ITR ] SendUseSkillResult Success:[%d], Index:[%d], Target:[%d], Skill:[%d] 
+      ctx : [CheckResetEnhanceSkillTree][1] Skill Info Invalid or not Have Skill!! [Index:%d][group:%d]
+      ctx : [EnhanceSkillTree][GetEnhancedSkillFormulaID] Invalid Skill Index:%d, Group:%d
+HIT-EXACT  Formula                              Skill\\Formula.txt
+      ctx : [GuardianSystem][InsertOption][Elite] Formula Unk [GuardianID:%d][ItemIndex:%d][Data:%d][FormulaID:%d] [Account:%s][Name:%s]
+      ctx : [GuardianSystem][InsertOption] Formula Unk [GuardianID:%d][ItemIndex:%d][FormulaID:%d][Account:%s][Name:%s]
+      ctx : [FormulaAlgorithm][GetResultFromFormula] Try ERROR [#2] - Unk Exeption [Formula:%s]
+HIT-EXACT  MasterSkillTree                      Skill\\MasterSkillTree.xml
+      ctx : [MasterSkillTree] Reset Points - Passive [Account:%s][Name:%s]
+      ctx : [MasterSkillTree] Reset Points - All [Account:%s][Name:%s]
+      ctx : [MasterSkillTree] Reset Points - Strengthen Skill [Account:%s][Name:%s]
+HIT-EXACT  SkillRequiere                        Skill\\SkillRequire.txt
+HIT-EXACT  EnhanceSkillTree                     Skill\\EnhanceSkillTree\\EnhanceSkillTree.xml
+      ctx : [EnhanceSkillTree][GetEnhancedSkillFormulaID] Invalid Skill Index:%d, Group:%d
+HIT-EXACT  EnhanceSkillTreePassive              Skill\\EnhanceSkillTree\\EnhanceSkillTreePassive.xml
+HIT-EXACT  EnhanceSkillTreeMagicField           Skill\\EnhanceSkillTree\\EnhanceSkillTreeMagicField.xml
+HIT-EXACT  SkillDamageReduction                 Skill\\SkillDamageReduction.xml
+HIT-EXACT  AbilityEnhancementBook               Skill\\AbilityEnhancementCore\\AbilityParticleBook.xml
+HIT-EXACT  AbilityEnhancementLevelUP            Skill\\AbilityEnhancementCore\\AbilityLevelUP.xml
+HIT-EXACT  AbilityEnhancementLevelReduction     Skill\\AbilityEnhancementCore\\AbilityReduction.xml
+HIT-EXACT  AbilityEnhancementOption             Skill\\AbilityEnhancementCore\\AbilityOption.xml
+HIT-EXACT  AbilityEnhancementAddOption          Skill\\AbilityEnhancementCore\\AbilityAddOption.xml
+HIT-EXACT  AbilityEnhancementSkill              Skill\\AbilityEnhancementCore\\AbilityParticleSkill.xml
+HIT-EXACT  AbilityEnhancementCore               Skill\\AbilityEnhancementCore\\AbilityEnhancementCore.xml
+      ctx : [AbilityEnhancementCore][CGAbilityEnhancementCoreCardLevelUPRecv][Account:%s][Name:%s] Can not CloseType %d
+      ctx : [AbilityEnhancementCore][CGAbilityEnhancementCoreCardLevelUPRecv][Account:%s][Name:%s] Can not MapSvrMoveReq
+      ctx : [AbilityEnhancementCore][CGAbilityEnhancementCoreCardLevelUPRecv][Account:%s][Name:%s] State is OBJST_DELCMD
+HIT-EXACT  ConfusionStone                       Skill\\ConfusionStone.xml
+      ctx : [ConfusionStone][LoadXML]! error map overflow (%d)
+      ctx : [ConfusionStone][LoadXML]! error map overflow (%d)
+      ctx : [ConfusionStone][LoadXML]! error mainElement overflow (%d)
+HIT-EXACT  SkillAttackPattern                   Skill\\SkillAttackPattern.xml
+      ctx : [SkillAttackPattern] Error loading file: %s (%s)
+      ctx : [SkillAttackPattern] Failed to calculate dimensions for pattern %d
+      ctx : [SkillAttackPattern] Pattern %d dimensions exceed maximum: Width=%d (max=%d), Height=%d (max=%d)
+HIT-EXACT  ExperienceTable                      Util\\ExperienceTable.txt
+HIT-EXACT  Filter                               Util\\Filter.txt
+HIT-EXACT  GameMaster                           Util\\GameMaster.txt
+HIT-EXACT  Notice                               Util\\Notice.txt
+      ctx : [Notice][GCNoticeSend]
+      ctx : [Notice][GCNoticeSendToAll]
+      ctx : [Notice][GCCustomNoticeSendToAll]
+HIT-EXACT  ResetTable                           Util\\ResetTable.txt
+HIT-EXACT  LuaDefine                            Scripts\\%s
+HIT-EXACT  LuaDefineQuest                       \\Scripts\\Quest\\%s
+HIT-EXACT  LuaSkill                             Scripts\\LuaCalc\\Skill\\SkillDamageCalc.lua
+HIT-EXACT  LuaCharacter                         Scripts\\LuaCalc\\Character\\CharacterCalc.lua
+HIT-EXACT  LuaScript                            Scripts\\LuaScript\\ScriptMain.lua
+HIT-EXACT  LuaScriptParce                       Scripts\\%s
+
+== key hits=227/231 ==
+
+== MISSES ==
+MISS CustomMount                          Custom\\CustomMount.txt
+MISS MuCastleData                         Event\\MuCastleData.dat
+MISS MonsterSetBaseCS                     Monster\\MonsterSetBaseCS.txt
+MISS PcPoint                              PcPoint.txt

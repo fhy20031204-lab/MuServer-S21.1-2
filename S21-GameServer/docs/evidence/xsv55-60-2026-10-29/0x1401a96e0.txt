@@ -1,0 +1,131 @@
+void __fastcall sub_1401A96E0(__int64 a1, __int64 a2)
+{
+  __int64 n0x6590; // rsi
+  __int64 v4; // r14
+  __int64 v5; // rax
+  __int64 v6; // rcx
+  __int64 v7; // rbx
+  int i; // esi
+  __int64 v9; // r15
+  unsigned __int64 v10; // rcx
+  __int64 v11; // r8
+  unsigned int v12; // r10d
+  int v13; // r9d
+  __int64 v14; // rax
+  int v15; // r8d
+  __int64 v16; // rbx
+  __int64 v17; // rcx
+  SOCKET s; // rcx
+  int Error; // eax
+
+  n0x6590 = *(unsigned __int16 *)(a2 + 10);
+  if ( (unsigned __int16)n0x6590 < 0x6590u
+    && (v4 = (__int64)*(&qword_14A0FAE30 + n0x6590 + 1), *(_DWORD *)(v4 + 24))
+    && *(_BYTE *)(a2 + 12)
+    && !j_strcmp((const char *)(v4 + 131), (const char *)(a2 + 12))
+    && (v5 = *(_QWORD *)(v4 + 8), v5 != -1)
+    && ((v6 = *(_QWORD *)(a2 + 24), v6 == -2) || v5 == v6) )
+  {
+    v7 = *(_QWORD *)(v4 + 5344);
+    if ( v7 && *(_BYTE *)v7 != 1 )
+    {
+      *(_BYTE *)v7 = 1;
+      if ( *(_BYTE *)(a2 + 32) == 1 )
+      {
+        if ( !byte_144CEFE10 || dword_144CEFEB0 == -1 )
+        {
+          *(_BYTE *)v7 = 0;
+          sub_1401AD510(v7, v4);
+        }
+        else
+        {
+          *(_DWORD *)(v7 + 4) = dword_144CEFEB0;
+          *(_QWORD *)(v7 + 8) = 0;
+          sub_1401AC570(v7, 1);
+          *(_DWORD *)(v7 + 40) = 0;
+          *(_BYTE *)(v7 + 44) = byte_144CEFE11;
+          *(_BYTE *)(v7 + 45) = byte_144CEFE12;
+          *(_QWORD *)(v7 + 48) = 0;
+          *(_DWORD *)(v7 + 56) = 0;
+          sub_1401AD510(v7, v4);
+        }
+      }
+      else
+      {
+        *(_DWORD *)(v7 + 4) = *(_DWORD *)(a2 + 36);
+        *(_DWORD *)(v7 + 8) = *(_DWORD *)(a2 + 40);
+        *(_DWORD *)(v7 + 12) = *(_DWORD *)(a2 + 44);
+        *(_DWORD *)(v7 + 40) = *(_DWORD *)(a2 + 48);
+        *(_BYTE *)(v7 + 44) = *(_BYTE *)(a2 + 52);
+        *(_BYTE *)(v7 + 45) = *(_BYTE *)(a2 + 53);
+        *(_DWORD *)(v7 + 48) = *(_DWORD *)(a2 + 56);
+        *(_DWORD *)(v7 + 52) = *(_DWORD *)(a2 + 60);
+        *(_DWORD *)(v7 + 56) = *(_DWORD *)(a2 + 64);
+        sub_1401AC570(v7, 0);
+        for ( i = 0; i < *(_DWORD *)(a2 + 68); ++i )
+        {
+          v9 = *(_QWORD *)(v7 + 16);
+          v10 = *(int *)(a2 + 20LL * i + 72);
+          v11 = a2 + 20LL * i;
+          if ( v10 < 0xCCCCCCCCCCCCCCCDuLL * ((*(_QWORD *)(v7 + 24) - v9) >> 2) )
+          {
+            v12 = *(_DWORD *)(v11 + 84);
+            v13 = *(_DWORD *)(a2 + 20LL * i + 80);
+            v14 = 5 * v10;
+            v15 = *(_DWORD *)(v11 + 76);
+            *(_DWORD *)(v9 + 4 * v14) = v10;
+            *(_DWORD *)(v9 + 4 * v14 + 4) = v15;
+            *(_DWORD *)(v9 + 4 * v14 + 8) = v13;
+            *(_QWORD *)(v9 + 4 * v14 + 12) = v12;
+          }
+          else
+          {
+            sub_1404B48B0(1, "[BattlePassUser][InsertDailyMission] Error Index Overflow [index:%d]", v10);
+          }
+        }
+        sub_1401AD510(v7, v4);
+      }
+    }
+  }
+  else
+  {
+    sub_1404B48B0(
+      1,
+      "[BattlePassInformationRequestRecv] Invalid Account [%d](%s)(%I64d)",
+      n0x6590,
+      (const char *)(a2 + 12),
+      *(_QWORD *)(a2 + 24));
+    v16 = *(unsigned __int16 *)(a2 + 10);
+    sub_1404B48B0(
+      0,
+      "[CloseClient] [fName:%s,line:%d]",
+      aCbattlepassDgb,                          // "CBattlePass::DGBattlePassInformationRequestRecv"
+      509);
+    if ( (unsigned int)(v16 - 23000) <= 0xBB7 )
+    {
+      EnterCriticalSection(&lpCriticalSection__11);
+      v17 = (__int64)*(&qword_14A0FAE30 + v16 + 1);
+      if ( *(_DWORD *)(v17 + 24) )
+      {
+        s = *(_QWORD *)(v17 + 48);
+        if ( s != -1 )
+        {
+          if ( closesocket(s) != -1 || WSAGetLastError() == 10038 )
+          {
+            *((_QWORD *)*(&qword_14A0FAE30 + v16 + 1) + 6) = -1;
+            sub_1404A8540(
+              (unsigned int)v16,
+              aCbattlepassDgb,                  // "CBattlePass::DGBattlePassInformationRequestRecv"
+              509);
+          }
+          else
+          {
+            Error = WSAGetLastError();
+            sub_1403AA500(&off_143263C20, 4, "[SocketManager] closesocket() failed with error: %d", Error);
+          }
+        }
+      }
+      LeaveCriticalSection(&lpCriticalSection__11);
+    }
+  }
+}

@@ -1,0 +1,232 @@
+key	rel_path	domain	orig_loader	orig_state	orig_in_keyface	orig_str_hit	orig_file_present	our_file_deployed	our_state	our_config_key	our_loader	our_consumer	gap_priority	gap_note
+Effect	Effect.txt	根目录 Common	Lang/Common:sub_140352BB0 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	EffectDataPath	EffectTable.cs:92	GameServerHost.cs:3450 CG BF20 开关	-	
+MapManager	MapManager.txt	根目录 Common	Lang/Common:sub_1403AFEA0 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	Path.dat 键 MapManager	MonsterRewardMapRates.cs:30	ItemSerial.cs:66 / RewardPlan.cs:42 / MonsterRewards.cs:125	-	
+MapServerInfo	MapServerInfo.dat	根目录 Common	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	已被 ini MapServerRoutes 替代（语义不等价）
+MiniMap	MiniMap.txt	根目录 Common	Lang/Common:sub_1403BC4D0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	小地图
+Mining	Mining.txt	根目录 Common	Lang/Common:sub_1403BD0D0 (loader)	原版有装载	Y	EXACT	Y	-	装载已接（处理器未落）	MiningDataPath	MiningTable.cs	-	P1	R231：解析/装载/B8 台架已接（9 列 36B、*⇒-1、首命中）；CG 0x4C/00-03 处理器与采矿状态机待落（item-use #5 触发）
+HuntingRecord	HuntingRecord.txt	根目录 Common	Lang/Common:sub_14030CE70 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	战绩
+ScoreBoard	ScoreRanking.txt	根目录 Common	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	排行榜
+InstanceSystemInfo	InstanceSystem.txt	根目录 Common	Lang/Common:sub_140299670 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	副本实例
+ExportMix	Mix.bmd	根目录 Common	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		
+ExportMix_Text	Text(kor).xml	根目录 Common	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		
+CashShopPackage	CashShop/CashShopPackage.txt	商店 Shop	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	GS 商城面为零（DS 已实装无生产者）
+CashShopProduct	CashShop/CashShopProduct.txt	商店 Shop	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	GS 商城面为零（DS 已实装无生产者）
+DefaultClassInfo	Character/DefaultClassInfo.txt	角色 Character	Lang/Common:sub_14033B130 (loader)	原版有装载	Y	EXACT	Y	Y	①已接（果实减点消费者）	PathInfo:DefaultClassInfo	DefaultClassInfoTable.Load	GameServerHost.HandleFruitUse → FruitUseFlow.Execute	P1	2026-11-04：16×48B/12列，重复职业覆盖；果实减点下限已接；其余建角/洗点消费者另验
+Player	Character/Player.bmd	角色 Character	READER-ONLY	GS不读(客户端/CS件)	N	EXACT	Y	-	GS不读(客户端/CS件)	-	-	-		
+AnimationInfo	Character/AnimationInfo.txt	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+GiftNewbies	Character/GiftNewbies.txt	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+PkSystem	Character/PkSystem.txt	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	PK 惩罚与仓库减免
+StatsSpecialize	Character/StatsSpecialize.txt	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	属性专精
+PlayGuide	Character/PlayGuide.xml	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+MuHelperPlus	Character/MuHelperPlus.xml	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	协议已接、数据未接的典型
+ItemCompensationLevel	Character/ItemCompensationLevel.xml	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+CharacterSkillInit	Character/CharacterSkillInit.xml	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	建角初始技能
+CharacterCreationLimit	Character/CharacterCreationLimit.xml	角色 Character	READER-ONLY	原版有装载	Y	EXACT	Y	Y	①已接	CharacterCreationLimitPath	CharacterCreationLimitTable.cs:47	CharacterListProtocol.cs:187 列表回帧[11]	-	
+CustomArena	Custom/CustomArena.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomEventDrop	Custom/CustomEventDrop.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+CustomJewel	Custom/CustomJewel.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	Y	①已接	CustomJewelPath	CustomJewelTable.cs:100	GameServerHost.cs:3921 CG 0x26 兜底链	P2	Custom 运营面（除 CustomJewel）
+CustomMonster	Custom/CustomMonster.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomWing	Custom/CustomWing.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	翅膀属性/核心/兑换面
+CustomPvPZone	Custom/CustomPvPZone.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMonsterKillSpeck	Custom/CustomMonsterKillSpeck.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomRewardCashShopPoint	Custom/CustomRewardCashShopPoint.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	GS 商城面为零（DS 已实装无生产者）
+CustomMuAds	Custom/CustomMuAds.txt	Custom 扩展	READER-ONLY	原版槽无消费者	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomRing	Custom/CustomRing.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMap	Custom/CustomMap.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMonsterReward	Custom/CustomMonsterReward.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+BotBuffer	Custom/Bots/BotBuffer.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+BotStore	Custom/Bots/BotStore.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+BotHide	Custom/Bots/BotHide.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomNpc	Custom/CustomNpc.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+GainGPOnline	Custom/GainGPOnline.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomPet	Custom/CustomPet.txt	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMount	Custom/CustomMount.txt	Custom 扩展	READER-ONLY	GS不读(客户端/CS件)	N	MISS	Y	-	GS不读(客户端/CS件)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMix	Custom/CustomMix.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+RestoreOffline	Custom/RestoreOffline.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+NoticeSystem	Custom/NoticeSystem.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomSellItem	Custom/CustomSellItem.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomMonsterResistance	Custom/CustomMonsterResistance.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomJewelUpgradeSystem	Custom/CustomJewelUpgradeSystem.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomItemSellSystem	Custom/CustomItemSellSystem.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomItemOptionSystem	Custom/CustomItemOptionSystem.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomReward	Custom/CustomRewards.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomCharacterIcon	Custom/CustomCharacterIcon.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+ProtocolDebug	Custom/ProtocolDebug.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+MonsterReturnExeptionList	Monster/MonsterReturnExeptionList.txt	怪物 Monster	READER-ONLY	原版槽无消费者	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		
+CustomRingTransformation	Custom/CustomRingTransformation.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomSetItemDropException	Custom/CustomSetItemDropException.xml	Custom 扩展	READER-ONLY	原版槽无消费者	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+CustomQuestWindows	Custom/QuestWindows.xml	Custom 扩展	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	Custom 运营面（除 CustomJewel）
+BloodCastle	Event/BloodCastle.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+BonusManager	Event/BonusManager.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+CastleDeepEvent	Event/CastleDeepEvent.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+ChaosCastle	Event/ChaosCastle.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+ChaosCastleSurvival	Event/ChaosCastleSurvival.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+GoldenArcher	Event/GoldenArcher.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+Crywolf	Event/Crywolf.dat	活动 Event	READER-ONLY	GS不读(客户端/CS件)	N	CTX	Y	-	GS不读(客户端/CS件)	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DevilSquare	Event/DevilSquare.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DevilSquareFinalSchedule	Event/TormentedSquare/TormentedSquare.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DevilSquareFinalMonsters	Event/TormentedSquare/TormentedSquare_Monsters.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DevilSquareBattleSchedule	Event/TormentedSquareBattle/DevilSquareBattle.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DevilSquareBattleMonsters	Event/TormentedSquareBattle/DevilSquareBattleMonster.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DoubleGoer	Event/DoubleGoerRenewal/DoppelGanger_EventInfo.xml	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DoubleGoerMonsterPos	Event/DoubleGoerRenewal/DoppelGanger_PositionInfo.xml	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+IllusionTemple	Event/IllusionTemple.dat	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+ImperialGuardian	Event/ImperialGuardian/ImperialGuardian.dat	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+ImperialGuardianRenewal	Event/ImperialGuardian/ImperialGuardianRenewal.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+InvasionManager	Event/InvasionManager.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+Kanturu	Event/Kanturu.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+MossMerchant	Event/MossMerchant.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+Raklion	Event/Raklion.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+SummonScroll	Event/SummonScroll.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+AcheronGuardian	Event/AcheronGuardian.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+MuCastleData	Event/MuCastleData.dat	活动 Event	READER-ONLY	GS不读(客户端/CS件)	N	MISS	Y	-	GS不读(客户端/CS件)	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+BattleCore	Event/BattleCore.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EventMapPointIntegration	Event/EventMapPointIntegration.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DngPvp	Event/DngPvp.dat	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EventEntryLimit	Event/EventEntryLimit.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EventTimmer	Event/EventTimmer.dat	活动 Event	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+FereaBoss	Event/WorldBoss/FereaBoss.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+NixiesLakeBoss	Event/WorldBoss/NixiesLakeBoss.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EvolutionMonsterEvent	Event/EvolutionMonster/EvolutionMonsterEvent.txt	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EvolutionMonsterMapLevel	Event/EvolutionMonster/EvolutionMonsterMapLevel.txt	活动 Event	READER-ONLY	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EvolutionMonsterBox	Event/EvolutionMonster/EvolutionMonsterBox.txt	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+Labyrinth	Event/LabyrinthOfDimension/LabyrinthOfDimension.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+LabyrinthPath	Event/LabyrinthOfDimension/LabyrinthOfDimension_Path.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+LabyrinthLeague	Event/LabyrinthOfDimension/LabyrinthOfDimension_League.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+ArcaBattle	Event/ArcaBattle.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+SwampOfDarknessBoss	Event/WorldBoss/SwampOfDarknessBoss.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+20thAnniversary	Event/20thAnniversary/20thAnniversary.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+DungeonLeague	Event/CustomDungeonLeagueEvent.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+IllusionTempleRenewal	Event/IllusionTempleRenewal/IllusionTempleRenewal.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+IllusionTempleRenewalNPC	Event/IllusionTempleRenewal/IllusionTemple_Renewal_NPC.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+IllusionTempleLeague	Event/IlusionTempleLeague/IllusionTempleLeague.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+IllusionTempleLeagueNPC	Event/IlusionTempleLeague/IllusionTemple_League_NPC.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EventMapEntryInfoManager	Event/EventMapEntryInfoManager.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+BossBattleEvent	Event/BossBattleEvent.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+BattlePassEvent	Event/BattlePass/BattlePass.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+BossFightSystem	Event/BossFightSystem.xml	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	活动时刻表与状态机常量（现恒 Closed / 纯日志）
+EventItemBagManager	EventItemBagManager.txt	活动 Event	READER-ONLY	原版有装载	Y	EXACT	Y	Y	①已接	PathInfo:EventItemBagManager	EventItemBagTable.Load / EventItemBagXmlLoader.Load	GameServerHost.MonsterRewards.cs:111 → TrySettleEventBagByMonsterClass（classic + Ex 主干）	P0	10-29 复核订正：§十/§十二 已进怪物死亡结算 ⇒ 由「部分接线」改 ①；拒收七面见登记 §12.5
+EventItemBag	EventItemBag/	活动 Event	READER-ONLY	原版目录句柄(扫描)	Y	EXACT	Y	Y	①已接	PathInfo:EventItemBag	EventItemBagTable.Load / EventItemBagXmlLoader.Load	GameServerHost.MonsterRewards.cs:111 → TrySettleEventBagByMonsterClass（classic + Ex 主干）	P0	10-29 复核订正：§十/§十二 已进怪物死亡结算 ⇒ 由「部分接线」改 ①；拒收七面见登记 §12.5
+380ItemOption	Item/380 Items - Setting/380ItemOption.txt	物品 Item	MAIN:sub_1402B7D70	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	380 物品面
+380ItemType	Item/380 Items - Setting/380ItemType.txt	物品 Item	MAIN:sub_1402B8100	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	380 物品面
+Item	Item/item.xml	物品 Item	MAIN:sub_14038AB20	原版有装载	Y	EXACT	Y	Y	①已接	ItemDataPath	ItemTable.cs:405	GameServerHost.cs:3921/4233 + LuaCalcHostApi.cs:412	-	
+ItemToolTipLevel	Item/ItemToolTipLevel.xml	物品 Item	READER-ONLY	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemDrop	Item/ItemDrop.xml	物品 Item	MAIN:sub_140388E20 / sub_140252BB0	原版有装载	Y	EXACT	Y	Y	装载已接（消费者未接）	ItemDropDataPath	ItemDropSpecialTable.cs · GameServerHost.DataPlaneB6.cs	-（sub_140389F20 受 G-02 30×11 速率表阻塞）	P1	R198：72B/条 18 字段装载器已落（198 行，--loader-b6-test 19 断言）；特殊掉落消费者仍不开，避免偏离原生的率
+ItemMove	Item/ItemMove.txt	物品 Item	ORPH:['0x140440320']	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-		
+ItemOption	Item/ItemOption - Settings/ItemOption.xml	物品 Item	MAIN:sub_14039CE70	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemOptionWing	Item/ItemOptionWing.txt	物品 Item	MAIN:sub_140246FE0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	翅膀属性/核心/兑换面
+ItemOptionRate	Item/ItemOptionRate.txt	物品 Item	MAIN:sub_14039EF40	原版有装载	Y	EXACT	Y	Y	①已接	ItemOptionRateDataPath	ItemDropTables.cs:77	GameServerHost.ItemSerial.cs:78 掉落掷点	-	
+ItemStack	Item/ItemStack.xml	物品 Item	MAIN:sub_1403A0EE0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemValue	Item/ItemValue.txt	物品 Item	MAIN:sub_1403A1780	原版有装载	Y	EXACT	Y	Y	①已接	ItemValueDataPath	ItemValueTable.cs:94	GameServerHost.cs:4233/4257 0x34 修理计价	-	
+JewelOfHarmonyOption	Item/JewelOfHarmony - Settings/JewelOfHarmonyOption.txt	物品 Item	ORPH:['0x140440320']	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P2	和谐面
+JewelOfHarmonyType	Item/JewelOfHarmony - Settings/JewelOfHarmonyType.txt	物品 Item	MAIN:sub_1403A2180	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	和谐面
+HarmonyRefinement	Item/JewelOfHarmony - Settings/HarmonyRefinementOption.xml	物品 Item	MAIN:sub_1402472C0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	和谐面
+LuckyItem	Item/Lucky Item - Settings/LuckySystem.xml	物品 Item	MAIN:sub_1403AB6A0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+MuunOption	Item/Muun - Settings/MuunOption.xml	物品 Item	MAIN:sub_1403E4D50	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Muun 选项/兑换面（MuunInfo 已接）
+MuunInfo	Item/Muun - Settings/MuunInfo.xml	物品 Item	MAIN:sub_1403E5870	原版有装载	Y	EXACT	Y	Y	①已接	MuunInfoDataPath	MuunInfoTable.cs:218	CharacterSaveProtocol.cs:265/319 rec[260]	P2	Muun 选项/兑换面（MuunInfo 已接）
+MuunAddOption	Item/Muun - Settings/MuunAddOption.xml	物品 Item	MAIN:sub_1403E63E0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Muun 选项/兑换面（MuunInfo 已接）
+MuunExchange	Item/Muun - Settings/MuunExchange.txt	物品 Item	MAIN:sub_1403E6CB0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	Muun 选项/兑换面（MuunInfo 已接）
+PentagramOption	Item/Pentagram - Settings/PentagramOption.xml	物品 Item	MAIN:sub_14040E8F0	原版有装载	Y	EXACT	Y	-	装载已接（#8 未接）	-	-	原生 #8 sub_1404103E0（Pentagram/Errtel map）；本仓未接，依赖 obj+2408 18B 缓存	P1	R199 撤销「原版零读者」：sub_1404103E0 读两 map；缓存填充腿未定位
+PentagramJewelOption	Item/Pentagram - Settings/PentagramJewelOption.xml	物品 Item	MAIN:sub_14040F4A0	原版有装载	Y	EXACT	Y	-	装载已接（#9 未接）	-	-	原生 #9 sub_140410F30（64B 行向量）；本仓未接，同受 18B 缓存前置阻塞	P1	R199 原生读者已定位；行键 (ItemIndex,RankNumber,RankOption)
+PentagramJewelMixRate	Item/Pentagram - Settings/PentagramJewelMixRate.txt	物品 Item	MAIN:sub_14040FBA0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	五芒星面
+SetItemOption	Item/SetItem - Settings/SetItemOption.xml	物品 Item	MAIN:sub_140456BF0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	套装选项面
+SetItemType	Item/SetItem - Settings/SetItemType.xml	物品 Item	MAIN:sub_140459030	原版有装载	Y	EXACT	Y	Y	①已接	SetItemTypeDataPath	ItemSetTypeTable.cs:71	ItemDurability.cs:605 <- InventoryLedger.cs:96	-	
+SocketItemOption	Item/Socket - Settings/SocketItemOption.xml	物品 Item	MAIN:sub_14048AA90	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	物品镶嵌面
+SocketItemType	Item/Socket - Settings/SocketItemType.xml	物品 Item	MAIN:sub_14048D0A0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	物品镶嵌面
+ElementalItemRefinemenMixRate	Item/ElementalItemRefinemen - Settings/ElementalItemRefinemenMixRate.xml	物品 Item	MAIN:sub_1402FB440	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemDecomposition	Item/ItemDecomposition - Settings/ItemDecomposition.xml	物品 Item	MAIN:sub_140243790	原版有装载	Y	EXACT	Y	-	已接	ItemDecompositionDataPath	ItemDecompositionTable.cs	GameServerHost.ItemDecomposition.cs（CG 0x35 / sub_1402448D0）	P1	R199：分类/资格/Zen/roll/清槽/5B+12B/235 取号已接；ItemBagMode!=0 与 obj+668 尾腿未接
+MasteryItem	Item/Mastery - Settings/MasteryItem.txt	物品 Item	ORPH:['0x140440320']	原版槽无消费者	Y	EXACT	Y	-	原版槽无消费者	-	-	-	P2	掌握面
+MasteryItemOption	Item/Mastery - Settings/MasteryOption.xml	物品 Item	MAIN:sub_1402A53D0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	掌握面
+MasteryItemOptionRate	Item/Mastery - Settings/MasteryOptionRate.xml	物品 Item	MAIN:sub_1402A6010	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	掌握面
+MasteryChangeItemOption	Item/Mastery - Settings/MasteryChangeOption.xml	物品 Item	MAIN:sub_1402A6A20	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	掌握面
+MasteryItemMix	Item/Mastery - Settings/MasteryItemMix.xml	物品 Item	MAIN:sub_1401CB210	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	掌握面
+SocketSystemCombinationMix	Item/SocketSystemCombination - Settings/SocketSystemCombinationMix.xml	物品 Item	MAIN:sub_14048FDA0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	物品镶嵌面
+SocketSystemCombinationUpgrade	Item/SocketSystemCombination - Settings/SocketSystemCombinationMixUpgrade.xml	物品 Item	MAIN:sub_1404910F0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	物品镶嵌面
+MagicStone	Item/MagicStone.txt	物品 Item	ORPH:['0x14043d8f0', '0x140440320']	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+WingAttribute	Item/WingAttribute.txt	物品 Item	MAIN:sub_1404BB1E0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	翅膀属性/核心/兑换面
+MonsterSoulConverter	Item/MonsterSoulConverter/MonsterSoulConversion.txt	物品 Item	MAIN:sub_1402A9520	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	怪物魂转换（GS 侧）
+MonsterSoulConverterMission	Item/MonsterSoulConverter/MonsterSoulConversionMissionInfo.txt	物品 Item	MAIN:sub_1402A9800	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	怪物魂转换（GS 侧）
+EarringSystem	Item/EarringItemOption.txt	物品 Item	MAIN:sub_1402865E0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+PeriodExtendableItem	Item/PeriodExtendableItem.txt	物品 Item	MAIN:sub_140274AC0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemGradeOption	Item/ItemGradeOption.xml	物品 Item	MAIN:sub_140245600	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+GuardianMix	Item/Guardian - Settings/GuardianMix.txt	物品 Item	MAIN:sub_140220240	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	守护者面
+GuardianOption	Item/Guardian - Settings/GuardianOption.txt	物品 Item	MAIN:sub_1402212E0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	守护者面
+ElementalUpdrade	Item/ElementalItemRefinemen - Settings/ElementalUpgrade.xml	物品 Item	MAIN:sub_1401FEC80	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ErrtelMastery	Item/Pentagram - Settings/ErrtelMastery.xml	物品 Item	MAIN:sub_140207ED0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	五芒星面
+MonsterDropManager	Item/MonsterDropManager/	物品 Item	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ItemEquipment	Item/ItemEquipment.xml	物品 Item	MAIN:sub_140244D30	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+RingDurabilityDecrease	Item/RingDurabilityDecrease.xml	物品 Item	MAIN:sub_1404378B0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ArchangelUpgrade	Item/ArchangelUpgrade - Setting/ArchangelUpgradeMix.xml	物品 Item	Archangel:sub_1401977A0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+ArtifactSystem	Item/ArtifactSystem - Settings/ArtifactSystem.xml	物品 Item	MAIN:sub_14019BAE0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	神器面
+ArtifactSystemFiles	Item/ArtifactSystem - Settings/Files/	物品 Item	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	Y	-	未接	-	-	-	P2	神器面
+CollectItemCount	Item/CollectItemCount.xml	物品 Item	MAIN:sub_1401BC370	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+WingExchange	Item/WingExchange.xml	物品 Item	MAIN:sub_1404C2690	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	翅膀属性/核心/兑换面
+GoblinCombination	Item/GoblinCombination - Settings/GoblinCombination.xml	物品 Item	MAIN:sub_14020DBC0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+WingCore	Item/WingCore.xml	物品 Item	MAIN:sub_1404BD1D0	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	翅膀属性/核心/兑换面
+LegendaryItem	Item/LegendaryItem.xml	物品 Item	MAIN:sub_140023F50	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+LangManager	LangManager.xml	根目录 Common	Lang/Common:sub_1403BA570 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	按域兜底判级（未逐件复核）
+LangManagerParce	Lang/	文本 Lang	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	Y	Y	①已接	LanguageDataPath	ChatProtocol.cs:68	只取 <Command> 段（<Message> 未取）	-	
+MonsterAIAutomata	Monster/AI/MonsterAIAutomata.txt	怪物 Monster	Monster:sub_1403CF780 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterAIElement	Monster/AI/MonsterAIElement.txt	怪物 Monster	Monster:sub_1403D0650 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterAIGroup	Monster/AI/MonsterAIGroup.txt	怪物 Monster	Monster:sub_1403D2370 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterAIRule	Monster/AI/MonsterAIRule.txt	怪物 Monster	Monster:sub_1403D3740 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterAIUnit	Monster/AI/MonsterAIUnit.txt	怪物 Monster	Monster:sub_1403D42C0 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+Monster	Monster/Monster.xml	怪物 Monster	Monster:sub_1403D60E0 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	MonsterDataPath	MonsterSpawnData.cs:31	MonsterWorld Tick/TickAi	-	
+MonsterManager	Monster/MonsterManager.txt	怪物 Monster	Monster:sub_1403D9800 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+KanturuMonsterSetBase	Monster/MonsterSetBase/KanturuMonsterSetBase.txt	怪物 Monster	Monster:sub_1403A9090 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterSetBaseParce	Monster/MonsterSetBase/	怪物 Monster	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	Y	Y	①已接	MonsterSetBaseDataDirectory	MonsterSpawnDirectory.cs:58	MonsterWorld 刷点（仅 4 图）	-	
+MonsterSetBase	Monster/MonsterSetBase.txt	怪物 Monster	READER-ONLY	GS不读(客户端/CS件)	N	EXACT	-	-	原版亦无件(静默)	-	-	-		
+MonsterSetBaseCS	Monster/MonsterSetBaseCS.txt	怪物 Monster	READER-ONLY	GS不读(客户端/CS件)	N	MISS	-	-	原版亦无件(静默)	-	-	-		
+MonsterSkillElement	Monster/Skill/MonsterSkillElement.txt	怪物 Monster	Monster:sub_1403DC620 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterSkillUnit	Monster/Skill/MonsterSkillUnit.txt	怪物 Monster	Monster:sub_1403E0340 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+MonsterSkill	Monster/Skill/MonsterSkill.txt	怪物 Monster	Monster:sub_1403DF500 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+BackSpining	Monster/BackSpining.txt	怪物 Monster	Monster:sub_140284C60 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+EliteMonster	Monster/EliteMonster.txt	怪物 Monster	Monster:sub_140206E30 (loader)	原版有装载	Y	EXACT	Y	-	②接而未消费	-	MonsterDataPlane.cs:170 TryLoad → Resolve (:188 走 Path.dat 键面)	★ 零：MonsterDataPlane 暴露的 MonsterData 属性生产侧无读者（10-29 现跑 grep，非自检命中为空）	P0	10-29 复核订正：装载器已落（§九），但行为面未复刻 ⇒ 记 ②，不得读成「已接」；玩法增益为 0
+Gate	Move/Gate.xml	地图移动 Move	Move/Gate:sub_140360D00 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	GateDataPath	TeleportTables.cs:425	TeleportProtocol.cs:238/560 / MapMoveEngine.cs:355	-	
+Move	Move/Move.txt	地图移动 Move	Move/Gate:sub_1403E2C90 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	MoveDataPath	TeleportTables.cs:301	TeleportProtocol.cs:227 / LuaCalcHostApi.cs:1574	-	
+MoveSummon	Move/MoveSummon.txt	地图移动 Move	Move/Gate:sub_1403E4250 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	召唤移动（代码自陈本轮不部署）
+FreeChannelSwitch	Move/FreeChannelSwitch.xml	地图移动 Move	Move/Gate:sub_140309790 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	自由频道切换（代码自陈本轮不部署）
+MapAttribute	Move/MapAttribute.xml	地图移动 Move	MapAttr:sub_1402504A0 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	MapAttributeDataPath	MapCollisionTables.cs:381	GameServerHost.cs:1516/5793 / MapMoveEngine.cs:311	-	
+Quest	Quest/Quest.xml	任务 Quest	Quest:sub_140421950 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	Path.dat 键 Quest	QuestTable.cs:106	GameServerHost.cs:1730 CG 0xA2/wire 0xB3	-	
+QuestObjective	Quest/QuestObjective.txt	任务 Quest	Quest:sub_140429830 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	Path.dat 键 QuestObjective	QuestObjectiveTable.cs:118	GameServerHost.cs:1747/1772 + MonsterRewards.cs:89	-	
+QuestReward	Quest/QuestReward.xml	任务 Quest	Quest:sub_14042AA60 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	Path.dat 键 QuestReward	QuestRewardTable.cs:131	GameServerHost.cs:1783 -> QuestProtocol.cs:684	-	
+QuestWorld	QuestWorld/QuestWorld.txt	任务 Quest	ORPH:['0x14043ee40', '0x140440320']	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	世界任务族
+QuestWorldObjective	QuestWorld/QuestWorldObjective.txt	任务 Quest	ORPH:['0x14043ee40', '0x140440320']	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	世界任务族
+QuestWorldReward	QuestWorld/QuestWorldReward.txt	任务 Quest	ORPH:['0x14043ee40', '0x140440320']	原版有装载	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P2	世界任务族
+QuestGuide	QuestGuide/QuestGuide.txt	任务 Quest	Quest:sub_1404232D0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	任务指引族
+Quest4Th	Quest/Quest4Th.xml	任务 Quest	Quest:sub_140283330 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	第四任务族
+MUQuest	MuQuest/MuQuest.xml	任务 Quest	Quest:sub_1402ABEB0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	MU 任务族
+QuestInstanceManager	Quest/QuestInstanceManager.xml	任务 Quest	Quest:sub_140425110 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P2	按域兜底判级（未逐件复核）
+PcPoint	PcPoint.txt	根目录 Common	READER-ONLY	GS不读(客户端/CS件)	N	MISS	-	-	原版亦无件(静默)	-	-	-		
+ShopManager	ShopManager.txt	根目录 Common	Shop:sub_14045CCF0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	NPC 商店列表/购买 0x2B
+ShopManagerParce	Shop/	商店 Shop	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	Y	-	未接	-	-	-	P1	NPC 商店列表/购买 0x2B
+RuudShop	ShopRuud/RuudShop.txt	商店 Shop	Shop:sub_140437DE0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P1	鲁德商店
+SkillElect	Skill/SkillElect.hit	技能 Skill	Skill/Ability:(inline) (inline-loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	按域兜底判级（未逐件复核）
+Skill	Skill/Skill.xml	技能 Skill	Skill/Ability:sub_140460550 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	SkillDataPath	SkillTableXmlLoader.cs:506	CharacterRecalc.cs:346 / GameObject.cs:236	-	
+Formula	Skill/Formula.txt	技能 Skill	Skill/Ability:sub_140308C00 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	FormulaDataPath	FormulaTable.cs:124	LuaCalcHostApi 公式族 + Enhance 两支	-	
+MasterSkillTree	Skill/MasterSkillTree.xml	技能 Skill	Skill/Ability:sub_1403B2C50 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	MasterSkillTreeDataPath	SkillTableXmlLoader.cs:506	大师技能树面	-	
+SkillRequiere	Skill/SkillRequire.txt	技能 Skill	Skill/Ability:sub_14048A190 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	技能需求门
+EnhanceSkillTree	Skill/EnhanceSkillTree/EnhanceSkillTree.xml	技能 Skill	Skill/Ability:sub_140288990 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	EnhanceSkillTreeDataPath	EnhanceSkillTreeXmlLoader.cs:82	EnhanceSkillPassiveProtocol.cs:343	-	10-29 订正：our_file_deployed 原记 `-` 属假值（件确在）；★ 但 **扁平 Data/Skill/EnhanceSkillTree.xml 与键面 Data/Skill/EnhanceSkillTree/EnhanceSkillTree.xml 两份同时在盘**⇒ 装载器读哪一份必须钉死，否则改键面即落空
+EnhanceSkillTreePassive	Skill/EnhanceSkillTree/EnhanceSkillTreePassive.xml	技能 Skill	Skill/Ability:sub_140289840 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	EnhanceSkillTreePassiveDataPath	EnhanceSkillTreePassiveXmlLoader.cs:79	同协议 SubPassiveLevelUp/StatsConfirm	-	
+EnhanceSkillTreeMagicField	Skill/EnhanceSkillTree/EnhanceSkillTreeMagicField.xml	技能 Skill	Skill/Ability:sub_14028A6E0 (loader)	原版有装载	Y	EXACT	Y	Y	②接而未消费	MagicFieldDataPath	MagicFieldXmlLoader.cs:150	GameObjectSkillTables.cs:612/618 零生产调用（仅 SelfTest.cs:3808）	P3	按域兜底判级（未逐件复核）
+SkillDamageReduction	Skill/SkillDamageReduction.xml	技能 Skill	Skill/Ability:sub_14045FE80 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	减伤族（MitigationEnabled=false）
+AbilityEnhancementBook	Skill/AbilityEnhancementCore/AbilityParticleBook.xml	技能 Skill	Skill/Ability:sub_1400134F0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementLevelUP	Skill/AbilityEnhancementCore/AbilityLevelUP.xml	技能 Skill	Skill/Ability:sub_140013C80 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementLevelReduction	Skill/AbilityEnhancementCore/AbilityReduction.xml	技能 Skill	Skill/Ability:sub_140014640 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementOption	Skill/AbilityEnhancementCore/AbilityOption.xml	技能 Skill	Skill/Ability:sub_140014E00 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementAddOption	Skill/AbilityEnhancementCore/AbilityAddOption.xml	技能 Skill	Skill/Ability:sub_140015780 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementSkill	Skill/AbilityEnhancementCore/AbilityParticleSkill.xml	技能 Skill	Skill/Ability:sub_140018B20 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	能力核心族
+AbilityEnhancementCore	Skill/AbilityEnhancementCore/AbilityEnhancementCore.xml	技能 Skill	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	-	-	原版亦无件(静默)	-	-	-	P3	能力核心族
+ConfusionStone	Skill/ConfusionStone.xml	技能 Skill	Skill/Ability:sub_14001F770 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	按域兜底判级（未逐件复核）
+SkillAttackPattern	Skill/SkillAttackPattern.xml	技能 Skill	Skill/Ability:sub_14045DD70 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	按域兜底判级（未逐件复核）
+ExperienceTable	Util/ExperienceTable.txt	杂项 Util	Misc:sub_14035CCB0 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	ExperienceTableDataPath	ExperienceRateTable.cs:140 (Parse) / :91 :112 (两取率口)	GameServerHost.cs:681 装载 · GameServerHost.RewardPlan.cs:92/115/155/171 四条经验支末段	-	★ 2026-10-30 订正：本件是「等级带/大师带 × 转生带 → 经验倍率(%)」，**不是升级经验曲线**（曲线早在 Formula.txt type17 → MonsterRewards.Threshold，旧注「无替代实现」作废）。取率口 sub_14035D070/D130 首命中，空表/不命中 ⇒ 100；* = MemScript dword_14083FA28 = -1.0f（脱壳镜像直读）。S21 部署件第 1 行 MasterLevel 界 0..* 遮蔽后两行 ⇒ 现网倍率恒 100 = 接线零 live 变化。
+Filter	Util/Filter.txt	杂项 Util	Misc:sub_14035D220 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	脏词过滤
+GameMaster	Util/GameMaster.txt	杂项 Util	Misc:sub_14035F100 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	GameMasterDataPath	ChatProtocol.cs:63	GameServerHost.Chat.cs:123 GM 命令派发	-	
+Notice	Util/Notice.txt	杂项 Util	Misc:sub_1403EB2A0 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	P3	公告文本
+ResetTable	Util/ResetTable.txt	杂项 Util	Misc:sub_140434F60 (loader)	原版有装载	Y	EXACT	Y	-	未接	-	-	-	-	"★ 2026-10-30 实测：S21 权威包与仓内 reference 的 S20.2-3 两份件都只有表头注释 + `end`，**零数据行** ⇒ 装载器恒空表、所有取用走缺省。这不是""未接的曲线""，转生/重置的实际阈值在别处（本仓已有 Reset/MasterReset 字段与 0x0F 洗点额度链）。把本行降级为「原版亦无数据行(空件)」，排工时不必再当 P1 功能缺口追。"
+LuaDefine	Scripts/%s	Lua 脚本	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		
+LuaDefineQuest	/Scripts/Quest/%s	Lua 脚本	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		
+LuaSkill	Scripts/LuaCalc/Skill/SkillDamageCalc.lua	Lua 脚本	Skill/Ability:sub_14017B510 (loader)	原版有装载	Y	EXACT	Y	Y	②接而未消费	（根=BaseDir/Data/Scripts）	件在位	SkillDamageCalc.lua 从未进解释器	P2	按域兜底判级（未逐件复核）
+LuaCharacter	Scripts/LuaCalc/Character/CharacterCalc.lua	Lua 脚本	READER-ONLY	原版有装载	Y	EXACT	Y	Y	①已接	（根=BaseDir/Data/Scripts）	LuaInterpreter.cs:970	LuaBridgeHost.cs:496 等	-	
+LuaScript	Scripts/LuaScript/ScriptMain.lua	Lua 脚本	Lang/Common:sub_14017B510 (loader)	原版有装载	Y	EXACT	Y	Y	①已接	（根=BaseDir/Data/Scripts）	LuaInterpreter.cs:970	只喂 Define+ScriptMain 链（19/69 件）	-	
+LuaScriptParce	Scripts/%s	Lua 脚本	ORPH:['0x140440320']	原版目录句柄(扫描)	Y	EXACT	-	-	原版亦无件(静默)	-	-	-		

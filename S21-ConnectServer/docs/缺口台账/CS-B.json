@@ -1,0 +1,319 @@
+{
+  "lane": "B",
+  "domain": "传输/accept/槽位/分帧/白名单/限速/greeting/keepalive",
+  "items": [
+    {
+      "id": "B-01",
+      "title": "accept 后 greeting C1 04 00 01",
+      "native_refs": ["0x140002CF0"],
+      "main_refs": ["ClientSession.cs:85"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 sub_140002CF0（accept 线程 StartAddress@0x140010DD0 在 CreateIoCompletionPort 成功后调用）结尾 n16778433=16778433(0x010004C1) → sub_140010740(&off_140125100, idx, &n16778433, 4)，即 accept 后、首个 WSARecv 前发 4 字节 C1 04 00 01；运行期抓帧 <1ms 主动推送（CS-运行期抓帧.md:155）。主侧 ClientSession.cs:85 RunAsync 入口 await WriteAsync([0xC1,0x04,0x00,0x01])，先于读循环。",
+      "note": "2026-09-28 误删已恢复。差异仅在线程落点（原生 accept 线程 vs 主侧会话任务），发送早于任何接收处理的顺序两侧一致。"
+    },
+    {
+      "id": "B-02",
+      "title": "accept 三门顺序（AntiDDos→MaxIpConnection→slot）",
+      "native_refs": ["0x140010DD0", "0x140010C20"],
+      "main_refs": ["ConnectServerHost.cs:250-273"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 WSAAccept 带 fnCondition(sub_140010C20)：先 sub_1400013F0 AntiDDos 记录/阶梯（==1 即 CF_REJECT），再 ::Block 表并发计数比较；条件通过后才进临界区做 10000 槽扫掠。主侧 AcceptLoopAsync：_antiDdos.Admit → (UseControlIp) TryAdmitIp → TryReserveSlot，顺序一致。",
+      "note": "原生三道门全在 WSAAccept 条件回调内（拒绝即不接受 socket）；主侧在 accept 后代码内拒绝并 Dispose，净效果一致。"
+    },
+    {
+      "id": "B-03",
+      "title": "UseControlIP=off 时原生连带短路 AntiDDos",
+      "native_refs": ["0x140010C20:L19"],
+      "main_refs": ["ConnectServerHost.cs:250-257"],
+      "verdict": "加严",
+      "severity": "P2",
+      "evidence": "原生 fnCondition 首行 if(!dword_14062BA7C) return 0（CF_ACCEPT）——UseControlIP 关时 AntiDDos 阶梯与并发门一起短路。主侧仅把 TryAdmitIp 包在 UseControlIp 条件下，_antiDdos.Admit 无条件执行（ConnectServerHost.cs:243-249 注释明示 deliberate：ban table stays armed）。",
+      "note": "有意加严：关 UseControlIP 时主侧仍执行封禁表。原生形态（连 ban 一起关）被刻意不复制。"
+    },
+    {
+      "id": "B-04",
+      "title": "MaxIpConnection 边界与 0 语义",
+      "native_refs": ["0x140010C20:L67-71"],
+      "main_refs": ["ConnectServerHost.cs:301-311", "ConnectServerOptions.cs:27"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生：命中 ::Block 时 count < dword_14062BA80 才拒（即允许 Max 并发，第 Max+1 个被拒）；未命中时 v14 = (Max!=0)，Max=0 → 全拒（CS-准入门取证.md:299 陷阱表）。主侧 TryAdmitIp：current=count+1 > Max 才拒——边界等价（同样允许 Max 个）；但 Max=0 被 Clamp 到 [1,10000] → 0 变 1（放行 1 个），原生是全拒。",
+      "note": "0 语义是有意钳制（防静默全拒，15a §S9，Options.cs:22-26 注释）。边界（>= 拒）两侧一致。"
+    },
+    {
+      "id": "B-05",
+      "title": "槽位池 10000×112B",
+      "native_refs": ["0x140016E80", "0x140002BB0"],
+      "main_refs": ["ConnectServerHost.cs:25-27"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 sub_140016E80(&unk_14062BC00, 112, 10000, sub_140002BB0) 定长构造 10000 个 112B CClientManager（+8 index、+12 inuse、+16 IP[16]、+64 socket、+72/+80 recv/send 缓冲、+88 tick、+100/+104 限速窗）。主侧 ConnectionSlotCount=10_000（ConnectServerHost.cs:27）+ List<ClientSession> 动态承载。",
+      "note": "职责/容量一致；定长槽数组 vs List 属实现载体，不计差异。"
+    },
+    {
+      "id": "B-06",
+      "title": "槽位选择策略（最旧>10s 优先+游标环形+满扫丢弃）",
+      "native_refs": ["0x140010DD0:L46-94"],
+      "main_refs": ["ConnectServerHost.cs:293-299", "ConnectServerHost.cs:437-445"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生两段扫掠：pass1 在空闲槽（+12==0 或 index>9999 或 socket==-1）中挑 GetTickCount()-+88 > 0x2710(10s, 严格大于) 且年龄最大者，且要求 +72/+80 两缓冲已分配；pass2 从全局游标 i_0 起环形取第一个空闲槽；两段都空（满 10000）→ closesocket 静默丢弃。主侧 TryReserveSlot 仅判 Count<10000，RentSlotIndex 用 ConcurrentQueue FIFO 复用释放的 index。",
+      "note": "主侧无 10s 宽限与最旧优先，FIFO 替代环形游标——仅影响日志 Index 编号与 churn 期容量周转，不改变门语义。满扫丢弃行为两侧一致（主侧多一条 Log.Warn，非 [SocketManager] tag）。"
+    },
+    {
+      "id": "B-07",
+      "title": "入口缓冲<3 → type4+close（line 301）",
+      "native_refs": ["0x140010280:L40-50"],
+      "main_refs": ["ClientSession.cs:100-105"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生入口 n3=a3[512]（缓冲字节数）；n3<3 → sub_140001920(...,4,\"CSocketManager::DataRecv\",0x12D=301) 后 return 0。主侧 if (read + _decoder.BufferedBytes < 3) → NoteViolation(HardBanType,\"CSocketManager::DataRecv\",301) + NoteDisconnect(...,301) + return。",
+      "note": "语义逐字一致（leftover+本次 recv 合计 <3）。"
+    },
+    {
+      "id": "B-08",
+      "title": "头非 C1/C2 → type4+close（line 333，无日志）",
+      "native_refs": ["0x140010280:L65-74"],
+      "main_refs": ["ClientSession.cs:195-206", "ClientSession.cs:131-139"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生头字节非 C1 且非 C2 → sub_140001920(...,4,...,0x14D=333) → LABEL_49 关闭，全程无 sub_1400118A0 日志。主侧两条等价路径：①decoder 对垃圾首字节抛 \"Unsupported MU packet header\" → catch@131-139 NoteViolation(HardBan,333)+NoteDisconnect(333)，无 [SocketManager] 日志；②良尺寸 C3/C4/0x38 帧 → IsClientFaceHeader 门@195-206 同一 333 hard ban。",
+      "note": "C3/C4/0x38 良尺寸时两侧均 333 type4 无日志；坏尺寸组合见 B-11。"
+    },
+    {
+      "id": "B-09",
+      "title": "帧长<3 → [1] size error 日志+close（不写 type）",
+      "native_refs": ["0x140010280:L80-95"],
+      "main_refs": ["ClientSession.cs:159-176"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 n3_1<3 → sub_1400118A0(1,\"[SocketManager] [1] Protocol size error (Index: %d, Header: %x, Size: %d, Head: %x) [ipaddrs:%s][HWID:%s]\") 后 goto LABEL_49；分支内无 sub_140001920（不写 enabledType）。主侧 catch(InvalidDataException)@159-176：LastRejectedTooLarge=false → \"[1]\" + 单空格 padding，同样不调 NoteViolation/NoteDisconnect，finally 关闭。",
+      "note": "订正 CS-AntiDDos取证.md:160「[1]/[2] → 封 Type 4」的旧述：伪码两支均只日志+关闭。"
+    },
+    {
+      "id": "B-10",
+      "title": "帧长>0x800 → [2] size error 日志+close（不写 type，两空格）",
+      "native_refs": ["0x140010280:L96-111"],
+      "main_refs": ["ClientSession.cs:169-173"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 n3_1>0x800 → [2] 日志（格式串 \")  [ipaddrs\" 两空格）→ LABEL_49，无 type。主侧 padding = LastRejectedTooLarge ? \"  \" : \" \"@:170，日志格式与双空格逐字复刻。",
+      "note": "0x800 门值来源 ConnectServerOptions.MaximumPacketSize（clamp [4,0x2400]，默认 0x800）。"
+    },
+    {
+      "id": "B-11",
+      "title": "非 C1/C2 头+坏尺寸的组合：门序倒置",
+      "native_refs": ["0x140010280:L57-111"],
+      "main_refs": ["ClientSession.cs:195-206", "MuPacketStreamDecoder.cs:111-119"],
+      "verdict": "有差",
+      "severity": "P1",
+      "evidence": "原生先判 C1/C2（否则 333 type4 无日志）再判尺寸；主侧尺寸判定在 decoder TryRead 内（packetSize<headerSize 或 >MaximumPacketSize 即抛 [1]/[2]），发生在 IsClientFaceHeader 门之前。对「C3/C4/0x38 且声明尺寸 <3 或 >0x800」的输入：原生 = 333 type4 hard ban、无日志；主侧 = 打 [1]/[2] size-error 日志 + 关闭，不写 violation。",
+      "note": "我方缺陷（可修）：把 C1/C2 头判定前置到尺寸判定之前（或让 decoder 对非 C1/C2 头的坏尺寸改抛 Unsupported-header 异常）即可对齐。良尺寸的非 C1/C2 帧两侧一致（B-08）。"
+    },
+    {
+      "id": "B-12",
+      "title": "白名单 head/sub 集合（0x01FF/0x05/0xF4 03|06/0xFE 00）",
+      "native_refs": ["0x140010280:L112-129"],
+      "main_refs": ["ClientSession.cs:213-220"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 switch(v12=head)：1→sub==0xFF；5→LABEL_19 放行；0xF4→sub==3 或 6；0xFE→sub==0；default→LABEL_41。主侧 code switch：0x01=>subCode==0xFF；0x05=>true；0xF4=>subCode is 3 or 6；0xFE=>subCode==0；_=>false。head/sub 取值位置（C1 raw[2]/raw[3]，C2 raw[3]/raw[4]）经 MuPacketFrame.Parse:21-31 核对一致。",
+      "note": "集合与边界逐条一致。"
+    },
+    {
+      "id": "B-13",
+      "title": "白名单拒绝 → invalid packet 日志+type3（line 353）",
+      "native_refs": ["0x140010280:L130-141"],
+      "main_refs": ["ClientSession.cs:221-232"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 LABEL_41：sub_1400118A0(1,\"[SocketManager] invalid packet (Index: %d, Header: %x,subhead: %x)\") + sub_140001920(...,3,...,0x161=353) → LABEL_49。主侧 :223-229 同格式日志（无空格在逗号后复刻）+ NoteViolation(SoftBanType,353) + NoteDisconnect(353)。",
+      "note": "type3=soft ban（本连接死、允许重连）语义两侧一致。"
+    },
+    {
+      "id": "B-14",
+      "title": "限速 1s 固定窗 + >= 边界（line 368，无日志）",
+      "native_refs": ["0x140010280:L146-161"],
+      "main_refs": ["ClientSession.cs:413-439", "ClientSession.cs:234-243"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生：if (GetTickCount()-slot[+104] > 0x3E8) { slot[+100]=0; slot[+104]=now; } 然后 if (++slot[+100] >= word_14062BA78) → sub_140001920(...,3,...,0x170=368)，该路径无日志行。主侧 EvaluateRateWindow：now-windowStart>1000 → windowStart=now,count=0；count++；return count<maximum（即 count>=maximum 触发）→ NoteViolation(SoftBan,368)+NoteDisconnect(368)，无日志。",
+      "note": "订正「窗口起点争议」：原生 +104 在 sub_140002CF0（accept/连接时刻）写 GetTickCount，非首包重置——主侧构造函数 _windowStartTicks=Environment.TickCount64 即连接时刻起算，两侧一致。GetTickCount(32bit) vs TickCount64 为码值细节不计。"
+    },
+    {
+      "id": "B-15",
+      "title": "限速位置：白名单之后、仅完整帧计数",
+      "native_refs": ["0x140010280:L143-151"],
+      "main_refs": ["ClientSession.cs:234"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 LABEL_19 位于白名单 switch 之后，且先有 if (n3_1 > n3) break（帧未到齐不计、不进限速）；主侧 HandleFrameAsync 顺序：333 门 → 白名单 → CheckRateLimit → 分发，且 CheckRateLimit 只对 TryRead 产出的完整帧执行。",
+      "note": "白名单外的包不消耗限速配额，两侧一致。"
+    },
+    {
+      "id": "B-16",
+      "title": "0xFE keepalive：DefPack 日志+永不回帧",
+      "native_refs": ["0x1400047C0:L172-182"],
+      "main_refs": ["ClientSession.cs:278-283"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 worker 分发 sub_1400047C0 的 default 分支（0xFE 及其它放行帧落此）：sub_1400118A0(1,\"[DefPack] Head:%X | Sub:%X -  [ipaddr:%s][HWID:%s]\")——破折号后两空格；无任何回帧。主侧 case 0xFE：_log.Info($\"[DefPack] Head:FE | Sub:0 -  [ipaddr:{Address}][HWID:{HwidOrNone}]\")，两空格复刻，不回帧。",
+      "note": "0xFE 先过白名单（sub==0）与限速才计数/打日志，两侧同序。HWID 未注册时原生槽内字面 \"none\"（sub_140002CF0 sub_1400021F0）与主侧 HwidOrNone 一致。"
+    },
+    {
+      "id": "B-17",
+      "title": "C2 声明 3 短帧：原生读未初始化内存",
+      "native_refs": ["0x140010280:L65-79"],
+      "main_refs": ["MuPacketStreamDecoder.cs:88-97", "MuPacketStreamDecoder.cs:111-119"],
+      "verdict": "未复刻",
+      "severity": "原版缺陷",
+      "evidence": "原生 C2 路径 n3_1 = v9[2]|(v9[1]<<8)；n3_1=3 通过 <3 检查后立即读 v9[3]/v9[4] 作 head/sub——若缓冲只有 3 字节则越界读未初始化内存，并以垃圾 head/sub 过白名单/入队。主侧 decoder 对 C2 取 headerSize=4：packetSize=3 < 4 → 抛 [1] size error 关闭。",
+      "note": "原版缺陷（won't-fix 登记，不计我方缺陷，不断言）。主侧行为（确定性 [1] 关闭）是对该缺陷的安全替代。"
+    },
+    {
+      "id": "B-18",
+      "title": "C1 声明 3 / 1-2 字节尾巴：同类原生越界读",
+      "native_refs": ["0x140010280:L52-79", "0x140010280:L205-216"],
+      "main_refs": ["MuPacketStreamDecoder.cs:55-124"],
+      "verdict": "未复刻",
+      "severity": "原版缺陷",
+      "evidence": "原生循环内不重查缓冲余量：C1 路径读 v9[1..3]、C2 读 v9[1..4] 均可能越过已缓冲字节（如尾巴剩 \"C1 05\" 两字节仍读 v9[2]/v9[3]）；消费后余量 1-2 字节也会继续循环越界读。主侧 TryRead 严格按 _buffer.Count 等待到齐（<2 返回 false；C2 <3 返回 false；不足 packetSize 返回 false）。",
+      "note": "原版缺陷（won't-fix 登记）。主侧等齐字节属正确流式行为；对「C1 声明 3」主侧产出 sub=0 的空 body 帧（原生 sub 取未初始化字节），最终多落入 353 拒绝，结果同类。"
+    },
+    {
+      "id": "B-19",
+      "title": "DataRecv 出口：2056B 队列+worker vs 内联分发",
+      "native_refs": ["0x140010280:L162-226"],
+      "main_refs": ["ClientSession.cs:107-116", "ClientSession.cs:187"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生末段：临界区内从空闲记录池取 2056B 记录，memcpy 帧（index+head+2052B payload+len），压入环形队列并 ReleaseSemaphore(a1+4211000)，由 worker 池消费后调 sub_1400047C0 分发。主侧无队列：TryRead 循环内直接 await HandleFrameAsync 内联分发。",
+      "note": "架构差异（P2）：门序与每帧判定语义一致；并发模型不同——原生多 worker 可能并行处理同一连接的相邻帧（FIFO 仅保出队序），主侧按连接严格串行。功能观察面（回帧顺序）主侧更确定。"
+    },
+    {
+      "id": "B-20",
+      "title": "decoder 缓冲阀 2×MaximumPacketSize（主侧独有）",
+      "native_refs": [],
+      "main_refs": ["MuPacketStreamDecoder.cs:49-52", "ClientSession.cs:140-158"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "主侧 Append 在 _buffer.Count > 2×MaximumPacketSize 时抛 InvalidDataException(\"Receive buffer exceeded ...\")；ClientSession.cs:140-158 专 catch：只打非 [SocketManager] 命名空间的诊断行（decoder: receive buffer exceeded 2x packet limit）后关闭，不写 enabledType、不打 [1]/[2]。原生无对应概念（2048B recv 缓冲+压缩 leftover，0x140010280:L217-218）。",
+      "note": "主侧新增安全阀（P2）。已按纪律与 [1]/[2] size error 隔离：该异常在 TryRead 之前抛出，LastRejectedSize 保持 -1 不会泄漏进日志行（且任何 size-error 拒绝都会话即关，无陈旧值）。不冒充原生日志 tag。"
+    },
+    {
+      "id": "B-21",
+      "title": "recv 缓冲容量（原生 2048B/槽 vs 主侧 0x2400+常驻）",
+      "native_refs": ["0x140002CF0", "0x140010280:L217-218"],
+      "main_refs": ["ClientSession.cs:21", "MuPacketStreamDecoder.cs:9"],
+      "verdict": "有差",
+      "severity": "P2",
+      "evidence": "原生每槽一个 2048B recv WSAABUF（sub_140002CF0 置 len=2048），DataRecv 出口压缩条件 n3 <= 2048-v8（放不下不压缩）。主侧单次 ReadAsync 缓冲 0x2400(9216)B + decoder List 常驻累积（上限由 B-20 阀门控制）。",
+      "note": "结构差异（P2）：最大帧 0x800 的门限两侧一致，容量差不改变分帧判定；一次 recv 含多帧时两侧都循环处理。"
+    },
+    {
+      "id": "B-22",
+      "title": "DataSend 2048 上限 + Type1/Type2 日志 + 480/450 审计",
+      "native_refs": ["0x140010740"],
+      "main_refs": ["ClientSession.cs:536-547"],
+      "verdict": "缺失",
+      "severity": "P2",
+      "evidence": "原生 sub_140010740（客户端面唯一发送路径，greeting 与全部回帧都走它）：n>2048 → \"[SocketManager] Max msg size (Type: 1, Index: %d, Size: %d)\" + sub_140010900(...,\"CSocketManager::DataSend\",480)；待发队列 v13+n>4096 → Type 2 同式日志 + 行 450。主侧 WriteAsync 直接 _stream.WriteAsync，无尺寸门、无队列、无这两条日志与审计。",
+      "note": "正常业务帧均 <2048（最大潜在者为 ServerList count*4+7，需 >510 台 SHOW 服务器才越界）；缺门可在极端配置下与原生分叉。修复成本低（发送前 size 检查+同式日志）。"
+    },
+    {
+      "id": "B-23",
+      "title": "WSARecv 失败路径（日志+715 审计）",
+      "native_refs": ["0x140010DD0:L107-117"],
+      "main_refs": ["ClientSession.cs:122-130"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 accept 线程投递首个 WSARecv，失败（!=-1 且 err!=997）→ sub_1400118A0(1,\"[SocketManager] WSARecv() failed with error: %d\") + sub_140010900(...,\"CSocketManager::ServerAcceptThread\",715)。主侧 IOException catch：同格式日志行（SocketError code）+ NoteDisconnect(this,\"CSocketManager::ServerAcceptThread\",715)。",
+      "note": "原生只覆盖 accept 线程首投递的失败；主侧覆盖整个读循环的 IO 失败（含首投递），覆盖面更宽但同式。"
+    },
+    {
+      "id": "B-24",
+      "title": "断开即重置槽位（+88/+104/HWID/DisconnectLog 门）",
+      "native_refs": ["0x140010900"],
+      "main_refs": ["ConnectServerHost.cs:458-466", "ConnectServerHost.cs:609-626"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 sub_140010900：closesocket → slot +8=-1、+12=0、IP 清零、+64=-1、+88=GetTickCount()、+92/+100=0、+104=GetTickCount()、HWID=\"none\"；dword_14062B998==1 时 \"[SocketManager][Disconnect] (%s,%d)\"。主侧：每连接新建 ClientSession（构造即 ConnectTicks/windowStart/Hwid 空）+ OnClientDisconnected 摘除并回收 index；LogDisconnect 由 Options.DisconnectLog 门控。",
+      "note": "断连重置语义用「新会话对象」天然等价；+88/+104 复位使限速窗与连接寿命计时不跨连接残留，两侧一致。"
+    },
+    {
+      "id": "B-25",
+      "title": "槽位耗尽丢弃（静默 close，无 kick）",
+      "native_refs": ["0x140010DD0:L90-94"],
+      "main_refs": ["ConnectServerHost.cs:264-273"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生两段扫掠都失败（++v11>=10000）→ LABEL_24 closesocket(s)，不 kick 任何存量连接、不回帧。主侧 TryReserveSlot 失败 → Log.Warn(\"accept: slot pool exhausted ...\") + client.Dispose()，不踢存量会话。",
+      "note": "主侧多一条 warn 日志（非 [SocketManager] tag，注释已承认）；原生静默。行为一致。"
+    },
+    {
+      "id": "B-26",
+      "title": "AntiDDos 与并发两套独立计数",
+      "native_refs": ["0x140001920", "0x140002CF0"],
+      "main_refs": ["ConnectServerHost.cs:36", "ConnectServerHost.cs:606-607"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生：封禁态/阶梯写 qword_14062BBE8 表（sub_140001920 按 IP 字符串存 type+MemScript 来源），并发计数在 ::Block 表（sub_140002CF0 调 sub_14000DC40 +1，sub_140010900 调 sub_14000DF50 -1）——两套独立计数器（CS-准入门取证.md:347）。主侧：_antiDdos（AntiDdosGuard）与 _ipCounts（ConcurrentDictionary）分离，NoteViolation/Admit 走前者，TryAdmitIp/OnClientDisconnected 走后者。",
+      "note": "双表结构与原生一致。"
+    },
+    {
+      "id": "B-27",
+      "title": "_ipCounts 在槽位耗尽路径不回滚（泄漏）",
+      "native_refs": ["0x140010DD0:L90-94", "0x140002CF0"],
+      "main_refs": ["ConnectServerHost.cs:257-273", "ConnectServerHost.cs:301-311"],
+      "verdict": "有差",
+      "severity": "P1",
+      "evidence": "主侧 TryAdmitIp 先 +1（ConnectServerHost.cs:303），随后 TryReserveSlot 失败分支仅 client.Dispose()（:264-273），不回滚 _ipCounts、不进 OnClientDisconnected。原生 fnCondition 拒绝与满扫丢弃都不触碰 ::Block（+1 只发生在槽初始化 sub_140002CF0）。后果：槽池耗尽期间每个被丢连接使该 IP 计数永久虚高，累计到 MaxIpConnection 后该 IP 被并发门永久误拒（重启才恢复）。",
+      "note": "我方缺陷（可修）： reserv 失败分支回滚计数（或改为先 TryReserveSlot 后 TryAdmitIp 并处理逆序回滚）。触发需 10000 并发占满槽池，但攻击/拥塞后会对受害 IP 造成持久误拒——级联风险真实存在。"
+    },
+    {
+      "id": "B-28",
+      "title": "0x38 DEVS 帧在客户端面处置",
+      "native_refs": ["0x140010280:L65-74"],
+      "main_refs": ["MuPacketStreamDecoder.cs:98-106", "ClientSession.cs:195-206"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 0x38 既非 C1 也非 C2 → 333 type4 关闭无日志。主侧共享 decoder 能解析 0x38（10B 头、[1..4] LE 长度），但 IsClientFaceHeader 只认 ShortPlain/LongPlain → 0x38 帧在 HandleFrameAsync:195-206 落 333 hard ban。",
+      "note": "良尺寸 0x38 两侧一致；坏尺寸组合归 B-11。decoder 保留 0x38 解析是为 GS↔DataServer 他链路共享组件所需，客户端面仍被门拦下，未构成放行。"
+    },
+    {
+      "id": "B-29",
+      "title": "内部 [Connection] 链路 socket 工具族（2F70/2FB0/3160/32F0/34B0）",
+      "native_refs": ["0x140002F70", "0x140002FB0", "0x140003160", "0x1400032F0", "0x1400034B0"],
+      "main_refs": [],
+      "verdict": "未复刻",
+      "severity": "P2",
+      "evidence": "五函数均属 \"[Connection]\" 内部服务链路（CS↔JS/GS TCP）：2F70 socket() 创建、2FB0 connect()+WSAAsyncSelect(FD_CONNECT|FD_CLOSE|0x20)、3160 内部链路 recv+分帧+分发（0x80000 缓冲、C1/C2-only、\"[Connection] Protocol header/size error\"）、32F0 发送队列（4096 溢出门）、34B0 send flush。主侧无内部 TCP 拨号（ConnectServerHost.cs:84-86 注释：the rewrite never dials），UDP 心跳 ingress 已由 ReceiveUdpAsync 覆盖。",
+      "note": "未复刻属设计选择（私有服场景 CS 不拨 JS/GS）；登记备查。F4 03/06 门中 \"CS→JoinServer TCP 链路存活\" 条件因此恒真（VisibleServers 注释已声明）。内部链路的业务面对照归 server-list/heartbeat lane，本 lane 仅登记传输面。"
+    },
+    {
+      "id": "B-30",
+      "title": "每 IP 并发计数时机（+1 槽初始化 / -1 断开）",
+      "native_refs": ["0x140002CF0", "0x140010900"],
+      "main_refs": ["ConnectServerHost.cs:301-311", "ConnectServerHost.cs:618-625"],
+      "verdict": "一致",
+      "severity": "—",
+      "evidence": "原生 ::Block +1 在槽初始化（sub_140002CF0→sub_14000DC40，即 fnCondition 通过后）、-1 在断开（sub_140010900→sub_14000DF50）。主侧 +1 在 TryAdmitIp（accept 后、槽预约前）、-1 在 OnClientDisconnected。除 B-27 的耗尽路径泄漏点外，正常连接生命周期内计数增减配对一致。",
+      "note": "UseControlIp 关时主侧完全不计数（TryAdmitIp 不调用、OnClientDisconnected 不回滚），与原生关门时无并发计数等效。"
+    }
+  ],
+  "stats": {
+    "total": 30,
+    "一致": 18,
+    "有差": 7,
+    "缺失": 1,
+    "加严": 1,
+    "未复刻": 3,
+    "证据不足": 0,
+    "原版缺陷": 2,
+    "P0": 0,
+    "P1": 2,
+    "P2": 8
+  }
+}

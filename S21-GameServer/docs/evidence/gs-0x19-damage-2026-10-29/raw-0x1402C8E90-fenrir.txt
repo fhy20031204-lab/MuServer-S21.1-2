@@ -1,0 +1,226 @@
+============================================================================
+### 0x1402c8e90   (shard: shard_012.json)   长度 8887
+============================================================================
+__int64 __fastcall sub_1402C8E90(
+        __int64 a1,
+        float *p_n0x658F,
+        unsigned int *a3,
+        __int64 a4,
+        _WORD *a5,
+        int a6,
+        _DWORD *a7)
+{
+  int v7; // eax
+  int v11; // edi
+  __int64 v12; // rdx
+  int v13; // edi
+  int v14; // edi
+  int v15; // edi
+  int v16; // edi
+  int v17; // edi
+  int v18; // edi
+  int v19; // edi
+  int v20; // edi
+  int v21; // edi
+  int v22; // edi
+  int v23; // edi
+  int v24; // edi
+  int v25; // edi
+  int v26; // edi
+  int v27; // edi
+  int v28; // edi
+  __int64 v29; // rcx
+  int v30; // ebx
+  int v31; // eax
+  __int64 v32; // rcx
+  __int64 v33; // r8
+  __m128i v34; // xmm7
+  float v35; // xmm6_4
+  __int64 v36; // rdx
+  int v37; // ebx
+  int v38; // eax
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // r8
+  float v42; // xmm6_4
+  float v43; // xmm7_4
+  int v44; // eax
+  int v45; // ebx
+
+  v7 = *((unsigned __int16 *)p_n0x658F + 90);
+  if ( (_WORD)v7 )
+  {
+    switch ( v7 )
+    {
+      case 1:
+        v14 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C24
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C28
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C2C;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C20;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C20 + v14;
+        break;
+      case 2:
+        v15 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C34
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C38
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C3C;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C30;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C30 + v15;
+        break;
+      case 3:
+        v16 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C44
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C48
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C4C;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C40;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C40 + v16;
+        break;
+      case 4:
+        v17 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C54
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C58
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C5C
+            + *((_DWORD *)p_n0x658F + 62) / dword_1444D5C60;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C50;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C50 + v17;
+        break;
+      case 5:
+        v18 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C68
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C6C
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C70;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C64;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C64 + v18;
+        break;
+      case 6:
+        v19 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C78
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C7C
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C80;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C74;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C74 + v19;
+        break;
+      case 7:
+        v20 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C88
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C8C
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C90;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C84;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C84 + v20;
+        break;
+      case 8:
+        v21 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C98
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C9C
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CA0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C94;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C94 + v21;
+        break;
+      case 9:
+        v22 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CA8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CAC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CB0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CA4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CA4 + v22;
+        break;
+      case 10:
+        v23 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CB8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CBC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CC0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CB4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CB4 + v23;
+        break;
+      case 11:
+        v24 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CD8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CDC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CE0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CD4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CD4 + v24;
+        break;
+      case 12:
+        v25 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CC8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CCC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CD0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CC4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CC4 + v25;
+        break;
+      case 13:
+        v26 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CE8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CEC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5CF0;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CE4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CE4 + v26;
+        break;
+      case 14:
+        v27 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5CF8
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5CFC
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5D00;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5CF4;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5CF4 + v27;
+        break;
+      case 15:
+        v28 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5D08
+            + *((_DWORD *)p_n0x658F + 60) / dword_1444D5D0C
+            + *((_DWORD *)p_n0x658F + 61) / dword_1444D5D10;
+        v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+        LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5D04;
+        v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5D04 + v28;
+        break;
+      default:
+        v13 = 0;
+        sub_1404B48B0(1, "[GetAttackDamageFenrir] ClassUnk %d", v7);
+        break;
+    }
+  }
+  else
+  {
+    v11 = *((_DWORD *)p_n0x658F + 59) / dword_1444D5C14
+        + *((_DWORD *)p_n0x658F + 60) / dword_1444D5C18
+        + *((_DWORD *)p_n0x658F + 61) / dword_1444D5C1C;
+    v12 = (unsigned int)(*((int *)p_n0x658F + 58) >> 31);
+    LODWORD(v12) = *((_DWORD *)p_n0x658F + 58) % dword_1444D5C10;
+    v13 = *((_DWORD *)p_n0x658F + 58) / dword_1444D5C10 + v11;
+  }
+  v29 = *(unsigned int *)(a4 + 24);
+  v30 = *(_DWORD *)(a4 + 24) - *(_DWORD *)(a4 + 20);
+  *a7 = v29;
+  sub_1404B46A0(v29, v12, a3);
+  v34 = _mm_cvtsi32_si128(a3[778]);
+  v35 = p_n0x658F[771];
+  v36 = (unsigned int)(v31 >> 31);
+  if ( v30 < 1 )
+    v30 = 1;
+  LODWORD(v36) = v31 % v30;
+  v37 = *(_DWORD *)(a4 + 20) + v31 % v30 + v13;
+  sub_1404B46A0(v32, v36, v33);
+  v39 = (unsigned int)(v38 / 100);
+  v40 = (unsigned int)(100 * v39);
+  v41 = (unsigned int)(v38 - v40);
+  if ( (float)((float)((float)*((int *)p_n0x658F + 637) + v35) - COERCE_FLOAT(_mm_cvtepi32_ps(v34))) > (float)(int)v41 )
+  {
+    *a5 = 3;
+    v37 = v13 + *(_DWORD *)(a4 + 24) + *((_DWORD *)p_n0x658F + 638) + *((_DWORD *)p_n0x658F + 772);
+  }
+  v42 = p_n0x658F[773];
+  v43 = (float)(int)a3[779];
+  sub_1404B46A0(v40, v39, v41);
+  if ( (float)((float)((float)*((int *)p_n0x658F + 639) + v42) - v43) > (float)(v44 % 100) )
+  {
+    *a5 = 2;
+    v37 = *((_DWORD *)p_n0x658F + 640) + *((_DWORD *)p_n0x658F + 774) + 120 * (v13 + *(_DWORD *)(a4 + 24)) / 100;
+  }
+  if ( *((_WORD *)p_n0x658F + 64) == 1 && *((_WORD *)a3 + 64) == 1 )
+    v37 += *((_DWORD *)p_n0x658F + 804);
+  v45 = v37 - a6;
+  if ( v45 < 0 )
+    return 0;
+  return (unsigned int)v45;
+}
+

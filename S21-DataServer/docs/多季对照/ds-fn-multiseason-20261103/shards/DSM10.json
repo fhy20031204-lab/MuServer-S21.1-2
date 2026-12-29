@@ -1,0 +1,217 @@
+{
+  "batch": "DSM10",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.BattlePassRow::BattlePassRow@95": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季 *.cpp 全文零命中 BattlePass，旧季无该业务域", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "与 S9.5 同族，同样零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无 BattlePass 类", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12732-12876", "diff": "八个成员逐一对应原版按列名取值的 cLevel/Experience/PassTicketCount/GoldPassUse/PremiumPassUse/三个 Reclame；缺列哨兵原版赋 0xffffffff 再 !=0 归真，我方 ColumnAsInt 缺失→-1 同语义"},
+      "overall": "一致", "severity": "",
+      "note": "BattlePassInfo 行载体，纯数据成员；字段集与原版逐列取值集合一一对应，旧季无该域，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.DailyMissionRow::DailyMissionRow@106": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 BattlePass 域", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12891,13069,13084", "diff": "四列 MissionIndex/MissionStatus/MissionRequiereCount/MissionRepeatCount 与原版任务行的取值列与 INSERT/UPDATE 列清单完全一致"},
+      "overall": "一致", "severity": "",
+      "note": "每日任务行载体；四列集合与原版任务表列清单一致，行宽 20B 由帧构造器承载，成员本身无职责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HandleReadAsync@112": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 BattlePass 域，0x90 读支为 S21 新增", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族同样无该域", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12714-12727,12881-12883", "diff": "顺序一致：跨日复位→SELECT BattlePassInfo→执行失败与 SQL_NO_DATA 同走无行支（结果字节置 1 + 仅按 CharacterIndex 的 DELETE）→有行才取任务行并恒回帧；我方另加 try/catch 兜底（更严，不判差）"},
+      "overall": "一致", "severity": "",
+      "note": "0x90/00 读支主编排：两表读取、无行清任务与恒回包三条腿齐全，与原版伪码同构，无缺失分支。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::ResetStaleDailyMissionsAsync@210": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无每日任务复位职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12395,12548", "diff": "SELECT 条件 DATEDIFF(DAY,GETDATE(),StartDate)<>0 与逐行 UPDATE 四值清零 + StartDate=GETDATE() 完全同式；NULL MissionIndex 原版留 -1 预置值，我方 IsDBNull→-1 同形"},
+      "overall": "一致", "severity": "",
+      "note": "跨日复位探针加逐条清零；SELECT/UPDATE 文本与谓词与原版同构，失败静默与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::BuildReadFrame@256": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 0x90 帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12700-12710,12720,12728-12880", "diff": "长度 0x48、[6]=0、[8]=0x90、回显段 [10..12]/[12..20]/[20..23]/[24..32]、[32] 结果字节、[36]=ID 与七列内联、[68] 行数、任务区每行 20B 逐项对上；无行时 [36..67] 原版留栈残留、我方写 0（已接受口径）"},
+      "overall": "一致", "severity": "",
+      "note": "0x90/00 回帧构造器：72B 头加 20n 任务行，逐字段偏移与伪码局部量登记一致，非旧实现的 56B/0x20 形态。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler.WriteRequest::WriteRequest@300": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 BattlePass 写支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:13032", "diff": "成员集与原版 INSERT 列清单（Account/Name/ID/八值/StartDate/CharacterIndex）加任务数组一一对应"},
+      "overall": "一致", "severity": "",
+      "note": "0x90/01 请求切片，纯载体；字段集覆盖原版写支落库所需的全部列，无遗漏列。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::ParseWriteRequest@320": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:13025-13084", "diff": "取值集与列清单自洽（ID/八值/CharacterIndex 与原版 INSERT/UPDATE 实参同）；任务条数按可用字节截断，原版会越界读——属我方收紧，不判差"},
+      "overall": "一致", "severity": "",
+      "note": "0x90/01 纯解析：偏移取自原版写支实参，落库列与条数步长 20B 与伪码自洽，GoldPassUse/PremiumPassUse 按 u8 取。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HandleWriteAsync@351": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无 BattlePass 落库腿", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该域", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:13025,13032,13044,13060,13069,13084", "diff": "主表先探测后 INSERT(含 GETDATE)/UPDATE(八列,键 CharacterIndex+ID)，任务表逐条同样探测二选一，UPDATE 连 MissionIndex 一起写；全支不回帧，与原版函数体无发送点一致；探测异常按无行处理=原版执行失败同路"},
+      "overall": "一致", "severity": "",
+      "note": "0x90/01 写支：两表 upsert 腿与列清单同原版，无回包；我方参数化取代 %s/%d 拼接属已接受差异。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HasBattlePassRowAsync@476": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该表", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该表", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:13025", "diff": "SELECT * FROM BattlePassInfo WHERE CharacterIndex AND ID 的原版存在性探测，取一行即定分支，语义等同"},
+      "overall": "一致", "severity": "",
+      "note": "主表存在性探测，SQL 与谓词与原版写支首句一致，供 upsert 二选一。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::HasDailyMissionRowAsync@487": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该表", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该表", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:13060", "diff": "SELECT * ... WHERE CharacterIndex AND ID AND MissionIndex 逐条探测，与原版一致"},
+      "overall": "一致", "severity": "",
+      "note": "任务行存在性探测，三列谓词同原版，决定该条任务走 INSERT 还是 UPDATE。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBattlePassHandler.cs::CBattlePassHandler::Echo@500": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:12704-12709", "diff": "原版按 req 绝对偏移定长拷贝（word/qword/dword 段）做回显，我方按段拷贝并加长度守卫；[23] 两侧都不写"},
+      "overall": "一致", "severity": "",
+      "note": "回显助手：把请求绝对段原样搬进回帧，段界与原版拷贝宽度一致，越界时留 0 属收紧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::EraseSlot@59": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDDelPShopItemValue"], "verdict": "旧季无对应", "diff": "S9.5 删除摊位件走 EXEC IGC_PShopItemValueInfoDel 的行删，无 2880B 槽 blob 可抹", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:5834"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "与 S9.5 同代逐件价签制，无槽 blob 抹除", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "本轮 grep 四季 *.cpp 未见 PersonalShop 槽 blob", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64567-64586", "diff": "原版首 dword 置 -1、按 qword 步长把槽内填 0xFFFFFFFF 直到字节 128，再清 [132..139] qword 与 [140..143] dword，[129..131] 三个字节不写；与我方 129 填 FF 加末 12 清 0 逐字节同形"},
+      "overall": "一致", "severity": "",
+      "note": "抹一个 144B 槽为未使用：FF 前段、尾部清 0、中间三字节留库值，形状与原版伪码逐字节吻合。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler.SaveRequest::SaveRequest@76": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDAllSavePShopItemValue"], "verdict": "旧季无对应", "diff": "旧季同职责为逐件价签入库，请求体无 IsModify/槽号/144B 槽块", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:5820"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5 代", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该结构", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:63554,63694", "diff": "成员覆盖原版登记支全部实参（Account@10、Name@21、IsModify@36、槽号与槽块@40）"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/01 请求切片，纯载体；字段与原版登记支读写的请求要素一一对应，无多余无缺失。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler.DeleteRequest::DeleteRequest@79": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDDelPShopItemValue"], "verdict": "旧季无对应", "diff": "旧季删除按 ItemInvenNum 行号走 SP，无槽字节概念", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:5836"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5 代", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该结构", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64558,64591", "diff": "Account 取 param_2+10、Name 取 param_2+0x15、槽号取 *(byte*)(param_2+0x24)=36，与三成员完全对应"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/02 请求切片：Account/Name/槽号三项即原版删除支读取的全部请求字段，纯载体无职责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ParseSaveRequest@81": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无槽 blob 登记帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:63632,63694", "diff": "槽号与槽块同起于 [40] 的自洽性由已核实的槽标记寻址（local_b88[slot*0x24] 首 dword）反证；IsModify 在 [36] 取自卡片登记的实参表，本轮未逐行重读该支函数体"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/01 纯解析：Account/Name 11B、IsModify@36、槽号与 144B 槽块@40，读法与原版落库形状自洽。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ParseDeleteRequest@88": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季无该帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64558", "diff": "三个字段偏移(10/21/36)逐项为伪码实参，长度守卫由调用方按 37B 收口"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/02 纯解析：Account/Name/单字节槽号，偏移逐字取自原版删除支，无额外语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::HandleSaveItemAsync@187": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDAllSavePShopItemValue"], "verdict": "旧季无对应", "diff": "旧季同业务动作=逐件价签 EXEC SP、无 blob 覆盖、无回帧；非同构载体，不据此判差", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:5820"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "与 S9.5 同族同代", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "本轮未在 S13 DS 目录见该职责", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:63554,63632,63694,64554,64587", "diff": "四腿齐全：有行且槽已用且 IsModify==0 拒绝；否则整 2880B UPDATE；无行且 IsModify==1 拒绝；否则 0xFF 铺满后写槽块再 INSERT(ShopName 常量/Status=0)。全支无回帧。同族支证实 blob 以 SQL_C_BINARY 绑 0xb40。我方另加 0..19 槽界检查（原版越界读写）属收紧不判差"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/01 登记物品：SELECT 后按有行/无行与 IsModify 两条门控四选一，写整 blob，不回帧，与原版同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::HandleDeleteItemAsync@275": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDDelPShopItemValue"], "verdict": "旧季无对应", "diff": "旧季删除=EXEC SP 删行且不回帧，S21 是抹槽加 32B 结果码帧，跨代不同构", "evidence": "_reference/official-9.5.1.15/DataServer/DSprotocol.cpp:5834"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5 代", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "本轮未定位到 S13 对手", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64559-64604", "diff": "结果码三态一致：槽首 dword 不在 0..19 ⇒ 2 且不写库；命中 ⇒ 抹槽并 UPDATE、码 0 且不看 UPDATE 返回值；无行或 SELECT 失败 ⇒ 码 1。之后一律 FUN_1400772f0 回 0x20=32B。我方对越界槽直接判 2 而不读栈外内存，属收紧"},
+      "overall": "一致", "severity": "",
+      "note": "0x7C/02 删除物品：门控、抹槽、UPDATE 与三态结果码加必回 32B 帧，五条腿逐项同原版。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::ReadItemsBlob@357": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季按列取整数价签，无 varbinary 槽区取列", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该 blob", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该域", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64541-64554", "diff": "原版按列名找 Items：找到则取串交 FUN_1400621d0 十六进制解码；列缺失则 memset 0,0xb40。我方列缺失返回全 0、串走 HexCodec、byte[] 原样拷贝，语义同；短于 2880 时尾部留 0"},
+      "overall": "一致", "severity": "",
+      "note": "取 2880B 槽区：缺列补 0、文本按十六进制解码、二进制原样搬，与原版列取三条形态一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::BuildDeleteFrame@398": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季删除支根本不回帧", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该帧", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 无该帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64601-64604", "diff": "长度 0x20=32 与发送点已核实，结果码变量 local_b8c 的三处赋值 2/1/0 与 [28] 一致；[10..20]/[24..27]/[29] 回显宽度按卡片登记的帧局部量，本轮未逐字节重读帧头段"},
+      "overall": "一致", "severity": "",
+      "note": "32B 删除回帧构造器：帧头、两段回显、结果码与槽号回显齐全，长度与结果码语义已由伪码核实。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPersonalShopHandler.cs::CPersonalShopHandler::AddP@414": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季 sprintf 拼串加 CQuery，无参数绑定原语", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 走 EXEC WZ_* 串拼，无 ODBC 参数表", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 为 MySQL PrepareStatement，无 C 型绑定概念", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "reverse-artifacts/analysis_outputs/ds_all_functions.c:64587-64589", "diff": "原版只对 Items 用 ? 占位并绑 SQL_C_BINARY(-2)/SQL_VARBINARY(-3)/长度 0xb40，其余字段内联进文本；我方按 OdbcType 显式登记（VarBinary 带 2880 长度=同型同宽），Account/Name 也参数化属更严"},
+      "overall": "一致", "severity": "",
+      "note": "参数登记助手：二进制列按 VarBinary 带长度绑定，与原版 SQL_C_BINARY 同型同宽，无静默落文本支的风险。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 21, "一致": 21, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

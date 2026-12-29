@@ -1,0 +1,80 @@
+[EXDataServerInfo]
+; S21 EXDataServer service defaults (tracked template - real deployments copy this to
+; EXDataServer.ini next to the executable and fill their own credentials; *.ini is
+; gitignored so the live file never enters the repository).
+;==================================================
+; Basic Settings
+;==================================================
+; Original key kept for key-slot compatibility only: it is read for the startup
+; log line, but the actual connection goes through the SqlClient keys at the
+; bottom of this file (no ODBC driver is involved).  [forensics-E sec.4]
+EXDataServerODBC = MuOnline
+; 0 is legal and means "ephemeral port" (the integration bench relies on it).
+; Negative values and anything above 65535 abort startup with an error.
+EXDataServerPort = 55981
+
+;==================================================
+; ChatServer Settings
+;==================================================
+; Direction: the ChatServer dials IN to the single EXDataServer port above and
+; registers with ServerCode 0xFFFD - EXDataServer never connects out
+; (forensics-B 4.3 / 7-11, forensics-E sec.2.2).
+; This value now has exactly one consumer: the address domain [26..40] of the
+; 0x66 chat-room create-result frame. Native fills that domain from a global
+; whose writer is not in the pseudocode corpus, so "local machine IP or the IP
+; the ChatServer self-reported" is unproven (forensics-B 8-1); this config
+; value is the main-side stand-in for it. It must be reachable FROM the clients.
+ChatServerAddress = 127.0.0.1
+
+;==================================================
+; Path Settings
+;==================================================
+; Item definition table consumed by the 0x7C/05 settlement classification
+; (native sub_140008CA0 loader + sub_14000CFC0 lookup). Only ItemGroup / KindA
+; per <Section Index=group><Item Index=..> are read: group 25 marks a pentagram
+; record, group 6 / KindA 106 marks a WingCore item, everything else still goes
+; to GremoryCase. A missing file means an empty catalog: every item then reaches
+; GremoryCase only and the jewel/wing branches never fire.
+ItemXMLPath=Item\item.xml
+; EX30-02: seller commission for wallet personal-shop purchases (PayType 1/2/3), whole percent.
+; 0 matches the native image (dword_1444D44C8 = 0), so the seller receives the full price.
+PersonalShopCommissionRate = 0
+
+;==================================================
+; IP allow list
+;==================================================
+; 1 = check inbound GameServer/ChatServer connections against the list file.
+; NOTE: everything is still allowed when the list file below does NOT exist -
+; a missing file means an empty list, and an empty list lets every address
+; through. The gate only bites once the file is present.
+UseControlIP = 1
+; Path (relative to the executable) of that list. Accepted formats: the
+; original three-line file (count line / "quoted IP" / end) or bare IP lines.
+; A ready-made sample ships as AllowableIpList.example.txt - copy it to the name
+; below and add every GameServer / ChatServer host before relying on the gate.
+AllowableIpListPath = AllowableIpList.txt
+
+;==================================================
+; Rewrite-specific settings
+;==================================================
+; 0 = normal service: the friend/mail family reads and writes through the SQL
+; keys below. 1 = passive diagnostics: parse/log everything and run the
+; in-memory routing, but perform no database writes.
+CaptureOnly = 0
+; ★ G13① (跨服台账共用坑①, 2026-11-05): the endpoint stays "localhost,1433" — on
+;   multi-instance machines "127.0.0.1" may not reach the same instance (2026-11-05
+;   live probe: an integrated-auth login to 127.0.0.1 fails with "untrusted domain"
+;   while localhost,1433 goes straight through; the deployment ODBC DSN "MuOnline"
+;   itself points at localhost,1433). Verify the target first:
+;   sqlcmd -S "localhost,1433" -E -Q "SELECT @@VERSION"
+DbServer = localhost,1433
+DbDatabase = MuOnline
+; ★ G13②: leaving BOTH DbUser and DbPassword empty selects Windows integrated
+;   authentication (the native release-package inis never carried USER/PASS keys).
+;   Filling either key switches back to SQL authentication.
+DbUser =
+; NEVER put a real password in this template or in any tracked file.
+; Inject it from the environment instead: EXDataServerOptions honours
+; MUES_DB_PASSWORD (plus MUES_DB_USER / MUES_DB_SERVER / MUES_DB_DATABASE)
+; with priority over this file.
+DbPassword =

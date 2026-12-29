@@ -1,0 +1,190 @@
+============================================================================
+### 0x140483370   (shard: shard_017.json)   长度 5791
+============================================================================
+// Hidden C++ exception states: #wind=1
+void __fastcall sub_140483370(__int64 a1, unsigned __int8 *a2, signed int n26000, int a4)
+{
+  __int64 p_n0x658F; // rbx
+  __int64 n0x6590; // rbp
+  __int64 v9; // rdi
+  __int64 v10; // rax
+  int v11; // r9d
+  int v12; // edx
+  int v13; // r8d
+  __int64 v14; // rax
+  __int64 n65531; // rcx
+  int n65531_1; // r8d
+  int v17; // edx
+  bool v18; // zf
+  __int64 v19; // rcx
+  __int64 n11263; // rcx
+  unsigned int n40; // esi
+  __int64 v22; // rax
+  __int64 v23; // rdi
+  __int64 n0xBB8; // rax
+  __int64 v25; // r10
+  __int64 v26; // r8
+  int v27; // r9d
+  __int64 n0x10; // rax
+  int v29; // r9d
+  void *v30; // rcx
+  __int64 v31; // rcx
+  char v32; // [rsp+30h] [rbp-78h] BYREF
+  int v33[3]; // [rsp+34h] [rbp-74h] BYREF
+  char *v34; // [rsp+40h] [rbp-68h] BYREF
+  void *Block[2]; // [rsp+48h] [rbp-60h] BYREF
+  __int64 n33; // [rsp+58h] [rbp-50h]
+  unsigned __int64 n47; // [rsp+60h] [rbp-48h]
+
+  if ( n26000 < 0 )
+    return;
+  if ( n26000 >= 26000 )
+    return;
+  p_n0x658F = (__int64)*(&qword_14A0FAE30 + n26000 + 1);
+  if ( *(_DWORD *)(p_n0x658F + 24) != 3
+    || *(_WORD *)(p_n0x658F + 128) == 1 && (*(char *)(p_n0x658F + 30) > 0 || *(_BYTE *)(p_n0x658F + 3432)) )
+  {
+    return;
+  }
+  if ( !*(_BYTE *)(p_n0x658F + 130) )
+    return;
+  if ( *(_BYTE *)(p_n0x658F + 4660) )
+    return;
+  n0x6590 = a2[5] | (a2[3] << 8);
+  if ( (unsigned int)n0x6590 >= 0x6590 )
+    return;
+  v9 = (__int64)*(&qword_14A0FAE30 + n0x6590 + 1);
+  if ( *(_DWORD *)(v9 + 24) != 3 || *(_WORD *)(v9 + 128) == 1 && (*(char *)(v9 + 30) > 0 || *(_BYTE *)(v9 + 3432)) )
+    return;
+  if ( !*(_BYTE *)(v9 + 130) )
+    return;
+  v10 = sub_1402A52E0((__int64)&p____7CMapClass__6B_, *(_WORD *)(p_n0x658F + 358));
+  v11 = *(__int16 *)(p_n0x658F + 352);
+  if ( v11 >= 0
+    && (v12 = *(_DWORD *)(v10 + 32), v11 < v12)
+    && (v13 = *(__int16 *)(p_n0x658F + 354), v13 >= 0)
+    && v13 < *(_DWORD *)(v10 + 36)
+    && (*(_BYTE *)(v11 + v13 * v12 + *(_QWORD *)(v10 + 24)) & 1) != 0
+    || (v14 = sub_1402A52E0((__int64)&p____7CMapClass__6B_, *(_WORD *)(v9 + 358)),
+        n65531_1 = *(__int16 *)(v9 + 352),
+        n65531_1 >= 0)
+    && (n65531 = *(unsigned int *)(v14 + 32), n65531_1 < (int)n65531)
+    && (v17 = *(__int16 *)(v9 + 354), v17 >= 0)
+    && v17 < *(_DWORD *)(v14 + 36)
+    && (n65531 = n65531_1 + v17 * (int)n65531, (*(_BYTE *)(n65531 + *(_QWORD *)(v14 + 24)) & 1) != 0) )
+  {
+    if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 92) != 1 )
+    {
+      n65531 = 65531;
+      v18 = ((*(_WORD *)(p_n0x658F + 358) - 92) & 0xFFFB) == 0;
+LABEL_29:
+      if ( !v18 )
+        return;
+      goto LABEL_30;
+    }
+    n65531 = *(unsigned __int16 *)(p_n0x658F + 358);
+    if ( (unsigned __int16)(n65531 - 11) > 6u )
+    {
+      v18 = (_WORD)n65531 == 52;
+      goto LABEL_29;
+    }
+  }
+LABEL_30:
+  if ( sub_14034FC50(n65531, n26000) || sub_14034FC50(v19, n0x6590) || *(_BYTE *)(p_n0x658F + 560) && !dword_1444D44E0 )
+    return;
+  n40 = a2[6] | (a2[4] << 8);
+  if ( *(_WORD *)(p_n0x658F + 128) == 1 )
+  {
+    v22 = sub_140464860(n11263, p_n0x658F, n40);
+    v23 = v22;
+    if ( !v22 )
+      return;
+    if ( !sub_140463800((__int64)&n13_, p_n0x658F, v22, 0) )
+      return;
+    n0xBB8 = *(unsigned __int16 *)(v23 + 12);
+    if ( (unsigned int)n0xBB8 >= 0xBB8 )
+      return;
+    v25 = *(unsigned __int16 *)(v23 + 12);
+    if ( *(_DWORD *)(2584 * n0xBB8 + n3000_0) > 0xBB7u )
+      return;
+    if ( *(unsigned __int8 *)(p_n0x658F + 3456) < *(int *)(2584 * n0xBB8 + n3000_0 + 304) )
+      return;
+    v26 = 2584 * v25;
+    if ( *(_DWORD *)(2584 * v25 + n3000_0) >= 0xBB8u )
+      return;
+    if ( *(_DWORD *)(v26 + n3000_0 + 308) )
+    {
+      v27 = *(_DWORD *)(p_n0x658F + 724);
+      if ( (*(_DWORD *)(v26 + n3000_0 + 308) & 0x20) != v27
+        && (*(_DWORD *)(v26 + n3000_0 + 308) & 0x40) != v27
+        && (*(_DWORD *)(v26 + n3000_0 + 308) & 0x80) != v27 )
+      {
+        return;
+      }
+    }
+    n0x10 = *(unsigned __int16 *)(p_n0x658F + 180);
+    if ( (unsigned int)n0x10 >= 0x10 )
+      return;
+    n11263 = n0x10 + 646 * v25;
+    v29 = *(_DWORD *)(n3000_0 + 4 * n11263 + 344);
+    if ( !v29
+      || *(unsigned __int8 *)(p_n0x658F + 183) + 1 < v29
+      || *(__int16 *)(p_n0x658F + 184) < *(_DWORD *)(v26 + n3000_0 + 292)
+      || *(_DWORD *)(p_n0x658F + 244) + *(_DWORD *)(p_n0x658F + 292) < *(_DWORD *)(v26 + n3000_0 + 296)
+      || *(_DWORD *)(p_n0x658F + 248) + *(_DWORD *)(p_n0x658F + 296) < *(_DWORD *)(v26 + n3000_0 + 300) )
+    {
+      return;
+    }
+  }
+  else
+  {
+    v23 = *(_QWORD *)(p_n0x658F + 1000) + 32LL * n40;
+    if ( *(_WORD *)(v23 + 12) == 0xFFFF )
+      return;
+  }
+  if ( *(_WORD *)(p_n0x658F + 128) != 1 )
+    goto LABEL_66;
+  v32 = 1;
+  v34 = &v32;
+  v33[0] = n0x6590;
+  v33[1] = *(unsigned __int16 *)(v23 + 12);
+  v33[2] = n26000;
+  *(_OWORD *)Block = 0;
+  n33 = 0;
+  n47 = 0;
+  Block[0] = (void *)sub_14000FCD0(0x30u);
+  n33 = 33;
+  n47 = 47;
+  strcpy((char *)Block[0], "BridgeFunction_OnValidateSkillUse");
+  sub_140085550((unsigned __int8)byte_140583C00, (const char *)Block, v33, &v34);
+  if ( n47 > 0xF )
+  {
+    if ( n47 + 1 < 0x1000 )
+    {
+      v30 = Block[0];
+    }
+    else
+    {
+      v30 = *((void **)Block[0] - 1);
+      if ( (unsigned __int64)((char *)Block[0] - (char *)v30 - 8) > 0x1F )
+        __fastfail(5u);
+    }
+    j_j_j_free_0(v30);
+  }
+  if ( v32 )
+  {
+    if ( (*(_WORD *)(v23 + 12) == 63
+       || (v31 = *(_QWORD *)(p_n0x658F + 3768)) != 0
+       && sub_1402BC810(v31)
+       && sub_1402BBC70(*(_QWORD *)(p_n0x658F + 3768), p_n0x658F, *(_WORD *)(v23 + 10), *(_WORD *)(v23 + 12), 1u, a4))
+      && *(_WORD *)(v23 + 10) != 263 )
+    {
+LABEL_66:
+      *(_DWORD *)(p_n0x658F + 1016) = 0;
+      if ( n40 == 58 || n40 == 395 )
+        LODWORD(n0x6590) = n40;
+      sub_1404653D0(n11263, n26000, n0x6590, v23);
+    }
+  }
+}
+

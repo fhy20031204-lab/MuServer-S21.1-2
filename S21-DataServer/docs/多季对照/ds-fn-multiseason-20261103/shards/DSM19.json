@@ -1,0 +1,287 @@
+{
+  "batch": "DSM19",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CharacterCore.cs::CharacterCore::HasForbiddenNameSlotByte@35": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 侧名字校验走 BadSyntax 子串表（Eprotocol/DSprotocol），未见该 64 位位图门",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5，同族无该位图门",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/DataServerProtocol.cpp::::GDCharacterCreateRecv@957"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S13 建角支只做重名/长度校验，本轮未见同型位图判据",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:957"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无角色名校验职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:17470-17472",
+        "diff": "原版判据逐字同形：`*(byte*)p < 0x28 && ((0x8500000000U >> ((longlong)(char)*p & 0x3fU)) & 1)` ⇒ 命中空格/\"'/' 三字节即拒绝；位图与右移 0x3f 取模完全一致。宽度由调用方决定（我方定宽裸槽版对应 do/while(i<11) 五站点，strlen 宽度的攻城/BadSyntax 站点另走 ReadStr 路径），本轮复核到的是 strlen 宽站点，判据本体等价"
+      },
+      "overall": "一致",
+      "note": "按位图判角色名槽里是否含空格/双引号/单引号。位图常量、0x28 上界与取模方式与原版逐字等价；旧季由子串表承担同一职责。"
+    },
+    "S21-DataServer/src/Handlers/CharacterCore.cs::CharacterCore::IsAsciiAlnumName@46": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 未见 ASCII 字母数字白名单支（该白名单在 GS 的 CheckKeyInvalid）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 建角校验不含该白名单",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_all_functions.c",
+        "diff": "我方自述该白名单挂钩关 = 原版 DAT_1401b6400 == 0 时的 CheckKeyInvalid 行为。本轮在 ds_all_functions.c 里只坐实了位图门站点（:17470/:22414/:23024/:60977），未取到 DAT_1401b6400 的引用行与其相邻的「只允许 A-Za-z0-9」循环，故不能断言等价。缺的证据 = ds_all_functions.c 中 DAT_1401b6400 的读点 + 该字符白名单循环所在函数（或真机非 ASCII 角色名帧）"
+      },
+      "overall": "证据不足",
+      "note": "开关关时的角色名字符白名单（只放 ASCII 字母数字）。职责方向可信，但原版侧引用点本轮未定位，暂不定案。"
+    },
+    "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout::WritePartyMatchingFlags@49": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "组队匹配在 S9.5 属 EXDataServer 角色（EDSprotocol.cpp），DS 选角回帧不写这两面旗标 ⇒ 归属差非缺口（判据§一.4）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5（EDSprotocol 承担匹配）",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 匹配落 ESProtocol/CSProtocol，DS 侧无该回帧槽写入",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 匹配在 ServerLink 本体/GuildMatching.cpp，形态与表名均不同",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:23858-23862",
+        "diff": "原版选角支里两队调用互斥：命中公会 → FUN_14004a7c0（map A，按成员区）写一槽，否则 → FUN_14004b090（map B）写另一槽，另一槽归 0 ⇒ 与我方 hasGuild 二分 + 对侧清 0 同构；两槽各 4B 存 (unsigned __int8) 结果，故只可能 0/1。另：0x28 族原版 nsq=0（ds_dispatcher_profile.tsv）⇒ 纯内存，我方无落库是对的"
+      },
+      "overall": "一致",
+      "note": "往选角回帧 [7440]/[7444] 写两面互斥寻队旗标。互斥结构与只取 0/1 的取值域与原版一致；旧季该职责另有归属。"
+    },
+    "S21-DataServer/src/Handlers/CharacterSaveLayout.cs::CharacterSaveLayout.SaveTail::SaveTail@66": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "四季为裸 C 结构/列访问，无该 .NET record 载体",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "CharacterSaveLayout.cs:9084/9088/9089（0x30 保存帧尾）与 9132/9136/9137（0x04 选角回帧尾）；落点一手证据在 GS 侧 sub_140405210（9152B 选角回帧装载器），DS 伪码 9000+ 区间仅 9152 一处长度立即数",
+        "diff": "纯载体（三标量 record，无逻辑）：LastGateIndex/GiantMountType/GiantMountStatus 即 0x30 保存帧尾 9084/9088/9089 与 0x04 选角回帧尾 9132/9136/9137 的同一组槽。该组落点的一手证据在 GS 侧 sub_140405210（9152B 选角回帧装载器），不在本批 DS 语料内 —— DS 伪码 9000+ 区间只有 9152 一处长度立即数（⇒ 保存路径无长度门），与文件头自述一致。按纯载体默认判一致，字段名差异不判差"
+      },
+      "overall": "一致",
+      "note": "把保存/选角帧尾三字段打包成 record。本身无行为，落点由同文件的 TryReadSaveTail/WriteSelectTail 消费；判一致并按纯载体口径登记。"
+    },
+    "S21-DataServer/src/Handlers/HeadDispatcher.cs::HeadDispatcher::SnapshotRegistrations@76": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 是大 switch 硬编码分派，无可自省注册表；本方法属宿主装配/台架自省设施",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5（同族大 switch）",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S13 为一功能一类 + switch 子分发，同样没有运行时注册快照概念",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:41"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 的表驱动注册在 ServerSocketMgr.cpp（编译期静态表），非运行时快照自省",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "diff": "原版分发器 FUN_1400296e0 也是内联 switch，无注册表输出；该成员只为本仓启动自检与冲突记账服务",
+        "evidence": ""
+      },
+      "overall": "旧季无对应",
+      "note": "导出 (head,sub)→处理器 的注册快照供自检台架断言。四季与原版都没有该自省职责，属我方 .NET 装配设施。"
+    },
+    "S21-DataServer/src/Handlers/HeadDispatcher.cs::DispatchRegistration::DispatchRegistration@94": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "纯 .NET record 声明，旧季无对应类型",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 静态注册表的条目是 C 结构（函数指针+码），语义相近但非该载体",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "diff": "原版无此类型；三元组 (head, sub, handler 名) 只服务于自省/日志",
+        "evidence": ""
+      },
+      "overall": "旧季无对应",
+      "note": "注册快照的三元组载体（Head/SubHead/Handler）。无行为、无落库、无回帧，纯宿主装配设施。"
+    },
+    "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::ShouldStopAfterReset@70": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5/S12 无迷宫联赛结算职责",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LabyrinthDBSet.cpp::LabyrinthDBSet::GDReqLabyrinthEndUpdate@57"
+        ],
+        "verdict": "一致",
+        "diff": "S13 把结算逻辑放进 WZ_LABYRINTH_* 存储过程（T-SQL 侧），C++ 侧看不到 PlayType==1 的 no-op 门；按业务动作对应，不据形态差判差，具体 SP 正文本轮未读",
+        "evidence": "DataServer/DataServer/LabyrinthDBSet.h:164"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无迷宫联赛结算",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:54795-54797",
+        "diff": "原版在 DELETE 块之后、升降级之前逐字为 `if (*(int *)(param_2 + 0x20) == 1) return;`，param_2+0x20 = LeaguePlayType ⇒ PlayType==1 整函数 no-op，连末尾把 LeagueState 置 1 的 UPDATE 都不执行（避免污染幂等哨兵）。我方判据与插入位置（DELETE 之后、升降级之前）完全对齐"
+      },
+      "overall": "一致",
+      "note": "例行同步（PlayType==1）时整支结算止步。门的位置与副作用（不写状态行）都按原版坐实，防重复结算污染哨兵。"
+    },
+    "S21-DataServer/src/Handlers/LabyrinthSettlement.cs::LabyrinthSettlement::RunCoreAsync@115": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无 T_LabyrinthLeague 族",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LabyrinthDBSet.cpp::LabyrinthDBSet::GDReqLabyrinthEndUpdate@57",
+          "DataServer/DataServer/DataServerProtocol.cpp::::DataServerProtocolCore@41"
+        ],
+        "verdict": "一致",
+        "diff": "S13 侧同一业务动作（联赛状态行、名次、升降级、发奖）由 WZ_LABYRINTH_* 十支 SP 承载、协议支在 DataServerProtocol 分发；按业务动作对应，SP 正文与名次公式本轮未逐条对表，不据此判差",
+        "evidence": "DataServer/DataServer/DataServerProtocol.cpp:558"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 该玩法在 GameServer/ServerLink 侧，无 DS 落库结算支",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:54609-54798",
+        "diff": "逐步对齐：SELECT * FROM T_LabyrinthLeagueState → 无行/执行失败即 INSERT 状态行并返回（:54611-54634，我方 ReadStateAsync null→InsertStateAsync）；有行则逐列取 Week/Day/LeagueState，`param_2+0x18==state && param_2+0x14==state && LeagueState!=0` 即返回（:54782）；LeagueType==0&&PlayType==0 → `DELETE T_LabyrinthLeague`（无 FROM，:54788）；PlayType==1 → 返回（:54795）；PlayType==0 → 升降级（:54798 起，TOP 1 LeagueGroup DESC 与 UPDATE LeagueType/LeagueGroup 同 SQL）；发奖 INSERT T_LabyrinthLeagueReward 与末尾 UPDATE T_LabyrinthLeagueState 亦同（:55323/:55351）。已登记微差：原版 `SELECT TOP %d`（变量传参）我方写 5、原版 count(*) 第二参传 1 我方把 LeagueGroup=1 写进 SQL、原版末尾 UPDATE 以 %d 传 LeagueState 我方写字面 1、原版无事务且按 param_3 分片而我方用进程内 SemaphoreSlim（额外加固，跨进程仍无保护）—— 均无后果可指，不升格为有差"
+      },
+      "overall": "一致",
+      "note": "0x77/09 赛季结算主体：状态行哨兵、幂等门、赛季清空、升降级、发奖、状态推进。六条腿的顺序与门控与原版 903 行伪码一致，不回帧亦一致。"
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 8,
+    "一致": 5,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 2,
+    "证据不足": 1
+  }
+}

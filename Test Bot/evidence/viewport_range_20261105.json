@@ -1,0 +1,39 @@
+{
+ "probe": "视野半径实测（A 走开、B 用 wire 判可见）",
+ "when": "2026-11-05T11:39:47+0800",
+ "walker": "robot",
+ "watcher": "1111",
+ "dirs": "5",
+ "max_steps": 3,
+ "rows": [
+  {
+   "dir": 5,
+   "step": 0,
+   "a": [
+    125,
+    174
+   ],
+   "b": [
+    112,
+    174
+   ],
+   "dx": 13,
+   "dy": 0,
+   "cheb": 13,
+   "visible": false,
+   "wire_pos": null
+  }
+ ],
+ "verdict": {
+  "5": {
+   "max_visible_cheb": null,
+   "max_visible_xy": null,
+   "first_invisible_cheb": 13,
+   "first_invisible_xy": [
+    13,
+    0
+   ]
+  }
+ },
+ "reference": "重写 Viewport.Range = 15（切比雪夫 ≤ 15，源自 gObjViewportListCreate 的 n15）"
+}

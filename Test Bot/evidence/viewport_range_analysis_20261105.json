@@ -1,0 +1,41 @@
+{
+  "case": "视野半径实测（定版）：切比雪夫 ≤ 12 —— 重写 Viewport.Range = 15 与实测差 3 格",
+  "when": "2026-11-05",
+  "status": "原版侧 4 个测点收敛，度量已定；重写侧常数确认不符",
+  "raw_artifact": "evidence/viewport_range_20261105.json（探针原始输出，最后一次运行 = dx=13 那一组）",
+
+  "method": {
+    "tool": "Test Bot/viewport_range_probe.py（A 走开、B 用 wire 判可见）",
+    "ground_truth": "A/B 坐标都从原版 GS 内存读真值（内存只做标定）；可见性只看 B 的 wire 世界模型里 A 的槽位在不在",
+    "per_step": "A 走一格 → B 收 1.1s 帧 → 查 A 的槽位",
+    "sanity": "B 日志里 `c1 06 14 01 59 d8` = 移除槽 0x59D8(23000) = A，与 0x14「对象移除」语义自洽",
+    "open_field": "开阔地在 (112,174) 附近（地形表确认 15×15 全可走），避开城内 x≥96 的占位墙"
+  },
+
+  "measurements": [
+    {"dx": 1, "dy": 12, "visible": true, "note": "城内前两轮：Δy=12 可见"},
+    {"dx": 1, "dy": 13, "visible": false, "note": "Δy=13 被 0x14 移除"},
+    {"dx": 4, "dy": 12, "visible": true, "note": "开阔地第一轮（dx=4）"},
+    {"dx": 4, "dy": 13, "visible": false},
+    {"dx": 9, "dy": 12, "visible": true, "note": "★ 关键测点：欧氏距离 15.0 仍可见 ⇒ 排除欧氏"},
+    {"dx": 9, "dy": 13, "visible": false},
+    {"dx": 12, "dy": 2, "visible": true},
+    {"dx": 13, "dy": 0, "visible": false, "note": "★ 关键测点：欧氏 13.0 却不可见 ⇒ 与「(9,12)=15 可见」矛盾 ⇒ 欧氏彻底排除"}
+  ],
+
+  "conclusion": {
+    "metric": "切比雪夫 max(|dx|, |dy|) ≤ 12 可见；= 13 不可见（x / y 两轴对称）",
+    "ruled_out": {
+      "曼哈顿 ≤ 13": "(9,12) 之和 = 21 却可见",
+      "欧氏半径 ≈12.5~13.6": "(9,12) 距离 15.0 可见，而 (13,0) 距离 13.0 不可见 —— 不可能同时成立"
+    },
+    "rewrite_conflict": {
+      "rewrite_constant": "Viewport.Range = 15（注释：切比雪夫 ≤ 15，|dx| ≤ 15 ∧ |dy| ≤ 15，源 gObjViewportListCreate 的 n15）",
+      "delta": "原版实测 12，重写 15 —— 半径大 3 格",
+      "symptom_in_rewrite": "重写会给 13~15 格外的目标下发「出现」并不下发「移除」⇒ 客户端看到本不该出现的人/怪，且 0x14 永不到达"
+    },
+    "not_the_property": "原版角色 obj+986（GameObjectProperties 记的 ViewRange 属性）在 bot1 上恒 0 ⇒ 判据不是取该属性，是常量"
+  },
+
+  "artifacts": ["Test Bot/viewport_range_probe.py", "Test Bot/logs/vpr_a.jsonl", "Test Bot/logs/vpr_b.jsonl"]
+}

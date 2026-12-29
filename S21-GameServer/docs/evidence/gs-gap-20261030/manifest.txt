@@ -1,0 +1,15 @@
+# GS 缺口补全轮（2026-10-30 第五刀）evidence
+
+- integration-final9.log   ★ 有效终值（ItemValue Muun 回退轮；clean rerun、零并发）：EXIT=0 · 62 PASSED
+                          （38 条 INTEGRATION-TEST）· 0 未处理异常。
+- integration-final8.log     留档：仓库「0x24 第二次存」取帧假红（复跑即过）。
+- integration-final7.log     留档：好友名册 557B C2 取帧假红（复跑即过）。
+                          两条与 final5 首跑同属台架时序债（无标记读帧被在途杂帧抢先），已入总账。
+- integration-final6.log     中间版（Common.dat 模式键 + BattleCore 计价）—— 留档，不引用。
+- integration-final5.log     中间版（0x9A IsInstanceServer 精确门）—— 留档，不引用。
+- integration-final4.log     中间版（价表 Grade/Overlap/取整）—— 留档，不引用。
+- integration-final3.log     中间版（支持型+PK 死亡惩罚+决斗门）—— 留档，不引用。
+- integration-final.log      中间版（支持型自施法）—— 留档，不引用。
+- integration-20261030.log   留档：首份全量日志，红在 EventItemBag 首断言。真因 = 台架跑动期间又跑
+                          `--no-incremental` 构建，构建清空/半拷 `bin/Release/net8.0/Data/` 部署副本
+                          ⇒ 台架读到空部署。**不是产品缺陷**；规矩：台架跑动期间不许构建。

@@ -1,0 +1,83 @@
+============================================================================
+### 0x14045d3f0   (shard: shard_017.json)   长度 2276
+============================================================================
+__int64 __fastcall sub_14045D3F0(__int64 a1)
+{
+  unsigned int i; // ebx
+  __int64 i_1; // rax
+  __int64 v3; // rcx
+  __int64 *v4; // rdi
+  int v5; // edx
+  _BYTE *i_2; // rcx
+  int v7; // edx
+  _QWORD *j; // rax
+  int v9; // eax
+  _BYTE *i_3; // rcx
+  int v11; // edx
+  _QWORD *k; // rax
+  __int64 v13; // rcx
+  int n11668675; // [rsp+20h] [rbp-18h] BYREF
+  char v15; // [rsp+2Bh] [rbp-Dh]
+  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+
+  v16 = a1;
+  for ( i = 23000; (int)i < 26000; ++i )
+  {
+    i_1 = i;
+    v3 = n0x658F_30[i];
+    v4 = &n0x658F_30[i];
+    if ( *(_DWORD *)(v3 + 24) == 3 )
+    {
+      i_1 = *(unsigned __int16 *)(v3 + 128);
+      if ( ((_WORD)i_1 == 1 || (_WORD)i_1 == 6) && *(char *)(v3 + 30) <= 0 && !*(_BYTE *)(v3 + 3432) )
+      {
+        v5 = *(_DWORD *)(v3 + 1164);
+        if ( (v5 & 3) != 0 )
+        {
+          i_1 = (unsigned __int16)v5 & 0xFFC0;
+          if ( (_DWORD)i_1 == 192 )
+          {
+            n11668675 = 11668675;
+            *(_DWORD *)(v3 + 1164) = v5 & 0xFFFFFFC3 | 4;
+            i_2 = i_72;
+            v7 = *(__int16 *)(*v4 + 800);
+            for ( j = *((_QWORD **)i_72 + 1); !*((_BYTE *)j + 25); j = (_QWORD *)*j )
+            {
+              if ( *((_DWORD *)j + 8) >= v7 )
+                i_2 = j;
+              else
+                j += 2;
+            }
+            if ( i_2[25] || v7 < *((_DWORD *)i_2 + 8) )
+              i_2 = i_72;
+            if ( i_2 == i_72 )
+              LOBYTE(v9) = 0;
+            else
+              v9 = *((_DWORD *)i_2 + 20);
+            v15 = v9;
+            sub_14048E280(i_2, i, &n11668675, 12);
+            i_3 = i_72;
+            v11 = *(__int16 *)(*v4 + 800);
+            for ( k = *((_QWORD **)i_72 + 1); !*((_BYTE *)k + 25); k = (_QWORD *)*k )
+            {
+              if ( *((_DWORD *)k + 8) >= v11 )
+                i_3 = k;
+              else
+                k += 2;
+            }
+            if ( i_3[25] || v11 < *((_DWORD *)i_3 + 8) )
+              i_3 = i_72;
+            if ( i_3 != i_72 )
+              sub_14045C320((__int64)(i_3 + 64), i);
+            LODWORD(v16) = 122881729;
+            BYTE4(v16) = 2;
+            BYTE5(v16) = sub_1401B5070((__int64)i_3, i);
+            i_1 = sub_14048E280(v13, i, &v16, 6);
+          }
+        }
+      }
+    }
+  }
+  return i_1;
+}
+

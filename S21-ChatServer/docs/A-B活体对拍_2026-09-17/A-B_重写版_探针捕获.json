@@ -1,0 +1,267 @@
+{
+  "Schema": "mu-chatserver-original-probe/v1",
+  "StartedUtc": "2026-09-17T08:20:30.8141968Z",
+  "FinishedUtc": "2026-09-17T08:20:31.2903198Z",
+  "State": "completed",
+  "Success": true,
+  "Error": null,
+  "DataPort": 60981,
+  "JoinPort": 60970,
+  "TargetPort": 60980,
+  "TargetExecutable": "C:/Users/apple/Desktop/MU\u5355\u673A/S20S21\u670D\u52A1\u7AEF\u9006\u5411/S21-ChatServer/src/bin/Release/net8.0/win-x64/ChatServer.Rewrite.exe",
+  "TargetProcessId": 60224,
+  "TargetExitCode": -1,
+  "RoomId": 0,
+  "AliceToken": 111542272,
+  "BobToken": 89915393,
+  "BobReinviteToken": 112459777,
+  "AliceMemberIndex": 0,
+  "SelectedAuthenticationVariant": "standard-xor3-xor32",
+  "Notes": [
+    "Trying client authentication layout: standard-xor3-xor32",
+    "Accepted client authentication layout: standard-xor3-xor32",
+    "Original target sends no member-leave notification after an abrupt Bob disconnect."
+  ],
+  "Packets": {
+    "data_registration": {
+      "Direction": "target-to-exdata",
+      "Length": 58,
+      "Header": "0xC1",
+      "HeadCode": "0x00",
+      "BytesHex": "C13A0001EAED4368617453657276657200000000000000000000000000000000000000000000000000000000000000000000000000000000FDFF",
+      "CapturedUtc": "2026-09-17T08:20:30.9826992Z"
+    },
+    "join_registration": {
+      "Direction": "target-to-join",
+      "Length": 58,
+      "Header": "0xC1",
+      "HeadCode": "0x00",
+      "BytesHex": "C13A0001EAED4368617453657276657200000000000000000000000000000000000000000000000000000000000000000000000000000000FDFF",
+      "CapturedUtc": "2026-09-17T08:20:30.9840018Z"
+    },
+    "ip_authorization": {
+      "Direction": "probe-to-target",
+      "Length": 35,
+      "Header": "0xC1",
+      "HeadCode": "0x50",
+      "BytesHex": "C123503132372E302E302E31000000000000004F726967696E616C50726F6265000000",
+      "CapturedUtc": "2026-09-17T08:20:30.9868873Z"
+    },
+    "room_creation": {
+      "Direction": "probe-to-target",
+      "Length": 32,
+      "Header": "0xC1",
+      "HeadCode": "0xA0",
+      "BytesHex": "C120A0416C6963650000000000426F6200000000000000012001010021010100",
+      "CapturedUtc": "2026-09-17T08:20:30.9871662Z"
+    },
+    "authentication_response_1": {
+      "Direction": "target-to-exdata",
+      "Length": 45,
+      "Header": "0xC1",
+      "HeadCode": "0xE1",
+      "BytesHex": "C12DE1A0010000416C6963650000000000426F62000000000000002001010000000000A6060000000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0073363Z"
+    },
+    "authentication_response_2": {
+      "Direction": "target-to-exdata",
+      "Length": 45,
+      "Header": "0xC1",
+      "HeadCode": "0xE1",
+      "BytesHex": "C12DE1A0010000426F6200000000000000416C696365000000000021010100000001005C050000000001000000",
+      "CapturedUtc": "2026-09-17T08:20:31.007339Z"
+    },
+    "alice_auth_request_standard_xor3_xor32": {
+      "Direction": "probe-to-target",
+      "Length": 16,
+      "Header": "0xC1",
+      "HeadCode": "0x00",
+      "BytesHex": "C11000FEE6C5CD90C03A0055FD62DAD5",
+      "CapturedUtc": "2026-09-17T08:20:31.0116763Z"
+    },
+    "alice_member_list_wire": {
+      "Direction": "target-to-client",
+      "Length": 19,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C20013020000010000416C6963650000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0249853Z"
+    },
+    "alice_member_list": {
+      "Direction": "target-to-client-decoded",
+      "Length": 19,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C20013020000010000416C6963650000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0249934Z"
+    },
+    "bob_auth_request": {
+      "Direction": "probe-to-target",
+      "Length": 16,
+      "Header": "0xC1",
+      "HeadCode": "0x00",
+      "BytesHex": "C11000FEE6C5C491C9370C58FB60EAE5",
+      "CapturedUtc": "2026-09-17T08:20:31.0282156Z"
+    },
+    "alice_join_update_wire": {
+      "Direction": "target-to-client",
+      "Length": 15,
+      "Header": "0xC1",
+      "HeadCode": "0x01",
+      "BytesHex": "C10F010001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0297066Z"
+    },
+    "alice_join_update": {
+      "Direction": "target-to-client-decoded",
+      "Length": 15,
+      "Header": "0xC1",
+      "HeadCode": "0x01",
+      "BytesHex": "C10F010001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0297085Z"
+    },
+    "bob_member_list_wire": {
+      "Direction": "target-to-client",
+      "Length": 30,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C2001E020100020000416C696365000000000001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.0297292Z"
+    },
+    "bob_member_list": {
+      "Direction": "target-to-client-decoded",
+      "Length": 30,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C2001E020100020000416C696365000000000001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.02973Z"
+    },
+    "alice_chat_request": {
+      "Direction": "probe-to-target",
+      "Length": 14,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10E04FAEB5C33570D9ED4A660CE",
+      "CapturedUtc": "2026-09-17T08:20:31.0307425Z"
+    },
+    "alice_chat_echo_wire": {
+      "Direction": "target-to-client",
+      "Length": 14,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10E04000994AAC790A08BBEA0C9",
+      "CapturedUtc": "2026-09-17T08:20:31.0322267Z"
+    },
+    "alice_chat_echo": {
+      "Direction": "target-to-client-decoded",
+      "Length": 14,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10E04000994AAC790A08BBEA0C9",
+      "CapturedUtc": "2026-09-17T08:20:31.0322281Z"
+    },
+    "bob_chat_delivery_wire": {
+      "Direction": "target-to-client",
+      "Length": 14,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10E04000994AAC790A08BBEA0C9",
+      "CapturedUtc": "2026-09-17T08:20:31.0322468Z"
+    },
+    "bob_chat_delivery": {
+      "Direction": "target-to-client-decoded",
+      "Length": 14,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10E04000994AAC790A08BBEA0C9",
+      "CapturedUtc": "2026-09-17T08:20:31.0322493Z"
+    },
+    "alice_wake_request": {
+      "Direction": "probe-to-target",
+      "Length": 13,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10D04FAEA42294A19C5EDB279",
+      "CapturedUtc": "2026-09-17T08:20:31.2873844Z"
+    },
+    "alice_wake_echo_wire": {
+      "Direction": "target-to-client",
+      "Length": 13,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10D0400088BAEC099EFE993AD",
+      "CapturedUtc": "2026-09-17T08:20:31.2881648Z"
+    },
+    "alice_wake_echo": {
+      "Direction": "target-to-client-decoded",
+      "Length": 13,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10D0400088BAEC099EFE993AD",
+      "CapturedUtc": "2026-09-17T08:20:31.2881664Z"
+    },
+    "room_reinvitation": {
+      "Direction": "target-to-exdata",
+      "Length": 121,
+      "Header": "0xC1",
+      "HeadCode": "0xE1",
+      "BytesHex": "C179E1A2000000426F62000000000000000100B40600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.2881718Z"
+    },
+    "bob_rejoin_auth_request": {
+      "Direction": "probe-to-target",
+      "Length": 16,
+      "Header": "0xC1",
+      "HeadCode": "0x00",
+      "BytesHex": "C11000FEE6C5CD90C338035DF06FD2DD",
+      "CapturedUtc": "2026-09-17T08:20:31.2897284Z"
+    },
+    "alice_rejoin_update_wire": {
+      "Direction": "target-to-client",
+      "Length": 15,
+      "Header": "0xC1",
+      "HeadCode": "0x01",
+      "BytesHex": "C10F010001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.2901394Z"
+    },
+    "alice_rejoin_update": {
+      "Direction": "target-to-client-decoded",
+      "Length": 15,
+      "Header": "0xC1",
+      "HeadCode": "0x01",
+      "BytesHex": "C10F010001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.2901405Z"
+    },
+    "bob_rejoined_member_list_wire": {
+      "Direction": "target-to-client",
+      "Length": 30,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C2001E020200020000416C696365000000000001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.2901502Z"
+    },
+    "bob_rejoined_member_list": {
+      "Direction": "target-to-client-decoded",
+      "Length": 30,
+      "Header": "0xC2",
+      "HeadCode": "0x02",
+      "BytesHex": "C2001E020200020000416C696365000000000001426F6200000000000000",
+      "CapturedUtc": "2026-09-17T08:20:31.2901509Z"
+    },
+    "bob_pending_chat_wire": {
+      "Direction": "target-to-client",
+      "Length": 13,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10D0400088BAEC099EFE993AD",
+      "CapturedUtc": "2026-09-17T08:20:31.2902927Z"
+    },
+    "bob_pending_chat": {
+      "Direction": "target-to-client-decoded",
+      "Length": 13,
+      "Header": "0xC1",
+      "HeadCode": "0x04",
+      "BytesHex": "C10D0400088BAEC099EFE993AD",
+      "CapturedUtc": "2026-09-17T08:20:31.2902932Z"
+    }
+  }
+}

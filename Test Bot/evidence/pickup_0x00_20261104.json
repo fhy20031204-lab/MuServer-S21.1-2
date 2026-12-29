@@ -1,0 +1,66 @@
+{
+  "case": "拾取帧 wire 0x00 / 内码 0x22 布局与首次回帧",
+  "when": "2026-11-04",
+  "method": "静态 sub_140395E60（分发器 case 34）+ 原版 GS 活体一发 + 对象类型普查",
+  "static": {
+    "wire_to_internal": "Map[0x00] = 0x22",
+    "dispatcher": "sub_1404162C0 case 34 → sub_140395E60",
+    "shape": "C1 05 00 <tgt_hi> <tgt_lo> —— 无 sub，目标索引大端 16 位",
+    "decode": "n0x12C = a2[4] | (a2[3] << 8)  （伪码 196 行）",
+    "reply": "C1 16 <b2> <b3> … 共 22 字节；b3 是结果（-3 = 0xFD 失败）",
+    "gates_with_log": [
+      "[ItemGet][Reject] DieRegen=%d（obj+562）",
+      "[ItemGet][Reject] Interface.use=%d Interface.type=%d（obj+1164）",
+      "[ItemGet][Reject] DuelSpectator（sub_14034FC50）",
+      "[ItemGet][Reject] CharacterRestore transaction check failed（obj+5696）",
+      "[ItemGet][Reject] PersonalShopReqDB（obj+5192）",
+      "[ItemGet][Reject] InventoryInsertItem failed (inventory full) ItemIndex=%d"
+    ],
+    "gates_silent": [
+      "state != 3",
+      "obj+128 ∉ {1,6}",
+      "obj+30 > 0 || obj+3432（第一个无日志 return）"
+    ],
+    "success": "找到目标后 v90[3] = sub_140391710(...)，再 sub_140423CE0 / sub_1402AF170 / sub_140392DA0 入包，回 22B；obj 项 +230 非 0 时另发 12B（0x12D0 族）"
+  },
+  "live": {
+    "gs": "original MUPAK 21.1.2 GameServer 55901 (pid 34504)",
+    "account": "robot / bot1",
+    "tx": "c1 05 00 00 00   (target=0)",
+    "rx": "c1 16 95 ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "log": "无 [ItemGet][Reject] 行 ⇒ 落在无日志分支（找不到目标）",
+    "verdict": "帧被解析并走完拒绝链，首次拿到 22B 回帧；b2/b3 = 95 FF 对应目标不存在"
+  },
+  "world_scan": {
+    "obj128_hist": {"1": 1, "2": 14330, "3": 169, "6": 15},
+    "samples": {"1": "bot1 (137,132)", "2": "Kundun (26,76)", "3": "Trainer (122,110)", "6": "DW (236,26)"},
+    "verdict": "**当前地图没有地面物品对象**（无 4/5 之类类型）⇒ 拾取成功路径无法在本环境直接验"
+  },
+  "craft_attempt": {
+    "goal": "手工造一件地面物品，好让 pickup 成功路径可验",
+    "step1_inventory_layout": {
+      "blob": "Inventory 5975 字节；按 25B/槽切 = 239 槽（QianYu ItemSerialCore：16B 物品 + 9B 尾）",
+      "slot0_original": "00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF 00 00 00 00 00 00 00 00 00",
+      "anomaly": "槽 0 前 11B 是 0、中间 5B 是 FF、后 9B 是 0 —— **既不是空槽（全 FF）也不是合法 16B 物品**；说明这个角色的 Inventory 是手工直插的脏数据，槽布局与 ItemSerialCore 的假设对不上"
+    },
+    "step2_write": {
+      "sql": "STUFF(Inventory,1,25, 0x0100FF000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)",
+      "result": "写入后槽 0 = 01 00 FF 00×8 FF×14（index=1, durability=255）"
+    },
+    "step3_drop": {
+      "tx": "c1 06 23 00 00 01   (x=0 y=0 count=1)",
+      "rx": "c1 0d 60 00 00 00 00 00 da 59 00 00 00   (含自身 slot 0x59DA)",
+      "log": "无 [ItemDrop]/[ItemGet] 相关行",
+      "inventory_after": "槽 0 **仍然是 01 00 FF …**（没被移除）",
+      "world_after": "非标准对象 0 个（地面没出现物品）",
+      "verdict": "drop 被拒（或回帧是失败回执），且这条路径不打日志"
+    },
+    "conclusion": "手工造物品这条路在本环境走不通：Inventory 本身是脏数据，服务端对物品有额外校验。要验 pickup 成功路径，得先让角色拥有**正常获得**的物品 —— 也就是打怪掉落，或者修好 2222 账号去正常玩。"
+  },
+  "open": [
+    "物品对象类型编号未取（现有地图没有样本）",
+    "物品索引的编码（n0x12C 是对象槽还是物品实例号）待定",
+    "Inventory 5975 字节的真实槽宽/头部未定（与 25B 假设不符）",
+    "drop 0x23 的拒绝原因未知（该路径不打日志）"
+  ]
+}

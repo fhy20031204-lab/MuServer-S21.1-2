@@ -1,0 +1,8 @@
+### disp32 0xEFE0 ([reg+0xEFE0]) refs
+   0x0000001404506D2 [.text] pre=008987  in 0x14044FB10 
+   0x00000014AADF715 [.themida] pre=00cf00  in 0x14AADD5A6 nullsub_177
+### disp32 0xEFE4 ([reg+0xEFE4]) refs
+   0x0000001404506F2 [.text] pre=008987  in 0x14044FB10 
+### disp32 0xEFE8 ([reg+0xEFE8]) refs
+   0x0000001401EEC6C [.text] pre=83c108  in 0x1401EEC40 
+   0x000000140450712 [.text] pre=008987  in 0x14044FB10 

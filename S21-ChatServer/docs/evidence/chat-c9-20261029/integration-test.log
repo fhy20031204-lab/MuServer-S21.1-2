@@ -1,0 +1,68 @@
+20:20:59.028 [WARN] [SocketManager] WSASend() failed with error: 10054
+20:20:59 legacy-test
+20:20:59 raw=ÖÐ
+20:20:59.442 [INFO] [Join observed] client=0 room=0 auth=(redacted, len=6)
+20:20:59.446 [INFO] [IP control] manual allow 127.0.0.1
+20:20:59.448 [WARN] [IP control] manual allow ignored, no record for 203.0.113.77
+20:20:59.449 [INFO] [IP control] manual clear 127.0.0.1
+20:20:59.449 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+20:20:59.450 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+20:20:59.450 [INFO] [IP control] manual clear-all removed 1 record(s)
+20:20:59.451 [WARN] [IP control] request failed: ip-control-fault-test
+20:20:59.451 [WARN] [IP control] unprocessed request restored for the next tick
+20:20:59.451 [INFO] [IP control] manual allow 198.51.100.9
+--run-for-ms requires an integer number of milliseconds.
+--run-for-ms requires an integer number of milliseconds.
+20:20:59.750 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+20:20:59.750 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:89260032][bAuthIndex:95092737]
+20:20:59.751 [WARN] [CreateRoom client] response send failed: DataServer connection is not configured.
+20:20:59.751 [WARN] [CreateRoom friend] response send failed: DataServer connection is not configured.
+20:20:59.754 [WARN] [Invitation] response send failed: DataServer connection is not configured.
+20:20:59.754 [INFO] [Name:Carol] Room : 0 time Room Invitation Req (Ticket:94175234)
+20:21:00.760 [WARN] [IdleLoop] tick failed (state=degraded): pump-fault-test
+20:21:03.771 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+20:21:03.771 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:125370368][bAuthIndex:116588545]
+20:21:03.771 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:125370368][Name:Alice]
+20:21:03.771 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:125370368][Name:Alice][Slot:41][UserCount:0]
+20:21:03.771 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:116588545][Name:Bob]
+20:21:03.771 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:116588545][Name:Bob][Slot:42][UserCount:1]
+20:21:03.776 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+20:21:03.776 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:66977792][bAuthIndex:108199937]
+20:21:03.777 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1]
+20:21:03.777 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1] Successfully [aAuthIndex:129171458][bAuthIndex:97320963]
+20:21:05.000 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+20:21:05.000 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:78970880][bAuthIndex:126746625]
+20:21:05.001 [INFO] [CSRoomJoinUser] Req Join AuthIndex:78970880
+20:21:05.001 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:78970880][Name:Alice]
+20:21:05.001 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:78970880][Name:Alice][Slot:41][UserCount:0]
+20:21:05.001 [INFO] [CSRoomUserStateSend][Name:Alice] State [Room:0][Type:0]
+20:21:05.001 [INFO] [Name:Alice] [ListName:Alice] [0] UserList 
+20:21:05.003 [INFO] [CSRoomJoinUser] Req Join AuthIndex:92995586
+20:21:05.003 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:92995586][Name:Eve]
+20:21:05.003 [WARN] [CSRoomJoinUser][RoomIndex:-1] room out of range.
+20:21:05.003 [INFO] [CSRoomJoinUser] Req Join AuthIndex:83886157
+20:21:05.003 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:83886157][Name:Zoe]
+20:21:05.003 [WARN] [CSRoomJoinUser][RoomIndex:1] room out of range.
+20:21:05.004 [INFO] [CSRoomJoinUser] Req Join AuthIndex:83886158
+20:21:05.004 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:83886158][Name:Yan]
+20:21:05.004 [WARN] [CSRoomJoinUser][RoomIndex:-1] room out of range.
+20:21:05 [Connection] ChatServerPort 70000 outside unsigned short range; truncating like the native (0x1170).
+20:21:05 [Connection] ChatServerPort -1 outside unsigned short range; truncating like the native (0xFFFF).
+20:21:05.489 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:4999] Room Not Created 
+20:21:05.489 [WARN] [DCRoomInvitationReq] Max Invitation req  [RoomUserCount:-1][RoomNumber:4999] 
+20:21:05.489 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:5000] room out of range.
+20:21:05.489 [WARN] [AuthManager][AddUser] Name -> Invalid Format 
+20:21:05.489 [WARN] [DCRoomInvitationReq] Room Invitation req [RoomNumber:0] D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\ChatServer\ChatServer\DSProtocol.cpp 157
+20:21:05 plain ascii line
+20:21:05 degraded -> admit (该地址未收到)
+20:21:05.493 [WARN] degraded -> admit (该地址)
+20:21:05.495 [INFO] [IP control] manual revoke 10.9.9.9
+20:21:05.495 [WARN] [IP control] invalid command: allow not-an-address
+20:21:05.495 [WARN] [IP control] manual allow ignored, no record for 10.8.8.8
+Fatal: System.InvalidOperationException: Gap regression: the ini template could not be located for the parity check
+   at MuServer.ChatServer.GapRegressionSelfTest.Check(Boolean condition, String message) in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\GapRegressionSelfTest.cs:line 64
+   at MuServer.ChatServer.GapRegressionSelfTest.VerifyConfigurationSurfaceParity() in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\GapRegressionSelfTest.cs:line 1803
+   at MuServer.ChatServer.GapRegressionSelfTest.Run() in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\GapRegressionSelfTest.cs:line 58
+   at MuServer.ChatServer.IntegrationSelfTest.RunAsync() in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\IntegrationSelfTest.cs:line 13
+   at MuServer.ChatServer.Program.RunAsync(String[] args) in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\Program.cs:line 35
+   at MuServer.ChatServer.Program.Main(String[] args) in E:\MU单机\S20S21服务端逆向\S21-ChatServer\src\Program.cs:line 15

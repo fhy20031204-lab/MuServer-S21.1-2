@@ -1,0 +1,127 @@
+{
+  "batch": "DSM15",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs::CCharacterListV2Handler::SubHasDuty@47": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 的 0x4B 同表族是 JGPGetCharList 回角色列表，无「全账号物品 40B 快照」支，sub 门无从对应", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族 JGPGetCharList 在 DataServer/DataServer/DSprotocol.cpp:1363 也是角色列表，非物品快照族", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 角色列表腿 GDCharacterListRecv 亦无该快照族与 sub 门", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:813"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 注册表驱动，未见 0x4B 快照支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:51988", "diff": "卡片 native_refs 只给 sub_1400510B0（无 sub 拆分）；该支体已读到（五腿嵌套 if + 40B 头），门本身内联在主分发器 FUN_1400296E0 的 head 0x4B case，本类以 SubHasDuty 承担「仅 sub 0 有职责、其余静默零回帧」"},
+      "overall": "一致", "severity": "",
+      "note": "声明 0x4B 只有 sub 0x00 有职责的门判据；四季节无此快照族，与原版分发器门等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs::CCharacterListV2Handler::NativeFailureResult@62": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无七腿物品快照，故无逐支失败码表；其角色列表腿只回条数", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5（JGPGetCharList:1363），无逐支 result 码", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 无该族", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该族", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:51988", "diff": "已按伪码逐行核到：51520/51840 两支合用同一个 else 落 2（:51989-51992），其后 51C10 失败落 3（:52000）再 4/5/6/7；首条 SELECT AccountCharacter 执行失败或 SQLFetch==100 落 1 且只发 40B 头。本侧的 0/1→2、2..6→+1、<0→1 与之同构（旧实现的整体 +1 偏位已订正）"},
+      "overall": "一致", "severity": "",
+      "note": "把七腿失败映射成原版 result 码的纯函数；与原版嵌套短路逐支核对一致，非码值巧合。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs::CCharacterListV2Handler.HandleAsync()::Step@120": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季该族是单条 ExecQuery + 循环取行，无多腿短路", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族后移到 DataServer/DataServer/DSprotocol.cpp:1363，仍无多腿短路", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 仓库/物品腿各成一类，无短路组合子", "evidence": "DataServer/DataServer/Warehouse.cpp:18"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该族", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:51988", "diff": "原版是一串 `if (a() && b()) { if (c()) ... }` 嵌套；本侧 Step 记录已进入支号后短路，失败即停并按同一码表落 result，等价。观察（不属本 key 缺陷）：builder 3..6 内部 catch 后仍返回 true，使 4..7 码仅在显式返回 false 时才出，触发面比原版窄"},
+      "overall": "一致", "severity": "",
+      "note": "七腿快照的顺序短路执行器：记支号、失败即停并写 result，与原版嵌套短路同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterSaveHandler.cs::CCharacterSaveHandler.HandleAsync()::B8@80": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo"], "verdict": "一致", "diff": "旧季同族腿按裸偏移取字节（b[off]，无长度门）；本侧带越界返回 0 的安全读，属我方更严的已接受口径", "evidence": "DataServer/DSprotocol.cpp:1679"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GJSetCharacterInfo"], "verdict": "一致", "diff": "同上，旧季裸偏移读；本侧夹取", "evidence": "DataServer/DataServer/DSprotocol.cpp:1950"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::GDCharacterInfoSaveRecv"], "verdict": "一致", "diff": "S13 用列绑定/结构体字段而非偏移读，语义同为取 Class/MapPosX/ExtWarehouse 等单字节", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1691"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "本轮未在 Server_Link 定位到等价的角色存档腿", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400239D0", "diff": "原版固定偏移裸读 a1+36/6328/7406/7407 等，越界是 UB；本侧加长度判后返回 0 —— 已接受更严"},
+      "overall": "一致", "severity": "",
+      "note": "存档帧单字节安全读取器，服务 Class/MapPos/ExtWarehouse 等 u8 字段；仅健壮性强于原版。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterSaveHandler.cs::CCharacterSaveHandler::SqlRealFromInt@161": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo"], "verdict": "一致", "diff": "S9.5 同族角色信息腿的 REAL 参数同样是整数值的浮点转换（本轮未逐行定位其存档腿行号）", "evidence": "DataServer/DSprotocol.cpp:1679"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GJSetCharacterInfo"], "verdict": "一致", "diff": "S12 该腿 SQL 参数写作 `(float)Life` 一类的数值转换，与本侧 `raw`→float 同义", "evidence": "DataServer/DataServer/DSprotocol.cpp:1950"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::GDCharacterInfoSaveRecv"], "verdict": "一致", "diff": "S13 亦为 (float) 数值转换绑参", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1691"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 角色存档走自有 MySQL 方言过程，未见同名语义位", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400239D0", "diff": "原版登记 SQL 的 Life/MaxLife/Mana/BP/Shield 八支为整→浮数值转换（非 IEEE 位重解释），本侧即该语义；旧的 BitConverter 位型误读已订正"},
+      "overall": "一致", "severity": "",
+      "note": "八个 REAL 字段取「整数→浮点」数值转换而非位模式重解释，与四季及原版绑参同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterSaveHandler.cs::CCharacterSaveHandler::IsCompleteSaveFrame@171": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::JGGetCharacterInfo"], "verdict": "一致", "diff": "旧季无帧长门（固定偏移直读）；本侧加完整帧门下界 9090，属我方更严（坏帧拒收不写库）", "evidence": "DataServer/DSprotocol.cpp:1679"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GJSetCharacterInfo"], "verdict": "一致", "diff": "S12 同族亦无长度门；本侧拒收截断帧，方向更严", "evidence": "DataServer/DataServer/DSprotocol.cpp:1950"},
+      "s13": {"keys": ["DataServer/DataServer/DataServerProtocol.cpp::GDCharacterInfoSaveRecv"], "verdict": "一致", "diff": "S13 按结构体尺寸收帧，等价于长度门", "evidence": "DataServer/DataServer/DataServerProtocol.cpp:1691"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "本轮未在 Server_Link 定位到等价存档腿", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_1400239D0", "diff": "原版无长度门（末读点 a1+9089），GS 声明帧长 9092；本侧门取消费下界，两种长度都放行，故不改变合法帧的行为。另：本帧含 S21-only 的 InventoryCoint@7408(1673B) 段，该列四季零命中、仅原版有，已在总账 §3.1 记 P1，不在此重复开 defect"},
+      "overall": "一致", "severity": "",
+      "note": "角色存档完整帧门：<9090 拒收不写库，防截断帧把整行写空；合法帧与原版同路径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFamily0FHandlers.cs::CCashShopPointHandler::BuildResponse@324": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "旧季回帧宽度与字段名随代际不同（T_InGameShop_Point 的 CoinType 选列式），回帧职责同为「回显 + 状态位 + 请求点数」", "evidence": "DataServer/DSprotocol.cpp:3422"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "同族，行号后移；跨代帧宽/字段名不同属已接受口径", "evidence": "DataServer/DataServer/DSprotocol.cpp:3475"},
+      "s13": {"keys": ["CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "S13 以列绑定组装回帧，状态与回显语义等价", "evidence": "DataServer/DataServer/CashShop.cpp:20"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 未见现金点数扣减支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004F1A0", "diff": "40B 定长、[32]=status、[23] 与 [33..35] 的 0xFF 是原版确定性写字节（真机对拍 0f-04-enough/short/norow 三支核出），本侧按原版填 FF 而非清 0"},
+      "overall": "一致", "severity": "",
+      "note": "0x0F/04 的 40B 回帧：头 + 回显 + 状态 + 原样点数，两处 0xFF 按原版形态复现。",
+      "todo": ""
+    },
+      "S21-DataServer/src/Handlers/CFamily0FHandlers.cs::CCashShopPointHandler::ResolveStatus@345": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "旧季用有符号比较判余额不足；正常（非负）输入域内与本版等价，负数 want 的走向按原版无符号语义为准", "evidence": "DataServer/DSprotocol.cpp:3422"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "同上；旧季无行时另有 INSERT 零行一支（S12:3611），本侧按原版以 status=1 回帧不补行，属旧季自身取向", "evidence": "DataServer/DataServer/DSprotocol.cpp:3475"},
+      "s13": {"keys": ["CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "S13 读点数列后判余额，判据同构", "evidence": "DataServer/DataServer/CashShop.cpp:20"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004F1A0", "diff": "原版比较是 uint（WCoinP < (uint)req[44] ⇒ 状态 2），无行 ⇒ 状态 1；本侧 unchecked 无符号比较与之同式，旧实现有符号比较的反向发币已订正"},
+      "overall": "一致", "severity": "",
+      "note": "判「无行/余额不足/放行」三态门，采原版无符号比较，负数点数不会反向加币。",
+      "todo": ""
+    },
+      "S21-DataServer/src/Handlers/CFamily0FHandlers.cs::CCashShopPointHandler::ApplyDeduction@349": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "旧季 UPDATE 写 `Coin = 余额 - 花费` 的拼接式，算术相同", "evidence": "DataServer/DSprotocol.cpp:3448"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqInGameShopPoint"], "verdict": "一致", "diff": "同族 S12 行号后移；参数化 vs 拼接属已接受差异", "evidence": "DataServer/DataServer/DSprotocol.cpp:3501"},
+      "s13": {"keys": ["CCashShop::GDCashShopPointRecv"], "verdict": "一致", "diff": "S13 扣减后以列绑定写回，等值", "evidence": "DataServer/DataServer/CashShop.cpp:20"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无该支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004F1A0", "diff": "原版即 `uVar6 - uVar2` 的无符号减法，本侧 unchecked 同式；只在状态 0 时才发 UPDATE，失败路径不回写"},
+      "overall": "一致", "severity": "",
+      "note": "WCoinP 扣减量 = 无符号 coin-want，与原版同式；配合上条门，只有放行才落库。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs::CFavoriteWarpMulticastHandler::CFavoriteWarpMulticastHandler@24": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 DS 无 0xF0 收藏传送广播族", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 该职责在 CSProtocol/ESProtocol，DS 无 0xF0 广播", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无 20 槽广播注册", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:3657", "diff": "构造函数仅注入 log/options/广播委托，无行为分支；已核 FUN_1400772F0 正是「按槽号取 (&DAT_142e71c30)[slot*0xf] 发帧」的发送助手，与本侧注入的 BroadcastDevs 委托同职责；支体在 HandleAsync（不在本 key）"},
+      "overall": "一致", "severity": "",
+      "note": "0xF0/30 14B 广播支的宿主装配点，纯载体；四季无此族，注入的委托对应原版发帧助手。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs::CFavoriteWarpNotifyHandler::CFavoriteWarpNotifyHandler@60": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季 DS 无 0xF0/31 通知支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "归属其它协议层，DS 无", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:3657", "diff": "额外注入的 slotOfConnection 对应原版取本连接槽号（a1+536 / 槽数组下标）后写进 [16..19]；属本仓把「连接→槽号」反查外提，不改对外语义"},
+      "overall": "一致", "severity": "",
+      "note": "0xF0/31 48B 广播支的装配点：注入发帧委托与连接→槽号反查，纯载体无分支。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs::CFavoriteWarpDirectedHandler::CFavoriteWarpDirectedHandler@106": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季 DS 无 0xF0/32 定向支", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 S9.5", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "归属其它协议层，DS 无", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 无", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:3657", "diff": "SendToSlotDelegate 对应原版按 `qword_142E71C30[15*slot]` 单播；本侧把槽号取址交给宿主，等价"},
+      "overall": "一致", "severity": "",
+      "note": "0xF0/32 44B 定向支的装配点，仅注入定向发帧委托；四季无该族，与原版单播助手同构。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 12, "一致": 12, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

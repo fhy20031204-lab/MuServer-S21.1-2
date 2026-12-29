@@ -1,0 +1,63 @@
+# ---- 构建产物 ----
+**/bin/
+**/obj/
+**/binx/
+*.dll
+*.exe
+#   例外：S21 六个脱壳二进制是本仓**有意入库件**（见 artifacts/unpacked-s21/README.md），
+#        其余 *.exe 仍不入库。
+!artifacts/unpacked-s21/*.exe
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# ---- 本机配置（模板才是入库件）----
+*.ini
+!*.ini.template
+*.cfg.local
+
+# ---- MUDevs 发行包数据：放进来即可编译运行，但不入库 ----
+#   补数据：cp -r "<发行包>/GameServer/DATA" S21-GameServer/Data
+S21-GameServer/Data/
+S20-GameServer/Data/
+S21-GameServer/tests/golden/*.local.json
+
+# ---- 逆向大件（可由发行包重建，不入库）----
+ida_db/
+dump/
+ida_pseudo/
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.obj
+*.pdb
+
+# ---- IDE / 编辑器 ----
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+*.swp
+desktop.ini
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+
+# ---- 运行时日志与抓包产物 ----
+# 注意：docs/ 下有意入库的取证日志（build log / 对拍 stdout / LOG 目录）不受影响 ——
+#       原工作区那套 `_ab_chatserver/**/LOG/` 排除规则不搬过来，新仓没有活体台架运行区。
+*.trx
+TestResults/
+
+# ---- 本地产物 ----
+*.bak
+*.orig
+*.tmp
+nul
+_commit_msg*.txt

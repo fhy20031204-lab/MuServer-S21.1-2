@@ -1,0 +1,85 @@
+ActiveSummonSlots.cs:104: /// 召唤类(表 20/79)⇒ 0,其余 ⇒ 1)。⚠ <b>生产未接线</b>:入口依赖的 500 项全局表
+CombatPipeline.cs:33: /// <see cref="MitigationEnabled"/> <b>默认 false</b>（未接线不改变运行期行为，P1 契约原样）。
+CombatPipeline.cs:60: /// <see cref="ApplyDamage"/> 不再本地直减。未接线（<c>null</c>）⇒ 保持 P1 契约原样。
+CombatPipeline.cs:75: /// 武器槽物品读取器：<c>(objIdx, weaponSlot 0..2) → itemId</c>；空/未接线 ⇒ <c>-1</c>。
+CombatPipeline.cs:84: /// null = 未接线 ⇒ 宽容放行并计 <see cref="LearnedCheckSkipped"/>（登记）。
+CombatPipeline.cs:140: /// 减伤管线开关 —— <b>默认 false</b>（仓库惯例：改变运行期行为的新子系统未接线前恒关，
+CombatPipeline.cs:281: // ⑥ 三元组武器 +2：未接线（三元组在 ClientSession， CombatPipeline 尚无会话反查）⇒ P1 半径不含武器加成，登记。
+CombatPipeline.cs:423: /// （sub_14003DBA0 逐字）。字段读取器未接线 = 表未装载 ⇒ 恒拒（同 GameObjectSkillTable 未装载恒 -1 口径）。</summary>
+CombatPipeline.cs:523: /// <see cref="DelayMasterBonusSkipped"/>；③ 字段读取器未接线 ⇒ 宽容放行计 <see cref="DelayGateSkipped"/>
+CombatPipeline.cs:693: /// <para><b>诚实桩（计数登记）</b>：① 扫描器未接线 ⇒ 宽容放行计 <see cref="WeaponScanSkipped"/>；
+CombatPipeline.cs:720: /// 前置的「已学技能」探针属分发层职责（非 CheckSkill* 家族成员），未接线宽容放行。</para>
+CombatPipeline.cs:1261: /// 见 <see cref="ComputeSkillDamage"/> 的 Wizard 支。表未接线或职业号越界 ⇒ 0，
+DuplicateItemGuard.cs:80: /// 返回该段内同 Serial 的命中数；<c>null</c> = 该段未接线。</param>
+EquipmentAggregator.cs:563: //   **第一实参值敏感**）⇒ 未接线时先记账，接线前必修（同 §四-23 那条红线）。
+EventLoop.cs:288: /// 若在骨架阶段就默认全开，会把"未取证/未接线"的分支变成运行期行为（仓库最贵的错法）。</para>
+GameObject.cs:472: /// 该偏移<b>没有</b> Lua 属性绑定（不在 691 表里）⇒ 属影子缓冲直读，生产写者未接线前恒 0。
+GameServerHost.GuildDataServer.cs:154: /// ★ G-15 余支结案：<c>C1 05 5D ⟨离队者 idx⟩</c> 视口广播 —— 旧账写「本仓视口邻居广播未接线
+GameServerHost.MonsterCombat.cs:12: /// <summary>★ 零派发钩子接线：被 Lua <c>OnCheckUserTarget</c> 整击作废的「怪→玩家」攻击次数。</summary>
+GameServerHost.MonsterCombat.cs:15: /// <summary>★ 零派发钩子接线：被 Lua <c>OnCheckUserKiller</c> 否决的死亡链次数（五连写 + OnUserDie 全不执行）。</summary>
+GameServerHost.MonsterCombat.cs:283: // ★ 零派发钩子接线（`OnCheckUserTarget`）：引擎 `sub_1402BD460:826` 在**落伤害之前**判
+GameServerHost.MonsterCombat.cs:388: /// <para>★ 零派发钩子接线（<c>OnCheckUserKiller</c>）：原生死亡支
+GameServerHost.cs:367: /// <summary>★ Slice-L4：真实 Lua 解释器（未接线时为 null）。</summary>
+GameServerHost.cs:371: //  ★ F-4（2026-10-26）：四个「已实现但生产零派发」钩子的接线面
+GameServerHost.cs:1463: // （CombatPipeline 各门对 null 自带「未接线 ⇒ 宽容放行 + 计数」或「表未装载 ⇒ 恒拒 + 计数」
+GameServerHost.cs:1472: // 翻开即改第九十四轮爆炸族「HP 直减」既有语义 ⇒ 本轮保持 false（仓库惯例：未接线恒关）。
+GameServerHost.cs:3230: $"[TradeParty] session {session.Id}: code 0x{code:X2} 帧层已实装、业务分支未接线 ⇒ 不回帧" +
+GameServerHost.cs:3353: "过门 ⇒ 帧层就位、战斗分支未接线（伤害/命中/死亡帧仍由 CombatPipeline 的桩承担）");
+GameServerHost.cs:4370: $"[Guild] session {session.Id}: code 0x{code:X2} 帧层已实装、业务分支未接线 ⇒ 不回帧" +
+GameServerHost.cs:4497: /// **不产生行为**（★ 2026-10-27 交易轮订正旧注「业务分支未接线」：交易五码的业务分支已在
+GameServerHost.cs:4627: /// <para><b>⚠ 未接线登记（本刀只到决策骨架，宁缺勿伪）</b>：
+GameServerHost.cs:4854: /// ⇒ 调用方<b>不得</b>再发兜底帧。⚠ 接管不等于成功：成功支未接线（见
+GameServerHost.cs:4855: /// <see cref="HandleItemEffectToggle"/> 的「未接线登记」），故本方接管时不发任何帧。</returns>
+GameServerHost.cs:4889: "子路成功支未接线（需求属性门 / 消息表 902..905 / effect 实例数组未建模）⇒ 不发帧");
+GameServerHost.cs:5322: /// ③ 成功钩子 <c>sub_14024CC00</c>（容器映射 0/1/2/3）与 <c>+659</c> 脏标子系统未接线；
+GmCommandContext.cs:109: /// 一律拒 ⇒ <b>默认关闭</b>；未接线 <see cref="ResolveTarget"/> ⇒ 目标类命令一律
+GmCommandHandlers.cs:196: //       "[RuudShop] Saving Ruud Money Account[%s] Name[%s] RuudMoney[%d]"。本仓无该上游 ⇒ 未接线
+GmCommandHandlers.cs:429: //    封禁表回写（dword_146DA3340）★ 本仓未接线
+GmCommandHandlers.cs:588: //    sub_1402AF530(obj)                  ← 背包整体同步，★ 本仓未接线
+GmCommandHandlers.cs:790: //  ★ DS 通知包（72B）本仓**未接线**（原版走 sub_1404CA2E0 发往 DS）⇒ 只做断连。
+GmCommandHandlers.cs:824: // 原版：先发 DS 通知包（72B，★ 本仓未接线），再断连。
+GmCommandHandlers.cs:873: // 原版 sub_14032F8A0(obj, 1) —— 自定义攻击态下的踢人分支，★ 本仓未接线。
+GmCommandProtocol.cs:797: /// <summary>依赖的模型本仓尚未接线（原版无此态）—— <b>不回帧</b>，只记账。</summary>
+GuildProjection.cs:66: /// <summary>★ 默认 <c>false</c>：投影未接线时一切求值返回 <see cref="GuildOpOutcome.NotProjected"/>，
+GuildProjection.cs:588: /// 命中 ⇒ true（调用方发 60B 帧）；未命中/未接线 ⇒ false（调用方保持既有支）。
+GuildProjection.cs:653: /// <summary>投影未接线（<see cref="GuildProjection.Enabled"/>==false）⇒ 调用方保持既有失败支。</summary>
+IntegrationSelfTest.GuildDataServer.cs:342: //   再沿他的 75 格视口表发给 type==1||6 的邻居（旧账写「视口邻居广播未接线」⇒ 该帧暂不发，
+IntegrationSelfTest.LockOrder.cs:177: throw new InvalidOperationException("lock-order: LuaCalcHostApi.InjectItemDrop 未接线");
+IntegrationSelfTest.MonsterRewardGaps.cs:112: "reward-gaps: 倍率表 100 ⇒ 与未接线时的基线逐位相等（恒等支，无副作用）");
+IntegrationSelfTest.MonsterRewardGaps.cs:523: "0x1E 此前根本没有 case ⇒ 这一条就是对『未接线』的反证");
+IntegrationSelfTest.cs:139: /// <item><b>0x40 未接线</b>：InGame 后发 0x40（邀请会话 1）⇒ **静默**（帧层就位、业务分支未接线，
+IntegrationSelfTest.cs:241: // ---- ③ 0x40 InGame：帧层已实装、业务分支未接线 ⇒ 静默（探针证明）----
+IntegrationSelfTest.cs:2760: // 原版 [5] 只被「三元组激活成功」与「10 件开关成功」两处改写，二者本方均未接线。
+IntegrationSelfTest.cs:2849: /// <b>周围玩家广播</b>未接线，登记在 <c>ApplyEffectToggle</c> 文档与总账 §三十三。</para>
+IntegrationSelfTest.cs:4063: //   再按「B 先 A 后」读两帧。此前钩子零派发，这段线序里没有通知帧。
+IntegrationSelfTest.cs:4628: /// <para>⚠ 不断言「回帧」：原版 GS 侧不回帧（业务在 EXDS），回程未接线。</para>
+ItemMoveExecutor.cs:61: /// <c>sub_140393B50</c>（移动后重算链）—— 审计降级为日志行，后两者未接线。</item>
+LuaBridgeHost.cs:571: /// 仍允许 null —— <c>Interpreter</c> 未接线时 <see cref="WrapItem"/> 就返回 null，钩子退化为原骨架行为。
+LuaBridgeHost.cs:593: /// <para><b>返回 null 的唯一情形 = <see cref="Interpreter"/> 未接线</b>（自检的多数场景）⇒
+LuaBridgeHost.cs:625: /// <see cref="WrapItem"/> 的返回值</b>，不再传 <c>null</c>；仍允许 null（<c>Interpreter</c> 未接线时）。
+LuaInterpreter.cs:462: /// <summary>当前对象表（未接线时为 null）。</summary>
+MapMoveEngine.cs:222: /// <summary>回帧出口未接线导致扣发的次数。</summary>
+MonsterSkillCasting.cs:59: /// <summary>MonsterSkill 表是否接线（未接线 ⇒ 决策恒不成立，AI 退回纯近战，行为与接这刀之前一致）。</summary>
+SelfTest.cs:15: // ★ F-4：四个已实现却零派发的钩子接线（CharacterEntry/Close/Timer/CommandManager）。
+SelfTest.cs:179: "通知子码 254/255 ★ 订正总账「slot=-1」; 激活未接线——500 项表未取证), " +
+SelfTest.cs:4980: "viewport: 出口未接线 ⇒ 不发并计数（只对 Type ∈ {1,6} 的两条计数，不假装发过）");
+SelfTest.cs:7058: // ★ 下面这条「半径 5 + 加成 2 = 7 ≥ 6」在**未接线时必红**（半径停在 5 ⇒ 拒），
+SelfTest.cs:7076: "luacalc-skill: ★ 1009 加成 ⇒ 半径 5+2=7 ≥ 6（未接线时必红）");
+SelfTest.cs:7504: "addeffect: ★ 定义表未装载（本台架未接线；生产接线见 SelfTestEffectParameter）⇒ 走已登记的「无表」路径");
+SelfTest.cs:11753: /// 三条都是**尚未接线的潜伏件** —— 但字节序/偏移错了就是留雷，故锁死在自检里。
+SelfTest.cs:12080: // ── 回程契约（sub_14020D460，已取证未接线）──
+SelfTestNumericConsumers.cs:439: //   且显式写 0 也不会落进槽 ⇒ 「除数为 0」只能由**表未接线**打开；原生那条本来就是裸 return 0。
+SelfTestNumericConsumers.cs:446: "诺娃支：除数 C 取不到（表未接线）⇒ 与原生「Nova Damage Const C is 0 ⇒ return 0」同形，"
+SelfTestNumericConsumers.cs:530: "A-N2：未接线时保持 P1 契约（HP 直减）");
+SelfTestNumericConsumers.cs:1149: /// ★ 零派发 Lua 钩子接线（<c>OnCheckUserTarget</c> / <c>OnCheckUserKiller</c>）。
+SelfTestNumericConsumers.cs:1150: /// <para>两支在桥接层里注册多年但生产链一次都没派过发（对比册 §八-2「三个零派发钩子」的剩余两支；
+SelfTestNumericConsumers.cs:1156: /// <b>默认放行</b>（接上钩子不改变现网行为）；② 派发口计数确实前进（= 从「零派发」变成「有派发」）；
+TeleportProtocol.cs:58: /// 未接线 = null ⇒ 恒 Empty ⇒ result 3，运行期稳态与旧行为逐字一致），开启 Boss 战事件的
+TeleportProtocol.cs:120: /// <summary>0x86 执行按零像（<see cref="TargetSlotProvider"/> 未接线）回 result 3 的计数。</summary>
+TeleportProtocol.cs:334: /// <summary>组队同行 11B 广播因回帧出口（<see cref="MapMoveEngine.SendFrame"/>）未接线而扣发的次数。</summary>
+TeleportProtocol.cs:337: /// <summary>消耗回帧（5B/8B）因回帧出口未接线而扣发的次数。</summary>
+TeleportProtocol.cs:340: /// <summary>组队同行分支因对象解析器未接线而整支跳过的次数。</summary>
+TradeRollback.cs:7: /// 回滚走同文件的 <c>ReturnBox</c>（来源槽 → 网格空位 → 地面兜底），本类<b>仍零派发</b> ——
+TradeRollback.cs:52: /// 交易窗「摘走」这一步<b>尚未接线</b>（无写者）⇒ 网格里那片占区<b>一直还在</b>，
+Viewport.cs:348: /// <summary>广播因回帧出口未接线而扣发的次数。</summary>
+### total hits=84 shown=84

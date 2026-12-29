@@ -1,0 +1,93 @@
+修理门③ 方向订正刀 · 2026-10-31
+
+## 一、发现（一手，逐字）
+
+`.ida-mcp/_r140_consumers/sub_140393F00.c`（= 修理门链本体，4,265 字符）LABEL_9 之后：
+
+```
+  i_1 = i_34;
+  for ( i = *(_QWORD *)(i_34 + 8); !*(_BYTE *)(i + 25); i = *(_QWORD *)i )
+  { if ( *(_DWORD *)(i + 28) >= (int)n10496 ) i_1 = i; else i += 16; }
+  if ( *(_BYTE *)(i_1 + 25) || (int)n10496 < *(_DWORD *)(i_1 + 28) ) i_1 = i_34;
+  if ( i_1 != i_34 || *(_BYTE *)(a3 + 230) )
+    return 0;
+```
+
+⇒ **命中树 ⇒ 拒修**（或槽 `+230` 置位 ⇒ 拒修）。
+本仓旧实现与 `docs/物品修理_0x34计价取证_2026-09-27.md` §二 门③ 行都写成「**未**命中 ⇒ 拒」⇒ 方向反了，
+且把该树当「已登记 ItemIndex 表」用（`ItemTable.Find` 等价）——两处都已按代码订正。
+
+## 二、这棵树到底是什么（穷举，不靠调用图 TSV）
+
+离线伪码库 `ida_pseudo/GameServer_pseudo/shard_*.json` 全量扫（3,110 行函数逐个正则）：
+
+- 以 `&i_34` 作第一实参的被调函数**只有一个**：`sub_1403ADE70`（通用 map 插入模板），
+  其调用者**只有一个**：`0x1403ab6a0` = Lucky 装载器。
+- 直接对 `i_34` 赋值的函数：0 个。引用 `i_34` 的函数 31 个 / 151 处（读多写零）。
+- 模板节点尺寸 `sub_1404FFDD8(0x90)` = 144 B ⇒ 24 B 链头 + `+28` 键 + **112 B 载荷**；
+  Lucky 装载器把 `LuckyListItem/ItemList/Item` 的 **16 个职业列**（`sub_1404B5130(0..15)` = DW/DK/FE/MG/…）
+  逐列 `strtol` 填进载荷 ⇒ 护甲磨损读的上限 = 节点 `+44`。
+
+⇒ 成员 = `LuckySystem.xml` 的 143 件（键 `Category<<9|Index`，实测首码 3646..3654、4158 等）。
+⇒ 语义读作「**会自然衰减的装备清单**」：它们不该被 NPC 修理（原版口径），也不该给普通件误放行。
+⚠ 类名 `LuckyItemTable` 里的 “Lucky” 是厂商命名，与实际用途（衰减清单）不符 —— 改名留作后续，本轮只在注释/文档写清。
+
+## 三、实装与台架
+
+`ItemRepairFlow.PassesGateChain` 门③ 改为：
+
+```csharp
+if (LuckyItemTable.IsLuckyItem(itemIndex) || slot.Flag230 != 0) { return false; }
+```
+
+表项有效性另立一段（对应原门⑤ 的 `+8 > 0x2BFF` 支，经 LABEL_24 归入 `n ≥ 0x2C00 ⇒ 拒`），不再冒充门③。
+
+`SelfTest.cs` 修理段新增 3 条（总数 10,772 → **10,775**）：
+基线普通件放行 / 命中清单 ⇒ 拒 / `+230` 置位 ⇒ 拒。
+
+变异（`tools/gs_mutate_check.py`，逐字节还原自证 OK）：
+
+```
+### MUT repair-gate3-tree        （整块去掉门③）   → RED: 门③：命中 i_34（衰减清单）⇒ 拒修
+### MUT repair-gate3-flag230     （只去掉 +230 半）→ RED: 门③：槽 +230 置位 ⇒ 拒修
+```
+
+⇒ 两半各自承重，不是摆设。
+
+## 四、现跑
+
+```
+dotnet build -c Release                                                   OK
+--self-test       exit 0 · ASSERTIONS EXECUTED 10,775
+--integration-test exit 0 · 38 段 PASSED（行为变化未撞任何夹具）
+--golden-test      exit 0 · 31/32（1 条已知偏差，非本刀）
+preflight.py → 18 道门全过
+```
+
+## 五、仍开
+
+- **门⑥**：`!HIDWORD(T1[68n+64])` = 表项 **+516** 为 0 ⇒ 拒修。`+512` 已认定 = `ItemOverlap`，
+  `+516`（装载器 `v48[129]`）对应 Item.xml 哪一列**未认定** ⇒ 本轮不实装，已在修理档 §二 门⑥ 行与总账 §1.4 登记。
+- 磨损族（`sub_1404011B0`）需要把 `LuckyItemTable` 扩成「键 + 16 列」才能取上限，另需玩家/对象周期 tick
+  （`sub_1404AF910` 口径）与三个配置倍率 ⇒ 见总账 §1.8 与任务队列。
+- IDA 通道本轮**没用上**：`ida_open_binary` 后 `ida_python` 被策略挡（`SAFE_MODE`：自动分析进行中），
+  而会话不跨客户端进程存活 ⇒ 改走离线伪码库穷举，结论同样字面且更快。
+
+## 六、同轮续刀：门⑥ 认定并实装（12 门只剩门⑧ 按不触发）
+
+原判据把 `!HIDWORD(T1[68n+64])` 记成「表项 +516 为 0 ⇒ 拒，列身份未认定」。
+按 §8.1 已量出的「dword 视图基址 = qword 视图基址 + 8」换算：**绝对 +516 = 记录自身视角 +508 = Item.xml `Repair` 列**
+（装载器 `sub_14038AB20` 里 `Repair` 写 `v48[127]`、`ItemOverlap` 写 `v48[128]`、其后一列才是 `PCRoom` 的 `v48[129]`
+ ⇒ 早前把 `+512/+516` 当成相邻两列的猜测也不成立）。⇒ 判据 = `Repair == 0 ⇒ 拒修`，已实装。
+
+真件分布实测（仓内 `Data/Item/Item.xml` 4,701 件）：`Repair=1` 2,521 / `Repair=0` 2,180 ⇒ 这是一道真会筛掉近半件的门，不是装饰。
+
+* 台架 +1（self-test 10,775 → **10,776**）：夹具新增 code 4（ItemGroup=1 且 Repair 缺省）⇒ 拒修。
+* 变异 `repair-gate6`（`Repair == 0` 改成 `Repair < 0`）⇒ **RED**，还原逐字节自证 OK。
+
+## 七、首跑时序红 + 重跑绿（两份日志都在本目录）
+
+`integration-test-first-run-flake.log`：`Integration test failed: OnCharacterEntry 通知帧头应为 C1 ⟨len≥3⟩（实得 00 00）`，exit 127；
+`integration-test.log`：同码重跑 **exit 0 · 38 段 PASSED**。
+⇒ 属本仓已登记的「异步帧时序抖动」（Lua `OnCharacterEntry` 通知与夹具读帧竞态），与门③⑥ 无因果路径
+（`PassesGateChain` 不参与入队通知）；按规矩两份都留证，不把重跑绿当唯一证据，也不据此判实装失败。

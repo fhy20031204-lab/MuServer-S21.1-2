@@ -1,0 +1,421 @@
+0x140001000   14 __int64 sub_140001000()
+0x140001050    6 __int64 sub_140001050()
+0x140001090   13 __int64 sub_140001090()
+0x1400010D0    8 __int64 sub_1400010D0()
+0x140001110    5 __int64 sub_140001110()
+0x140001120   24 __int64 sub_140001120()
+0x1400011E0   45 // Hidden C++ exception states: #wind=3
+0x140001350    5 __int64 sub_140001350()
+0x140001360    6 __int64 sub_140001360()
+0x140001390    6 __int64 sub_140001390()
+0x1400013C0    6 __int64 sub_1400013C0()
+0x1400013E4    5 __int64 sub_1400013E4()
+0x1400013F0  248 // Hidden C++ exception states: #wind=5
+0x140001800   27 void __fastcall sub_140001800(_QWORD *a1)
+0x140001870   50 void __fastcall sub_140001870(_QWORD *a1)
+0x140001920  122 void __fastcall sub_140001920(__int64 a1, unsigned int a2, const char *a3, int a4, const c
+0x140001B10  106 void __fastcall sub_140001B10(__int64 a1, const char *a2)
+0x140001CB0  167 void __fastcall sub_140001CB0(__int64 a1, int a2, __int128 *a3)
+0x140001F60   18 void __fastcall sub_140001F60(void **a1)
+0x140001FD0   17 void __fastcall sub_140001FD0(__int64 a1, __int64 a2, char *a3)
+0x140002050   85 // Hidden C++ exception states: #wind=1
+0x1400021F0   80 void **__fastcall sub_1400021F0(void **a1, const void *a2, size_t Size_1)
+0x140002360   50 void __fastcall sub_140002360(__int64 a1, _QWORD *a2)
+0x140002410  171 __int64 __fastcall sub_140002410(_QWORD *a1, __int64 a2, __int64 a3)
+0x140002670   32 __int64 __fastcall sub_140002670(const void **Buf1_1, size_t *Buf2_1)
+0x140002710    5 void __noreturn sub_140002710()
+0x140002730   59 void *__fastcall sub_140002730(_QWORD *a1, const void *a2, size_t Size)
+0x140002830    5 void __noreturn sub_140002830()
+0x140002850    8 _QWORD *__fastcall sub_140002850(_QWORD *a1)
+0x1400028A0    9 char *__fastcall sub_1400028A0(char *Block, char a2)
+0x1400028F0    9 __int64 __fastcall sub_1400028F0(__int64 a1, __int64 a2)
+0x140002930    9 __int64 __fastcall sub_140002930(__int64 a1, __int64 a2)
+0x140002970   10 char *__fastcall sub_140002970(__int64 a1)
+0x140002990    8 __int64 __fastcall sub_140002990(__int64 a1, __int64 a2)
+0x1400029D0    8 void __noreturn sub_1400029D0()
+0x1400029F0   17 unsigned __int64 __fastcall sub_1400029F0(unsigned __int64 a1)
+0x140002A30   68 __int64 __fastcall sub_140002A30(__int64 a1, const char *Source)
+0x140002B40   27 void __fastcall sub_140002B40(char **a1)
+0x140002BB0   23 // Hidden C++ exception states: #wind=1
+0x140002C40    8 void *__fastcall sub_140002C40(void *Block, char a2)
+0x140002C80   28 void __fastcall sub_140002C80(_QWORD *a1)
+0x140002CF0   61 __int64 __fastcall sub_140002CF0(__int64 a1, int a2, const char *Source, __int64 a4)
+0x140002E60   10 __int64 __fastcall sub_140002E60(__int64 a1)
+0x140002EB0   18 char *__fastcall sub_140002EB0(char *Block, char a2)
+0x140002F20   15 void __fastcall sub_140002F20(__int64 a1)
+0x140002F70   11 SOCKET __fastcall sub_140002F70(_QWORD *a1, __int64 a2, __int64 a3)
+0x140002FB0   50 char __fastcall sub_140002FB0(__int64 a1, const char *cp, u_short hostshort, u_int wMsg)
+0x140003120   14 int __fastcall sub_140003120(__int64 a1)
+0x140003150    5 bool __fastcall sub_140003150(__int64 a1)
+0x140003160   78 char __fastcall sub_140003160(__int64 a1)
+0x1400032F0   73 char __fastcall sub_1400032F0(__int64 a1, __int16 *p_n24001, int n93)
+0x1400034B0   50 char __fastcall sub_1400034B0(__int64 a1)
+0x1400035E0    5 __int64 sub_1400035E0()
+0x140003E20  237 LRESULT __fastcall sub_140003E20(HWND hWndParent, __int64 n2, WPARAM n104, LPARAM lParam)
+0x140004360   15 INT_PTR __fastcall sub_140004360(HWND hDlg, int a2, unsigned __int16 nResult)
+0x1400043A0  191 INT_PTR __fastcall DialogFunc(HWND hDlg, int a2, unsigned __int16 nResult)
+0x1400047C0  186 // Hidden C++ exception states: #wind=1
+0x140004B90  131 __int64 __fastcall sub_140004B90(_BYTE *a1, int a2, int n5)
+0x140004E40   16 __int64 (__fastcall ***__fastcall sub_140004E40(__int64 p_n66328257))(_QWORD, __int64)
+0x140004E80  140 // Hidden C++ exception states: #wind=7
+0x1400050E0   14 void __fastcall sub_1400050E0(__int64 a1)
+0x140005110  140 // Hidden C++ exception states: #wind=1
+0x140005350   29 __int64 __fastcall sub_140005350(int *p_n66328257)
+0x1400053D0   69 __int64 __fastcall sub_1400053D0(_QWORD *a1)
+0x140005510   28 __int64 __fastcall sub_140005510(_QWORD *a1)
+0x140005580   26 __int64 __fastcall sub_140005580(_QWORD *a1)
+0x1400055F0   28 __int64 __fastcall sub_1400055F0(_QWORD *a1)
+0x140005660  115 // Hidden C++ exception states: #wind=1
+0x140005880   28 void __fastcall sub_140005880(void **a1)
+0x1400058F0  113 // Hidden C++ exception states: #wind=4
+0x140005B10   27 char *__fastcall sub_140005B10(char **a1)
+0x140005B70   28 __int64 __fastcall sub_140005B70(char **a1)
+0x140005BE0  102 // Hidden C++ exception states: #wind=8
+0x140005DC0  656 bool __fastcall sub_140005DC0(__int64 *a1, __int64 a2)
+0x140006880  112 unsigned __int64 __fastcall sub_140006880(__int64 a1)
+0x140006AF0  137 __int64 __fastcall sub_140006AF0(__int64 a1)
+0x140006D60   95 void __fastcall sub_140006D60(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+0x140006F20   27 __int64 __fastcall sub_140006F20(__int64 a1, __int64 a2)
+0x140006FA0   23 __int64 __fastcall sub_140006FA0(__int64 **a1)
+0x140007000   51 __int64 __fastcall sub_140007000(__int64 *a1, unsigned __int64 a2)
+0x140007140   58 __int16 __fastcall sub_140007140(__int64 a1, unsigned __int8 *a2, unsigned __int8 *a3, cha
+0x140007280   36 void __fastcall sub_140007280(_QWORD *a1, _QWORD *a2)
+0x140007310  213 _BOOL8 __fastcall sub_140007310(__int64 a1, __int64 a2, __int64 a3, int a4)
+0x140007840  407 __int64 __fastcall sub_140007840(__int64 a1)
+0x140007ED0   16 __int64 __fastcall sub_140007ED0(__int64 a1, __int64 a2)
+0x140007F10   73 unsigned int **__fastcall sub_140007F10(__int64 *a1, unsigned int **a2, __int128 *a3, __in
+0x1400080B0   88 _QWORD *__fastcall sub_1400080B0(__int64 *a1, _QWORD *a2, _QWORD *a3, _QWORD *a4)
+0x1400082B0   45 void *__fastcall sub_1400082B0(void *Block, char a2)
+0x1400083A0   88 _QWORD *__fastcall sub_1400083A0(const void **p_Val, unsigned __int64 a2)
+0x140008520   91 char *__fastcall sub_140008520(__int64 a1, unsigned __int64 a2)
+0x1400086B0  128 // Hidden C++ exception states: #wind=1
+0x140008880  265 // Hidden C++ exception states: #wind=5
+0x140008C90   77 char *__fastcall sub_140008C90(void **a1, char *a2, unsigned __int64 a3)
+0x140008DD0   40 __int64 __fastcall sub_140008DD0(__int64 a1)
+0x140008EB0  251 // Hidden C++ exception states: #wind=1
+0x140009390   99 __int64 __fastcall sub_140009390(__int64 a1, __int64 a2, __int64 a3)
+0x140009520    5 void __fastcall __noreturn sub_140009520(__int64 a1, unsigned int a2)
+0x140009530   82 __int64 __fastcall sub_140009530(__int64 a1)
+0x140009700  110 char __fastcall sub_140009700(__int64 a1)
+0x140009920  150 __int64 __fastcall sub_140009920(__int64 a1)
+0x140009B70   52 __int64 __fastcall sub_140009B70(__int64 a1, unsigned __int8 a2)
+0x140009C70  144 __int64 __fastcall sub_140009C70(__int64 *a1, _QWORD *a2, unsigned __int64 a3)
+0x140009EF0   57 // Hidden C++ exception states: #wind=1
+0x140009FF0   73 char *__fastcall sub_140009FF0(void **a1, char *a2, unsigned __int64 a3)
+0x14000A150   52 bool __fastcall sub_14000A150(__int64 a1, unsigned int n3, int a3)
+0x14000A240   78 char __fastcall sub_14000A240(__int64 a1, char a2)
+0x14000A3B0  127 int __fastcall sub_14000A3B0(__int64 a1, __int64 a2)
+0x14000A640  322 char __fastcall sub_14000A640(__int64 a1, char a2)
+0x14000AB80   15 __int64 __fastcall sub_14000AB80(__int64 a1)
+0x14000ABF0   31 // Hidden C++ exception states: #wind=1
+0x14000ACB0  126 __int64 __fastcall sub_14000ACB0(_QWORD *a1, int a2, int a3, unsigned __int8 a4)
+0x14000AF60   27 __int64 __fastcall sub_14000AF60(__int64 a1, char a2)
+0x14000AFF0    5 void __noreturn sub_14000AFF0()
+0x14000B010    5 void __noreturn sub_14000B010()
+0x14000B030  256 _OWORD *__fastcall sub_14000B030(_OWORD *a1, unsigned int **a2, _DWORD **a3, __int64 a4)
+0x14000B4F0   70 void __fastcall sub_14000B4F0(__int64 a1, __int64 n2)
+0x14000B5F0  134 __int64 __fastcall sub_14000B5F0(__int64 a1, char a2)
+0x14000B7E0  153 // Hidden C++ exception states: #wind=5
+0x14000BAD0   39 char __fastcall sub_14000BAD0(__int64 a1, unsigned __int16 a2, unsigned int n256)
+0x14000BB90   38 size_t __fastcall sub_14000BB90(unsigned __int64 *a1, unsigned __int64 a2)
+0x14000BC20    9 void **__fastcall sub_14000BC20(void **Block, char a2)
+0x14000BC70   96 // Hidden C++ exception states: #wind=1
+0x14000BE30   89 char *__fastcall sub_14000BE30(__int64 a1, unsigned __int64 a2, _DWORD *a3)
+0x14000BFD0  278 // Hidden C++ exception states: #wind=1
+0x14000C420   75 __int64 __fastcall sub_14000C420(__int64 a1)
+0x14000C5B0   38 unsigned __int64 __fastcall sub_14000C5B0(unsigned __int64 *a1, unsigned __int64 a2)
+0x14000C640   53 _QWORD *__fastcall sub_14000C640(_QWORD *a1, _QWORD *a2, _QWORD *a3)
+0x14000C700   95 // Hidden C++ exception states: #wind=1
+0x14000C8B0   23 void __fastcall sub_14000C8B0(__int64 a1)
+0x14000C920   76 // Hidden C++ exception states: #wind=1
+0x14000CA90  134 // Hidden C++ exception states: #wind=2
+0x14000CD10  131 // Hidden C++ exception states: #wind=2
+0x14000CF70   22 _QWORD *__fastcall sub_14000CF70(_QWORD *Block, char a2)
+0x14000D000   65 _QWORD *__fastcall sub_14000D000(_QWORD *a1, char *p_i, char *p_i_1)
+0x14000D130    8 _QWORD *__fastcall sub_14000D130(_QWORD *a1, char a2)
+0x14000D160    8 _QWORD *__fastcall sub_14000D160(_QWORD *a1, char a2)
+0x14000D190   10 void **__fastcall sub_14000D190(void **Block, char a2)
+0x14000D1E0   11 __int64 __fastcall sub_14000D1E0(const _Collvec *a1, const char *a2, const char *a3, const
+0x14000D230   80 void **__fastcall sub_14000D230(void **Src, unsigned __int64 a2, __int64 a3, size_t Size_2
+0x14000D3B0  108 // Hidden C++ exception states: #wind=1
+0x14000D560   35 __int64 __fastcall sub_14000D560(const _Collvec *a1, const char *a2, const char *a3)
+0x14000D630   76 void **__fastcall sub_14000D630(void **Src, __int64 a2, __int64 a3, char a4)
+0x14000D7A0   86 _OWORD *__fastcall sub_14000D7A0(__int64 a1, _OWORD *a2)
+0x14000D910   35 _QWORD *__fastcall sub_14000D910(_QWORD *Block, char a2)
+0x14000D9D0    8 _QWORD *__fastcall sub_14000D9D0(_QWORD *a1, char a2)
+0x14000DA00    8 _QWORD *__fastcall sub_14000DA00(_QWORD *a1, char a2)
+0x14000DA30    8 _QWORD *__fastcall sub_14000DA30(_QWORD *a1)
+0x14000DA60    9 __int64 __fastcall sub_14000DA60(__int64 a1, __int64 a2)
+0x14000DAA0    8 void __noreturn sub_14000DAA0()
+0x14000DAC0   14 void __fastcall sub_14000DAC0(__int64 a1)
+0x14000DAF0    5 void *sub_14000DAF0()
+0x14000DB00   10 int sub_14000DB00(char *Buffer, char *Format, ...)
+0x14000DB60    9 char *__fastcall sub_14000DB60(char *Block, char a2)
+0x14000DBD0   10 char *__fastcall sub_14000DBD0(char *Block, char a2)
+0x14000DC40  173 // Hidden C++ exception states: #wind=3
+0x14000DF50   81 void __fastcall sub_14000DF50(__int64 a1, const char *a2)
+0x14000E0F0   45 void __fastcall sub_14000E0F0(__int64 a1, __int64 a2, __int64 a3)
+0x14000E1D0  364 const void **__fastcall sub_14000E1D0(void **p_Block, const void **j_9)
+0x14000E690    1 
+0x14000E880    5 void nullsub_2()
+0x14000E890   17 _DWORD *__fastcall sub_14000E890(_DWORD *Block, char a2)
+0x14000E910   42 void __fastcall sub_14000E910(__int64 a1, __int64 a2, const char *Source)
+0x14000EA60   78 void sub_14000EA60(__int64 a1, int a2, const char *Format, ...)
+0x14000ECA0    5 void *sub_14000ECA0()
+0x14000ECB0   10 __int64 __fastcall sub_14000ECB0(__int64 a1)
+0x14000ED10   17 _QWORD *__fastcall sub_14000ED10(_QWORD *Block, char a2)
+0x14000ED70   48 char __fastcall sub_14000ED70(__int64 a1, const char *Source)
+0x14000EE90  177 __int64 __fastcall sub_14000EE90(__int64 a1)
+0x14000F1B0   23 int __fastcall sub_14000F1B0(__int64 a1, int n4)
+0x14000F240    5 __int64 __fastcall sub_14000F240(__int64 a1)
+0x14000F250    5 __int64 __fastcall sub_14000F250(__int64 a1)
+0x14000F260    6 __int64 __fastcall sub_14000F260(__int64 a1)
+0x14000F280    5 __int64 __fastcall sub_14000F280(__int64 a1)
+0x14000F290    6 __int64 __fastcall sub_14000F290(__int64 a1)
+0x14000F2B0   45 __int64 __fastcall sub_14000F2B0(struct _EXCEPTION_POINTERS *ExceptionPointers)
+0x14000F3F0    6 void __fastcall sub_14000F3F0(__int64 a1)
+0x14000F420   14 // Hidden C++ exception states: #wind=1
+0x14000F490    6 // attributes: thunk
+0x14000F4A0  218 // Hidden C++ exception states: #wind=1
+0x14000F830   23 // Hidden C++ exception states: #wind=1
+0x14000F900   47 void __fastcall sub_14000F900(__int64 a1)
+0x14000F9E0   99 void __fastcall sub_14000F9E0(_QWORD *a1)
+0x14000FBE0    5 void __fastcall __noreturn sub_14000FBE0(unsigned __int64 n8)
+0x14000FC00   11 HGDIOBJ *__fastcall sub_14000FC00(HGDIOBJ *Block, char a2)
+0x14000FC60   41 int sub_14000FC60()
+0x14000FDC0    8 void *__fastcall sub_14000FDC0(void *Block, char a2)
+0x14000FE00   19 // Hidden C++ exception states: #wind=1
+0x14000FE80  115 char __fastcall sub_14000FE80(__int64 a1, __int16 hostshort)
+0x140010190   55 void __fastcall sub_140010190(__int64 a1)
+0x140010280  228 // Hidden C++ exception states: #wind=1
+0x140010740   77 char __fastcall sub_140010740(__int64 a1, int n0x270F_1, int *p_n16778433, int n4)
+0x140010900   52 void __fastcall sub_140010900(__int64 a1, int n0x270F_1, const char *a3, int a4)
+0x140010A50   84 void __fastcall sub_140010A50(__int64 a1, int n0x270F_1, int a3, __int64 lpOverlapped)
+0x140010C20   73 _BOOL8 __fastcall fnCondition(LPWSABUF lpCallerId, LPWSABUF lpCallerData, LPQOS lpSQOS, LP
+0x140010DD0  130 void __fastcall __noreturn StartAddress(char *lpThreadParameter)
+0x140011050  113 __int64 __fastcall sub_140011050(HANDLE *lpThreadParameter)
+0x1400112C0   61 __int64 __fastcall sub_1400112C0(char *lpThreadParameter)
+0x140011430   24 void *__fastcall sub_140011430(void *Block, char a2)
+0x1400114B0   58 char __fastcall sub_1400114B0(__int64 a1, u_short hostshort)
+0x140011670   82 void __fastcall __noreturn sub_140011670(_QWORD *lpThreadParameter)
+0x140011810   38 // positive sp value has been detected, the output may be wrong!
+0x1400118A0   32 void sub_1400118A0(int a1, const char *Format, ...)
+0x140011A60   12 int __fastcall sub_140011A60(char *Buffer, char *Format, va_list ArgList)
+0x140011AC0    9 __int64 __fastcall sub_140011AC0(__int64 a1)
+0x140011C20    5 __int64 sub_140011C20()
+0x140011D70    5 __int64 sub_140011D70()
+0x140011E80    5 __int64 sub_140011E80()
+0x140011FD0    5 __int64 sub_140011FD0()
+0x140011FE0    6 __int64 sub_140011FE0()
+0x140012010    5 __int64 sub_140012010()
+0x1400122C0   23 void __fastcall sub_1400122C0(unsigned __int8 n2, __int64 a2)
+0x140012340   19 // Hidden C++ exception states: #wind=1
+0x1400125A0   13 __int64 sub_1400125A0()
+0x140012780  117 __int64 __fastcall sub_140012780(__int64 *a1, __int64 a2, _DWORD *a3)
+0x140012D40    6 void __fastcall sub_140012D40(void **a1, __int64 a2)
+0x140012E20   18 __int64 __fastcall sub_140012E20(__int64 a1, __int64 a2, _QWORD *a3)
+0x140012F70   44 __int64 __fastcall sub_140012F70(__int64 a1, _DWORD *a2)
+0x140013190   39 _QWORD *__fastcall sub_140013190(_QWORD *a1)
+0x140013290    8 // Hidden C++ exception states: #wind=1
+0x1400133F0    6 void __fastcall sub_1400133F0(__int64 a1)
+0x1400134D0    5 __int64 sub_1400134D0()
+0x140013580   13 __int64 __fastcall sub_140013580(__int64 a1, _DWORD *src)
+0x1400136C0    5 __int64 sub_1400136C0()
+0x140013760    7 bool __fastcall sub_140013760(__int64 a1, unsigned int a2)
+0x1400137C0   15 __int64 __fastcall sub_1400137C0(__int64 a1)
+0x140013870   35 // positive sp value has been detected, the output may be wrong!
+0x1400139B0    5 __int64 sub_1400139B0()
+0x140013A30    9 __int64 __fastcall sub_140013A30(__int64 a1, __int64 a2)
+0x140013BB0   19 char __fastcall sub_140013BB0(__int64 a1, int a2, void *dst_1)
+0x140013D10    5 __int64 sub_140013D10()
+0x140013DC0   17 char __fastcall sub_140013DC0(__int64 a1, WPARAM n104, LPARAM lParam)
+0x140013E50   39 DWORD __fastcall sub_140013E50(__int64 lpParameter)
+0x140013FB0   26 __int64 __fastcall sub_140013FB0(_DWORD *lpThreadParameter)
+0x140014040   10 __int64 __fastcall sub_140014040(__int64 a1)
+0x140014110  125 __int64 __fastcall sub_140014110(_QWORD *a1, _BYTE *dst, __int64 a3)
+0x1400145B0   26 _QWORD *__fastcall sub_1400145B0(__int64 a1, _QWORD *a2)
+0x140014690   35 // positive sp value has been detected, the output may be wrong!
+0x1400146E0    5 void sub_1400146E0()
+0x1400146F0    5 __int64 sub_1400146F0()
+0x1400148D0   19 // Hidden C++ exception states: #wind=1
+0x140014B30   13 __int64 sub_140014B30()
+0x140014D10  117 __int64 __fastcall sub_140014D10(__int64 *a1, __int64 a2, _DWORD *a3)
+0x1400152D0    6 void __fastcall sub_1400152D0(void **a1, __int64 a2)
+0x1400153B0   18 __int64 __fastcall sub_1400153B0(__int64 a1, __int64 a2, _QWORD *a3)
+0x140015500   39 _QWORD *__fastcall sub_140015500(_QWORD *a1)
+0x140015600   18 __int64 __fastcall sub_140015600(__int64 a1)
+0x140015700    6 void __fastcall sub_140015700(__int64 a1)
+0x1400157E0    6 void __fastcall sub_1400157E0(__int64 a1)
+0x140015850   25 __int64 __fastcall sub_140015850(__int64 a1)
+0x140015910    8 void *__fastcall sub_140015910(void *a1, char a2)
+0x140015950   10 char __fastcall sub_140015950(__int64 a1, __int64 n6)
+0x1400159A0   23 const char *__fastcall sub_1400159A0(__int64 a1, __int64 a2)
+0x140015A80    5 __int64 sub_140015A80()
+0x140015E60   17 __int64 __fastcall sub_140015E60(__int64 a1, int a2)
+0x140015FA0   10 __int64 __fastcall sub_140015FA0(__int64 a1, __int64 a2)
+0x140016000  113 // Hidden C++ exception states: #wind=1
+0x140016510  113 _BOOL8 __fastcall sub_140016510(__int64 a1)
+0x140016900   12 __int64 __fastcall sub_140016900(__int64 a1, unsigned __int8 n2, __int64 a3, unsigned int 
+0x140016960   10 __int64 __fastcall sub_140016960(__int64 a1)
+0x140016A2A    6 // attributes: thunk
+0x140016A30    6 // attributes: thunk
+0x140016A38   18 void *__fastcall sub_140016A38(__int64 a1)
+0x140016A75    6 // attributes: thunk
+0x140016A7B    6 // attributes: thunk
+0x140016A84   41 size_t __fastcall sub_140016A84(void *a1, __int64 a2, const void *a3, __int64 a4, __int64 
+0x140016B89    6 // attributes: thunk
+0x140016B8F   14 // attributes: thunk
+0x140016BB0   15 void __cdecl _security_check_cookie(uintptr_t StackCookie)
+0x140016BD0    6 // attributes: thunk
+0x140016BD8   20 char sub_140016BD8()
+0x140016C14   15 char __fastcall sub_140016C14(int a1)
+0x140016C50   22 char __fastcall sub_140016C50(unsigned int a1)
+0x140016CDC   27 bool __fastcall sub_140016CDC(__int64 a1)
+0x140016D74   13 __int64 __fastcall sub_140016D74(char a1)
+0x140016D98   15 char __fastcall sub_140016D98(__int64 a1, char a2)
+0x140016DC4   15 void (__cdecl *__fastcall sub_140016DC4(void (__cdecl *Function)()))()
+0x140016E00    5 __int64 __fastcall sub_140016E00(void (__cdecl *Function)())
+0x140016E18   20 void *__fastcall sub_140016E18(size_t Size)
+0x140016E54    8 _QWORD *__fastcall sub_140016E54(_QWORD *a1, char a2)
+0x140016E80   15 _UNKNOWN **__fastcall sub_140016E80(__int64 a1, __int64 n112, __int64 n10000, __int64 (__f
+0x140016EF0   19 __int64 __fastcall sub_140016EF0(__int64 a1, __int64 a2, __int64 a3)
+0x140016F5C   13 __int64 __fastcall sub_140016F5C(__int64 a1, __int64 a2, __int64 i_1)
+0x140016FB8    6 __int64 __fastcall _GSHandlerCheck(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+0x140016FD8   13 __int64 __fastcall sub_140016FD8(__int64 a1, __int64 a2)
+0x14001703C    6 // attributes: thunk
+0x140017044   13 __int64 __fastcall _GSHandlerCheck_EH4(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+0x1400170C4   42 int sub_1400170C4()
+0x14001717C    6 __int64 sub_14001717C()
+0x14001718C   10 int sub_14001718C()
+0x1400171A8   56 __int64 sub_1400171A8()
+0x14001731C    6 // attributes: thunk
+0x140017330  129 __int64 sub_140017330()
+0x1400175CC    5 void __cdecl __noreturn _report_gsfailure(uintptr_t StackCookie)
+0x1400175D3    5 void nullsub_25()
+0x1400175D4    6 // attributes: thunk
+0x1400175DC    5 __int64 sub_1400175DC()
+0x1400175E4    5 _BOOL8 sub_1400175E4()
+0x1400175F0    5 void __fastcall __noreturn RtlFailFast(unsigned int a1)
+0x1400175F4    5 void nullsub_26()
+0x1400175F8   13 WORD sub_1400175F8()
+0x140017634    6 // attributes: thunk
+0x14001763C    5 __int64 __fastcall UserMathErrorFunction(struct _exception *a1)
+0x140017640   16 bool sub_140017640()
+0x140017694    5 LPTOP_LEVEL_EXCEPTION_FILTER sub_140017694()
+0x1400176A4   21 __int64 __fastcall sub_1400176A4(_QWORD *a1)
+0x140017700    8 _QWORD *__fastcall sub_140017700(_QWORD *a1)
+0x140017724    8 void __noreturn sub_140017724()
+0x140017744   31 __int64 start()
+0x1400177F4    5 __int64 sub_1400177F4()
+0x1400177FC    5 void sub_1400177FC()
+0x14001780C    5 char sub_14001780C()
+0x140017810   12 _QWORD *sub_140017810()
+0x14001782C    5 _BOOL8 sub_14001782C()
+0x140017838    5 void *sub_140017838()
+0x140017840    5 void *sub_140017840()
+0x140017848   14 __int64 sub_140017848()
+0x140017884   14 __int64 sub_140017884()
+0x1400178C0    6 // attributes: thunk
+0x1400178C6    6 // attributes: thunk
+0x1400178CC    6 // attributes: thunk
+0x1400178D2    6 // attributes: thunk
+0x1400178D8    6 // attributes: thunk
+0x1400178DE    6 // attributes: thunk
+0x1400178E4    6 // attributes: thunk
+0x1400178EA   10 // attributes: thunk
+0x1400178F0    6 // attributes: thunk
+0x1400178F6    6 // attributes: thunk
+0x1400178FC    6 // attributes: thunk
+0x140017902    6 // attributes: thunk
+0x140017908    6 // attributes: thunk
+0x14001790E    6 // attributes: thunk
+0x140017914    6 // attributes: thunk
+0x14001791A    6 // attributes: thunk
+0x140017920    6 // attributes: thunk
+0x140017926    6 // attributes: thunk
+0x14001792C    6 // attributes: thunk
+0x140017932    6 // attributes: thunk
+0x140017938    6 // attributes: thunk
+0x14001793E    6 // attributes: thunk
+0x140017944    6 // attributes: thunk
+0x14001794A    6 // attributes: thunk
+0x140017950    6 // attributes: thunk
+0x140017956    6 // attributes: thunk
+0x14001795C    6 // attributes: thunk
+0x140017962    6 // attributes: thunk
+0x140017968    6 // attributes: thunk
+0x14001796E    6 // attributes: thunk
+0x140017974    6 // attributes: thunk
+0x14001797A    6 // attributes: thunk
+0x140017980    6 // attributes: thunk
+0x140017986    6 // attributes: thunk
+0x14001798C    6 // attributes: thunk
+0x140017992    6 // attributes: thunk
+0x1400179B0    7 __int64 __fastcall sub_1400179B0()
+0x1400179D0    6 // attributes: thunk
+0x1400179E0    5 void __fastcall sub_1400179E0(__int64 a1, __int64 a2)
+0x1400179EC    5 void __fastcall sub_1400179EC(__int64 a1, __int64 a2)
+0x1400179F8    5 void __fastcall sub_1400179F8(__int64 a1, __int64 a2)
+0x140017A04    5 void __fastcall sub_140017A04(__int64 a1, __int64 a2)
+0x140017A10    5 void __fastcall sub_140017A10(__int64 a1, __int64 a2)
+0x140017A30    5 void __fastcall sub_140017A30(__int64 a1, __int64 a2)
+0x140017A40    5 __int64 (__fastcall ***__fastcall sub_140017A40(__int64 a1, __int64 a2))(_QWORD, __int64)
+0x140017A50    5 void __fastcall sub_140017A50(__int64 a1, __int64 a2)
+0x140017A7A    5 void __fastcall sub_140017A7A(__int64 a1, __int64 a2)
+0x140017A8A    5 __int64 __fastcall sub_140017A8A(__int64 a1, __int64 a2)
+0x140017A9A    5 __int64 __fastcall sub_140017A9A(__int64 a1, __int64 a2)
+0x140017AB0    5 __int64 __fastcall sub_140017AB0(__int64 a1, __int64 a2)
+0x140017AC0    5 __int64 __fastcall sub_140017AC0(__int64 a1, __int64 a2)
+0x140017AD0    5 __int64 __fastcall sub_140017AD0(__int64 a1, __int64 a2)
+0x140017ADC    5 __int64 __fastcall sub_140017ADC(__int64 a1, __int64 a2)
+0x140017AEC    5 char *__fastcall sub_140017AEC(__int64 a1, __int64 a2)
+0x140017AFF    5 void __fastcall sub_140017AFF(__int64 a1, __int64 a2)
+0x140017B2E    5 void __fastcall sub_140017B2E(__int64 a1, __int64 a2)
+0x140017B4B    9 void __fastcall sub_140017B4B(__int64 a1, __int64 a2)
+0x140017B74   13 __int64 __fastcall sub_140017B74(__int64 a1, __int64 a2)
+0x140017BC0    5 void __fastcall sub_140017BC0(__int64 a1, __int64 a2)
+0x140017BD0    5 void __fastcall sub_140017BD0(__int64 a1, __int64 a2)
+0x140017BDC    5 void __fastcall sub_140017BDC(__int64 a1, __int64 a2)
+0x140017BE8    5 void __fastcall sub_140017BE8(__int64 a1, __int64 a2)
+0x140017BF4    9 void __fastcall sub_140017BF4(__int64 a1, __int64 a2)
+0x140017C1D    5 void __fastcall sub_140017C1D(__int64 a1, __int64 a2)
+0x140017C30    5 __int64 __fastcall sub_140017C30(__int64 a1, __int64 a2)
+0x140017C50    5 void __fastcall sub_140017C50(__int64 a1, __int64 a2)
+0x140017C5C    5 void __fastcall sub_140017C5C(__int64 a1, __int64 a2)
+0x140017C68    5 void __fastcall sub_140017C68(__int64 a1, __int64 a2)
+0x140017C74    5 void __fastcall sub_140017C74(__int64 a1, __int64 a2)
+0x140017C80    5 void __fastcall sub_140017C80(__int64 a1, __int64 a2)
+0x140017C90    5 void __fastcall sub_140017C90(__int64 a1, __int64 a2)
+0x140017CA0    5 void __fastcall sub_140017CA0(__int64 a1, __int64 a2)
+0x140017CB0    5 __int64 __fastcall sub_140017CB0(__int64 a1, __int64 a2)
+0x140017CC0    9 void __fastcall sub_140017CC0(__int64 a1, __int64 a2)
+0x140017CE6    5 void __fastcall sub_140017CE6(__int64 a1, __int64 a2)
+0x140017D00    9 void __fastcall sub_140017D00(__int64 a1, __int64 a2)
+0x140017D30    5 void __fastcall sub_140017D30(__int64 a1, __int64 a2)
+0x140017D3C    5 void __fastcall sub_140017D3C(__int64 a1, __int64 a2)
+0x140017D60    5 void __fastcall sub_140017D60(__int64 a1, __int64 a2)
+0x140017D70    5 void __fastcall sub_140017D70(__int64 a1, __int64 a2)
+0x140017D90    5 __int64 __fastcall sub_140017D90(__int64 a1, __int64 a2)
+0x140017DA0    5 __int64 __fastcall sub_140017DA0(__int64 a1, __int64 a2)
+0x140017DB0    5 void __fastcall sub_140017DB0(__int64 a1, __int64 a2)
+0x140017DD0    5 void __fastcall sub_140017DD0(__int64 a1, __int64 a2)
+0x140017DF0    5 void __fastcall sub_140017DF0(__int64 a1, __int64 a2)
+0x140017E10    5 void __fastcall sub_140017E10(__int64 a1, __int64 a2)
+0x140017E30    1 
+0x140017E5D    5 _BOOL8 __fastcall sub_140017E5D(_DWORD **a1)
+0x140017E75    9 __int64 __fastcall sub_140017E75(__int64 a1, __int64 a2)
+0x140017EA1    9 __int64 __fastcall sub_140017EA1(__int64 a1, __int64 a2)
+0x140017ECD   17 __int64 __fastcall sub_140017ECD(__int64 a1, __int64 a2)
+0x140017F28    5 int __fastcall sub_140017F28(struct _EXCEPTION_POINTERS *ExceptionPtr)
+0x140017F50    5 void sub_140017F50()
+0x140017F60    5 __int64 sub_140017F60()
+0x140017F80    7 void sub_140017F80()
+0x140017FD0   12 void sub_140017FD0()
+0x140018020   23 int sub_140018020()
+0x140018090    8 BOOL sub_140018090()
+0x1400180D0   15 // Hidden C++ exception states: #wind=2
+0x140018160   20 int sub_140018160()
+0x1400181D0    5 __int64 sub_1400181D0()
+0x1400181F0    5 void sub_1400181F0()
+0x140018210    5 void sub_140018210()
+0x140018228   16 void sub_140018228()

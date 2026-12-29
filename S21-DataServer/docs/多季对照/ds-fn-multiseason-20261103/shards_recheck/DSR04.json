@@ -1,0 +1,129 @@
+{
+  "batch": "DSR04",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CGap26Handlers.cs::CCashShopSingleCurrencyQueryHandler::AddParameter@115": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCastleOwnerChange"], "verdict": "旧季无对应", "diff": "S9.5 用 ExecQuery(\"…%s…\",…) 拼串传值（DSprotocol.cpp:2529），无逐参数绑定助手；同职责由拼串承担", "evidence": "DataServer/DSprotocol.cpp:2529"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 与 S9.5 同族同名（本轮未打开 S12 文件取行号，不据此断言成员级对照）", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCastleOwnerChange"], "verdict": "旧季无对应", "diff": "S13 同样 ExecQuery 拼串（CastleDBSet.cpp:391），无参数绑定助手成员", "evidence": "DataServer/DataServer/CastleDBSet.cpp:391"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 走 MySQL PrepareStatement 占位（本轮未打开 MuDatabase.cpp，不取行号）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:64758", "diff": "原版统一由 FUN_140061e40(fmt, %s/%d) 传值；我方改参数化（DISPATCH §已坐实 4 列为已接受差异）。绑定次序与 CommandText 占位逐位核对无错位（见 CGap26Handlers.cs:165-169）"},
+      "overall": "一致", "severity": "",
+      "note": "纯 ADO 绑定助手（名/型/值/入列）。职责与原版传值等价，参数化更严，非差异。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::Head@139": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "旧季在 ProtocolCore 大 switch 里以字面码号分派，无 handler 类的 Head 成员", "evidence": "DataServer/DSprotocol.cpp:2517"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族结构，本轮未打开 S12 文件", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 分派在 DataServerProtocolCore 的 switch，无同类成员（本轮未取行号）", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 为表驱动注册，无该成员", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "evidence": "", "diff": "注册元数据成员，非业务动作；本轮未复开 ds_headmap_full.json 去确认原版是否存在 0x12/31、0x12/34 叶（卡片 native_refs 只登记了 00/20/21/22/23/30/32/33/35）"},
+      "overall": "一致", "severity": "",
+      "note": "public byte Head => 0x12 是纯载体成员，按规范默认一致。遗留待核：0x12/31、0x12/34 两叶在原版 headmap 是否在册（涉及整支 handler 是否多实现，不属本成员）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGap26Handlers.cs::CMuRummyCardUpdateHandler::SubHead@140": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::ProtocolCore"], "verdict": "旧季无对应", "diff": "旧季 switch 内 case 常量分 sub，无 SubHead 属性；构造期已钉死 sub∈{0x31,0x34}（CGap26Handlers.cs:135）", "evidence": "DataServer/DSprotocol.cpp:2518"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族结构，本轮未打开 S12 文件", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 用协议结构体+独立函数分派，无该成员", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 表驱动注册，无该成员", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "evidence": "", "diff": "注册元数据；两处实例由 DataServerHost.cs:339-340 分别以 0x31/0x34 注册，与成员语义自洽"},
+      "overall": "一致", "severity": "",
+      "note": "byte? SubHead => _sub 为纯载体成员，值来自构造参数；构造门只放行 31/34，注册面两处一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGap26Handlers.cs::CUnknownHeadCounterHandler::Count@291": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "四季无未知 head 计数观测点（旧季 default 分支只 printf 日志）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "旧季无对应", "evidence": "ds_all_functions.c（grep 1401b6550 本轮 0 命中）", "diff": "原版若确有 qword_1401B6550，则全 DS 伪码内 0 命中 ⇒ 无读者；本轮未复开 sub_1400296E0 的 case 0xFF 增量条件（0xFE/0xFF）"},
+      "overall": "旧季无对应", "severity": "",
+      "note": "只读 static 计数访问器（Interlocked.Read），属自检台架可观测点，无任何外部副作用；四季与原版伪码均无对应读者。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeModifyOwnerHandler::TryAccept@378": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCastleOwnerChange"], "verdict": "一致", "diff": "S9.5 该支无前置名字门，直接 ExecQuery(\"EXEC WZ_CS_ModifyCastleOwnerInfo %d, %d, '%s'\")；名字取法同为 8B 搬进 9B 缓冲并补 0（:2524-2527），与我方 CSiegeName.Read 同构。旧季缺门属旧季自身问题，原版有门 ⇒ 不判我方差", "evidence": "DataServer/DSprotocol.cpp:2524"},
+      "s12": {"keys": [], "verdict": "一致", "diff": "与 S9.5 同族同名（行号整体后移），本轮未打开 S12 文件取行号，故不另立证据", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCastleOwnerChange"], "verdict": "一致", "diff": "S13 在 EXEC 前先 memcpy 8B 到 9B 缓冲再 CheckTextSyntax，命中即 return TRUE 不触库 —— 与我方「门失败 ⇒ 不打 SQL」同向同位", "evidence": "DataServer/DataServer/CastleDBSet.cpp:383"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "本轮未打开 ServerLink 城堡文件，S16 是否有该门未取证（不作为我方缺口，原版已裁定）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:17590", "diff": "逐位核对：原版对 req+0x10 的 8B+NUL 槽逐字节判 `byte<0x28 && (0x8500000000>>(byte&0x3f)&1)!=0` ⇒ bit32/34/39 = 空格/双引号/单引号，与我方 reason 文案一致；命中即 return 1，早于 17599-17600 的 [20..23]/[24..31] 回显写点与 17602 的 EXEC；分发器 25641-25646 再把 result 强制 0 并发 32B 帧。我方门在 CSiegeWriteHandlersBase.cs:129-143 共用同一段、扫描窗口取定宽 9B 而非 strlen，仅当名含内嵌 NUL 且其后带空格/引号时多拒（fail-closed），未升格为有差"},
+      "overall": "一致", "severity": "",
+      "note": "0x80/0C 的写库前置行会名门。与原版 FUN_1400189d0 同拒点、同掩码、同「不触库」后果；S13 亦有同位门。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::AddB@265": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 无 ODBC 参数助手；二进制列由拼串/绑定承担", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族，无该成员", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 用 EXEC WZ_* 列绑定，非 ODBC 参数对象", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "MySQL PrepareStatement 体系，本轮未取行号", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:51488", "diff": "同职责=把值（含二进制 blob）送进 INSERT/UPDATE。逐位核对本类参数序：UPDATE 列序 coreType…coreItemIndex,itemInfo,lastCharacterIndex,coreItemLevel + WHERE coreSerial ↔ AddI×5,AddB,AddL,AddI,AddL（CWingCoreHandler.cs:234-237）；INSERT 九列 ↔ :245-247 同序 ⇒ 无错位。VarBinary 尺寸 25 与 itemInfo 实取 25B 相符"},
+      "overall": "一致", "severity": "",
+      "note": "二进制参数助手（随机参数名，位置绑定）。列序/占位/长度三处已逐位核对，无错位与截断。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::DriverName@51": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季连接串由 DataServer.cpp 读 ini 后整串使用，无驱动名回退助手（本轮未取行号）", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "我们多实现", "evidence": "", "diff": "DISPATCH-NOTES §已坐实 2 已记「原版连接串固化在 ds_all_functions.c:65036，DSN 切换属我方新增」——本轮未复开该行，仅沿用该事实；空白回退 DefaultDriver、剥 { } 花括号均无对手"},
+      "overall": "我们多实现", "severity": "",
+      "note": "部署期驱动名选择（空白回退 + Trim 花括号）。属宿主装配新增能力，不改业务语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerHost.cs::DataServerHost::TryRelayToServerCodeAsync@163": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCastleOwnerChange"], "verdict": "一致", "diff": "旧季回帧只走 DataSend(aIndex,…)（DSprotocol.cpp:2535）即「回到发起连接」；按 ServerCode 反查目标属多进程寻址演进（rule 4 归属差异），非缺腿", "evidence": "DataServer/DSprotocol.cpp:2535"},
+      "s12": {"keys": [], "verdict": "一致", "diff": "同族 DataSend(aIndex) 模式；本轮未打开 S12 取行号", "evidence": ""},
+      "s13": {"keys": [], "verdict": "一致", "diff": "S13 亦按 index 回发；本轮未打开对应文件取行号", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 用 ServerSocketMgr 注册表寻址，本轮未取证", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:64839", "diff": "原版发送原语 FUN_1400772f0((&DAT_142e71c30)[conn*0xf],…) 同样是「定槽单发、找不到不发」；本方法目标槽解析不到时返回 false 完全不发（:166-168），与原版同向。与同文件 SendToServerCodeAsync(:142-159) 的差别是有意不吞发送异常（:161-162 注释），且调用方 CMuHelperPlusDirectedRelayHandler:233-243 只在「目标不存在」时才回落到源 GS —— 已回读注册线 DataServerHost.cs:343 确认本方法确被接线（非死码）；异常由分发器 handler catch 兜住，不构成崩溃/连接死等"},
+      "overall": "一致", "severity": "",
+      "note": "按 ServerCode 定向单发。找不到目标不发与原版同构；发送失败上抛是刻意区分「传输失败」与「目标不存在」，异常边界已回读确认。",
+      "todo": ""
+    },
+    "S21-DataServer/src/DataServerHost.cs::ServerConnection::WriteFrameAsync@1484": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季走 socket 库/IOCP 的 DataSend，无本仓异步写助手", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:25646", "diff": "同职责=把整帧交给目标 GS 连接。我方两处严于原版：_sendGate 串行化（:1486/:1494）杜绝并发交错坏帧；写异常时先 Client.Dispose() 再上抛（:1488-1493），禁止后续帧接在残帧之后。原版无并发写保护概念（单线程 socket 循环），属已接受加固口径"},
+      "overall": "一致", "severity": "",
+      "note": "唯一出帧口。已核实有发送闸门串行化，不存在并发交错坏帧；残帧即断链，语义只严不松。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::AllowsDropAndIncrements@370": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "卡片 candidates 四季皆空，且未见 ItemDropLimit 落库面；本轮未逐季 grep，不作为我方缺口", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:51513", "diff": "原版 `if (piVar10[7] <= iVar12) goto LAB_140050ac5;`（MaxDrop<=DropCount ⇒ 拦），否则发 `UPDATE ItemDropLimit SET DropCount+=1`（:51515）⇒ 放行即自增。我方 `maxDrop > dropCount` 是其逐位补集，无边界漂移；同文件 :346 注释亦以 51470-51472 的 MaxDrop<1 硬拦与 :51482 的「异常/无行共建行」支为真值，本轮在 51479/51482/51488 复核到 SELECT-INSERT 同支"},
+      "overall": "一致", "severity": "",
+      "note": "纯判据：MaxDrop>DropCount 才放行并自增。与原版 51513 的比较方向与开闭区间逐位一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CHeartbeatHandler.cs::CHeartbeatHandler::OrdByName@139": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季取列走 CQuery 的 GetAsInteger(列名)（Query.cpp 系列），无「按名取序号、缺列返哨兵」的分离成员；本轮未取该行号", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同族，同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 走 EXEC WZ_* 列绑定", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "MySQL 结果集，无该成员", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:64771", "diff": "原版是手写 do/while 线性比列名、扫不到就落 0xff/-1 哨兵；我方等价地按名取序、缺列返 -1 交调用方落默认值。已回读异常边界：只 catch IndexOutOfRangeException（ODBC 抛这个），换 provider 时 DataTableReader 的 ArgumentException 会外抛到分发器 catch——同仓 CGap26Handlers.cs:94-96 已为此改用逐列扫描，本条仅记为可维护性提示，不构成有差"},
+      "overall": "一致", "severity": "",
+      "note": "缺列返 -1 的取列助手，语义对齐原版列名扫描+哨兵；调用点 0xF8/39 只回行数与既有列，无越界读。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs::CPlayTimeEventHandler::Build52Frame@135": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "PlayTimeEvent 无四季蓝本（卡片 candidates 四季皆空），本轮未逐季 grep", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:64754", "diff": "56B 帧逐偏移对齐：local_68=0x38[0]、local_67=0x38[1..4] 长度、local_63=0xf9[5]、local_62=0x100052 ⇒ [6]=0x52/[7]=0/[8]=0x10/[9]=0、local_5e(7B)+uStack_57(4B) ⇒ [10..20]=req[10..20]、local_48 ⇒ [32..35]=req[32..35]、local_44 ⇒ [36]=not-found、local_43/42 ⇒ [37]/[38]、local_40(8B) ⇒ [40..47]、local_38 ⇒ [48]；[39] 原版也不写。缺列哨兵 0xff/0xff/-1/0xff 与调用方默认值一致。差异仅在调用方：原版 exec 失败或无行仍走 64839 发帧（[36]=1），我方 :124 的 catch 吞掉异常后整支不回帧 —— 属 HandleAsync 的失败路径缺口，不属本构帧成员，故登记 defects 而本条判一致"},
+      "overall": "一致", "severity": "",
+      "note": "0x10/52 的 56B 回帧构造。偏移、回显区间、not-found 位与四项默认哨兵逐位对上原版栈帧。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {"file": "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs", "line": 124, "severity": "中", "title": "0x10/52 DB 异常路径不回帧（原版仍回 [36]=1 的 56B 帧）", "detail": "复核 Build52Frame@135 时回读调用链发现：HandleAsync 的外层 catch（:124-127）在 _db.Create()/ExecuteReader 抛错时只记 WARN 即返回，不发任何帧；原版 ds_all_functions.c:64760 的 `(cVar2=='\\0')||(fetch==100)` 把「exec 失败」与「查无行」并成同一条 [36]=1 支，且 64839 无条件发送。后果：库抖动时 GS 该笔 0x10/52 请求拿不到回复而等待。缺的是构帧之后的发送腿，非构帧本身，故本条 verdict 仍记一致。"}
+  ],
+  "stats": {"functions": 12, "一致": 10, "有差": 0, "我们多实现": 1, "旧季无对应": 1, "证据不足": 0}
+}

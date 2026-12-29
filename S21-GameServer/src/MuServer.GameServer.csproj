@@ -1,0 +1,400 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 公开仓不含 MUDevs 发行包数据（Data/ 不随仓库分发）。
+       把发行包的 Data/ 放到本项目同级目录即自动进入构建；缺数据时相关 None 项跳过，编译照常通过。 -->
+  <PropertyGroup>
+    <HasVendorData Condition="'$(HasVendorData)' == '' AND Exists('..\Data')">true</HasVendorData>
+    <HasVendorData Condition="'$(HasVendorData)' == ''">false</HasVendorData>
+  </PropertyGroup>
+
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>GameServer.Rewrite</AssemblyName>
+    <RootNamespace>MuServer.GameServer</RootNamespace>
+  </PropertyGroup>
+
+    <ItemGroup>
+    <!-- ★★ 2026-11-01 R161（G-44 收口）：`Data\Item\` 整树随构建进 bin —— 此前只**逐件显式列了 13 件**，
+         其余「接了生产消费」的表件（380ItemOption / SocketItemType / SocketItemOption / PeriodExtendableItem /
+         RingDurabilityDecrease / ItemOptionWing / ItemStack / Mastery 四表 / 各种 Settings 表）仓内缺件或未登记，
+         运行期一律落「空表 + Warn」，而台架从一键端读件 ⇒ **看不出来**。现改为通配登记，判据仍是
+         「接了生产消费的件必须随构建落 bin」。
+         件来源 = 权威包 `MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\Data\Item\`（逐字节拷入，共 62 件 / 13.2 MB）；
+         逐件计数由启动日志 `[LoaderB1] …` 与 loader-b 系列台架核对（SocketItemType 231 · SocketItemOption 30/40/2 ·
+         380ItemOption 8 · ItemOptionWing 113 · ItemStack 32 · PeriodExtendableItem 61 · RingDurabilityDecrease 0=原生空表 ·
+         ItemOption 22/2722/16305/2718 · LuckyItem 143）。
+         ⚠ 未纳入：`Item\MonsterDropManager\`（120 件 / 39.7 MB，属 ItemDrop 的 **C 族**数据，G-02 未接线前不落仓）。 -->
+    <None Include="..\Data\Item\**\*.*" Exclude="..\Data\Item\MonsterDropManager\**\*.*" Link="Data\Item\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+<ItemGroup>
+    <!-- 卓越选项目录（sub_14039CE70）：装载腿 + 消费链（sub_14039DC50 展开 / sub_14039DD30+DED0 两相位施加）。
+         缺件 ⇒ 装载派生把 +200/+201/+202 全清零（原生同款行为），所以这条件必须随构建进 bin。 -->
+    <!-- LuckyItem 树 i_34（装载器 sub_1403AB6A0）：143 件随件清单，**三条生产门共用同一张表** ——
+         ① 仓库存入禁存门（WarehouseMoveExecutor.TryStore 命中即拒）
+         ② 修理 0x34 门③（会自然衰减的件不给 NPC 修）
+         ③ ItemWearFlow 2..6 号槽磨损上限（node+44 = LuckySystem Decay）
+         ★ 2026-11-01 R160：此件仓内实存但**从未进构建**（Data\Item 无通配、只逐件显式列）⇒
+           bin 缺件、i_34 空 ⇒ 上三条门**同时静默失效**（LuckyItemTable.cs:112 只 Warn，台架不红）。
+           判据 = 「接了生产消费的件必须随构建落 bin」，故在此显式登记（总账 G-44）。 -->
+    <!-- ★ 2026-11-01 R161（G-44 ②）：R140 B1 七件**已接生产消费但件不在仓内**，同轮从权威包
+         `MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\Data\Item\` 逐字节拷入并在此登记构建项。
+         件与消费点：380ItemOption ← Item380OptionApply（`CharacterRecalc` 末段）· SocketItemType ←
+         `ItemSerialOptionGenerator.BuildSocketOptions` 的 MaxSocket（231 项）· SocketItemOption ←
+         `SocketItemOptionApply` 两相位 · PeriodExtendableItem ← `PeriodExtendFlow` 续期位图门 ·
+         RingDurabilityDecrease ← `ItemWearFlow.RingWearStep`（部署件为空表，原生 fact）·
+         ItemOptionWing / ItemStack 仍属「装载就绪、消费未定位」（B 档 20 张之一），随件入库以便后续接线。 -->
+    <ProjectReference Include="..\..\Common\Protocol\src\MuServer.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Data\Monster\**\*.xml" Link="Data\Monster\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- P0 怪物数据面：MemScript 表（MonsterManager/Elite/BackSpining/Skill/AI）与 MovePath .dat。 -->
+    <None Include="..\Data\Monster\**\*.txt" Link="Data\Monster\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Monster\**\*.dat" Link="Data\Monster\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 数值面第二族三件（2026-11-02）：ChaosMix / Custom / Event。
+         装载器均把路径字面量写死在代码里（不走 [PathInfo] 键），三处同源：
+           sub_14043B0A0 → sub_140442E40(a1,"GameServerInfo",".\\Data\\GameServerInfo - ChaosMix.dat")
+           sub_14043C7C0 → sub_140453E80(a1,"GameServerInfo",".\\Data\\GameServerInfo - Event.dat")
+           sub_14043B850 → sub_140453A80 / sub_14032AFF0 / sub_140337BC0（同一 ".\\Data\\GameServerInfo - Custom.dat"）
+         ★ 来源包 = S21 权威包 MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\GameServer\DATA\：
+           GameServerInfo - ChaosMix.dat  19,296 B  sha256 1b89ec0f61bd763f4f984ea84bade74ef02e5bd9716ca74d7f52214a50bab603
+           GameServerInfo - Custom.dat     4,362 B  sha256 5062f9e145bebfbab6d10d4148a4ee7a9b526bd2bc8c05e59b90622b3b92baf1
+           GameServerInfo - Event.dat      2,516 B  sha256 ed9320410371dddc79ac7d0585188c6ca7b776e478cac402c6a4d0dc68c62128
+           三份与 MUS2026 一键端 SERVER 那份（S21\奇迹 S21-1-2\…\MUS2026\SERVER\GameServer\DATA\）**逐字节全等**。
+         ⚠ 缺件不崩 —— 三个 Load 各返空表（全站点取原版第三参），DataAudit 会当场报 FAIL。
+         ⚠ 本组**不**替代 Monster\** 通配：KanturuMonsterSetBase.txt 仍走上面那条 txt 通配。 -->
+    <None Include="..\Data\GameServerInfo - ChaosMix.dat" Link="Data\GameServerInfo - ChaosMix.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\GameServerInfo - Custom.dat" Link="Data\GameServerInfo - Custom.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\GameServerInfo - Event.dat" Link="Data\GameServerInfo - Event.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- G-50: the production mining handlers require this routing table beside the executable. -->
+    <None Include="..\Data\Mining.txt" Link="Data\Mining.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Include="..\Data\Character\*.txt" Link="Data\Character\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Include="..\Data\MapManager.txt" Link="Data\MapManager.txt" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Include="..\Data\Lang\English.xml" Link="Data\Lang\English.xml" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Include="..\Data\Util\GameMaster.txt" Link="Data\Util\GameMaster.txt" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <!-- ★ 经验倍率表（2026-10-30 刀）：原版 CExperienceTable / sub_14035CCB0 的件。
+         代别核对 = S21（MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\Data\Util\ExperienceTable.txt，
+         1,085 B / md5 2f251a796a7d6a123db9d8fcaafd94b5）与仓内 reference/ 的 S20.2-3 那份**逐字节相同** ⇒ 两代同件。 -->
+    <None Include="..\Data\Util\ExperienceTable.txt" Link="Data\Util\ExperienceTable.txt" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Include="..\Data\GameServerInfo - Command.dat" Link="Data\GameServerInfo - Command.dat" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <!-- ★ P0（2026-10-29）：Common.dat 交付件本体，此前仓内只有 .example ⇒ 新克隆的
+         505 个键全取原生缺省（多为 0）⇒ 掉落/组队经验/大师经验三条链恒 0。
+         真件 = S21 权威包 MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\GameServer\DATA\：
+           21,796 B / 505 键 / sha256 c4013814b670f55bc69b165e804a1d55cc32d8d8d33d3c2683c44d322c6bb433
+         Program.cs 与 DataAudit 均按 BaseDirectory 根目录找无后缀件 ⇒ Link 不带 Data\ 前缀。 -->
+    <None Include="..\Data\GameServerInfo - Common.dat" Link="GameServerInfo - Common.dat" CopyToOutputDirectory="PreserveNewest"  Condition="'$(HasVendorData)' == 'true'" />
+    <None Update="GameServer.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GameServerInfo - Common.dat.example">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\tests\golden\frames.json" Link="tests\golden\frames.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Effect / CustomJewel 两张表的部署件（第二十六、二十七轮）：原版 GS 在安装目录下读 Data\…，
+         它们同时是 CG BF 20（归宿④）与 CG 0x26 宝石兜底链的运行期判据料 —— 缺件或对不上代，
+         那两条路就会静默空转（GameServerConfig.ResolveDataPath 的候选②）。
+         ★ **代别必须与主线一致**：两份都取 **S21（MUDevs Emulator FULL_BASE_S21.1-2）** 包，
+           仓库 reference/ 里那两份是 **S20.2-3** 的（Effect 少 11 行；CustomJewel 更是空配置 26 B）。
+         sha256：Effect 53,908B c15f9221… ；CustomJewel 3,369B 85f1f56d… （逐字节全等于 S21 包）。 -->
+    <None Include="..\Data\Effect.txt" Link="Data\Effect.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Custom\CustomJewel.txt" Link="Data\Custom\CustomJewel.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 建角上限表（第九十九轮）：Data\Character\CharacterCreationLimit.xml —— 列表回帧 [11] 的数据源
+         （原版 dword_14089E0BC / MaxCharacterCreateLimit；真机部署值 = 5，S2C 解密金标逐字节坐实）。 -->
+    <None Include="..\Data\Character\CharacterCreationLimit.xml" Link="Data\Character\CharacterCreationLimit.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 544B 物品表的部署件（第二十八轮）：0x22 入包宽高 · CG BF 20 的 ItemGroup/召唤判据全靠它。
+         ★ **代别必须与主线一致**，且这条比前两张表更隐蔽：装成 S20.2-3 那份**不会空表**
+           （两代共同 4,341 项的 Width/Height **逐条零差异**），只是那 360 个 S21 独有主码恒判
+           「表查无此码 ⇒ 22B 拒帧」⇒ 宽高列当不了代别判据，能当判据的只有**项数与独有主码**
+           （自检 ①c 与集成用例 18 就是照这个口径设计的）。
+         全盘 6 份 S20.2-3 代拷贝（5 个不同 sha，S20 代内部就有多个改版）里，仓内 `reference/` 那份
+           = 21 节 / 4,341 项（2,546,931 B）。
+         sha256：2,804,045 B cda914f8392e… ，与 S21 三处拷贝（奇迹s21 / download / MUS2026 一键端 SERVER）**逐字节全等**。
+         ⚠ 别拿客户端那份兑：`Base Client S21.1-2/Data/Local/*/Item.xml` 是 2,804,823 B / ffda5acbb665 的**本地化译文版**，同名不同物。 -->
+    <None Include="..\Data\Item\Item.xml" Link="Data\Item\Item.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ItemValue 覆盖表（★ 2026-10-18 补）：Path.dat 的 [PathInfo] ItemValue=Item\ItemValue.txt。
+         仓内 Data\Item\ 原本**缺这一件** ⇒ ResolveDataPath 两候选全落空 ⇒ 每项价值覆盖表恒空，
+         而它是「命中行覆盖/追加进挂链」的底价层（ItemValueTable / 原版 sub_1403A1780）—— 静默空转，无日志。
+         代别：取 S21.1-2 包 Data\Item\ItemValue.txt，16,106 B，
+           sha256 5fbedecf9c661c951bd1769f326e6b5e844819619b100d2b4901c2fcf26db4c3d；
+           与 S20.2-3 那份 **逐字节全等**（实测同 sha ⇒ 这份表两代未改）。 -->
+    <None Include="..\Data\Item\ItemValue.txt" Link="Data\Item\ItemValue.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ItemOptionRate 七节加权表（★ 2026-10-28 G-02 普通掉落轮补）：掉落物品的
+         等级/技能/幸运/JoL 追加四项的权重源（原版装载器 sub_14039EF40，路径键
+         [PathInfo] ItemOptionRate=Item\ItemOptionRate.txt；消费方 sub_14039FAA0/FC10/FDC0/FF70）。
+         仓内 Data\Item\ 原本缺这一件 ⇒ 即便接上候选池，掉落物品也恒为 +0/无技能/无幸运/无追加。
+         ★ 代别：本件**两代逐字节全等**（本机 sha256 实测四份拷贝同值）——
+           S21.1-2（download 包 · S21\奇迹s21 包）与 S20.2-3（reference\ 份 · S20\MU-S20.2-3 份）
+           均为 20,585 B / sha256 e7dd584cf0f6456d0e77e8c0b94a9e07ad6a4cfe7de8dfce35b5eb466141f4e6
+           ⇒ 装错代不会有任何差异，这是本目录里唯一一张「代别无关」的表。
+         ⚠ 缺件不会崩 —— ItemOptionRateTable.Load 返 Empty，Roll 恒 0（宿主只打一条 Warn）。 -->
+    <None Include="..\Data\Item\ItemOptionRate.txt" Link="Data\Item\ItemOptionRate.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- S21 ItemGradeOption：sub_140245600 同时装载 OptionList 与 RateList，
+         sub_140246640 用 RateList 生成特殊 GradeOption 字节。来源是仓内 S21 native 部署件。 -->
+    <None Include="..\Data\Item\ItemGradeOption.xml" Link="Data\Item\ItemGradeOption.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- SetItemType 链接表的部署件（第六十八轮）：`+32` 调整链支 A 的运行期判据料
+         （原版 [PathInfo] SetItemType，装载器 CSetItemType::Load = sub_140459030）。
+         ⚠ 缺件不会崩 —— ItemSetTypeTable.Load 返空表 ⇒ 支 A 恒跳过（宿主只打一条 Warn），
+           与上面三张表同族的「静默空转」形态。
+         ★★ **代别陷阱（与前三张表不同，务必读）**：本件**文件头印着 `Version: S20.2-1`**，
+           **但它是 S21 件** —— 厂商没随代更新头，**判代别只能靠字节比对、不能读文件头**：
+             本件（S21）= 120,329 B  sha256 90aaced1ee29f75c7dbbb2b2788aea93c238567d82ac4a1e51c0925625706ce5
+               与三份 S21 包**逐字节等同**：download\MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026 ·
+               S21\奇迹 S21-1-2\…\MUPAK\MUS2026\SERVER · S21\奇迹s21\MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026
+             真 S20.2-3 件（reference\MU-S20.2-3-server_re\ 两份，互相等同）= 103,979 B
+               sha256 a641e35a1a193d119950e61fd7b8896261f9a58e2d6140ee8a005ff620bf1cd6
+           ⇒ 装错代**不会空表**（两代都登记），只会让部分主码的选项链取到 S20 代的 OptionIndex。 -->
+    <None Include="..\Data\Item\SetItem - Settings\SetItemType.xml" Link="Data\Item\SetItem - Settings\SetItemType.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- muun 表部署件（第一百零六轮）：rec[260] 五触发的 muun 区段数据源（原版 dword_149FDF2E8，
+         装载器 sub_1403E5870 先全表 11264 项填 -1 再覆写；路径键 [PathInfo] MuunInfo）。
+         ★ 取 S21 主线包（MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026）Data\Item\Muun - Settings\MuunInfo.xml：
+           55,380 B / sha256 eca9b76308fec379…d796b3（与包内逐字节全等）；564 条 muun 区段 8192..8701。
+         ⚠ 代别：S20.2-3 包同名文件是**不同条目集**（引用时先验代别）；缺件 ⇒ 全表 -1（未列态），
+           rec[260] 只余非表依赖支 ⇒ 编码走 LABEL_7 常态（不崩、不空转）。 -->
+    <None Include="..\Data\Item\Muun - Settings\MuunInfo.xml" Link="Data\Item\Muun - Settings\MuunInfo.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Quest 两表 + Path.dat 三份部署件（第一百零七轮）：0xA0/0xA2 的数据源。
+         装载链 = Path.dat[PathInfo] → 编排器 sub_14043EE40 → 装载器 sub_140421950 / sub_140429830。
+         ★ 三份都取 **S21 主线包**（MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026）：
+             Data\Quest\Quest.xml            5,420 B  sha256 52654cf8d78ab936…4bd9f5f（15 条 <QuestData>）
+             Data\Quest\QuestObjective.txt  11,519 B  sha256 8a45792ee7202e5d…c56e684（39 数据行 / 31 列）
+             GameServer\DATA\GameServerInfo - Path.dat  13,437 B  sha256 c274b21f7d2c0aee…35bf706
+         ⚠★ **代别陷阱**：Quest.xml 职业列 **S20 = 15 个（DW…AL）/ S21 = 16 个（多 CS）** ⇒ 记录 88 B vs 92 B；
+           两代全文只差 58 行、条目数都是 15 条 ⇒ **装错代不报错、不空表，只让职业门静默错位一列**。
+           取 S20 那份 ⇒ QuestTable 的 CS 列全 0（自检 VerifyRound108QuestTables 钉住本条）。 -->
+    <None Include="..\Data\Quest\Quest.xml" Link="Data\Quest\Quest.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Quest\QuestReward.xml" Link="Data\Quest\QuestReward.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Quest\QuestObjective.txt" Link="Data\Quest\QuestObjective.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\GameServerInfo - Path.dat" Link="Data\GameServerInfo - Path.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 数值面第一族：Skill.dat 公式常数族（ManaShield / Greater* / Heal / Defense / FireSlash / Reflect 等）。
+         装载器 = 原版 sub_140454CB0（shard_017.json 键 0x140454cb0，58,999 字符）；
+         调用点 = sub_14043F1B0（shard_016.json），路径字面量**写死在代码里**：
+           sub_140454CB0(a1, "GameServerInfo", ".\\Data\\GameServerInfo - Skill.dat")
+         ⇒ 不走 [PathInfo] 键（与 Skill.xml / Formula.txt 那批不同）。
+         ★ 来源包 = S21 权威包 MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\GameServer\DATA\：
+           15,023 B，sha256 af62ec2034cd8c4b245899824340a4ca31e081a0f139edb3e55fa889c3c4ac4，
+           与 MUS2026 一键端 SERVER 那份（S21\奇迹 S21-1-2\…\MUS2026\SERVER\GameServer\DATA\）**逐字节全等**。
+         实测：251 个 Key = Value / 1 个 [GameServerInfo] 节 / 490 CRLF / 值域 [0, 65000]。
+         ⚠ 缺件不崩 —— SkillInfoTable.Load 返空表（全槽取原版第三参），且 DataAudit 会当场报 FAIL。 -->
+    <None Include="..\Data\GameServerInfo - Skill.dat" Link="Data\GameServerInfo - Skill.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 数值面第二族：Character.dat 逐职业倍率 / 伤害常数族（PvP/PvM 矩阵、Nova、恢复率、Plasma 等）。
+         装载器 = 原版 sub_140446410（shard_016.json 键 0x140446410，164,820 字符）；
+         调用点 = sub_14043B140（shard_016.json），路径字面量**写死在代码里**：
+           sub_140446410(a1, "GameServerInfo", ".\\Data\\GameServerInfo - Character.dat")
+         ⇒ 不走 [PathInfo] 键（与 Skill.dat 同款）。
+         主装载序 = sub_14035DF70（shard_014.json）：sub_14043B140 第 3 位、sub_14043F1B0（Skill.dat）第 16 位。
+         ★ 来源包 = S21 权威包 MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\GameServer\DATA\：
+           26,243 B，sha256 54e761ea0e5859bcc0cfaddf9f9b797eb67daeb053d0906bc051b5687c476b38，
+           与 MUS2026 一键端 SERVER 那份（S21\奇迹 S21-1-2\…\MUS2026\SERVER\GameServer\DATA\）
+           **逐字节全等**（cmp + sha256 实测同值）。
+         实测：785 条原始键行（= 783 键 + 2 行 //DarkHorseDecDamageConstA/B 注释；文件内另有
+               CSElementalDamageRateToAL 重复 14 次 ⇒ 共 797 条 Key = Value 行）/
+               1 个 [GameServerInfo] 节 / 924 CRLF（首现胜 ⇒ 重复行不改读值）。
+         ⚠ 缺件不崩 —— CharacterInfoTable.Load 返空表（全槽取原版第三参），且 DataAudit 会当场报 FAIL。 -->
+    <None Include="..\Data\GameServerInfo - Character.dat" Link="Data\GameServerInfo - Character.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 技能表的两份部署件（第三十六轮 · A 刀）：大师表 qword_144556418 的**记录头**由 Skill.xml 写、
+         16 个职业块由 MasterSkillTree.xml 写（取证档 docs/技能表生产数据源取证_2026-09-21.md）。
+         ★ **必须成对且须先 Skill.xml** —— 顺序反了原版形态是「技能树全空」而不是崩。
+         ★ 代别必须与主线一致：两份都取 **S21（MUDevs Emulator FULL_BASE_S21.1-2）** 包。
+           Skill.xml          498,417 B  sha256 891a532972beaea9b96fcadb27cab4181b2d234ec658aa506087ac0f7486f82e
+           MasterSkillTree.xml 184,346 B  sha256 26a00788705d6adb377b2dcbbc0e63a14c0e29cd27f56be515481ef522a26067
+           （S21 两处拷贝「奇迹s21 / download」逐字节全等；S20.2-3 那份是另一代，勿混） -->
+    <None Include="..\Data\Skill\Skill.xml" Link="Data\Skill\Skill.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Skill\MasterSkillTree.xml" Link="Data\Skill\MasterSkillTree.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 公式表（第三十六轮 · 合并刀）：大师树职业块**值块**的数据源 ——
+         ExtValue 索引本文件的 //SkillTree 段（type 3），按等级 1..20 求值后落 dword [8..27]。
+         取证闭合：byte_148ABAE38 − qword_148AAF2B0 = 0xBB88 = 40×400×3 + 8。
+         Formula.txt 39,336 B  sha256 a54d954ca9bd0759c96efdd16223ae82c84ce8d1ca9131d29995b1cc091280aa
+         （S21 两处拷贝「奇迹s21 / download」逐字节全等）。 -->
+    <None Include="..\Data\Skill\Formula.txt" Link="Data\Skill\Formula.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 强化技能表（第三十九轮）：记录 224 B = 头 8 dword + **40 槽值块** + 尾 8 dword；
+         值块与大师树**同一个公式空间**（type 3 = //SkillTree），但等级是 **1..40**（不是 20）。
+         访问器 sub_14028B6F0，三层 vector 索引 [Class][Skill][Group]。
+         ★★ 2026-11-01 代别/布局订正（缺口登记 §二-1 / §六-6 点名的 F 类问题）：
+           原版路径键 = [PathInfo] EnhanceSkillTree = Skill\EnhanceSkillTree\EnhanceSkillTree.xml
+           ⇒ 真件在**子目录**。此前的扁平件（..\Data\Skill\EnhanceSkillTree.xml）是 **S20.1-1 代**
+           （自印头 Version: S20.1-1 / Update: Sep/24/2024，639,207 B
+            sha256 7086ce378cb65320a013cbec253265396f8af4cd25a2c4f520527184b69f8782），
+           与同包 S21.1-2 子目录件（639,211 B
+            sha256 0baf9619fdca54478c7321ba9736b48a49e4450b47392f9b6054833a83375405，
+            两处 S21 包「奇迹s21 子目录 / MUS2026 子目录」逐字节全等）在**两行** <Skill> 上不同：
+             扁平 S20 件  Index=53 RequireSkill3=1167 · Index=63 RequireSkill3=1171
+             S21 子目录件  Index=53 RequireSkill3=1171 · Index=63 RequireSkill3=1169
+           ⇒ 装扁平件不报错、不空表，只让这两条强化链的**前置技能门**指向错技能。
+         两件都入（扁平件保留为「已知错代」对照件，DataAudit 已把 639,207 登记为 KnownWrongBytes）。 -->
+    <None Include="..\Data\Skill\EnhanceSkillTree.xml" Link="Data\Skill\EnhanceSkillTree.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Skill\EnhanceSkillTree\EnhanceSkillTree.xml" Link="Data\Skill\EnhanceSkillTree\EnhanceSkillTree.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 强化被动表 + MagicField 表（第四十四轮）：附属两表随强化主表走 Data\Skill\EnhanceSkillTree\ 子目录
+         （原版 [PathInfo] EnhanceSkillTreePassive / EnhanceSkillTreeMagicField 两键，编排器 sub_140440320）。
+         被动表记录 404 B = 头 4 dword + 9 条件 int + 两公式段（各 3 dword + 40 槽值块，type 3 同空间）；
+         访问器 sub_14028B790 线性扫判据 rec+4==group && rec+12==skill。
+         ★ 代别必须与主线一致：取 **S21（MUDevs Emulator FULL_BASE_S21.1-2）** 包的 EnhanceSkillTree 子目录。
+           EnhanceSkillTreePassive.xml    39,275 B  sha256 12d94ea500baf0a1175bbf8f083371a42efbe443581f45d8324b338e13292e50
+           EnhanceSkillTreeMagicField.xml  1,345 B  sha256 cf9044e7fab80d7f67d5d3b2fe98beb79554e000054209cc8ece82a87fee2fc7 -->
+    <None Include="..\Data\Skill\EnhanceSkillTree\EnhanceSkillTreePassive.xml" Link="Data\Skill\EnhanceSkillTree\EnhanceSkillTreePassive.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Skill\EnhanceSkillTree\EnhanceSkillTreeMagicField.xml" Link="Data\Skill\EnhanceSkillTree\EnhanceSkillTreeMagicField.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 传送表两件（第四十六轮）：CG 0x55 传送族与 Lua MoveObjectTo 门②的运行期判据料
+         （原版 [PathInfo] Gate / Move 两键，[ServerInfo] Move loaded successfully 块，sub_14043ECA0）。
+         Gate = 1000×56B 直索引（14×i32）；Move = 100×72B（MemScript 词法，* ⇒ −1）。
+         ★ 代别已验：MUPAK MUS2026 包与 S21 权威包同代（EnhanceSkillTree/Effect 哈希逐字对上）。
+           Gate.xml  SHA256 dada966b580ed68804927ebef1bacbcbbe2bdb91ac9f9f297298af637645ff68
+           Move.txt  SHA256 4f0e666a283bf86fb7435184c13462780ad51b9be7bb68b11a5347f3ae19ae60
+           MapAttribute.xml SHA256 b4eab7507914dcb0403c7d5c34b537bfe73fbd7a41d84c566aa9642f196d1c8f
+           ★ 碰撞位图刀（第五十轮）：MapAttribute.xml 与权威包逐字节同代（两边同 hash）；
+           Terrain\*.att 79 份随 XML 引用面入库（81 份被引中 TerrainNull/Terrain35 两包皆缺，
+           照原版 fopen 失败 = 空像放行；地图 34 常备三态像 PEACE/OCCUPIED/WAR 在权威包 Data\Terrain\）。
+           源包 = MUPAK MUS2026 SERVER\Data\Terrain\（同名 .att 与权威包抽验逐字同 hash）。 -->
+    <None Include="..\Data\Move\Gate.xml" Link="Data\Move\Gate.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Move\Move.txt" Link="Data\Move\Move.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Move\MapAttribute.xml" Link="Data\Move\MapAttribute.xml" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ★ P0 活动发奖统一出口（2026-10-31）：Manager 单件 + EventItemBag 目录（424 份单袋 XML）。
+         原版编排 sub_14043D440：sub_140388970 装 Manager（[PathInfo] EventItemBagManager），
+         再 FindFirstFile("EventItemBag\\*") 只对已登记下标调 sub_14037F690（[PathInfo] EventItemBag）。
+         数据源 = S21 权威包（MUDevs Emulator FULL_BASE_S21.1-2_13.03.2026\Data\）逐字节 cp：
+           EventItemBagManager.txt  36,219 B  sha256 3f0db701ee33cbbfb519710b6d4e1e2187f19a767c65eea2fe52eda8b75c9575
+           EventItemBag\*.xml       424 份 / 3,992,668 B（11 个下标各两份：100/101/196/200/201/202/203/291/294/295/311；
+                                     其中 7 个下标 400..406 未在 Manager 登记 ⇒ 运行期按原版 WARN 跳过）
+         ⚠ 缺件不崩（Load 记 WARN 空表）；自检按实测计数断言，防「静默空转」。 -->
+    <None Include="..\Data\EventItemBagManager.txt" Link="Data\EventItemBagManager.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\EventItemBag\**\*.xml" Link="Data\EventItemBag\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ★ G-29 实例服 0x9A 入场档位表（2026-10-31）：EventMapEntryInfoManager.xml。
+         sub_1402D35C0 的实例服分支用 sub_140209D60(...,1) 按玩家 Level+MasterLevel/职业求 EntryLevel；
+         本件 = 该函数的“事件 ID → 档位/等级/职业旗”数据源（BC ID=1 七档）。取 S21 权威包同件。 -->
+    <None Include="..\Data\Event\**\*.xml" Link="Data\Event\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- ★ G-29 排期数据生产者（2026-11-02）：Data\Event\BloodCastle.dat。
+         判据链：GameServerInfo - Path.dat 第 77 行 [PathInfo] BloodCastle = Event\BloodCastle.dat
+         ⇒ 原生 GS 确实打开该件；本仓此前误判「BC 时刻来自各活动自己的 .txt 而该件不在仓库」，
+         实测 FULL_BASE_S21.1-2_13.03.2026 与 MUPAK 两份厂商包同件（sha256 17ad11fe…201f6e72 / 1,561 B）。
+         件面：节 0 = Warning/Notify/Event/CloseTime（5/1/15/4min）· 节 1 = 12 行七列排期
+         （Year/Month/Day/DoW/Hour/Minute/Second，与 sub_140439110 的七入参同形）·
+         节 2/3 = 完场经验/金币对 · 节 4 = Gate/Statue NPC 耐久。
+         ⚠ 只登记已有读者的这一件；同族其余（DevilSquare/ChaosCastleSurvival/CastleDeepEvent …）
+         等各自消费腿落地再入库，避免「件装了但没人读」重新变成假装有数据面。 -->
+    <None Include="..\Data\Event\BloodCastle.dat" Link="Data\Event\BloodCastle.dat" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 碰撞位图（第五十轮）：79 份 .att 随 XML 引用面入库（通配）；见上方代别注。 -->
+    <None Include="..\Data\Terrain\*.att" Link="Data\Terrain\%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Lua 脚本部署件（第七十二轮）：Lua 桥接层的**运行期脚本根**。
+         GameServerHost.EnumerateScriptRootCandidates() 只查 BaseDirectory/Data/Scripts、
+         BaseDirectory/Scripts、cwd/Data/Scripts 三处，而此前本仓 GS 内一个 .lua 都没有、
+         csproj 也不复制 ⇒ 生产恒走「托管-only 模式（all hooks pass through）」降级支。
+         ★★ **代别陷阱（比前面几张表更狠）**：本仓 reference/ 里**只有 S20.2-3 一棵脚本树**，
+           而桥接层的规格对象是 **S21** —— 两代 69 vs 68 个文件里 **18 个同名文件字节不同**，
+           且差在**被断言的那几份**上：
+             ScriptCore.lua  S21 = 3,494 B  sha256 c9cc82c8799d9f154873aa755ad6a697…
+                             S20 = 5,491 B  sha256 395c1b0c9a823d2d…
+                             （S21 只实现 16 个 BridgeFunction_On*，S20 是 20 ——
+                               缺 MapChange / TradeStart / TradeConfirm / ValidateSkillUse）
+             LuaScript\Routes.lua 11,169 B  sha256 670845c3edc414c44160a500ad2d0f50…
+                             —— **S21 独有**，S20 侧根本不存在（ScriptMain.lua 第三个
+                               murequire 拉起它，并重定义含 OnPacketRecv 在内的五个钩子）
+           ⇒ 装 S20 那份**不会报错、不会空表**，只会让钩子面静默缺一半。
+         源包 = S21 权威包（奇迹 S21-1-2\…\MUPAK\MUS2026\SERVER\Data\Scripts），
+         69 个 .lua / 950,075 B；本目录只入 .lua（Documentation\ 的官方 API 文档未入）。
+         ⚠ Quest\ 44 个是**惰性加载**（脚本链只 murequire 5 个：Define / ScriptMain /
+           ScriptCore / Welcome / Routes）—— 实测去掉 Quest 仍 0 错误，但按「生产可跑」口径
+           一并入库，免得任务系统实装时再撞一次同样的降级。 -->
+    <None Include="..\Data\Scripts\**\*.lua" Link="Data\Scripts\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- NPC 商店数据（G-34，2026-10-29）：原版 PathInfo 键 `ShopManager=ShopManager.txt` +
+       `Shop\NNN - *.xml`。取 S21.1-2 原生包副本（build/ds-native-ab/…/native/Data）：
+       29 个店 XML（849 KB）+ ShopManager.txt（30 行，列 Index/MonsterClass/Map/X/Y）。
+       装载与消费见 `ShopTable.cs` / `GameServerHost.Shop.cs`；缺这两件时 0x30/0x32/0x33
+       只能退回「无商店模型」拒绝支。 -->
+  <ItemGroup>
+    <None Include="..\Data\ShopManager.txt" Link="Data\ShopManager.txt" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Data\Shop\**\*.xml" Link="Data\Shop\%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(HasVendorData)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+  </ItemGroup>
+
+</Project>

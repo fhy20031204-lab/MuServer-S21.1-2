@@ -1,0 +1,4 @@
+== MonsterSoulConverterWeeklyInfo ==
+WeeklyResetDate=1793842254 | L1len=16 | L2len=16 | L3len=16 | L4len=16 | L5len=16
+== ImperialGuardianRenewalWeeklyInfo ==
+WeeklyResetDate=1793842254 | MainAttribute=3

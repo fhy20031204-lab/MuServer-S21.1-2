@@ -1,0 +1,230 @@
+[
+ {
+  "batch": "DSM01",
+  "functions": 33,
+  "files": [
+   "S21-DataServer/src/Handlers/CQueryManagerHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM02",
+  "functions": 31,
+  "files": [
+   "S21-DataServer/src/Handlers/CGuildE0Handler.cs"
+  ]
+ },
+ {
+  "batch": "DSM03",
+  "functions": 27,
+  "files": [
+   "S21-DataServer/src/Handlers/CEventInventoryHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM04",
+  "functions": 25,
+  "files": [
+   "S21-DataServer/src/DataServerOptions.cs"
+  ]
+ },
+ {
+  "batch": "DSM05",
+  "functions": 25,
+  "files": [
+   "S21-DataServer/src/Handlers/CGap26Handlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM06",
+  "functions": 22,
+  "files": [
+   "S21-DataServer/src/Handlers/GuildFrames.cs"
+  ]
+ },
+ {
+  "batch": "DSM07",
+  "functions": 21,
+  "files": [
+   "S21-DataServer/src/Handlers/GuildRegistry.cs"
+  ]
+ },
+ {
+  "batch": "DSM08",
+  "functions": 20,
+  "files": [
+   "S21-DataServer/src/Handlers/CPentagramSystemHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM09",
+  "functions": 19,
+  "files": [
+   "S21-DataServer/src/DataServerHost.cs"
+  ]
+ },
+ {
+  "batch": "DSM10",
+  "functions": 21,
+  "files": [
+   "S21-DataServer/src/Handlers/CBattlePassHandler.cs",
+   "S21-DataServer/src/Handlers/CPersonalShopHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM11",
+  "functions": 24,
+  "files": [
+   "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs",
+   "S21-DataServer/src/Handlers/ItemDropLimitTable.cs",
+   "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM12",
+  "functions": 24,
+  "files": [
+   "S21-DataServer/src/Handlers/CBlockChatHandler.cs",
+   "S21-DataServer/src/Handlers/CSiege80Handlers2.cs",
+   "S21-DataServer/src/Handlers/CWingCoreHandler.cs",
+   "S21-DataServer/src/Repositories/IDbConnectionFactory.cs"
+  ]
+ },
+ {
+  "batch": "DSM13",
+  "functions": 17,
+  "files": [
+   "S21-DataServer/src/Handlers/CItemSerialHandler.cs",
+   "S21-DataServer/src/Handlers/BattlePassSchedule.cs",
+   "S21-DataServer/src/Handlers/CAccountLockoutHandler.cs",
+   "S21-DataServer/src/Handlers/CCashShop18Handler.cs"
+  ]
+ },
+ {
+  "batch": "DSM14",
+  "functions": 16,
+  "files": [
+   "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs",
+   "S21-DataServer/src/Handlers/CFamily0FHandlers2.cs",
+   "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs",
+   "S21-DataServer/src/Handlers/WarehouseHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM15",
+  "functions": 12,
+  "files": [
+   "S21-DataServer/src/Handlers/CCharacterListV2Handler.cs",
+   "S21-DataServer/src/Handlers/CCharacterSaveHandler.cs",
+   "S21-DataServer/src/Handlers/CFamily0FHandlers.cs",
+   "S21-DataServer/src/Handlers/CFavoriteWarpExtraHandlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM16",
+  "functions": 11,
+  "files": [
+   "S21-DataServer/src/Handlers/CLabyrinthHandler.cs",
+   "S21-DataServer/src/Handlers/CLoginChainHandlers.cs",
+   "S21-DataServer/src/WeeklyRollLoops.cs",
+   "S21-DataServer/src/Handlers/CArcaBattleF8Handlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM17",
+  "functions": 8,
+  "files": [
+   "S21-DataServer/src/Handlers/CCharacterCreateHandler.cs",
+   "S21-DataServer/src/Handlers/CCharacterSelectHandler.cs",
+   "S21-DataServer/src/Handlers/CGenericStubHandler.cs",
+   "S21-DataServer/src/Handlers/CGremoryCaseWriteHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM18",
+  "functions": 8,
+  "files": [
+   "S21-DataServer/src/Handlers/CHeartbeatHandler.cs",
+   "S21-DataServer/src/Handlers/CHuntingEtcHandlers.cs",
+   "S21-DataServer/src/Handlers/CRenameHandler.cs",
+   "S21-DataServer/src/Handlers/CSiegeInfoHandlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM19",
+  "functions": 8,
+  "files": [
+   "S21-DataServer/src/Handlers/CharacterCore.cs",
+   "S21-DataServer/src/Handlers/CharacterSaveLayout.cs",
+   "S21-DataServer/src/Handlers/HeadDispatcher.cs",
+   "S21-DataServer/src/Handlers/LabyrinthSettlement.cs"
+  ]
+ },
+ {
+  "batch": "DSM20",
+  "functions": 7,
+  "files": [
+   "S21-DataServer/src/Handlers/RegistrationPushFrames.cs",
+   "S21-DataServer/src/Handlers/SqlBind.cs",
+   "S21-DataServer/src/ServerLog.cs",
+   "S21-DataServer/src/GameServerSlotTable.cs"
+  ]
+ },
+ {
+  "batch": "DSM21",
+  "functions": 4,
+  "files": [
+   "S21-DataServer/src/Handlers/CAMSDataHandler.cs",
+   "S21-DataServer/src/Handlers/CAnniversaryFamilyHandler.cs",
+   "S21-DataServer/src/Handlers/CArcaBattleHandler.cs",
+   "S21-DataServer/src/Handlers/CBattleCoreHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM22",
+  "functions": 4,
+  "files": [
+   "S21-DataServer/src/Handlers/CCashShopInventoryHandler.cs",
+   "S21-DataServer/src/Handlers/CCashShopPeriodicHandler.cs",
+   "S21-DataServer/src/Handlers/CCharacterAccountQueryHandler.cs",
+   "S21-DataServer/src/Handlers/CCharacterDeleteHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM23",
+  "functions": 4,
+  "files": [
+   "S21-DataServer/src/Handlers/CCharacterListHandler.cs",
+   "S21-DataServer/src/Handlers/CEnhanceSkillTreeHandler.cs",
+   "S21-DataServer/src/Handlers/CEventChipsHandler.cs",
+   "S21-DataServer/src/Handlers/CFinalGapHandlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM24",
+  "functions": 4,
+  "files": [
+   "S21-DataServer/src/Handlers/CGameIdReorderHandler.cs",
+   "S21-DataServer/src/Handlers/CITLHandlers.cs",
+   "S21-DataServer/src/Handlers/CMuRummyMngHandler.cs",
+   "S21-DataServer/src/Handlers/CPlayTimeEventHandler.cs"
+  ]
+ },
+ {
+  "batch": "DSM25",
+  "functions": 4,
+  "files": [
+   "S21-DataServer/src/Handlers/CQuestHandler.cs",
+   "S21-DataServer/src/Handlers/CQuestKillCountSaveHandler.cs",
+   "S21-DataServer/src/Handlers/CRestoreOfflineListHandler.cs",
+   "S21-DataServer/src/Handlers/CSiegeMiscHandlers.cs"
+  ]
+ },
+ {
+  "batch": "DSM26",
+  "functions": 2,
+  "files": [
+   "S21-DataServer/src/Handlers/CWingExchangeHandler.cs",
+   "S21-DataServer/src/Handlers/SqlTemplateHandler.cs"
+  ]
+ }
+]

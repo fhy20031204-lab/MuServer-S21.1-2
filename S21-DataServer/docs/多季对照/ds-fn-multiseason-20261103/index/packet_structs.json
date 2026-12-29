@@ -1,0 +1,504 @@
+{
+ "seasons": {
+  "s95": {
+   "聊天好友": {
+    " structs": 44,
+    "max_fields": 1,
+    "sample": [
+     "_IMAGEHLP_CBA_READ_MEMORY",
+     "MEMO_HEADER",
+     "MEMO_SEND_HEADER"
+    ]
+   },
+   "活动": {
+    " structs": 33,
+    "max_fields": 8,
+    "sample": [
+     "PMSG_ANS_BLOODCASTLESCORE_5TH",
+     "PMSG_ANS_EVENTUSERSCORE",
+     "PMSG_ANS_BLOODCASTLE_ENTERCOUNT"
+    ]
+   },
+   "角色": {
+    " structs": 9,
+    "max_fields": 1,
+    "sample": [
+     "SDHP_CHARLIST",
+     "PMSG_CHARLIST",
+     "SDHP_CHARLISTCOUNT"
+    ]
+   },
+   "任务": {
+    " structs": 6,
+    "max_fields": 1,
+    "sample": [
+     "_REQUEST_CMD",
+     "SDHP_DBCHARINFOREQUEST",
+     "SDHP_REQUEST_PETITEM_INFO"
+    ]
+   },
+   "仓库": {
+    " structs": 6,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_GETWAREHOUSEDB_SAVE",
+     "SDHP_GETWAREHOUSEDB_RESULT",
+     "SDHP_GETWAREHOUSEDB"
+    ]
+   },
+   "物品": {
+    " structs": 65,
+    "max_fields": 1,
+    "sample": [
+     "PMSG_INVENTORYLIST",
+     "Request_PetItem_Info",
+     "Recv_PetItem_Info"
+    ]
+   },
+   "技能": {
+    " structs": 2,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_SKILLKEYDATA_SEND",
+     "SDHP_SKILLKEYDATA"
+    ]
+   },
+   "宠物": {
+    " structs": 8,
+    "max_fields": 1,
+    "sample": [
+     "Request_PetItem_Info",
+     "Recv_PetItem_Info",
+     "PMSG_UBF_COPY_PETITEM"
+    ]
+   },
+   "攻城": {
+    " structs": 21,
+    "max_fields": 8,
+    "sample": [
+     "PMSG_ANS_BLOODCASTLESCORE_5TH",
+     "PMSG_ANS_BLOODCASTLE_ENTERCOUNT",
+     "PMSG_REQ_BLOODCASTLE_ENTERCOUNT"
+    ]
+   },
+   "公会": {
+    " structs": 97,
+    "max_fields": 1,
+    "sample": [
+     "_stABWinGuildInfoDS",
+     "_stGuildUnderMember",
+     "_stCancelGuildNames"
+    ]
+   },
+   "冰风谷": {
+    " structs": 6,
+    "max_fields": 0,
+    "sample": [
+     "CWP_REQ_CRYWOLFSYNC",
+     "CWP_ANS_CRYWOLFSYNC",
+     "CWP_REQ_CRYWOLFINFOLOAD"
+    ]
+   },
+   "商城": {
+    " structs": 32,
+    "max_fields": 1,
+    "sample": [
+     "ISHOP_ITEMLIST",
+     "ISHOP_ITEM_PACKAGE",
+     "PSHOP_ITEMVALUE_INFO_DS"
+    ]
+   },
+   "战场": {
+    " structs": 16,
+    "max_fields": 1,
+    "sample": [
+     "_stArcaBattleMarkTopRankDS",
+     "ISHOP_CHARCARD_BUY",
+     "_tagPMSG_REQ_ARCA_BATTLE_GUILD_JOIN_DS"
+    ]
+   },
+   "阵营": {
+    " structs": 25,
+    "max_fields": 1,
+    "sample": [
+     "GENS_USER",
+     "_tagGENS_RANKING",
+     "_tagPMSG_GENS_MEMBER_VIEWPORT_INFO"
+    ]
+   },
+   "匹配": {
+    " structs": 40,
+    "max_fields": 1,
+    "sample": [
+     "_stGuildMatchingList",
+     "_stGuildMatchingAllowListDB",
+     "_stReqGuildMatchingList"
+    ]
+   },
+   "_struct_total": 659
+  },
+  "s12": {
+   "聊天好友": {
+    " structs": 44,
+    "max_fields": 1,
+    "sample": [
+     "_IMAGEHLP_CBA_READ_MEMORY",
+     "MEMO_HEADER",
+     "MEMO_SEND_HEADER"
+    ]
+   },
+   "活动": {
+    " structs": 35,
+    "max_fields": 8,
+    "sample": [
+     "PMSG_ANS_BLOODCASTLESCORE_5TH",
+     "PMSG_ANS_EVENTUSERSCORE",
+     "PMSG_ANS_BLOODCASTLE_ENTERCOUNT"
+    ]
+   },
+   "角色": {
+    " structs": 9,
+    "max_fields": 1,
+    "sample": [
+     "SDHP_CHARLIST",
+     "PMSG_CHARLIST",
+     "SDHP_CHARLISTCOUNT"
+    ]
+   },
+   "任务": {
+    " structs": 6,
+    "max_fields": 1,
+    "sample": [
+     "_REQUEST_CMD",
+     "SDHP_DBCHARINFOREQUEST",
+     "SDHP_REQUEST_PETITEM_INFO"
+    ]
+   },
+   "仓库": {
+    " structs": 6,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_GETWAREHOUSEDB_SAVE",
+     "SDHP_GETWAREHOUSEDB_RESULT",
+     "SDHP_GETWAREHOUSEDB"
+    ]
+   },
+   "物品": {
+    " structs": 65,
+    "max_fields": 1,
+    "sample": [
+     "PMSG_INVENTORYLIST",
+     "Request_PetItem_Info",
+     "Recv_PetItem_Info"
+    ]
+   },
+   "技能": {
+    " structs": 2,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_SKILLKEYDATA_SEND",
+     "SDHP_SKILLKEYDATA"
+    ]
+   },
+   "宠物": {
+    " structs": 8,
+    "max_fields": 1,
+    "sample": [
+     "Request_PetItem_Info",
+     "Recv_PetItem_Info",
+     "PMSG_UBF_COPY_PETITEM"
+    ]
+   },
+   "攻城": {
+    " structs": 21,
+    "max_fields": 8,
+    "sample": [
+     "PMSG_ANS_BLOODCASTLESCORE_5TH",
+     "PMSG_ANS_BLOODCASTLE_ENTERCOUNT",
+     "PMSG_REQ_BLOODCASTLE_ENTERCOUNT"
+    ]
+   },
+   "公会": {
+    " structs": 97,
+    "max_fields": 1,
+    "sample": [
+     "_stABWinGuildInfoDS",
+     "_stGuildUnderMember",
+     "_stCancelGuildNames"
+    ]
+   },
+   "冰风谷": {
+    " structs": 6,
+    "max_fields": 0,
+    "sample": [
+     "CWP_REQ_CRYWOLFSYNC",
+     "CWP_ANS_CRYWOLFSYNC",
+     "CWP_REQ_CRYWOLFINFOLOAD"
+    ]
+   },
+   "商城": {
+    " structs": 32,
+    "max_fields": 1,
+    "sample": [
+     "ISHOP_ITEMLIST",
+     "ISHOP_ITEM_PACKAGE",
+     "PSHOP_ITEMVALUE_INFO_DS"
+    ]
+   },
+   "战场": {
+    " structs": 16,
+    "max_fields": 1,
+    "sample": [
+     "_stArcaBattleMarkTopRankDS",
+     "ISHOP_CHARCARD_BUY",
+     "_tagPMSG_REQ_ARCA_BATTLE_GUILD_JOIN_DS"
+    ]
+   },
+   "阵营": {
+    " structs": 25,
+    "max_fields": 1,
+    "sample": [
+     "GENS_USER",
+     "_tagGENS_RANKING",
+     "_tagPMSG_GENS_MEMBER_VIEWPORT_INFO"
+    ]
+   },
+   "匹配": {
+    " structs": 40,
+    "max_fields": 1,
+    "sample": [
+     "_stGuildMatchingList",
+     "_stGuildMatchingAllowListDB",
+     "_stReqGuildMatchingList"
+    ]
+   },
+   "_struct_total": 663
+  },
+  "s13": {
+   "公会": {
+    " structs": 77,
+    "max_fields": 1,
+    "sample": [
+     "CSP_GUILDREGINFO",
+     "CSP_CALCREGGUILDLIST",
+     "CSP_CSGUILDUNIONINFO"
+    ]
+   },
+   "战场": {
+    " structs": 2,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_ARCA_BATTLE_GUILD_MASTER_REGISTER_RECV",
+     "SDHP_ARCA_BATTLE_GUILD_MEMBER_REGISTER_RECV"
+    ]
+   },
+   "商城": {
+    " structs": 29,
+    "max_fields": 9,
+    "sample": [
+     "SDHP_CASH_SHOP_ITEM_NUM_SEND",
+     "SDHP_CASH_SHOP_ITEM_USE_SEND",
+     "SDHP_CASH_SHOP_PERIODIC_ITEM1"
+    ]
+   },
+   "物品": {
+    " structs": 60,
+    "max_fields": 9,
+    "sample": [
+     "SDHP_CASH_SHOP_ITEM_NUM_SEND",
+     "SDHP_CASH_SHOP_ITEM_USE_SEND",
+     "SDHP_CASH_SHOP_PERIODIC_ITEM1"
+    ]
+   },
+   "攻城": {
+    " structs": 22,
+    "max_fields": 1,
+    "sample": [
+     "CASTLE_DATA",
+     "CSP_ANS_CASTLEDATA",
+     "CSP_REQ_CASTLEDATA"
+    ]
+   },
+   "角色": {
+    " structs": 17,
+    "max_fields": 1,
+    "sample": [
+     "CHARACTER_INFO",
+     "SDHP_CHARACTER_LIST",
+     "SDHP_CHARACTER_LIST_RECV"
+    ]
+   },
+   "聊天好友": {
+    " structs": 32,
+    "max_fields": 1,
+    "sample": [
+     "FHP_FRIENDLIST",
+     "FHP_FRIENDLIST_REQ",
+     "FHP_FRIEND_STATE_C"
+    ]
+   },
+   "宠物": {
+    " structs": 6,
+    "max_fields": 1,
+    "sample": [
+     "SDHP_PET_ITEM_INFO1",
+     "SDHP_PET_ITEM_INFO_SAVE",
+     "SDHP_PET_ITEM_INFO2"
+    ]
+   },
+   "冰风谷": {
+    " structs": 5,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_CRYWOLF_SYNC_RECV",
+     "SDHP_CRYWOLF_INFO_RECV",
+     "SDHP_CRYWOLF_INFO_SAVE_RECV"
+    ]
+   },
+   "活动": {
+    " structs": 19,
+    "max_fields": 1,
+    "sample": [
+     "SDHP_LUCKY_ITEM1",
+     "SDHP_LUCKY_ITEM_SAVE",
+     "SDHP_LUCKY_ITEM2"
+    ]
+   },
+   "任务": {
+    " structs": 11,
+    "max_fields": 1,
+    "sample": [
+     "NEW_QUEST_WORLD_LIST",
+     "SDHP_GUILDMEMBER_INFO_REQUEST",
+     "SDHP_NEW_QUEST_WORLD_RECV"
+    ]
+   },
+   "阵营": {
+    " structs": 12,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_GENS_SYSTEM_INSERT_RECV",
+     "SDHP_GENS_SYSTEM_DELETE_RECV",
+     "SDHP_GENS_SYSTEM_MEMBER_RECV"
+    ]
+   },
+   "匹配": {
+    " structs": 45,
+    "max_fields": 1,
+    "sample": [
+     "SDHP_GUILD_MATCHING_LIST",
+     "SDHP_GUILD_MATCHING_JOIN_LIST",
+     "GUILD_MATCHING_INFO"
+    ]
+   },
+   "技能": {
+    " structs": 6,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_MASTER_SKILL_TREE_RECV",
+     "SDHP_MASTER_SKILL_TREE_SAVE_RECV",
+     "SDHP_MASTER_SKILL_TREE_SEND"
+    ]
+   },
+   "仓库": {
+    " structs": 4,
+    "max_fields": 0,
+    "sample": [
+     "SDHP_WAREHOUSE_ITEM_RECV",
+     "SDHP_WAREHOUSE_ITEM_SAVE_RECV",
+     "SDHP_WAREHOUSE_ITEM_SEND"
+    ]
+   },
+   "_struct_total": 429
+  },
+  "s16": {
+   "公会": {
+    " structs": 4,
+    "max_fields": 0,
+    "sample": [
+     "ArkaWarGuild",
+     "GuildCreateData",
+     "GuildMatchingJoinInfo"
+    ]
+   },
+   "角色": {
+    " structs": 2,
+    "max_fields": 0,
+    "sample": [
+     "CharacterData",
+     "CharacterCreateData"
+    ]
+   },
+   "匹配": {
+    " structs": 1,
+    "max_fields": 0,
+    "sample": [
+     "GuildMatchingJoinInfo"
+    ]
+   },
+   "_struct_total": 7
+  }
+ },
+ "ours": {
+  "公会": {
+   "cs_files": 42,
+   "size_consts": 30
+  },
+  "任务": {
+   "cs_files": 76,
+   "size_consts": 47
+  },
+  "物品": {
+   "cs_files": 94,
+   "size_consts": 38
+  },
+  "角色": {
+   "cs_files": 116,
+   "size_consts": 45
+  },
+  "聊天好友": {
+   "cs_files": 137,
+   "size_consts": 68
+  },
+  "攻城": {
+   "cs_files": 29,
+   "size_consts": 8
+  },
+  "冰风谷": {
+   "cs_files": 2,
+   "size_consts": 0
+  },
+  "仓库": {
+   "cs_files": 22,
+   "size_consts": 9
+  },
+  "宠物": {
+   "cs_files": 13,
+   "size_consts": 2
+  },
+  "商城": {
+   "cs_files": 27,
+   "size_consts": 18
+  },
+  "活动": {
+   "cs_files": 37,
+   "size_consts": 10
+  },
+  "技能": {
+   "cs_files": 30,
+   "size_consts": 18
+  },
+  "阵营": {
+   "cs_files": 9,
+   "size_consts": 2
+  },
+  "战场": {
+   "cs_files": 25,
+   "size_consts": 4
+  },
+  "匹配": {
+   "cs_files": 7,
+   "size_consts": 2
+  }
+ }
+}

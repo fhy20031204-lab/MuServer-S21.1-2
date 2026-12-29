@@ -1,0 +1,13 @@
+{
+ "binary": 105,
+ "ours": 106,
+ "binary_only": [
+  "WZ_SAVEITLGUILDPOINT",
+  "WZ_SAVEITLUSERPOINT"
+ ],
+ "ours_only": [
+  "WZ_CS_",
+  "WZ_CS_GUILDSET",
+  "WZ_GET"
+ ]
+}

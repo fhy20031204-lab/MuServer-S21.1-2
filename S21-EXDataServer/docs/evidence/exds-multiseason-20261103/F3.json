@@ -1,0 +1,2015 @@
+{
+  "face": "F3-队伍匹配",
+  "verdicts": {
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyMatchingFamilyAsync@22": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore(0xA4 case)"
+        ],
+        "verdict": "有差",
+        "diff": "分派同为 0xA4 外层头 + switch(sub) 且无 default；S9.5 只有 0x00-0x07/0x11/0x12 十个子码，0x13/0x15/0x16/0x17/0x18 为 S21 新增，且 S9.5 的 0x12 是组队聊天（同码异义）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::ProtocolCore(0xA4 case)"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5;子码覆盖与 0x12 语义差异同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServerProtocol.cpp::DataServerProtocolCore(0x29 case)@401"
+        ],
+        "verdict": "有差",
+        "diff": "S13 族头为 0x29、子码 0x00-0x06 与 0x30(成员数保存)，无 0x07/0x11-0x18；分派结构同为外层头+switch(sub)",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:401-427"
+      },
+      "overall": "有差",
+      "severity": "低",
+      "note": "分派器结构三季同构（族头+子码 switch、无 default 兜底）；差异只在各代子码覆盖面与 0x12 语义（S9.5/S12=聊天转发，S21 原生=148B 成员同步）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyCreateAsync@90": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegWantedPartyMember"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5 无 -2 门（重复建队 CPartyMatchingData::CreateParty 只记日志仍回 0），且要求 GetFriendMaster(队长) 在线否则静默返回；DDL 为 21 参 IGC_InsertPartyMatchingList（含 HuntingGround/WantedClass/7 细分字节）；无 PartyRenewalMemberList/PartyRenewaInfo 写。主侧按原生 11FD0/E960：-1 空名、-2 已在队或已有等待行（-2 门比原生三段与更严=EX-A08 已登记）、13 参 WZ DDL、两表+LastUseDateTime、FB90 快照",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4520-4559"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegWantedPartyMember"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4577-4616"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingInsertRecv@324"
+        ],
+        "verdict": "有差",
+        "diff": "S13 纯内存：重复建队回 0xFFFFFFFE，无任何 SQL/表写，ServerCode 取自 GS 连接，无快照广播",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:324-380"
+      },
+      "overall": "有差",
+      "severity": "中",
+      "note": "建队职责三季都有；S21 代新增 -2 门与 PartyRenewa 两表（主侧随原生，EX-A09 已修、EX-A08 登记不修）；S9.5 静默吞未在线建队，S13 全内存无持久化。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyListAsync@174": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "同为 全量/关键词/可加入 三 proc 三选一 + 每页 6 + 总数两 proc + ceil 总页；S9.5 条目多 HuntingGround/WantedClass/7 细分/LeaderChannel/LeaderLevel/LeaderClass（跨代独有字段仅说明）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4561-4657"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4618-4709"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingListRecv@382",
+          "DataServer/PartyMatching.cpp::CPartyMatching::GeneratePartyMatchingList@244"
+        ],
+        "verdict": "有差",
+        "diff": "S13 只按关键词过滤（请求里的 Level/Class/GensType 入参被忽略，无可加入过滤），MaxPage 按全表容量而非过滤后总数；内存版无 SQL",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:382-412/244-292"
+      },
+      "overall": "有差",
+      "severity": "低",
+      "note": "分页列表职责三季同构；S13 缺可加入（等级/职业/基因）过滤为门差异；S9.5/S12 多出的条目字段属跨代形状。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyJoinAsync@254": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5 门序：-4 只查等待行（无『已在任意队』腿）、无等级容差 -3 门、随机腿无队长节点回 -2 早退（主侧/原生 11620:278-280 仍插行回 0）、密码全串比较（原生截 4 字符）、插行 5 参（主侧 7 参含 JoinType/尾字节）；-5 自加入、-7 等待行满 10、-2 直连腿、AcceptType=1 自动接受腿、成功后 0xA4/08 通知一致",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4659-4873"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4716-4930"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinInsertRecv@414"
+        ],
+        "verdict": "有差",
+        "diff": "S13 内存版：随机腿按服/等级/职业/基因在内存过滤，无 -7（等待 10 上限）门、无等级容差门、-4 只查申请缓存；ApprovalType=1 只通知申请人不入队（S13 无 DS 名册）；结果码为负 32 位枚举",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:414-489"
+      },
+      "overall": "有差",
+      "severity": "中",
+      "note": "申请入队职责三季同构；主侧门序与 S21 原生 11620 逐支一致（2026-11-03 复核轮结论），与旧季差在 S21 新增的容差门、-4 双腿、4 字符截断密码与 7 参插行。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::AutoAcceptPartyJoinAsync@481": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::AutoAddPartyMember",
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::FixAddPartyMember"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5 要求队长与申请人节点都在线否则静默返回（主侧/原生 127D0:30-38 用帧 dword@32 物化申请人）；队伍缺失时 S9.5 回 -3、主侧回 44B 拒绝帧（原生该路径 [4..7] 未初始化，主侧写 -1 属总账 A/B 口径）；S9.5 多发同服 0xA4/10 修正帧；S21 的 node+8 助手开关门（为 0 才双发）S9.5 无",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5333-5397/5398-5408"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::AutoAddPartyMember",
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::FixAddPartyMember"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5390-5465"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无自动接受入队腿（ApprovalType=1 只发 0x29/07 通知，无 DS 名册可入）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:481-488"
+      },
+      "overall": "有差",
+      "severity": "中",
+      "note": "与原生 127D0 逐支一致（空名早退、队长解析、E180 门、-1/-2 不改人数、队长先申请人后、FB90 必发）；与 S9.5 差在离线兜底、0xA4/10 与助手开关。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::BuildPartyDetailFrameAsync@570": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateList"
+        ],
+        "verdict": "一致",
+        "diff": "同为按申请人名查等待行回队长+结果；主侧多队长在线态字节、PassWordInfo 的 Title/UsePassWord/GensType 与 JoinType（S21 原生 111D0 字段，跨代独有）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4874-4913"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4931-4970"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinInfoRecv@491"
+        ],
+        "verdict": "一致",
+        "diff": "同为『我的申请对应哪个队长』查询；S13 内存版只回 LeaderName+LeaderServerCode，无在线态/标题/密码字段",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:491-519"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/03 查询职责三季同构；主侧字段集随原生（缺列 -1 哨兵、0xFF 在线态按 111D0）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyDetailAsync@615": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateList"
+        ],
+        "verdict": "一致",
+        "diff": "薄封装，构建职责见 BuildPartyDetailFrameAsync 行",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4874-4913"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4931-4970"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinInfoRecv@491"
+        ],
+        "verdict": "一致",
+        "diff": "同构薄封装",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:491-519"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/03 请求入口三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyMemberListAsync@630": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateListLeader"
+        ],
+        "verdict": "一致",
+        "diff": "同为按队长取等待者列表（上限 10）；S9.5 记录只有 Name/Class/MemberLevel（JoinType@+16 为 S21 新增字段）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4915-4944"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateListLeader"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4972-5001"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinListRecv@521",
+          "DataServer/PartyMatching.cpp::CPartyMatching::GeneratePartyMatchingJoinList@294"
+        ],
+        "verdict": "一致",
+        "diff": "S13 内存版按 LeaderName 收集申请（Name/Class/Level），无 10 上限、无 JoinType",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:521-547/294-322"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/04 队长申请列表三季同构（145D0 硬上限 10 为 S21 原生值）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyApproveAsync@662": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAcceptMemberJoin"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5：目标离线回 -1 后不删等待行（主侧/原生 102E0:319 无条件删）、拒绝腿无 0xA4/04 重推、无 Flag13 无节点建队腿（S21 E960）、多同服 0xA4/10；AddPartyMember 的 -1/-4/-2 门、双端 44B 应答、成员数改写（非 0 才改）、名单广播一致",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4945-5056"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAcceptMemberJoin"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5002-5113"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinAcceptRecv@549"
+        ],
+        "verdict": "有差",
+        "diff": "S13 审批只回执+对申请人发 0x29/07 通知：不删申请行、不入队、不改人数（无 DS 名册）；申请或队长任一缺失回 0xFFFFFFFF",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:549-583"
+      },
+      "overall": "有差",
+      "severity": "中",
+      "note": "审批职责三季同构；主侧按原生 102E0 全门序（EX-A03/A04/A05 已修）；S13 的申请行审批后仍留在缓存，属该代结构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::SilentApproveAsync@814": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAcceptMemberJoin"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 btAlreadyParty=1 腿同为只入队+改人数、不发帧不删等待行",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4976-4995"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAcceptMemberJoin"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5033-5050"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无静默入队腿",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:549-583"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "静默腿与 S9.5 的 btAlreadyParty 腿等价（102E0:320-358 同构）；S13 无此腿。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::EnqueuePartyMemberAsync@863": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CPartyMatchingData::AddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "门集一致（无队伍 -1 / 已在队 -4 / 五槽满 -2 / 成功 0 并填充槽位）；主侧成功路径多 PartyRenewalMemberList upsert（S21 15D40）与交接标记；E180:41-42 会话字节==1 时状态字节写 200 的覆盖语义未证，按总账 A/B 口径不判差",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5623-5682"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CPartyMatchingData::AddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5（DelPartyMember 少一行日志）",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5680-5739"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无入队/名册概念",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "唯一入队路径（原生 E180）的门序与 S9.5 AddPartyMember 同构；成员行 upsert 为 S21 代新增副作用。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::CreatePartyFromApprovalAsync@914": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "审批帧 Flag13 建队（原生 102E0:223-234→E960：建节点+成员行+PartyRenewaInfo）；S9.5/S12 审批无建队腿（AddPartyMember 无队只回 -1），S13 无表写",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4945-4995"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5：无审批建队腿",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5002-5050"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 审批不建任何东西",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:549-583"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 代新增职责（原生 102E0 Flag13 腿），主侧随原生；S21 原生已有，主侧与原生的对合见现状总账 EX-A05。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::WritePartyRenewaInfoAsync@942": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "PartyRenewaInfo 的 INSERT/UPDATE+LastUseDateTime（原生 E960:157-186）为 S21 代表；S9.5/S12 建队仅写 IGC_InsertPartyMatchingList，无此类表",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4520-4548"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4577-4612"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 全内存，无表",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:124-144"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 E960 后半，主侧随原生（EX-A09 修复载体）；三季均无同构表写。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::SendPartyWaitMemberListAsync@974": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateListLeader"
+        ],
+        "verdict": "一致",
+        "diff": "构建逻辑同 0xA4/04（WZ_GetPartyMatchingWaitListForLeader、10 上限）；S9.5 只在 0xA4/04 调用，无拒绝腿/0x17 借用点",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4915-4944"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateListLeader"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4972-5001"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinListRecv@521"
+        ],
+        "verdict": "一致",
+        "diff": "S13 内存版同职责",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:521-547"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "可复用发送器（0xA4/04、0xA4/05 拒绝腿、0xA4/17 三处借用）；借用点差异在各自调用行判定。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::CancelWaitingApplicantsAsync@1006": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching",
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDeletePartyUser"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5 把两半拆在两处：解散腿（0xA4/06 type=0）只对在线等待者发 0xA4/06(result=1) 不删行；删队腿（0xA4/07 队长支）只删行不通知。主侧/原生 F620 对在线等待者删行+通知、离线者留行",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5118-5150/5240-5262"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching",
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDeletePartyUser"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5175-5207/5297-5319"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::RemovePartyMatchingJoinInfoNotifyAll@229"
+        ],
+        "verdict": "有差",
+        "diff": "S13 对该队长全部申请人只发 0x29/07(result=2) 通知、不删申请行",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:229-242"
+      },
+      "overall": "有差",
+      "severity": "低",
+      "note": "『清理某队全部等待者』职责三季都有；主侧=原生 F620（删+通知在线者），S9.5/S12 通知与删除分家，S13 只通知。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyCancelAsync@1045": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5/S12：type≠0 腿=删等待行+若在队则 DelPartyMember+人数改写+名单重推，type=0 腿区分成员退出（DelPartyMember+人数）与队长解散（通知在连成员+删队+通知等待者），且按 MASTER 名找队。主侧 flag=1 只删等待行（缺原生 10A80:48-61 的 F190+人数+FB90）；flag=0 用 FindByMember——成员请求也解散全队（原生按队长名找队、非队长只回 -1），无 10A80:145-179 的等待者删行+通知，应答 result 恒 0（原生 -1/1/2）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5057-5173"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5114-5230"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinCancelRecv@585"
+        ],
+        "verdict": "有差",
+        "diff": "S13 type=0 删招募+通知全部申请人（不删申请行）、type≠0 删申请行；无 DS 名册/人数/快照面",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:585-651"
+      },
+      "overall": "有差",
+      "severity": "高",
+      "note": "原生 10A80 双腿对照出主侧两处实差（本轮新发现，见 defects）：flag=1 缺名册移除+人数改写+快照、flag=0 成员可解散全队+缺等待者清理。todo 由 defects 承载。",
+      "todo": "S21-EXDataServer/src/EXDataServerHost.Party.cs:1053 flag=1 腿补 F190 式移除（清槽+成员数-1+DELETE PartyRenewalMemberList WHERE Name）+WZ_UpdatePartyMatchingMemberCount+FB90；:1063 flag=0 腿改按队长名解析（非队长回 result=-1），队长腿补在线等待者删行+0xA4/06 通知，result 按 -1/1/2 回"
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyChangeLeaderAsync@1095": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDeletePartyUser"
+        ],
+        "verdict": "有差",
+        "diff": "S9.5 队长退出=一律解散（删招募行+广播空名单+删队+0xA4/06 通知队长+删全部等待行不通知），无继任提升腿；主侧/原生 FF30 队长腿先试 E5F0 提升改名（PartyRenewaInfo/MemberList 改名、槽对换、WZ_UpdatePartyMatchingList），无继任才解散并 F620；成员腿两者同为移除+人数+广播，主侧多 0xA4/14 全员通知与成员行 DELETE（S21 表）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5174-5297"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDeletePartyUser"
+        ],
+        "verdict": "有差",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5231-5354"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无移除成员/转让队长支（只有 0x29/06 取消）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:585-651"
+      },
+      "overall": "有差",
+      "severity": "中",
+      "note": "0xA4/07 与原生 FF30 逐支一致（N-8 解散清理已修）；与 S9.5 的实质差是『队长退出=解散』vs『先提升继任』。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::SendChangeLeaderNotifyAsync@1263": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "原生 F7A0 的 0xA4/14（C1 14 A4 14）全员变动通知帧（GS 转 C1 10 EF 10）；S9.5/S12 只对当事双方回 0xA4/07，无全员帧；S13 无此帧",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5174-5297"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5355-5359"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无变动通知帧",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:549-583"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 F7A0 职责，主侧随原生；S21 原生已有，主侧与原生的对合见现状总账。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartySnapshotRequestAsync@1285": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqSendPartyMemberList",
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "同为按名触发 0xA4/11 名单广播；S9.5 请求带队长名、主侧按任一成员名 F490 解析（原生 3FC0 内联同构）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5298-5302/5409-5458"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqSendPartyMemberList",
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5355-5359/5466-5515"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无名册快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/11 请求触发的名单广播三季（有该职责的两季）同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartySyncAsync@1306": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5/S12 无成员同步（其 0xA4/12 是组队聊天转发 GDSendChatMsgPartyMatching：63 字节文本群发，同码异义不作对应，见证据）；S21 原生 0xA4/12=148B 成员同步（按 [4..7] 队序列号回填 [4]/[8] 后逐连接槽转发）。S9.5 聊天职责在 S21/主侧无落点",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5303-5332"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5360-5389"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无成员同步帧",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:401-427"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 代把 0xA4/12 从聊天改为成员同步；主侧随原生（发不出帧仅计数告警为宿主自检增强）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyMemberOfflineAsync@1334": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5/S12 无 0xA4/13 帧；其等价清理走 GDCharCloseRecv→DisconnectMember（清槽连接位、空队自动解散+删招募行、删等待行，见证据），无队长移交语义。主侧/原生 122F0 为 GS 通知帧+队长离线移交（WZ_UpdatePartyMatchingList+PartyRenewaInfo 改名+槽对换）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:632-652/5757-5800"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:640-660/5814-5850"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无离线通知帧（清理挂在 ServerManager 断链：ClearPartyMatchingInfo/JoinInfo）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:19-59"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "0xA4/13（含队长移交）为 S21 代新增；S9.5 的等价清理在断链清扫且语义为自动解散。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyRecruitInfoAsync@1389": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/15（T_PartyMatchingRecruitInfo 按名读招募）为 S21 代新增；S9.5/S12 无此子码无此表；S13 列表应答携带部分招募字段但无按名查询",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无按名招募查询",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:382-412"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 12570 职责，主侧随原生（内存缓存优先+落库回填为宿主增强）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::LoadRecruitInfoAsync@1408": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "SELECT * FROM T_PartyMatchingRecruitInfo WHERE Name=… 为 S21 代言料（12570:41），三季无此表",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 招募在内存 map",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:61-80"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "同上，S21 代新增。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::LoadPartyPasswordInfoAsync@1435": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "同为 GetPartyMatchingPassWordInfo 读 PassWord/UsePassWord/AcceptType；S9.5 随机腿只读 AcceptType（原生随机腿还读 Title/密码，主侧随原生全读）；缺列 -1 哨兵为原生约定",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4730-4735/4781-4796"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4787-4806"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 密码存内存结构直接比对，无 PassWordInfo 查询",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:446-451"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "口令信息读取三季（有 SQL 的两季）同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyInviteFriendAsync@1452": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/16 好友邀入组队（127D0 之前的 12AC0 职责）为 S21 代新增；三季源码均无同构职责",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无好友邀请支",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 12AC0 职责，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyFriendInfoAsync@1518": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/17 好友信息回填（12F40：插等待行+借 0xA4/04+0xA4/03）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无此支",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 12F40 职责，主侧随原生（N-3 已修值源）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::HandlePartyCharacterForwardAsync@1589": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/18 角色信息转发（3FC0 内联 325-355）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无此支",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::UpsertPartyMemberRowAsync@1616": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "sub_140015D40（PartyRenewalMemberList 探测+INSERT/UPDATE）为 S21 代新增副作用；S9.5/S12 成员关系只在内存名册与 T_PartyMatching 系过程",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5623-5682"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5680-5739"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无成员行",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:124-144"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 15D40，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::RenamePartyMemberLeaderAsync@1664": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "sub_140015E30（UPDATE PartyRenewalMemberList SET LeaderName）为 S21 代新增；S9.5/S12 队长移交不存在（队长退=解散）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5174-5297"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5231-5354"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无移交",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:585-651"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生 15E30，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::ReadRawName@1671": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "同义：从定长段读角色名；主侧走 ExProtocol.ReadFixedString（其 ASCII 非透明问题见 F1 已登记缺陷，同样影响本面写入 SQL 的名字键）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4664-4686"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4644-4662"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GeneratePartyMatchingList@244"
+        ],
+        "verdict": "一致",
+        "diff": "S13 直接 memcpy 定长名字段",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:259-260"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "名字段读取三季同构；编码透明性缺陷归 F1 统一登记。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::ColumnInt@1680": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "同为按列名读整数（S9.5 用 CQuery::GetAsInteger）；主侧的 0/缺列约定承接原生 sub_140022730（空串 0），S9.5 缺列行为未证——按结构不判差",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4624-4662"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4624-4662"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GeneratePartyMatchingList@244"
+        ],
+        "verdict": "一致",
+        "diff": "S13 内存结构直读，无列概念",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:262-269"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "列读取 helper；-1 哨兵由 ColumnIntSentinel 承担。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::ColumnIntSentinel@1688": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "缺列 -1 哨兵=原生 sub_140022730 约定（111D0 UsePassWord/GensType/JoinType 使用）；S9.5 GetAsInteger 无此双哨兵区分——结构上同为列读",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4874-4913"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberStateList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4931-4970"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinInfoRecv@491"
+        ],
+        "verdict": "一致",
+        "diff": "S13 无列读取",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:505-512"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "原生哨兵语义的精确复刻（0xA4/03 的 -1 回退）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Party.cs::EXDataServerHost::Column@1693": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "同义 GetAsString（缺失回空串），配合 atoi 型读取",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4664-4686"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4644-4662"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GeneratePartyMatchingList@244"
+        ],
+        "verdict": "一致",
+        "diff": "S13 memcpy 对应",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:259-260"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "字符串列读取 helper。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::PartyHeader@40": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::PHeadSubSetB/PHeadSubSetW"
+        ],
+        "verdict": "一致",
+        "diff": "同为 C1/C2 族头+子码构造，C2 大端长度一致",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4558"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::PHeadSubSetB/PHeadSubSetW"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4615"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::PSBMSG_HEAD/PSWMSG_HEAD set"
+        ],
+        "verdict": "一致",
+        "diff": "S13 header.set(0x29,sub,size) 同构",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:328/388"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "族头构造三季同构（C1 单字节长/C2 双字节大端长）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::PartyEcho@64": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqGetPartyMatchingList.nUserIndex"
+        ],
+        "verdict": "一致",
+        "diff": "请求 [4..7] 的 GS/用户序号回显约定三季一致（S9.5 为 h 后首个 int nUserIndex，同偏移）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:831-846"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqGetPartyMatchingList.nUserIndex"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:869-884"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_LIST_RECV.index"
+        ],
+        "verdict": "一致",
+        "diff": "S13 请求头后同样携带 index 回显",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:37-49"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "序号回显约定三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyCreate@90": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqRegWantedPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "名字/标题/密码/双等级偏移一致（[8]/[19]/[60]/[66]/[68]）；S21 去掉 HuntingGround/WantedClass/7 细分并加 nEnergyFaryEssentials@78、字段序按原生 11FD0",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:792-811"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqRegWantedPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:830-849"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_INSERT_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 字段集更接近 S9.5（含 HuntingGround/WantedClass/detail），内存直取",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:16-35"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "建队请求解析对齐 S21 原生 11FD0 的字段序；跨代字段增删仅说明。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyCreateAnswer@109": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsRegWantedPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "12B 头+序号+结果同形（result 0/-1/-2 的码值集为 S21 原生）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:812-818"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsRegWantedPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:850-856"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_INSERT_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 为头+index+account+name+result 的宽帧，语义同",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:118-125"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "建队应答三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyList@125": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "type/page/level/class/gens/关键词同构（S9.5 nType@12/nPage@8/nLevel@16 与主侧一致，关键词@22）；S13 有 Level/Class/GensType 入参但处理时忽略（见列表行）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:831-846"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:869-884"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_LIST_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "字段同构但消费不完整",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:37-49"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "列表请求解析三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyListAnswer@151": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "echo/页码/总页/条目数+6 条目结构一致；S9.5 条目多 HuntingGround/WantedClass/细分/频道/队长等级职业（跨代独有仅说明）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:848-869"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsGetPartyMatchingList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:898-908"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_LIST_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 为变长 C2（头+count+定长条目数组）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:127-154"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "列表应答核心字段三季同构；条目字段集随代演进。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyJoin@191": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "布局逐字节同源：Name@4/Leader@15/PassWord@26/Number@32/DBNumber@36/Level@40/Class@44/Random@45/Gens@46；dword@52 容差与 byte@48 尾参为 S21 新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:871-885"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:909-923"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_INSERT_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 同名字段集（name/LeaderName/password/Level/Class/UseRandomParty/GensType），内存直取",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:51-64"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "加入请求布局在 S9.5→S21 间未变，主侧全量解析并多读 S21 新增的容差/尾参。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyJoinAnswer@210": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "核心=序号回显+结果码一致；主侧 68B 另带 [12] 与 [14..24] 名字（S21 原生布局）。原生 [12]=UsePassWord 三态、[14..24]=队长名，主侧写请求类型字节/申请人名——EX-A07/EX-A10 已登记（GS 把 [8..63] 抄给客户端 EF/02，客户端可见错值）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:886-891"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:924-929"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_INSERT_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 名字段=申请人名（与主侧同、与 S21 原生异）；结果码为负 32 位枚举",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:156-163"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "结果应答职责三季同构；[12]/[14..24] 值源两处与原生不同，已在 defects 登记（EX-A07/A10）。",
+      "todo": "S21-EXDataServer/src/ExProtocol.Party.cs:216 [14..24] 改写 request.LeaderName（EX-A10 一行修）；[12] 把 UsePassWord 三态从 LoadPartyPasswordInfoAsync 带出（EX-A07）"
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyApplicantNotify@229": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsRequestJoinPartyMatchingNoti"
+        ],
+        "verdict": "一致",
+        "diff": "8B『有申请人』推送，[4..7]=接收者序号，三季同构（主侧值源=队长槽 dword[21]，EX-A02 已修）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:997-1001"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsRequestJoinPartyMatchingNoti"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1035-1039"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::DGPartyMatchingNotifyLeaderSend@704"
+        ],
+        "verdict": "一致",
+        "diff": "S13 用 0x29/08 大帧（index+account+name+result）表达『通知队长』",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:704-731"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "申请人到达通知三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyAutoAcceptAnswer@243": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "同为自动接受应答（结果/队长序号/成员序号/类型/sendType/名字）；字段序与 [16]=2 常量按原生 127D0，S9.5 还有 btManualJoin 与 0xA4/10 修正帧",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:971-988"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1009-1026"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无自动接受应答帧",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:481-488"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "44B 自动接受应答与 127D0 布局一致；S9.5 同职责帧字段序不同（跨代形状）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyDetail@260": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqJoinMemberStateListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "index@4+MemberName@8 同位；主侧多读 u16@16 回显（S21 帧长差异）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:893-899"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqJoinMemberStateListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:931-937"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_INFO_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 为 index+account+name",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:66-72"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/03 请求解析三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyDetailAnswer@273": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsJoinMemberStateListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5=result+LeaderName+btLeaderChannel；主侧多在线态/Title/UsePassWord/GensType/JoinType（S21 原生 111D0 字段）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:900-907"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsJoinMemberStateListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:938-945"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_INFO_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "LeaderName+LeaderServerCode 对应",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:165-174"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/03 应答核心三季同构；主侧字段集随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyMemberList@308": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqWaitListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "index@4+LeaderName@8 同位",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:909-921"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqWaitListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:947-959"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_LIST_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 同为 index+account+name",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:74-80"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/04 请求解析三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyWaitMemberListAnswer@319": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsWaitListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "10 条记录 Name/Class/MemberLevel 同位；JoinType@+16 为 S21 新增；[8..11] 序号/[12..15] 数量同",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:923-945"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsWaitListPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:961-982"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_LIST_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 变长 C2、记录 Name/Class/Level、无 10 上限",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:176-191"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "等待者列表应答三季同构（145D0 记录 20B 含 JoinType）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyApprove@362": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "nUserIndex@4/nMemberIndex@8/btType@12/btManualJoin@13/btAlreadyParty@14/Leader@15/Member@26 逐字节同源；level@40/class@48/Flag13 为 S21 新增（审批建队腿）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:819-830"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:858-869"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_ACCEPT_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 为 name/MemberName/type（无 silent/create 腿）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:82-90"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "审批请求布局 S9.5→S21 未变，主侧全量解析。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyApproveAnswer@384": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "结果/双方序号/type/sendType/名字同构；字段序按原生 102E0（[16]=type 回显、[17]=sendType、[18]=Flag13）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:971-988"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsAddPartyMember"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1009-1026"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_ACCEPT_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 同职责帧（result/MemberName/type/flag）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:193-203"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "44B 审批应答三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyCancel@403": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqCancelPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "btType@4+Name@5+nUserIndex@12 同构（主侧 Echo16=u32@16 为 S21 帧长差异）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:955-961"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqCancelPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:993-999"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_CANCEL_RECV"
+        ],
+        "verdict": "一致",
+        "diff": "S13 为 index+account+name+type+flag",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:92-100"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "取消请求解析三季同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyCancelAnswer@410": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsCancelPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "16B type/序号/结果同构；主侧 result 恒 0（原生 -1/1/2，见 0xA4/06 行与 defects）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:963-969"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsCancelPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1001-1007"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.h::SDHP_PARTY_MATCHING_JOIN_CANCEL_SEND"
+        ],
+        "verdict": "一致",
+        "diff": "S13 同职责帧（result/type/flag）",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.h:205-214"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "16B 取消/解散应答三季同构；result 码集差异随 0xA4/06 行修正。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyChangeLeader@424": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stReqDelPartyUserPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "Target@4+dword@16 同构；mode@20 与 11 归一为 S21（sub_140266130）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:990-995"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stReqDelPartyUserPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1028-1033"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无此请求",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:585-651"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/07 请求解析与 S9.5 删人请求同位。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyChangeLeaderAnswer@434": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.h::_stAnsDelPartyUserPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "20B 序号/目标序号/结果/类型同构；主侧 [8..11]=成员槽会话号（R-1：不得用等级字段）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.h:1003-1008"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.h::_stAnsDelPartyUserPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.h:1041-1046"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无此应答",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:585-651"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xA4/07 应答三季（有该职责的两季）同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartySnapshotFor@451": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "测试孪生体与宿主 BuildPartySnapshot 同构：per-recipient 序号/队长/队序号/接收者槽；S9.5 块含 ServerChannel，S21 块为等级+交接标记",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5409-5458"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5466-5515"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无名册快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "216B 快照的测试孪生（与宿主实现同源）。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::InitializePartySnapshotBlocks@479": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "空模板（State/LocalIndex+1=-1）对应 S9.5 的 btType=1 清零广播语义（N-8 已按原生 xmmword 模板对齐）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5409-5458"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5466-5515"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "空广播模板=原生 FB90:107-110 + xmmword 常量。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::FillPartySnapshotBlocks@485": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "五 36B 块 +0 占用/+4 同服标记/+8 名字/+20 State/+24 LocalIndex+1/+28 等级/+32 交接；与 S9.5 块 bUse/bFlag/Name/nUserIndex/nServerChannel 同构映射（字段随代）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5427-5447"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5484-5504"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "快照成员块与 FB90:113-167 一致。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartySyncAnswer@517": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/12 成员同步为 S21 代（3FC0 内联 247-312）；S9.5/S12 同码是聊天转发，S13 无",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5303-5332"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5360-5389"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/DataServerProtocol.cpp:401-427"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyMemberOffline@535": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/13 请求（122F0）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyMemberOfflineAnswer@542": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/13 应答（echo/成员号/flag/sendType）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyMemberChangeNotify@563": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/14（F7A0 全员变动通知，GS 转 C1 10 EF 10）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5174-5297"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5231-5354"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:549-583"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyRecruit@577": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/15 请求为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:382-412"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyRecruitAnswer@584": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/15 应答（Title/Min/Max/UsePassWord/AcceptType/nEnergyFaryEssentials，成功=1）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:382-412"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyInviteFriendPush@609": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/16 邀请推送为 S21 代新增（12AC0:156-157）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ParsePartyFriendInfo@637": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/17 请求为 S21 代新增（12F40:29-36）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyFriendInfoAnswer@645": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/17 应答（12B 序号+结果）为 S21 代新增",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::BuildPartyCharacterForward@660": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "0xA4/18 转发帧（44B，[12..40] 逐字拷贝）为 S21 代新增（3FC0:325-355）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:481-521"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:486-525"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExProtocol.Party.cs::ExProtocol::ReadI32@673": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "越界夹零的 i32 读取 helper；S9.5 为结构体字段直读（帧长由协议保证），语义同",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4659-4873"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinMemberPartyMatching"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4716-4930"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/PartyMatching.cpp::CPartyMatching::GDPartyMatchingJoinInsertRecv@414"
+        ],
+        "verdict": "一致",
+        "diff": "S13 结构体直读",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:473-475"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "helper；越界防护为宿主健壮性增强，不算结构差。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::DeleteWaitPartyMatchingAsync@1380": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching",
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"
+        ],
+        "verdict": "一致",
+        "diff": "同名存储过程（IGC_/WZ_ 前缀差）：EXEC …DeleteWaitPartyMatchingList '%s' 单参，调用面一致（取消/断链/审批后清理）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5067/644"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelPartyMatching",
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDCharCloseRecv"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5125/652"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 内存删除（RemovePartyMatchingJoinInfo）无 SQL",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:209-227"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "等待行删除过程三季（有 SQL 的两季）同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/ExDataRepository.cs::SqlExDataRepository::TouchPartyRenewaDateAsync@1383": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "UPDATE PartyRenewaInfo SET LastUseDateTime=@now, LastUseDate=GETDATE()（原生 sub_140007AD0:183）为 S21 代言料；三季无该表",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:4520-4548"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:4577-4612"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无表",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:124-144"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "S21 原生职责，主侧随原生。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::BroadcastPartySnapshotAsync@532": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "同为对每个占用且连接的槽发一份名单帧；空广播把成员数清零（S9.5 btType=1、主侧 broadcastOnly/空队，N-8 已按原生模板对齐）",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5409-5458"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5466-5515"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无名册快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "FB90 广播腿三季（有该职责的两季）同构。",
+      "todo": ""
+    },
+    "S21-EXDataServer/src/EXDataServerHost.Extra.cs::EXDataServerHost::BuildPartySnapshot@556": {
+      "s95": {
+        "keys": [
+          "DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "216B 快照布局与 FB90 一致（头/成员数/队长/队序号/接收者槽/五块）；S9.5 为 0xA4/11 变长等价帧（块含 ServerChannel），跨代形状差仅说明",
+        "evidence": "IGCN-S9.5-完整版/zSources/DataServer/EDSprotocol.cpp:5427-5447"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::SendPartyMatchingMemberList"
+        ],
+        "verdict": "一致",
+        "diff": "S12 与 S9.5 该函数逐字节同码（仅少一行日志），判定同 S9.5",
+        "evidence": "Sources S12/DataServer/DataServer/EDSprotocol.cpp:5484-5504"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无快照",
+        "evidence": "emulador-muemu-s13/source-files/DataServer/DataServer/PartyMatching.cpp:1-12"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "快照构造与原生 FB90 字节级对合（含空广播模板）。",
+      "todo": ""
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-EXDataServer/src/EXDataServerHost.Party.cs",
+      "line": 1053,
+      "severity": "中",
+      "title": "0xA4/06 flag=1 退等待腿缺名册移除+人数改写+快照（原生 10A80:48-61）",
+      "detail": "原生 flag=1 腿：EXEC WZ_DeleteWaitPartyMatchingList 后 sub_14000F490 命中队伍即 sub_14000F190（清槽+成员数-1+DELETE PartyRenewalMemberList WHERE Name）→ WZ_UpdatePartyMatchingMemberCount → sub_14000FB90 快照。主侧只删等待行并回帧：已是队员又有等待行的请求会让 DS 名册/人数/成员行与 SQL 失真。S9.5/S12 的 type≠0 腿反而都做了名册移除+人数+名单重推（与本轮 F3 判定一致）。"
+    },
+    {
+      "file": "S21-EXDataServer/src/EXDataServerHost.Party.cs",
+      "line": 1063,
+      "severity": "高",
+      "title": "0xA4/06 flag=0 解散腿按成员名找队：成员请求可解散全队，且缺等待者清理",
+      "detail": "原生 10A80:77-85 按 LEADER 名（j_strcmp(lpMem+96, Str2)）找队，非队长 flag=0 只回 result=-1、名册不动；主侧 _parties.FindByMember(名) 命中即向全部占用槽广播 0xA4/06 并 Remove 队节点——任意 GS 连接发成员名的 flag=0 即可解散队长队伍。另原生队长腿（10A80:145-179）对在线等待者逐个删等待行+发 16B 0xA4/06 通知（result=1），主侧未做（F620 只挂在 0xA4/07 解散腿），0x06 解散后等待行滞留占 -7 名额；应答 result 原生为 -1/1/2、主侧恒 0。"
+    },
+    {
+      "file": "S21-EXDataServer/src/ExProtocol.Party.cs",
+      "line": 216,
+      "severity": "中",
+      "title": "0xA4/02 应答 [14..24] 写申请人名，原生写队长名（总账 EX-A10）",
+      "detail": "原生 11620:376-383 应答 [14..24]=Str2=（随机腿解析后的）队长名；主侧 BuildPartyJoinAnswer 写 request.Name（申请人）。GS 把 [8..63] 抄给客户端 EF/02，客户端看到的名字错人。修法一行：改写 request.LeaderName（随机腿 Host.Party.cs:338 已替换为抽中队长，早退路径用帧原值，均与原生一致）。"
+    },
+    {
+      "file": "S21-EXDataServer/src/ExProtocol.Party.cs",
+      "line": 215,
+      "severity": "低",
+      "title": "0xA4/02 应答 [12] 写请求类型字节，原生写 UsePassWord 三态（总账 EX-A07）",
+      "detail": "原生 11620:381 v58=v4（UsePassWord 列：缺失 -1，否则 atoi，-2 早退路径写初值 0），主侧写 request.Type（帧 [45]）。GS 把 [8..63] 抄给客户端 EF/02，客户端看到另一字节。修法需把 UsePassWord 三态从 LoadPartyPasswordInfoAsync 带出，并只在读列之后的分支传值。"
+    }
+  ],
+  "stats": {
+    "functions": 71,
+    "一致": 39,
+    "有差": 9,
+    "我们多实现": 0,
+    "旧季无对应": 23,
+    "证据不足": 0
+  }
+}

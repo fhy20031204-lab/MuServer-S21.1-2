@@ -1,0 +1,865 @@
+{
+  "batch": "DSM12",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler.InsertRequest::InsertRequest@42": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 屏蔽名单属 ChatServer/EX 角色的 C1:6E PMSG_BLOCKCHAT_LIST，DS 侧不访问 BlockChat 表",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同族：屏蔽名单在 ChatServer 角色，DS 树里只有 Character.BlockChatTime 列",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 归 CSProtocol 角色，非 DataServer 职责",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无 BlockChat 职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:14222(sub_140013800 SELECT * FROM BlockChat)+14242(BlockIndex 列绑定)",
+        "diff": "载体 record，四字段与原版同表的 Name/BlockIndex/BlockName/CharacterIndex 一一对应"
+      },
+      "overall": "一致",
+      "note": "0xE9/01 请求的纯数据载体，无逻辑；归属差异（旧季在 ChatServer）不是缺失，字段与原版读支同表同列。"
+    },
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler.DeleteRequest::DeleteRequest@45": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 无 BlockChat 表访问，屏蔽名单在 ChatServer 角色",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归 CSProtocol 角色",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:14222/14242(同表列 CharacterIndex/BlockIndex 存在)",
+        "diff": "两字段谓词与原版读支 WHERE CharacterIndex、行内 BlockIndex 同列"
+      },
+      "overall": "一致",
+      "note": "0xE9/02 删除请求载体：CharacterIndex+BlockIndex，纯声明无行为，列名由原版读支坐实。"
+    },
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler::ParseInsertRequest@47": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无此帧，无从比对帧偏移",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归 CSProtocol 角色，非 DS",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_all_functions.c 内 'BlockChat'/'BlockIndex' 各仅 1 处命中（:14222/:14242，皆在 sub_140013800 读支）",
+        "diff": "0xE9/01 内联在主分发器 FUN_1400296e0 case 体，本仓 Ghidra 转译未反出该体，INSERT 文本与 Name@10/BlockIndex@21/BlockName@22/CharacterIndex@40 无独立取证"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "解析器把 0xE9/01 帧拆成四字段。取 18B BlockName 而回帧行内只 11B（见 defects）。缺证据：分发器 case 0xE9 的 IDA 伪码（ida_pseudo/ds_pseudo）或真机 0xE9/01 帧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler::ParseDeleteRequest@53": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无此帧",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归 CSProtocol 角色",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_all_functions.c:14222 仅证 CharacterIndex 为该表谓词列",
+        "diff": "DELETE 文本与 BlockIndex@21/CharacterIndex@24 偏移来自未反出的分发器 case 体，本批无法复核"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "解析器拆 0xE9/02 的两谓词。缺证据：FUN_1400296e0 case 0xE9 内联体（IDA 侧）或未反编译函数；真机帧亦可定案。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler::InsertAsync@130": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 屏蔽名单写在 ChatServer/EX 侧，DS 无 INSERT INTO BlockChat",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上；S9.5/S12 的 DS 树只读 Character.BlockChatTime",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:1740"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归 CSProtocol 角色（S13 亦非 DS 落库）",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无 BlockChat 表职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_headmap_full.json head 0xe9 → sub_140013800 + sub_140061E40（通用 exec），登记 SQL 仅 SELECT",
+        "diff": "写支内联在分发器体内，ds_all_functions.c 无 'INSERT INTO BlockChat' 字面量 ⇒ 四列与无回帧语义待 IDA 体复核"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "参数化 INSERT 四列、失败仅记日志、无回帧。我方无拼串注入面；列序自洽。缺证据：分发器 case 0xE9 的 IDA 伪码原文。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CBlockChatHandler.cs::CBlockChatHandler::DeleteAsync@152": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无 BlockChat 删除腿",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "igcn_code_table.txt:78"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归 CSProtocol 角色",
+        "evidence": "DataServer/DataServer/CSProtocol.cpp:82"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "证据不足",
+        "evidence": "ds_headmap_full.json head 0xe9（sub_140061E40 通用 exec 已登记，SQL 只登 SELECT）",
+        "diff": "'DELETE FROM BlockChat' 字面量在 ds_all_functions.c 零命中，谓词对（CharacterIndex+BlockIndex）由读支同列旁证但未直接取证"
+      },
+      "overall": "证据不足",
+      "severity": "",
+      "note": "参数化双谓词删除、无回帧、异常吞掉。与读支同列故不太可能错位；定案仍需 IDA 分发器体或真机帧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeGuildMarkRegInfoHandler::TryAccept@313": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildMarkRegInfo"
+        ],
+        "verdict": "一致",
+        "diff": "旧季无名字门，直接把 '%s' 拼进 EXEC；我方按原版掩码 0x8500000000 前置拒绝 ⇒ 更严，属已接受口径",
+        "evidence": "DataServer/DSprotocol.cpp:2465-2468"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildMarkRegInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5：无门、直拼串",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2526"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo@301"
+        ],
+        "verdict": "一致",
+        "diff": "S13 走 EXEC WZ_* 组装，亦无字符黑名单门",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 ServerLink 攻城 DB 层无 GuildMarkReg 支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep giveup/attackguild/markreset/guildmark 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x0a → sub_1400254B0（门在其辅助 sub_140018700）",
+        "diff": "门的位图判定取自 IDA 辅助函数行 L17471，本批 Ghidra 转译未复核到位图原文"
+      },
+      "overall": "一致",
+      "note": "0x80/0A 打 SQL 前的行会名字符门（拒 0x20/0x22/0x27）。旧季同职责支无此门，属我方按原版加严，不判差。"
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeModifyOwnerHandler::TryAccept@378": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCastleOwnerChange"
+        ],
+        "verdict": "一致",
+        "diff": "旧季直接把 szOwnerGuildName 拼进 '%s'，无字符门；我方加严",
+        "evidence": "DataServer/DSprotocol.cpp:2524-2529"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsCastleOwnerChange"
+        ],
+        "verdict": "一致",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2587"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryCastleOwnerChange@373"
+        ],
+        "verdict": "一致",
+        "diff": "S13 无门",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:373"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无 CastleOwnerChange 支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep ownerinfo 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x0c → sub_140025710（门在辅助 sub_1400189D0）",
+        "diff": "位图原文取自 IDA，本批未复核"
+      },
+      "overall": "一致",
+      "note": "0x80/0C 共用同一段行会名门。与 0x0A/0x10/0x11/0x12 一处实现，门一致。"
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeRegAttackGuildHandler::TryAccept@409": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsRegAttackGuild"
+        ],
+        "verdict": "一致",
+        "diff": "旧季无门；我方加严（已接受口径）",
+        "evidence": "DataServer/DSprotocol.cpp:2551-2556"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsRegAttackGuild"
+        ],
+        "verdict": "一致",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2614"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryRegAttackGuild@411"
+        ],
+        "verdict": "一致",
+        "diff": "S13 无门",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:411"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无 RegAttackGuild 支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep attackguild 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x0d → sub_1400257A0（门在辅助 sub_140018BA0）",
+        "diff": "本支 MinRequestSize=0x14 而名字段占到 0x18：短帧时门只扫前 4 字节、SQL 实参退化为空串（原版按 9B 缓冲整读）⇒ 见 defects"
+      },
+      "overall": "一致",
+      "note": "0x80/0D 名字门。短帧覆盖不全不致注入（参数化且实参已为空），只降级为低危健壮性问题。"
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeGuildMarkResetHandler::TryAccept@439": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildMarkReset"
+        ],
+        "verdict": "一致",
+        "diff": "旧季无门，直拼 '%s' 后 Fetch",
+        "evidence": "DataServer/DSprotocol.cpp:2680-2686"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildMarkReset"
+        ],
+        "verdict": "一致",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2744"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkReset@513"
+        ],
+        "verdict": "一致",
+        "diff": "S13 无门",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:513"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无 MarkReset 支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep markreset 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x11 → sub_140025B80（门在辅助 sub_140018F90）",
+        "diff": "位图原文取自 IDA，本批未复核"
+      },
+      "overall": "一致",
+      "note": "0x80/11 名字门，与族内其它写支同实现；帧 [24..31] 回显名字，门只影响是否触库。"
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeGuildGiveUpHandler::TryAccept@483": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildSetGiveUp"
+        ],
+        "verdict": "一致",
+        "diff": "旧季无门；且旧季 result 读 'QeuryResult' 占位列名（旧季自身瑕疵，只记此）",
+        "evidence": "DataServer/DSprotocol.cpp:2713-2718"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildSetGiveUp"
+        ],
+        "verdict": "一致",
+        "diff": "同族无门",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2774"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildSetGiveUp@548"
+        ],
+        "verdict": "一致",
+        "diff": "S13 无门",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:548"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无 GuildGiveUp 支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep giveup 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x12 → sub_140025C10（门在辅助 sub_1400191C0）",
+        "diff": "门命中即不触库、result=0，与本支基类 SkipDatabase 路径同语义"
+      },
+      "overall": "一致",
+      "note": "0x80/12 名字门，族内第六处复用；旧季同职责支齐全（四季里 S16 除外），门属原版加严项。"
+    },
+    "S21-DataServer/src/Handlers/CSiege80Handlers2.cs::CSiegeGuildGiveUpHandler::OnRow@489": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildSetGiveUp"
+        ],
+        "verdict": "一致",
+        "diff": "旧季同支取 DEL_MARKS（同 Fetch!=SQL_NO_DATA 分支）；缺列时旧季 GetAsInteger 返 0，我方哨兵 -1 属已接受口径",
+        "evidence": "DataServer/DSprotocol.cpp:2719"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsGuildSetGiveUp"
+        ],
+        "verdict": "一致",
+        "diff": "同族取 DEL_MARKS（本批只核到 EXEC 行，取列语句按同族模板）",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2774"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildSetGiveUp@548"
+        ],
+        "verdict": "一致",
+        "diff": "S13 亦回 QueryResult+DEL_MARKS 两列",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:548"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 ServerLink 无该支",
+        "evidence": "Server_Link/CastleSiege.cpp(grep 零命中)"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x80/0x12 → sub_140025C10（DEL_MARKS 写点在其辅助 sub_1400191C0 帧 +0x24）",
+        "diff": "取到行才写帧 [36..39]，与旧季 Fetch 成功分支同结构"
+      },
+      "overall": "一致",
+      "note": "0x80/12 行回调只取 DEL_MARKS 一列，供 FillFromRow 写 [36..39]；列名、分支门与旧季同向。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::SaveWingCoreMultiAsync@139": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "翅膀核心/神器系统是 S20+ 设施，S9.5 DS 无 WingCoreItem 表访问",
+        "evidence": "卡片 candidates.s95 为空；本批跨树 grep 超时未取得行证"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s12 为空"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无 WingCoreItem 概念",
+        "evidence": "卡片 candidates.s13 为空"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 ServerLink 无该职责",
+        "evidence": "卡片 candidates.s16 为空"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x75/0x06 → sub_140067D70，登记 SQL SELECT * FROM WingCoreItem WHERE coreSerial=?",
+        "diff": "count@[36..39]/行 64B 自 [48] 的批处理 + 每行探针→INSERT/UPDATE，与函数体一致；探针失败视同无行、写失败仅计数（原版 exec 结果不判）"
+      },
+      "overall": "一致",
+      "note": "0x75/06 多核批量保存，无回帧。旧季全无此职责，native 有 ⇒ 忠实还原即判一致。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::SaveWingCoreSingleAsync@174": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无翅膀核心",
+        "evidence": "卡片 candidates.s95 为空"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s12 为空"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s13 为空"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s16 为空"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x75/0x08 → sub_1400686E0，登记 SQL SELECT * FROM WingCoreItem WHERE coreSerial=?",
+        "diff": "单行字段直铺偏移 [40..111]，长度门 112 覆盖 itemInfo@72+25 与 lastCharacterIndex@104..111"
+      },
+      "overall": "一致",
+      "note": "0x75/08 单核保存：同一 upsert 腿，只是参数来自固定偏移；与 0x06 共用实现。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::UpsertWingCoreRowAsync@201": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无 WingCoreItem 表",
+        "evidence": "卡片 candidates.s95 为空"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s12 为空"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s13 为空"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "卡片 candidates.s16 为空"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json 0x75/0x06·0x08 → sub_140067D70 / sub_1400686E0 的 SELECT 探针",
+        "diff": "本批自查：INSERT 九列与九参、UPDATE 八 SET+WHERE 与十参的列序/参数序逐一对齐，无错位；探针异常视同无行=原版 (exec==0)||(fetch!=0) 落 INSERT；写失败仅日志不中断（原版亦不判 exec 结果）"
+      },
+      "overall": "一致",
+      "note": "WingCoreItem 全列 upsert。原版 INSERT/UPDATE 文本行段（ds_all_functions.c ~69612/69948）本批未逐行复核，但列序自洽、无参数错位。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::AddI@259": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季以 printf 拼 %d，无参数绑定层",
+        "evidence": "DataServer/DSprotocol.cpp:2468"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2526"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 亦 EXEC 串组装",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 走 MySQL PrepareStatement（不同血缘，且无该表）",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:4089(原版亦有 VALUES (?,?,?,?) 参数化写法)",
+        "diff": "纯载体：OdbcType.Int 绑定 + 随机参数名，只做类型标注"
+      },
+      "overall": "一致",
+      "note": "int 参数绑定小工具。原版同样存在 ? 占位绑定，机制同；旧季拼串属血缘差异不作差判。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::AddL@262": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季以 %I64d/%d 拼串",
+        "evidence": "DataServer/DSprotocol.cpp:2468"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2526"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 PrepareStatement 方言",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:4089/13032(%I64d 与 ? 混用，64 位序列号即此类)",
+        "diff": "coreSerial/lastCharacterIndex 用 BigInt 绑定，与原版 i64 列同宽"
+      },
+      "overall": "一致",
+      "note": "long 参数绑定小工具，纯载体；序列号 64 位保真。"
+    },
+    "S21-DataServer/src/Handlers/CWingCoreHandler.cs::CWingCoreHandler::AddB@265": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无 varbinary 绑定层",
+        "evidence": "DataServer/DSprotocol.cpp:2468"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:2526"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/CastleDBSet.cpp:301"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 PrepareStatement 方言",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:4089(Inventory 列亦走 ? 绑定)",
+        "diff": "VarBinary 定长 25，与上游定长 25B itemInfo 缓冲一致；读支同样按 25B 截入帧 [32..]"
+      },
+      "overall": "一致",
+      "note": "二进制参数绑定小工具，长度已在调用侧按 25 收口，无越界。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::UsesDsn@47": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 用 CQuery 直连，无 .NET 连接工厂",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同族",
+        "evidence": "DataServer/DataServer/Query.cpp"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 用 ODBC 封装类，无 ini 开关 DSN 切换",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 为 MySQL PrepareStatement 配置",
+        "evidence": "Common/MuDatabase.cpp"
+      },
+      "native": {
+        "verdict": "我们多实现",
+        "evidence": "ds_all_functions.c:65036 连接串 DRIVER={SQL Server};Server=(local);DATABASE=%s;UID=%s;PWD=%s; —— 二进制内无 DSN=",
+        "diff": "DSN 切换纯属我方新增；风险：Load 对未写 DbUseDsn 的原版式 ini 默认走 DSN，若主机未定义同名系统 DSN 则全库访问失败"
+      },
+      "overall": "我们多实现",
+      "note": "决定走 DSN 还是直连的开关。原版只有直连形态，故记为我方新增能力并在部署面提示风险。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::DriverName@51": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无该设施",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/Query.cpp"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "Common/MuDatabase.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:65036 固化 'DRIVER={SQL Server}'",
+        "diff": "我方缺省同为 SQL Server，另可经 ini DbDriver 覆盖并剥掉花括号；默认值与原版同 ⇒ 行为等价"
+      },
+      "overall": "一致",
+      "note": "驱动名取值：缺省 SQL Server 与原版固化串同字，可配属我方增强。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::Build@55": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季连接参数来自 CQuery/DATABASE 结构体，非 .NET 连接串",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/Query.cpp"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 MySQL 主机/库配置",
+        "evidence": "Common/MuDatabase.cpp"
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:65036-65037(DRIVER/Server/DATABASE/UID/PWD 五段 + SQLDriverConnect NOPROMPT @65040)",
+        "diff": "直连支逐段对应；差异两处：原版 Server 固化 (local) 我方取配置、原版无 DSN 支（见 UsesDsn）。关键字大小写与 ';' 收尾不影响 ODBC 解析"
+      },
+      "overall": "一致",
+      "note": "连接串组装：五要素与原版同集合，NOPROMPT 语义由托管侧默认达成。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::Redact@65": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无日志脱敏设施（直接把串打日志/不涉敏）",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "ds_all_functions.c:65036 原版连接失败时 SQLError 枚举仅取诊断文本，无凭据脱敏职责",
+        "diff": "结构化日志设施，四季与原版皆无对应职责"
+      },
+      "overall": "旧季无对应",
+      "note": "PWD 段正则脱敏（^/; 之后才匹配，避免误伤）。属本仓日志设施，无对手职责。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::DbConnectionString::Describe@69": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无凭据无关的探针描述",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "原版仅有连接失败时的 SQLError 循环（ds_all_functions.c:65043-65049），无 describe 职责",
+        "diff": "自检台架/启动日志设施"
+      },
+      "overall": "旧季无对应",
+      "note": "输出不含凭据的连接模式描述，供台架与状态页；无旧季/原版对应物。"
+    },
+    "S21-DataServer/src/Repositories/IDbConnectionFactory.cs::SqlConnectionFactory::IsTransientConnectFailure@114": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季连接失败即返回 FALSE，无 SQLSTATE 分类",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/Query.cpp"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/QueryManager.cpp"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 由 MySQL 客户端层处理",
+        "evidence": "Common/MuDatabase.cpp"
+      },
+      "native": {
+        "verdict": "我们多实现",
+        "evidence": "ds_all_functions.c:65033(SQLSetConnectAttr 0x67 登录超时)+65043-65049(失败仅枚举 SQLError 记录，一次即返)",
+        "diff": "原版有登录超时属性但无重试/无瞬时故障分类 ⇒ 重试是新增韧性；超时经 ConnectionTimeout 承接同职责。副作用：08001 类配置错也会被重试 DbConnectRetryCount 次后抛出，只延后失败不改变结果"
+      },
+      "overall": "我们多实现",
+      "note": "按 SQLSTATE 08*/HYT00/HYT01 判定可否重试。与原版连接超时有对应职责，重试腿为纯新增。"
+    }
+  },
+  "defects": [
+    {
+      "file": "S21-DataServer/src/Handlers/CBlockChatHandler.cs",
+      "line": 50,
+      "severity": "低",
+      "title": "0xE9/01 BlockName 取 18B，与同族回帧的 11B 字段/列宽疑不匹配",
+      "detail": "ReadStr(b,22,18) 取 18 字节写进 BlockChat.BlockName，而 0xE9/00 回帧行内 BlockName 只有 11B（Array.Copy 截到 10）。若列为 nvarchar(11)，INSERT 会被截断或报“将字符串截断”异常，而 InsertAsync 只 Warn 不回帧 ⇒ 屏蔽名单静默不生效，玩家下次登录名单为空。定案仍需 BlockChat 表结构证据（本批未取到列宽）。"
+    },
+    {
+      "file": "S21-DataServer/src/Handlers/CSiege80Handlers2.cs",
+      "line": 409,
+      "severity": "低",
+      "title": "0x80/0D 名字门在短帧上只覆盖部分字节，且 SQL 实参退化为空串",
+      "detail": "该支 MinRequestSize=0x14，而行会名字段占 req[16..23]（需 0x18）。对 0x20~0x23 长帧，基类 TryAcceptSiegeGuildName 的 span 只含前 4 字节（0x18 之后不判），黑名单字节可逃逸；同时 CSiegeName.Read 对 <0x18 直接返回空串 ⇒ 送给 WZ_CS_ReqRegAttackGuild 的名字变为 ''，落库结果由“名字非法被拒”变成“找不到行会”的另一条分支。因走参数化绑定不构成注入面，故仅记低危健壮性问题：建议把 MinRequestSize 提到 0x18 与其它名字支对齐。"
+    }
+  ],
+  "stats": {
+    "functions": 24,
+    "一致": 16,
+    "有差": 0,
+    "我们多实现": 2,
+    "旧季无对应": 2,
+    "证据不足": 4
+  }
+}

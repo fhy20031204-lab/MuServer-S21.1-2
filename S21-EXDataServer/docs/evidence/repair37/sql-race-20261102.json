@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-02",
+  "method": "System.Data.SqlClient two READ COMMITTED transactions, same SQL precheck/update/conditional-insert ordering as repository; unique ledger key; global temporary tables in tempdb, no business table writes",
+  "result": {
+    "ledgerRows": 1,
+    "probe2": 0,
+    "probe1": 0,
+    "initialBalance": 100,
+    "secondInsertRows": 0,
+    "reproduced": true,
+    "scope": "tempdb global temporary tables only; production tables untouched",
+    "expectedIdempotentBalance": 110,
+    "actualBalance": 120
+  },
+  "reproduction_script": "$ErrorActionPreference = 'Stop'\nAdd-Type -AssemblyName System.Data\n$cfg = @{}\nGet-Content 'S21-EXDataServer/src/EXDataServer.ini' | ForEach-Object { if ($_ -match '^\\s*(DbServer|Database|DbUser|DbPassword)\\s*=\\s*(.*?)\\s*$') { $cfg[$matches[1]] = $matches[2] } }\n$cs = New-Object System.Data.SqlClient.SqlConnectionStringBuilder\n$cs['Data Source'] = $cfg.DbServer\n$cs['Initial Catalog'] = 'tempdb'\n$cs['User ID'] = $cfg.DbUser\n$cs['Password'] = $cfg.DbPassword\n$cs['TrustServerCertificate'] = $true\n$cs['Connect Timeout'] = 5\n$c1 = New-Object System.Data.SqlClient.SqlConnection($cs.ConnectionString)\n$c2 = New-Object System.Data.SqlClient.SqlConnection($cs.ConnectionString)\n$suffix = [guid]::NewGuid().ToString('N')\n$wallet = \"##ExdsAuditWallet_$suffix\"\n$ledger = \"##ExdsAuditLedger_$suffix\"\nfunction Invoke-AuditSql($conn, $tx, $sql) { $cmd=$conn.CreateCommand(); $cmd.CommandText=$sql; if ($tx) {$cmd.Transaction=$tx}; try {return $cmd.ExecuteScalar()} finally {$cmd.Dispose()} }\ntry {\n $c1.Open(); $c2.Open()\n Invoke-AuditSql $c1 $null \"CREATE TABLE $wallet (Balance int NOT NULL); INSERT $wallet VALUES (100); CREATE TABLE $ledger (ReserveKey varchar(40), Kind varchar(10), UNIQUE(ReserveKey,Kind));\" | Out-Null\n $t1=$c1.BeginTransaction(); $t2=$c2.BeginTransaction()\n $probe1=Invoke-AuditSql $c1 $t1 \"SELECT COUNT(*) FROM $ledger WHERE ReserveKey='R-test' AND Kind='Refund'\"\n $probe2=Invoke-AuditSql $c2 $t2 \"SELECT COUNT(*) FROM $ledger WHERE ReserveKey='R-test' AND Kind='Refund'\"\n Invoke-AuditSql $c1 $t1 \"UPDATE $wallet SET Balance=Balance+10; INSERT $ledger SELECT 'R-test','Refund' WHERE NOT EXISTS(SELECT 1 FROM $ledger WHERE ReserveKey='R-test' AND Kind='Refund');\" | Out-Null\n $t1.Commit()\n $insert2=Invoke-AuditSql $c2 $t2 \"UPDATE $wallet SET Balance=Balance+10; INSERT $ledger SELECT 'R-test','Refund' WHERE NOT EXISTS(SELECT 1 FROM $ledger WHERE ReserveKey='R-test' AND Kind='Refund'); SELECT @@ROWCOUNT;\"\n $t2.Commit()\n $balance=Invoke-AuditSql $c1 $null \"SELECT Balance FROM $wallet\"\n $rows=Invoke-AuditSql $c1 $null \"SELECT COUNT(*) FROM $ledger\"\n $result=@{scope='tempdb global temporary tables only; production tables untouched';probe1=$probe1;probe2=$probe2;secondInsertRows=$insert2;initialBalance=100;actualBalance=$balance;expectedIdempotentBalance=110;ledgerRows=$rows;reproduced=($balance -eq 120 -and $rows -eq 1)}\n $result | ConvertTo-Json | Set-Content 'build/exds-audit-20261102/sql-race-result.json' -Encoding UTF8\n $result | ConvertTo-Json\n} catch { Write-Output ('AUDIT_SQL_FAILED: ' + $_.Exception.GetType().Name); exit 1 }\nfinally { if ($c1.State -eq 'Open') {try {Invoke-AuditSql $c1 $null \"DROP TABLE IF EXISTS $ledger; DROP TABLE IF EXISTS $wallet;\" | Out-Null} catch {}}; $c2.Dispose(); $c1.Dispose() }\n",
+  "limits": "SQL pattern reproduction, not execution of EXDS repository method; no crash/kill test or vendor client test performed"
+}

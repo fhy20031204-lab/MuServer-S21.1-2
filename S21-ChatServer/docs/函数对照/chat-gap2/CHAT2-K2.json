@@ -1,0 +1,345 @@
+{
+  "domain": "K2",
+  "title": "S21 ChatServer 上游 CConnection 对象生命周期 + socket 装配/冲刷辅助件（第二轮补波 K2）",
+  "functions_considered": [
+    "0x1400099b0", "0x140009a00", "0x140009a40", "0x140009a80", "0x140009ab0", "0x140009c70",
+    "0x140009ff0", "0x14000a2e0", "0x14000a460", "0x14000a4a0", "0x14000a500", "0x14000a540",
+    "0x14000a570", "0x14000a5b0", "0x14000a5e0", "0x1400114d0", "0x140011510", "0x140011720",
+    "0x140014080", "0x140014160", "0x1400141b0", "0x140017150",
+    "0x140001060", "0x140001090", "0x140006570", "0x1400065c0", "0x140006600", "0x140006670",
+    "0x1400066c0", "0x140006700", "0x140006770", "0x1400087c0", "0x140009540", "0x14000cc20",
+    "0x140011480", "0x1400141f0", "0x140015240"
+  ],
+  "verdict_counts": {"一致": 12, "有差": 3, "缺失": 2, "加严": 1, "未复刻": 1, "证据不足": 0},
+  "findings": [
+    {
+      "id": "CHAT2-K2-01",
+      "feature": "上游 CConnection 每连接对象的字段布局与构造/析构生命周期",
+      "original": {
+        "evidence": "pseudo/0x1400099b0.c: *a1=&CConnection::`vftable`; sub_14000A500(a1+131077); a1[1]=0; a1[2]=-1 ／ pseudo/0x140009a00.c: 调 sub_14000A460 + sub_14000A540(a1+131077) ／ pseudo/0x140009a40.c: scalar deleting dtor ／ pseudo/0x140001060.c·0x140001090.c: 全局静态实例 unk_14029D220 与 unk_14019D1C0 ／ pseudo/0x140009ab0.c·0x140009c70.c·0x140009ff0.c·0x14000a2e0.c·0x14000a4a0.c: 访问到的偏移",
+        "behavior": "对象总长约 0x100038 字节，字段：+0 vftable；+8 HWND（WSAAsyncSelect 目标窗口，ctor 置 0，由 0x14000a4a0 写入）；+16 socket 句柄，哨兵 -1 表示无句柄（ctor 置 -1，0x14000a460 关闭后回写 -1）；+24 起 0x80000 字节接收缓冲；+524312 已收长度 recvLen（DWORD）；+524316 起 0x80000 字节发送缓冲；+1048604 待发长度 pendingLen（DWORD）；+1048608 派发函数指针（由 0x14000a4a0 装入 0x14000bf20）；+1048616 内嵌 CCriticalSection（+1048624 为 HANDLE）。进程内固定两个实例（DataServer=unk_14029D220，JoinServer=unk_14019D1C0），由静态初始化器 0x140001060/0x140001090 构造，运行期不 new/不 delete，仅 0x140006570 在启动时重装 HWND/句柄/回调。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:6-22, 170-206；S21-ChatServer/src/ChatServerHost.cs:377-392",
+        "behavior": "每个上游一个 UpstreamConnection 实例（ChatServerHost.cs:377 DataServer、385 JoinServer），字段：name/host/port/chatListenPort/registrationId/log/packetHandler + _client(TcpClient)/_stream(NetworkStream)/_connected/_disposed/_stateSync/_sendLock/_disposeCts；DisposeAsync（170-206）取消 CTS 并释放 stream/client/锁，等价于 0x140009a00 的 closesocket+DeleteCriticalSection。实例由 ChatServerHost 构造一次、进程内复用（RunAsync 内部循环重连不重建对象），与原版「全局对象 + 只重装句柄」一致。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "外部不可观察。需要纠偏的题设：+24 不是 IP 字符串而是 512KB 接收缓冲，CConnection 里没有 +96/+140 计数字段——上游目标 IP/端口不在对象内，而是 0x140009540 从 ChatServer.ini 读入的全局 ReturnedString/word_14039D298（DataServer）与 ReturnedString_0/word_14039D2B0（JoinServer），每次 connect 现场读取。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-02",
+      "feature": "每连接持久状态：待发字节环形/线性缓冲与写游标水位（pendingLen）",
+      "original": {
+        "evidence": "pseudo/0x140009ff0.c: a1+524316 / *(a1+1048604) ／ pseudo/0x14000a2e0.c: v3 写游标 + j_memcpy 紧致化 ／ pseudo/0x140009ab0.c: j_memset(a1+524316,0,0x80000); *(a1+1048604)=0",
+        "behavior": "对象内持久保存最多 0x80000 字节未送出数据与两个整数状态：pendingLen(+1048604) 是队列水位，冲刷时的局部游标 v3 在 short send 后通过 j_memcpy(a1+524316, a1+v3+524316, pendingLen) 持久回写缓冲，跨事件续传；水位超限（len+pendingLen>0x80000）才断链。0x140006600/0x140006700 的 case 2（FD_WRITE）就是唯一驱动该状态前进的入口。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:19-22, 105-133",
+        "behavior": "UpstreamConnection 的每连接状态只有 _client/_stream/_connected/_disposed，没有任何待发字节缓冲、没有 pendingLen 水位、没有写游标。SendAsync（105-133）把整帧直接交给 NetworkStream.WriteAsync，写完即返回，失败即抛异常由 RunAsync 断链。对照之下客户端侧 ClientSession.cs:12-13, 34-39 还留有一个 MaximumQueuedSendBytes=0x40000 的水位计数，上游侧连水位都没有。"
+      },
+      "status": "缺失",
+      "severity": "中",
+      "impact": "上游可观察：DataServer/JoinServer 侧背压（TCP 窗口收满、对端读得慢）时，原版把未送出字节留在对象里等 FD_WRITE，主侧直接判定失败并断链。后果是同一时刻在途的注册帧/建房响应/邀请响应被整帧丢弃（不是延后），运维日志出现 \"[Name] ...; reconnecting in 10 seconds\" 与重复的 \"registration sent\"，而原版同一连接只注册一次。",
+      "todo": "S21-ChatServer/src/UpstreamConnection.cs:105-133：为上游补一条有界待发队列（对应原版 +524316/+1048604），例如 _sendPending List<byte>+水位常量 0x80000；WriteAsync 抛 Timeout/IOException 时按已写字节数续写剩余，队满才断链。若维持现状，则需在 S21-ChatServer/docs 记录「上游无待发队列，半写即断链」为已知偏差。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-03",
+      "feature": "「连接可用」判据（socket 句柄哨兵 vs 握手完成）",
+      "original": {
+        "evidence": "pseudo/0x140009a80.c: return *(a1+16) != -1 ／ pseudo/0x14000a4a0.c: a1[2]=socket(AF_INET,SOCK_STREAM,0) ／ pseudo/0x140006670.c·0x140006770.c: if (sub_140009A80(&obj)) return 1 ／ pseudo/0x140009ff0.c: if (*(a1+16)==-1) return 0",
+        "behavior": "判据只看 +16 是否为 -1。0x14000a4a0 一旦成功创建句柄，+16 就 != -1，因此 0x140009a80 在 TCP 握手尚未完成（connect 返回 WSAEWOULDBLOCK）时即返回真，重连轮询随之短路；而 0x140009ab0 自己会先检查 +16==-1 并直接返回 0（未建句柄就不允许连接）。发送侧同样用 +16==-1 作为「不可用」短路。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:41-54, 76, 122-125；S21-ChatServer/src/ChatServerHost.cs:920",
+        "behavior": "_connected 仅在 await client.ConnectAsync(...) 与 GetStream() 成功之后（第 54 行）置 true，任何异常/取消路径在 finally（第 76 行）置 false；SendAsync 用 _stream is null（122-125）而非「已连接」标志来短路并抛 IOException。ChatServerHost.cs:920 的 status 里 dataServerConnected 因此表示「三次握手已完成」。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "状态面/运维可观察：原版把「已建句柄并已订阅异步事件」当作连接（半开、SYN 无响应时也算 connected，状态栏与日志都会显示在线），主侧只有真握手完成才显示 connected。主侧更贴近事实；反向差异是原版在句柄已建但握手失败时靠 FD_CLOSE 兜底才翻转状态，主侧靠 ConnectAsync 抛错翻转，二者最终态一致。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-04",
+      "feature": "connect 与半阻塞语义、WSAAsyncSelect 事件掩码与消息号",
+      "original": {
+        "evidence": "pseudo/0x140009ab0.c: connect(...)!=-1 || WSAGetLastError()==10035; WSAAsyncSelect(*(a1+16), *(HWND*)(a1+8), wMsg, 35); 失败串 \"[Connection] WSAAsyncSelect() failed with error: %d\" ／ pseudo/0x140006600.c·0x140006700.c: case 1/2/0x20 ／ pseudo/0x1400087c0.c: Msg==1026→sub_140006600(wParam,lParam)，Msg==1027→sub_140006700 ／ pseudo/0x140009540.c: sub_1400065C0(0x402u); sub_1400066C0(0x403u)",
+        "behavior": "socket() 建的句柄用于 connect()；connect 成功或返回 WSAEWOULDBLOCK(10035) 都算「可以继续」，其余错误记 \"[Connection] connect() failed with error: %d\" 后调 0x14000a460 关句柄并返回 0。事件掩码 35=0x23 = FD_READ(0x01)|FD_WRITE(0x02)|FD_CLOSE(0x20)，**不含 FD_CONNECT(0x10)**，故握手完成/失败不会单独回调，失败只由 FD_CLOSE 兜底。消息号：DataServer 用 0x402(1026)、JoinServer 用 0x403(1027)，WndProc 0x1400087c0 按 Msg 选对象、按 lParam（事件值）分派：1→0x140009c70 recv，2→0x14000a2e0 冲刷，0x20→0x14000a460 关句柄；wParam（socket）被忽略不校验。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:41-58, 61-73",
+        "behavior": "TcpClient(InterNetwork){NoDelay=true} + await ConnectAsync(host, port, token)：ConnectAsync 等三次握手真正完成才返回；没有 FD_CONNECT/FD_WRITE/FD_READ/FD_CLOSE 事件订阅模型，读由 ReceiveLoopAsync 的 ReadAsync 驱动、写由 SendAsync 直接写、关闭由异常/Dispose 驱动。握手失败（SocketException）走第 69-73 行的 catch 后重连。注册帧在第 56 行连接成功后发送。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察结果等价：连接成功→开始收发；连接失败→关闭句柄并重试；对端 FIN→停读并重试。差异仅在触发载体（WSA 事件 vs await 完成），码值/线程模型不同不算差异。次级后果：原版因未订阅 FD_CONNECT，握手未完成时注册帧会先落进发送队列（见 CHAT2-K2-02/09），主侧必然在握手完成后才写，最终字节内容与顺序相同。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-05",
+      "feature": "连接/装配失败后的 closesocket 与对象数据面复位",
+      "original": {
+        "evidence": "pseudo/0x14000a460.c: if (*(a1+16)!=-1){closesocket(...); *(a1+16)=-1;} ／ pseudo/0x140009ab0.c: 两条失败分支均 sub_14000A460(a1); return 0；成功分支 j_memset(a1+24,0,0x80000); *(a1+524312)=0; j_memset(a1+524316,0,0x80000); *(a1+1048604)=0; return 1 ／ pseudo/0x140006600.c·0x140006700.c: case 0x20 只调 sub_14000A460",
+        "behavior": "connect 失败或 WSAAsyncSelect 失败都会 closesocket 并把 +16 复位成 -1（幂等，句柄已为 -1 时不动作），但**不清 recvLen/pendingLen**；缓冲与两个游标只在下一次 connect 成功的那一刻被整体清零（两次 0x80000 memset）。FD_CLOSE 路径同样只关句柄。因此「断线到重连成功」这段窗口里 pendingLen 可能仍是旧值，但 0x140009ff0 在 +16==-1 时先短路返回 0，不会写入陈旧队列。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:74-92, 141-145",
+        "behavior": "finally 块把 _stream/_client 用 ReferenceEquals 校验后判空并 Dispose（等价 closesocket），_connected 置 false；下一轮 while 重新 new TcpClient + 在 ReceiveLoopAsync:137 new ChatPacketStreamDecoder（全新空缓冲），旧粘包字节与旧在途发送都不保留。received==0（对端 FIN）抛 IOException 走同一收尾。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察结果等价：断线后不投递陈旧字节、重连后从干净的分帧状态开始、不会把上一连接的半帧接到新连接上。原版在断线窗口里 Send 直接返回 0（丢帧），主侧抛 IOException 由调用方记录，同样是丢帧。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-06",
+      "feature": "上游目标地址解析（点分 IP 与主机名两种写法 + 端口）",
+      "original": {
+        "evidence": "pseudo/0x140009ab0.c: name.sa_family=2; *(_WORD*)name.sa_data=htons(hostshort); *(_DWORD*)&name.sa_data[2]=inet_addr(ReturnedString); if(==-1){hostbyname=gethostbyname(ReturnedString); if(hostbyname) j_memcpy(&name.sa_data[2], *hostbyname->h_addr_list, hostbyname->h_length);} ／ pseudo/0x140009540.c: GetPrivateProfileStringA(... \"DataServerAddress\" ... ReturnedString ...)、word_14039D298=GetPrivateProfileIntA(\"DataServerPort\",55960)",
+        "behavior": "先 inet_addr，失败（INADDR_NONE）再用 gethostbyname 取 h_addr_list[0] 的 h_length 字节，即支持主机名。sockaddr_in 固定 16 字节、AF_INET、端口 htons。缺陷：gethostbyname 也返回空时不报错，sa_data[2] 保持 0xFFFFFFFF，等于向 255.255.255.255 发起 connect。每次重连都重新解析（不缓存）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:41, 47；S21-ChatServer/src/ChatServerHost.cs:379-380, 387-388",
+        "behavior": "ConnectAsync(host, port) 由 BCL 做名称解析（IPv4/IPv6 均可），host/port 来自 ChatServerOptions.DataServerAddress/Port、JoinServerAddress/Port，每轮重连重新解析，不缓存。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "等价：IP 与主机名都能连；解析失败时原版会「向 255.255.255.255 connect 失败→10 秒后重试」，主侧抛 SocketException→10 秒后重试，可观察结果（不断重试、不崩）相同。主侧不会命中原版那条广播地址缺陷。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-07",
+      "feature": "socket 与派发回调/宿主窗口的装配（重连前置步骤）",
+      "original": {
+        "evidence": "pseudo/0x14000a4a0.c: a1[1]=a2; a1[2]=socket(AF_INET,SOCK_STREAM,0); a1[131076]=sub_14000BF20; return a1 ／ pseudo/0x140006670.c·0x140006770.c: sub_14000A4A0(&obj, a1/*hWnd*/, sub_14000BF20); return sub_1400065C0(a2) ／ pseudo/0x140006570.c: sub_140017150(); sub_14000A4A0(&unk_14029D220,a1,sub_14000BF20); sub_14000A4A0(&unk_14019D1C0,a1,sub_14000BF20)",
+        "behavior": "0x14000a4a0 只做三件事：写入 HWND（+8）、创建 TCP 流式套接字（+16）、写入派发函数指针（+1048608）；两个上游共用同一个处理函数 0x14000BF20。返回值不检查：socket() 失败返回 INVALID_SOCKET 时 +16 直接是 -1，下一轮 0x140009a80 判假、0x140009ab0 短路返回 0，于是每个定时器周期都会重新 socket()。装配只在启动（0x140006570）与「句柄为 -1」的重连轮询里发生。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:6-13, 41-48；S21-ChatServer/src/ChatServerHost.cs:377-392",
+        "behavior": "构造期注入 name/host/port/registrationId/log 与 packetHandler 委托（ChatServerHost.cs:384/392 都传 HandleUpstreamPacketAsync，即两个上游共用同一处理函数），运行期每轮 new TcpClient + GetStream 充当 socket() 装配；宿主窗口 HWND 是 WSAAsyncSelect 专用设施，主侧无对应也无须对应。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "等价：每连接一份「句柄 + 处理回调」，且两个上游共用一个处理函数（主侧同一委托）。原版 socket() 不检查返回值只是自身健壮性缺陷（失败后靠 -1 哨兵自然回退），不构成主侧缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-08",
+      "feature": "出站尺寸上限与超限处置（日志串 Type 1 / Type 2）",
+      "original": {
+        "evidence": "pseudo/0x140009ff0.c: if (len + *(a1+1048604) <= 0x80000) 入队 else \"[Connection] Max msg size (Type: 1, Size: %d)\" + sub_14000A460 + return 0；direct-send 遇 WSAEWOULDBLOCK 后同一比较的 else 为 \"[Connection] Max msg size (Type: 2, Size: %d)\" + sub_14000A460 + return 0",
+        "behavior": "上游 CConnection::Send 只有两种上限码：Type 1 = 队列非空时追加会越过 0x80000；Type 2 = 直写发生 WSAEWOULDBLOCK 后剩余字节加现有水位越过 0x80000。两者都记日志、closesocket 断整条上游链、返回 0（不是仅记日志、不是丢弃单帧）。**题设里的 Type 4 不属于本函数**：它在 pseudo/0x140015240.c（\"[SocketManager] Max msg size (Type: 4, Index: %d, Size: %d)\"，n8<9216 的入口尺寸校验），是客户端侧 SocketManager 的 Send，不是上游对象；上游侧的 9216/0x40000 上限同样只属于 0x140015240。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:15, 105-133",
+        "behavior": "SendAsync 对出站长度不做任何校验，没有 0x80000 上限、没有 Type 1/2 概念，超限的唯一表现是 5 秒 SendTimeout（第 15 行）到点后 WriteAsync/WaitAsync 抛 OperationCanceledException/IOException，由 RunAsync:61-73 断链重连。TrySendDataServerResponseAsync（ChatServerHost.cs:548-564）把失败降级为一条 Warn 日志。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "失败方向相同（超大/写不动最终都断上游），但触发条件不同：原版以「累计待发字节 > 512KB」为判据且立即断链、日志串固定为 Max msg size (Type: 1/2)；主侧以「5 秒写不完」为判据、日志串是异常消息。运维比对日志时看不到 Type 1/Type 2 字样；主侧也永远不会因为单帧超大而提前断链（要等 5 秒）。原版此处无缺陷，属真实语义分叉。",
+      "todo": "S21-ChatServer/src/UpstreamConnection.cs:105-110：在 SendAsync 入口按 packet.Length 与待发水位之和判 0x80000 上限并记 \"[Connection] Max msg size (Type: 1/2, Size: %d)\" 同义日志，与原版对齐可观测面（须与 CHAT2-K2-02 的队列一起做才有意义）。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-09",
+      "feature": "部分写（short send）续传与 FD_WRITE 冲刷",
+      "original": {
+        "evidence": "pseudo/0x14000a2e0.c: sub_14000A5B0(a1+1048616); while(pendingLen>0){v4=send(*(a1+16), a1+v3+524316, pendingLen); if(v4==-1) break; v3+=v4; pendingLen-=v4;} WSAEWOULDBLOCK→j_memcpy(a1+524316, a1+v3+524316, pendingLen) 后 return 1 ／ pseudo/0x140009ff0.c: 直写循环 while(len>0){v6=send(...); v5+=v6; len-=v6;} 遇 10035 把 &a2[v5] 起的剩余字节入队 ／ pseudo/0x140006600.c·0x140006700.c: case 2 → sub_14000A2E0 ／ pseudo/0x140009ab0.c: 掩码 0x23 含 FD_WRITE",
+        "behavior": "两级协作：0x140009ff0 在队列非空时**只追加不直写**（保 FIFO），队列空时循环直写、把剩余入队；0x14000a2e0 由 FD_WRITE 驱动，从队列头 v3=0 起循环 send 并累进游标，遇 WSAEWOULDBLOCK 把未送出部分整体前移到队首、水位相应减少，等下一次 FD_WRITE 继续。队列上限 0x80000，**不是无界**（超限见 CHAT2-K2-08）。冲刷失败（非 WOULDBLOCK）才 closesocket。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:105-133, 61-73；S21-ChatServer/src/ChatServerHost.cs:534-546",
+        "behavior": "没有冲刷机制：WriteAsync 要么在 5 秒内写完，要么抛异常；抛异常时**已写入的字节不追踪**，也不会有后续续传。RunAsync 捕获后 Dispose 旧 client/stream，10 秒后新建连接并在第 56 行重新发一遍注册帧。SendDataServerResponseAsync（534-546）用 CancellationToken.None，靠内部的 5 秒链接令牌兜底。"
+      },
+      "status": "缺失",
+      "severity": "中",
+      "impact": "上游半写场景可观察后果分叉：原版把半帧剩余部分留在对象里，FD_WRITE 一到继续送，同一 TCP 连接上 DataServer 收到完整且只收一次的帧；主侧在半写超时后直接断链，那一帧剩下的字节随 socket 消失（DataServer 端最多看到半帧并被 FIN 截断），而重连后会再发一条完整注册帧——上游因此看到 0x00 注册头两遍（ChatServerHost.cs:525-529 会记两次 \"registration acknowledgement received\"），且该次会话对应的建房/邀请响应永久丢失（TrySendDataServerResponseAsync 只 Warn 不重投，ChatServerHost.cs:558-562），客户端等票据直到超时。原版此机制无缺陷，主侧整类没有。",
+      "todo": "S21-ChatServer/src/UpstreamConnection.cs:105-133：把整帧写入改为「循环写 + 记录已写字节偏移」，超时后把剩余字节留在实例级待发缓冲（与 CHAT2-K2-02 同一改造），重连成功时先冲刷该缓冲再发注册帧；或在 WriteAsync 前用 stream.CanWrite 分片循环避免半帧。",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-10",
+      "feature": "发送路径临界区的保护范围与主侧锁的等价性",
+      "original": {
+        "evidence": "pseudo/0x14000a500.c·0x14000a540.c·0x14000a570.c·0x14000a5b0.c·0x14000a5e0.c（CCriticalSection：InitializeCriticalSection(a1+8)/DeleteCriticalSection/Enter/Leave，+1048616 内嵌对象、+1048624 为 CS 句柄） ／ pseudo/0x140009ff0.c: 入口 sub_14000A5B0(a1+1048616)，每条出口先 sub_14000A5E0(a1+1048616) 再 return（含 socket==-1、超限断链、send 失败） ／ pseudo/0x14000a2e0.c: 同样成对 ／ pseudo/0x140009c70.c: 全程不加锁",
+        "behavior": "锁只保护 +524316 发送缓冲与 +1048604 水位（含在锁内调用 send()/closesocket），recv 路径（+24 缓冲、+524312 游标、派发回调）完全无锁——因为 recv 与 flush 都在同一个窗口线程里执行。锁的获取点覆盖整帧拷贝，因此多调用方并发 Send 时字节顺序与帧边界都受锁保护。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:16-17, 42-52, 111-132",
+        "behavior": "_sendLock=SemaphoreSlim(1,1)（第 17 行）串行化 WriteAsync 与「在锁内重新取 _stream」（116-127），保证一帧不被两个写者交错；_stateSync（第 16 行）保护 _client/_stream 两个字段与 RunAsync 的 finally/DisposeAsync 互斥；_connected 用 Volatile。decoder 的 List<byte>（ChatPacketStreamDecoder.cs:11）只在 ReceiveLoopAsync 单线程内访问，无锁，与原版 recv 不加锁同构。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "未发现「原版有锁而主侧无锁」的真实竞态：原版加锁保护的共享字段是 +524316/+1048604，主侧对应物（待发队列）本身不存在，已存在的共享字段 _stream/_client 有 _stateSync、写入有序性有 _sendLock。可观察差异只有一处副作用：原版在锁内做的 send() 是非阻塞的（持锁时间极短），主侧把锁跨 await WriteAsync 持有，可长达 5 秒，导致同一条上游上的其它发送者在超时已耗尽的情况下立刻失败——该后果归入 CHAT2-K2-09 的缺失，而不是锁本身的缺失。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-11",
+      "feature": "recv 环：读取容量、WOULDBLOCK 与错误处置、返回码归上层",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: v7=recv(*(a1+16), a1+*(int*)(a1+524312)+24, 0x80000-*(_DWORD*)(a1+524312), 0); v7==-1 且 WSAGetLastError()==10035 → return 1；v7==-1 其它 → \"[Connection] recv() failed with error: %d\" + sub_14000A460(a1) + return 0；否则 *(a1+524312)+=v7，<3 直接 return 1 ／ pseudo/0x140006600.c·0x140006700.c: case 1u → sub_140009C70(&obj) ／ pseudo/0x1400087c0.c: sub_140006600(wParam,lParam) 返回值丢弃",
+        "behavior": "每次 FD_READ 只调一次 recv，投递窗口固定为「524288 - 已收长度」，写到 +24+recvLen 处（即单缓冲收满才停）。WSAEWOULDBLOCK 视为「这次没数据」返回 1（保留连接）；其它 recv 错误记固定串并 closesocket 返回 0；recv 返回 0（对端正常关闭）走非 -1 分支，不当错误处理，靠随后的 FD_CLOSE（case 0x20）关句柄。返回值 0/1 只回给 WndProc 且被丢弃，真正的重连驱动是 +16 变成 -1 之后的定时器轮询（见 CHAT2-K2-17）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:135-149, 61-73",
+        "behavior": "ReceiveLoopAsync 用固定 byte[8192]（138 行）反复 await ReadAsync，读到就 decoder.Append；received==0 视为「Remote endpoint closed the connection.」抛 IOException（142-145）；SocketException/IOException/InvalidDataException/ObjectDisposedException 由 RunAsync:69-73 捕获，记 Warn 后关 socket、10 秒重连。没有 WSAEWOULDBLOCK 概念（await 天然等待），单帧 512KB 上限交给 decoder（见 CHAT2-K2-15）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "可观察结果等价：无数据时保持连接、对端关闭时断链并重连、socket 层错误时断链并重连。日志串不同（原版 \"[Connection] recv() failed with error: %d\"，主侧是异常 Message），比对日志时按语义而非串对齐。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-12",
+      "feature": "粘包扫描游标、剩余字节紧致化与已解析字节的消费",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: v5=0 起始；循环内 dispatch 后 v5+=n3; *(a1+524312)-=n3; if (recvLen<=0) return 1；size>recvLen 时 break；跳出后 if (v5>0 && recvLen>0 && recvLen <= 0x80000-v5) j_memcpy(a1+24, a1+v5+24, recvLen); return 1",
+        "behavior": "扫描起点每次 FD_READ 都回到缓冲头（对象里没有跨事件的「已扫偏移」，只有 recvLen 一个游标）；完整帧就地回调后按 size 推进 v5 并同步扣减 recvLen，即**已解析字节确实被消费**；剩下半帧时把 [v5, v5+recvLen) 前移到 +24，条件 `recvLen <= 0x80000 - v5` 保证不越界读。重叠区间用 j_memcpy 而非 memmove（dst<src 的前向拷贝实际可行），属原版自身缺陷。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:44-56, 103-111；S21-ChatServer/src/UpstreamConnection.cs:147-148",
+        "behavior": "List<byte> 天然就是紧致化后的缓冲：Append 追加到尾部，TryRead 成功时 _buffer.RemoveRange(0, packetSize)（109 行）消费掉已解析字节，扫描起点恒为 _buffer[0]；不足一帧返回 false（103-106）保留残帧等下一次 Append。ReceiveLoopAsync 先 Append 再 while(TryRead) 直到没有完整帧。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "等价：粘包/半包都不丢不重，跨多次读事件续帧。主侧 List 增长再 RemoveRange 有内存抖动但无可观察差异。原版 memcpy 重叠是缺陷，不算主侧缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-13",
+      "feature": "非法协议头与非法声明长度的处置（断链 + 固定日志串）",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: 头既非 193/195 也非 194/196 → \"[Connection] Protocol header error (Header: %x)\" + sub_14000A460 + return 0；n3<3 → \"[Connection] Protocol size error (Header: %x, Size: %d, Head: %x)\" + sub_14000A460 + return 0；短头分支 n3=buf[1]、v3=buf[2]，长头分支 n3=大端(buf[1]<<8|buf[2])、v3=buf[3] ／ pseudo/0x140009ab0.c: connect 成功后 memset 清零整个 0x80000 缓冲（残留字节不会是未初始化栈值）",
+        "behavior": "只接受 0xC1/0xC2/0xC3/0xC4 四种头；短头（C1/C3）尺寸字段是单字节（上限 255）、长头（C2/C4）是两字节大端。下界校验为 size<3 即断链，并把 Header/Size/Head 三个值一起写日志。HeadCode 一律取帧内第 headerSize 个字节，随 (head, ptr, size) 交给 +1048608。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:66-101, 110；S21-ChatServer/src/UpstreamConnection.cs:148-164, 69-73",
+        "behavior": "只认 MuPacketHeader 的 ShortPlain/ShortEncrypted/LongPlain/LongEncrypted 四值，其它设 InvalidHeaderRejected 并抛 InvalidDataException(\"Unsupported MU packet header 0x%02X\")；短头 packetSize=_buffer[1]、长头 (_buffer[1]<<8)|_buffer[2]（84 行，同为大端）；packetSize<headerSize 或 >0x80000 时抛异常（91-101），异常被 RunAsync 捕获 → Warn + 重连。frame.HeadCode = raw[headerSize-1]（110 行）与原版同位。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "等价：上游发来非 C1/C2/C3/C4 头或声明尺寸过小时，两边都判定为协议错误、断开该上游并按 10 秒节奏重连，并在日志里给出头/尺寸/头码。可观测差异仅是主侧不做「断链前把 size 三要素成对打印」的原版串格式。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-14",
+      "feature": "长头（C2/C4）最小帧长的下界校验",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: 长头分支 n3 = (buf[1]<<8)|buf[2]，v3 = buf[3]，但下界判定只写 `if (n3 < 3)`，随后 `if (n3 > recvLen) break;` 与 dispatch(buf, n3)",
+        "behavior": "长头帧若声明 size==3（小于它自己的 4 字节头），原版不拒绝：n3=3 不 <3，且 3<=recvLen 时直接把 3 字节当成一整帧派发，head 取的是第 4 个字节——那个字节此刻属于**下一帧**（或 connect 时被 memset 清零的 0）。即原版对长头只验 3、不验 4，会把流错位 1 字节继续走。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatPacketStreamDecoder.cs:76-85, 91-101",
+        "behavior": "长头分支 headerSize=4，校验写作 packetSize < headerSize，因此 size==3 的 C2/C4 直接被判定非法并抛 InvalidDataException，断链重连；size==3 的短头分支 headerSize=3 与原版下界相同。"
+      },
+      "status": "加严",
+      "severity": "",
+      "impact": "触发条件：只有对端（DataServer/JoinServer）发出声明 size=3 的长头帧时才分叉——原版吞 3 字节并错位续跑，主侧拒绝并断该上游。方向一致（都不接受这帧的正常语义），主侧不会因此接受任何原版拒绝的东西；原版这条是其自身下界缺陷，不升级为主侧缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-15",
+      "feature": "接收缓冲填满时的超限处置",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: recv 长度参数 0x80000-*(_DWORD*)(a1+524312)；无 recvLen 溢出判定；紧致化条件 `*(_DWORD*)(a1+524312) <= 0x80000 - v5` ／ pseudo/0x140009ab0.c: j_memset(a1+24,0,0x80000)",
+        "behavior": "recvLen 到达 0x80000 时 recv 的长度参数变成 0：recv 返回 0（不是 -1），recvLen 不变，随后仍从头重扫；既没有「缓冲满即断链」也没有「满即丢弃」的职责。若这些积累字节头合法但声明尺寸 > recvLen，则 break 后 v5=0 使紧致化退化成自拷贝，返回 1 —— 连接保持、每次 FD_READ 空转。实际可达性很低：长头尺寸字段只有 2 字节（≤65535 < 524288），要填满 512KB 只能靠短头 255 一帧帧攒。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:137；S21-ChatServer/src/ChatPacketStreamDecoder.cs:16-25, 52-55",
+        "behavior": "decoder 以 maximumPacketSize=0x80000 构造，Append 时 _buffer.Count > 0x80000*2（1MB）直接抛 InvalidDataException(\"Receive buffer exceeded ... bytes\")，由 RunAsync:69-73 断链重连；同时单帧声明尺寸 >0x80000 也在 TryRead:91 被拒。"
+      },
+      "status": "有差",
+      "severity": "低",
+      "impact": "主侧多出「累积 1MB 不成帧就断上游」的处置，原版在同样流下会一直保持连接并空扫（属原版缺陷）；运维侧可见的是主侧多一条 Warn + 重连、上游会短暂不可用。可达性低（需上游发出 >1MB 无法成帧数据），不影响协议兼容。",
+      "todo": "",
+      "confidence": "中"
+    },
+    {
+      "id": "CHAT2-K2-16",
+      "feature": "上游帧派发是否经队列缓冲（同步内联回调）",
+      "original": {
+        "evidence": "pseudo/0x140009c70.c: (*(void (__fastcall **)(_QWORD,__int64,_QWORD))(a1 + 1048608))(v3, a1+v5+24, (unsigned int)n3) ／ pseudo/0x14000a4a0.c: a1[131076]=sub_14000BF20（两个上游都装同一个处理函数） ／ pseudo/0x140011510.c: EnterCriticalSection_w(a1+8); if(*(a1+88) < 0x800){sub_140010A40(a1+56, src); v3=1;} Leave → 有界 2048 入队 ／ pseudo/0x140011720.c: qmemcpy(dst, *(a1[8]) + 8*((a1[9]-1)&a1[10]), 0x2010u) + sub_1400126F0 → 环出队 ／ 二者 callers 0x140014870、0x1400165a0 全在 0x140014/0x140016 客户端 SocketManager 段",
+        "behavior": "上游 recv 在窗口线程内**就地同步回调**处理函数，参数是 (head, 指向接收缓冲内部的裸指针, size)，无拷贝、无入队、无所有权转移；回调返回后该区域即被后续 recv/紧致化覆盖。CQueue 的 0x800 上限环是客户端侧派发件，不在这条链上。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:148-165；S21-ChatServer/src/ChatPacketStreamDecoder.cs:108-111；S21-ChatServer/src/ChatServerHost.cs:384, 392",
+        "behavior": "TryRead 把帧拷成独立 byte[]（108-110）后，ReceiveLoopAsync 内 `await packetHandler(this, frame)`（154 行）在同一循环里串行处理，两个上游共用 HandleUpstreamPacketAsync（ChatServerHost.cs:454）。没有队列、没有独立派发线程，回调抛异常只 Warn 不中断收帧（159-164）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "等价：上游帧按到达顺序单线程串行处理，一条上游一个处理上下文，注册/建房/邀请响应不会并发交错（帧内并发写另有 _sendLock）。原版「指向接收缓冲内部的指针在回调后失效」是其自身缺陷（回调不得缓存该指针），主侧拷贝出帧更稳，不算缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-17",
+      "feature": "断线重连轮询与 socket 重建的装配顺序",
+      "original": {
+        "evidence": "pseudo/0x140009540.c: SetTimer(hWnd_0, 0x67u, 0x2710u, nullptr) ／ pseudo/0x1400087c0.c: case 0x113u: if (wParam==103) { sub_140006670(hWnd,0x402); sub_140006770(hWnd,0x403); } ／ pseudo/0x140006670.c·0x140006770.c: if (sub_140009A80(&obj)) return 1; sub_14000A4A0(&obj, hWnd, sub_14000BF20); return sub_1400065C0/0x1400066C0(a2) ／ pseudo/0x14000a4a0.c·0x140009ab0.c·0x14000a460.c",
+        "behavior": "定时器 103（0x67）周期 0x2710=10000ms：判据 sub_140009A80（+16==-1）为假时，先 0x14000a4a0 重装 HWND+新建 socket+回调，再 0x1400065c0/0x1400066c0 走 connect+注册；connect 失败时 0x14000a460 已把 +16 写回 -1，所以下一轮会再次装配。0x14000a570/0x14000a540/0x14000a500 只在对象销毁时动临界区，重连链不重建锁；0x140009a40（deleting dtor）与 0x140009a00 在运行期不被调用（全局对象，见 CHAT2-K2-01）。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:35-59, 74-102",
+        "behavior": "while 循环即重连环：失败路径 finally 关流与 TcpClient（74-92）→ await Task.Delay(10 秒)（96 行）→ 重新 new TcpClient/ConnectAsync/GetStream/注册。锁与派发委托是实例只读字段，跨重连复用，与原版「重建 socket 但不重建临界区/回调」同构。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "周期与顺序对齐（10 秒、先建句柄再连接再注册）。唯一分叉是判据：原版 +16!=-1 就短路，半开句柄（connect 返回 WSAEWOULDBLOCK 且对端永不应答、也没 FD_CLOSE）会永久不再重试；主侧 ConnectAsync 必然失败并持续重试。该分叉方向是主侧更健壮，且已记在 CHAT2-K2-03，不另计缺口。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-18",
+      "feature": "注册帧补发时机与重复注册防护",
+      "original": {
+        "evidence": "pseudo/0x1400065c0.c: if (!(unsigned __int8)sub_140009AB0(&unk_14029D220, ReturnedString, word_14039D298, a1)) return 0; sub_14000BF80(); return 1; ／ pseudo/0x1400066c0.c: 同样形态，目标 unk_14019D1C0 / ReturnedString_0 / word_14039D2B0，注册件为 sub_14000B6B0 ／ pseudo/0x140009540.c: sub_140006570(hWnd_0); sub_1400065C0(0x402u); sub_1400066C0(0x403u); SetTimer(0x67,0x2710) ／ pseudo/0x140006670.c: IsConnected 短路",
+        "behavior": "注册帧只在 0x140009ab0 返回 1（connect 或 WSAEWOULDBLOCK + WSAAsyncSelect 订阅成功 + 双缓冲复位）之后无条件发一次；启动路径 0x140009540 先装配再立即连接+注册（不等定时器），之后每个 10 秒轮询里因为 IsConnected 为真不会再走这条链 ⇒ **每条 socket 生命周期恰好一次注册，不会重复**。反向缺陷：若注册帧的 send 当时返回 0（句柄已 -1 或超限断链），因 IsConnected 仍可能为真，原版不会补发，上游永久停在未注册态。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/UpstreamConnection.cs:47-59；S21-ChatServer/src/ChatProtocol.cs:20-31；S21-ChatServer/src/ChatServerHost.cs:395-396",
+        "behavior": "ConnectAsync 成功后立刻 SendAsync(ChatProtocol.BuildRegistration(chatListenPort, registrationId)) 并记日志（56-58 行），随后进 ReceiveLoopAsync；每轮重连都会再发一次。注册帧为 0x3A 字节 C1/头码 0x00 + 监听端口小端 + \"ChatServer\" 定长串 + serverCode 0xFFFD（ChatProtocol.cs:22-30）。"
+      },
+      "status": "一致",
+      "severity": "",
+      "impact": "正常路径两边都是「连接建立 → 一次注册 → 等 0x00 应答（ChatServerHost.cs:525-529）」，对端不会看到重复注册；启动即注册（不等 10 秒）两边相同。异常路径主侧会重连后补发（=重复注册），原版则是不补发导致永久未注册——主侧的重复注册是原版沉默缺陷的镜像，且重连后重注册是必要的，判可接受；重复注册在 EXDataServer 侧是否幂等属另一簇，本簇不据此改判。",
+      "todo": "",
+      "confidence": "高"
+    },
+    {
+      "id": "CHAT2-K2-19",
+      "feature": "上游装配入口附带的启动期全局表复位与日志（非上游职责）",
+      "original": {
+        "evidence": "pseudo/0x140017150.c: n10000=0; j_memset(qword_1404C8930,0,0x150); sub_14000CC20(i_1); qmemcpy(i,i_1,0x18); return sub_14000C820(&unk_14039D840,0,i)；callers 只有 0x140006570 ／ pseudo/0x14000cc20.c: 按下标 <10000 校验后 sub_1400292C0(0x44890) 分配槽并写入 a1+16",
+        "behavior": "清零全局客户端槽表指针数组（qword_1404C8930，0x150 字节）与计数 n10000，再经 0x14000cc20 取一个 0x44890 字节的客户端槽，最后把结果交给 0x14000c820（与 0x14000c370 同形态的日志件，目标 unk_14039D840）输出一条。它只是被 0x140006570（装配两个上游对象）顺带调用，不读写 CConnection 任何字段。"
+      },
+      "ours": {
+        "evidence": "S21-ChatServer/src/ChatServerHost.cs:13-14, 377-392",
+        "behavior": "主侧没有进程级 10000 槽静态表；对应物是 _clients/_clientTasks 两个 ConcurrentDictionary（ChatServerHost.cs:14-15）与 MaximumClients=9999，天然从空开始，无须显式 memset；该项职责的正式归属在 G 域（接入/对象表），不在上游簇。"
+      },
+      "status": "未复刻",
+      "severity": "",
+      "impact": "无外部可观察：属于宿主启动设施（清表 + 一条启动日志），不含协议语义、不影响上游帧与连接状态。",
+      "todo": "",
+      "confidence": "中"
+    }
+  ],
+  "coverage": {
+    "considered": 37,
+    "declared_library_or_runtime": ["0x14000a500", "0x14000a540", "0x14000a570", "0x14000a5b0", "0x14000a5e0", "0x140009a40", "0x140011480", "0x1400114d0"],
+    "still_unjudged": ["0x140014080", "0x140014160", "0x1400141b0"],
+    "note": "declared_library_or_runtime 依据：0x14000a500/a540/a570/a5b0/a5e0 体仅为 InitializeCriticalSection/DeleteCriticalSection/Enter/LeaveCriticalSection + 写 CCriticalSection::'vftable'，是 Win32 临界区包装（其保护范围已在 CHAT2-K2-10 判定，不影响它们无独立协议语义）；0x140009a40/0x1400114d0 是 scalar deleting destructor（调析构 + 按 (a2&1) j_j_j_free_0），0x140011480 是 CQueue 析构（写 vftable + 调 0x1400115d0/0x1400112b0/0x14000a540），均为 C++ 对象簿记。still_unjudged 三个：0x140014080/0x140014160/0x1400141b0 的体显示是**客户端 SocketManager 对象**（写 off_14002EA30 而非 CConnection::'vftable'，+112 内嵌 CQueue、+224 内嵌 CCriticalSection、+32/+40..+104/+208/+216 为线程与事件句柄表，析构里 closesocket(+8) 是监听句柄），与上游 CConnection 无字段交集；判它们需要 G 域对 0x1400141f0/0x140015240/0x140016860 客户端簇的主侧对照结论，本簇只能证明它们不在上游路径上（上游派发只有 0x140009c70→+1048608→0x14000bf20，见 CHAT2-K2-16）。地址相邻不等于同族：0x1400114d0/0x11510/0x11720 紧邻 0x1400115d0/0x1400118d0（H 域分帧件），0x14000a4a0..0a5e0 之间既有 CConnection 件也有 CQueue/CCriticalSection 件，均逐体读过。0x140011510/0x140011720（CQueue 的 0x800 上限入队与 0x2010 字节元素出队）本簇只判到「它们不在上游派发路径上」（CHAT2-K2-16）；该有界队列对应的主侧等价物属客户端侧（G/H 域管辖），本域不代为定级。"
+  }
+}

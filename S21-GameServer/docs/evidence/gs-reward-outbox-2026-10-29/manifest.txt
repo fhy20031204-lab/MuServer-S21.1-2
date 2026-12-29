@@ -1,0 +1,91 @@
+# G-37 发奖持久 outbox —— 一手证据清单（2026-10-29 · 对比册 N4 / E3 残腿）
+
+伪码源：`ida_pseudo/GameServer_pseudo/shard_013.json`（`sub_14034CF90`）、
+`shard_013.json`（`sub_1403818C0` classic 袋支）、`shard_013.json`（`sub_140386AB0` Ex 袋支）
+复现命令：`python S21-GameServer/tools/gs_fn.py 0x14034CF90`（下同）
+
+## 1. ★ 结论先行：**原版没有这条腿**
+
+`sub_14034CF90`（= 本仓 `ItemSerialProtocol.BuildRequest` + DS 发送）的**末段**是发 DS 并返回其结果：
+
+```c
+  sub_1403E84D0(n11264_2, n0x2BFF, v59, &v64);              // 80B 07/00 帧组装
+  LODWORD(v22) = sub_1404CA2E0(qword_144829228, &n56);      // 唯一的 DS 发送点
+  return (int)v22;                                          // 返回值 = DS 发送结果
+```
+
+但两个怪物袋调用点都把它当**语句**用，返回值就地丢弃：
+
+| 调用点 | 支 | 形态 |
+|---|---|---|
+| `sub_1403818C0`（classic，末参 15） | 物品支 | `sub_14034CF90( … );` 裸语句，后一条直接进 `if ((*(_BYTE*)(v160+16)&1)!=0)` |
+| `sub_140386AB0`（Ex，末参 20） | 物品支 | `sub_14034CF90( … , nullptr, 20);` 裸语句，紧接烟花位判 |
+
+⇒ **原生在 DS 不可用/发送失败时同样静默丢奖励**，没有队列、没有重放、没有落盘。
+⇒ 本条（G-37 / N4）是**本方工程补偿**，不是复刻。台账与代码注释都必须按这个口径写，
+　 不能把它记成「原版如此」，也不能反过来把「原版如此」当作不修的理由（缺口总账 §四十二.7 之戒）。
+
+## 2. 本仓为什么仍要分「可重放」与「不可重放」两条腿
+
+本仓把建物请求改成了**异步单飞批次**（`07` 帧无 nonce，见 `ItemSerialRequests` 类注释），
+于是原生没有的三个失败点被显式暴露出来：
+
+| 失败点 | 本仓位置 | 是否「确定没上线」 | 处置 |
+|---|---|---|---|
+| DS 未连接 | `GameServerHost.EventItemBag.cs` classic / Ex 提交点的 `!ds.Connected` | **是**（一个字节都没写进 socket） | ★ 落 outbox，同进程重放 |
+| 批次被拒收（超单批容量 / 队列已满 / 会话 uncertain 栅栏） | 同一点的 `TryBeginBatch == false` | **是**（`TryBeginBatch` 在改任何状态前就返回 false） | ★ 落 outbox，同进程重放 |
+| 请求已发出但超时 / 回程不可辨 | `SendNextItemSerial` 发送失败 → `ItemSerialRequests.Cancel`；`TryComplete` 超时支 | **否**（DS 可能已把号发出去） | **不重放**，维持既有 at-most-once（本刀不动） |
+
+判据：登记点全部在 `TryBeginBatch` **入队之前**失败的位置 ⇒ 重放不产生第二份奖励。
+第 3 行那条腿一旦重放就可能造出「DB 里有序列号、地面上没物品」的幽灵件 ⇒ 明确不并入。
+
+## 3. 落盘形态（与角色存档 outbox 同构，逐条对应）
+
+| 面 | 角色存档 outbox（既有） | 发奖 outbox（本刀） |
+|---|---|---|
+| 根目录 | `PendingSaveDirectory`/`AppContext.BaseDirectory` + `ServerCode` | 同根下 `reward/` 子目录（不与存档件混扫） |
+| 件格式 | JSON `RetainedSave(Account,Name,CreatedUtc,Frame,Owner)` | JSON `RetainedRewardBatch(SessionId,SessionToken,Account,name,CreatedUtc,Owner,BagIndex,Drops[])` |
+| 原子写 | 临时件 + `FileOptions.WriteThrough` + `Flush(true)` + `File.Move(overwrite)` | 同（`RewardOutboxStore.Write`） |
+| 坏件/超体积 | 改名 `.expired` 隔离（阈值 32,768 B） | 同阈值、同处置（留现场不删除） |
+| 跨进程 | `Owner != 本进程 GUID` ⇒ 隔离不重放 | 同（连接租约无法跨进程证明） |
+| 上限 / TTL | `PendingSaveMemoryLimit` / `PendingSaveTtlMs` | **复用同两个键**（不新开配置面 ⇒ 不再造「配了不生效」诱饵键） |
+
+`Drops` 用 `ItemSerialProtocol.Drop`（12 字段位置记录）原样序列化，
+自检里做了「落盘 → 读回逐字段等值」的往返断言，防止重放腿拿到半批。
+
+## 4. 重放门（为什么不是「见到文件就发」）
+
+`SweepRewardOutbox` 挂在既有 1 s 地面拍（`TickGroundItems`，同拍已有 `_itemSerialRequests.Expire`）上，
+每批依次过五道门，任一不过 ⇒ **留在原处**等下一拍或 TTL：
+
+1. `Classify`：坏件 / 异主 / 过期 ⇒ 就地 `.expired` + CRITICAL 日志（计入 `RewardOutboxQuarantined`）；
+2. 会话槽存在（`_clientListener.TryGetSession(SessionId)`）—— 玩家没回来 ⇒ 不猜；
+3. 身份 = `AccountId` + `CharacterName` 与件内一致（同连接换角 ⇒ 名字对不上 ⇒ 不重放；
+   **重连**后同槽同名 ⇒ 仍补发，这是本刀要救的主场景）；
+4. `CanActInGame()` ∧ 未 `IsClosing` ∧ `Attributes` 已装载；
+5. DS 已连接 ∧ `TryBeginBatch` 受理 ⇒ 才**先摘镜像 + 删件**（提交点），再上线第一帧。
+
+受理即提交：删件失败只留盘上孤儿 + CRITICAL「已上线、重启前先看」，不会二次投递
+（重启后必然异主隔离）。
+
+## 5. 验收锚点
+
+- 单元（`--numeric-consumer-test`，`SelfTestNumericConsumers.RunRewardOutboxChecks`）：
+  切块 130→64/64/2 且保序、空批不落脚件、容量 0 抛、JSON 往返逐字段等值、
+  坏 JSON → null、`Classify` 四态与「异主优先于过期」、超体积/坏件改名 `.expired`、
+  目录缺席空读、删件幂等 —— 共 17 条定点断言（该套件 111 → 128 条）。
+- socket（`--event-item-bag-test` 末段，同真 DS 真会话）：
+  65 条 Ex Config 造出「64 件在队」⇒ 经典支那 1 件被**整批拒收**⇒
+  `RewardOutboxRetained=1` 且 `EventBagItemsRequested` 不动、件内账号/角色/会话/DropType 15/袋号 999 全对 ⇒
+  容量未空时手动 tick 仍拒（件不丢也不越权挤队列）⇒ 逐件回包排空 64 件 ⇒
+  重放帧作为第 65 帧上线（`exCleared == 64` 钉死顺序）⇒ `RewardOutboxReplayed=1`、件已删、
+  请求数 +64、目录既无 `.json` 也无 `.expired` ⇒ 300 ms 窗口内无第二帧（不二次投递）⇒
+  手写异主件后 `LoadRetainedRewardBatches()` 返回 0 且就地 `.expired`、零 DS 请求。
+
+## 6. 仍开（不在本刀范围，已回写台账）
+
+- Ex 支**循环内**那条「超出单批容量 ⇒ 跳过该 Config」的门（`EventBagExBatchOverflow`）仍在建批之前，
+  未并入 outbox；它是本方工程约束（原版无上限），S21 部署件单袋最多 8 条 Config ⇒ 实测不触发。
+- 第 2 节表里第 3 行（已发出后的超时/不可辨）按既有 at-most-once 保持不重放。
+- 普通怪物掉落（`RequestOrdinaryItemDrop`，DropType 30）与任务掉落（DropType 22）在 DS 不可用时
+  仍是「本次不出物」的原版语义 —— 它们不是「已判定该给的奖励」，不属 N4 的发奖面。

@@ -1,0 +1,64 @@
+{
+  "lane": "R",
+  "generated": "2026-10-24",
+  "cases": [
+    {
+      "case": "F1F2归属",
+      "verdict": "定案：原版 head=0xF2（读 sub 0x05 / 写 sub 0x06），非 0xF1；主侧真实流量面已由 CMonsterSoulConverterHandler(0xF2,SubHead=null) 正确覆盖，收得到流量；DataServerHost.cs:340-341 两个 (0xF1,0xF2)/(0xF1,0xF9) 注册键为永不命中的死键（冗余，非流量丢失）",
+      "evidence": [
+        "调用链闭环：全语料 6472 函数中引用 sub_1400268A0/140026B70 的唯一调用方 = 分发器 sub_1400296E0（ida_pseudo/ds_pseudo/shard_000.json key 0x1400296e0；底稿 data/ds-gap/_R_dispatch_1400296e0.c）",
+        "分发器主循环 switch(*(_BYTE*)(v3+8)) = head 选择（_R_dispatch_1400296e0.c:592），sub = *(_BYTE*)(v3+6)",
+        "case 0xF2（_R_dispatch_1400296e0.c:5384）内：pkt[6]==5 → sub_1400268A0(:5446，SELECT DeathExpRecovery+回208B)；pkt[6]==6 → sub_140026B70(:5450，UPDATE/INSERT DeathExpRecovery，无回帧)",
+        "case 0xF1（:5352）只处理 sub 0（→sub_140045A00）与 sub 1（EXEC WZ_EvolutionMonsterInfoSave），与 DeathExpRecovery 无关；同 case 0xF2 的 sub 1/2 为 MonsterSoulConverter——与对账 P0-1『0xF2 周任务推送』自洽",
+        "原版函数体：sub_1400268A0 = ds_all_functions.c:26484（SELECT * FROM DeathExpRecovery WHERE CharacterIndex=%I64d，回帧 [0]=0x38/[1..4]=208/[5]=0xF9/[6]=0x05/[8]=0xF2，flag@32）；sub_140026B70 = ds_all_functions.c:26632（UPDATE/INSERT，Account@+12/Name@+32/CharIndex@+48/UseCnt@+56/LastTime@+64）",
+        "headmap/profile 双空白证实：ds_headmap_full.json 296 条与 ds_dispatcher_profile.tsv 均无 0xF1/0xF2 行（P1-2 前提成立，但 shard 伪码已补上 case 体证据，无需再等 IDA）",
+        "主侧：DataServerHost.cs:559 CMonsterSoulConverterHandler(0xF2,null)；CMonsterSoulConverterHandler.cs:48-49,71-74 sub switch 0x05→DeathExpRead / 0x06→DeathExpWrite，回帧 208B [6]=0x05/[8]=0xF2 与原版逐字节同构",
+        "主侧死键：DataServerHost.cs:340-341 new CDeathPenaltyEXPRecoveryHandler(0xF2)/(0xF9) 挂 Head=0xF1（CDeathPenaltyEXPRecoveryHandler.cs:14 Head=>0xF1）；原版 (0xF1,0xF2)/(0xF1,0xF9) 无对应 case 分支，永不命中"
+      ],
+      "gap": "无新缺口。两死键不吞流量（dispatcher 先查 (head,sub) 精确键、0xF1 家族精确键 00/01 另有 CEvolutionMonsterLoad/Save 承接），但属冗余注册 + 注释错 head，会误导后续对账",
+      "next_step": "可选清理：删除 DataServerHost.cs:340-341 两行注册（或改为 (0xF2,0x05)/(0xF2,0x06) 精确键）并订正 CDeathPenaltyEXPRecoveryHandler.cs:7-14 注释为『head 0xF2，读 sub 0x05 / 写 sub 0x06』；对账 §4.3 P1-2 与 §5『待 IDA case 体或抓包』条目可关闭",
+      "side_note": "DeathExpRead 异常分支 flag=0（CMonsterSoulConverterHandler.cs catch 块），原版 SELECT 失败/无行均 flag=1（ds_all_functions.c:26535 附近 local_c8=1）——仅 DB 异常路径行为不同，GS 侧表现差一档，登记为低优先观察项"
+    },
+    {
+      "case": "G4五sub",
+      "verdict": "定案：五个『变长』全部钉死——0x38/0x41/0x43 为定值帧（112/71/65B），0xE5/0xFB 为行数公式 11+28N / 12+16N；主侧五个 handler 与原版结构全部一致，无帧长/偏移/方向差异",
+      "evidence": [
+        "0xF8/38 sub_140009BB0（shard_000.json 0x140009bb0）：广播帧定值 112B——[0]=56,[1..4]=112(n112),[5]=0xF9,[6]=0x3A,[8]=0xF8（n16252986=0x00F8003A），[10]=count=req[10]，记录 20B×count @[12+20i]（8B名@0/1B@8/i32@12/u16@16/u16@18，全部自请求 20i+16..34 透传）；G4『变长(local_a7)』系 Ghidra 变量名误导：ds_all_functions.c 中 local_a7=0x70 为常量赋值",
+        "0xF8/38 主侧 CArcaWinGuildInsertHandler（CArcaBattleF8Handlers.cs:384-437，含 E 轮 P1-10 后现源）：new byte[112]、frame[10]=count、同偏移拷贝、EXEC WZ_ArcaBattleWinGuildInsert ?,?,?,?,100 → 一致",
+        "0xF8/41 sub_14000A880 + helper sub_14000A9E0：定值 71B——[10]=名次数量（≤6），记录 10B @[11+10k]：[0]=MemberUnderSelect 计数字节 atoi、[1..8]=G_Name 8B；任一名无行 → 不广播。主侧 CArcaJoinMemberUnderHandler（:561-625）71B、同布局、names.Count<6、no-row return → 一致",
+        "0xF8/43 sub_14000AC90 + helper sub_14000ADB0：定值 65B——[10]=保留数（≤6），记录 9B @[11+9k]：8B 名 + 1 零字节（strncpy_s 第9字节NUL）；MinGuildSelect atoi<0 才保留，逐个 MinGuildDelete；无行 → 不广播。主侧 CArcaMinGuildCancelHandler（:643-725）65B、同布局（第9字节留 0）→ 一致",
+        "0xF8/E5 sub_14000C440：回帧长 = 11 + 28×N，N = EXEC WZ_ArcaBattleAllJoinUserSelect 行数（byte，本地行数组 200 封顶）；[0]=56,[1..4]=n11,[5]=0xF9,[6]=0xE5,[8]=0xF8,[10]=N，记录 28B=过程返回行 0..27 原样透传（对应主侧列名读 G_Name8B@0 / Number i32@12 / CharName 10B@16）。主侧 CArcaAllJoinUserHandler（:1316-1360）payload=1+28N+10B 头 = 11+28N，records.Count<200 → 一致",
+        "0xF8/FB sub_14000C0F0：回帧长 = 12 + 16×N，N = EXEC WZ_ArcaBattleAllMarkCntSelect 行数（int，本地行数组 250 封顶）；[10..11]=N(u16)，记录 16B（名8B@0 + i32@12）。主侧 CArcaAllMarkCntHandler（:1257-1300）payload=2+16N+10B 头 = 12+16N，records.Count<250 → 一致",
+        "广播寻址同构（0x38/0x41/0x43）：原版遍历 qword_142E71C00 20 槽（步长120）匹配 *(WORD*)(槽+110)==req 世界值后 sub_1400772F0；主侧统一走 CSiegeBroadcastDelegate（G2/G4 已有 observed=True 先例）"
+      ],
+      "gap": "无新缺口。残留两处非结构性观察：① 0xE5 记录字节[8..11]原版为存储过程返回行原样透传、主侧恒 0——若 WZ_ArcaBattleAllJoinUserSelect 返回集在 name 后有 4 字节非零列则内容有别（偏移/长度不受影响），需 proc DDL 或真机定案；② 0x41/0x43 的计数字节原版取行缓冲固定偏移 atoi（+3138），主侧按列序 0/列名读——若过程列序不同则数值有别，结构不变",
+      "next_step": "对账 §8.5 / impl §六.3 的五条『未取证』可改判『一致（静态定式）』；若要归零残留，抓一次 0xF8/3A·0x42·0x44·0xE5·0xFC 真机帧即可（非必需）"
+    },
+    {
+      "case": "0x18-31",
+      "verdict": "定案：原版 0x18/31 = sub_140016B80（写方向、不回帧），主侧 CCashShopTripleHandler 逐行一致，无缺口、无需改写",
+      "evidence": [
+        "归属链：分发器 case 0x18（_R_dispatch_1400296e0.c:1903）→ case 0x31 → sub_140016B80（:1994-1996）；ds_headmap_full.json ('0x18','0x31',calls=['sub_140016B80'])；ds_dispatcher_profile.tsv 行 (0x18,0x31,0x140016B80,828B,select_WCoinC)——非 0x140061E40 通用 helper（那是 0x32/0x33/0x34 的内联支）",
+        "原版行为（sub_140016B80 全文，shard_000.json 0x140016b80）：方向=写；账号 n12 = a2[23]!=0 ? 23 : 12，取 11 字节（QWORD+DWORD@+7）；SELECT WCoinC,WCoinP,GoblinPoint FROM CashShopData WHERE AccountID='%s'；无行/SQL失败 → INSERT INTO CashShopData (AccountID,WCoinC,WCoinP,GoblinPoint) VALUES ('%s',0,0,0) 后返回；有行 → 按列名 stricmp 取 WCoinC/WCoinP/GoblinPoint（缺列→-1），扣减 req i32@36/40/44（req≤余额→差额，否则该币种置 0，非整体拒绝），UPDATE CashShopData SET WCoinC=%d,WCoinP=%d,GoblinPoint=%d WHERE AccountID='%s'",
+        "回帧：函数全文无 sub_1400772F0 调用，case 体 return 1 亦无公共发送 → 不回包",
+        "主侧（CCashShopTripleHandler，CMiscGapHandlers.cs:27-112，注册 DataServerHost.cs:486）：同方向；req[23]!=0?23:12 名源；SELECT 同列同表（参数化 ?）；无行 → INSERT VALUES(?,0,0,0)；有行 → wantC/P/G=i32@36/40/44，同 clamp 公式，UPDATE 同列序；结尾注释『原版不回包』且无 Send 调用",
+        "E 轮改写边界吻合：0x18 族已重写的是 0x05/0x06/0x08/0x10/0x30/0x85（CCashShop18Handler/CCashShopPeriodicHandler/CCashShop0FHandler），0x31 未动——与 impl §六.3 记载一致"
+      ],
+      "gap": "无缺口。唯一边角：主侧 Family0F.ReadCString 读至 NUL/包尾（无 11 字节上限），原版固定拷 11 字节后交 '%s'（无 NUL 时读栈垃圾）——仅畸形包有差异且主侧更安全，按判定口径不算差异",
+      "next_step": "无。对账/impl 中 0x18/31 悬案直接关闭"
+    }
+  ],
+  "summary": {
+    "conclusion": "三案全部定案，零新结构性缺口",
+    "corrections": [
+      "对账 §4.3 P1-2 关闭：0xF1/0xF2 归属实为 head 0xF2 sub 05/06；主侧 0xF2 面已覆盖，无流量丢失；建议删 DataServerHost.cs:340-341 死键并订正 CDeathPenaltyEXPRecoveryHandler.cs 注释",
+      "对账 §8.5 五条 0xF8 未取证改判一致：帧长 112/71/65 定值 + 11+28N / 12+16N 公式",
+      "impl §六.3 0x18/31 悬案关闭：sub_140016B80 vs CCashShopTripleHandler 一致"
+    ],
+    "low_priority_observations": [
+      "DeathExpRead DB 异常分支 flag=0 vs 原版失败=1（CMonsterSoulConverterHandler.cs）",
+      "0xF8/E5 记录[8..11] 原版过程行透传 vs 主侧恒0（需 proc DDL/真机，非必须）",
+      "0xF8/41·43 计数字节列序假设 atoi(+3138) vs 主侧列名/列序 0（码值层面）"
+    ]
+  }
+}

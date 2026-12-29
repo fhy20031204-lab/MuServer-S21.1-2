@@ -1,0 +1,16 @@
+{
+ "probe": "0x14 伤害族取证",
+ "when": "2026-11-05T11:10:50+0800",
+ "endpoint": "127.0.0.1:55901",
+ "walk": 12,
+ "seconds": 100.0,
+ "hits": [],
+ "life_timeline_samples": 0,
+ "verdict": {
+  "hits": 0,
+  "slot_match": 0,
+  "me_slot_match": 0,
+  "life_changed": []
+ },
+ "note": "u16be_4_5 = 帧[4..5] 大端；若命中场上槽位 ⇒ 该字段是「受害者槽号」，否则语义另找"
+}

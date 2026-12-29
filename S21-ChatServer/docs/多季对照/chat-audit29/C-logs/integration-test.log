@@ -1,0 +1,100 @@
+21:31:07 legacy-test
+21:31:07 raw=ÖÐ
+21:31:07.876 [INFO] [Join observed] client=0 room=0 auth=(redacted, len=6)
+21:31:07.884 [INFO] [IP control] manual allow 127.0.0.1
+21:31:07.922 [WARN] [IP control] manual allow ignored, no record for 203.0.113.77
+21:31:07.922 [INFO] [IP control] manual clear 127.0.0.1
+21:31:07.922 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+21:31:07.923 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+21:31:07.923 [INFO] [IP control] manual clear-all removed 1 record(s)
+21:31:08.137 [INFO] [CreateRoom] room=0 client=Alice friend=Bob client-success=True friend-success=True
+21:31:08.138 [WARN] [CreateRoom client] response send failed: DataServer connection is not configured.
+21:31:08.138 [WARN] [CreateRoom friend] response send failed: DataServer connection is not configured.
+21:31:08.141 [INFO] [Invite] room=0 client=Carol
+21:31:08.141 [WARN] [Invitation] response send failed: DataServer connection is not configured.
+GAP-REGRESSION PASSED: service defaults, capture keepalive/token redaction, strict headers, short-size wait, A0 failure fields/dual sends, invite send failure, one-shot A2, 150B pending, primary slot snapshot, case-sensitive names, over-long chat length clamp, C4 authentication leg, A2 slot-one spent no fall-through, 0..9999 client slot pool, packet-directory set, one-record clear, admission counters, ini encodings, DESX 0xFF placeholder, scan-memory dump type.
+21:31:08.561 [INFO] [SlowDataServer] connected to 127.0.0.1:46699
+21:31:08.564 [INFO] [SlowDataServer] registration sent (id=1, chat-port=55980)
+21:31:14.311 [WARN] [Connection] Max msg size (Type: 2, Size: 524289)
+21:31:14.313 [WARN] [SlowDataServer] Unable to read data from the transport connection: 由于线程退出或应用程序请求，已中止 I/O 操作。.; reconnecting in 10 seconds
+21:31:14.346 [INFO] [FakeDataServer] connected to 127.0.0.1:46706
+21:31:14.346 [INFO] [FakeDataServer] registration sent (id=1, chat-port=55980)
+21:31:14.352 [INFO] [SocketManager] Server started at port [46708]
+21:31:14.370 [INFO] mode=service max-ip=20 max-pps=2
+21:31:14.370 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+21:31:14.371 [INFO] upstream connections disabled by configuration
+21:31:14.375 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+21:31:14.380 [WARN] [PacketPerSecond] Max Packet Rechazed PacketCount[2/2][AuthIndex:-1][Name:]
+21:31:14.380 [WARN] [Connection] client=0 Packet rate limit reached (2/2).
+21:31:14.381 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+21:31:14.430 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+21:31:14.685 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+21:31:14.772 [INFO] ChatServer stopped.
+21:31:14.798 [INFO] [SocketManager] Server started at port [46713]
+21:31:14.817 [INFO] mode=service max-ip=20 max-pps=100
+21:31:14.817 [INFO] discovered dependencies: DataServer=127.0.0.1:46711, JoinServer=127.0.0.1:46712, internal-port=55906
+21:31:14.817 [INFO] [DataServer] connected to 127.0.0.1:46711
+21:31:14.817 [INFO] [DataServer] registration sent (id=1, chat-port=55906)
+21:31:14.818 [INFO] [JoinServer] connected to 127.0.0.1:46712
+21:31:14.818 [INFO] [JoinServer] registration sent (id=1, chat-port=55906)
+21:31:14.819 [INFO] [DataServer] IP re-allowed: 127.0.0.1 source=E2E-Test
+21:31:14.819 [INFO] [CreateRoom] room=0 client= friend=Bob client-success=True friend-success=True
+21:31:14.819 [WARN] [DataServer] packet handler rejected head=0xA1: Chat room does not exist. (Parameter 'roomId')
+21:31:14.820 [INFO] [CreateRoom] room=0 client=Alice friend=Bob client-success=True friend-success=True
+21:31:14.821 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+21:31:14.824 [INFO] [Join] room=0 client=0 index=0 name=Alice
+21:31:14.825 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+21:31:14.827 [INFO] [Join] room=0 client=1 index=1 name=Bob
+21:31:14.829 [INFO] [Chat] room=0 name=Alice message=hello Bob
+21:31:14.937 [INFO] [Chat] room=0 name=Alice message=still alive
+21:31:14.938 [INFO] [Chat] room=0 name=Alice message=Vtg
+21:31:14.938 [INFO] [Chat] room=0 name=Alice message=after clamp
+21:31:14.938 [INFO] [Chat] room=0 name=Alice message=hello C3
+21:31:14.938 [INFO] [Chat] room=0 name=Alice message=pad0
+21:31:14.938 [INFO] [Chat] room=0 name=Alice message=
+21:31:14.938 [INFO] [Leave] room=0 name=Bob
+21:31:14.938 [INFO] [ObjectManager][1] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:31:14.938 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+21:31:15.042 [INFO] [Chat] room=0 name=Alice message=wake Bob
+21:31:15.042 [INFO] [Reinvite] room=0 name=Bob token=130744321 sender-index=0
+21:31:15.043 [INFO] [ObjectManager][2] AddClient (127.0.0.1)
+21:31:15.045 [INFO] [Join] room=0 client=2 index=1 name=Bob
+21:31:15.827 [INFO] [CreateRoom] room=1 client=Carol friend=Dave client-success=True friend-success=True
+21:31:15.828 [INFO] [ObjectManager][3] AddClient (127.0.0.1)
+21:31:15.829 [WARN] [CSRoomJoinUser][Error] GetAuthIndex == false [sAuthIndex:74121213][RoomNumber:1] client=3
+21:31:16.042 [INFO] [Join] room=1 client=3 index=0 name=Carol
+21:31:16.042 [INFO] [Leave] room=1 name=Carol
+21:31:16.042 [INFO] [CreateRoom] room=2 client=Erin friend=Frank client-success=True friend-success=True
+21:31:16.042 [INFO] [ObjectManager][3] DelAccountInfo [AuthIndex:2][Name:Carol]
+21:31:16.042 [INFO] [ObjectManager][3] DelClient (127.0.0.1)
+21:31:16.043 [WARN] [CSRoomJoinUser][Error] session already authenticated [RoomNumber:0] client=0
+21:31:16.150 [INFO] [Chat] room=0 name=Alice message=still room zero
+21:31:16.150 [INFO] [CreateRoom] room=3 client=Grace friend=Heidi client-success=True friend-success=True
+21:31:16.150 [INFO] [ObjectManager][4] AddClient (127.0.0.1)
+21:31:16.152 [INFO] [Join] room=3 client=4 index=0 name=Grace
+21:31:16.153 [INFO] [Leave] room=3 name=Grace
+21:31:16.153 [INFO] [ObjectManager][4] DelAccountInfo [AuthIndex:5][Name:Grace]
+21:31:16.153 [INFO] [ObjectManager][4] DelClient (127.0.0.1)
+21:31:16.153 [INFO] [ObjectManager][5] AddClient (127.0.0.1)
+21:31:16.155 [WARN] [SocketManager] [1] Protocol size error (Index: 5, Header: c1, Size: 2, Head: 0)
+21:31:16.308 [INFO] [ObjectManager][5] DelClient (127.0.0.1)
+21:31:16.308 [INFO] [ObjectManager][6] AddClient (127.0.0.1)
+21:31:16.311 [WARN] [Protocol] client=6 Invalid MU packet size 9217 for header 0xC2.
+21:31:16.311 [WARN] [SocketManager] [2] Protocol size error (Index: 6, Header: c2, Size: 9217, Head: 1)
+21:31:16.311 [INFO] [ObjectManager][6] DelClient (127.0.0.1)
+21:31:16.312 [WARN] [Protocol] client=2 Unsupported MU packet header 0x99.
+21:31:16.312 [INFO] [Leave] room=0 name=Bob
+21:31:16.312 [INFO] [ObjectManager][2] DelAccountInfo [AuthIndex:1][Name:Bob]
+21:31:16.312 [INFO] [ObjectManager][2] DelClient (127.0.0.1)
+21:31:16.313 [INFO] [ObjectManager][7] AddClient (127.0.0.1)
+21:31:16.316 [WARN] [Protocol] client=7 Unsupported MU packet header 0x99.
+21:31:16.316 [WARN] [IP control] revoked 127.0.0.1 after unauthenticated invalid header
+21:31:16.316 [INFO] [ObjectManager][7] DelClient (127.0.0.1)
+21:31:16.417 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+21:31:16.417 [WARN] [DataServer] IP re-allow ignored (revoked): 127.0.0.1 source=Reallow
+21:31:16.526 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+21:31:16.526 [INFO] [Leave] room=0 name=Alice
+21:31:16.526 [INFO] [ObjectManager][0] DelAccountInfo [AuthIndex:0][Name:Alice]
+21:31:16.526 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+21:31:16.529 [INFO] ChatServer stopped.
+INTEGRATION-TEST PASSED: native client XOR32, DESX C3 ingress, auth-retry session retention, zero-based sessions, join-order slots, room, XOR3 chat, empty-message broadcast, native disconnect semantics, A2 reinvitation, pending-message delivery, MESSAGE_LOG daily file, upstream registration, upstream backpressure queue and half-write continuation, two-client end-to-end flow, join-failure ticket consumption, recoverable IP revocation, rate-limit non-ban, 10s room-sweep grant release, second-auth session retention, over-long chat length forwarded without dropping the sender, C4 authentication leg, native [1]/[2] size-error log lines, address-carrying DelClient/DelAccountInfo lines, first-packet hex kept off the main LOG.

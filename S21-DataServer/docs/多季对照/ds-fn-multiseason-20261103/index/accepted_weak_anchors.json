@@ -1,0 +1,12 @@
+[
+ {
+  "batch": "DSM18",
+  "key": "ReadRecordKey@382",
+  "why": "S21-only 族的纯取值载体，无分支无副作用；四季皆无该族，弱锚已登记（报告 §2.5·B）"
+ },
+ {
+  "batch": "DSM24",
+  "key": "ReadI32OrZero@22",
+  "why": "ITL 纯取值载体；`WZ_ITL_*` 属 B 类（旧季无 + 原版有），弱锚已登记（报告 §2.5·B）"
+ }
+]

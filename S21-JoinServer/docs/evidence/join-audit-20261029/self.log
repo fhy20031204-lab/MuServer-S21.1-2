@@ -1,0 +1,22 @@
+WZMD5 SELF-TEST PASSED: standard-IV MD5 equivalence (55/56/64 boundaries, UTF-8), 1024-entry key table, account key derivation, native uppercase-hex parsing, per-account WZMD5 verification.
+SELF-TEST PASSED: CMemScript tokenizer parity (A-10..A-17: case-sensitive `end`, `//`-only comments, unclosed-quote EOF, atof/* sentinel numbers, streaming cursor, unquoted-address sacrifice), D-2 tri-state loading, D-8 legacy section number, fail-closed IP allow list, HWID exception list, and connection-manager max/type/exception/transition semantics.
+SERVER-REGISTRY CONCURRENCY SELF-TEST PASSED: 2028 assertions
+ACCOUNT-CONCURRENCY SELF-TEST PASSED: 9 assertions
+LIST-RELOAD SELF-TEST PASSED: 6 assertions
+20:44:56.064 [INFO] main-line
+20:44:56.066 [WARN] warn-line
+20:44:56.066 [ACCOUNT] [AccountInfo] account-line
+20:44:56.066 [CONNECT] [ObjectManager] connect-line
+20:44:57.990 [WARN] [QueryManager] IsHardwareBannedAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=SELECT Account FROM BanMacInfo WHERE HardwareId=@hwid
+20:44:57.991 [WARN] [QueryManager] GetPasswordHashAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=SELECT memb__pwd FROM MEMB_INFO WHERE memb___id=@account
+20:44:57.991 [WARN] [QueryManager] GetAccountRowAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=SELECT sno__numb,memb__pwd,bloc_code,memb_guid,memb___id FROM MEMB_INFO WHERE memb___id=@account
+20:44:57.992 [WARN] [QueryManager] GetAccountLevelAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=EXEC WZ_GetAccountLevel @account
+20:44:57.992 [WARN] [QueryManager] GetMembStatAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=SELECT IP,HWID FROM MEMB_STAT WHERE memb___id=@account
+20:44:57.993 [WARN] [QueryManager] GetAccountIndexAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=SELECT AccountIndex FROM AccountCharacter WHERE Id=@account
+20:44:57.993 [WARN] [QueryManager] ConnectMemberAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=EXEC WZ_CONNECT_MEMB @memb___id,@ServerName,@IP,@HarwareID
+20:44:57.994 [WARN] [QueryManager] DisconnectMemberAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=EXEC WZ_DISCONNECT_MEMB @memb___id,@ServerName,@IP,@HarwareID
+20:44:57.994 [WARN] [QueryManager] SetAccountLevelAsync failed: InvalidOperationException: simulated database outage (connection is not open) sql=EXEC WZ_SetAccountLevel @Account,@AccountLevel,@AccountExpireTime
+GAP SELF-TEST PASSED: bounded outbound queue + fault semantics, send timeout, SafeAccountRepository failure semantics (report §三.2 / B-14 / B-17), capture-mode head whitelist (§二 P0), three-table limiter parsing (§三.9), the C1 5D 50 info storage (§三.6) and the JS27 native config fallbacks (JoinServerODBC database fallback, port clamps, 1 s heartbeat default).
+GAP SELF-TEST ASSERTIONS: 66 passed
+SELF-TEST PASSED: C1/C2 registration parse/build + 8-byte ack, login/disconnect/connect/connect-short/restore response layouts, WZMD5 password verification over the raw wire bytes, access-list parsing and HWID limit semantics, 0x20 two-field user count, 0x0C 40 broadcast layout, 0x11 expire time, AntiDup charset, HWID shape, account state-record lifecycle (HasRecord / TryReserve / TryMatchMoveStamp / TryValidateMove / CommitMove / CompleteReconnect / CleanupMovedRecords), the server slot-table capacity bound, the JS26-01 code->slot index beyond MaxServers, the JS26-03 limiter-field preservation on 0x10, the JS26-04 AccountIndexLookup three states, the JS26-08 pinned `*` sentinel, the JS26-09 bounded capture document, the F-1 crash dump and the F-2 LOG/LOG_ACCOUNT/LOG_CONNECT channels.
+SELF-TEST ASSERTIONS: 366 passed

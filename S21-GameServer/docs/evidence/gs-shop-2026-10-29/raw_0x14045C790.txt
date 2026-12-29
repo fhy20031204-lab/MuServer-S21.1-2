@@ -1,0 +1,170 @@
+============================================================================
+### 0x14045c790   (shard: shard_017.json)   长度 5713
+============================================================================
+__int64 __fastcall sub_14045C790(__int64 a1, unsigned __int8 *p_n5057, unsigned int n0x658F)
+{
+  __int64 i_2; // rax
+  __int64 v6; // rbx
+  char *Format; // rax
+  char *Format_3; // rax
+  char *Format_2; // rax
+  char *Format_1; // rax
+  int v11; // edx
+  _BYTE *i_1; // rcx
+  int v13; // eax
+  _BYTE *i_3; // rcx
+  _QWORD *i; // rax
+  __int16 v16; // di
+  int v17; // eax
+  char v18; // r14
+  int v19; // edx
+  _BYTE *i_4; // rcx
+  _QWORD *j; // rax
+  __int64 v22; // rcx
+  __int64 v23; // rcx
+  int v24; // [rsp+20h] [rbp-40h]
+  int n11668675; // [rsp+50h] [rbp-10h] BYREF
+  char v26; // [rsp+5Bh] [rbp-5h]
+  _UNKNOWN *retaddr; // [rsp+78h] [rbp+18h] BYREF
+  __int64 v28; // [rsp+80h] [rbp+20h] BYREF
+
+  i_2 = (__int64)&retaddr;
+  v28 = a1;
+  if ( n0x658F <= 0x658F )
+  {
+    v6 = n0x658F_30[n0x658F];
+    if ( *(_DWORD *)(v6 + 24) == 3 )
+    {
+      i_2 = p_n5057[4];
+      if ( (_BYTE)i_2 )
+      {
+        if ( (_BYTE)i_2 == 1 )
+        {
+          i_2 = (unsigned int)*(__int16 *)(v6 + 800);
+          if ( *(_WORD *)(v6 + 800) <= 0x31u )
+          {
+            v11 = *(__int16 *)(v6 + 800);
+            i_1 = i_72;
+            for ( i_2 = *((_QWORD *)i_72 + 1); !*(_BYTE *)(i_2 + 25); i_2 = *(_QWORD *)i_2 )
+            {
+              if ( *(_DWORD *)(i_2 + 32) >= v11 )
+                i_1 = (_BYTE *)i_2;
+              else
+                i_2 += 16;
+            }
+            if ( i_1[25] || v11 < *((_DWORD *)i_1 + 8) )
+              i_1 = i_72;
+            if ( i_1 != i_72 && *((_DWORD *)i_1 + 20) )
+            {
+              v13 = *(_DWORD *)(v6 + 1164);
+              if ( (v13 & 3) != 0 )
+              {
+                return sub_1404B48B0(
+                         1,
+                         "[AntiDup][Rev:28012023][12] [Account:%s][Name:%s]",
+                         (const char *)(v6 + 131),
+                         (const char *)(v6 + 142));
+              }
+              else
+              {
+                n11668675 = 11668675;
+                *(_DWORD *)(v6 + 1164) = v13 & 0xFFFF0000 | 0xC1;
+                i_3 = i_72;
+                for ( i = *((_QWORD **)i_72 + 1); !*((_BYTE *)i + 25); i = (_QWORD *)*i )
+                {
+                  if ( *((_DWORD *)i + 8) >= v11 )
+                    i_3 = i;
+                  else
+                    i += 2;
+                }
+                if ( i_3[25] || v11 < *((_DWORD *)i_3 + 8) )
+                  i_3 = i_72;
+                HIBYTE(v16) = 0;
+                LOBYTE(v17) = 0;
+                if ( i_3 != i_72 )
+                  v17 = *((_DWORD *)i_3 + 20);
+                v26 = v17;
+                sub_14048E280(i_3, n0x658F, &n11668675, 12);
+                v18 = v26;
+                v19 = *(__int16 *)(v6 + 800);
+                LOBYTE(v16) = v26 != 0;
+                *(_WORD *)(v6 + 806) = v16;
+                i_4 = i_72;
+                for ( j = *((_QWORD **)i_72 + 1); !*((_BYTE *)j + 25); j = (_QWORD *)*j )
+                {
+                  if ( *((_DWORD *)j + 8) >= v19 )
+                    i_4 = j;
+                  else
+                    j += 2;
+                }
+                if ( i_4[25] || v19 < *((_DWORD *)i_4 + 8) )
+                  i_4 = i_72;
+                if ( i_4 != i_72 )
+                  sub_14045C320((__int64)(i_4 + 64), n0x658F);
+                LODWORD(v28) = 122881729;
+                BYTE4(v28) = 2;
+                BYTE5(v28) = sub_1401B5070((__int64)i_4, n0x658F);
+                sub_14048E280(v22, n0x658F, &v28, 6);
+                WORD2(v28) = p_n5057[4];
+                LODWORD(v28) = -2141911103;
+                BYTE6(v28) = v18;
+                return sub_14048E280(v23, n0x658F, &v28, 7);
+              }
+            }
+          }
+        }
+      }
+      else if ( dword_1444D44F0 )
+      {
+        if ( ((*(_WORD *)(v6 + 358) - 92) & 0xFFFB) != 0 || (unsigned int)(n10 - 3) > 5 )
+        {
+          if ( !dword_1444D4A0C || *(_DWORD *)(v6 + 2376) )
+          {
+            if ( *(int *)(v6 + 700) <= 0 )
+            {
+              if ( *(__int16 *)(v6 + 184) < dword_1444D44F8 || *(_DWORD *)(v6 + 2320) < dword_1444D44FC )
+              {
+                Format_1 = (char *)sub_1403BBE00((__int64)&off_14421A090, *(unsigned __int8 *)(v6 + 3776), 246);
+                LOBYTE(v24) = 0;
+                return sub_1403EB490((int)&off_14433FE70, *(_DWORD *)v6, 1, 0, v24, 0, 0, 0, Format_1);
+              }
+              else
+              {
+                LODWORD(v28) = -2141911103;
+                WORD2(v28) = 0;
+                BYTE6(v28) = 0;
+                return sub_14048E280(65531, n0x658F, &v28, 7);
+              }
+            }
+            else
+            {
+              Format_2 = (char *)sub_1403BBE00((__int64)&off_14421A090, *(unsigned __int8 *)(v6 + 3776), 245);
+              LOBYTE(v24) = 0;
+              return sub_1403EB490((int)&off_14433FE70, *(_DWORD *)v6, 1, 0, v24, 0, 0, 0, Format_2);
+            }
+          }
+          else
+          {
+            Format_3 = (char *)sub_1403BBE00((__int64)&off_14421A090, *(unsigned __int8 *)(v6 + 3776), 951);
+            LOBYTE(v24) = 0;
+            return sub_1403EB490((int)&off_14433FE70, *(_DWORD *)v6, 1, 0, v24, 0, 0, 0, Format_3);
+          }
+        }
+        else
+        {
+          LOBYTE(v24) = 0;
+          // "Guild creation is not possible after the start of ArcaBattle."
+          return sub_1403EB490((int)&off_14433FE70, *(_DWORD *)v6, 1, 0, v24, 0, 0, 0, aGuildCreationI);
+        }
+      }
+      else
+      {
+        Format = (char *)sub_1403BBE00((__int64)&off_14421A090, *(unsigned __int8 *)(v6 + 3776), 590);
+        LOBYTE(v24) = 0;
+        return sub_1403EB490((int)&off_14433FE70, *(_DWORD *)v6, 1, 0, v24, 0, 0, 0, Format);
+      }
+    }
+  }
+  return i_2;
+}
+

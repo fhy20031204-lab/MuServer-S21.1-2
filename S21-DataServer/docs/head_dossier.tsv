@@ -1,0 +1,94 @@
+head	sub_count	observed_subs	n_sql	tables	sqlgrp_profile
+0x00	1	1	2	GameServerInfo	GameServerInfo
+0x01	1	1	22	AccountCharacter;Character;CreacteCharacterLimit;GuildMember;MasterSkillTree;WingCoreItem	AccountCharacter
+0x02	1	0	16	AccountCharacter;Character;CreacteCharacterLimit;WZ_CreateCharacter	AccountCharacter
+0x03	1	0	4	AccountCharacter;WZ_DeleteCharacter	WZ_DeleteCharacter
+0x04	1	1	10	AccountCharacter;BanChatInfo;BanPostInfo;Character;DngPvP;MasterSkillTree;WZ_GetEnhanceResetInfo;WZ_GetMasterResetInfo;WZ_GetResetInfo	Character
+0x05	1	0	14	ExtWarehouse;warehouse	warehouse
+0x07	1	1	6	ItemDropLimit;T_PetItem_Info;WZ_GetItemSerial	WZ_GetItemSerial,ItemDropLimit
+0x08	1	1	1	OptionData	OptionData
+0x09	1	0	2	T_PetItem_Info	T_PetItem_Info
+0x0A	1	0	0		
+0x0B	1	0	1	WZ_RenameCharacter	
+0x0C	1	1	4	QuestKillCount	QuestKillCount
+0x0D	1	1	8	EnhanceSkillTree;MasterSkillTree	EnhanceSkillTree,MasterSkillTree
+0x0E	4	0	11	EventLeoTheHelper;EventSantaClaus	EventSantaClaus
+0x0F	13	0	19	CashShopData;Character;MEMB_INFO;MasterSkillTreeBack;WZ_GetEnhanceResetInfo;WZ_GetMasterResetInfo;WZ_GetResetInfo;WZ_RenameCharacter;character	CashShopData;MEMB_INFO;MasterSkillTreeBack;WZ_GetEnhanceResetInfo;WZ_GetMasterResetInfo;WZ_GetResetInfo
+0x10	13	8	27	AnniversaryEvent;AnniversaryEventReward;MuQuestInfo;PlayTimeEvent;QuestGuide;QuestWorld	AnniversaryEvent;AnniversaryEventReward;MuQuestInfo;PlayTimeEvent;QuestGuide
+0x11	6	1	13	Gens_Rank;Gens_Reward;WZ_GetCharacterGensInfo	Gens_Rank;Gens_Reward
+0x12	9	3	18	MuRummyCard;MuRummyData;WZ_BombHuntLogSetSave;WZ_BombHuntSetDelete;WZ_BombHuntSetSave;WZ_BombHuntSetSelect	MuRummyData;WZ_BombHuntSetSelect
+0x17	5	3	8	HelperData;MuHelperPlus	MuHelperPlus
+0x18	15	2	28	CashShopData;CashShopInventory;CashShopPeriodicItem;Character	CashShopData;CashShopInventory;CashShopPeriodicItem;Character
+0x1A	1	0	9	LuckyCoin	LuckyCoin
+0x1E	1	0	0		
+0x1F	1	0	1	WZ_CW_InfoLoad	WZ_CW_InfoLoad
+0x20	1	0	0		
+0x21	1	0	0		
+0x22	1	0	5	LuckyItem	
+0x23	1	1	12	PentagramJewel	PentagramJewel
+0x24	1	1	1	SNSData	
+0x26	1	1	4	EventInventory	
+0x27	5	2	10	MuunInventory;MuunPeriodItem	MuunPeriodItem
+0x28	10	0	0		
+0x30	1	1	3	AccountCharacter;Character	Character
+0x31	1	0	2	Character	
+0x33	1	1	3	OptionData	OptionData
+0x34	1	0	3	T_PetItem_Info	
+0x39	1	0	1	WZ_SetResetInfo	
+0x3A	1	0	1	WZ_SetMasterResetInfo	
+0x3B	1	0	1	WZ_SetEnhanceResetInfo	
+0x3C	1	0	3	RankingDuel	
+0x3D	1	0	3	RankingBloodCastle	
+0x3E	1	0	3	RankingChaosCastle	
+0x3F	1	0	3	RankingDevilSquare	
+0x40	1	0	3	RankingIllusionTemple	
+0x42	1	0	1	AccountCharacter	
+0x49	1	0	1	WZ_CW_InfoSave	
+0x4A	1	0	1	DungeonLeagueEventRanking	
+0x4B	1	0	8	AccountCharacter;Character;EventInventory;ExtWarehouse;GremoryCase;PersonalShopRenewalList;T_RestoreItem_Inventory;warehouse	AccountCharacter
+0x4C	1	0	3	AccountCharacter	AccountCharacter
+0x4E	1	0	3	SNSData	
+0x52	1	0	1	WZ_CustomMonsterReward	
+0x55	1	0	1	WZ_CustomArenaRanking	
+0x6F	1	1	4	T_RestoreItem_Inventory	
+0x70	1	1	0		
+0x71	1	1	0		
+0x72	1	0	0		
+0x75	11	4	18	AbilityEnhancementCore;ArtifactSystem;WingCoreItem	AbilityEnhancementCore;ArtifactSystem;WingCoreItem
+0x77	5	2	33	GremoryCase;T_LabyrinthLeague;T_LabyrinthLeagueReward;T_LabyrinthLeagueState;WZ_LabyrinthClearLogSetSave	T_LabyrinthLeague;T_LabyrinthLeagueState
+0x7C	1	1	6	PersonalShopRenewalList	PersonalShopRenewalList
+0x80	25	0	21	WZ_CS_GetCastleTaxInfo;WZ_CS_GetCastleTotalInfo;WZ_CS_GetGuildMarkRegInfo;WZ_CS_GetOwnerGuildMaster;WZ_CS_ModifyCastleOwnerInfo;WZ_CS_ModifyCastleSchedule;WZ_CS_ModifyGuildGiveUp;WZ_CS_ModifyGuildMarkReset;WZ_CS_ModifyMoney;WZ_CS_ModifySiegeEnd;WZ_CS_ModifyTaxRate;WZ_CS_ReqNpcBuy;WZ_CS_ReqNpcRemove;WZ_CS_ReqNpcRepair;WZ_CS_ReqNpcUpgrade;WZ_CS_ReqRegAttackGuild;WZ_CS_ReqRegGuildMark;WZ_CS_ResetCastleSiege;WZ_CS_ResetCastleTaxInfo;WZ_CS_ResetRegSiegeInfo;WZ_CS_ResetSiegeGuildInfo	WZ_CS_GetCastleTotalInfo;WZ_CS_ModifyCastleSchedule;WZ_CS_ModifySiegeEnd;WZ_CS_ModifyTaxRate;WZ_CS_ReqNpcBuy;WZ_CS_ReqNpcRemove;WZ_CS_ReqNpcUpgrade;WZ_CS_ResetCastleSiege;WZ_CS_ResetCastleTaxInfo;WZ_CS_ResetRegSiegeInfo;WZ_CS_ResetSiegeGuildInfo
+0x81	1	0	2	WZ_CS_GetCastleNpcInfo;WZ_CS_GetCastleTotalInfo	WZ_CS_GetCastleTotalInfo,WZ_CS_GetCastleNpcInfo
+0x82	1	0	1	WZ_CS_GetCastleNpcInfo	WZ_CS_GetCastleNpcInfo
+0x83	1	0	1	WZ_CS_GetAllGuildMarkRegInfo	WZ_CS_GetAllGuildMarkRegInfo
+0x84	1	0	2	WZ_CS_ReqNpcBuy	
+0x85	1	0	1	WZ_CS_GetCalcRegGuildList	WZ_CS_GetCalcRegGuildList
+0x86	1	0	1	WZ_CS_GetCsGuildUnionInfo	
+0x87	1	0	3	WZ_CS_SetSiegeGuildInfo;WZ_CS_SetSiegeGuildOK	WZ_CS_SetSiegeGuildInfo
+0x88	1	0	1	WZ_CS_GetSiegeGuildInfo	WZ_CS_GetSiegeGuildInfo
+0x89	1	0	2	WZ_CS_ReqNpcUpdate	
+0x90	1	1	18	BattlePassDailyMissionInfo;BattlePassInfo;WingExchangeItem	BattlePassInfo,WingExchangeItem
+0xBC	6	1	0		
+0xE0	1	1	22	Character;Guild;GuildMember;MasterSkillTree	GuildMember
+0xE2	1	0	1	Character	
+0xE3	1	0	1	Character	
+0xE4	6	0	6	BattleCoreSetChaosCastleReward;BattleCoreSetChaosCastleSurvivalReward;ChaosCastleFinal_GetPermission;ChaosCastleFinal_Ranking;ChaosCastleFinal_Renew;ChaosCastleFinal_Save	ChaosCastleFinal_Ranking
+0xE5	1	1	8	GremoryCaseAddItem;GremoryCaseCheckUseItem;GremoryCaseDeleteItem;GremoryCaseGetItemList;T_PetItem_Info;WZ_GetItemSerial	
+0xE7	9	1	36	BattleCore;BattleCoreCancelUser;BattleCoreDeleteCharacter;BattleCoreGetChaosCastleReward;BattleCoreGetChaosCastleSurvivalReward;BattleCoreGetRealName;BattleCoreGetTormentedSquareReward;BattleCoreGetUserInfo;BattleCoreJoinUser;BattleCoreSetChaosCastleGainReward;BattleCoreSetChaosCastleSurvivalGainReward;BattleCoreSetTormentedSquareGainReward;Character;EnhanceSkillTree;EventInventory;MasterSkillTree;MuunInventory;OptionData;PentagramJewel;T_PetItem_Info	BattleCoreCancelUser;BattleCoreGetChaosCastleSurvivalReward;BattleCoreGetRealName;BattleCoreGetUserInfo;BattleCoreJoinUser;BattleCoreSetChaosCastleSurvivalGainReward;T_PetItem_Info;dbo
+0xE8	5	1	4	WZ_GuildMemberBuffDelete;WZ_PeriodBuffInsert;WZ_PeriodBuffSelect	WZ_PeriodBuffSelect
+0xE9	1	1	3	BlockChat	BlockChat
+0xEA	1	0	1	Character	
+0xEC	1	1	11	EventEntryLimit	EventEntryLimit
+0xED	1	0	3	BanMacInfo	
+0xEE	1	0	8	T_BLOOD_CASTLE;T_MU2003_EVENT	T_MU2003_EVENT
+0xF0	1	1	3	FavoriteWarpList	
+0xF1	1	1	2	WZ_EvolutionMonsterInfoLoad;WZ_EvolutionMonsterInfoSave	WZ_EvolutionMonsterInfoLoad
+0xF2	1	1	10	DeathExpRecovery;MonsterSoulConverterItem;MonsterSoulConverterWeeklyPurchases	MonsterSoulConverterWeeklyPurchases
+0xF6	1	0	1	WZ_QuestExpUserInfoSave	WZ_QuestExpUserInfoSave
+0xF7	1	0	1	T_QUEST_EXP_INFO	T_QUEST_EXP_INFO
+0xF8	28	6	8	AMSData;T_ARCA_BATTLE_GUILDMARK_REG	AMSData;T_ARCA_BATTLE_GUILDMARK_REG;UNKNOWN
+0xFB	11	0	0		
+0xFC	8	2	0		
+0xFD	30	3	62	AccountLockout;BanChatInfo;BanPostInfo;Character;CustomRewardEveryday;DeathRecords;DngPvP;GuildWarLog;ItemCompensationLevel;MEMB_INFO;MuAds;MultiPostList;OfflineHelper;QuestWindows;WossPvPBattleLog;WossPvPBattleReward;WossPvPRegistrationInfo	AccountLockout;BanChatInfo;BanPostInfo;Character;CustomRewardEveryday;DeathRecords;DngPvP;GuildWarLog;ItemCompensationLevel;MEMB_INFO;MuAds;MultiPostList;OfflineHelper;QuestWindows;WossPvPBattleReward;WossPvPRegistrationInfo
+0xFE	1	1	7	RestoreOffline	
+0xFF	0	0	0		

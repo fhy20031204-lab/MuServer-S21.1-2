@@ -1,0 +1,5 @@
+21:51:04.754 [INFO] [SocketManager] Server started at port [60985]
+21:51:04.818 [INFO] mode=service max-ip=20 max-pps=10
+21:51:04.819 [INFO] discovered dependencies: DataServer=127.0.0.1:60986, JoinServer=127.0.0.1:60987, internal-port=60906
+21:51:04.833 [INFO] upstream connections disabled by configuration
+21:51:07.782 [INFO] ChatServer stopped.

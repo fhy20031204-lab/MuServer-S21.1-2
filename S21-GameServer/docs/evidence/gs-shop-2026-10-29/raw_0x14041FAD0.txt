@@ -1,0 +1,27 @@
+============================================================================
+### 0x14041fad0   (shard: shard_016.json)   长度 570
+============================================================================
+__int64 __fastcall sub_14041FAD0(__int64 a1, int a2)
+{
+  int v3; // [rsp+20h] [rbp-28h] BYREF
+  char v4; // [rsp+27h] [rbp-21h]
+  char v5; // [rsp+28h] [rbp-20h]
+  char v6; // [rsp+29h] [rbp-1Fh]
+  int v7; // [rsp+2Ah] [rbp-1Eh]
+  char v8; // [rsp+2Eh] [rbp-1Ah]
+  int v9; // [rsp+2Fh] [rbp-19h]
+  __int16 v10; // [rsp+33h] [rbp-15h]
+  char v11; // [rsp+35h] [rbp-13h]
+
+  v3 = -23783741;
+  v8 = 0;
+  v9 = 0;
+  v10 = 0;
+  v11 = 0;
+  v5 = BYTE2(a2);
+  v4 = HIBYTE(a2);
+  v6 = BYTE1(a2);
+  v7 = (unsigned __int8)a2;
+  return sub_14048E280(a1, (unsigned int)a1, &v3, 22);
+}
+

@@ -1,0 +1,94 @@
+============================================================================
+### 0x14045c320   (shard: shard_017.json)   长度 2119
+============================================================================
+char __fastcall sub_14045C320(__int64 a1, unsigned int n0x6590)
+{
+  __int64 *i_2; // r9
+  char v3; // si
+  __int64 *i_1; // rbp
+  int v6; // r8d
+  __int64 *i; // rax
+  int v8; // r14d
+  int n120; // ebx
+  int n7; // edi
+  __int64 v11; // rcx
+  __int64 n7_1; // rax
+  int n120_1; // ebx
+  __int64 v14; // rsi
+  __int64 *v15; // rdi
+  int v16; // eax
+  __int64 v17; // rcx
+  __int128 v19; // [rsp+20h] [rbp-848h] BYREF
+  _BYTE v20[3]; // [rsp+30h] [rbp-838h] BYREF
+  __int16 n49; // [rsp+33h] [rbp-835h]
+  char v22; // [rsp+35h] [rbp-833h]
+  char v23; // [rsp+36h] [rbp-832h]
+
+  i_2 = *(__int64 **)(a1 + 8);
+  v3 = 0;
+  i_1 = i_2;
+  v6 = *(__int16 *)(n0x658F_30[n0x6590] + 806);
+  for ( i = (__int64 *)i_2[1]; !*((_BYTE *)i + 25); i = (__int64 *)*i )
+  {
+    if ( *((_DWORD *)i + 7) >= v6 )
+      i_1 = i;
+    else
+      i += 2;
+  }
+  if ( *((_BYTE *)i_1 + 25) || (v8 = *((_DWORD *)i_1 + 7), v6 < v8) || i_1 == i_2 )
+  {
+    sub_1404B48B0(1, "[Shop][GCShopItemListSend] - ShopTabIndex:%d -  unk", v6);
+    return 0;
+  }
+  else
+  {
+    n120 = 0;
+    n7 = 7;
+    do
+    {
+      v11 = 39LL * (unsigned int)n120;
+      if ( WORD1(i_1[v11 + 5]) <= 0x2BFFu )
+      {
+        LOBYTE(v19) = n120;
+        sub_140392DA0(v11 * 8, (__int64)&v19 + 1, (__int64)&i_1[v11 + 4] + 4);
+        n7_1 = n7;
+        n7 += 16;
+        ++v3;
+        *(_OWORD *)&v20[n7_1] = v19;
+      }
+      ++n120;
+    }
+    while ( n120 < 120 );
+    v20[0] = -62;
+    v20[1] = BYTE1(n7);
+    v20[2] = n7;
+    n49 = 49;
+    v22 = v3;
+    v23 = v8;
+    sub_14048E280(v11 * 8, n0x6590, v20, (unsigned int)n7);
+    n120_1 = 0;
+    v14 = 0;
+    do
+    {
+      v15 = &i_1[39 * v14];
+      if ( *((_WORD *)v15 + 21) <= 0x2BFFu )
+      {
+        if ( *((_BYTE *)v15 + 266) )
+        {
+          v16 = time64(nullptr);
+          v17 = *((unsigned __int16 *)v15 + 21);
+          DWORD2(v19) = *((_DWORD *)v15 + 67) + v16;
+          LODWORD(v19) = 584191169;
+          WORD2(v19) = v17;
+          WORD3(v19) = n120_1;
+          sub_14048E280(v17, n0x6590, &v19, 12);
+        }
+      }
+      ++n120_1;
+      ++v14;
+    }
+    while ( n120_1 < 120 );
+    return 1;
+  }
+}
+

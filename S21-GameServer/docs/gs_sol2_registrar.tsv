@@ -1,0 +1,1356 @@
+receiver	class	kind	name	trampoline	impl	impl_source	dispatcher	offset	binding_form	pos_in_func
+		global	LogAdd	sub_14005DB00	sub_1400394D0	trampoline-hardcoded	sub_140144040		computed	67695
+		global	GetTickCount	sub_14005DB90	j_GetTickCount	trampoline-hardcoded	sub_140144030		computed	67807
+		global	GetLargeRand	sub_14005DC20	sub_140039500	trampoline-hardcoded	sub_14013D3E0		computed	67925
+		global	rand	sub_14005DCB0	sub_140039530	trampoline-hardcoded	sub_14013D3E0		computed	68043
+		global	MAX_OBJECT_MONSTER	sub_14005DD40	sub_140039560	trampoline-hardcoded	sub_14013D3C0		computed	68153
+		global	MAX_OBJECT_USER	sub_14005DDD0	sub_140039570	trampoline-hardcoded	sub_14013D3C0		computed	68276
+		global	MAX_OBJECT_SUMMON	sub_14005DE60	sub_140039570	trampoline-hardcoded	sub_14013D3C0		computed	68396
+		global	MAX_OBJECT	sub_14005DEF0	sub_140039580	trampoline-hardcoded	sub_14013D3C0		computed	68518
+		global	OBJECT_START_MONSTER	sub_14005DF80	::UserMathErrorFunction	trampoline-hardcoded	sub_14013D3C0		computed	68633
+		global	OBJECT_START_USER	sub_14005E010	sub_140039590	trampoline-hardcoded	sub_14013D3C0		computed	68758
+		global	OBJECT_RANGE	sub_14005E0A0	sub_1400395A0	trampoline-hardcoded	sub_14013D3B0		computed	68880
+		global	OBJECT_MONSTER_RANGE	sub_14005E130	sub_1400395C0	trampoline-hardcoded	sub_14013D3B0		computed	68997
+		global	OBJECT_SUMMON_RANGE	sub_14005E1C0	sub_1400395E0	trampoline-hardcoded	sub_14013D3B0		computed	69122
+		global	OBJECT_USER_RANGE	sub_14005E250	sub_140039600	trampoline-hardcoded	sub_14013D3B0		computed	69246
+		global	SET_NUMBERHB	sub_14005E2E0	sub_140039620	trampoline-hardcoded	sub_140144020		computed	69368
+		global	SET_NUMBERLB	sub_14005E370	sub_140039630	trampoline-hardcoded	sub_140144020		computed	69485
+		global	SET_NUMBERHW	sub_14005E400	::HIWORD_w	trampoline-hardcoded	sub_140144010		computed	69602
+		global	SET_NUMBERLW	sub_14005E490	sub_140039650	trampoline-hardcoded	sub_140144010		computed	69719
+		global	SET_NUMBERHDW	sub_14005E520	sub_140039660	trampoline-hardcoded	sub_140144000		computed	69836
+		global	SET_NUMBERLDW	sub_14005E5B0	sub_1400396B0	trampoline-hardcoded	sub_140144000		computed	69954
+		global	GetLevelExperience	sub_14005E640	sub_1400396E0	trampoline-hardcoded	sub_140143FF0		computed	70072
+		global	GetMasterLevelExp	sub_14005E6D0	sub_140039700	trampoline-hardcoded	sub_140143FF0		computed	70195
+		global	GetMaxEffect	sub_14005E760	sub_140039720	trampoline-hardcoded	sub_14013D3E0		computed	70317
+		global	AddEffect	sub_14005E7F0	sub_140039730	trampoline-hardcoded	sub_140143FE0		computed	70434
+		global	DelEffect	sub_14005E880	sub_140039870	trampoline-hardcoded	sub_14013D5F0		computed	70548
+		global	DelEffectByGroup	sub_14005E910	sub_140039880	trampoline-hardcoded	sub_14013D5F0		computed	70662
+		global	GetEffect	sub_14005E9A0	sub_140039890	trampoline-hardcoded	sub_140143FD0		computed	70783
+		global	GetEffectByGroup	sub_14005EA30	sub_1400398E0	trampoline-hardcoded	sub_140143FD0		computed	70897
+		global	CheckEffect	sub_14005EAC0	sub_1400398F0	trampoline-hardcoded	sub_14013D5F0		computed	71018
+		global	CheckEffectByGroup	sub_14005EB50	sub_140039930	trampoline-hardcoded	sub_14013D5F0		computed	71134
+		global	CheckDebuffSend	sub_14005EBE0	sub_140039950	trampoline-hardcoded	sub_14013D3B0		computed	71257
+		global	CheckStunEffect	sub_14005EC70	sub_140039960	trampoline-hardcoded	sub_14013D610		computed	71377
+		global	CheckImmobilizeEffect	sub_14005ED00	sub_1400399B0	trampoline-hardcoded	sub_14013D610		computed	71497
+		global	ClearAllEffect	sub_14005ED90	sub_140039A00	trampoline-hardcoded	sub_14013D5B0		computed	71623
+		global	ClearDebuffEffect	sub_14005EE20	sub_140039A10	trampoline-hardcoded	sub_14013D500		computed	71742
+		global	UpgradeDamageByClass	sub_14005EEB0	sub_140039A20	trampoline-hardcoded	sub_14013D4B0		computed	71864
+		global	GetFormulaSwordPowerMagicDamage	sub_14005EF40	sub_140039A30	trampoline-hardcoded	sub_14013D4B0		computed	71989
+		global	GetFormulaSwordPowerAttackSpeed	sub_14005EFD0	sub_140039B30	trampoline-hardcoded	sub_14013D4B0		computed	72125
+		global	GetFormulaSwordPowerDefenseRate	sub_14005F060	sub_140039B70	trampoline-hardcoded	sub_14013D4B0		computed	72261
+		global	GetFormulaSwordPowerLifeReduction	sub_14005F0F0	sub_140039BD0	trampoline-hardcoded	sub_14013D4B0		computed	72397
+		global	GetFormulaDarknessCurseDamage	sub_14005F180	sub_140039C20	trampoline-hardcoded	sub_14013D4B0		computed	72535
+		global	GetFormulaDarknessDefense	sub_14005F210	sub_140039D20	trampoline-hardcoded	sub_14013D4B0		computed	72669
+		global	GetFormulaDarknessLifeReduction	sub_14005F2A0	sub_140039D80	trampoline-hardcoded	sub_14013D4B0		computed	72799
+		global	GetFormulaBatFlockDOTDamage	sub_14005F330	sub_140039DD0	trampoline-hardcoded	sub_14013D4B0		computed	72935
+v350	GameCEffect	class	GameCEffect	sub_14005F3C0		n/a			new_usertype	73067
+v350	GameCEffect	property	m_index	sub_14005F480		n/a	sub_1401223A0	8	offset	73151
+v350	GameCEffect	property	m_group	sub_14005F480		n/a	sub_1401223A0	10	offset	73266
+v350	GameCEffect	property	m_save	sub_14005F590		n/a	sub_1401223C0	12	offset	73379
+v350	GameCEffect	property	m_type	sub_14005F590		n/a	sub_1401223C0	13	offset	73489
+v350	GameCEffect	property	m_flag	sub_14005F590		n/a	sub_1401223C0	14	offset	73599
+v350	GameCEffect	property	m_time	sub_14005F6A0		n/a	sub_1401223E0	15	offset	73709
+v350	GameCEffect	property	m_count	sub_14005F7B0		n/a	sub_1401223E0	19	offset	73819
+v350	GameCEffect	method	m_value	sub_14005FA10		identity-wrapper	sub_1401230E0		computed:v1	73956
+v350	GameCEffect	property	OnDeleteProc	sub_14005FB10		n/a	sub_140122400	35	offset	74065
+v350	GameCEffect	property	eItemInventorySlot	sub_14005FC20		n/a	sub_1401223C0	36	offset	74181
+v350	GameCEffect	property	m_EffectBonusType	sub_14005FD30		n/a	sub_1401223C0	37	offset	74303
+		global	GET_ITEM	sub_14005FE40	sub_14003A5E0	trampoline-hardcoded	sub_14013D560		computed	74412
+v100	GameItem	class	GameItem	sub_14005FED0		n/a			new_usertype	74525
+v100	GameItem	method	IsItem	sub_14005FF90	sub_140378EF0	caller-side	sub_14013E1C0		computed:&v1455	74615
+v100	GameItem	method	IsExcItem	sub_140060080		overload-set	sub_14013E1C0		computed:v1456	74743
+v100	GameItem	method	IsLegendaryExcItem	sub_140060170	sub_140378F60	caller-side	sub_14013E1C0		computed:&v1228	74870
+v100	GameItem	method	IsExtItem	sub_140060080	sub_140378F90	caller-side	sub_14013E1C0		computed:&v1229	75007
+v100	GameItem	method	IsExcellentSocketItem	sub_140060260	sub_140379040	caller-side	sub_14013E1C0		computed:&v1230	75135
+v100	GameItem	method	IsSetItem	sub_140060080	sub_140379080	caller-side	sub_14013E1C0		computed:&v1231	75275
+v100	GameItem	method	IsRingItem	sub_140060360	sub_1403790F0	caller-side	sub_14013E1C0		computed:&v1232	75403
+v100	GameItem	method	IsShieldItem	sub_140060450	sub_140379130	caller-side	sub_14013E1C0		computed:&v1233	75532
+v100	GameItem	method	IsFaryShiledItem	sub_140060540	sub_140379170	caller-side	sub_14013E1C0		computed:&v1234	75663
+v100	GameItem	method	IsScrollItem	sub_140060450	sub_1403791D0	caller-side	sub_14013E1C0		computed:&v1235	75798
+v100	GameItem	method	IsPendantItem	sub_140060630	sub_140379210	caller-side	sub_14013E1C0		computed:&v1236	75929
+v100	GameItem	method	IsJewelOfHarmonyItem	sub_140060720	sub_1401EE8F0	caller-side	sub_14013E1C0		computed:&v1237	76061
+v100	GameItem	method	IsJewelOfHarmonyItemEx	sub_140060810	sub_140379250	caller-side	sub_14013E1C0		computed:&v1238	76200
+v100	GameItem	method	Is380Item	sub_140060080	sub_140379290	caller-side	sub_14013E1C0		computed:&v1239	76341
+v100	GameItem	method	IsSocketItem	sub_140060450	sub_1403792A0	caller-side	sub_14013E1C0		computed:&v1240	76469
+v100	GameItem	method	IsMasterySocketItem	sub_140060900	sub_1403792B0	caller-side	sub_14013E1C0		computed:&v1241	76600
+v100	GameItem	method	IsSeedItem	sub_140060360	sub_140379360	caller-side	sub_14013E1C0		computed:&v1242	76738
+v100	GameItem	method	IsSeedSphereItem	sub_140060540	sub_1403793A0	caller-side	sub_14013E1C0		computed:&v1243	76867
+v100	GameItem	method	IsLuckyItem	sub_1400609F0	sub_1403793E0	caller-side	sub_14013E1C0		computed:&v1244	77002
+v100	GameItem	method	IsPentagramItem	sub_140060AE0	sub_140379430	caller-side	sub_14013E1C0		computed:&v1245	77132
+v100	GameItem	method	IsPentagramMasteryItem	sub_140060810	sub_140379470	caller-side	sub_14013E1C0		computed:&v1246	77266
+v100	GameItem	method	IsPentagramJewel	sub_140060540	sub_140379490	caller-side	sub_14013E1C0		computed:&v1247	77407
+v100	GameItem	method	IsPentagramJewelMastery	sub_140060BD0	sub_140379500	caller-side	sub_14013E1C0		computed:&v1248	77542
+v100	GameItem	method	IsPentagramBeginnersJewel	sub_140060CD0	sub_140379520	caller-side	sub_14013E1C0		computed:&v1249	77684
+v100	GameItem	method	IsPentagramMithril	sub_140060170	sub_140379550	caller-side	sub_14013E1C0		computed:&v1250	77828
+v100	GameItem	method	IsEventItem	sub_1400609F0	sub_140379580	caller-side	sub_14013E1C0		computed:&v1251	77965
+v100	GameItem	method	IsMuunItem	sub_140060360	sub_1403795C0	caller-side	sub_14013E1C0		computed:&v1252	78095
+v100	GameItem	method	IsMuunUtil	sub_140060360	sub_140379600	caller-side	sub_14013E1C0		computed:&v1253	78224
+v100	GameItem	method	IsMuunPremium	sub_140060630	sub_140379640	caller-side	sub_14013E1C0		computed:&v1254	78353
+v100	GameItem	method	IsMuunBraveWarriors	sub_140060900	sub_1403796B0	caller-side	sub_14013E1C0		computed:&v1255	78485
+v100	GameItem	method	IsMuunTempest	sub_140060630	sub_1403796F0	caller-side	sub_14013E1C0		computed:&v1256	78623
+v100	GameItem	method	IsMasteryItem	sub_140060630	sub_140379730	caller-side	sub_14013E1C0		computed:&v1257	78755
+v100	GameItem	method	IsEarringItem	sub_140060630	sub_140379780	caller-side	sub_14013E1C0		computed:&v1258	78887
+v100	GameItem	method	IsBookItem	sub_140060360	sub_1403797C0	caller-side	sub_14013E1C0		computed:&v1259	79019
+v100	GameItem	method	IsStaffItem	sub_1400609F0	sub_140379810	caller-side	sub_14013E1C0		computed:&v1260	79148
+v100	GameItem	method	IsStickItem	sub_1400609F0	sub_140379860	caller-side	sub_14013E1C0		computed:&v1261	79278
+v100	GameItem	method	IsQuiverItem	sub_140060450	sub_1403798B0	caller-side	sub_14013E1C0		computed:&v1262	79408
+v100	GameItem	method	IsScepter	sub_140060080	sub_1403798F0	caller-side	sub_14013E1C0		computed:&v1263	79539
+v100	GameItem	method	IsArchangel	sub_1400609F0	sub_140379930	caller-side	sub_14013E1C0		computed:&v1264	79667
+v100	GameItem	method	IsBlessedArchangel	sub_140060170	sub_140379990	caller-side	sub_14013E1C0		computed:&v1265	79797
+v100	GameItem	method	IsRuneMaceItem	sub_140060DD0	sub_1403799D0	caller-side	sub_14013E1C0		computed:&v1266	79934
+v100	GameItem	method	IsMagicGun	sub_140060360	sub_140379A20	caller-side	sub_14013E1C0		computed:&v1267	80067
+v100	GameItem	method	IsMagicBook	sub_1400609F0	sub_140379A70	caller-side	sub_14013E1C0		computed:&v1268	80196
+v100	GameItem	method	IsMagicOrb	sub_140060360	sub_140379AC0	caller-side	sub_14013E1C0		computed:&v1269	80326
+v100	GameItem	method	IsElixir	sub_140060EC0	sub_140379B10	caller-side	sub_14013E1C0		computed:&v1270	80455
+v100	GameItem	method	IsWand	sub_14005FF90	sub_140379B60	caller-side	sub_14013E1C0		computed:&v1271	80582
+v100	GameItem	method	IsWingItem	sub_140060360	sub_140379BB0	caller-side	sub_14013E1C0		computed:&v1272	80707
+v100	GameItem	method	IsSmallWingItem	sub_140060AE0	sub_140379C20	caller-side	sub_14013E1C0		computed:&v1273	80836
+v100	GameItem	method	IsWingTypeItem	sub_140060FC0	sub_140379C60	caller-side	sub_14013E1B0		computed:&v1274	80970
+v100	GameItem	method	IsWingAttributeItem	sub_140060900	sub_140379CA0	caller-side	sub_14013E1C0		computed:&v1275	81103
+v100	GameItem	method	IsWingCoreItem	sub_140060DD0	sub_140379CE0	caller-side	sub_14013E1C0		computed:&v1276	81241
+v100	GameItem	method	IsWingCore	sub_140060360	sub_140379D20	caller-side	sub_14013E1C0		computed:&v1277	81374
+v100	GameItem	method	IsWing2BoundItem	sub_140060540	sub_140379D60	caller-side	sub_14013E1C0		computed:&v1278	81503
+v100	GameItem	method	IsWing3BoundItem	sub_140060540	sub_140379D90	caller-side	sub_14013E1C0		computed:&v1279	81638
+v100	GameItem	method	IsGuardianItem	sub_140060DD0	sub_140379E00	caller-side	sub_14013E1C0		computed:&v1280	81773
+v100	GameItem	method	IsBow	sub_1400610C0	sub_140379E40	caller-side	sub_14013E1C0		computed:&v1281	81906
+v100	GameItem	method	IsCrossBow	sub_140060360	sub_140379E80	caller-side	sub_14013E1C0		computed:&v1282	82030
+v100	GameItem	method	IsArrowOrBolt	sub_140060630	sub_140379EC0	caller-side	sub_14013E1C0		computed:&v1283	82159
+v100	GameItem	method	IsArtifact	sub_140060360	sub_140379F20	caller-side	sub_14013E1C0		computed:&v1284	82291
+v100	GameItem	method	IsArtifactFragment	sub_140060170	sub_140379F60	caller-side	sub_14013E1C0		computed:&v1285	82420
+v100	GameItem	method	IsEquipamentItem	sub_140060540	sub_140379FA0	caller-side	sub_14013E1C0		computed:&v1286	82557
+v100	GameItem	method	IsEquipamentFlagItem	sub_140060720	sub_14037A020	caller-side	sub_14013E1C0		computed:&v1287	82692
+v100	GameItem	method	IsCollectItem	sub_140060630	sub_14037A060	caller-side	sub_14013E1C0		computed:&v1288	82831
+v100	GameItem	method	IsDivineHorse	sub_140060630	sub_14037A0C0	caller-side	sub_14013E1C0		computed:&v1289	82963
+v100	GameItem	method	IsHorse	sub_1400611C0	sub_14037A0A0	caller-side	sub_14013E1C0		computed:&v1290	83095
+v100	GameItem	method	IsRaven	sub_1400611C0	sub_14037A0D0	caller-side	sub_14013E1C0		computed:&v1291	83221
+v100	GameItem	method	IsDivineRaven	sub_140060630	sub_14037A100	caller-side	sub_14013E1C0		computed:&v1292	83347
+v100	GameItem	method	IsLegendaryItemAcc	sub_140060170	sub_14037A130	caller-side	sub_14013E1C0		computed:&v1293	83479
+v100	GameItem	method	IsLegendaryImperialItemAcc	sub_1400612B0	sub_14037A1A0	caller-side	sub_14013E1C0		computed:&v1294	83616
+v100	GameItem	method	IsLegendaryItem	sub_140060AE0	sub_14037A210	caller-side	sub_14013E1C0		computed:&v1295	83761
+v100	GameItem	method	IsLegendaryArmor	sub_140060540	sub_14037A220	caller-side	sub_14013E1C0		computed:&v1296	83895
+v100	GameItem	method	IsLegendarySword	sub_140060540	sub_14037A260	caller-side	sub_14013E1C0		computed:&v1297	84030
+v100	GameItem	method	IsLegendaryShield	sub_1400613B0	sub_14037A2A0	caller-side	sub_14013E1C0		computed:&v1298	84165
+v100	GameItem	method	IsLegendarySwordOrShield	sub_1400614B0	sub_14037A2E0	caller-side	sub_14013E1C0		computed:&v1299	84301
+v100	GameItem	method	GetRavenViewType	sub_1400615B0	sub_14037A350	caller-side	sub_14013E1A0		computed:&v1300	84444
+v100	GameItem	method	GetCollectCount	sub_1400616B0	sub_14037A3C0	caller-side	sub_14013E1A0		computed:&v1301	84579
+v100	GameItem	method	SetCollectCount	sub_1400617A0	sub_14037A3E0	caller-side	sub_14013E190		computed:&v1302	84713
+v100	GameItem	method	IsClass	sub_1400618A0	sub_14037A400	caller-side	sub_14013E180		computed:&v1303	84847
+v100	GameItem	method	Convert	sub_1400619A0	sub_14037A450	caller-side	sub_14013E170		computed:&v1304	84973
+v100	GameItem	method	Value	sub_140061AA0	sub_14037D100	caller-side	sub_14013E160		computed:&v1305	85099
+v100	GameItem	method	OldValue	sub_140061BA0	sub_14037E140	caller-side	sub_14013E160		computed:&v1306	85223
+v100	GameItem	method	PetValue	sub_140061BA0	sub_14037E1D0	caller-side	sub_14013E160		computed:&v1307	85350
+v100	GameItem	method	SetPetItemInfo	sub_140061C90	sub_14037E2B0	caller-side	sub_14013E150		computed:&v1308	85477
+v100	GameItem	method	GetDamageMin	sub_140061D90	sub_14037E530	caller-side	sub_14013E1A0		computed:&v1309	85610
+v100	GameItem	method	GetDamageMax	sub_140061D90	sub_14037E560	caller-side	sub_14013E1A0		computed:&v1310	85741
+v100	GameItem	method	GetDefense	sub_140061E80	sub_14037E590	caller-side	sub_14013E1A0		computed:&v1311	85872
+v100	GameItem	method	GetDefenseSuccessRate	sub_140061F80	sub_14037E5C0	caller-side	sub_14013E1A0		computed:&v1312	86001
+v100	GameItem	method	GetBookSuccessRate	sub_140062080	sub_14037E5F0	caller-side	sub_14013E1A0		computed:&v1313	86141
+v100	GameItem	method	GetMuunItemRank	sub_1400616B0	sub_14037E630	caller-side	sub_14013E1A0		computed:&v1314	86278
+v100	GameItem	method	WeaponDurabilityDown	sub_140062180	sub_14037E640	caller-side	sub_14013E140		computed:&v1315	86412
+v100	GameItem	method	ArmorDurabilityDown	sub_140062280	sub_14037E830	caller-side	sub_14013E180		computed:&v1316	86551
+v100	GameItem	method	WingDurabilityDown	sub_140062370	sub_14037EAB0	caller-side	sub_14013E180		computed:&v1317	86689
+v100	GameItem	method	PendantDurabilityDown	sub_140062460	sub_14037EBC0	caller-side	sub_14013E180		computed:&v1318	86826
+v100	GameItem	method	RingDurabilityDown	sub_140062370	sub_14037ECD0	caller-side	sub_14013E180		computed:&v1319	86966
+v100	GameItem	method	LuckyDurabilityDown	sub_140062280	sub_14037EDE0	caller-side	sub_14013E180		computed:&v1320	87103
+v100	GameItem	method	CheckDurabilityState	sub_140060720	sub_14037EF00	caller-side	sub_14013E1C0		computed:&v1321	87241
+v100	GameItem	method	AddPetItemExp	sub_140062560	sub_14037F0B0	caller-side	sub_14013E130		computed:&v1322	87380
+v100	GameItem	method	DecPetItemExp	sub_140062560	sub_14037F370	caller-side	sub_14013E130		computed:&v1323	87512
+v100	GameItem	method	GetName	sub_140062650	sub_14003A5F0	trampoline-hardcoded	sub_140143FC0		computed:&v141	87619
+v100	GameItem	property	m_Serial	sub_140062760		n/a	sub_140122420	0	offset	87731
+v100	GameItem	property	restoreSlot	sub_140062870		n/a	sub_140122440	4	offset	87842
+v100	GameItem	property	m_Index	sub_140062980		n/a	sub_140122460	6	offset	87954
+v100	GameItem	property	m_Level	sub_140062980		n/a	sub_140122460	8	offset	88062
+v100	GameItem	property	m_Slot	sub_140062A90		n/a	sub_140122440	10	offset	88172
+v100	GameItem	property	m_Class	sub_140062BA0		n/a	sub_140122440	11	offset	88282
+v100	GameItem	property	m_TwoHand	sub_140062CB0		n/a	sub_140122440	12	offset	88395
+v100	GameItem	property	m_AttackSpeed	sub_140062DC0		n/a	sub_140122440	13	offset	88512
+v100	GameItem	property	m_WalkSpeed	sub_140062870		n/a	sub_140122440	14	offset	88633
+v100	GameItem	property	m_DamageMin	sub_140062ED0		n/a	sub_140122480	16	offset	88750
+v100	GameItem	property	m_DamageMax	sub_140062ED0		n/a	sub_140122480	18	offset	88865
+v100	GameItem	property	m_DefenseSuccessRate	sub_140062FE0		n/a	sub_140122440	20	offset	88980
+v100	GameItem	property	m_Defense	sub_1400630F0		n/a	sub_140122480	22	offset	89104
+v100	GameItem	property	m_MagicDefense	sub_140063200		n/a	sub_140122480	24	offset	89217
+v100	GameItem	property	m_Speed	sub_140062BA0		n/a	sub_140122440	26	offset	89335
+v100	GameItem	property	m_BaseDamageMin	sub_140063310		n/a	sub_140122480	28	offset	89446
+v100	GameItem	property	m_BaseDefense	sub_140063420		n/a	sub_140122480	30	offset	89565
+v100	GameItem	property	m_MagicDamageRate	sub_140063530		n/a	sub_140122480	32	offset	89682
+v100	GameItem	property	m_Durability	sub_140063640		n/a	sub_1401224A0	36	offset	89805
+v100	GameItem	property	m_BaseDurability	sub_140063750		n/a	sub_1401224A0	40	offset	89923
+v100	GameItem	property	m_DurabilitySmall	sub_140063530		n/a	sub_140122480	44	offset	90043
+v100	GameItem	method	m_SpecialIndex	sub_140063860		identity-wrapper	sub_140123210		computed:v2	90190
+v100	GameItem	method	m_SpecialValue	sub_140063960		identity-wrapper	sub_140123340		computed:v3	90332
+v100	GameItem	property	m_RequireStrength	sub_140063530		n/a	sub_140122480	110	offset	90450
+v100	GameItem	property	m_RequireDexterity	sub_140063A60		n/a	sub_140122480	112	offset	90574
+v100	GameItem	property	m_RequireEnergy	sub_140063310		n/a	sub_140122480	114	offset	90699
+v100	GameItem	property	m_RequireLevel	sub_140063200		n/a	sub_140122480	116	offset	90821
+v100	GameItem	property	m_RequireVitality	sub_140063530		n/a	sub_140122480	118	offset	90942
+v100	GameItem	property	m_RequireLeadership	sub_140063B70		n/a	sub_140122480	120	offset	91066
+v100	GameItem	property	m_Leadership	sub_140063C80		n/a	sub_140122480	122	offset	91192
+v100	GameItem	method	m_Resistance	sub_140063D90		identity-wrapper	sub_140123470		computed:v4	91335
+v100	GameItem	property	m_SellMoney	sub_140063E90		n/a	sub_1401224A0	132	offset	91451
+v100	GameItem	property	m_BuyMoney	sub_140063FA0		n/a	sub_1401224A0	136	offset	91569
+v100	GameItem	property	m_Value	sub_1400640B0		n/a	sub_1401224C0	140	offset	91686
+v100	GameItem	property	m_PShopValue	sub_1400641C0		n/a	sub_1401224C0	144	offset	91800
+v100	GameItem	property	m_PShopJoBValue	sub_1400642D0		n/a	sub_1401224C0	148	offset	91919
+v100	GameItem	property	m_PShopJoSValue	sub_1400642D0		n/a	sub_1401224C0	152	offset	92041
+v100	GameItem	property	m_PShopJoCValue	sub_1400642D0		n/a	sub_1401224C0	156	offset	92163
+v100	GameItem	property	m_PShopBlees	sub_1400641C0		n/a	sub_1401224C0	160	offset	92285
+v100	GameItem	property	m_PShopSoul	sub_1400643E0		n/a	sub_1401224C0	164	offset	92404
+v100	GameItem	property	m_PShopLife	sub_1400643E0		n/a	sub_1401224C0	168	offset	92522
+v100	GameItem	property	m_PShopChaos	sub_1400641C0		n/a	sub_1401224C0	172	offset	92640
+v100	GameItem	property	m_PShopCreation	sub_1400642D0		n/a	sub_1401224C0	176	offset	92759
+v100	GameItem	property	m_PcPointValue	sub_1400644F0		n/a	sub_1401224C0	180	offset	92881
+v100	GameItem	property	m_CointValue	sub_140064600		n/a	sub_140122420	184	offset	93002
+v100	GameItem	property	m_ItemExist	sub_1400643E0		n/a	sub_1401224C0	188	offset	93121
+v100	GameItem	property	m_OldSellMoney	sub_1400644F0		n/a	sub_1401224C0	192	offset	93239
+v100	GameItem	property	m_OldBuyMoney	sub_140064710		n/a	sub_1401224C0	196	offset	93360
+v100	GameItem	property	m_Option1	sub_140062CB0		n/a	sub_140122440	200	offset	93480
+v100	GameItem	property	m_Option2	sub_140062CB0		n/a	sub_140122440	201	offset	93596
+v100	GameItem	property	m_Option3	sub_140062CB0		n/a	sub_140122440	202	offset	93712
+v100	GameItem	property	m_NewOption	sub_140062870		n/a	sub_140122440	203	offset	93828
+v100	GameItem	method	m_DurabilityState	sub_140064820		identity-wrapper	sub_1401235A0		computed:v5	93970
+v100	GameItem	property	m_CurrentDurabilityState	sub_140064920		n/a	sub_1401224A0	220	offset	94091
+v100	GameItem	property	m_SkillChange	sub_140064A30		n/a	sub_1401224E0	224	offset	94222
+v100	GameItem	property	m_QuestItem	sub_140064B40		n/a	sub_1401224E0	225	offset	94342
+v100	GameItem	property	m_SetOption	sub_140062870		n/a	sub_140122440	226	offset	94460
+v100	GameItem	property	m_SetAddStat	sub_140064C50		n/a	sub_140122440	227	offset	94578
+v100	GameItem	property	m_IsValidItem	sub_140064A30		n/a	sub_1401224E0	228	offset	94697
+v100	GameItem	property	m_IsExpiredItem	sub_140064D60		n/a	sub_1401224E0	229	offset	94817
+v100	GameItem	property	m_IsPeriodicItem	sub_140064E70		n/a	sub_1401224E0	230	offset	94939
+v100	GameItem	property	m_LoadPeriodicItem	sub_140064F80		n/a	sub_1401224E0	231	offset	95062
+v100	GameItem	property	m_PeriodicItemTime	sub_140065090		n/a	sub_1401224C0	232	offset	95187
+v100	GameItem	property	m_LoadPetItemInfo	sub_1400651A0		n/a	sub_1401224C0	236	offset	95312
+v100	GameItem	property	m_PetItemLevel	sub_1400644F0		n/a	sub_1401224C0	240	offset	95436
+v100	GameItem	property	m_PetItemExp	sub_1400641C0		n/a	sub_1401224C0	244	offset	95557
+v100	GameItem	property	m_JewelOfHarmonyOption	sub_1400652B0		n/a	sub_140122440	248	offset	95676
+v100	GameItem	property	m_SubRequireStr	sub_140063310		n/a	sub_140122480	250	offset	95805
+v100	GameItem	property	m_SubRequireDex	sub_140063310		n/a	sub_140122480	252	offset	95927
+v100	GameItem	property	m_ItemOptionEx	sub_1400653C0		n/a	sub_140122440	254	offset	96049
+v100	GameItem	method	m_SocketOption	sub_1400654D0		identity-wrapper	sub_1401236D0		computed:v6	96194
+v100	GameItem	property	m_SocketOptionBonus	sub_1400655D0		n/a	sub_140122440	260	offset	96312
+v100	GameItem	property	IsGradeItem	sub_140064B40		n/a	sub_1401224E0	261	offset	96438
+v100	GameItem	property	m_ElementalAttack	sub_1400651A0		n/a	sub_1401224C0	264	offset	96556
+v100	GameItem	property	m_ElementalDefense	sub_140065090		n/a	sub_1401224C0	268	offset	96680
+v100	GameItem	method	m_SocketOptionEx	sub_1400656E0		identity-wrapper	sub_140123800		computed:v7	96829
+v100	GameItem	method	m_JewelOfHarmonyEx	sub_1400657E0		identity-wrapper	sub_140123930		computed:v8	96973
+v100	GameItem	property	m_ShieldElementalDefense	sub_1400658E0		n/a	sub_1401224C0	284	offset	97095
+v100	GameItem	property	m_SpecialItem	sub_140064710		n/a	sub_1401224C0	288	offset	97226
+v100	GameItem	property	m_CombatPowerRate	sub_1400651A0		n/a	sub_1401224C0	292	offset	97346
+v100	GameItem	property	m_DivineHorseDefense	sub_1400659F0		n/a	sub_1401224A0	296	offset	97470
+v100	GameItem	property	m_DivineHorseElementalDefense	sub_140065B00		n/a	sub_1401224A0	300	offset	97597
+v100	GameItem	property	m_Legendary_AttackSucessRateOption	sub_140065C10		n/a	sub_1401224C0	304	offset	97733
+v100	GameItem	property	m_LegendaryStage	sub_140065D20		n/a	sub_1401224C0	308	offset	97874
+		global	CGItemDropRecv	sub_140065E30	sub_14003DA40	trampoline-hardcoded	sub_140143FB0		computed	97983
+v101	GameEffectOption	class	GameEffectOption	sub_140065EC0		n/a			new_usertype	98102
+v101	GameEffectOption	property	AddPhysiDamage	sub_140065F80		n/a	sub_140122500	0	offset	98193
+v101	GameEffectOption	property	AddMagicDamage	sub_140065F80		n/a	sub_140122500	4	offset	98312
+v101	GameEffectOption	property	AddCurseDamage	sub_140065F80		n/a	sub_140122500	8	offset	98431
+v101	GameEffectOption	property	AddMinPhysiDamage	sub_140066090		n/a	sub_140122500	12	offset	98552
+v101	GameEffectOption	property	AddMaxPhysiDamage	sub_140066090		n/a	sub_140122500	16	offset	98677
+v101	GameEffectOption	property	AddMinMagicDamage	sub_140066090		n/a	sub_140122500	20	offset	98802
+v101	GameEffectOption	property	AddMaxMagicDamage	sub_140066090		n/a	sub_140122500	24	offset	98927
+v101	GameEffectOption	property	AddMinCurseDamage	sub_140066090		n/a	sub_140122500	28	offset	99052
+v101	GameEffectOption	property	AddMaxCurseDamage	sub_140066090		n/a	sub_140122500	32	offset	99177
+v101	GameEffectOption	property	AddAttackSuccessRate	sub_1400661A0		n/a	sub_140122500	36	offset	99302
+v101	GameEffectOption	property	AddPhysiSpeed	sub_1400662B0		n/a	sub_140122500	40	offset	99430
+v101	GameEffectOption	property	AddMagicSpeed	sub_1400662B0		n/a	sub_140122500	44	offset	99551
+v101	GameEffectOption	property	AddDefense	sub_1400663C0		n/a	sub_140122500	48	offset	99670
+v101	GameEffectOption	property	AddDefenseSuccessRate	sub_1400664D0		n/a	sub_140122500	52	offset	99784
+v101	GameEffectOption	property	AddDefenseSuccessRatePvP	sub_1400665E0		n/a	sub_140122500	56	offset	99909
+v101	GameEffectOption	property	AddBaseDefense	sub_140065F80		n/a	sub_140122500	60	offset	100037
+v101	GameEffectOption	property	AddMaxHP	sub_1400666F0		n/a	sub_140122500	64	offset	100155
+v101	GameEffectOption	property	AddMaxMP	sub_1400666F0		n/a	sub_140122500	68	offset	100267
+v101	GameEffectOption	property	AddMaxBP	sub_1400666F0		n/a	sub_140122500	72	offset	100379
+v101	GameEffectOption	property	AddMaxSD	sub_1400666F0		n/a	sub_140122500	76	offset	100491
+v101	GameEffectOption	property	AddStrength	sub_140066800		n/a	sub_140122500	80	offset	100603
+v101	GameEffectOption	property	AddDexterity	sub_140066910		n/a	sub_140122500	84	offset	100718
+v101	GameEffectOption	property	AddVitality	sub_140066800		n/a	sub_140122500	88	offset	100834
+v101	GameEffectOption	property	AddEnergy	sub_140066A20		n/a	sub_140122500	92	offset	100949
+v101	GameEffectOption	property	AddLeadership	sub_1400662B0		n/a	sub_140122500	96	offset	101062
+v101	GameEffectOption	property	AddDamageReductionRate	sub_140066B30		n/a	sub_140122500	100	offset	101181
+v101	GameEffectOption	property	AddDamageReduction	sub_140066C40		n/a	sub_140122500	104	offset	101310
+v101	GameEffectOption	property	AddDamageReflect	sub_140066D50		n/a	sub_140122500	108	offset	101435
+v101	GameEffectOption	property	AddCriticalDamageRate	sub_1400664D0		n/a	sub_140122500	112	offset	101560
+v101	GameEffectOption	property	AddCriticalDamage	sub_140066090		n/a	sub_140122500	116	offset	101692
+v101	GameEffectOption	property	AddExcellentDamageRate	sub_140066B30		n/a	sub_140122500	120	offset	101820
+v101	GameEffectOption	property	AddExcellentDamage	sub_140066C40		n/a	sub_140122500	124	offset	101951
+v101	GameEffectOption	property	AddExperienceRate	sub_140066090		n/a	sub_140122500	128	offset	102076
+v101	GameEffectOption	property	AddMasterExperienceRate	sub_140066E60		n/a	sub_140122500	132	offset	102202
+v101	GameEffectOption	property	AddVolcanoExperienceRate	sub_1400665E0		n/a	sub_140122500	136	offset	102336
+v101	GameEffectOption	property	AddPartyBonusExperienceRate	sub_140066F70		n/a	sub_140122500	140	offset	102471
+v101	GameEffectOption	property	AddIgnoreDefenseRate	sub_1400661A0		n/a	sub_140122500	148	offset	102609
+v101	GameEffectOption	property	AddIgnoreDefense	sub_140066D50		n/a	sub_140122500	152	offset	102740
+v101	GameEffectOption	property	AddItemDropRate	sub_140067080		n/a	sub_140122500	156	offset	102867
+v101	GameEffectOption	property	AddHPRecovery	sub_1400662B0		n/a	sub_140122500	160	offset	102993
+v101	GameEffectOption	property	AddMPRecovery	sub_1400662B0		n/a	sub_140122500	164	offset	103117
+v101	GameEffectOption	property	AddBPRecovery	sub_1400662B0		n/a	sub_140122500	168	offset	103241
+v101	GameEffectOption	property	AddSDRecovery	sub_1400662B0		n/a	sub_140122500	172	offset	103365
+v101	GameEffectOption	property	AddHPRecoveryRate	sub_140066090		n/a	sub_140122500	176	offset	103489
+v101	GameEffectOption	property	AddMPRecoveryRate	sub_140066090		n/a	sub_140122500	180	offset	103617
+v101	GameEffectOption	property	AddBPRecoveryRate	sub_140066090		n/a	sub_140122500	184	offset	103745
+v101	GameEffectOption	property	AddSDRecoveryRate	sub_140066090		n/a	sub_140122500	188	offset	103873
+v101	GameEffectOption	property	AddSwordPowerDamageRate	sub_140066E60		n/a	sub_140122500	192	offset	104001
+v101	GameEffectOption	property	AddSwordPowerDefenseRate	sub_1400665E0		n/a	sub_140122500	196	offset	104135
+v101	GameEffectOption	property	SubDefense	sub_1400663C0		n/a	sub_140122500	200	offset	104270
+v101	GameEffectOption	property	MulPhysiDamage	sub_140065F80		n/a	sub_140122500	204	offset	104389
+v101	GameEffectOption	property	MulMagicDamage	sub_140065F80		n/a	sub_140122500	208	offset	104510
+v101	GameEffectOption	property	MulCurseDamage	sub_140065F80		n/a	sub_140122500	212	offset	104631
+v101	GameEffectOption	property	MulPhysiDamagePVM	sub_140066090		n/a	sub_140122500	216	offset	104752
+v101	GameEffectOption	property	MulMagicDamagePVM	sub_140066090		n/a	sub_140122500	220	offset	104878
+v101	GameEffectOption	property	MulCurseDamagePVM	sub_140066090		n/a	sub_140122500	224	offset	105006
+v101	GameEffectOption	property	MulAttackSuccessRate	sub_1400661A0		n/a	sub_140122500	228	offset	105134
+v101	GameEffectOption	property	MulPhysiSpeed	sub_1400662B0		n/a	sub_140122500	232	offset	105265
+v101	GameEffectOption	property	MulMagicSpeed	sub_1400662B0		n/a	sub_140122500	236	offset	105389
+v101	GameEffectOption	property	MulDefense	sub_1400663C0		n/a	sub_140122500	240	offset	105513
+v101	GameEffectOption	property	MulDefenseSuccessRate	sub_1400664D0		n/a	sub_140122500	244	offset	105634
+v101	GameEffectOption	property	MulMaxHP	sub_1400666F0		n/a	sub_140122500	248	offset	105766
+v101	GameEffectOption	property	MulMaxMP	sub_1400666F0		n/a	sub_140122500	252	offset	105885
+v101	GameEffectOption	property	MulMaxBP	sub_1400666F0		n/a	sub_140122500	256	offset	106002
+v101	GameEffectOption	property	MulMaxSD	sub_1400666F0		n/a	sub_140122500	260	offset	106119
+v101	GameEffectOption	property	MulDamageObject	sub_140067080		n/a	sub_140122500	264	offset	106238
+v101	GameEffectOption	property	MulDamageTarget	sub_140067080		n/a	sub_140122500	268	offset	106364
+v101	GameEffectOption	property	DivPhysiDamage	sub_140065F80		n/a	sub_140122500	272	offset	106488
+v101	GameEffectOption	property	DivMagicDamage	sub_140065F80		n/a	sub_140122500	276	offset	106609
+v101	GameEffectOption	property	DivCurseDamage	sub_140065F80		n/a	sub_140122500	280	offset	106730
+v101	GameEffectOption	property	DivAttackSuccessRate	sub_1400661A0		n/a	sub_140122500	284	offset	106853
+v101	GameEffectOption	property	DivGlobalAttackSuccessRate	sub_140067190		n/a	sub_140122500	288	offset	106984
+v101	GameEffectOption	property	DivPhysiSpeed	sub_1400662B0		n/a	sub_140122500	292	offset	107121
+v101	GameEffectOption	property	DivMagicSpeed	sub_1400662B0		n/a	sub_140122500	296	offset	107245
+v101	GameEffectOption	property	DivDefense	sub_1400663C0		n/a	sub_140122500	300	offset	107369
+v101	GameEffectOption	property	DivDefenseSuccessRate	sub_1400664D0		n/a	sub_140122500	304	offset	107490
+v101	GameEffectOption	property	DivMaxHP	sub_1400666F0		n/a	sub_140122500	308	offset	107622
+v101	GameEffectOption	property	DivMaxMP	sub_1400666F0		n/a	sub_140122500	312	offset	107739
+v101	GameEffectOption	property	DivMaxBP	sub_1400666F0		n/a	sub_140122500	316	offset	107854
+v101	GameEffectOption	property	DivMaxSD	sub_1400666F0		n/a	sub_140122500	320	offset	107969
+v101	GameEffectOption	property	AddElementalDamage	sub_140066C40		n/a	sub_140122500	324	offset	108084
+v101	GameEffectOption	property	AddElementalDefense	sub_1400672A0		n/a	sub_140122500	328	offset	108209
+v101	GameEffectOption	property	AddSkillDamageBonus	sub_1400672A0		n/a	sub_140122500	332	offset	108335
+v101	GameEffectOption	property	AddElementalDamageDecrease	sub_140067190		n/a	sub_140122500	336	offset	108461
+v101	GameEffectOption	property	AddElementalDefenseDecrease	sub_140066F70		n/a	sub_140122500	340	offset	108594
+v101	GameEffectOption	property	AddMPConsumptionRate	sub_1400661A0		n/a	sub_140122500	344	offset	108728
+v101	GameEffectOption	property	AddBPConsumptionRate	sub_1400661A0		n/a	sub_140122500	348	offset	108855
+v101	GameEffectOption	property	TargetIndex	sub_140066800		n/a	sub_140122500	352	offset	108982
+v101	GameEffectOption	property	DecMaxHP	sub_1400666F0		n/a	sub_140122500	356	offset	109100
+v101	GameEffectOption	property	MuunTempestEffectMul	sub_1400661A0		n/a	sub_140122500	360	offset	109215
+v101	GameEffectOption	property	AddCombatPower	sub_140065F80		n/a	sub_140122500	364	offset	109342
+		global	CheckMasterLevel	sub_1400673B0	sub_14003DA90	trampoline-hardcoded	sub_14013D610		computed	109449
+		global	GetMasterSkillValue	sub_140067440	sub_14003DAC0	trampoline-hardcoded	sub_140143FA0		computed	109570
+		global	GetMasterSkillLevel	sub_1400674D0	sub_14003DAD0	trampoline-hardcoded	sub_14013D390		computed	109694
+		global	GetEnhanceSkillValue	sub_140067560	sub_14003DB00	trampoline-hardcoded	sub_140143D10		computed	109818
+		global	CheckEnhanceLevel	sub_1400675F0	sub_14003DB20	trampoline-hardcoded	sub_14013D610		computed	109943
+		global	GetSkillDamage	sub_140067680	sub_14003DB70	trampoline-hardcoded	sub_14013D3E0		computed	110065
+		global	GetSkillMana	sub_140067710	sub_14003DBA0	trampoline-hardcoded	sub_14013D3E0		computed	110184
+		global	GetSkillBP	sub_1400677A0	sub_14003DBD0	trampoline-hardcoded	sub_14013D3E0		computed	110301
+		global	GetSkillType	sub_140067830	sub_14003DC00	trampoline-hardcoded	sub_14013D3E0		computed	110416
+		global	GetSkillEffect	sub_1400678C0	sub_14003DC30	trampoline-hardcoded	sub_14013D3E0		computed	110533
+		global	GetSkillRange	sub_140067950	sub_14003DC60	trampoline-hardcoded	sub_14013D390		computed	110652
+		global	GetSkillRadio	sub_1400679E0	sub_14003DC80	trampoline-hardcoded	sub_14013D390		computed	110770
+		global	GetSkillDelay	sub_140067A70	sub_14003DCA0	trampoline-hardcoded	sub_14013D3E0		computed	110888
+		global	GetSkillDamageType	sub_140067B00	sub_14003DCD0	trampoline-hardcoded	sub_14013D3E0		computed	111006
+		global	GetElementImprintBonus	sub_140067B90	sub_14003DD00	trampoline-hardcoded	sub_14013D3E0		computed	111129
+		global	GetAddDamageOption	sub_140067C20	sub_14003DD30	trampoline-hardcoded	sub_14013D3E0		computed	111256
+		global	GetSkillAngle	sub_140067CB0	sub_14003DD60	trampoline-hardcoded	sub_14013D3D0		computed	111379
+		global	AttackDirection	sub_140067D40	sub_14003DDB0	trampoline-hardcoded	sub_14013D470		computed	111497
+		global	GetDirectionAboutByte	sub_140067DD0	sub_14003DDC0	trampoline-hardcoded	sub_140143F90		computed	111617
+		global	GetSkillNumber	sub_140067E60	sub_14003DE00	trampoline-hardcoded	sub_14013D560		computed	111743
+		global	GetSkillSlot	sub_140067EF0	sub_14003DE10	trampoline-hardcoded	sub_14013D390		computed	111862
+		global	GetSkillMultiCount	sub_140067F80	sub_14003DE90	trampoline-hardcoded	sub_140143F80		computed	111979
+		global	CheckSkillMana	sub_140068010	sub_14003DEA0	trampoline-hardcoded	sub_14013D5F0		computed	112102
+		global	CheckSkillBP	sub_1400680A0	sub_14003DF00	trampoline-hardcoded	sub_14013D5F0		computed	112221
+		global	CheckSkillRange	sub_140068130	sub_14003DF60	trampoline-hardcoded	sub_140143F70		computed	112338
+		global	CheckSkillRadio	sub_1400681C0	sub_14003DFA0	trampoline-hardcoded	sub_140143F70		computed	112458
+		global	CheckAttackRange	sub_140068250	sub_14003DFE0	trampoline-hardcoded	sub_140143C70		computed	112578
+		global	CheckSkillDelay	sub_1400682E0	sub_14003E010	trampoline-hardcoded	sub_140143F60		computed	112699
+		global	CheckSkillTarget	sub_140068370	sub_14003E030	trampoline-hardcoded	sub_140143F50		computed	112819
+		global	CheckSkillRequireLevel	sub_140068400	sub_14003E050	trampoline-hardcoded	sub_14013D5F0		computed	112940
+		global	CheckSkillRequireEnergy	sub_140068490	sub_14003E090	trampoline-hardcoded	sub_14013D5F0		computed	113067
+		global	CheckSkillRequireLeadership	sub_140068520	sub_14003E0D0	trampoline-hardcoded	sub_14013D5F0		computed	113195
+		global	CheckSkillRequireKillPoint	sub_1400685B0	sub_14003E110	trampoline-hardcoded	sub_14013D5F0		computed	113327
+		global	CheckSkillRequireGuildStatus	sub_140068640	sub_14003E150	trampoline-hardcoded	sub_14013D5F0		computed	113458
+		global	CheckSkillRequireClass	sub_1400686D0	sub_14003E1B0	trampoline-hardcoded	sub_14013D5F0		computed	113591
+		global	IsSkillItem	sub_140068760	sub_14003E200	trampoline-hardcoded	sub_14013D3B0		computed	113718
+		global	CheckSkillRequireWeapon	sub_1400687F0	sub_14003E210	trampoline-hardcoded	sub_14013D5F0		computed	113834
+		global	AddSkillWeapon	sub_140068880	sub_14003E220	trampoline-hardcoded	sub_140143D10		computed	113962
+		global	DelSkillWeapon	sub_140068910	sub_14003E230	trampoline-hardcoded	sub_140143D10		computed	114081
+		global	AddSkill	sub_1400689A0	sub_14003E240	trampoline-hardcoded	sub_140143F40		computed	114200
+		global	DelSkill	sub_140068A30	sub_14003E260	trampoline-hardcoded	sub_14013D390		computed	114313
+		global	GetSkill	sub_140068AC0	sub_14003E270	trampoline-hardcoded	sub_140143F30		computed	114426
+		global	AddMasterSkill	sub_140068B50	sub_14003E280	trampoline-hardcoded	sub_140143D10		computed	114539
+		global	AddEnhanceSkill	sub_140068BE0	sub_14003E290	trampoline-hardcoded	sub_140143F40		computed	114658
+		global	AddEnhancePassiveSkill	sub_140068C70	sub_14003E2B0	trampoline-hardcoded	sub_140143F40		computed	114778
+		global	DelMasterSkill	sub_140068D00	sub_14003E2D0	trampoline-hardcoded	sub_14013D390		computed	114905
+		global	GetMasterSkill	sub_140068D90	sub_14003E370	trampoline-hardcoded	sub_140143F30		computed	115024
+		global	GetEnhanceSkill	sub_140068E20	sub_14003E380	trampoline-hardcoded	sub_140143F20		computed	115143
+		global	GetEnhancePassiveSkill	sub_140068EB0	sub_14003E390	trampoline-hardcoded	sub_140143F20		computed	115263
+		global	SkillSpinStepExplosion	sub_140068F40	sub_14003E5A0	trampoline-hardcoded	sub_140143F10		computed	115390
+		global	SkillMagicGladiatorExplosion	sub_140068FD0	sub_14003E5C0	trampoline-hardcoded	sub_140143F00		computed	115517
+		global	GCSkillAttackSend	sub_140069060	sub_14003E5D0	trampoline-hardcoded	sub_140143EF0		computed	115650
+		global	GCSkillCancelSend	sub_1400690F0	sub_14003E5F0	trampoline-hardcoded	sub_14013D500		computed	115772
+		global	GCDurationSkillAttackSend	sub_140069180	sub_14003E600	trampoline-hardcoded	sub_140143EE0		computed	115894
+		global	GCSkillActionSend	sub_140069210	sub_14003E630	trampoline-hardcoded	sub_140143ED0		computed	116024
+		global	GCRuneWizzardSkillAttackSend	sub_1400692A0	sub_14003E660	trampoline-hardcoded	sub_140143EC0		computed	116146
+		global	GCRageFighterSkillAttackSend	sub_140069330	sub_14003E6A0	trampoline-hardcoded	sub_140143EB0		computed	116279
+		global	GCSkillAddSend	sub_1400693C0	sub_14003E6C0	trampoline-hardcoded	sub_140143EA0		computed	116412
+		global	GCSkillDelSend	sub_140069450	sub_14003E6F0	trampoline-hardcoded	sub_140143EA0		computed	116531
+		global	GCSkillListSend	sub_1400694E0	sub_14003E720	trampoline-hardcoded	sub_14013D450		computed	116650
+		global	IsParty	sub_140069570	sub_14003E730	trampoline-hardcoded	sub_14013D610		computed	116770
+		global	GetMemberIndex	sub_140069600	sub_14003E750	trampoline-hardcoded	sub_14013D390		computed	116882
+		global	GetPKPartyPenalty	sub_140069690	sub_14003E770	trampoline-hardcoded	sub_14013D4B0		computed	117001
+		global	CheckDuel	sub_140069720	sub_14003E790	trampoline-hardcoded	sub_14013D5D0		computed	117123
+		global	GetCrywolfState	sub_1400697B0	sub_14003E7D0	trampoline-hardcoded	sub_14013D3C0		computed	117237
+		global	GetUser	sub_140069840	unk_144C62410	data-symbol	sub_140143E90		data-symbol:sub_14003E960 x1	117402
+		global	CheckAbilityLevel	sub_1400698D0	sub_14003E970	trampoline-hardcoded	sub_14013D610		computed	117511
+		global	gObjAllLogOut	sub_140069960	sub_14003E980	trampoline-hardcoded	sub_14013D440		computed	117633
+		global	gObjAllDisconnect	sub_1400699F0	sub_14003E990	trampoline-hardcoded	sub_140143DD0		computed	117751
+		global	UserLogOut	sub_140069A80	sub_14003E9A0	trampoline-hardcoded	sub_14013D3B0		computed	117873
+		global	UserDisconnect	sub_140069B10	sub_14003E9D0	trampoline-hardcoded	sub_140143DC0		computed	117988
+		global	UserLogOutByName	sub_140069BA0	sub_14003EA10	trampoline-hardcoded	sub_140143DB0		computed	118107
+		global	UserDisconnectByName	sub_140069C30	sub_14003EB30	trampoline-hardcoded	sub_140143DA0		computed	118228
+		global	UserKick	sub_140069CC0	sub_14003EC50	trampoline-hardcoded	sub_140143D60		computed	118353
+		global	UserKickByName	sub_140069D50	sub_14003ED60	trampoline-hardcoded	sub_140143D90		computed	118466
+		global	gObjGetRandomFreeLocation	sub_140069DE0	sub_14003EF10	trampoline-hardcoded	sub_140143D80		computed	118585
+		global	gObjDel	sub_140069E70	sub_14003EF20	trampoline-hardcoded	sub_14013D3E0		computed	118715
+		global	gObjFind	sub_140069F00	sub_14003EF40	trampoline-hardcoded	sub_140143D70		computed	118827
+		global	gObjCalcDistance	sub_140069F90		identity-wrapper	sub_140129520		identity-wrapper:sub_14000EB00 x0	118979
+		global	FindMonsterClassInVP	sub_14006A010	sub_14003F0E0	trampoline-hardcoded	sub_14013D3F0		computed	119098
+		global	FindMonsterCharacterInVP	sub_14006A0A0	sub_14003F0F0	trampoline-hardcoded	sub_14013D5F0		computed	119223
+		global	gObjIsConnected	sub_14006A130		identity-wrapper	sub_140129390		identity-wrapper:sub_14000EB00 x0	119391
+		global	gObjIsConnectedGP	sub_14006A1B0	sub_14003F160	trampoline-hardcoded	sub_14013D3B0		computed	119509
+		global	gObjIsConnectedGS	sub_14006A240	sub_14003F1B0	trampoline-hardcoded	sub_14013D3B0		computed	119631
+		global	gObjIsNameValid	sub_14006A2D0	sub_14003F1F0	trampoline-hardcoded	sub_140143D60		computed	119753
+		global	gObjIsAccountValid	sub_14006A360		identity-wrapper	sub_140129230		identity-wrapper:sub_14000EB00 x0	119912
+		global	gObjIsChangeSkin	sub_14006A3E0	sub_1404A8ED0	caller-side	sub_14013D610		computed	120058
+		global	gObjCheckMaxMoney	sub_14006A470	sub_1404B42B0	caller-side	sub_14013D600		computed	120205
+		global	gObjCheckPersonalCode	sub_14006A500	sub_14003F2D0	trampoline-hardcoded	sub_140143D60		computed	120328
+		global	gObjCheckResistance	sub_14006A590	sub_1404A9100	caller-side	sub_14013D5F0		computed	120479
+		global	gObjCheckTeleportArea	sub_14006A620	sub_1404A91F0	caller-side	sub_14013D5E0		computed	120629
+		global	gObjCheckMapTile	sub_14006A6B0	sub_1404A9360	caller-side	sub_14013D5F0		computed	120781
+		global	gObjCheckWarStatus	sub_14006A740	sub_1404A96E0	caller-side	sub_14013D5D0		computed	120928
+		global	gObjCheckDuelStatus	sub_14006A7D0	sub_1404A9740	caller-side	sub_14013D5D0		computed	121077
+		global	gObjSetViewport	sub_14006A860	sub_1404A9780	caller-side	sub_14013D5C0		computed	121227
+		global	gObjViewportClose	sub_14006A8F0	sub_1404A9810	caller-side	sub_14013D5B0		computed	121373
+		global	gObjClearViewport	sub_14006A8F0	sub_1404A9980	caller-side	sub_14013D5B0		computed	121521
+		global	gObjClearViewportOfMine	sub_14006A8F0	sub_1404A9F90	caller-side	sub_14013D5B0		computed	121669
+		global	gObjViewportListProtocolDestroy	sub_14006A980	sub_1404AA830	caller-side	sub_14013D5B0		computed	121823
+		global	gObjViewportListProtocolCreate	sub_14006AA10	sub_1404AA840	caller-side	sub_14013D5B0		computed	121985
+		global	gObjViewportListProtocol	sub_14006AAA0	sub_1404AA8A0	caller-side	sub_14013D5A0		computed	122146
+		global	gObjViewportListDestroy	sub_14006AB30	sub_1404AB170	caller-side	sub_14013D5A0		computed	122301
+		global	gObjViewportListCreate	sub_14006ABC0	sub_1404AB220	caller-side	sub_14013D5A0		computed	122455
+		global	gObjViewportAttackAreaUsed	sub_14006AC50	sub_1404AB520	caller-side	sub_14013D590		computed	122608
+		global	gObjSetKillCount	sub_14006ACE0	sub_1404AB5A0	caller-side	sub_14013D5C0		computed	122765
+		global	gObjTeleportMagicUse	sub_14006AD70	sub_1404AB610	caller-side	sub_14013D580		computed	122912
+		global	gObjInterfaceCheckTime	sub_14006A8F0	sub_1404AB750	caller-side	sub_14013D5B0		computed	123063
+		global	gObjSkillNovaCheckTime	sub_14006A8F0	sub_1404AB930	caller-side	sub_14013D5B0		computed	123216
+		global	gObjPKDownCheckTime	sub_14006AE00	sub_1404ABA60	caller-side	sub_14013D500		computed	123369
+		global	gObjUserDie	sub_14006AE90	sub_1404ABC90	caller-side	sub_14013D570		computed	123519
+		global	gObjPlayerKiller	sub_14006AF20	sub_1404AC880	caller-side	sub_14013D570		computed	123661
+		global	gObjMoveGate	sub_14006AFB0	sub_1404AD190	caller-side	sub_14013D560		computed	123808
+		global	gObjTeleport	sub_14006B040	sub_1404AE8A0	caller-side	sub_14013D550		computed	123951
+		global	gObjSummonAlly	sub_14006B0D0	sub_1404AEB10	caller-side	sub_14013D540		computed	124094
+		global	gObjSkillUseProc	sub_14006B160	sub_1404AEB90	caller-side	sub_14013D5B0		computed	124239
+		global	gObjUserKill	sub_14006B1F0	sub_1404AED60	caller-side	sub_14013D5A0		computed	124386
+		global	gObjSearchDuplicateItem	sub_14006B280	sub_1404AF330,sub_1404AED80	overload-set	sub_1401291E0		overload-set:sub_14003F2F0 x2	124600
+		global	gObjAddMsgSend	sub_14006B0D0	sub_1404AF6E0	caller-side	sub_14013D540		computed	124751
+		global	gObjAddMsgSendDelay	sub_14006B300	sub_1404AF720	caller-side	sub_14013D530		computed	124896
+		global	gObjAddAttackProcMsgSendDelay	sub_14006B390	sub_1404AF770	caller-side	sub_14013D520		computed	125046
+		global	gObjAddFuncionDelay	sub_14006B420	sub_1404AF7C0	caller-side	sub_14013D510		computed	125206
+		global	gObjAccountLevelExpireProc	sub_14006B4B0	sub_1404AF860	caller-side	sub_14013D500		computed	125356
+		global	gObjBackSpring	sub_14006B540	sub_1404B0DF0	caller-side	sub_14013D4F0		computed	125513
+		global	BackSpringCheck	sub_14006B5D0	sub_14003F310	trampoline-hardcoded	sub_140143D50		computed	125633
+		global	gObjBackSpring2	sub_14006B660	sub_1404B11F0	caller-side	sub_14013D4E0		computed	125778
+		global	gObjCheckBackSpining	sub_14006B6F0	sub_1404B1650	caller-side	sub_14013D610		computed	125924
+		global	gObjIsSelfDefense	sub_14006B780	sub_1404B1830	caller-side	sub_14013D5F0		computed	126075
+		global	gObjCheckSelfDefense	sub_14006B810	sub_1404B18A0	caller-side	sub_14013D500		computed	126223
+		global	gObjTimeCheckSelfDefense	sub_14006A8F0	sub_1404B1EF0	caller-side	sub_14013D5B0		computed	126374
+		global	gObjTargetGuildWarCheck	sub_14006B8A0	sub_1404B20E0	caller-side	sub_14013D4F0		computed	126529
+		global	gObjGuildWarEnd	sub_14006B930	sub_1404B2420	caller-side	sub_14013D4D0		computed	126683
+		global	gObjGuildWarProc	sub_14006B9C0	sub_1404B24C0	caller-side	sub_14013D4C0		computed	126829
+		global	gObjGuildWarCheck	sub_14006BA50	sub_1404B26E0	caller-side	sub_14013D4F0		computed	126976
+		global	gObjGuildWarMasterClose	sub_14006BAE0	sub_1404B28E0	caller-side	sub_14013D4B0		computed	127124
+		global	gObjGuildWarItemGive	sub_14006BB70	sub_14040D940	caller-side	sub_14013D4A0		computed	127278
+		global	gObjSetPosition	sub_14006BC00	sub_1404B2A40	caller-side	sub_14013D580		computed	127429
+		global	gObjAuthorityCodeSet	sub_14006BC90	sub_1404B2B30	caller-side	sub_14013D5B0		computed	127575
+		global	gObjGetGuildUnionNumber	sub_14006BAE0	sub_1404B2B60	caller-side	sub_14013D4B0		computed	127726
+		global	gObjGetGuildUnionName	sub_14006BD20	sub_14003F340	trampoline-hardcoded	sub_140143D40		computed	127855
+		global	gObjCheckRival	sub_14006B540	sub_1404B2B80	caller-side	sub_14013D4F0		computed	128006
+		global	gObjGetRelationShip	sub_14006BDB0	sub_1404B2BF0	caller-side	sub_14013D4F0		computed	128151
+		global	gObjNotifyUpdateUnionV1	sub_14006A8F0	sub_1404B2C40	caller-side	sub_14013D5B0		computed	128301
+		global	gObjNotifyUpdateUnionV2	sub_14006A8F0	sub_1404B2E60	caller-side	sub_14013D5B0		computed	128455
+		global	gObjUnionUpdateProc	sub_14006BE40	sub_1404B2FF0	caller-side	sub_14013D5A0		computed	128609
+		global	gObjRebuildMasterSkillTree	sub_14006BED0	sub_1404B3080	caller-side	sub_14013D610		computed	128759
+		global	gObjUseDrink	sub_14006BF60	sub_1404B3610	caller-side	sub_14013D500		computed	128916
+		global	gObjCustomLogPlusChaosMix	sub_14006BFF0	sub_1404B36B0	caller-side	sub_14013D490		computed	129059
+		global	gObjCheckAutoParty	sub_14006A740	sub_1404B3910	caller-side	sub_14013D5D0		computed	129215
+		global	gObjConbertTimeGetTIckCount	sub_14006C080	sub_14003F450	trampoline-hardcoded	sub_140143D30		computed	129339
+		global	gObjCheckInterfaceBlockAccions	sub_14006C110	sub_1404B3950	caller-side	sub_14013D610		computed	129496
+		global	gObjCheckTileArea	sub_14006C1A0	sub_1404B39D0	caller-side	sub_14013D480		computed	129657
+		global	gObjCheckAttackArea	sub_14006C230	sub_1404B3A20	caller-side	sub_14013D470		computed	129805
+		global	gObjGetMountIndex	sub_14006C2C0	sub_1404B3C10	caller-side	sub_14013D460		computed	129955
+		global	GetMountIndex	sub_14006C350	sub_14003F4D0	trampoline-hardcoded	sub_14013D4B0		computed	130078
+		global	GetMountSlot	sub_14006C3E0	sub_1404B3C30	overload-set	sub_140129180		overload-set:sub_14003F680 x1	130428
+		global	MountDestroyMoveProc	sub_14006C460	sub_1404B3CF0	caller-side	sub_14013D450		computed	130568
+		global	gObjFuncionDelayProc	sub_14006C4F0	sub_1404B3F40	caller-side	sub_14013D440		computed	130719
+		global	gObjGetPositionTarget	sub_14006C580	sub_1404B40E0	caller-side	sub_14013D430		computed	130870
+		global	gObjCharacterReduceZen	sub_14006C610	sub_1404B4210	caller-side	sub_14013D420		computed	131022
+		global	gObjCharacterAddZen	sub_14006C6A0	sub_1404B4260	caller-side	sub_14013D410		computed	131175
+		global	gObjCharacterSetZen	sub_14006C730	sub_1404B4290	caller-side	sub_14013D400		computed	131325
+		global	gObjCharacterReduceRuud	sub_14006C7C0	sub_1404B42E0	caller-side	sub_14013D420		computed	131475
+		global	gObjCharacterAddRuud	sub_14006C850	sub_1404B4350	caller-side	sub_14013D410		computed	131629
+		global	gObjCharacterSetRuud	sub_14006C8E0	sub_1404B43B0	caller-side	sub_14013D400		computed	131780
+v99	GameObject	class	GameObject	sub_14006C970		n/a			new_usertype	131906
+v99	GameObject	method	Index	sub_14006CA30		overload-set	sub_140122520		computed:v15	132007
+v99	GameObject	method	AccountIndex	sub_14006CB40		overload-set	sub_140122530		computed:v16	132135
+v99	GameObject	method	CharacterIndex	sub_14006CC50		overload-set	sub_140122530		computed:v17	132271
+v99	GameObject	property	Connected	sub_14006CD60		n/a	sub_140122540	24	offset	132389
+v99	GameObject	property	LoginMessageSend	sub_14006CE70		n/a	sub_140122560	28	offset	132505
+v99	GameObject	property	LoginMessageCount	sub_14006CF80		n/a	sub_140122560	29	offset	132626
+v99	GameObject	property	CloseCount	sub_14006D090		n/a	sub_140122560	30	offset	132748
+v99	GameObject	property	CloseType	sub_14006D1A0		n/a	sub_140122560	31	offset	132863
+v99	GameObject	property	EnableDelCharacter	sub_14006D2B0		n/a	sub_140122540	32	offset	132977
+v99	GameObject	method	IpAddr	sub_14006D3C0		identity-wrapper	sub_140123AB0		computed:v18	133127
+v99	GameObject	property	DBNumber	sub_14006D4C0		n/a	sub_140122540	72	offset	133237
+v99	GameObject	property	ClassCode	sub_14006D5D0		n/a	sub_140122580	76	offset	133352
+v99	GameObject	property	ClassFlag	sub_14006D5D0		n/a	sub_140122580	78	offset	133466
+v99	GameObject	property	CharacterCreationLevel	sub_14006D6E0		n/a	sub_140122580	80	offset	133580
+v99	GameObject	property	CharacterCreationLimitCount	sub_14006D7F0		n/a	sub_140122540	84	offset	133709
+v99	GameObject	property	AutoSaveTime	sub_14006D900		n/a	sub_1401225A0	88	offset	133843
+v99	GameObject	property	ConnectTickCount	sub_14006DA10		n/a	sub_1401225A0	92	offset	133962
+v99	GameObject	property	ClientTickCount	sub_14006DB20		n/a	sub_1401225A0	96	offset	134085
+v99	GameObject	property	ServerTickCount	sub_14006DB20		n/a	sub_1401225A0	100	offset	134209
+v99	GameObject	property	CheckTickCount	sub_14006DC30		n/a	sub_1401225C0	104	offset	134334
+v99	GameObject	property	PostTime	sub_14006DD40		n/a	sub_1401225A0	108	offset	134458
+v99	GameObject	property	TimeCount	sub_14006DE50		n/a	sub_1401225A0	112	offset	134576
+v99	GameObject	property	PKTickCount	sub_14006DF60		n/a	sub_1401225A0	116	offset	134695
+v99	GameObject	property	CheckSumTableNum	sub_14006E070		n/a	sub_1401225E0	120	offset	134816
+v99	GameObject	property	CheckSumTime	sub_14006D900		n/a	sub_1401225A0	124	offset	134942
+v99	GameObject	property	Type	sub_14006E180		n/a	sub_140122580	128	offset	135064
+v99	GameObject	property	Live	sub_14006E290		n/a	sub_1401225C0	130	offset	135176
+v99	GameObject	method	Account	sub_14006E3A0		identity-wrapper	sub_140123C30		computed:v19	135311
+v99	GameObject	method	Name	sub_14006E4A0		identity-wrapper	sub_140123DB0		computed:v20	135447
+v99	GameObject	method	PersonalCode	sub_14006E5A0		identity-wrapper	sub_140123F30		computed:v21	135580
+v99	GameObject	property	Class	sub_14006E6A0		n/a	sub_140122580	180	offset	135698
+v99	GameObject	property	DBClass	sub_14006E7B0		n/a	sub_1401225C0	182	offset	135811
+v99	GameObject	property	ChangeUp	sub_14006E8C0		n/a	sub_1401225C0	183	offset	135924
+v99	GameObject	property	Level	sub_14006E9D0		n/a	sub_1401225E0	184	offset	136040
+v99	GameObject	property	LevelUpPoint	sub_14006EAE0		n/a	sub_140122540	188	offset	136155
+v99	GameObject	property	FruitAddPoint	sub_14006EBF0		n/a	sub_140122580	192	offset	136277
+v99	GameObject	property	FruitSubPoint	sub_14006EBF0		n/a	sub_140122580	194	offset	136398
+v99	GameObject	property	Experience	sub_14006ED00		n/a	sub_140122600	200	offset	136519
+v99	GameObject	property	NextExperience	sub_14006EE10		n/a	sub_140122600	208	offset	136639
+v99	GameObject	property	Money	sub_14006EF20		n/a	sub_140122600	216	offset	136763
+v99	GameObject	property	RuudMoney	sub_14006F030		n/a	sub_140122600	224	offset	136878
+v99	GameObject	property	Strength	sub_14006D4C0		n/a	sub_140122540	232	offset	136997
+v99	GameObject	property	Dexterity	sub_14006CD60		n/a	sub_140122540	236	offset	137115
+v99	GameObject	property	Vitality	sub_14006D4C0		n/a	sub_140122540	240	offset	137234
+v99	GameObject	property	Energy	sub_14006F140		n/a	sub_140122540	244	offset	137352
+v99	GameObject	property	Leadership	sub_14006F250		n/a	sub_140122540	248	offset	137468
+v99	GameObject	property	Life	sub_14006F360		n/a	sub_140122620	252	offset	137588
+v99	GameObject	property	MaxLife	sub_14006F470		n/a	sub_140122620	256	offset	137702
+v99	GameObject	property	ScriptMaxLife	sub_14006F580		n/a	sub_140122620	260	offset	137819
+v99	GameObject	property	Mana	sub_14006F360		n/a	sub_140122620	264	offset	137942
+v99	GameObject	property	MaxMana	sub_14006F470		n/a	sub_140122620	268	offset	138056
+v99	GameObject	property	ChatLimitTime	sub_14006EBF0		n/a	sub_140122580	272	offset	138173
+v99	GameObject	property	ChatLimitTimeSec	sub_14006F690		n/a	sub_1401225C0	274	offset	138294
+v99	GameObject	property	ChatTicketCount	sub_14006DB20		n/a	sub_1401225A0	276	offset	138418
+v99	GameObject	property	AddStrength	sub_14006F7A0		n/a	sub_140122540	280	offset	138543
+v99	GameObject	property	AddDexterity	sub_14006EAE0		n/a	sub_140122540	284	offset	138664
+v99	GameObject	property	AddVitality	sub_14006F7A0		n/a	sub_140122540	288	offset	138786
+v99	GameObject	property	AddEnergy	sub_14006CD60		n/a	sub_140122540	292	offset	138907
+v99	GameObject	property	AddLeadership	sub_14006F8B0		n/a	sub_140122540	296	offset	139026
+v99	GameObject	property	AddMasterStrength	sub_14006F9C0		n/a	sub_140122540	300	offset	139149
+v99	GameObject	property	AddMasterDexterity	sub_14006D2B0		n/a	sub_140122540	304	offset	139276
+v99	GameObject	property	AddMasterVitality	sub_14006F9C0		n/a	sub_140122540	308	offset	139404
+v99	GameObject	property	AddMasterEnergy	sub_14006FAD0		n/a	sub_140122540	312	offset	139531
+v99	GameObject	property	AddMasterLeadership	sub_14006FBE0		n/a	sub_140122540	316	offset	139656
+v99	GameObject	property	BP	sub_14006FCF0		n/a	sub_140122540	320	offset	139785
+v99	GameObject	property	MaxBP	sub_14006FE00		n/a	sub_140122540	324	offset	139897
+v99	GameObject	property	AddBP	sub_14006FE00		n/a	sub_140122540	328	offset	140012
+v99	GameObject	property	VitalityToLife	sub_14006FF10		n/a	sub_140122620	332	offset	140127
+v99	GameObject	property	EnergyToMana	sub_140070020		n/a	sub_140122620	336	offset	140251
+v99	GameObject	property	PKCount	sub_140070130		n/a	sub_140122540	340	offset	140373
+v99	GameObject	property	PKLevel	sub_140070130		n/a	sub_140122540	344	offset	140490
+v99	GameObject	property	PKTime	sub_14006F140		n/a	sub_140122540	348	offset	140607
+v99	GameObject	property	Dir	sub_140070350		n/a	sub_1401225C0	356	offset	140845
+v99	GameObject	property	Map	sub_140070460		n/a	sub_140122580	358	offset	140956
+v99	GameObject	property	AddLife	sub_140070130		n/a	sub_140122540	360	offset	141067
+v99	GameObject	property	AddMana	sub_140070130		n/a	sub_140122540	364	offset	141184
+v99	GameObject	property	Shield	sub_14006F140		n/a	sub_140122540	368	offset	141299
+v99	GameObject	property	MaxShield	sub_14006CD60		n/a	sub_140122540	372	offset	141411
+v99	GameObject	property	AddShield	sub_14006CD60		n/a	sub_140122540	376	offset	141526
+v99	GameObject	property	StartX	sub_140070570		n/a	sub_1401225C0	380	offset	141641
+v99	GameObject	property	StartY	sub_140070570		n/a	sub_1401225C0	381	offset	141753
+v99	GameObject	property	OldX	sub_140070680		n/a	sub_1401225E0	382	offset	141865
+v99	GameObject	property	OldY	sub_140070680		n/a	sub_1401225E0	384	offset	141975
+v99	GameObject	property	TX	sub_140070790		n/a	sub_1401225E0	386	offset	142085
+v99	GameObject	property	TY	sub_140070790		n/a	sub_1401225E0	388	offset	142193
+		global	MoveObjectTo	sub_1400708A0	sub_14003F870	trampoline-hardcoded	sub_140143D20		computed	142287
+		global	PartyCreate	sub_140070930	sub_14003F960	trampoline-hardcoded	sub_14013D3E0		computed	142404
+		global	PartyDestroy	sub_1400709C0	sub_14003F980	trampoline-hardcoded	sub_14013D3E0		computed	142520
+		global	PartyAddMember	sub_140070A50	sub_14003F9A0	trampoline-hardcoded	sub_14013D560		computed	142637
+		global	PartyDelMember	sub_140070AE0	sub_14003F9C0	trampoline-hardcoded	sub_14013D560		computed	142756
+		global	CashShopAddPoint	sub_140070B70	sub_14003F9E0	trampoline-hardcoded	sub_14013D550		computed	142875
+v99	GameObject	property	MTX	sub_140070C00		n/a	sub_1401225E0	390	offset	143010
+v99	GameObject	property	MTY	sub_140070C00		n/a	sub_1401225E0	392	offset	143119
+v99	GameObject	property	PathCount	sub_14006CD60		n/a	sub_140122540	396	offset	143228
+v99	GameObject	property	PathCur	sub_140070130		n/a	sub_140122540	400	offset	143343
+v99	GameObject	property	PathStartEnd	sub_140070D10		n/a	sub_140122560	404	offset	143456
+v99	GameObject	method	PathOri	sub_140070E20		identity-wrapper	sub_140124060		computed:v22	143599
+v99	GameObject	method	PathX	sub_140070F20		identity-wrapper	sub_140124190		computed:v23	143735
+v99	GameObject	method	PathY	sub_140071020		identity-wrapper	sub_1401242C0		computed:v24	143869
+v99	GameObject	method	PathDir	sub_140071120		identity-wrapper	sub_1401243F0		computed:v25	144003
+v99	GameObject	property	PathTime	sub_14006DD40		n/a	sub_1401225A0	512	offset	144114
+v99	GameObject	property	Authority	sub_14006DE50		n/a	sub_1401225A0	516	offset	144228
+v99	GameObject	property	AuthorityCode	sub_140071220		n/a	sub_1401225A0	520	offset	144343
+v99	GameObject	property	Penalty	sub_140071330		n/a	sub_1401225A0	524	offset	144462
+v99	GameObject	property	AccountItemBlock	sub_14006F690		n/a	sub_1401225C0	528	offset	144575
+v99	GameObject	property	ActionNumber	sub_140071440		n/a	sub_1401225C0	536	offset	144697
+v99	GameObject	property	State	sub_140071550		n/a	sub_1401225A0	540	offset	144815
+v99	GameObject	property	Rest	sub_14006E290		n/a	sub_1401225C0	544	offset	144926
+v99	GameObject	property	ViewState	sub_14006D1A0		n/a	sub_140122560	545	offset	145036
+v99	GameObject	property	LastMoveTime	sub_14006D900		n/a	sub_1401225A0	548	offset	145151
+v99	GameObject	property	LastAttackTime	sub_140071660		n/a	sub_1401225A0	552	offset	145269
+v99	GameObject	property	TeleportTime	sub_14006D900		n/a	sub_1401225A0	556	offset	145389
+v99	GameObject	property	Teleport	sub_140071770		n/a	sub_140122560	560	offset	145507
+v99	GameObject	property	KillerType	sub_14006D090		n/a	sub_140122560	561	offset	145621
+v99	GameObject	property	DieRegen	sub_140071770		n/a	sub_140122560	562	offset	145737
+v99	GameObject	property	RegenOk	sub_140071880		n/a	sub_140122560	563	offset	145851
+v99	GameObject	property	RegenMapNumber	sub_140071990		n/a	sub_140122580	564	offset	145964
+v99	GameObject	property	RegenMapX	sub_140071AA0		n/a	sub_1401225C0	566	offset	146084
+v99	GameObject	property	RegenMapY	sub_140071AA0		n/a	sub_1401225C0	567	offset	146199
+v99	GameObject	property	RegenTime	sub_14006DE50		n/a	sub_1401225A0	568	offset	146314
+v99	GameObject	property	MaxRegenTime	sub_14006D900		n/a	sub_1401225A0	572	offset	146429
+v99	GameObject	property	PosNum	sub_14006F140		n/a	sub_140122540	576	offset	146547
+v99	GameObject	property	CurActionTime	sub_140071220		n/a	sub_1401225A0	592	offset	146659
+v99	GameObject	property	NextActionTime	sub_140071660		n/a	sub_1401225A0	596	offset	146778
+v99	GameObject	property	DelayActionTime	sub_14006DB20		n/a	sub_1401225A0	600	offset	146898
+v99	GameObject	property	DelayLevel	sub_14006D090		n/a	sub_140122560	604	offset	147019
+v99	GameObject	property	DrinkSpeed	sub_14006F250		n/a	sub_140122540	608	offset	147135
+v99	GameObject	property	DrinkSpeed	sub_14006F250		n/a	sub_140122540	608	offset	147253
+v99	GameObject	property	DrinkLastTime	sub_140071220		n/a	sub_1401225A0	612	offset	147371
+v99	GameObject	property	MonsterDeleteTime	sub_140071BB0		n/a	sub_1401225A0	616	offset	147490
+v99	GameObject	property	KalimaGateExist	sub_140071CC0		n/a	sub_140122560	620	offset	147613
+v99	GameObject	property	KalimaGateIndex	sub_14006FAD0		n/a	sub_140122540	624	offset	147734
+v99	GameObject	property	KalimaGateEnterCount	sub_140071DD0		n/a	sub_140122560	628	offset	147855
+v99	GameObject	property	AttackObj	sub_140071EE0		n/a	sub_140122640	632	offset	147981
+v99	GameObject	property	AttackerKilled	sub_140071FF0		n/a	sub_140122660	640	offset	148096
+v99	GameObject	method	SelfDefense	sub_140072100		identity-wrapper	sub_140124520		computed:v26	148241
+v99	GameObject	method	SelfDefenseTime	sub_140072200		identity-wrapper	sub_140124650		computed:v27	148381
+v99	GameObject	property	MySelfDefenseTime	sub_140071BB0		n/a	sub_1401225A0	684	offset	148500
+v99	GameObject	property	PartyNumber	sub_14006F7A0		n/a	sub_140122540	692	offset	148623
+v99	GameObject	property	PartyTargetUser	sub_14006FAD0		n/a	sub_140122540	696	offset	148740
+v99	GameObject	property	GuildNumber	sub_14006F7A0		n/a	sub_140122540	700	offset	148861
+v99	GameObject	method	GuildName	sub_140072300		identity-wrapper	sub_1401247D0		computed:v28	149003
+v99	GameObject	property	GuildStatus	sub_14006F7A0		n/a	sub_140122540	724	offset	149116
+v99	GameObject	property	GuildUnionTimeStamp	sub_14006FBE0		n/a	sub_140122540	728	offset	149233
+v99	GameObject	property	SummonIndex	sub_14006F7A0		n/a	sub_140122540	732	offset	149358
+v99	GameObject	property	BuffField	sub_14006CD60		n/a	sub_140122540	736	offset	149475
+v99	GameObject	method	BuffFieldList	sub_140072400		identity-wrapper	sub_140124900		computed:v29	149615
+v99	GameObject	property	Change	sub_14006F140		n/a	sub_140122540	780	offset	149732
+v99	GameObject	property	TargetNumber	sub_14006EAE0		n/a	sub_140122540	784	offset	149844
+v99	GameObject	property	TargetPartyNumber	sub_14006F9C0		n/a	sub_140122540	788	offset	149962
+v99	GameObject	property	TargetTradeNumber	sub_14006F9C0		n/a	sub_140122540	792	offset	150085
+v99	GameObject	property	TargetGuildNumber	sub_14006F9C0		n/a	sub_140122540	796	offset	150208
+v99	GameObject	property	TargetShopNumber	sub_14006E070		n/a	sub_1401225E0	800	offset	150331
+v99	GameObject	property	TargetNpcClass	sub_140072500		n/a	sub_1401225E0	802	offset	150453
+v99	GameObject	property	ShopNumber	sub_140072610		n/a	sub_1401225E0	804	offset	150573
+v99	GameObject	property	ShopTabIndex	sub_140072720		n/a	sub_1401225E0	806	offset	150689
+v99	GameObject	property	LastAttackerID	sub_140072500		n/a	sub_1401225E0	808	offset	150807
+v99	GameObject	property	MonsterStateTicket	sub_140072830		n/a	sub_1401225A0	812	offset	150927
+v99	GameObject	property	PhysiDamageMin	sub_140072940		n/a	sub_140122540	816	offset	151051
+v99	GameObject	property	PhysiDamageMax	sub_140072940		n/a	sub_140122540	820	offset	151171
+v99	GameObject	property	MagicDamageMin	sub_140072940		n/a	sub_140122540	824	offset	151291
+v99	GameObject	property	MagicDamageMax	sub_140072940		n/a	sub_140122540	828	offset	151411
+v99	GameObject	property	CurseDamageMin	sub_140072940		n/a	sub_140122540	832	offset	151531
+v99	GameObject	property	CurseDamageMax	sub_140072940		n/a	sub_140122540	836	offset	151651
+v99	GameObject	property	PhysiDamageMaxLeft	sub_14006D2B0		n/a	sub_140122540	840	offset	151771
+v99	GameObject	property	PhysiDamageMinLeft	sub_14006D2B0		n/a	sub_140122540	844	offset	151895
+v99	GameObject	property	PhysiDamageMaxRight	sub_14006FBE0		n/a	sub_140122540	848	offset	152019
+v99	GameObject	property	PhysiDamageMinRight	sub_14006FBE0		n/a	sub_140122540	852	offset	152144
+v99	GameObject	property	ExtraDamageMin	sub_140072940		n/a	sub_140122540	856	offset	152269
+v99	GameObject	property	ExtraDamageMax	sub_140072940		n/a	sub_140122540	860	offset	152389
+v99	GameObject	property	DKDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	864	offset	152509
+v99	GameObject	property	DLDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	868	offset	152637
+v99	GameObject	method	RFDamageMultiplierRate	sub_140072B60		identity-wrapper	sub_140124A30		computed:v30	152790
+v99	GameObject	property	GLDamageChastisementRate	sub_140072C60		n/a	sub_140122540	884	offset	152916
+v99	GameObject	property	GLDamageAttackRageRate	sub_140072A50		n/a	sub_140122540	888	offset	153046
+v99	GameObject	property	RWDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	892	offset	153174
+v99	GameObject	property	SLDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	896	offset	153302
+v99	GameObject	property	KMDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	900	offset	153430
+v99	GameObject	property	LMDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	904	offset	153558
+v99	GameObject	property	IKDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	908	offset	153686
+v99	GameObject	property	ALDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	912	offset	153814
+v99	GameObject	property	CSDamageMultiplierRate	sub_140072A50		n/a	sub_140122540	916	offset	153942
+v99	GameObject	property	AttackSuccessRate	sub_14006F9C0		n/a	sub_140122540	920	offset	154070
+v99	GameObject	property	PhysiSpeed	sub_14006F250		n/a	sub_140122540	924	offset	154193
+v99	GameObject	property	MagicSpeed	sub_14006F250		n/a	sub_140122540	928	offset	154309
+v99	GameObject	property	Defense	sub_140070130		n/a	sub_140122540	932	offset	154425
+v99	GameObject	property	MagicDefense	sub_14006EAE0		n/a	sub_140122540	936	offset	154538
+v99	GameObject	property	DefenseSuccessRate	sub_14006D2B0		n/a	sub_140122540	940	offset	154656
+v99	GameObject	property	ElementalAttribute	sub_14006D2B0		n/a	sub_140122540	944	offset	154780
+v99	GameObject	property	ElementalPattern	sub_140072D70		n/a	sub_140122540	948	offset	154904
+v99	GameObject	property	ElementalDefense	sub_140072D70		n/a	sub_140122540	952	offset	155026
+v99	GameObject	property	ElementalDamageMin	sub_14006D2B0		n/a	sub_140122540	956	offset	155148
+v99	GameObject	property	ElementalDamageMax	sub_14006D2B0		n/a	sub_140122540	960	offset	155272
+v99	GameObject	property	ElementalAttackSuccessRate	sub_140072E80		n/a	sub_140122540	964	offset	155396
+v99	GameObject	property	ElementalDefenseSuccessRate	sub_14006D7F0		n/a	sub_140122540	968	offset	155528
+v99	GameObject	property	ElementalBaseDefense	sub_140072F90		n/a	sub_140122540	972	offset	155661
+v99	GameObject	property	IsEliteMonster	sub_14006DC30		n/a	sub_1401225C0	976	offset	155787
+v99	GameObject	property	MoveSpeed	sub_1400730A0		n/a	sub_1401225E0	978	offset	155907
+v99	GameObject	property	MoveRange	sub_1400730A0		n/a	sub_1401225E0	980	offset	156022
+v99	GameObject	property	AttackRange	sub_1400731B0		n/a	sub_1401225E0	982	offset	156137
+v99	GameObject	property	AttackType	sub_140072610		n/a	sub_1401225E0	984	offset	156254
+v99	GameObject	property	ViewRange	sub_1400730A0		n/a	sub_1401225E0	986	offset	156370
+v99	GameObject	property	Attribute	sub_1400730A0		n/a	sub_1401225E0	988	offset	156485
+v99	GameObject	property	ItemRate	sub_1400732C0		n/a	sub_1401225E0	990	offset	156600
+v99	GameObject	property	MoneyRate	sub_1400730A0		n/a	sub_1401225E0	992	offset	156714
+v99	GameObject	property	MultiSkillIndex	sub_1400733D0		n/a	sub_140122580	1016	offset	156831
+v99	GameObject	property	MultiSkillCount	sub_1400733D0		n/a	sub_140122580	1018	offset	156955
+v99	GameObject	property	RageFighterSkillIndex	sub_1400734E0		n/a	sub_140122580	1020	offset	157079
+v99	GameObject	property	ProtectionHitCount	sub_14006D2B0		n/a	sub_140122540	1024	offset	157209
+v99	GameObject	property	RageFighterSkillCount	sub_1400734E0		n/a	sub_140122580	1028	offset	157336
+v99	GameObject	property	RageFighterSkillTarget	sub_14006D6E0		n/a	sub_140122580	1030	offset	157466
+v99	GameObject	property	onRageFighterSkillTarget	sub_1400735F0		n/a	sub_140122660	1032	offset	157597
+v99	GameObject	method	RageFighterSkillTargets	sub_140073700		identity-wrapper	sub_140124B60		computed:v31	157753
+v99	GameObject	method	RageFighterSkillTargetsHit	sub_140073800		identity-wrapper	sub_140124C90		computed:v32	157905
+v99	GameObject	property	RageFighterSkill	sub_140073900		n/a	sub_140122580	1074	offset	158037
+v99	GameObject	property	IsRageFigtherBlockSkill	sub_140073A10		n/a	sub_1401225C0	1076	offset	158162
+v99	GameObject	method	CharSet	sub_140073B20		identity-wrapper	sub_140124DC0		computed:v33	158317
+v99	GameObject	method	Resistance	sub_140073C20		identity-wrapper	sub_140124EF0		computed:v34	158453
+v99	GameObject	method	AddResistance	sub_140073D20		identity-wrapper	sub_140125020		computed:v35	158592
+v99	GameObject	property	VPCount	sub_140070130		n/a	sub_140122540	1136	offset	158711
+v99	GameObject	property	VPCount2	sub_14006D4C0		n/a	sub_140122540	1140	offset	158827
+v99	GameObject	property	VPCountItem	sub_14006F7A0		n/a	sub_140122540	1144	offset	158944
+v99	GameObject	property	HitDamageCount	sub_140072500		n/a	sub_1401225E0	1160	offset	159064
+v99	GameObject	property	InterfaceTime	sub_140071220		n/a	sub_1401225A0	1168	offset	159187
+v99	GameObject	method	Inventory	sub_1400740B0		identity-wrapper	sub_140125150		computed:v36	159332
+v99	GameObject	method	InventoryMap	sub_140074330		identity-wrapper	sub_140125280		computed:v37	159470
+v99	GameObject	method	Trade	sub_140074430		identity-wrapper	sub_1401253B0		computed:v38	159611
+v99	GameObject	method	TradeMap	sub_140074530		identity-wrapper	sub_1401254E0		computed:v39	159745
+v99	GameObject	property	TradeMoney	sub_14006F250		n/a	sub_140122540	1208	offset	159859
+v99	GameObject	property	TradeOk	sub_140074630		n/a	sub_140122660	1212	offset	159978
+v99	GameObject	method	Warehouse	sub_140074740		identity-wrapper	sub_140125610		computed:v40	160117
+v99	GameObject	method	WarehouseMap	sub_140074840		identity-wrapper	sub_140125740		computed:v41	160255
+v99	GameObject	property	WarehouseCount	sub_140074940		n/a	sub_140122560	1232	offset	160373
+v99	GameObject	property	WarehousePW	sub_1400731B0		n/a	sub_1401225E0	1234	offset	160496
+v99	GameObject	property	WarehouseLock	sub_140074A50		n/a	sub_1401225C0	1236	offset	160616
+v99	GameObject	property	WarehouseMoney	sub_140072940		n/a	sub_140122540	1240	offset	160738
+v99	GameObject	property	WarehouseSave	sub_14006F8B0		n/a	sub_140122540	1244	offset	160861
+v99	GameObject	method	ChaosBox	sub_140074B60		identity-wrapper	sub_140125870		computed:v42	161006
+v99	GameObject	method	ChaosBoxMap	sub_140074C60		identity-wrapper	sub_1401259A0		computed:v43	161143
+v99	GameObject	property	ChaosMoney	sub_14006ED00		n/a	sub_140122600	1264	offset	161260
+v99	GameObject	property	ChaosSuccessRate	sub_140072D70		n/a	sub_140122540	1272	offset	161379
+v99	GameObject	property	ChaosLock	sub_14006CD60		n/a	sub_140122540	1276	offset	161504
+v99	GameObject	property	ChaosMassMixSuccessCount	sub_140074D60		n/a	sub_1401225C0	1280	offset	161622
+v99	GameObject	property	LoadEventInventory	sub_14006D2B0		n/a	sub_140122540	1284	offset	161755
+v99	GameObject	method	EventInventory	sub_140074E70		identity-wrapper	sub_140125AD0		computed:v44	161905
+v99	GameObject	method	EventInventoryMap	sub_140074F70		identity-wrapper	sub_140125C00		computed:v45	162048
+v99	GameObject	method	MuunItemStatus	sub_140075070		identity-wrapper	sub_140125D30		computed:v46	162194
+v99	GameObject	property	LoadMuunInventory	sub_14006F9C0		n/a	sub_140122540	1316	offset	162314
+v99	GameObject	method	MuunInventory	sub_140075170		identity-wrapper	sub_140125E60		computed:v47	162463
+v99	GameObject	method	MuunInventoryMap	sub_140075270		identity-wrapper	sub_140125F90		computed:v48	162605
+v99	GameObject	property	MuunRide	sub_14006D4C0		n/a	sub_140122540	1344	offset	162727
+v99	GameObject	method	PetIndex	sub_140075370		identity-wrapper	sub_1401260C0		computed:v49	162867
+v99	GameObject	method	PetItemPos	sub_140075470		identity-wrapper	sub_1401261F0		computed:v50	163004
+v99	GameObject	property	PetItemSwitch	sub_140074A50		n/a	sub_1401225C0	1363	offset	163120
+v99	GameObject	property	MuunViewSlot	sub_140071440		n/a	sub_1401225C0	1364	offset	163242
+v99	GameObject	property	DarkSpiritPos	sub_140074A50		n/a	sub_1401225C0	1365	offset	163363
+v99	GameObject	property	EquipamentFlagSlot	sub_140075570		n/a	sub_1401225C0	1366	offset	163485
+v99	GameObject	property	Option	sub_140075680		n/a	sub_1401225A0	1368	offset	163612
+v99	GameObject	property	ChaosCastleBlowTime	sub_14006FBE0		n/a	sub_140122540	1372	offset	163727
+v99	GameObject	property	DuelUserReserved	sub_140072D70		n/a	sub_140122540	1376	offset	163855
+v99	GameObject	property	DuelUserRequested	sub_14006F9C0		n/a	sub_140122540	1380	offset	163980
+v99	GameObject	property	DuelUser	sub_14006D4C0		n/a	sub_140122540	1384	offset	164106
+v99	GameObject	property	DuelScore	sub_140071AA0		n/a	sub_1401225C0	1388	offset	164223
+v99	GameObject	property	DuelTickCount	sub_140071220		n/a	sub_1401225A0	1392	offset	164341
+v99	GameObject	property	PShopOpen	sub_140075790		n/a	sub_140122660	1396	offset	164463
+v99	GameObject	property	PShopTransaction	sub_1400758A0		n/a	sub_140122660	1397	offset	164581
+v99	GameObject	property	PShopItemChange	sub_1400759B0		n/a	sub_140122660	1398	offset	164706
+v99	GameObject	property	PShopItemChange	sub_1400759B0		n/a	sub_140122660	1398	offset	164832
+v99	GameObject	property	PShopRedrawAbs	sub_140071FF0		n/a	sub_140122660	1399	offset	164958
+v99	GameObject	method	PShopText	sub_140075AC0		identity-wrapper	sub_140126370		computed:v51	165104
+v99	GameObject	property	PShopWantDeal	sub_140075BC0		n/a	sub_140122660	1445	offset	165219
+v99	GameObject	property	PShopDealerIndex	sub_140072D70		n/a	sub_140122540	1448	offset	165341
+v99	GameObject	method	PShopDealerName	sub_140075CD0		identity-wrapper	sub_1401264F0		computed:v52	165489
+v99	GameObject	property	PShopCustom	sub_14006F7A0		n/a	sub_140122540	1464	offset	165610
+v99	GameObject	property	PShopCustomType	sub_14006FAD0		n/a	sub_140122540	1468	offset	165730
+v99	GameObject	property	PShopCustomReqBuyTicket	sub_140075DD0		n/a	sub_1401225A0	1472	offset	165854
+v99	GameObject	property	PShopOnBuyProc	sub_140071FF0		n/a	sub_140122660	1476	offset	165986
+v99	GameObject	property	PShopCustomOffline	sub_14006D2B0		n/a	sub_140122540	1480	offset	166109
+v99	GameObject	property	PShopCustomOfflineTime	sub_140072A50		n/a	sub_140122540	1484	offset	166236
+v99	GameObject	property	PShopCustomSellTimeDisconect	sub_140075EE0		n/a	sub_140122600	1488	offset	166367
+v99	GameObject	method	VpPShopPlayer	sub_140075FF0		identity-wrapper	sub_140126620		computed:v53	166527
+v99	GameObject	property	VpPShopPlayerCount	sub_14006D2B0		n/a	sub_140122540	1796	offset	166646
+v99	GameObject	property	IsInBattleGround	sub_1400758A0		n/a	sub_140122660	1800	offset	166773
+v99	GameObject	property	HaveWeaponInHand	sub_1400758A0		n/a	sub_140122660	1801	offset	166898
+v99	GameObject	property	UseEventServer	sub_140071FF0		n/a	sub_140122660	1802	offset	167023
+v99	GameObject	property	EventChipCount	sub_140072500		n/a	sub_1401225E0	1804	offset	167146
+v99	GameObject	property	MutoNumber	sub_14006F250		n/a	sub_140122540	1808	offset	167269
+v99	GameObject	property	LoadWarehouse	sub_14006F8B0		n/a	sub_140122540	1812	offset	167388
+v99	GameObject	method	Quest	sub_1400760F0		identity-wrapper	sub_140126750		computed:v54	167533
+v99	GameObject	property	SendQuestInfo	sub_140075BC0		n/a	sub_140122660	1866	offset	167644
+v99	GameObject	property	CheckLifeTime	sub_14006F8B0		n/a	sub_140122540	1868	offset	167766
+v99	GameObject	property	LastTeleportTime	sub_14006F690		n/a	sub_1401225C0	1872	offset	167888
+v99	GameObject	property	SkillNovaState	sub_14006DC30		n/a	sub_1401225C0	1873	offset	168013
+v99	GameObject	property	SkillNovaCount	sub_14006DC30		n/a	sub_1401225C0	1874	offset	168136
+v99	GameObject	property	SkillNovaTime	sub_140071220		n/a	sub_1401225A0	1876	offset	168259
+v99	GameObject	property	ReqWarehouseOpen	sub_14006F690		n/a	sub_1401225C0	1880	offset	168381
+v99	GameObject	property	IsFullSetItem	sub_140075BC0		n/a	sub_140122660	1881	offset	168506
+v99	GameObject	property	SkillSummonPartyTime	sub_1400761F0		n/a	sub_140122580	1882	offset	168628
+v99	GameObject	property	SkillSummonPartyMap	sub_140076300		n/a	sub_140122580	1884	offset	168757
+v99	GameObject	property	SkillSummonPartyX	sub_140076410		n/a	sub_1401225C0	1886	offset	168885
+v99	GameObject	property	SkillSummonPartyY	sub_140076410		n/a	sub_1401225C0	1887	offset	169011
+v99	GameObject	property	IsChaosMixCompleted	sub_140076520		n/a	sub_140122660	1888	offset	169137
+v99	GameObject	property	SkillLongSpearChange	sub_140076630		n/a	sub_140122660	1889	offset	169265
+v99	GameObject	property	CharSaveTime	sub_14006D900		n/a	sub_1401225A0	1892	offset	169394
+v99	GameObject	property	LoadQuestKillCount	sub_14006D2B0		n/a	sub_140122540	1896	offset	169515
+v99	GameObject	property	QuestKillCountIndex	sub_14006FBE0		n/a	sub_140122540	1900	offset	169642
+v99	GameObject	property	QuestItemDropIndex	sub_14006D2B0		n/a	sub_140122540	1912	offset	169770
+v99	GameObject	property	QuestItemDropTicket	sub_140076740		n/a	sub_1401225A0	1916	offset	169897
+v99	GameObject	property	LoadMasterLevel	sub_14006FAD0		n/a	sub_140122540	1920	offset	170025
+v99	GameObject	property	MasterLevel	sub_14006F7A0		n/a	sub_140122540	1924	offset	170149
+v99	GameObject	property	MasterPoint	sub_14006F7A0		n/a	sub_140122540	1928	offset	170269
+v99	GameObject	property	MasterExperience	sub_140076850		n/a	sub_140122600	1932	offset	170389
+v99	GameObject	property	MasterNextExperience	sub_140076960		n/a	sub_140122600	1940	offset	170514
+v99	GameObject	method	Effect	sub_140076A70		identity-wrapper	sub_140126880		computed:v55	170666
+v99	GameObject	method	SkillDelay	sub_140076C30		identity-wrapper	sub_1401269B0		computed:v56	170801
+v99	GameObject	method	HackPacketDelay	sub_140076D30		identity-wrapper	sub_140126AE0		computed:v57	170940
+v99	GameObject	method	HackPacketCount	sub_140076E30		identity-wrapper	sub_140126C10		computed:v58	171084
+v99	GameObject	property	ExtInventory	sub_14006EAE0		n/a	sub_140122540	2000	offset	171205
+v99	GameObject	property	ExtWarehouse	sub_14006EAE0		n/a	sub_140122540	2004	offset	171326
+v99	GameObject	property	WarehouseNumber	sub_14006FAD0		n/a	sub_140122540	2008	offset	171447
+v99	GameObject	property	AccountLevel	sub_14006EAE0		n/a	sub_140122540	2012	offset	171571
+v99	GameObject	method	AccountExpireDate	sub_140076F30		identity-wrapper	sub_140126D90		computed:v59	171715
+v99	GameObject	property	AccountExpireTime	sub_140077030		n/a	sub_140122600	2040	offset	171838
+v99	GameObject	property	AccountExpireSend	sub_140077140		n/a	sub_140122660	2048	offset	171964
+v99	GameObject	property	LevelAccountTickCount	sub_140077250		n/a	sub_1401225A0	2052	offset	172090
+v99	GameObject	method	AutoPartyPassword	sub_140077360		identity-wrapper	sub_140126F10		computed:v60	172243
+v99	GameObject	property	AutoAddPointCount	sub_14006F9C0		n/a	sub_140122540	2068	offset	172366
+v99	GameObject	method	AutoAddPointStats	sub_140077460		identity-wrapper	sub_140127040		computed:v61	172515
+v99	GameObject	property	AutoResetEnable	sub_14006FAD0		n/a	sub_140122540	2092	offset	172638
+v99	GameObject	method	AutoResetStats	sub_140077560		identity-wrapper	sub_140127170		computed:v62	172785
+v99	GameObject	property	MiniMapState	sub_14006EAE0		n/a	sub_140122540	2116	offset	172905
+v99	GameObject	property	MiniMapValue	sub_14006EAE0		n/a	sub_140122540	2120	offset	173026
+v99	GameObject	property	MiningStage	sub_14006F7A0		n/a	sub_140122540	2124	offset	173147
+v99	GameObject	property	MiningIndex	sub_14006F7A0		n/a	sub_140122540	2128	offset	173267
+v99	GameObject	property	UseGuildMatching	sub_140072D70		n/a	sub_140122540	2132	offset	173387
+v99	GameObject	property	UseGuildMatchingJoin	sub_140072F90		n/a	sub_140122540	2136	offset	173512
+v99	GameObject	property	UsePartyMatching	sub_140072D70		n/a	sub_140122540	2140	offset	173641
+v99	GameObject	property	UsePartyMatchingJoin	sub_140072F90		n/a	sub_140122540	2144	offset	173766
+v99	GameObject	property	UsePartyMatchingAutoMove	sub_140072C60		n/a	sub_140122540	2148	offset	173895
+v99	GameObject	property	PartyMatchingLeader	sub_140076520		n/a	sub_140122660	2152	offset	174028
+v99	GameObject	property	PartyMatchingIndex	sub_14006D2B0		n/a	sub_140122540	2156	offset	174156
+v99	GameObject	property	PartyMatchingMemberCount	sub_140072C60		n/a	sub_140122540	2160	offset	174283
+v99	GameObject	property	SendDeletePartyMember	sub_140077660		n/a	sub_140122660	2164	offset	174416
+v99	GameObject	method	CashShopTransaction	sub_140077770		identity-wrapper	sub_1401272A0		computed:v63	174569
+v99	GameObject	method	CommandManagerTransaction	sub_140077870		identity-wrapper	sub_1401273D0		computed:v64	174717
+v99	GameObject	method	LuckyCoinTransaction	sub_140077970		identity-wrapper	sub_140127500		computed:v65	174871
+v99	GameObject	method	PcPointTransaction	sub_140077A70		identity-wrapper	sub_140127630		computed:v66	175020
+v99	GameObject	property	AutoAttackTime	sub_140071660		n/a	sub_1401225A0	2204	offset	175144
+v99	GameObject	property	TradeOkTime	sub_14006DF60		n/a	sub_1401225A0	2208	offset	175267
+v99	GameObject	property	PotionTime	sub_140077B70		n/a	sub_1401225A0	2212	offset	175387
+v99	GameObject	property	ComboTime	sub_14006DE50		n/a	sub_1401225A0	2216	offset	175506
+v99	GameObject	property	HelperDelayTime	sub_14006DB20		n/a	sub_1401225A0	2220	offset	175624
+v99	GameObject	property	HelperTotalTime	sub_14006DB20		n/a	sub_1401225A0	2224	offset	175748
+v99	GameObject	property	HelperState	sub_140077C80		n/a	sub_140122660	2228	offset	175872
+v99	GameObject	property	LabyrinthHelperTime	sub_140076740		n/a	sub_1401225A0	2232	offset	175992
+v99	GameObject	property	CustomAttackState	sub_140076410		n/a	sub_1401225C0	2236	offset	176120
+v99	GameObject	property	CustomAttackSkill	sub_14006F9C0		n/a	sub_140122540	2240	offset	176246
+v99	GameObject	property	CustomAttackTickCount	sub_140077250		n/a	sub_1401225A0	2244	offset	176372
+v99	GameObject	property	CustomAttackMoneyTickCount	sub_140077D90		n/a	sub_1401225A0	2248	offset	176502
+v99	GameObject	property	CustomAttackOnPath	sub_140077EA0		n/a	sub_140122660	2252	offset	176637
+v99	GameObject	method	CustomAttackPath	sub_140077FB0		identity-wrapper	sub_140127760		computed:v67	176787
+v99	GameObject	property	CustomAttackPathCount	sub_1400780B0		n/a	sub_140122560	2261	offset	176909
+v99	GameObject	property	CustomAttackPathInitialCount	sub_1400781C0		n/a	sub_140122560	2262	offset	177039
+v99	GameObject	property	DisconectCount	sub_140072940		n/a	sub_140122540	2264	offset	177176
+v99	GameObject	property	CustomAttackMapActive	sub_1400782D0		n/a	sub_140122540	2268	offset	177299
+v99	GameObject	property	CustomAttackMapViewRange	sub_140074D60		n/a	sub_1401225C0	2272	offset	177429
+v99	GameObject	property	PcPointPointTime	sub_14006DA10		n/a	sub_1401225A0	2296	offset	177562
+v99	GameObject	property	HPAutoRecuperationTime	sub_1400783E0		n/a	sub_1401225A0	2300	offset	177687
+v99	GameObject	property	MPAutoRecuperationTime	sub_1400783E0		n/a	sub_1401225A0	2304	offset	177818
+v99	GameObject	property	BPAutoRecuperationTime	sub_1400783E0		n/a	sub_1401225A0	2308	offset	177949
+v99	GameObject	property	SDAutoRecuperationTime	sub_1400783E0		n/a	sub_1401225A0	2312	offset	178080
+v99	GameObject	property	CashShopGoblinPointTime	sub_140075DD0		n/a	sub_1401225A0	2316	offset	178211
+v99	GameObject	property	Reset	sub_14006FE00		n/a	sub_140122540	2320	offset	178343
+v99	GameObject	property	MasterReset	sub_14006F7A0		n/a	sub_140122540	2324	offset	178457
+v99	GameObject	property	EnhanceReset	sub_14006EAE0		n/a	sub_140122540	2328	offset	178577
+v99	GameObject	property	ChangeSkin	sub_14006F250		n/a	sub_140122540	2332	offset	178698
+v99	GameObject	property	QuestWorldMonsterClass	sub_140072A50		n/a	sub_140122540	2336	offset	178817
+v99	GameObject	property	DBQuestGuideLoad	sub_1400758A0		n/a	sub_140122660	2352	offset	178948
+v99	GameObject	property	DBMuQuestLoad	sub_140075BC0		n/a	sub_140122660	2368	offset	179073
+v99	GameObject	property	LoadGens	sub_14006D4C0		n/a	sub_140122540	2372	offset	179195
+v99	GameObject	property	GensFamily	sub_14006F250		n/a	sub_140122540	2376	offset	179312
+v99	GameObject	property	GensRank	sub_14006D4C0		n/a	sub_140122540	2380	offset	179431
+v99	GameObject	property	GensSymbol	sub_14006F250		n/a	sub_140122540	2384	offset	179548
+v99	GameObject	property	GensContribution	sub_140072D70		n/a	sub_140122540	2388	offset	179667
+v99	GameObject	property	GensNextContribution	sub_140072F90		n/a	sub_140122540	2392	offset	179792
+v99	GameObject	property	ChaosCastleInterfaceState	sub_1400784F0		n/a	sub_140122660	2432	offset	179921
+v99	GameObject	property	EffectOption	sub_140078600		n/a	sub_140122680	2436	offset	180055
+v99	GameObject	method	PentagramJewelRank	sub_140078710		identity-wrapper	sub_140127890		computed:v68	180199
+v99	GameObject	property	ArmorSetBonus	sub_14006F8B0		n/a	sub_140122540	3060	offset	180323
+v99	GameObject	property	SkillDamageBonus	sub_140072D70		n/a	sub_140122540	3064	offset	180445
+v99	GameObject	property	DoubleDamageRate	sub_140078810		n/a	sub_140122620	3068	offset	180570
+v99	GameObject	property	TripleDamageRate	sub_140078810		n/a	sub_140122620	3072	offset	180695
+v99	GameObject	property	IgnoreDefenseRate	sub_140078920		n/a	sub_140122620	3076	offset	180820
+v99	GameObject	property	IgnoreShieldGaugeRate	sub_1400782D0		n/a	sub_140122540	3080	offset	180946
+v99	GameObject	property	CriticalDamageRate	sub_140078A30		n/a	sub_140122620	3084	offset	181076
+v99	GameObject	property	CriticalDamage	sub_140072940		n/a	sub_140122540	3088	offset	181203
+v99	GameObject	property	ExcellentDamageRate	sub_140078B40		n/a	sub_140122620	3092	offset	181326
+v99	GameObject	property	ExcellentDamage	sub_14006FAD0		n/a	sub_140122540	3096	offset	181454
+v99	GameObject	property	ResistDoubleDamageRate	sub_140072A50		n/a	sub_140122540	3100	offset	181578
+v99	GameObject	property	ResistIgnoreDefenseRate	sub_140078C50		n/a	sub_140122540	3104	offset	181709
+v99	GameObject	property	ResistIgnoreShieldGaugeRate	sub_14006D7F0		n/a	sub_140122540	3108	offset	181841
+v99	GameObject	property	ResistCriticalDamageRate	sub_140072C60		n/a	sub_140122540	3112	offset	181977
+v99	GameObject	property	ResistExcellentDamageRate	sub_140078D60		n/a	sub_140122540	3116	offset	182110
+v99	GameObject	property	ResistStunRate	sub_140072940		n/a	sub_140122540	3120	offset	182244
+v99	GameObject	property	ResistDebuffRate	sub_140072D70		n/a	sub_140122540	3124	offset	182367
+v99	GameObject	property	ExperienceRate	sub_140072940		n/a	sub_140122540	3128	offset	182492
+v99	GameObject	property	MasterExperienceRate	sub_140072F90		n/a	sub_140122540	3132	offset	182615
+v99	GameObject	property	ItemDropRate	sub_14006EAE0		n/a	sub_140122540	3136	offset	182744
+v99	GameObject	property	MoneyAmountDropRate	sub_14006FBE0		n/a	sub_140122540	3140	offset	182865
+v99	GameObject	property	HPRecovery	sub_140078E70		n/a	sub_140122620	3144	offset	182993
+v99	GameObject	property	MPRecovery	sub_140078E70		n/a	sub_140122620	3148	offset	183112
+v99	GameObject	property	BPRecovery	sub_140078E70		n/a	sub_140122620	3152	offset	183231
+v99	GameObject	property	SDRecovery	sub_140078E70		n/a	sub_140122620	3156	offset	183350
+v99	GameObject	property	HPRecoveryRate	sub_14006FF10		n/a	sub_140122620	3160	offset	183469
+v99	GameObject	property	MPRecoveryRate	sub_14006FF10		n/a	sub_140122620	3164	offset	183592
+v99	GameObject	property	BPRecoveryRate	sub_14006FF10		n/a	sub_140122620	3168	offset	183715
+v99	GameObject	property	SDRecoveryRate	sub_14006FF10		n/a	sub_140122620	3172	offset	183838
+v99	GameObject	property	SDRecoverySpeedRate	sub_140078B40		n/a	sub_140122620	3176	offset	183961
+v99	GameObject	property	SDRecoveryType	sub_14006DC30		n/a	sub_1401225C0	3180	offset	184089
+v99	GameObject	property	HPRecoveryCount	sub_14006FAD0		n/a	sub_140122540	3184	offset	184212
+v99	GameObject	property	MPRecoveryCount	sub_14006FAD0		n/a	sub_140122540	3188	offset	184336
+v99	GameObject	property	BPRecoveryCount	sub_14006FAD0		n/a	sub_140122540	3192	offset	184460
+v99	GameObject	property	SDRecoveryCount	sub_14006FAD0		n/a	sub_140122540	3196	offset	184584
+v99	GameObject	property	MPConsumptionRate	sub_140078920		n/a	sub_140122620	3200	offset	184708
+v99	GameObject	property	BPConsumptionRate	sub_14006F9C0		n/a	sub_140122540	3204	offset	184834
+v99	GameObject	property	ShieldGaugeRate	sub_14006FAD0		n/a	sub_140122540	3208	offset	184960
+v99	GameObject	property	DecreaseShieldGaugeRate	sub_140078C50		n/a	sub_140122540	3212	offset	185084
+v99	GameObject	property	DamagePvP	sub_14006CD60		n/a	sub_140122540	3216	offset	185216
+v99	GameObject	property	DefensePvP	sub_14006F250		n/a	sub_140122540	3220	offset	185334
+v99	GameObject	property	AttackSuccessRatePvP	sub_140072F90		n/a	sub_140122540	3224	offset	185453
+v99	GameObject	property	DefenseSuccessRatePvP	sub_1400782D0		n/a	sub_140122540	3228	offset	185582
+v99	GameObject	property	ShieldDamageReduction	sub_1400782D0		n/a	sub_140122540	3232	offset	185712
+v99	GameObject	property	ShieldDamageReductionTime	sub_140078D60		n/a	sub_140122540	3236	offset	185842
+v99	GameObject	method	DamageReductionRate	sub_140078F80		identity-wrapper	sub_1401279C0		computed:v69	185999
+v99	GameObject	property	DamageReduction	sub_14006FAD0		n/a	sub_140122540	3264	offset	186124
+v99	GameObject	property	MonsterDamageReduction	sub_140072A50		n/a	sub_140122540	3268	offset	186248
+v99	GameObject	property	DamageReflect	sub_14006F8B0		n/a	sub_140122540	3272	offset	186379
+v99	GameObject	property	CombatPowerRate	sub_14006FAD0		n/a	sub_140122540	3276	offset	186501
+v99	GameObject	property	CombatPowerFormulaType	sub_140072A50		n/a	sub_140122540	3280	offset	186625
+v99	GameObject	property	HuntHP	sub_140079080		n/a	sub_140122620	3284	offset	186756
+v99	GameObject	property	HuntMP	sub_140079080		n/a	sub_140122620	3288	offset	186871
+v99	GameObject	property	HuntBP	sub_14006F140		n/a	sub_140122540	3292	offset	186986
+v99	GameObject	property	HuntSD	sub_140079080		n/a	sub_140122620	3296	offset	187101
+v99	GameObject	property	WeaponDurabilityRate	sub_140072F90		n/a	sub_140122540	3300	offset	187216
+v99	GameObject	property	ArmorDurabilityRate	sub_14006FBE0		n/a	sub_140122540	3304	offset	187345
+v99	GameObject	property	WingDurabilityRate	sub_14006D2B0		n/a	sub_140122540	3308	offset	187473
+v99	GameObject	property	GuardianDurabilityRate	sub_140072A50		n/a	sub_140122540	3312	offset	187600
+v99	GameObject	property	PendantDurabilityRate	sub_1400782D0		n/a	sub_140122540	3316	offset	187731
+v99	GameObject	property	RingDurabilityRate	sub_14006D2B0		n/a	sub_140122540	3320	offset	187861
+v99	GameObject	property	PetDurabilityRate	sub_14006F9C0		n/a	sub_140122540	3324	offset	187988
+v99	GameObject	property	FullDamageReflectRate	sub_140079190		n/a	sub_140122620	3328	offset	188114
+v99	GameObject	property	DefensiveFullHPRestoreRate	sub_1400792A0		n/a	sub_140122620	3332	offset	188244
+v99	GameObject	property	DefensiveFullMPRestoreRate	sub_1400792A0		n/a	sub_140122620	3336	offset	188379
+v99	GameObject	property	DefensiveFullSDRestoreRate	sub_1400792A0		n/a	sub_140122620	3340	offset	188514
+v99	GameObject	property	DefensiveFullBPRestoreRate	sub_140072E80		n/a	sub_140122540	3344	offset	188649
+v99	GameObject	property	OffensiveFullHPRestoreRate	sub_140072E80		n/a	sub_140122540	3348	offset	188784
+v99	GameObject	property	OffensiveFullMPRestoreRate	sub_140072E80		n/a	sub_140122540	3352	offset	188919
+v99	GameObject	property	OffensiveFullSDRestoreRate	sub_140072E80		n/a	sub_140122540	3356	offset	189054
+v99	GameObject	property	OffensiveFullBPRestoreRate	sub_140072E80		n/a	sub_140122540	3360	offset	189189
+v99	GameObject	property	BlockWeaponRate	sub_1400793B0		n/a	sub_140122620	3364	offset	189324
+v99	GameObject	property	BlockShieldRate	sub_1400793B0		n/a	sub_140122620	3368	offset	189448
+v99	GameObject	property	ProtectionShieldRate	sub_1400794C0		n/a	sub_140122620	3372	offset	189572
+v99	GameObject	property	ImproveSheldDefence	sub_14006FBE0		n/a	sub_140122540	3376	offset	189701
+v99	GameObject	property	BaseDefense	sub_14006F7A0		n/a	sub_140122540	3380	offset	189829
+v99	GameObject	property	AbsorbHP	sub_1400795D0		n/a	sub_140122620	3384	offset	189949
+v99	GameObject	property	AbsorbSD	sub_1400795D0		n/a	sub_140122620	3388	offset	190066
+v99	GameObject	property	DamageRange	sub_14006F7A0		n/a	sub_140122540	3392	offset	190183
+v99	GameObject	property	DamageMelee	sub_14006F7A0		n/a	sub_140122540	3396	offset	190303
+v99	GameObject	property	ResurrectionTalismanActive	sub_140072E80		n/a	sub_140122540	3400	offset	190423
+v99	GameObject	property	ResurrectionTalismanMap	sub_140078C50		n/a	sub_140122540	3404	offset	190558
+v99	GameObject	property	ResurrectionTalismanX	sub_1400782D0		n/a	sub_140122540	3408	offset	190690
+v99	GameObject	property	ResurrectionTalismanY	sub_1400782D0		n/a	sub_140122540	3412	offset	190820
+v99	GameObject	property	MobilityTalismanActive	sub_140072A50		n/a	sub_140122540	3416	offset	190950
+v99	GameObject	property	MobilityTalismanMap	sub_14006FBE0		n/a	sub_140122540	3420	offset	191081
+v99	GameObject	property	MobilityTalismanX	sub_14006F9C0		n/a	sub_140122540	3424	offset	191209
+v99	GameObject	property	MobilityTalismanY	sub_14006F9C0		n/a	sub_140122540	3428	offset	191335
+v99	GameObject	property	MapServerMoveQuit	sub_140077140		n/a	sub_140122660	3432	offset	191461
+v99	GameObject	property	MapServerMoveRequest	sub_140076630		n/a	sub_140122660	3433	offset	191587
+v99	GameObject	property	MapServerMoveQuitTickCount	sub_140077D90		n/a	sub_1401225A0	3436	offset	191716
+v99	GameObject	property	NextServerCode	sub_140072500		n/a	sub_1401225E0	3440	offset	191851
+v99	GameObject	property	LastServerCode	sub_140072500		n/a	sub_1401225E0	3442	offset	191974
+v99	GameObject	property	DestMap	sub_1400796E0		n/a	sub_1401225E0	3444	offset	192097
+v99	GameObject	property	DestX	sub_1400797F0		n/a	sub_1401225C0	3446	offset	192213
+v99	GameObject	property	DestY	sub_1400797F0		n/a	sub_1401225C0	3447	offset	192327
+v99	GameObject	property	IsCastleNPCUpgradeCompleted	sub_140079900		n/a	sub_140122660	3448	offset	192441
+v99	GameObject	property	CsSiegeWeaponState	sub_140075570		n/a	sub_1401225C0	3449	offset	192577
+v99	GameObject	property	CsWeaponIndex	sub_14006F8B0		n/a	sub_140122540	3452	offset	192704
+v99	GameObject	property	KillCount	sub_140071AA0		n/a	sub_1401225C0	3456	offset	192826
+v99	GameObject	property	AccumulatedDamage	sub_14006F9C0		n/a	sub_140122540	3460	offset	192944
+v99	GameObject	property	AccumulatedCrownAccessTime	sub_140072E80		n/a	sub_140122540	3464	offset	193070
+v99	GameObject	property	BasicAI	sub_140070130		n/a	sub_140122540	3552	offset	193205
+v99	GameObject	property	CurrentAI	sub_14006CD60		n/a	sub_140122540	3556	offset	193321
+v99	GameObject	property	CurrentAIState	sub_140072940		n/a	sub_140122540	3560	offset	193439
+v99	GameObject	property	LastAIRunTime	sub_14006F8B0		n/a	sub_140122540	3564	offset	193562
+v99	GameObject	property	GroupNumber	sub_14006F7A0		n/a	sub_140122540	3568	offset	193684
+v99	GameObject	property	SubGroupNumber	sub_140072940		n/a	sub_140122540	3572	offset	193804
+v99	GameObject	property	GroupMemberGuid	sub_14006FAD0		n/a	sub_140122540	3576	offset	193927
+v99	GameObject	property	RegenType	sub_14006CD60		n/a	sub_140122540	3580	offset	194051
+v99	GameObject	property	LastAutomataRuntime	sub_14006FBE0		n/a	sub_140122540	3752	offset	194169
+v99	GameObject	property	LastAutomataDelay	sub_14006F9C0		n/a	sub_140122540	3756	offset	194297
+v99	GameObject	property	CrywolfMVPScore	sub_14006FAD0		n/a	sub_140122540	3760	offset	194423
+v99	GameObject	property	LastCheckTick	sub_140071220		n/a	sub_1401225A0	3764	offset	194547
+v99	GameObject	property	LanguageType	sub_140071440		n/a	sub_1401225C0	3776	offset	194669
+v99	GameObject	property	GiftNewbiesStatus	sub_140076410		n/a	sub_1401225C0	3777	offset	194790
+v99	GameObject	method	HardwareId	sub_140079A10		identity-wrapper	sub_140127B40		computed:v70	194939
+v99	GameObject	property	HardwareIdStatus	sub_1400758A0		n/a	sub_140122660	3852	offset	195055
+v99	GameObject	property	AllowCheckTick	sub_140071FF0		n/a	sub_140122660	3853	offset	195180
+v99	GameObject	property	HardwareIdTicket	sub_14006DA10		n/a	sub_1401225A0	3856	offset	195303
+v99	GameObject	property	BlockMuWebAdsTime	sub_140071BB0		n/a	sub_1401225A0	3860	offset	195428
+v99	GameObject	property	MuWebAdsStatus	sub_14006DC30		n/a	sub_1401225C0	3864	offset	195554
+v99	GameObject	property	MuWebAdsViewTicket	sub_140072830		n/a	sub_1401225A0	3868	offset	195677
+v99	GameObject	property	MuWebAdsOnView	sub_140071FF0		n/a	sub_140122660	3872	offset	195804
+v99	GameObject	property	MuWebAdsViewID	sub_140072940		n/a	sub_140122540	3876	offset	195927
+v99	GameObject	property	BlockMuWebAdsOnViewTime	sub_140075DD0		n/a	sub_1401225A0	3880	offset	196050
+v99	GameObject	property	BotType	sub_14006E7B0		n/a	sub_1401225C0	3884	offset	196182
+v99	GameObject	property	BotStoreDelItem	sub_140079B10		n/a	sub_1401225C0	3885	offset	196298
+v99	GameObject	property	AllowCreateGuild	sub_1400758A0		n/a	sub_140122660	3886	offset	196422
+v99	GameObject	property	ServerCodeOfHomeWorld	sub_1400782D0		n/a	sub_140122540	3888	offset	196547
+v99	GameObject	property	JoinBatteCore	sub_140075BC0		n/a	sub_140122660	3892	offset	196677
+v99	GameObject	method	BattleCoreRealName	sub_140079C20		identity-wrapper	sub_140127CC0		computed:v71	196822
+v99	GameObject	property	GremoryCaseDBInfo	sub_140077140		n/a	sub_140122660	3912	offset	196946
+v99	GameObject	property	GremoryCaseREQGetItem	sub_140077660		n/a	sub_140122660	3913	offset	197072
+v99	GameObject	property	CanselItemSaleStatus	sub_140079D20		n/a	sub_1401225C0	3952	offset	197202
+v99	GameObject	property	CanselItemSaleOpen	sub_140077EA0		n/a	sub_140122660	3953	offset	197331
+v99	GameObject	property	MonicaInterfaceOpen	sub_140076520		n/a	sub_140122660	3954	offset	197458
+v99	GameObject	property	bRestoreInventoryLoad	sub_140077660		n/a	sub_140122660	3976	offset	197586
+v99	GameObject	property	btRestoreInterface	sub_140075570		n/a	sub_1401225C0	3977	offset	197716
+v99	GameObject	property	dwRestoreInterfaceTime	sub_1400783E0		n/a	sub_1401225A0	3980	offset	197843
+v99	GameObject	property	LordSilvesterInvokeLevel	sub_140074D60		n/a	sub_1401225C0	3984	offset	197974
+v99	GameObject	method	MultiSummonIndex	sub_140079E30		identity-wrapper	sub_140127DF0		computed:v72	198130
+v99	GameObject	property	DragonsEventState	sub_140077140		n/a	sub_140122660	4008	offset	198252
+v99	GameObject	property	FriendRequestTickCount	sub_1400783E0		n/a	sub_1401225A0	4012	offset	198378
+v99	GameObject	property	DngPvpScore	sub_14006DF60		n/a	sub_1401225A0	4016	offset	198509
+v99	GameObject	property	DngPvPBackPKCount	sub_14006CF80		n/a	sub_140122560	4020	offset	198629
+v99	GameObject	property	DngPvPBackPKLevel	sub_14006CF80		n/a	sub_140122560	4021	offset	198755
+v99	GameObject	property	DngPvPBackPKTime	sub_140072D70		n/a	sub_140122540	4024	offset	198881
+v99	GameObject	method	EventEntryLimitList	sub_140079F30		identity-wrapper	sub_140127F20		computed:v73	199029
+v99	GameObject	property	loadEventEntryLimit	sub_140076520		n/a	sub_140122660	4036	offset	199154
+v99	GameObject	property	PacketCountTime	sub_14006DB20		n/a	sub_1401225A0	4040	offset	199282
+v99	GameObject	property	PacketCount	sub_14006DF60		n/a	sub_1401225A0	4044	offset	199406
+v99	GameObject	property	IsValidGiftPackt	sub_1400758A0		n/a	sub_140122660	4048	offset	199526
+v99	GameObject	property	EventTimmerTicketInterface	sub_140077D90		n/a	sub_1401225A0	4052	offset	199651
+v99	GameObject	property	PlayGuideLevel	sub_140071990		n/a	sub_140122580	4064	offset	199786
+v99	GameObject	property	PlayGuideCheck	sub_140071FF0		n/a	sub_140122660	4066	offset	199909
+v99	GameObject	method	ElementalItemRefinemenSlots	sub_14007A030		identity-wrapper	sub_140128050		computed:v74	200055
+v99	GameObject	property	ElelemtalItemRefinemenItemCount	sub_14007A130		n/a	sub_1401225C0	4106	offset	200188
+v99	GameObject	property	SpecialCombinationSuccessSend	sub_14007A240		n/a	sub_1401225C0	4107	offset	200328
+v99	GameObject	property	EventMapPointIntegration	sub_14007A350		n/a	sub_1401225A0	4108	offset	200466
+v99	GameObject	property	NpcPriestJamesTickCount	sub_140075DD0		n/a	sub_1401225A0	4112	offset	200599
+v99	GameObject	property	m_CoreMagriffiRealIllusion	sub_140072E80		n/a	sub_140122540	4116	offset	200731
+v99	GameObject	property	m_CoreMagriffiFakeIllusion	sub_140072E80		n/a	sub_140122540	4120	offset	200866
+v99	GameObject	property	m_CoreMagriffiBossMatching	sub_140072E80		n/a	sub_140122540	4124	offset	201001
+v99	GameObject	property	m_CoreMagriffiStatus	sub_140072F90		n/a	sub_140122540	4128	offset	201136
+v99	GameObject	property	m_CoreMagriffiFirstBelowLife20Per	sub_14007A460		n/a	sub_140122660	4132	offset	201265
+v99	GameObject	property	m_bEvoMonDataLoad	sub_140077140		n/a	sub_140122660	4133	offset	201407
+v99	GameObject	property	m_btRewardSelectIndex	sub_14007A570		n/a	sub_1401225C0	4134	offset	201533
+v99	GameObject	property	m_i64EvoMonDmgScore	sub_14007A680		n/a	sub_1401226A0	4144	offset	201663
+v99	GameObject	property	m_nEvoMonAuthIndex	sub_14006D2B0		n/a	sub_140122540	4152	offset	201791
+v99	GameObject	property	m_nEvoMonAuthUserDBNum	sub_140072A50		n/a	sub_140122540	4156	offset	201918
+v99	GameObject	method	m_szEvoMonAuthUserName	sub_14007A790		identity-wrapper	sub_1401281D0		computed:v75	202072
+v99	GameObject	property	m_nEvoMonSpecialMonsterIndex	sub_14007A890		n/a	sub_140122540	4172	offset	202200
+v99	GameObject	property	m_bIsSpecialEvoMon	sub_140077EA0		n/a	sub_140122660	4176	offset	202337
+v99	GameObject	property	m_wEvoMonLevel	sub_140071990		n/a	sub_140122580	4178	offset	202464
+v99	GameObject	property	m_btEvoMonAppearMode	sub_140079D20		n/a	sub_1401225C0	4180	offset	202587
+v99	GameObject	property	m_btMemorizeEvoMonMode	sub_14007A9A0		n/a	sub_1401225C0	4181	offset	202716
+v99	GameObject	property	m_btEvoMonState	sub_140079B10		n/a	sub_1401225C0	4182	offset	202847
+v99	GameObject	property	m_btEvoMonRewardState	sub_14007A570		n/a	sub_1401225C0	4183	offset	202971
+v99	GameObject	property	m_dwEvoMonDisappearTime	sub_140075DD0		n/a	sub_1401225A0	4184	offset	203101
+v99	GameObject	property	m_nEvoMonSkillPercent	sub_1400782D0		n/a	sub_140122540	4188	offset	203233
+v99	GameObject	property	m_btEvoMonStigma	sub_14006F690		n/a	sub_1401225C0	4192	offset	203363
+v99	GameObject	property	m_nDelayViewportStateChangeFromCreateToPlaying	sub_14007AAB0		n/a	sub_1401225A0	4196	offset	203488
+v99	GameObject	property	m_nDSFIndex	sub_14006F7A0		n/a	sub_140122540	4200	offset	203643
+v99	GameObject	property	m_nDSNIndex	sub_14006F7A0		n/a	sub_140122540	4204	offset	203763
+v99	GameObject	property	m_nDSNRoundForMonster	sub_1400782D0		n/a	sub_140122540	4208	offset	203883
+v99	GameObject	property	m_nDSNRoomIndexForMonster	sub_140078D60		n/a	sub_140122540	4212	offset	204013
+v99	GameObject	property	m_nChaosGoblinTeleportCnt	sub_140078D60		n/a	sub_140122540	4216	offset	204147
+v99	GameObject	property	m_nITLIndex	sub_14006F7A0		n/a	sub_140122540	4220	offset	204281
+v99	GameObject	property	m_bITL_SchedeulInfoSend	sub_14007ABC0		n/a	sub_140122660	4224	offset	204401
+v99	GameObject	property	m_bITL_GuildRankInfoSend	sub_1400735F0		n/a	sub_140122660	4225	offset	204533
+v99	GameObject	property	m_bITL_TournamentInfoSend	sub_1400784F0		n/a	sub_140122660	4226	offset	204666
+v99	GameObject	property	m_nITLRelicsTick	sub_140072D70		n/a	sub_140122540	4228	offset	204800
+v99	GameObject	property	m_bGettingRelics	sub_1400758A0		n/a	sub_140122660	4232	offset	204925
+v99	GameObject	property	m_bRegisteringRelics	sub_140076630		n/a	sub_140122660	4233	offset	205050
+v99	GameObject	property	m_wITLNpcType	sub_14006EBF0		n/a	sub_140122580	4234	offset	205179
+v99	GameObject	property	m_byStoneState	sub_14006DC30		n/a	sub_1401225C0	4236	offset	205301
+v99	GameObject	property	m_byEnterITLCount	sub_140076410		n/a	sub_1401225C0	4237	offset	205424
+v99	GameObject	property	m_bEnterCountLoad	sub_140077140		n/a	sub_140122660	4238	offset	205550
+v99	GameObject	property	m_byEnterITLUserCount	sub_14007A570		n/a	sub_1401225C0	4239	offset	205676
+v99	GameObject	property	m_nITR_Index	sub_14006EAE0		n/a	sub_140122540	4240	offset	205806
+v99	GameObject	property	m_nITR_RelicsTick	sub_14006F9C0		n/a	sub_140122540	4244	offset	205927
+v99	GameObject	property	m_bITR_GettingRelics	sub_140076630		n/a	sub_140122660	4248	offset	206053
+v99	GameObject	property	m_bITR_RegisteringRelics	sub_1400735F0		n/a	sub_140122660	4249	offset	206182
+v99	GameObject	property	m_wITR_NpcType	sub_140071990		n/a	sub_140122580	4250	offset	206315
+v99	GameObject	property	m_byITR_StoneState	sub_140075570		n/a	sub_1401225C0	4252	offset	206438
+v99	GameObject	method	SocketSystemCombinationSlots	sub_14007ACD0		identity-wrapper	sub_140128300		computed:v76	206588
+v99	GameObject	property	SocketSystemCombinationItemCount	sub_14007ADD0		n/a	sub_1401225C0	4289	offset	206722
+v99	GameObject	property	m_btHuntingRecordInfoUserOpen	sub_14007A240		n/a	sub_1401225C0	4320	offset	206863
+v99	GameObject	property	m_bHuntingRecordWndOpen	sub_14007ABC0		n/a	sub_140122660	4321	offset	207001
+v99	GameObject	property	m_btHuntingRecordReqMapIndex	sub_14007AEE0		n/a	sub_140122580	4322	offset	207133
+v99	GameObject	property	m_btHuntingRecordWndOpenMapIndex	sub_14007AFF0		n/a	sub_140122580	4324	offset	207270
+v99	GameObject	property	m_bMacroStart_HuntingRecord	sub_140079900		n/a	sub_140122660	4326	offset	207411
+v99	GameObject	property	m_RecordedSecond	sub_140072D70		n/a	sub_140122540	4328	offset	207547
+v99	GameObject	property	m_dwMacroTick_HuntingRecord_Start	sub_14007B100		n/a	sub_1401225A0	4332	offset	207672
+v99	GameObject	property	m_dwMacroTick_HuntingRecord_Process	sub_14007B210		n/a	sub_1401225A0	4336	offset	207814
+v99	GameObject	property	HuntingRecordReqTargetInfoTickCount	sub_14007B210		n/a	sub_1401225A0	4340	offset	207958
+v99	GameObject	property	LoadEnhanceSkillTreeLevel	sub_140078D60		n/a	sub_140122540	4368	offset	208102
+v99	GameObject	property	EnhanceSkillTreePoint	sub_1400782D0		n/a	sub_140122540	4372	offset	208236
+v99	GameObject	property	EnhanceAddPointWaithPacket	sub_14007B320		n/a	sub_140122660	4392	offset	208366
+v99	GameObject	property	EnhanceAddPointTypeWaithPacket	sub_14007B430		n/a	sub_140122580	4394	offset	208501
+v99	GameObject	property	EnhanceAddPointTicket	sub_140077250		n/a	sub_1401225A0	4396	offset	208640
+v99	GameObject	property	EnhanceMagicFieldAttackTicket	sub_14007B540		n/a	sub_1401225A0	4400	offset	208770
+v99	GameObject	property	EnhanceMagicFieldTicket	sub_140075DD0		n/a	sub_1401225A0	4404	offset	208908
+v99	GameObject	property	EnhanceMagicFieldSkillIndex	sub_14007B650		n/a	sub_1401225A0	4408	offset	209040
+v99	GameObject	property	EnhanceMagicFiledSkillGroup	sub_14007B760		n/a	sub_1401225C0	4412	offset	209176
+v99	GameObject	property	EnhanceMagicFieldNormalEffectCount	sub_14007B870		n/a	sub_1401225C0	4413	offset	209312
+v99	GameObject	property	EnhancedSkillSpeed	sub_14006D2B0		n/a	sub_140122540	4416	offset	209455
+v99	GameObject	property	FrustrumX	sub_14007B980		n/a	sub_1401226C0	4420	offset	209582
+v99	GameObject	property	FrustrumY	sub_14007B980		n/a	sub_1401226C0	4436	offset	209700
+v99	GameObject	property	m_MonsterExpLevel	sub_140071BB0		n/a	sub_1401225A0	4464	offset	209818
+v99	GameObject	property	SwampBossMonsterSummonTicket	sub_14007BA90		n/a	sub_1401225A0	4496	offset	209944
+v99	GameObject	method	SwampBossMonsterSummonPetIndex	sub_14007BBA0		identity-wrapper	sub_140128430		computed:v77	210104
+v99	GameObject	property	SwampBossMonsterSummonIndex	sub_14006D7F0		n/a	sub_140122540	4628	offset	210240
+v99	GameObject	property	SwampBossMonsterSummonMonsterStatus	sub_14007BCA0		n/a	sub_140122660	4632	offset	210376
+v99	GameObject	property	SwampBossMonsterWaterSourceState	sub_14007ADD0		n/a	sub_1401225C0	4633	offset	210520
+v99	GameObject	property	SwampBossMonsterWaterSourceTicket	sub_14007B100		n/a	sub_1401225A0	4636	offset	210661
+v99	GameObject	property	SwampBossMonsterWaterSourceHealingEndTicket	sub_14007BDB0		n/a	sub_1401225A0	4640	offset	210803
+v99	GameObject	property	SwampBossMonsterWaterSourceHealingTicket	sub_14007BEC0		n/a	sub_1401225A0	4644	offset	210955
+v99	GameObject	property	SwampBossMonsterSpecialAttackTicket	sub_14007B210		n/a	sub_1401225A0	4648	offset	211104
+v99	GameObject	property	SwampBossMonsterGodFlameState	sub_14007A240		n/a	sub_1401225C0	4652	offset	211248
+v99	GameObject	method	SwampBossMonsterGodSkillCord	sub_14007BFD0		identity-wrapper	sub_140128560		computed:v78	211409
+v99	GameObject	property	SwampBossGodBattleTicket	sub_14007A350		n/a	sub_1401225A0	4656	offset	211543
+v99	GameObject	property	TeleportCarriageStatus	sub_14007A9A0		n/a	sub_1401225C0	4660	offset	211676
+v99	GameObject	property	MonsterReturnX	sub_140071990		n/a	sub_140122580	4662	offset	211807
+v99	GameObject	property	MonsterReturnY	sub_140071990		n/a	sub_140122580	4664	offset	211930
+v99	GameObject	property	MonsterReturnTime	sub_140071BB0		n/a	sub_1401225A0	4668	offset	212053
+v99	GameObject	property	GainGPOnlineTickCount	sub_140077250		n/a	sub_1401225A0	4672	offset	212179
+v99	GameObject	property	BanChatTime	sub_14006DF60		n/a	sub_1401225A0	4676	offset	212309
+v99	GameObject	property	BanPostTime	sub_14006DF60		n/a	sub_1401225A0	4680	offset	212429
+v99	GameObject	property	LoadAccountLockout	sub_140077EA0		n/a	sub_140122660	4684	offset	212549
+v99	GameObject	property	AccountLockoutStatus	sub_140079D20		n/a	sub_1401225C0	4685	offset	212676
+v99	GameObject	method	LockStauts	sub_14007C0D0		identity-wrapper	sub_140128690		computed:v79	212828
+v99	GameObject	property	CustomInterfaceTick	sub_140076740		n/a	sub_1401225A0	4696	offset	212944
+v99	GameObject	method	AutoPost	sub_14007C1D0		identity-wrapper	sub_1401287C0		computed:v80	213095
+v99	GameObject	property	InAutoPost	sub_14007C2D0		n/a	sub_140122660	5000	offset	213209
+v99	GameObject	property	AutoPostTime	sub_14006D900		n/a	sub_1401225A0	5004	offset	213328
+v99	GameObject	property	InAutoPotion	sub_14007C3E0		n/a	sub_140122660	5008	offset	213449
+v99	GameObject	property	AutoPotionTime	sub_140071660		n/a	sub_1401225A0	5012	offset	213570
+v99	GameObject	property	PkLimitBlock	sub_140071440		n/a	sub_1401225C0	5016	offset	213693
+v99	GameObject	property	ThirdQuest	sub_14007C4F0		n/a	sub_1401225C0	5017	offset	213814
+v99	GameObject	property	ThirdQuestActive	sub_14006F690		n/a	sub_1401225C0	5018	offset	213933
+v99	GameObject	property	PkLimitServerCode	sub_14007C600		n/a	sub_140122580	5020	offset	214058
+v99	GameObject	property	RenameTime	sub_140077B70		n/a	sub_1401225A0	5024	offset	214184
+v99	GameObject	property	RenameActive	sub_140071440		n/a	sub_1401225C0	5028	offset	214303
+v99	GameObject	property	SkillTargetIndex	sub_140072D70		n/a	sub_140122540	5032	offset	214424
+v99	GameObject	property	SkillIndex	sub_14006F250		n/a	sub_140122540	5036	offset	214549
+v99	GameObject	property	TemporalSkillIndex	sub_14006D2B0		n/a	sub_140122540	5040	offset	214668
+v99	GameObject	property	IsCustomExp	sub_140077C80		n/a	sub_140122660	5044	offset	214795
+v99	GameObject	property	RecoverHPWhenAtk	sub_140072D70		n/a	sub_140122540	5056	offset	214915
+v99	GameObject	property	EliteBleedingResistance	sub_140078C50		n/a	sub_140122540	5060	offset	215040
+v99	GameObject	property	ElitePoisoningResistance	sub_140072C60		n/a	sub_140122540	5064	offset	215172
+v99	GameObject	property	EliteDecreaseAttackResistance	sub_14007C710		n/a	sub_140122540	5068	offset	215305
+v99	GameObject	property	EliteDecreaseAttackSpeedResistance	sub_14007C820		n/a	sub_140122540	5072	offset	215443
+v99	GameObject	property	EliteDecreaseDefenseResistance	sub_14007C930		n/a	sub_140122540	5076	offset	215586
+v99	GameObject	property	SetOptionBaseDefense	sub_140072F90		n/a	sub_140122540	5080	offset	215725
+v99	GameObject	property	SetOptionGreaterDamage	sub_140072A50		n/a	sub_140122540	5084	offset	215854
+v99	GameObject	property	SetOptionGreaterDefence	sub_140078C50		n/a	sub_140122540	5088	offset	215985
+v99	GameObject	property	SetOptionBless	sub_140072940		n/a	sub_140122540	5092	offset	216117
+v99	GameObject	property	SetEnhanceBuffSkillBerserker	sub_14007A890		n/a	sub_140122540	5096	offset	216240
+v99	GameObject	property	ShieldElementalEnhancement	sub_140072E80		n/a	sub_140122540	5100	offset	216377
+v99	GameObject	property	AddObsidianEnhancement	sub_140072A50		n/a	sub_140122540	5104	offset	216512
+v99	GameObject	method	GoblinCombinationSlots	sub_14007CA40		identity-wrapper	sub_1401288F0		computed:v81	216666
+v99	GameObject	property	GoblinCombinationItemCount	sub_14007CB40		n/a	sub_1401225C0	5184	offset	216794
+v99	GameObject	property	SetOptionIncPartyMembDamage	sub_14006D7F0		n/a	sub_140122540	5200	offset	216929
+v99	GameObject	property	SetOptionIncHPConvertionRate	sub_14007A890		n/a	sub_140122540	5204	offset	217065
+v99	GameObject	property	LastMoveItem	sub_14006D900		n/a	sub_1401225A0	5216	offset	217202
+v99	GameObject	property	LastUseItem	sub_14006DF60		n/a	sub_1401225A0	5220	offset	217323
+v99	GameObject	property	LastSplitItem	sub_140071220		n/a	sub_1401225A0	5224	offset	217443
+v99	GameObject	property	OnRestoreOffline	sub_1400758A0		n/a	sub_140122660	5228	offset	217565
+v99	GameObject	property	RestoreOfflineType	sub_140075570		n/a	sub_1401225C0	5229	offset	217690
+v99	GameObject	method	RestoreName	sub_14007CC50		identity-wrapper	sub_140128A70		computed:v82	217840
+v99	GameObject	property	m_FriendServerOnline	sub_140079D20		n/a	sub_1401225C0	5264	offset	217957
+v99	GameObject	property	m_nServerChannel	sub_140072D70		n/a	sub_140122540	5268	offset	218086
+v99	GameObject	property	SkillExplosionIndex	sub_14006FBE0		n/a	sub_140122540	5280	offset	218211
+v99	GameObject	property	SkillExplosionCount	sub_14006FBE0		n/a	sub_140122540	5284	offset	218339
+v99	GameObject	property	MainSkillSelected	sub_14007C600		n/a	sub_140122580	5288	offset	218467
+v99	GameObject	property	MainSkillSelectedReqCheck	sub_1400784F0		n/a	sub_140122660	5290	offset	218593
+v99	GameObject	property	MainSkillSelectedReqCount	sub_140078D60		n/a	sub_140122540	5292	offset	218727
+v99	GameObject	property	MainSkillSelectedTicket	sub_140075DD0		n/a	sub_1401225A0	5296	offset	218861
+v99	GameObject	property	effectBondTicket	sub_14006DA10		n/a	sub_1401225A0	5300	offset	218993
+v99	GameObject	property	effectBondSerial	sub_14006F690		n/a	sub_1401225C0	5304	offset	219118
+v99	GameObject	property	ImperialGuardianRenewallInstanceIndex	sub_14007CD50		n/a	sub_140122540	5336	offset	219243
+v99	GameObject	property	EXDBReqMoveItem	sub_1400759B0		n/a	sub_140122660	5368	offset	219389
+v99	GameObject	property	isMoveMonster	sub_140075BC0		n/a	sub_140122660	5369	offset	219513
+v99	GameObject	property	moveMonsterDistance	sub_14006FBE0		n/a	sub_140122540	5372	offset	219635
+v99	GameObject	property	AddMixRate	sub_14006F250		n/a	sub_140122540	5376	offset	219763
+v99	GameObject	property	AddMultiHitRate	sub_14006FAD0		n/a	sub_140122540	5380	offset	219882
+v99	GameObject	property	AddMultiHitCount	sub_140072D70		n/a	sub_140122540	5384	offset	220006
+v99	GameObject	property	AddInstantDeathRate	sub_14006FBE0		n/a	sub_140122540	5388	offset	220131
+v99	GameObject	property	AddInstantDeathLifeRate	sub_140078C50		n/a	sub_140122540	5392	offset	220259
+v99	GameObject	property	AddNormalDamageImmunityRate	sub_14006D7F0		n/a	sub_140122540	5396	offset	220391
+v99	GameObject	property	AddNormalDamageImmunityDuration	sub_14007CE60		n/a	sub_140122540	5400	offset	220527
+v99	GameObject	property	AddNormalDamageImmunityTicket	sub_14007B540		n/a	sub_1401225A0	5404	offset	220667
+v99	GameObject	property	AddFinalDamagePercent	sub_1400782D0		n/a	sub_140122540	5408	offset	220805
+v99	GameObject	property	AddElementalMultiHitRate	sub_140072C60		n/a	sub_140122540	5412	offset	220935
+v99	GameObject	property	AddElementalMultiHitCount	sub_140078D60		n/a	sub_140122540	5416	offset	221068
+v99	GameObject	property	AddComboEffectRate	sub_14006D2B0		n/a	sub_140122540	5420	offset	221202
+v99	GameObject	property	AddAbsorbPVPDamage	sub_14006D2B0		n/a	sub_140122540	5424	offset	221329
+v99	GameObject	property	AddAbsorbPVPElementalDamage	sub_14006D7F0		n/a	sub_140122540	5428	offset	221456
+v99	GameObject	property	AddComboDamagePercent	sub_1400782D0		n/a	sub_140122540	5432	offset	221592
+v99	GameObject	property	CustomCharacterIconID	sub_1400782D0		n/a	sub_140122540	5436	offset	221722
+v99	GameObject	property	CustomCharacterIconRefresh	sub_140077D90		n/a	sub_1401225A0	5440	offset	221852
+v99	GameObject	property	m_WaitSecondsAfterUseSummonSkill	sub_14007CF70		n/a	sub_1401225A0	5444	offset	221987
+v99	GameObject	property	m_LoginTime	sub_14006DF60		n/a	sub_1401225A0	5448	offset	222128
+v99	GameObject	property	m_nRoomIndex	sub_14006EAE0		n/a	sub_140122540	5460	offset	222248
+v99	GameObject	property	m_nTargetPartyArrIndex	sub_140072A50		n/a	sub_140122540	5464	offset	222369
+v99	GameObject	property	m_bIsInMonsterHerd	sub_140077EA0		n/a	sub_140122660	5468	offset	222500
+v99	GameObject	property	m_bIsMonsterAttackFirst	sub_14007ABC0		n/a	sub_140122660	5469	offset	222627
+v99	GameObject	property	GiantMountType	sub_14006DC30		n/a	sub_1401225C0	5504	offset	222759
+v99	GameObject	property	GiantMountStatus	sub_1400758A0		n/a	sub_140122660	5505	offset	222882
+v99	GameObject	property	SkillRadioBonus	sub_14006FAD0		n/a	sub_140122540	5508	offset	223007
+v99	GameObject	property	AddSplashDamage	sub_14006FAD0		n/a	sub_140122540	5512	offset	223131
+v99	GameObject	property	DamageCorrection	sub_140072D70		n/a	sub_140122540	5516	offset	223255
+v99	GameObject	property	AddDoubleDamage	sub_1400793B0		n/a	sub_140122620	5520	offset	223380
+v99	GameObject	property	AddBleedingDamage	sub_14006F9C0		n/a	sub_140122540	5524	offset	223504
+v99	GameObject	property	AddSevereBleedingDamage	sub_140078C50		n/a	sub_140122540	5528	offset	223630
+v99	GameObject	property	AddPoisonDamage	sub_14006FAD0		n/a	sub_140122540	5532	offset	223762
+v99	GameObject	property	AddToxicDamage	sub_140072940		n/a	sub_140122540	5536	offset	223886
+v99	GameObject	property	ExtraDefense	sub_14006EAE0		n/a	sub_140122540	5540	offset	224009
+v99	GameObject	property	ExtraDefensePVM	sub_14006FAD0		n/a	sub_140122540	5544	offset	224130
+v99	GameObject	property	ExtraDamage	sub_14006F7A0		n/a	sub_140122540	5548	offset	224254
+v99	GameObject	property	ExtraCriticalDamageRate	sub_14007D080		n/a	sub_140122620	5552	offset	224374
+v99	GameObject	property	ExtraExcellentDamageRate	sub_14007D190		n/a	sub_140122620	5556	offset	224506
+v99	GameObject	property	ExtraDoubleDamageRate	sub_140079190		n/a	sub_140122620	5560	offset	224639
+v99	GameObject	property	ExtraAddNukeDamage	sub_14006D2B0		n/a	sub_140122540	5564	offset	224769
+v99	GameObject	property	ExtraAddBoltDamage	sub_14006D2B0		n/a	sub_140122540	5568	offset	224896
+v99	GameObject	property	ExtraAddAoEDamage	sub_14006F9C0		n/a	sub_140122540	5572	offset	225023
+v99	GameObject	property	AddEnhacementSkillAddDamageRate	sub_14007CE60		n/a	sub_140122540	5576	offset	225149
+v99	GameObject	property	AddNukeCriticalSuccessRate	sub_1400792A0		n/a	sub_140122620	5580	offset	225289
+v99	GameObject	property	AddBoltCriticalSuccessRate	sub_1400792A0		n/a	sub_140122620	5584	offset	225424
+v99	GameObject	property	AddAoECriticalSuccessRate	sub_14007D2A0		n/a	sub_140122620	5588	offset	225559
+v99	GameObject	property	AddNukeExcellentSuccessRate	sub_14007D3B0		n/a	sub_140122620	5592	offset	225693
+v99	GameObject	property	AddBoltExcellentSuccessRate	sub_14007D3B0		n/a	sub_140122620	5596	offset	225829
+v99	GameObject	property	AddAoEExcellentuccessRate	sub_14007D2A0		n/a	sub_140122620	5600	offset	225965
+v99	GameObject	property	AddNukeDoubleDamageSuccessRate	sub_14007D4C0		n/a	sub_140122620	5604	offset	226099
+v99	GameObject	property	AddBoltDoubleDamageSuccessRate	sub_14007D4C0		n/a	sub_140122620	5608	offset	226238
+v99	GameObject	property	AddAoEDoubleDamageSuccessRate	sub_14007D5D0		n/a	sub_140122620	5612	offset	226377
+v99	GameObject	property	AddNukeTripleDamageSuccessRate	sub_14007D4C0		n/a	sub_140122620	5616	offset	226515
+v99	GameObject	property	AddBoltTripleDamageSuccessRate	sub_14007D4C0		n/a	sub_140122620	5620	offset	226654
+v99	GameObject	property	AddAoETripleDamageuccessRate	sub_14007D6E0		n/a	sub_140122620	5624	offset	226793
+v99	GameObject	property	ExtraDamageNuke	sub_14006FAD0		n/a	sub_140122540	5628	offset	226930
+v99	GameObject	property	ExtraDamageBolt	sub_14006FAD0		n/a	sub_140122540	5632	offset	227054
+v99	GameObject	property	ExtraDamageAoE	sub_140072940		n/a	sub_140122540	5636	offset	227178
+v99	GameObject	property	ExtraAdditionalDamageSuccessRate	sub_14007D7F0		n/a	sub_140122540	5640	offset	227301
+v99	GameObject	property	DestMoveServer	sub_140071FF0		n/a	sub_140122660	5688	offset	227442
+v99	GameObject	property	DestEventType	sub_140074A50		n/a	sub_1401225C0	5689	offset	227565
+v99	GameObject	property	DestEventLevel	sub_14006DC30		n/a	sub_1401225C0	5690	offset	227687
+v99	GameObject	property	DestEventItemSlot	sub_140076410		n/a	sub_1401225C0	5691	offset	227810
+v99	GameObject	property	DestPayEntryLimitType	sub_14007A570		n/a	sub_1401225C0	5692	offset	227936
+v99	GameObject	property	SynthesisRate	sub_14006F8B0		n/a	sub_140122540	5704	offset	228066
+v99	GameObject	property	ConfucionStoneIndex	sub_14006FBE0		n/a	sub_140122540	5708	offset	228188
+v99	GameObject	property	IsConfusionStoneSummon	sub_14007D900		n/a	sub_140122660	5712	offset	228316
+v99	GameObject	property	ConfucionStoneSummonIndex	sub_140078D60		n/a	sub_140122540	5716	offset	228447
+v99	GameObject	property	ConfusionStoneSummonMaster	sub_140072E80		n/a	sub_140122540	5720	offset	228581
+v99	GameObject	property	SetOptionIncHealEffect	sub_140072A50		n/a	sub_140122540	5724	offset	228716
+v99	GameObject	property	SetOptionIncPartyHealEffect	sub_14006D7F0		n/a	sub_140122540	5728	offset	228847
+v99	GameObject	property	DisableShowKillLog	sub_140077EA0		n/a	sub_140122660	5732	offset	228983
+v99	GameObject	property	QuestWindowsLoadDB	sub_140077EA0		n/a	sub_140122660	5733	offset	229110
+v99	GameObject	method	QuestWindowsStart	sub_14007DA10		identity-wrapper	sub_140128BA0		computed:v83	229260
+v99	GameObject	method	QuestWindowsNum	sub_14007DB10		identity-wrapper	sub_140128CD0		computed:v84	229406
+v99	GameObject	method	QuestWindowsCount	sub_14007DC10		identity-wrapper	sub_140128E00		computed:v85	229550
+v99	GameObject	method	QuestWindowsDaily	sub_14007DD10		identity-wrapper	sub_140128F30		computed:v86	229696
+		global	gObjMonsterDieGiveItem	sub_14007DE10	sub_1403C1540	caller-side	sub_14013D570		computed	229828
+		global	gObjSetPosMonster	sub_14007DEA0	sub_1403C2F60	caller-side	sub_14013D5E0		computed	229981
+		global	gObjSetMonster	sub_14007DF30	sub_1403C3150	caller-side	sub_14013D590		computed	230129
+		global	gObjMonsterRegen	sub_14006A3E0	sub_1403C3DF0	caller-side	sub_14013D610		computed	230274
+		global	gObjMonsterMoveCheck	sub_14007DFC0	sub_1403C47C0	caller-side	sub_14013D3F0		computed	230421
+		global	gObjMonsterInitHitDamage	sub_14006A8F0	sub_1403C4BF0	caller-side	sub_14013D5B0		computed	230572
+		global	gObjMonsterResetHitDamage	sub_14007E050	sub_1403C5400	caller-side	sub_14013D5A0		computed	230727
+		global	gObjMonsterDelHitDamageUser	sub_14007E0E0	sub_1403C56A0	caller-side	sub_14013D4B0		computed	230883
+		global	gObjMonsterDelHitDamageUserCustom	sub_14007E170	sub_1403C5770	caller-side	sub_14013D4B0		computed	231041
+		global	gObjMonsterGetTopHitDamageUser	sub_14006BAE0	sub_1403C5880	caller-side	sub_14013D4B0		computed	231205
+		global	gObjMonsterGetTopHitDamageUserCustom	sub_14007E200	sub_1403C59B0	caller-side	sub_14013D4B0		computed	231366
+		global	gObjAddMonster	sub_14007E290	sub_1403C5F30	caller-side	sub_14013D3E0		computed	231533
+		global	gObjSpawnMonster	sub_14007E320	sub_14002DEF0	caller-side	sub_14013D3D0		computed	231678
+		global	gObjAddSummon	sub_14007E3B0	sub_1403C6180	caller-side	sub_14013D3C0		computed	231825
+		global	gObjSummonSetEnemy	sub_14007E440	sub_1403C6370	caller-side	sub_14013D390		computed	231969
+		global	gObjSummonKill	sub_14007E4D0	sub_1403C6410	caller-side	sub_14013D5A0		computed	232118
+		global	gObjFieldKill	sub_14007E560	sub_1403C6490	caller-side	sub_14013D5A0		computed	232263
+		global	gObjMonsterMagicAttack	sub_14007E5F0	sub_1403C6610	caller-side	sub_14013D500		computed	232407
+		global	gObjMonsterAttack	sub_14007E680	sub_1403C68E0	caller-side	sub_14013D570		computed	232560
+		global	gObjMonsterDie	sub_14007E710	sub_1403C7010	caller-side	sub_14013D570		computed	232708
+		global	gObjMonsterStateProc	sub_14007E7A0	sub_1403C7150	caller-side	sub_14013D540		computed	232853
+		global	gObjIsBossMonster	sub_14007E830	sub_1403C7A20	caller-side	sub_14013D3B0		computed	233004
+		global	gObjMonsterSelectSkillForMedusa	sub_14007E8C0	sub_1403C7B80	caller-side	sub_14013D4B0		computed	233152
+		global	gObjMonsterViewportIsCharacter	sub_14006BAE0	sub_1403C7DA0	caller-side	sub_14013D4B0		computed	233314
+		global	gObjMonsterGetTargetPos	sub_14006BAE0	sub_1403C7DE0	caller-side	sub_14013D4B0		computed	233475
+		global	gObjMonsterSearchEnemy	sub_14007E950	sub_1403C82E0	caller-side	sub_14013D3A0		computed	233629
+		global	gObjCheckMonsterSearchEnemy	sub_14007E9E0	sub_1403C8460	caller-side	sub_14013D610		computed	233782
+		global	gObjGuardSearchEnemy	sub_14007EA70	sub_1403C84D0	caller-side	sub_14013D4B0		computed	233940
+		global	gObjMonsterProcess	sub_14006A8F0	sub_1403C8620	caller-side	sub_14013D5B0		computed	234091
+		global	PathFindMoveMsgSend	sub_14007EB00	sub_1403CA880	caller-side	sub_14013D390		computed	234240
+		global	gObjMonsterMoveAction	sub_14007EB90	sub_1403CAD30	caller-side	sub_14013D5B0		computed	234390
+		global	gObjMonsterBaseAct	sub_14006A8F0	sub_1403CAFE0	caller-side	sub_14013D5B0		computed	234542
+		global	gObjTrapAttackEnemySearchX	sub_14007EC20	sub_1403CC040	caller-side	sub_14013D500		computed	234691
+		global	gObjTrapAttackEnemySearchY	sub_14007EC20	sub_1403CC110	caller-side	sub_14013D500		computed	234848
+		global	gObjTrapAttackEnemySearch	sub_14007ECB0	sub_1403CC1E0	caller-side	sub_14013D5B0		computed	235005
+		global	gObjTrapAttackEnemySearchRange	sub_14007ED40	sub_1403CC290	caller-side	sub_14013D500		computed	235161
+		global	gObjMonsterTrapAct	sub_14006A8F0	sub_1403CC3C0	caller-side	sub_14013D5B0		computed	235322
+		global	gObjMonsterWeaknessAct	sub_14006A8F0	sub_1403CC480	caller-side	sub_14013D5B0		computed	235471
+		global	gObjMonsterInnovationAct	sub_14006A8F0	sub_1403CC810	caller-side	sub_14013D5B0		computed	235624
+		global	gObjMonsterMagicFieldPoison	sub_14007EDD0	sub_1403CCBA0	caller-side	sub_14013D5B0		computed	235779
+		global	gObjMonsterMagicFieldChilling	sub_14006A8F0	sub_1403CD1B0	caller-side	sub_14013D5B0		computed	235937
+		global	gObjMonsterMagicFieldBleeding	sub_14006A8F0	sub_1403CD760	caller-side	sub_14013D5B0		computed	236097
+		global	gObjMonsterUnleashMarvelMainEnergy	sub_14007EE60	sub_1403CDD30	caller-side	sub_14013D5B0		computed	236257
+		global	gObjMonsterStateProcCase0	sub_14007EEF0	sub_1403CE4E0	caller-side	sub_14013D500		computed	236422
+		global	gObjMonsterSetHitDamage	sub_14007EF80	sub_14005B1B0	trampoline-hardcoded	sub_140143D10		computed	236553
+		global	gObjMonsterGetTopHitDamageParty	sub_14007F010	sub_14005B1D0	trampoline-hardcoded	sub_140143D00		computed	236681
+		global	gObjMonsterGetTopHitDamagePartyCustom	sub_14007F0A0	sub_14005B210	trampoline-hardcoded	sub_140143D00		computed	236817
+		global	PostSend	sub_14007F130	sub_14005B580	trampoline-hardcoded	sub_140143CF0		computed	236959
+		global	GCNoticeSend	sub_14007F1C0	sub_14005B5A0	trampoline-hardcoded	sub_140143CE0		computed	237072
+		global	GCNoticeSendToAll	sub_14007F250	sub_14005B5F0	trampoline-hardcoded	sub_140143CD0		computed	237189
+		global	gObjGetTargetPos	sub_14007F2E0	sub_14005B630	trampoline-hardcoded	sub_140143CC0		computed	237311
+		global	GCChatTargetSend	sub_14007F370	sub_14005B690	trampoline-hardcoded	sub_140143CB0		computed	237432
+		global	GDWareHouseReducePenaltyMoney	sub_14007F400	sub_14005B6A0	trampoline-hardcoded	sub_140143CA0		computed	237553
+		global	UserCalcAttribute	sub_14007F490	sub_14005B6B0	trampoline-hardcoded	sub_14013D3B0		computed	237687
+		global	UserInfoSend	sub_14007F520	sub_14005B6F0	trampoline-hardcoded	sub_14013D3B0		computed	237809
+		global	LevelUpSend	sub_14007F5B0	sub_14005B730	trampoline-hardcoded	sub_14013D3B0		computed	237926
+		global	MasterLevelUpSend	sub_14007F640	sub_14005B780	trampoline-hardcoded	sub_14013D3B0		computed	238042
+		global	PKLevelSend	sub_14007F6D0	sub_14005B7E0	trampoline-hardcoded	sub_14013D590		computed	238164
+		global	ItemGive	sub_14007F760	sub_14005B850	trampoline-hardcoded	sub_14013D590		computed	238280
+		global	ItemGiveEx	sub_14007F7F0	sub_14005B8C0	trampoline-hardcoded	sub_140143C90		computed	238393
+		global	ItemDrop	sub_14007F880	sub_14005BC00	trampoline-hardcoded	sub_140143C70		computed	238508
+		global	ItemDropEx	sub_14007F910	sub_14005BC80	trampoline-hardcoded	sub_140143C80		computed	238621
+		global	MoneyDrop	sub_14007F9A0	sub_14005C010	trampoline-hardcoded	sub_140143C70		computed	238736
+		global	CheckItemFromSpecialValue	sub_14007FA30	sub_14005C0B0	trampoline-hardcoded	sub_14013D3B0		computed	238850
+		global	GetItemFromItemBag	sub_14007FAC0	sub_14005C120	trampoline-hardcoded	sub_14013D590		computed	238980
+		global	CharacterSkinSend	sub_14007FB50	sub_14005C2E0	trampoline-hardcoded	sub_14013D590		computed	239103
+		global	InventoryGetItemCount	sub_14007FBE0	sub_14005C370	trampoline-hardcoded	sub_140143C60		computed	239225
+		global	InventoryDelItemIndex	sub_14007FC70	sub_14005C3A0	trampoline-hardcoded	sub_14013D590		computed	239351
+		global	InventoryDelItemCount	sub_14007FD00	sub_14005C450	trampoline-hardcoded	sub_14013D480		computed	239477
+		global	InventoryGetFreeSlotCount	sub_14007FD90	sub_14005C6D0	trampoline-hardcoded	sub_14013D3E0		computed	239603
+		global	InventoryCheckSpaceByItem	sub_14007FE20	sub_14005C6E0	trampoline-hardcoded	sub_14013D590		computed	239733
+		global	InventoryCheckSpaceBySize	sub_14007FEB0	sub_14005C730	trampoline-hardcoded	sub_14013D5E0		computed	239863
+		global	MapCheckAttr	sub_14007FF40	sub_14005C770	trampoline-hardcoded	sub_14013D480		computed	239993
+v351	Packet	class	Packet	sub_14007FFD0		n/a			new_usertype+ctor	240110
+v351	Packet	method	WriteByte	sub_140080170	sub_14002C810	two-stage	sub_1401347C0		two-stage:sub_140080160+sub_140080170	240231
+v351	Packet	method	WriteWord	sub_140080260	sub_14002C910	two-stage	sub_1401347D0		two-stage:sub_140080160+sub_140080260	240349
+v351	Packet	method	WriteDword	sub_140080350	sub_14002C950	two-stage	sub_1401347E0		two-stage:sub_140080160+sub_140080350	240467
+v351	Packet	method	WriteString	sub_140080460	sub_14002C990	two-stage	sub_1401347F0		two-stage:sub_140080440+sub_140080460	240586
+v351	Packet	method	ReadByte	sub_140080550	sub_14002CA50	two-stage	sub_140134800		two-stage:sub_140080160+sub_140080550	240707
+v351	Packet	method	ReadWord	sub_140080640	sub_14002CA80	two-stage	sub_140134810		two-stage:sub_140080160+sub_140080640	240824
+v351	Packet	method	ReadDword	sub_140080730	sub_14002CAB0	two-stage	sub_140134820		two-stage:sub_140080160+sub_140080730	240941
+v351	Packet	method	ReadString	sub_140080820	sub_14002CAE0	two-stage	sub_140134830		two-stage:sub_140080160+sub_140080820	241059
+v351	Packet	method	get_byte	sub_140080550	sub_14002CA50	two-stage	sub_140134800		two-stage:sub_140080160+sub_140080550	241178
+v351	Packet	method	read_byte	sub_140080550	sub_14002CA50	two-stage	sub_140134800		two-stage:sub_140080160+sub_140080550	241295
+		global	SendPacket	sub_140080910	sub_14005C810	trampoline-hardcoded	sub_140143C50		computed	241413

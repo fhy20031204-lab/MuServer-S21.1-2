@@ -1,0 +1,27 @@
+[
+ {
+  "label": "original",
+  "port": 55901,
+  "error": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+ },
+ {
+  "label": "rewrite",
+  "port": 55911,
+  "hello": [
+   {
+    "wire": "5a 0a 39 1b 1a 1b c2 1b 1b 1b 1b 42 2a 2b 2f 2b 2e",
+    "plain": "c1 11 22 00 01 00 59 00 00 00 00 d9 31 30 34 30 35"
+   }
+  ],
+  "after_hwid": [],
+  "login_wire_hex": "58 d8 e5 d9 2a 41 f2 10 b4 02 b1 53 60 43 98 d7 7e 28 ea 68 43 86 f2 38 9a 33 0a 81 f0 ff f6 47 c9 a2 ef 06 ad 8a 56 ca e4 86 80 49 3e e3 68 c0 49 2c 69 39 20 c2 d8 d4 42 a7 71 e6 39 d8 54 29 0d 0d 1e",
+  "login_reply": [
+   {
+    "wire": "5a 1e 39 65 1a",
+    "plain": "c1 05 22 fe 01"
+   }
+  ],
+  "login_ok_124_01": true,
+  "login_reply_count": 1
+ }
+]

@@ -1,0 +1,49 @@
+{
+  "case": "0x14 定性订正：不是伤害帧，是对象移除（viewport destroy list）",
+  "when": "2026-11-05",
+  "verdict": "0x14 = viewport_removal（settled）",
+  "frame_shape": {
+    "general": "C1 <len> 14 <count> <idxHi idxLo>×count   （槽号大端，每条约 2B）",
+    "single": "C1 06 14 01 <hi> <lo>   （count = 1）",
+    "writer": "重写 Viewport.BuildRemovalFrame / BuildDestroyFrame",
+    "anchor": "原版 S12 gObjViewportListProtocolDestroy 的 pCount.h.headcode = 0x14（重写注释记为「双锚」）"
+  },
+
+  "evidence_1_historical_samples": [
+    {"frame": "c1 06 14 01 00 28", "slot": 40, "note": "当时视野里确有槽 40（0x13 批次登记过），事后消失"},
+    {"frame": "c1 06 14 01 01 2c", "slot": 300, "note": "2026-11-04 战斗轮被误记为「最接近伤害帧」的那条"}
+  ],
+
+  "evidence_2_live_world_correlation": {
+    "source": "Test Bot/logs/idle_probe_idle.jsonl（2026-11-05 原版 55901 静默段）",
+    "method": "world.py 回放：记录 0x13 新增的槽位集合与 0x14 实际删掉的槽位",
+    "observed": [
+      {"event": "0x13 appear count=4", "added": [40, 41, 48, 54]},
+      {"event": "0x14 removal", "slots": [40], "removed_from_model": [40]},
+      {"event": "0x13 appear count=3", "added": [], "note": "这 3 条是已在模型内的对象刷新"},
+      {"final_actors": [41, 48, 54]}
+    ],
+    "conclusion": "0x14 的槽号**确实**是「已在视野内的对象」，且删除与 0x13 的登记集合闭合 ⇒ 与伤害无关"
+  },
+
+  "why_previously_misread": {
+    "reason": "帧里第二个字段是大端槽号（40 / 300），数值区间恰好像「伤害」；且它出现在怪/人消失时，与战斗时序重合",
+    "lesson": "定性优先找构帧者（写点），攒样本只能提高置信度"
+  },
+
+  "code_changes": [
+    "downlink.py: 0x14 → kind=viewport_removal, status=settled（按 count+大端槽号解析）",
+    "world.py: 新增 _on_viewport_removal（从模型删对象；若删到自己则记 self_removal_anomaly）",
+    "tests: 单条/批量/世界删除 三条断言；旧「damage」断言改为订正后的语义"
+  ],
+
+  "impact_on_bot_plan": {
+    "P5_combat": "「目标受伤」失去观测口 —— 自己掉血仍看 0x37；目标受伤候选族：0x0F 子码、0x24、0x32",
+    "P1_world": "视野生命周期现在闭合（0x13 出现 ↔ 0x14 消失），world.py 的对象表可以长期维持在真值附近"
+  },
+
+  "related": [
+    "Test Bot/docs/ROADMAP_20261105.md §16",
+    "Test Bot/evidence/combat_state_20261104.json（已加 corrections_20261105）"
+  ]
+}

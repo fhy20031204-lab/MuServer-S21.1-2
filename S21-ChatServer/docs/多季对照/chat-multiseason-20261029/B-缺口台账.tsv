@@ -1,0 +1,47 @@
+id	severity	category	claim	source_evidence	verdict	impact	action
+D-01	P3	数字口径	源码 20 个 .cs 文件	S21-ChatServer/docs/ChatServer_现状总账_2026-09-17.md:58 + git ls-files 'S21-ChatServer/*.cs'	CONFIRMED	文件数无漂移	保持
+D-02	P1	数字口径	源码合计 8,655 行（文档 §2.3）	文档:58；git show ab42e29 全行合计 = 8655；HEAD 全行 = 9225；Measure-Object -Line = 8363	DRIFT-DOC	文档现状数字不可信：陈账于 ab42e29，9250b4d +438、a87cdf1 +132 未刷新	§2.3 改 9,225 全行（8,363 非空行）并写死口径与日期
+D-03	P1	数字口径	ChatServerHost 1,496 / GapRegressionSelfTest 1,335 / IntegrationSelfTest 1,273	文档:58；HEAD 全行 1511/1427/1277；ab42e29 全行 1496/1335/1273（三值与合计同时对上）	DRIFT-DOC	证明 §2.3 整块是 ab42e29 复制粘贴	同上，逐文件刷新
+D-04	P3	数字口径	用户侧实测 8,363 行为"源码行数"	Measure-Object -Line 把空行计 0 行（@("a","","b") → Lines=2），本仓空行 862 行	DRIFT-MEASURE	两侧口径不同导致互相质疑	统一用 (Get-Content).Count 或声明"非空行"
+D-05	P2	数字口径	用例 45 条活（33+12），孤立 0	GapRegressionSelfTest.Run() 行 15-47 共 33 调用；IntegrationSelfTest.RunAsync() 行 14-23 共 12 调用；Select-String 定义/调用点双计	CONFIRMED	用例数无漂移；SelfTest 另有 8 组亦 8/8 活，总计 53/53/0	文档补 SelfTest 8 组计数口径
+D-06	P2	数字口径	NATIVE-QUIRK 19 处 / 6 文件	文档:62,84；实测 20 处 / 7 文件；第 20 处 ChatPacketStreamDecoder.cs:174	DRIFT-DOC	§四 表缺第 20 条且 §5.2 自述"已挂"，内部矛盾；后续改该分支可能误判无 quirk	§2.3/§四 改 20/7 并补第 20 行
+S5-01	P2	§5.1	L-15 A0 四类失败帧活体：3/4 已捕获，④ 留静态+单测	ChatRoomRegistry.cs:195（空名对）、:213-218（首票失败）、:206-211（二票回滚）、:621-625（票表满）	OPEN	代码四腿齐，活体仍缺 1/4	补 ④ 奇偶阻断活体
+S5-02	P2	§5.1	L-13 C4 入站真包只到自测级	ChatDesx.cs:151-227；ChatServerHost.cs:526-535	OPEN	取证缺口，非代码缺口	抓真 C4 包
+S5-03	P2	§5.1	L-19 中文 ACP/GBK 样本缺失	ChatProtocol.cs:18（Latin1）；MessageLog.cs:132（Latin1）	OPEN	取证缺口；另见 N-04 编码副作用	取真中文样本
+S5-04	P3	§5.1	L-20 真客户端 0x38 / size<3 样本缺失	ChatServerHost.cs:980-993；ChatPacketStreamDecoder.cs:169-188	OPEN	取证缺口	取真样本
+S5-05	P3	§5.1	L-22 A2 下游幂等跨域	ChatRoomRegistry.cs:275-341	OPEN	跨域	随 GS/EXDS 一并验
+S5-06	P3	§5.1	L-14 真机 0x50 三跳	ChatProtocol.cs:71-93；ChatServerHost.cs:756-769	OPEN	跨域	随 EXDS 真库验
+S5-07	P3	§5.2	P3① 崩溃兜底双写 + UEF 托管锁已收口	CrashDump.cs:69-72（CompareExchange latch）、:117（失败归零）、:51-57（回调无 lock）	CLOSED-VERIFIED	无	保持
+S5-08	P3	§5.2	P3② 上游溢出误杀新链已收口	UpstreamConnection.cs:164-168（同锁捕获 pump+client）、:197（Dispose 同代）	CLOSED-VERIFIED	无	保持
+S5-09	P3	§5.2	P3③ 端口>65535 截断已收口	ChatServerHost.cs:622-630；GapRegressionSelfTest.cs:1394	CLOSED-VERIFIED	无	保持
+S5-10	P3	§5.2	P3④ 长头 Head 取 +3 已收口	ChatPacketStreamDecoder.cs:174-182	CLOSED-VERIFIED	无；但缺 quirk 计数同步（见 D-06）	同步文档
+S5-11	P3	§5.2	P3⑤ 42..44 设计偏离锁已收口	IntegrationSelfTest.cs:335-338	CLOSED-VERIFIED	无	保持
+S5-12	P2	§5.2	主 LOG 58 处自造行	C7-08 只点名 3 处；无 58 条清单、无原版 LOG 基线；本轮仅算出分母≈119 个行模板（host 77 + upstream 13 + Program 3 + PacketInspector 6 + registry 20）	INSUFFICIENT	"格式对齐"可引，"行集对齐"不可引	建立自造行 TSV 清单并纳入 CI diff
+S5-13	P3	§5.2	C7-07 无确定性交错用例	IntegrationSelfTest.cs:352（VerifyConcurrentRegistry 为烟测）	OPEN	锁结构已保序，缺注入点	补确定性交错（注入 Task 调度）
+S5-14	P3	§5.2	C7-11 回填改名也失败需人工	ChatServerHost.cs:1321-1324	OPEN	文件系统层上限	登记为设计上限
+S5-15	P3	§5.2	C7-01 严重级 Info vs Warn	ChatServerHost.cs:1227-1228（log.Warn）	OPEN	有意保留	登记
+S5-16	P3	§5.2	C7-02/C7-05 跨房加固分支	ChatRoomRegistry.cs:368-374（RoomId 不匹配先判 UnknownToken）	OPEN	有意加固	登记
+S5-17	P2	§5.2	A2 失败帧票字段仍开（P3）	文档 L140 vs 文档 L134（P3⑤ 已把 42..44 标为已收口）；ChatProtocol.cs:128-134	DOC-CONTRADICTION	同一条在 §5.2 被标"已闭"与"仍开"两遍	合并为一条并给终判
+S5-18	P1	§5.3	L-06：TCP_NODELAY 未加	文档 L146；反证 ChatServerHost.cs:378 client.NoDelay=true、UpstreamConnection.cs:62；git log -S 'client.NoDelay' 自 619644d(2026-09-12) 即存在	FALSE-DOC	文档与代码相反：代码做了、文档写没做（从未对过）	§5.3 删除 L-06 或改为"已加，属有意加严"
+S5-19	P3	§5.3	G-02/F-09/K2-15/G-17/H-11/A-08/I-12/I-08/N-05/C7-03/MaxIpConnection 与代码一致	抽查 11 条：ClientSession.cs:11,101；UpstreamConnection.cs:235；ChatProtocol.cs:78；IpAccessManager.cs:36-64；ChatServerOptions.cs:9-13 等	CONFIRMED	无（I-12 细节缺口另见 N-02/N-03）	保持
+N-01	P2	票据语义	room out of range 分支不消费票，票可重放	ChatRoomRegistry.cs:386-392（无 _activeGrants.Add / RemoveGrantUnsafe）；伪码 0x140006370 无条件 *(uint*)v7 = 2	NEW	一次性票语义丢失：0x00 失败后同一票可用于合法房号再入房；§四 quirk#19"该分支不删票"把"不 AuthDel"误当成"不消费"	范围外分支补 _activeGrants.Add(token)
+N-02	P2	日志值	A1 房不存在时 [RoomUserCount] 打 -2，原生为 -1	ChatServerHost.cs:857；伪码 0x1400133A0 房间未创建 return 0xFFFFFFFF	NEW	逐行 diff 必红；-2 是原生不存在的取值	统一 -1
+N-03	P3	自造日志行	A1 房号≥5000 时多打一条 Max Invitation req	ChatServerHost.cs:854-861；伪码 0x1400133A0 越界 return 0 使 BCB0 的 if(v2<0) 不成立	NEW	自造行；§5.3 I-12 只登记"回可用票"未覆盖日志分支	≥5000 只打 GetRoomUserCount 行
+N-04	P2	日志编码	Legacy 模式 Latin1 写盘把中文/⇒ 变成问号	ServerLog.cs:33 + :175-181；ChatServerHost.cs:353（全仓唯一非 ASCII 日志串）	NEW	IP 准入降级这条关键告警不可读；"LOG 只写 ANSI"无强制手段	该行改纯 ASCII 或走 UTF-8 并登记
+N-05	P3	文档口径	NATIVE-QUIRK 计数未同步	ChatPacketStreamDecoder.cs:174；文档 L62/L84 vs L134	NEW	重复 D-06 的登记对象遗漏风险	同步 §2.3/§四
+N-06	P3	文档口径	§2.3 行数未随提交刷新且未声明口径	git 逐提交全行数 9225/9093/8815/8655；Measure-Object -Line 空行计 0	NEW	现状数字不可信	数字带日期与口径
+N-07	P2	日志漏行	A1 空名时漏打 [AuthManager][AddUser] Name -> Invalid Format	ChatRoomRegistry.cs:232-235（早退无日志）vs :610-614；伪码 0x140006010 空名分支必打该行	NEW	LOG 少一行，严格 diff 红	空名校验下移或补 NativeWarn
+N-08	P3	字段语义	ReinviteSlot 存缺失槽号，原生 +20 存发送者成员号	ChatRoomRegistry.cs:12,:332,:389,:566；伪码 0x140006010（+20 = a5）、0x14000A660（a5 = FindByName 结果）	NEW	两处日志错值；§四 quirk#19 描述本身不准	grant 增 PendingSenderIndex 供日志用
+N-09	P3	观测洞	解码器 2×buf 溢出静默关链无日志	ChatPacketStreamDecoder.cs:86-89；ChatServerHost.cs:426-442	NEW	客户端被无声断开；原生 sub_140014870 每出口有日志	溢出置独立标志并补一条 SocketManager 行
+N-10	P3	运维面	status.json 存在第二套 schema（exited）	Program.cs:185-194；ChatServerHost.cs:1409-1452（20 键）	NEW	面板读 exited 时 rooms/clients 等键全缺	文档补 exited 变体或写独立 fatal 文件
+N-11	P3	配置面	WrapDataServerResponses=0 使上游帧比原版少 1 字节	ChatServerHost.cs:922-924；ChatProtocol.cs:153-179；伪码 0x14000B740 两分支恒插 0xE1 且 len+1	NEW	调试开关可配置出线上不一致	删键回原生恒 E1 或登记为破坏兼容
+N-12	P3	配置面	随包 ini 16 键、template 17 键，缺 ControlIpFallbackAllow	S21-ChatServer/src/ChatServer.ini vs ChatServer.ini.template	NEW	运营照随包 ini 改不到降级逃生阀	两份对齐
+N-13	P3	死代码	生产零调用成员 10 项	ClientSession.cs:64,67；ChatPacketStreamDecoder.cs:36；ChatProtocol.cs:95,257,368；ChatRoomRegistry.cs:132,148,251,267（全仓引用计数=1）	NEW	EncryptClientTransport 会误导"出向加密已实现"	删除或标 test-only
+N-14	P3	并发	WriteStatus 持 _statusSync 做磁盘 IO 与 SnapshotRooms	ChatServerHost.cs:1397-1464 + :307-313	NEW	accept/入房/断开被 status.json 写盘串行化	序列化与写盘移出锁
+N-15	P3	运维面	ip-control 无坏行跳过导致毒批重试	ChatServerHost.cs:1290-1296,:1316,:1328-1368	NEW	一条坏行让后续命令永久不生效	每行独立 try/catch
+N-16	P3	配置面	# 开头行被当注释（Win32 只认 ;）	IniDocument.cs:21	NEW	#Key=Value 在重写里不可达	去掉该分支或登记为容忍
+N-17	P3	协议面	上游 0x50 只认 ShortPlain	ChatProtocol.cs:78；ChatServerHost.cs:900-904	NEW	长头 0x50 被丢弃→IP 准入静默失效	放宽为 ShortPlain or LongPlain 或先核伪码
+N-18	P3	加严未登记	DESX pad>7 与 newSize<headerSize 两条下界加严	ChatDesx.cs:174-192；伪码 0x14000F5E0（无 pad 校验）、0x14000F180（只判 1..2047）	NEW	pad∈[8,255] 畸形帧原版放行、重写断线	§2.1/§5.3 补登记
+N-19	P3	日志行序	A0 行序：AuthAdd 告警排在 [Create Room] 之前	ChatRoomRegistry.cs:186-227（finally flush）,:621-625；ChatServerHost.cs:800-811	NEW	票表满/失败时逐行 diff 不等	[Create Room] 也进同一 LogCollector
+N-20	P3	自造日志行	A2 重邀失败多打 [Reinvite] failed	ChatServerHost.cs:1140-1148；伪码 0x14000A660 的 if(v7>=0) 否则静默	NEW	§5.2 自造行清单未含	删该 WARN 或登记
+N-21	P3	启动面	--port 无范围校验，与 ini 端口截断两套口径	Program.cs:58-61 vs ChatServerHost.cs:622-630	NEW	CI 误传参数即 fatal(exited)	复用 NativeTruncateRegistrationPort

@@ -1,0 +1,190 @@
+=== cat3-armor D26 mov@0x140249d1b table=0x14024a034 (dref1) count=13
+  idx  0 (opt  1) -> 140249E4B  add     [rdx+120h], ecx; jumptable 0000000140249D26 case 1
+  idx  1 (opt  2) -> 140249E52  add     [rdx+3A4h], ecx; jumptable 0000000140249D26 case 2
+  idx  2 (opt  3) -> 140249E59  lea     rdx, aHarmonyrefinem; jumptable 0000000140249D26 case 3
+  idx  3 (opt  4) -> 140249E6A  add     [rdx+148h], ecx; jumptable 0000000140249D26 case 4
+  idx  4 (opt  5) -> 140249E71  add     [rdx+168h], ecx; jumptable 0000000140249D26 case 5
+  idx  5 (opt  6) -> 140249E78  add     [rdx+16Ch], ecx; jumptable 0000000140249D26 case 6
+  idx  6 (opt  7) -> 140249E7F  movd    xmm0, ecx; jumptable 0000000140249D26 case 7
+  idx  7 (opt  8) -> 140249E97  movd    xmm0, ecx; jumptable 0000000140249D26 case 8
+  idx  8 (opt  9) -> 140249EAF  add     [rdx+0CC0h], ecx; jumptable 0000000140249D26 case 9
+  idx  9 (opt 10) -> 14024A031  retn; jumptable 0000000140249D26 default case, case 10
+  idx 10 (opt 11) -> 140249EB6  add     [rdx+0C88h], ecx; jumptable 0000000140249D26 case 11
+  idx 11 (opt 12) -> 140249EBD  lea     rdx, aHarmonyrefinem_0; jumptable 0000000140249D26 case 12
+  idx 12 (opt 13) -> 140249ECE  movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249D26 case 13
+=== cat4-books DEA mov@0x140249ddf table=0x14024a068 (dref1) count=11
+  idx  0 (opt  1) -> 140249F9C  add     [rdx+118h], ecx; jumptable 0000000140249DEA case 1
+  idx  1 (opt  2) -> 140249DEC  add     [rdx+11Ch], ecx; jumptable 0000000140249DEA case 2
+  idx  2 (opt  3) -> 140249FA3  add     [rdx+124h], ecx; jumptable 0000000140249DEA case 3
+  idx  3 (opt  4) -> 140249FAA  add     [rdx+398h], ecx; jumptable 0000000140249DEA case 4
+  idx  4 (opt  5) -> 140249DF3  add     [rdx+340h], ecx; jumptable 0000000140249DEA case 5
+  idx  5 (opt  6) -> 140249FC6  add     [rdx+0C10h], ecx; jumptable 0000000140249DEA case 6
+  idx  6 (opt  7) -> 140249FCD  add     [rdx+0C18h], ecx; jumptable 0000000140249DEA case 7
+  idx  7 (opt  8) -> 140249FD4  add     [rdx+0BF8h], ecx; jumptable 0000000140249DEA case 8
+  idx  8 (opt  9) -> 14024A031  retn; jumptable 0000000140249D26 default case, case 10
+  idx  9 (opt 10) -> 140249FDB  add     [rdx+0C8Ch], ecx; jumptable 0000000140249DEA case 10
+  idx 10 (opt 11) -> 140249E00  movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249DEA case 11
+=== cat2-staff F29 mov@0x140249f1e table=0x14024a094 (dref1) count=11
+  idx  0 (opt  1) -> 140249F9C  add     [rdx+118h], ecx; jumptable 0000000140249DEA case 1
+  idx  1 (opt  2) -> 140249DEC  add     [rdx+11Ch], ecx; jumptable 0000000140249DEA case 2
+  idx  2 (opt  3) -> 140249FA3  add     [rdx+124h], ecx; jumptable 0000000140249DEA case 3
+  idx  3 (opt  4) -> 140249FAA  add     [rdx+398h], ecx; jumptable 0000000140249DEA case 4
+  idx  4 (opt  5) -> 140249F2B  add     [rdx+338h], ecx; jumptable 0000000140249F29 case 5
+  idx  5 (opt  6) -> 140249FC6  add     [rdx+0C10h], ecx; jumptable 0000000140249DEA case 6
+  idx  6 (opt  7) -> 140249FCD  add     [rdx+0C18h], ecx; jumptable 0000000140249DEA case 7
+  idx  7 (opt  8) -> 140249FD4  add     [rdx+0BF8h], ecx; jumptable 0000000140249DEA case 8
+  idx  8 (opt  9) -> 14024A031  retn; jumptable 0000000140249D26 default case, case 10
+  idx  9 (opt 10) -> 140249FDB  add     [rdx+0C8Ch], ecx; jumptable 0000000140249DEA case 10
+  idx 10 (opt 11) -> 140249F38  movd    xmm0, dword ptr [rdx+16Ch]; jumptable 0000000140249F29 case 11
+=== cat1-weapon F9A mov@0x140249f8f table=0x14024a0c0 (dref1) count=11
+  idx  0 (opt  1) -> 140249F9C  add     [rdx+118h], ecx; jumptable 0000000140249DEA case 1
+  idx  1 (opt  2) -> 140249DEC  add     [rdx+11Ch], ecx; jumptable 0000000140249DEA case 2
+  idx  2 (opt  3) -> 140249FA3  add     [rdx+124h], ecx; jumptable 0000000140249DEA case 3
+  idx  3 (opt  4) -> 140249FAA  add     [rdx+398h], ecx; jumptable 0000000140249DEA case 4
+  idx  4 (opt  5) -> 140249FB1  movdqu  xmm0, xmmword ptr [rdx+348h]; jumptable 0000000140249F9A case 5
+  idx  5 (opt  6) -> 140249FC6  add     [rdx+0C10h], ecx; jumptable 0000000140249DEA case 6
+  idx  6 (opt  7) -> 140249FCD  add     [rdx+0C18h], ecx; jumptable 0000000140249DEA case 7
+  idx  7 (opt  8) -> 140249FD4  add     [rdx+0BF8h], ecx; jumptable 0000000140249DEA case 8
+  idx  8 (opt  9) -> 14024A031  retn; jumptable 0000000140249D26 default case, case 10
+  idx  9 (opt 10) -> 140249FDB  add     [rdx+0C8Ch], ecx; jumptable 0000000140249DEA case 10
+  idx 10 (opt 11) -> 140249FE2  movd    xmm1, dword ptr [rdx+16Ch]; jumptable 0000000140249F9A case 11
+=== CALLER FUNC 0x140249aa0 size=217 insns=75 name=sub_140249AA0
+  0x140249aa0	sub     rsp, 28h
+  0x140249aa4	mov     r9, r8
+  0x140249aa7	test    r8, r8
+  0x140249aaa	jz      loc_140249B72
+  0x140249ab0	call    sub_1402499C0
+  0x140249ab5	test    eax, eax
+  0x140249ab7	jz      loc_140249B72
+  0x140249abd	movzx   ecx, word ptr [r9]
+  0x140249ac1	xor     edx, edx
+  0x140249ac3	mov     r10d, 0FFFFh
+  0x140249ac9	cmp     cx, r10w
+  0x140249acd	jz      short loc_140249AFB
+  0x140249acf	mov     r8d, ecx
+  0x140249ad2	and     ecx, 0Fh
+  0x140249ad5	jz      short loc_140249AFB
+  0x140249ad7	cmp     eax, 1
+  0x140249ada	jz      short loc_140249AF0
+  0x140249adc	cmp     eax, 2
+  0x140249adf	jz      short loc_140249AF0
+  0x140249ae1	cmp     eax, 3
+  0x140249ae4	jnz     short loc_140249AEB
+  0x140249ae6	cmp     ecx, 0Ah
+  0x140249ae9	jmp     short loc_140249AF3
+  0x140249aeb	cmp     eax, 4
+  0x140249aee	jnz     short loc_140249AF5
+  0x140249af0	cmp     ecx, 9
+  0x140249af3	jnz     short loc_140249AFB
+  0x140249af5	mov     edx, r8d
+  0x140249af8	shr     edx, 5
+  0x140249afb	movzx   ecx, word ptr [r9+2]
+  0x140249b00	cmp     cx, r10w
+  0x140249b04	jz      short loc_140249B33
+  0x140249b06	mov     r8d, ecx
+  0x140249b09	and     ecx, 0Fh
+=== CALLER FUNC 0x14024a0f0 size=687 insns=181 name=sub_14024A0F0
+  0x14024a0f0	push    rbx
+  0x14024a0f2	push    rbp
+  0x14024a0f3	push    rsi
+  0x14024a0f4	push    rdi
+  0x14024a0f5	push    r12
+  0x14024a0f7	push    r13
+  0x14024a0f9	push    r14
+  0x14024a0fb	push    r15
+  0x14024a0fd	sub     rsp, 78h
+  0x14024a101	mov     r15, rdx
+  0x14024a104	cmp     r8d, 0CBh
+  0x14024a10b	jbe     short loc_14024A11D
+  0x14024a10d	lea     eax, [r8-0ECh]
+  0x14024a114	cmp     eax, 2
+  0x14024a117	ja      loc_14024A38C
+  0x14024a11d	cmp     r9d, 0CBh
+  0x14024a124	jbe     short loc_14024A136
+  0x14024a126	lea     eax, [r9-0ECh]
+  0x14024a12d	cmp     eax, 2
+  0x14024a130	ja      loc_14024A38C
+  0x14024a136	mov     rdx, [rdx+498h]
+  0x14024a13d	movsxd  rax, r8d
+  0x14024a140	mov     r8d, 2BFFh
+  0x14024a146	imul    rcx, rax, 138h
+  0x14024a14d	movzx   r13d, word ptr [rcx+rdx+6]
+  0x14024a153	cmp     r13w, r8w
+  0x14024a157	ja      loc_14024A38C
+  0x14024a15d	movsxd  rax, r9d
+  0x14024a160	imul    rbp, rax, 138h
+  0x14024a167	add     rbp, rdx
+  0x14024a16a	movsx   ecx, word ptr [rbp+6]
+  0x14024a16e	cmp     cx, r8w
+  0x14024a172	ja      loc_14024A38C
+  0x14024a178	lea     r12, [rbp+114h]
+=== CALLER FUNC 0x14024a710 size=3222 insns=718 name=sub_14024A710
+  0x14024a710	test    r8d, r8d
+  0x14024a713	js      locret_14024B3A5
+  0x14024a719	mov     [rsp-8+arg_0], rbx
+  0x14024a71e	push    rbp
+  0x14024a71f	push    rsi
+  0x14024a720	push    rdi
+  0x14024a721	push    r12
+  0x14024a723	push    r13
+  0x14024a725	push    r14
+  0x14024a727	push    r15
+  0x14024a729	lea     rbp, [rsp-27h]
+  0x14024a72e	sub     rsp, 0E0h
+  0x14024a735	mov     rax, cs:__security_cookie
+  0x14024a73c	xor     rax, rsp
+  0x14024a73f	mov     [rbp+57h+var_38], rax
+  0x14024a743	movsxd  r15, r8d
+  0x14024a746	mov     [rbp+57h+var_9C], r15d
+  0x14024a74a	mov     r13, rdx
+  0x14024a74d	mov     [rsp+110h+var_E0], rdx
+  0x14024a752	cmp     r15d, 6590h
+  0x14024a759	jge     loc_14024B37F
+  0x14024a75f	lea     r12, cs:140000000h
+  0x14024a766	mov     rsi, ds:rva qword_14A0FAE38[r12+r15*8]
+  0x14024a76e	cmp     dword ptr [rsi+18h], 3
+  0x14024a772	jnz     loc_14024B37F
+  0x14024a778	movzx   eax, word ptr [rsi+80h]
+  0x14024a77f	cmp     ax, 1
+  0x14024a783	jz      short loc_14024A78F
+  0x14024a785	cmp     ax, 6
+  0x14024a789	jnz     loc_14024B37F
+  0x14024a78f	cmp     byte ptr [rsi+1Eh], 0
+  0x14024a793	jg      loc_14024B37F
+  0x14024a799	cmp     byte ptr [rsi+0D68h], 0
+  0x14024a7a0	jnz     loc_14024B37F
+=== CALLER FUNC 0x140320c30 size=2310 insns=560 name=sub_140320C30
+  0x140320c30	push    rbp
+  0x140320c32	push    rsi
+  0x140320c33	push    r15
+  0x140320c35	lea     rbp, [rsp-40h]
+  0x140320c3a	sub     rsp, 170h
+  0x140320c41	mov     rax, cs:__security_cookie
+  0x140320c48	xor     rax, rsp
+  0x140320c4b	mov     [rbp+50h+var_40], rax
+  0x140320c4f	cmp     cs:dword_1444D6D4C, 0
+  0x140320c56	mov     r15, r8
+  0x140320c59	mov     rsi, rdx
+  0x140320c5c	jz      loc_140320E9F
+  0x140320c62	mov     r8d, cs:dword_1444D6D50
+  0x140320c69	mov     [rsp+180h+arg_0], rbx
+  0x140320c71	call    sub_14035F280
+  0x140320c76	test    al, al
+  0x140320c78	jnz     short loc_140320CC8
+  0x140320c7a	movzx   edx, byte ptr [rsi+0EC0h]
+  0x140320c81	lea     rcx, off_14421A090
+  0x140320c88	mov     r8d, 6Ah ; 'j'
+  0x140320c8e	call    sub_1403BBE00
+  0x140320c93	mov     edx, [rsi]; int
+  0x140320c95	lea     rcx, off_14433FE70; int
+  0x140320c9c	xor     ebx, ebx
+  0x140320c9e	mov     [rsp+180h+Format], rax; Format
+  0x140320ca3	mov     [rsp+180h+var_148], bl; char
+  0x140320ca7	xor     r9d, r9d; int
+  0x140320caa	mov     qword ptr [rsp+180h+var_150], rbx; int
+  0x140320caf	mov     r8d, 1; int
+  0x140320cb5	mov     [rsp+180h+var_158], bx; __int16
+  0x140320cba	mov     byte ptr [rsp+180h+var_160], bl; int
+  0x140320cbe	call    sub_1403EB490
+  0x140320cc3	jmp     loc_140320E97
+  0x140320cc8	xor     r8d, r8d

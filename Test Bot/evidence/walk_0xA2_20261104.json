@@ -1,0 +1,80 @@
+{
+  "case": "走路帧 wire 0xA2 / 内码 0xD7 布局定案",
+  "when": "2026-11-04",
+  "method": "静态伪码（sub_14041CED0）+ IDA 直读方向表 + 原版 GS 活体 5 帧验证",
+  "static": {
+    "dispatcher": "sub_1404162C0 case 215 → sub_14041CED0（AntiHack::MapMoveDistance）",
+    "handler": "0x14041CED0",
+    "packet_base": "分发器第二参数 p_n5057 指向缓冲内码之后；p[0]=len p[1]=head p[2]=X? —— 实测结论为 head 后直接是 X（无 sub）",
+    "fields": {
+      "p[3]": "X（单字节原值）",
+      "p[4]": "Y（单字节原值）",
+      "p[5]hi": "首步方向（0..7），广播用",
+      "p[5]lo": "步数 steps（0..15）",
+      "p[6..]": "后续方向，每字节两个：第 1 步取高 4 位、第 2 步取低 4 位 ……"
+    },
+    "writes": {
+      "obj+352": "起点 X（= p[3]）",
+      "obj+354": "起点 Y（= p[4]）",
+      "obj+386": "终点 X（逐步累加 dx）",
+      "obj+388": "终点 Y（逐步累加 dy）",
+      "obj+356": "首方向（= p[5]>>4）",
+      "obj+396": "步数（= p[5]&0xF，>0 时再 +1）"
+    },
+    "gates": [
+      "obj+24(state) == 3",
+      "obj+3433 != 1 且 obj+563 <= 0",
+      "obj+560 == 0",
+      "sub_1404A9360(obj,1) == 0",
+      "|obj+352 - p[3]| <= dword_1444D43AC 且 |obj+354 - p[4]| <= dword_1444D43AC",
+      "路径点地形属性通过 sub_1402BD260（&4/&8/地图30 的 &0x10 都要为 0）"
+    ],
+    "reject_path": "LABEL_10 → sub_1404B2A40(obj, obj+352, obj+354) 合成 C1 0A 10 <X> <?> <Y> 走 0x10 handler（弹回）",
+    "broadcast": "C1 08 3D <slot_hi> <slot_lo> <finalX> <finalY> <dir<<4>，发给视口 75 槽（obj+1120，6B/项，+1==1 有效）"
+  },
+  "direction_table": {
+    "va": "0x140826940",
+    "source": "IDA Professional 9.5 / idat -A -S 直读 64 字节，前 16 word 有效",
+    "dirs": {
+      "0": [-1, -1],
+      "1": [0, -1],
+      "2": [1, -1],
+      "3": [1, 0],
+      "4": [1, 1],
+      "5": [0, 1],
+      "6": [-1, 1],
+      "7": [-1, 0]
+    },
+    "note": "index 8..15 读到的是后续字符串数据（'D:\\GitHub\\MuOnline-MultiVersion\\'），证明表长 = 8 项，客户端不会发 8..15"
+  },
+  "counter_example": {
+    "frame": "C1 08 A2 00 89 81 31 30",
+    "why": "多塞了一个 sub=0x00，服务端按字节 3 取 X ⇒ X=0，与当前 137 差 137",
+    "gs_log": "19:34:45 [AntiHack] Map Move Distance over config tiles, User Name : bot1(robot)",
+    "conclusion": "0xA2 是无 sub 帧；把 X 顶到字节 4 会被距离门当场判违规"
+  },
+  "live": {
+    "gs": "original MUPAK 21.1.2 GameServer 55901 (pid 34504)",
+    "account": "robot / bot1",
+    "frames": [
+      {"tx": "c1 07 a2 8a 81 31 30", "from": [138, 129], "dir": 3, "expect": [139, 129], "result": "MISS",
+       "rx": ["c1 04 0f 07", "c1 07 4c 59 d8 8a 81"],
+       "note": "首帧；收到 0x4C 而不是 0x3D，疑似登录残留态，后 4 帧均正常"},
+      {"tx": "c1 07 a2 8a 81 41 40", "from": [138, 129], "dir": 4, "expect": [139, 130], "result": "HIT",
+       "rx": ["c1 08 3d 59 d8 8b 82 40"]},
+      {"tx": "c1 07 a2 8b 82 51 50", "from": [139, 130], "dir": 5, "expect": [139, 131], "result": "HIT",
+       "rx": ["c1 08 3d 59 d8 8b 83 50"]},
+      {"tx": "c1 07 a2 8b 83 61 60", "from": [139, 131], "dir": 6, "expect": [138, 132], "result": "HIT",
+       "rx": ["c1 1f 0d 00 ...", "c1 08 3d 59 d8 8a 84 60"]},
+      {"tx": "c1 07 a2 8a 84 71 70", "from": [138, 132], "dir": 7, "expect": [137, 132], "result": "HIT",
+       "rx": ["c1 08 3d 59 d8 89 84 70"]}
+    ],
+    "verdict": "4/5 命中；方向 3/4/5/6/7 的位移与方向表逐一吻合；obj+356 依次为 3/4/5/6/7",
+    "broadcast_decode": "c1 08 3d 59 d8 8b 82 40 → slot=0x59D8=23000, finalX=0x8B=139, finalY=0x82=130, dir<<4=0x40"
+  },
+  "admission_note": {
+    "phenomenon": "高频重连会被原版 accept 层 reset（10054）",
+    "recovery": "等待 20-30s 自恢复（本轮实测两次）；DB 只有 BanMacInfo，无 IP 封禁表 ⇒ 状态在内存，重启 GS 也能清，但没必要",
+    "correct_fix": "一次登录多帧复用（本轮 5 帧只用 1 次连接）"
+  }
+}

@@ -1,0 +1,157 @@
+GS 证据册 · 仓库个人码门与 0x83 门序复核（G-38③ 改判 + G-38④ 落码）
+日期 2026-10-29 · 刀次 第七刀
+取证来源：ida_pseudo/GameServer_pseudo/shard_*.json（脱壳件 dump/GameServerU.exe 的 IDA 反编译）
+读取工具：S21-GameServer/tools/gs_fn.py（本轮全部地址实跑，非引用旧册）
+标注约定：★一手 = 本轮亲自从伪码读出并逐字抄录；◆转述 = 并行研究 agent 抄录、本轮抽查过其中关键行。
+
+────────────────────────────────────────────────────────────
+一、CG 0x83 仓库密码的入口门（★一手，gs_fn.py 0x1404ba3e0）
+────────────────────────────────────────────────────────────
+shard_018.json · sub_1404BA3E0（长度 2401）：
+
+  if ( n0x658F <= 0x658F )
+  {
+    v5 = n0x658F_30[n0x658F];
+    if ( *(_DWORD *)(v5 + 24) == 3 )
+    {
+      n6 = *(_WORD *)(v5 + 128);
+      if ( (n6 == 1 || n6 == 6) && *(char *)(v5 + 30) <= 0 && !*(_BYTE *)(v5 + 3432) )
+      {
+        v7 = *(unsigned int *)(v5 + 1164);
+        if ( (v7 & 3) != 0 && (*(_DWORD *)(v5 + 1164) & 0xFFC0) == 0x180 && (v7 & 0x3C) != 0 )
+        {
+          v8 = p_n5057[3];
+          switch ( v8 ) { case 0u: ... }
+
+⇒ 原生 0x83 **确实**要求 +1164 三段门全开，其中第三段是 (v7 & 0x3C) != 0 = 「窗口已全开」。
+
+────────────────────────────────────────────────────────────
+二、装载函数 sub_1404BA590 的自门 ⇒ 「随选角装载」不成立（★一手复核 + ◆agent 全文）
+────────────────────────────────────────────────────────────
+shard_018.json · sub_1404BA590 = CWarehouse::DGWarehouseItemRecv（开仓请求的 DG 回程）：
+
+  v7 = v4[291];                                   // v4 是 int* ⇒ v4[291] = dword @ +1164
+  if ( (v7 & 3) != 0 && (v4[291] & 0xFFC0) == 0x180 && (v7 & 0x3C) == 0 && !v4[453] )
+  {
+    j_memset(*((void **)v4 + 153), 255, 0xF0u);
+    ...
+    v4[310] = *(_DWORD *)(n916916417 + 6032);     // 仓钱 → +1240
+    *((_WORD *)v4 + 617) = *(_WORD *)(n916916417 + 6036);  // PW → +1234（WORD 步长 ⇒ +1234）
+    ...
+    v4[453] = 1;                                  // = 本仓 state.Loaded 的对应物
+  }
+
+★ 该函数体整体门在 (+1164 & 0x3C) == 0 上 = 「请求已发、窗口未全开」；装载成功后才把窗口位推到全开。
+★ 0x81 / 0x83 自己要求 (+1164 & 0x3C) != 0 ⇒ 原生在**未装载状态下同样不动作**。
+⇒ G-38③「本仓的 Loaded 比原生多一道门」「原生随选角装载 ⇒ 未开仓也能搬/设密码」**作废**：
+  本仓 state.Loaded 与原生「窗口全开」等价（两仓都在同一次 DS 回程里同时落地）。
+  本轮自查到的本仓落点：GameServerHost.Warehouse.cs:162-164
+  `state.Loaded = true; state.Opening = false; InterfaceWord = (…&0xFFFF0000)|0x185` ——
+  0x185 的 &3=1 / &0xFFC0=0x180 / &0x3C=4 ≠ 0，三段全中 ⇒ 与原生判据同形。
+
+⚠ 该请求的**发送点**只有两处（◆agent 用 gs_callgraph 查 sub_1404BAE30 的上游，本轮按 (A) 案复核采信）：
+  NPC 对话 sub_1403EBE70:case 0xF0 与 Lua 宿主 API 链 sub_140323720 ← sub_140319C30 ← 分发器。
+  选角链（DGCharacterInfoRecv sub_140347EB0）不碰该窗口位。
+
+────────────────────────────────────────────────────────────
+三、个人码门本体 sub_1404A9040（◆agent 全文，本轮抽查 +153 读写点自证）
+────────────────────────────────────────────────────────────
+shard_017.json · sub_1404A9040(unsigned int n0x658F, const char *Str1, int n10)：
+
+  n10_1 = n10;
+  if ( dword_1444D4374 )                                   // Common.dat PersonalCodeCheck
+  {
+    Str2 = (const char *)(n0x658F_30[n0x658F] + 153);      // 账号个人码槽
+    if ( (unsigned __int8)sub_1404E2140(&unk_14468BC40, 65) == 1 || dword_1444D4378 == 1 )
+      return j_strncmp(Str1, Str2, 4u) == 0;               // 4 字节前缀形态
+    n10_3 = j_strlen(Str2);
+    n10_2 = n10_1;
+    if ( n10_3 < n10_1 ) n10_2 = (unsigned int)n10_3;       // n = min(10, strlen(存))
+    if ( j_strncmp(Str1, Str2, n10_2) ) return 0;
+  }
+  return 1;                                                // 开关关 ⇒ 恒 1（fail-open）
+
+★ 三条原生含义（本仓逐支照抄，见 WarehouseProtocol.MatchesPersonalCode）：
+  ① PersonalCodeCheck = 0 ⇒ 整体跳过比较返回 1。本包 Common.dat:145 即 PersonalCodeCheck = 0。
+  ② 截断长度取自**存量**侧 ⇒ 供串比存串长仍算过（真·前缀接受，不擅自修严）。
+  ③ 存量为空 ⇒ strlen=0 ⇒ n=0 ⇒ strncmp 恒 0 ⇒ **放行**。
+     ⇒ 本仓旧实现「PersonalCodeCheck=1 时按失败拒绝（fail-closed）」是**假拒**（G-38④ 的病根本体）。
+
+同族内联（★一手，本轮 grep +153 自证）：shard_014 的公会链 sub_140365390 把同一判据内联三次：
+
+  n0xA = j_strlen((const char *)(v5 + 153));
+  if ( n0xA >= 0xA ) LODWORD(n0xA) = 10;
+  if ( j_strncmp(Str1, (const char *)(v5 + 153), (unsigned int)n0xA) ) goto LABEL_12;
+  ...
+  if ( j_strncmp(Str1, (const char *)(v5 + 153), 4u) ) goto LABEL_12;     // 前缀形态同在公会链里
+
+⇒ 个人码面不止仓库一处：角色删除 sub_14041E180、公会 0x53 链都吃它。本仓先接仓库支。
+
+────────────────────────────────────────────────────────────
+四、+153 槽的尺寸与写点（★一手 grep 自证）
+────────────────────────────────────────────────────────────
+ida_pseudo/GameServer_pseudo/shard_*.json 里 `+ 153` 的全部命中中，**写入**该槽的只有：
+  · shard_002 sub_14003F840：return strncpy_s((char *)(a1 + 153), 0xEu, Source, -1);
+  · shard_005 sub_14010E800：strncpy_s((char *)(v2 + 153), 0xEu, Source_1, -1);
+  · shard_017 sub_1404A8540（断线清理）：*(_QWORD *)(p_n0x658F + 153) = 0;
+                                       *(_DWORD *)(p_n0x658F + 161) = 0;
+                                       *(_WORD  *)(p_n0x658F + 165) = 0;
+Lua 侧读点：shard_003 sub_14006E5A0 → lua_setfield(v8, v7, "PersonalCode")
+Lua 侧导出：shard_003 sub_14006A500 → lua_setglobal(v2, "gObjCheckPersonalCode")
+shard_005 的 strnlen((const char *)(v3 + 153), 0xEu) 进一步证明槽宽 14（含 NUL ⇒ 13 字符）。
+
+★ EVIDENCE GAP-1（生产者）：**没有任何 DS/DEVS 回程写 +153**（本轮按 `+ 153` 全域 grep 自证）。
+  原生该槽只由 Lua 脚本填。本重写的部署脚本树里 `PersonalCode` / `gObjCheckPersonalCode` 零命中
+  （grep --include=*.lua 覆盖 S21-GameServer 与 Common）⇒ 本仓把槽建成缺省空串（= 原生「未设码」形态），
+  并把「Lua 宿主 API 面缺 gObjCheckPersonalCode / PersonalCode 字段」另记为 G-39（不改判成本刀结论）。
+★ EVIDENCE GAP-2（特性表）：sub_1404E2140(&unk_14468BC40, 65) 是 60 字节步长的特性表查询
+  （shard_018：return v3 && *(_DWORD *)(a1 + 60LL * n0xC7 + 1048792) == n0xC7;），本仓未建模特性表
+  ⇒ 前缀形态只由可取证的 Common.dat 键 PersonalCodeChange 决定。
+★ EVIDENCE GAP-3（超长写）：strncpy_s(dst, 0xE, src, -1) 在 src ≥14 字节时是约束错误，
+  其可观测结果（清空 / 保持原值 / 触发 invalid parameter handler）未取证 ⇒ 本仓按截断落并如实标注。
+
+────────────────────────────────────────────────────────────
+五、两个开关键的读点（◆agent 抄 sub_14044FB10，本轮核对键表）
+────────────────────────────────────────────────────────────
+  *(_DWORD *)(a1 + 61060) = GetPrivateProfileIntA("GameServerInfo", "PersonalCodeCheck", 0,
+                        ".\\Data\\GameServerInfo - Common.dat");
+  *(_DWORD *)(a1 + 61064) = GetPrivateProfileIntA("GameServerInfo", "PersonalCodeChange", 0,
+                        ".\\Data\\GameServerInfo - Common.dat");
+⇒ dword_1444D4374 / dword_1444D4378 相邻，同段同件，缺省都 0。
+★ 键表核对（本轮实跑 grep）：
+  docs/evidence/data-plane-2026-10-28/keys/GameServerInfo_-_Common.dat.keys（505 键）里
+  只有 PersonalCodeCheck，**没有** PersonalCodeChange；
+  Data/GameServerInfo - Common.dat:145 = `PersonalCodeCheck = 0`。
+⇒ 本仓 PersonalCodeChange 按原生缺省 0 读（不伪造键值），落码只为本刀判据形态可切换。
+
+────────────────────────────────────────────────────────────
+六、0x83 三支与个人码门的关系（◆agent 抄录，与前次 G-36 结案行一致）
+────────────────────────────────────────────────────────────
+  case 0 解锁：if ( !*(_BYTE *)(v5 + 1236) ) return;  ← 锁为 0 静默；**不查个人码**；
+               _WORD 密码 = *((unsigned __int16 *)p_n5057 + 2)（字节 4..5）
+               比 *(__int16 *)(v5 + 1234) ⇒ 中 ⇒ +1236=0 + state 12 / 不中 ⇒ state 10
+  case 1 设置：if ( (unsigned __int8)(*(_BYTE *)(v5 + 1236) - 1) > 0xFDu )  ← 锁 ∈ {0, 0xFF}
+               v11 = sub_1404A9040(n0x658F, p_n5057 + 6, 10);
+               过 ⇒ +1234=密码、+1236=1、state 1 / 不过 ⇒ state 13；锁不在 {0,0xFF} ⇒ state 11
+  case 2 解除：sub_1404A9040(n0x658F, p_n5057 + 6, 10)
+               过 ⇒ +1234=0、+1236=0、state 0 / 不过 ⇒ state 13
+⇒ 个人码域 = 包字节 [6..15]（10 字节 ASCII，原生按 C 串读）。本仓 frame.Slice(6, 10) 同宽。
+
+────────────────────────────────────────────────────────────
+七、本刀落码与验收
+────────────────────────────────────────────────────────────
+落码：
+  · WarehouseProtocol.cs 新增 PersonalCodeSlotBytes / PersonalCodeCompareLimit / PersonalCodePrefixBytes
+    / Strncmp / PersonalCodeSlot / MatchesPersonalCode（纯函数，判据全在上面一、三两节）
+  · GameServerHost.Warehouse.cs 的 CheckPersonalCode 改为按 sub_1404A9040 判定（不再恒 false）
+  · GameServerHost.Warehouse.cs 的 HandleWarehousePassword 补上原生有、本仓缺的 (InterfaceWord & 3) != 0 一段
+  · GameServerHost.Warehouse.cs 的 0x81 边界自述订正（删掉「原生随选角装载」错判）
+  · ClientListener.cs 新增 ClientSession.PersonalCode（+153..+166 槽等价，缺省空）
+  · GameServerConfig.cs 新增 PersonalCodeChange 读取（缺省 0）
+验收（Release 构建，2026-10-29）：
+  · dotnet build 0 警告 0 错误
+  · --numeric-consumer-test = 153 断言 exit 0（旧 134 ⇒ +19 条个人码判据）
+  · --warehouse-link-test exit 0：真 socket 上把开关打开后跑 6 支
+      空存量设密 ⇒ 01（旧实现在此假拒 13）· 不等值 ⇒ 13（证明不是恒真）· 供长存短的截断过 ⇒ 00
+      · 等值重设 ⇒ 01 · 解锁支不受个人码影响 ⇒ 0C
+  · --self-test = 10,191 断言 exit 0（旧 10,172 ⇒ +19）

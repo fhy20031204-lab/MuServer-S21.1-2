@@ -1,0 +1,337 @@
+{
+  "batch": "DSM01",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Get@206": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "旧季按结构体字段直读，无独立取字节助手", "evidence": "DataServer/EDSprotocol.cpp:3870"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3922"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListRecv"], "verdict": "一致", "diff": "旧季 lpMsg->字段直读", "evidence": "DataServer/DataServer/GuildMatching.cpp:351"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "一致", "diff": "旧季 POINTER_PCT 结构直读", "evidence": "Server_Link/GuildMatching.cpp:136"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BE90", "diff": "原版 *(param_2+off) 直读；主侧越界补 0 = 栈残留确定性等价"},
+      "overall": "一致", "severity": "",
+      "note": "按绝对偏移取请求字节，越界返 0。四季与原版都是定长结构字段直读，职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU16@208": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "一致", "diff": "旧季 WORD 字段直取", "evidence": "DataServer/EDSprotocol.cpp:4110"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4166"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinInsertRecv"], "verdict": "一致", "diff": "旧季 lpMsg->Level 直取", "evidence": "DataServer/DataServer/GuildMatching.cpp:499"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinInsertRecv"], "verdict": "一致", "diff": "旧季 lpMsg->Level 直取", "evidence": "Server_Link/GuildMatching.cpp:317"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BE90", "diff": "原版 *(ushort*)(param_2+0x36) 小端零扩展，同式"},
+      "overall": "一致", "severity": "",
+      "note": "小端无符号半字读，用于等级与门限。原版 be90 同样取 req[54..55] 无符号半字，等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU32@210": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "旧页号是 int 字段，由 SP 侧做分页", "evidence": "DataServer/EDSprotocol.cpp:3870"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3922"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListRecv"], "verdict": "一致", "diff": "旧季直接取 lpMsg->page", "evidence": "DataServer/DataServer/GuildMatching.cpp:369"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "一致", "diff": "旧季取 lpMsg->page", "evidence": "Server_Link/GuildMatching.cpp:145"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": ""},
+      "overall": "一致", "severity": "",
+      "note": "小端双字读（页号）。四季同职责（取请求页号），原版在 b7f0/bb30 用同宽度读取。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Put@214": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "旧季用 memcpy 定长拷贝字段", "evidence": "DataServer/EDSprotocol.cpp:4022"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4078"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertRecv"], "verdict": "一致", "diff": "旧季 memcpy 逐字段", "evidence": "DataServer/DataServer/GuildMatching.cpp:438"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "一致", "diff": "旧季 memcpy 逐字段", "evidence": "Server_Link/GuildMatching.cpp:165"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BE90", "diff": "原版 OWORD/8B 散布拷贝；源越界本不应发生"},
+      "overall": "一致", "severity": "",
+      "note": "定长字节拷贝（源越界补 0）。对应旧季 memcpy 与原版散布拷贝，职责等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::StrAt@220": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "一致", "diff": "旧季以 char* 直接参与 SP 拼串与比较", "evidence": "DataServer/EDSprotocol.cpp:4205"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4240"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GetGuildMatchingInfo"], "verdict": "一致", "diff": "旧季用 std::string(name) 建键", "evidence": "DataServer/DataServer/GuildMatching.cpp:72"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GetGuildMatchingJoinInfo"], "verdict": "一致", "diff": "旧季 memcmp 定长比较", "evidence": "Server_Link/GuildMatching.cpp:85"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004A7C0", "diff": "原版 stricmp/tolower 于原始缓冲，主侧截到 NUL 后比较"},
+      "overall": "一致", "severity": "",
+      "note": "取 NUL 结尾串用于建键/比较。与旧季 char* 语义及原版 stricmp 口径一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::EchoHeader@229": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "旧季回包只回显 index/account/name 三段", "evidence": "DataServer/EDSprotocol.cpp:3906"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3958"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListRecv"], "verdict": "一致", "diff": "旧季 memcpy account/name + pMsg.index", "evidence": "DataServer/DataServer/GuildMatching.cpp:361"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "一致", "diff": "旧季 head->player = lpMsg->player", "evidence": "Server_Link/GuildMatching.cpp:144"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": "[23]/[43] 原版栈残留→主侧清零，属已登记的合规漂移"},
+      "overall": "一致", "severity": "",
+      "note": "公共回显段（请求身份字段搬到回帧）。四季同样逐字段回显，语义等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterResultCode@241": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "旧季落库恒 result=0，无重名拒绝态（重名由 SP 处理）", "evidence": "DataServer/EDSprotocol.cpp:4031"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4087"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertRecv"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/GuildMatching.cpp:431"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertRecv"], "verdict": "一致", "diff": "旧季以 GuildID/IsMatchingEnabled 判重", "evidence": "Server_Link/GuildMatching.cpp:242"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004A7C0", "diff": "case 2 仅两态：命中 -1、未命中 0（无表满态）"},
+      "overall": "一致", "severity": "",
+      "note": "注册结果码：重名 -1 否则 0，与 s13/s16 及原版 a7c0 命中即拒两态一致；s95 恒 0 属旧季差异。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Upsert@247": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "旧季以 SP INSERT/UPDATE 落库而非内存表", "evidence": "DataServer/EDSprotocol.cpp:4022"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4078"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::InsertGuildMatchingInfo"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/GuildMatching.cpp:99"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertSaveRecv"], "verdict": "一致", "diff": "旧季写 Guild 对象字段", "evidence": "Server_Link/GuildMatching.cpp:476"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": "同键覆盖/新键插入，无容量拒绝（max_size 门不可达）"},
+      "overall": "一致", "severity": "",
+      "note": "map 的 upsert 语义：同键覆盖、无满表态，与 s13 insert-or-overwrite 及 aa20 等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UpsertOwned@267": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "旧季无对应", "diff": "落库制，无“条目随 GS 会话收回”概念", "evidence": ""},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::InsertGuildMatchingInfo", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::InsertGuildMatchingJoinInfo"], "verdict": "一致", "diff": "旧季不记归属，靠 CharacterManager 有效性回收", "evidence": "DataServer/DataServer/GuildMatching.cpp:89"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinInsertRecv"], "verdict": "一致", "diff": "旧季以 guid 为键", "evidence": "Server_Link/GuildMatching.cpp:348"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": "归属记录为主侧对“条目寿命=会话”的实现手段，原版经 A/B 实测确认"},
+      "overall": "一致", "severity": "",
+      "note": "写表与记归属同序的 upsert。寿命随 GS 会话由 28-browse A/B 实测确立，职责与旧季插入等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::TryAddOwned@278": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "一致", "diff": "旧季在线表在别处（ExDBGetIndexByCode）", "evidence": "DataServer/EDSprotocol.cpp:4092"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4120"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季名字→服务器索引表由 CharacterManager 承担（只读腿在本文件）", "evidence": "DataServer/DataServer/GuildMatching.cpp:696"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季经 sCharacterMgr 取在线连接", "evidence": "Server_Link/GuildMatching.cpp:499"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14001B470", "diff": "查找命中即整段跳过 ⇒ 只插不改，与主侧同形"},
+      "overall": "一致", "severity": "",
+      "note": "map C（名字1→ServerCode 目录）的只插不改写入，对应 head 0x70 生产者与旧季在线角色表。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RemoveOwned@288": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelJoinGuildMatching"], "verdict": "一致", "diff": "旧季走 SP 删除", "evidence": "DataServer/EDSprotocol.cpp:4163"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelJoinGuildMatching"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4211"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::RemoveGuildMatchingJoinInfo", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::RemoveGuildMatchingInfo"], "verdict": "一致", "diff": "", "evidence": "DataServer/DataServer/GuildMatching.cpp:175"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::RemoveGuildMatchingJoinInfo"], "verdict": "一致", "diff": "旧季以 name 线性比较后 erase", "evidence": "Server_Link/GuildMatching.cpp:109"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B530", "diff": "擦除键 = 命中记录自身字段，与主侧同名键一致"},
+      "overall": "一致", "severity": "",
+      "note": "成对擦除表项与归属，避免留无主归属。旧季 erase 与原版 aeb0/b530 同为“命中即删”。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::DropSession@300": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "旧季无对应", "diff": "持久化在库，GS 断开无需清内存表", "evidence": ""},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "旧季无对应", "diff": "同 s95", "evidence": ""},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::ClearGuildMatchingInfo", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::ClearGuildMatchingJoinInfo"], "verdict": "一致", "diff": "旧季清表时另发 0x28/09 通知申请人；主侧仅收回条目（与原版一致）", "evidence": "DataServer/DataServer/GuildMatching.cpp:26"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::RemoveGuildMatchingJoinInfo"], "verdict": "旧季无对应", "diff": "S16 公会态挂在 Guild 对象，无按 GS 清表支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14001B470", "diff": "换会话可重插并发通知 = 条目随会话消亡（28-notify-mapc 实测）"},
+      "overall": "一致", "severity": "",
+      "note": "GS 会话关闭时收回其名下三张表条目。职责对应 s13 的 Clear*（按服务器清理），寿命口径以原版实测为准。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::LookupBrowseTailDword@325": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "列表值全部来自存储过程结果列，DS 不扫公会内存表", "evidence": "DataServer/EDSprotocol.cpp:3878"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3930"},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "行内 GuildMasterLevel 由注册请求携带，无 DS 侧均值", "evidence": "DataServer/DataServer/GuildMatching.cpp:240"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "旧季无对应", "diff": "S16 取 pGuild->GetMatchingMasterLevel()，非成员均值", "evidence": "Server_Link/GuildMatching.cpp:172"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": "b7f0 扫 0x6C8 步长公会表取 +0x84；主侧由 GuildRegistry 预计算后查表"},
+      "overall": "一致", "severity": "",
+      "note": "浏览行尾 dword（公会成员等级均值）取值：旧季无对应，与原版一致；表内无项确定性落 0。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::ResolveBrowseTailDword@332": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "无该职责", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "行字段全部来自注册记录", "evidence": "DataServer/DataServer/GuildMatching.cpp:240"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": "命中条件为 G_Name(+0x11)==记录名字3，主侧按同键查表"},
+      "overall": "一致", "severity": "",
+      "note": "以记录名字3（公会名）在公会内存表视图取 +0x84。旧季无对应，与原版 b7f0 扫描一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::PutDirectoryPayload@342": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "一致", "diff": "旧季通知体只带 userIndex；身份经好友表取", "evidence": "DataServer/EDSprotocol.cpp:4099"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4140"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季从 CharacterInfo 搬 index/account/name", "evidence": "DataServer/DataServer/GuildMatching.cpp:709"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季从 CharacterData 搬 id", "evidence": "Server_Link/GuildMatching.cpp:499"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004C0D0", "diff": "8B+4B 重叠同值重写，主侧按二进制形状照抄（含 0x280009 漏拷修复）"},
+      "overall": "一致", "severity": "",
+      "note": "两帧共用的 map C 身份载荷块。搬的是同一批身份信息，字段宽度差异属本季记录形状。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFrame280009@353": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "一致", "diff": "旧季该通知 result=3，S13/S16 与原版为 2", "evidence": "DataServer/EDSprotocol.cpp:4099"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4140"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "帧含 GuildName；主侧按原版 64B 布局", "evidence": "DataServer/DataServer/GuildMatching.cpp:696"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季带 GuildID 而非 GuildName", "evidence": "Server_Link/GuildMatching.cpp:499"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004C0D0", "diff": ""},
+      "overall": "一致", "severity": "",
+      "note": "组装 0x28/09 定向通知（成员身份+结果+公会名）。三支旧季同名通知职责一致，载荷宽度按原版。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFrame28000A@367": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "一致", "diff": "旧季经 SendNotiGuildMatchingForGuildMaster 发同款通知", "evidence": "DataServer/EDSprotocol.cpp:4155"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4211"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifyMasterSend"], "verdict": "一致", "diff": "旧季 result 恒 0，与主侧 [44..47]=0 同", "evidence": "DataServer/DataServer/GuildMatching.cpp:727"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::DGGuildMatchingNotifyMasterSend"], "verdict": "一致", "diff": "旧季 result=0 通知会长", "evidence": "Server_Link/GuildMatching.cpp:519"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BE90", "diff": "be90 第二帧 48B，[44..47]=0"},
+      "overall": "一致", "severity": "",
+      "note": "组装 0x28/0A 会长通知帧（48B，结果恒 0）。四季与原版同为“有新申请通知会长”。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::ApplyPatch30@382": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5/S12 无 0x28/0x30 支（成员数由 SP 侧 UpdateGuildMatchingMemberCount 维护）", "evidence": "DataServer/EDSprotocol.cpp:1863"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1891"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertSaveRecv"], "verdict": "一致", "diff": "同样只改 memberCount/class/level/gens 四字段", "evidence": "DataServer/DataServer/GuildMatching.cpp:676"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertSaveRecv"], "verdict": "一致", "diff": "旧季另同步刷新 join 申请项的 class/level/name（原版无此腿）", "evidence": "Server_Link/GuildMatching.cpp:476"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": "req[44..45] movzx 零扩展成 4B 写，主侧同式"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/0x30 记录字段补丁（人数/职业/等级/家族），等级为 u16 零扩展四字写。与 s13 四字段集一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFindRow@395": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqWaitGuildMatchingList"], "verdict": "一致", "diff": "旧季行 = 申请人名字+职业+等级（列绑定）", "evidence": "DataServer/EDSprotocol.cpp:4067"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqWaitGuildMatchingList"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4110"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GenerateGuildMatchingJoinList"], "verdict": "一致", "diff": "行 16B：name[11]+Class+Level(4B)，与主侧逐字段同", "evidence": "DataServer/DataServer/GuildMatching.cpp:333"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinListRecv"], "verdict": "一致", "diff": "旧季行含 guid/class/level", "evidence": "Server_Link/GuildMatching.cpp:431"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B090", "diff": "行体 = recB[0..10]+recB[31]+recB[32..35]"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/07 的 16B 申请行（申请人+职业+等级）。与 s13 JOIN_LIST 结构逐字段对应。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BrowsePageAsync@415": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "有差", "diff": "旧季走 IGC_GetGuildMatchingList 分页 SP，且空页 result=-1、总页数由独立 Count SP 给（S21 原版恒 0）", "evidence": "DataServer/EDSprotocol.cpp:3870"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList", "DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "有差", "diff": "同 s95（SP 分页 + 空页 -1）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3922"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListSearchRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GenerateGuildMatchingList"], "verdict": "一致", "diff": "旧季搜索支同样把分页窗口作用于过滤后下标、两支都回子码 0x00", "evidence": "DataServer/DataServer/GuildMatching.cpp:222"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv", "Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListSearchRecv"], "verdict": "一致", "diff": "旧季另有 IsMatchingEnabled 门（等价于主侧“表内有项”）", "evidence": "Server_Link/GuildMatching.cpp:161"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": "b7f0/bb30 同为 map A 全表 + 无符号窗口 + 空表总页数 1"},
+      "overall": "一致", "severity": "",
+      "note": "公会匹配列表分页浏览（9 行/页，变长回帧）。窗口式、总页数、回子码 0x00 与 s13/s16/原版全同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BrowseFilterMatches@470": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "一致", "diff": "旧季把关键字交给 SP（LIKE），匹配位置在库侧", "evidence": "DataServer/EDSprotocol.cpp:3946"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3998"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GenerateGuildMatchingList"], "verdict": "一致", "diff": "旧季 strstr(Text,SearchWord) 与主侧逐字节 IndexOf 同形；空串两侧都命中全部", "evidence": "DataServer/DataServer/GuildMatching.cpp:276"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListSearchRecv"], "verdict": "一致", "diff": "旧季用 FindString 大小写不敏感子串", "evidence": "Server_Link/GuildMatching.cpp:212"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BB30", "diff": "bb30 即 strstr(recA+0x0B, req+52)；主侧已改回字节级避免半 GBK 字漏配"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/01 的招募说明子串过滤（保留命中项）。与 s13/s16 及 bb30 的 strstr 语义逐字节等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RawCString@474": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "一致", "diff": "旧季天然以 char* 使用同一段字节", "evidence": "DataServer/EDSprotocol.cpp:3946"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingListSearchWord"], "verdict": "一致", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3998"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingListSearchRecv"], "verdict": "一致", "diff": "旧季直接传 lpMsg->SearchWord", "evidence": "DataServer/DataServer/GuildMatching.cpp:405"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListSearchRecv"], "verdict": "一致", "diff": "旧季传 lpMsg->SearchWord", "evidence": "Server_Link/GuildMatching.cpp:212"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BB30", "diff": "等价于 C 的 char*（截到首个 NUL）"},
+      "overall": "一致", "severity": "",
+      "note": "取到首个 NUL 的原始字节，复现 char* 语义供子串匹配。旧季同字段天然如此，无差异。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildBrowseRow@488": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "有差", "diff": "旧季行字段来自 SP 结果列（identNo/GuildName/Memo/…），无公会表扫描尾 dword", "evidence": "DataServer/EDSprotocol.cpp:3878"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGuildMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:3930"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GenerateGuildMatchingList"], "verdict": "一致", "diff": "旧季行 = Text[41]+Name[11]+GuildName[9]+数值区；主侧同序但 GuildName 已加宽，尾 dword 为原版新增", "evidence": "DataServer/DataServer/GuildMatching.cpp:224"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingListRecv"], "verdict": "一致", "diff": "旧季逐字段同 s13，尾 dword 无", "evidence": "Server_Link/GuildMatching.cpp:165"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B7F0", "diff": "行段搬迁与 b7f0 行构造逐段对，[224..227] 取公会表 +0x84"},
+      "overall": "一致", "severity": "",
+      "note": "0xE4 浏览行组装（说明/申请人/公会名/数值区 + 行尾均值 dword）。字段序与 s13/s16/原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterAsync@505": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "有差", "diff": "旧季走 IGC_InsertGuildMatchingList 落库且恒 result=0；S21 原版为纯内存注册 + 重名 -1", "evidence": "DataServer/EDSprotocol.cpp:4022"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4078"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertRecv"], "verdict": "一致", "diff": "旧季同样：命中 -1 直接回帧、未命中建记录 upsert 后回 0，且零持久化", "evidence": "DataServer/DataServer/GuildMatching.cpp:415"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertRecv"], "verdict": "一致", "diff": "旧季改 Guild 对象匹配开关并排队落库（本季原版无库写，经 profile 证实 nsq=0）", "evidence": "Server_Link/GuildMatching.cpp:242"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": ""},
+      "overall": "一致", "severity": "",
+      "note": "0x28/02 公会匹配注册：按公会名查 map A，重名回 -1，否则建 0xE0 记录 upsert 并回 0。与 s13/原版同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildRecAFromReq02@533": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "有差", "diff": "旧季逐列写 SP 参数，不做内存记录散布", "evidence": "DataServer/EDSprotocol.cpp:4022"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4078"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertRecv"], "verdict": "一致", "diff": "旧季逐字段填 GUILD_MATCHING_INFO（Name/Text/GuildName/人数/职业/等级/类型/Gens），主侧填同一集合的加宽版；BoardNumber 旧季显式置 0、主侧由请求段带入", "evidence": "DataServer/DataServer/GuildMatching.cpp:438"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertRecv"], "verdict": "一致", "diff": "同一字段集合", "evidence": "Server_Link/GuildMatching.cpp:242"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": "HIWORD 半字写的真落点已按 A/B 定为 rec[62..63]，与 s13 字段序自洽"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/02 的 0xE0 记录散布建块。字段集合与 s13 匹配信息结构一一对应（公会名/说明/人数/职业/等级/类型）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UnregisterCharAsync@570": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "有差", "diff": "旧季按 GuildNumber 走 SP 删除，并对等待队列逐人发 result=3 通知（S13/S16/原版为 2）", "evidence": "DataServer/EDSprotocol.cpp:4042"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4100"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingCancelRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::RemoveGuildMatchingJoinInfoNotifyAll"], "verdict": "一致", "diff": "同序：未命中 -1；命中先删表回 0，再遍历申请表按公会名匹配逐个通知 type=2", "evidence": "DataServer/DataServer/GuildMatching.cpp:467"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingCancelRecv", "Server_Link/GuildMatching.cpp::GuildMatching::RemoveGuildMatchingJoinInfoNotifyAll"], "verdict": "一致", "diff": "旧季以 GuildID 匹配", "evidence": "Server_Link/GuildMatching.cpp:286"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B710", "diff": "b710 通知 type 为常量 2、载荷取 recB+0x0B，与主侧一致"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/03 注销公会匹配条目：删 map A、回 56B，再扫 map B 按公会名向各申请人 GS 发 0x280009。与 s13 全同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::EraseKickAsync@616": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "有差", "diff": "旧季查重/插入全走等待队列 SP，失败多一态 -4；等级职业门控在库侧，DS 不判", "evidence": "DataServer/EDSprotocol.cpp:4114"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqJoinGuildMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4166"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinInsertRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifyMasterSend"], "verdict": "一致", "diff": "旧季两门（公会不在/申请人已存在）与主侧一致；等级区间门为本版新增，旧季仅随记录携带 LevelRange", "evidence": "DataServer/DataServer/GuildMatching.cpp:499"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinInsertRecv"], "verdict": "一致", "diff": "旧季另以 IsMatchingEnabled 作门（等价于公会项存在）", "evidence": "Server_Link/GuildMatching.cpp:317"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004BE90", "diff": "四门（mapA 缺/mapB 有/lvl<min/max<lvl）与记录建法逐条对上"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/04 提交入会申请：四道门控后建 36B recB 入 map B、回 48B，再经 map C 向会长 GS 发 0x28000A。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UnregisterEntryAsync@678": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelJoinGuildMatching"], "verdict": "有差", "diff": "旧季无“条目不存在”判定，SP 执行失败才回 -1（等价性弱）", "evidence": "DataServer/EDSprotocol.cpp:4163"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqCancelJoinGuildMatching"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4211"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinCancelRecv"], "verdict": "一致", "diff": "同序：未命中 -1，命中删除回 0，并回显 flag", "evidence": "DataServer/DataServer/GuildMatching.cpp:541"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinCancelRecv"], "verdict": "一致", "diff": "旧季按 name 查后删", "evidence": "Server_Link/GuildMatching.cpp:355"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B530", "diff": ""},
+      "overall": "一致", "severity": "",
+      "note": "0x28/05 撤销入会申请：按申请人名字查 map B，命中删除回 0、未命中回 -1，回帧带 flag。与 s13 同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::VerifyEntryAsync@700": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "有差", "diff": "旧季多六道库侧校验（已在公会 -4 / 状态不符 -3 / 无公会 -6 / 家族不符 -5 / SP 失败 -2），且成功后写等待状态", "evidence": "DataServer/EDSprotocol.cpp:4184"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqAllowJoinGuildMatching"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4240"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinAcceptRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季同样三态：双表未命中 -1；在线表命中→0 并通知；未命中→1 且删申请", "evidence": "DataServer/DataServer/GuildMatching.cpp:571"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinAcceptRecv"], "verdict": "一致", "diff": "S16 与主侧极性完全同（找不到角色→1+删，在线→0+通知）", "evidence": "Server_Link/GuildMatching.cpp:375"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004C0D0", "diff": "type=2-(req[43]!=0)，与主侧一致"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/06 处理入会申请：公会+申请双命中后经目录定向通知（type 2/1），目录缺失则回 1 并删申请。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::NotifyViaDirectoryAsync@743": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "有差", "diff": "旧季经好友表取角色所在服务器（ExDBGetIndexByCode），归属与主侧 map C 不同源", "evidence": "DataServer/EDSprotocol.cpp:4085"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqDelMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4120"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季以 CharacterInfo.GameServerCode → FindServerByCode，等价于 map C + 槽表", "evidence": "DataServer/DataServer/GuildMatching.cpp:696"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::DGGuildMatchingNotifySend"], "verdict": "一致", "diff": "旧季直接走角色连接；连接不在线即不发（等价）", "evidence": "Server_Link/GuildMatching.cpp:499"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004C0D0", "diff": "map C 未命中静默返回、按 ServerCode 匹配 GS 槽发送，与主侧一致"},
+      "overall": "一致", "severity": "",
+      "note": "按名字查目录取 ServerCode 定向发 0x280009；目录缺失即静默。与 s13/s16 的通知发送职责同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::FindEntryByName3Async@768": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqWaitGuildMatchingList"], "verdict": "有差", "diff": "旧季走 IGC_GetWaitGuildMatching 且以 GuildNumber 过滤、上限 80 条", "evidence": "DataServer/EDSprotocol.cpp:4061"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqWaitGuildMatchingList"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4110"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinListRecv", "DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GenerateGuildMatchingJoinList"], "verdict": "一致", "diff": "旧季 _stricmp(申请项 GuildName, 请求公会名) 全表出 16B 行，主侧同（无 80 条上限）", "evidence": "DataServer/DataServer/GuildMatching.cpp:321"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinListRecv"], "verdict": "一致", "diff": "旧季以 GuildID 等值过滤", "evidence": "Server_Link/GuildMatching.cpp:415"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B090", "diff": "已归位到 map B（旧注误挂 map A），与 s13 申请表一致"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/07 列出某公会的入会申请：遍历 map B 按公会名相等出 16B 行，回帧带命中数。与 s13 同。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::QueryEntryAsync@800": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetWaitStateListGuildMatching"], "verdict": "有差", "diff": "旧季走等待状态 SP，结果集字段与库侧状态机绑定", "evidence": "DataServer/EDSprotocol.cpp:4061"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetWaitStateListGuildMatching"], "verdict": "有差", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4110"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinInfoRecv"], "verdict": "一致", "diff": "旧季未命中回 -2，命中回 GuildName[9]+GuildMasterName[11]=20B，与主侧 recB[11..30] 逐字段同", "evidence": "DataServer/DataServer/GuildMatching.cpp:646"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinInfoRecv"], "verdict": "一致", "diff": "旧季另在公会缺失时也回 -2（主侧公会项由 map B 记录内联，等价）", "evidence": "Server_Link/GuildMatching.cpp:444"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004B090", "diff": "修前越界写 frame[72] 已修，72B 恒回"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/08 查申请详情：按申请人名字查 map B，命中回 20B 公会名+会长名，未命中回 -2。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::PatchRecord@825": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5/S12 无 0x28/0x30 支；成员数变更由库侧 UpdateGuildMatchingMemberCount 维护", "evidence": "DataServer/EDSprotocol.cpp:1863"},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同 s95", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1891"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertSaveRecv"], "verdict": "一致", "diff": "旧季同样：公会项缺失直接 return，不回帧", "evidence": "DataServer/DataServer/GuildMatching.cpp:676"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertSaveRecv"], "verdict": "一致", "diff": "旧季另同步申请项 class/level/name（原版无此腿）", "evidence": "Server_Link/GuildMatching.cpp:476"},
+      "native": {"verdict": "一致", "evidence": "ds_decomp.json#sub_14004AA20", "diff": "case 0x30 无 send 调用，与主侧“无回帧”一致"},
+      "overall": "一致", "severity": "",
+      "note": "0x28/0x30 同步匹配记录里的公会快照（人数/职业/等级/家族），未命中静默、恒无回帧。与 s13 同。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 33, "一致": 33, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

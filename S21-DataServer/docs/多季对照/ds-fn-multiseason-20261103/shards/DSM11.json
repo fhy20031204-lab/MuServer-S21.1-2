@@ -1,0 +1,907 @@
+{
+  "batch": "DSM11",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::HandleReadAsync@86": {
+      "s95": {
+        "keys": [
+          "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 只在 E 协议(0x19 面向客户端)做「看币数+无行建 T_LuckyCoin」一支，无 01/02 两支；表名与金币字段宽(short)不同属跨代帧宽差。",
+        "evidence": "DataServer/Eprotocol.cpp:495"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5 血缘，仅行号后移；仍是单支查看，无 01/02。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:498"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinRegisterRecv@64",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinExchangeRecv@94"
+        ],
+        "verdict": "一致",
+        "diff": "同三条 SELECT、仅 00 自动 INSERT、无回帧差；S13 无最短帧长度门，我方多加一层属安全网。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:25"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无 LuckyCoin/0x1A 职责（grep lucky/entrylimit/droplimit 于 参考-S16-Legend\\Server_Link 零命中）。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:56040-56095 (sub_140056580) + ds_headmap_full.json:1153-1171",
+        "diff": "原版 00 支 SELECT*→无行 INSERT VALUES('%s',0)→INSERT 失败置 [32]=1、缺列 -1、发 0x28；01/02 两支的 SELECT * 内联在分发器 ds_decomp.json:7864-7865。我方按 sub 精确分派并加 32/33/36 最短帧门（原版不判长），属更严。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按 sub 分派读 LuckyCoin 计数，仅 00 自动建行、01/02 只读；回帧三形。与原版 sub_140056580 与 S13 三分支同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::HandleWriteAsync@146": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 的 LuckyCoin 只有客户端侧 0x19 查看/0x18 登记（Eprotocol.cpp:495/:536），DS 侧无加/扣币计数落库支。",
+        "evidence": "DataServer/Eprotocol.cpp:536"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同族仅查看/登记，无 0x1A/30·31 落库支。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:498"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinAddCountSaveRecv@124",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinSubCountSaveRecv@141"
+        ],
+        "verdict": "一致",
+        "diff": "同 SELECT→无行 INSERT/有行 UPDATE、无回帧。S13 扣币支 INSERT 串 2 个占位符配 3 个实参（旧季 bug，不影响判定）。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:124"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#FUN_1400296e0（内联 0x1A 写支，SQL 见 ds_decomp.json:7859-7863）",
+        "diff": "原版写支内联在分发器（卡片未给 helper，按分发器体取证）：SELECT LuckyCoin→无行 INSERT('%s',%d)→有行 UPDATE LuckyCoin=%d，与我方两条分支逐句对应；两支均无回帧。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x1A/30 加币、31 扣币：先读现值，无行分别建请求值/建 0，有行算新值 UPDATE，无回帧。与原版内联支同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ParseAccountId@199": {
+      "s95": {
+        "keys": [
+          "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 用 szUID 11B 并补尾 0，等价。",
+        "evidence": "DataServer/Eprotocol.cpp:505"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同族。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:508"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25"
+        ],
+        "verdict": "一致",
+        "diff": "直接取 lpMsg->account，同为定长 ASCII 裁 NUL。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:33"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:56042/56053 (puVar1 = param_2+0xc 作 SELECT 的 %s 实参)",
+        "diff": "账号取偏移 12 的定长串，与我方 Slice(12,11) 一致；GBK 解码只影响日志与参数值文本，等价。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "纯解析：帧内偏移 12 取 11B 账号并裁尾 NUL。四侧同位、同语义。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler.WriteRequest::WriteRequest@202": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季以裸 C 结构传参，无此载体类型。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinAddCountSaveRecv@124"
+        ],
+        "verdict": "一致",
+        "diff": "S13 用 SDHP_LUCKY_COIN_ADD/SUB_COUNT_SAVE_RECV 承载同两个字段（account + 数额）。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:129"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#FUN_1400296e0（ds_decomp.json:7859-7863 的 %s/%d 两实参）",
+        "diff": "纯载体（record 构造），无独立行为。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "写支解析结果的载体 record（账号+数额）；纯载体，按口径默认一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ParseWriteRequest@205": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 DS 侧写支可配。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 DS 侧写支可配。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinAddCountSaveRecv@124",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinSubCountSaveRecv@141"
+        ],
+        "verdict": "一致",
+        "diff": "S13 由结构体字段直取，我方按偏移 12/24 取，语义同为「账号 + 一个 i32 数额」。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:126"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:28756(FUN_1400296e0 内联 0x1A 写支) + ds_decomp.json:7859-7863",
+        "diff": "原版以 (char*)/int 两个实参喂 %s/%d，字段集与个数一致。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "写支解析：账号@12(11B) + 数额 i32@24，供加/扣币两支使用。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ComputeNext@212": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无加/扣币算值支。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinAddCountSaveRecv@124",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinSubCountSaveRecv@141"
+        ],
+        "verdict": "一致",
+        "diff": "S13 加币 >0x7FFFFFFF 封顶、扣币 Sub>LuckyCoin 归 0，与我方 (long) 求和后钳 int.Max / amount<=current 逐式相同。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:136"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#FUN_1400296e0（ds_decomp.json:7859-7862 的 UPDATE LuckyCoin=%d 由两支各自算值）",
+        "diff": "两支各自的算值与封顶/归零在原版 SQL 实参上可证；我方用 long 中间量避免溢出回绕，属更严。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "加币封顶 int.Max、扣币不足归 0 的纯算值；与 S13 两条表达式逐项对应。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::ReadLuckyCoin@221": {
+      "s95": {
+        "keys": [
+          "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 走 GetAsInteger(\"LuckyCoin\")，无「缺列 -1」哨兵；哨兵取自原版，属跨代取值面差。",
+        "evidence": "DataServer/Eprotocol.cpp:516"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同上。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:519"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25"
+        ],
+        "verdict": "一致",
+        "diff": "S13 GetAsInteger 无缺列 -1 支。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:56"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:56058-56072（列名循环未命中 ⇒ local_24 = 0xffffffff）",
+        "diff": "原版按列名遍历结果元数据、找不到即 -1；我方按列名取序、缺列返 -1 等价；NULL→0 属已接受取值口径。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名读 LuckyCoin，缺列给 -1 哨兵、NULL 给 0；与原版列名查找支同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::BuildReadFrame@233": {
+      "s95": {
+        "keys": [
+          "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "S9.5 回帧为 0x19 客户端帧（回显 iIndex+szUID、金币为 short），且无 01/02 帧形；跨代帧宽/字段名不同按口径不判差。",
+        "evidence": "DataServer/Eprotocol.cpp:500"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:503"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinRegisterRecv@64",
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinExchangeRecv@94"
+        ],
+        "verdict": "一致",
+        "diff": "S13 三帧同样回显 index/account、01 回 slot、02 回 TradeCoin、都带 result 与 LuckyCoin 整型；我方 00 的 [32] 表示 INSERT 失败、01/02 的 [32] 表示无行，与 S13 两支 result 的置位条件分别吻合。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:29"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:56041-56052/56094（0x38 / 长度 0x28 / 0xF9 / [8]=0x1A / 回显 10..31 / [32]/[36] / 发 0x28）",
+        "diff": "00 支逐字节坐实；01/02 两支在分发器内联（ds_decomp.json:7864-7865 两条 SELECT *），帧宽 40/40/48 与 S13 三帧字段集互证。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "三种读回帧（00/01=40B、02=48B）的回显、有无行/INSERT 失败标志与金币整型摆放；与原版 00 支字节级同形。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLuckyCoinHandler.cs::CLuckyCoinHandler::WriteI32@271": {
+      "s95": {
+        "keys": [
+          "DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "旧季靠结构体字段赋值，无独立写入原语；纯载体。",
+        "evidence": "DataServer/Eprotocol.cpp:516"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/Eprotocol.cpp::::EGAnsLuckyCoinInfo"
+        ],
+        "verdict": "一致",
+        "diff": "同上。",
+        "evidence": "DataServer/DataServer/Eprotocol.cpp:519"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/LuckyCoin.cpp::CLuckyCoin::GDLuckyCoinCountRecv@25"
+        ],
+        "verdict": "一致",
+        "diff": "S13 以 pMsg.LuckyCoin = 整型赋值，等价。",
+        "evidence": "DataServer/DataServer/LuckyCoin.cpp:56"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:56064/56072/56091 (local_24 为 int 槽)",
+        "diff": "小端 i32 落 [36]/[40]，与原版 int 局部量入帧一致。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "帧内写 4 字节小端整数的私有助手，纯载体。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::FoldRulesFirstWins@169": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归属差异：S9.5 DS 源码无掉落限额表（grep droplimit/entrycount/evententry 于 zSources\\DataServer 零命中）；IGCN 侧仅有 IGC_ItemDropCountLimit_Data 配置条目名，非 DS 装载职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归属差异：S12 DataServer 亦无该表/该装载职责。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归属差异：S13 DataServer 一功能一类，无掉落限额类。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责（grep droplimit 零命中）。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json:101-122 + ds_all_functions.c:51478-51481",
+        "diff": "原版装载尾（FUN_14004f680 的 map 入树判据，ds_all_functions.c:51281-51332）本轮未逐行复核；判据来自闸门侧按单一 DropType 取键（piVar10 字段来自一个规则节点）。first-wins 与原版 std::map 语义同向，若复核发现为 last-wins 需回改折叠方向。 ；装载尾 map 的折叠方向已定案：ds_all_functions.c:51281-51332 是 std::map 的 lower_bound + \"仅当键不存在才插入\"（`:51301` 条件 `末端标记 || local_1b8 < node->key` 才走分配与 FUN_1400090a0 插入），等价于 map::insert ⇒ **first-wins（重复键保留先到者）**，与主侧折叠方向一致，不需回改。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "把逐条 ItemList 按 DropType 折叠成 map（同键后到整条丢弃）。旧季 DS 无此职责，属本季 DS 侧装载。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::ShouldDiscardDuplicateRule@184": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无掉落限额装载职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json:101-122",
+        "diff": "判据的纯函数化（键已存在 ⇒ 丢弃）；同 FoldRulesFirstWins，装载尾入树判据未逐行复核。 ；装载尾 map 的折叠方向已定案：ds_all_functions.c:51281-51332 是 std::map 的 lower_bound + \"仅当键不存在才插入\"（`:51301` 条件 `末端标记 || local_1b8 < node->key` 才走分配与 FUN_1400090a0 插入），等价于 map::insert ⇒ **first-wins（重复键保留先到者）**，与主侧折叠方向一致，不需回改。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "重复 DropType 是否丢弃的纯判据，服务于 first-wins 折叠。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsBlockedCoreAsync@236": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "归属差异：S9.5 DS 无 DropCount 记账；该职责在 IGCN 血缘属 GS/配置侧，不算漏实现。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 DataServer 无掉落限额支。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:51470-51525 (FUN_1400506c0)",
+        "diff": "八键 SELECT/INSERT/UPDATE 与判定次序逐句对应（含两处原版怪癖：Luck 物品跳过规则 IsLuck 校验、计数键用规则值而仅 IsSocket 用实际有无孔）。我方多两处且更严：SemaphoreSlim 串行化读改写、生产路径 failClosedOnDbError（DB 异常/affected==0 抛错回拦截帧，原版异常即放行）。另原版 UPDATE 的 DropType 实参用 param_2 而 SELECT 用 uVar11（原生不一致，我方两支同键），属旧实现瑕疵仅记此。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0x07 掉落闸门：匹配规则→硬拦判据→查 DropCount→无行建行放行→未超限自增放行→否则拦。与原版 sub_1400506C0 同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::FallsIntoFirstCountBranch@356": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无该表记账。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:51482-51484（cVar3=='\\0' || SQLFetch==100 ⇒ INSERT … DropCount=1）",
+        "diff": "原版把「ExecQuery 失败」与「无行」并成同一条建行支，我方以纯判据复刻；随后 return 0 放行亦同（:51522）。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "判据：SELECT 异常或查无行都必须走首次计数建行支，与原版两支合并一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsHardBlock@363": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无掉落限额。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:51470-51474（piVar10[7] < 1 ⇒ LAB_140050ac5 uVar7=1）",
+        "diff": "命中规则但 MaxDrop<1 一律拦、且连 SELECT 都不发，与原版同。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "纯判据：MaxDrop<1 ⇒ 硬拦，不发库查询。与原版闸门首支一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::AllowsDropAndIncrements@370": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无掉落限额。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:51513-51517（piVar10[7] <= iVar12 ⇒ 拦；否则 UPDATE DropCount+=1）",
+        "diff": "MaxDrop>DropCount 才放行并自增，与原版同；原版缺列哨兵 iVar12=-1(:51509) 使缺列时放行，我方仅在 hasRow 时取列值，方向相同。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "纯判据：剩余额度是否放行并自增。与原版闸门末支一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::IsDueForReset@405": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无 DropCount 周清零职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_headmap_full.json:101-122（ItemDropLimit 表侧）+ ds_all_functions.c:21362 区间的 10s 定时块",
+        "diff": "原版定时块先判「今日已清标志 != 1」才发 UPDATE；本轮未逐行复核该定时器体（我方注释引 ds_all_functions.c:21362），判据按已坐实的表键与幂等 SQL 方向下。 ；装载尾 map 的折叠方向已定案：ds_all_functions.c:51281-51332 是 std::map 的 lower_bound + \"仅当键不存在才插入\"（`:51301` 条件 `末端标记 || local_1b8 < node->key` 才走分配与 FUN_1400090a0 插入），等价于 map::insert ⇒ **first-wins（重复键保留先到者）**，与主侧折叠方向一致，不需回改。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "纯判据：本日到期且今日未清 ⇒ 需要送清零 UPDATE。归属为本季 DS 定时块。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/ItemDropLimitTable.cs::ItemDropLimitTable::ShouldKeepResetDone@415": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季 DS 无周清零职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:21363-21368（原版发完 UPDATE 不判返回值，无条件置 1）",
+        "diff": "有意偏离并已登记：我方只在 UPDATE 成功才保留标志，失败回滚为未清、下个 10s tick 重试。方向为更严（清零 SQL 幂等，多试只补回配额），按已接受口径不升格为有差。 ；装载尾 map 的折叠方向已定案：ds_all_functions.c:51281-51332 是 std::map 的 lower_bound + \"仅当键不存在才插入\"（`:51301` 条件 `末端标记 || local_1b8 < node->key` 才走分配与 FUN_1400090a0 插入），等价于 map::insert ⇒ **first-wins（重复键保留先到者）**，与主侧折叠方向一致，不需回改。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "清零标志收口判据（成功才保留）；对原版无条件置 1 的加固偏离，后果方向优于原版。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::HandleReadAsync@96": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 的 DS 源码完全没有活动入场次数职责（grep entrycount/evententry 于 zSources\\DataServer 仅命中 DbgHelp.h 噪声）⇒ 该支属 S12 相对 S9.5 新增的 13 支之一。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqEventEntryCount"
+        ],
+        "verdict": "一致",
+        "diff": "S12 走 0xEE/00、按 Name 对 IGC_EventEntryCount 做 COUNT(*) 聚合（6 类、DATEDIFF 当日窗、受 g_DSBattleCoreEnable 门、无有无行标志）；本季改为 EventEntryLimit 宽行 + CharacterIndex 键 + 8 列 + 标志字节。业务动作（把各活动入场次数答复给 GS）同，机制按 native 换代。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6902"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 DataServer 无入场限额类（grep entrylimit/evententry 零命中）。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责（grep evententry/entrylimit 零命中）。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42998 + ds_headmap_full.json:2893-2916 (sub_140045170)",
+        "diff": "原版 SELECT * FROM EventEntryLimit WHERE CharacterIndex=%I64d、逐列按名取值、无条件发 28B 帧；我方另加 40B 最短帧门（原版不判长），属更严。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xEC/00 读入场限额：按角色索引取宽行八列并回 28B 帧；有行/无行/库故障三态归一后仍照发帧。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::DecideReadOutcome@165": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无该职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqEventEntryCount"
+        ],
+        "verdict": "一致",
+        "diff": "S12 用 memset 全 0 作默认、取不到即为 0，同样把「无数据」归一成零答复，只是没有有无行标志位。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6908"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42998（ExecQuery 失败与 SQLFetch==100 并成一支，发送在 if/else 之外）",
+        "diff": "原版无行/失败支不给八个字节赋值（未初始化栈），我方按已接受口径清 0；GS 收帧侧以 [16] 标志门控，观测终态等价，不升格为差。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "三态归一判据：有行回实测八列，无行与库故障都归为 flag=0 + 全 0 并继续发帧（照原版 fail-open 方向）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::HandleSaveAsync@172": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 既无读也无写入场次数支。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 只有 0xEE 读计数支，无「按 EventType 单列写回 + 无行先建行」的保存职责 ⇒ 本支属本季新增（native 有，非我方多实现）。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:1122"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:43170-43222 (sub_140045650)",
+        "diff": "原版 SELECT Name→无行 INSERT 八列+CharacterIndex→按 EventType 0..7 单列 UPDATE→未知类型打 [GDEventEntryLimitSaveRecv] EventType Unk，与我方逐句同（含同一列名表与同一日志文本）；发行 schema 缺 EntryMazeOfDimensions 使 INSERT 成死支，两侧同形、属原版行为，非我方缺陷。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xEC/01 保存入场次数：存在性检查→建行播种全 0→按 EventType 单列写回，无回帧。与原版同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::ReadEntry@236": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无该职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqEventEntryCount"
+        ],
+        "verdict": "一致",
+        "diff": "S12 取 COUNT(*) 别名列为整数塞进 BYTE，无「缺列 0xFF」哨兵；0xFF 哨兵与 0..255 收敛取自原版列名查找失败支。",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6917"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42998 起的列块（每块尾 local_3x = 0xff 的缺列兜底）",
+        "diff": "缺列→0xFF 与原版同；「列存在但 NULL 也回 0xFF」是我方多加的判支（建库脚本这八列 int NULL DEFAULT 0，正常写不落 NULL），方向与缺列一致，属安全网。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取单列并压成字节：缺列/NULL/转换失败给 0xFF，>255 收敛 255、负值给 0，避免整帧被异常带走。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler.SaveRequest::SaveRequest@255": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无对应结构体，纯载体。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 仅有 PMSG_REQ_EVENTENTRY_INFO（Name+UserIndex），无保存请求载体。",
+        "evidence": "DataServer/DataServer/DSprotocol.h:4022"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:43170-43222（%s/%d/%I64d 三型实参所需字段集）",
+        "diff": "纯载体（record 构造），按口径默认一致。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "保存请求的载体（Name/EventType/Count/CharacterIndex），与原版 SQL 实参所需字段同集。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::ParseSaveRequest@261": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无该职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S12 无保存支，故无此解析。",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:43177（INSERT 的 '%s' + 八个 %d + %I64d）/:43187-43222（单列 UPDATE 的 %d 与 %I64d）",
+        "diff": "四字段（角色名/事件类型/计数/角色索引）与原版 SQL 实参一一对应；EventType 与 Count 按单字节取，原版同样以字节入 %d。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xEC/01 解析：Name@16(11B)、EventType@27、Count@28、CharacterIndex i64@32。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventEntryLimitHandler.cs::CEventEntryLimitHandler::BuildReadFrame@274": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 无该职责。",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqEventEntryCount"
+        ],
+        "verdict": "一致",
+        "diff": "S12 回帧同样回显 UserIndex + 一串入场次数，但为 0xEE/00、6 个计数、无有无行标志字节 ⇒ 跨代帧宽与字段名不同，按口径不判差。",
+        "evidence": "DataServer/DataServer/DSprotocol.h:4029"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无该职责。",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S16 无该职责。",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_all_functions.c:42998 起的 local_48 帧与尾FUN_1400772f0(...,0x1c)",
+        "diff": "28B 帧：[0]=0x38、[1..4]=28、[5]=0xF9、[8]=0xEC、[12..15] 回显、[16] 有无行标志、[17..24] 八列；[10..11] 原版未赋值 ⇒ 我方留 0（已接受口径）。"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xEC/00 三态共用同一 28B 帧形，回显请求 DWORD、有无行标志与八列 Entry。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 24,
+    "一致": 24,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 0,
+    "证据不足": 0
+  }
+}

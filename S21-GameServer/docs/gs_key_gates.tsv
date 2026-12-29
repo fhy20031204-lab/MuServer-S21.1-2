@@ -1,0 +1,540 @@
+# 键槽 -> 原生读者数 / 分类（entry-gate = 读者在函数首部）
+key	cfg_disp	slot_va	readers	entry_readers	kind	first_site	first_insn
+ServerMaxUserNumber	0x0EDB4	0x1444D42A4	8	0	conditional	0x140299e43	mov ecx, dword ptr [rip + 0x423a45b]
+IsBattleCoreServer	0x0EDB8	0x1444D42A8	97	2	entry-gate	0x14001d310	cmp dword ptr [rip + 0x44b6f91], 0
+IsMarketServer	0x0EDC8	0x1444D42B8	6	0	conditional	0x14001d319	cmp dword ptr [rip + 0x44b6f98], 0
+IsArcaWarServer	0x0EDCC	0x1444D42BC	36	1	entry-gate	0x14001d307	cmp dword ptr [rip + 0x44b6fae], 0
+IsInstanceServer	0x0EDD0	0x1444D42C0	94	2	entry-gate	0x14001d322	cmp dword ptr [rip + 0x44b6f97], 1
+MainChecksum	0x0EE70	0x1444D4360	1	1	entry-gate	0x14041be6a	cmp dword ptr [rip + 0x40b84ef], 0
+AntiSpeedEnable	0x0EE74	0x1444D4364	1	0	conditional	0x1402bbc81	cmp dword ptr [rip + 0x42186dc], 0
+CloseGameServerSaveData	0x0EE78	0x1444D4368	1	0	conditional	0x1403602ab	cmp dword ptr [rip + 0x41740b6], 1
+MaxItemOption	0x0EE7C	0x1444D436C	7	0	conditional	0x140380f1d	mov ecx, dword ptr [rip + 0x4153449]
+MaxWorkerThread	0x0EE80	0x1444D4370	2	0	conditional	0x14048d909	cmp edi, dword ptr [rip + 0x4046a61]
+PersonalCodeCheck	0x0EE84	0x1444D4374	4	0	conditional	0x1403654fc	cmp dword ptr [rip + 0x416ee72], ebx
+PersonalCodeChange	0x0EE88	0x1444D4378	5	0	conditional	0x1402b8333	mov eax, dword ptr [rip + 0x421c03f]
+MaxPacketPerSecond	0x0EF54	0x1444D4444	1	0	conditional	0x14048ddf7	mov edx, dword ptr [rip + 0x4046647]
+MaxPacketPerSecondBannedSwitch	0x0EF58	0x1444D4448	1	0	conditional	0x14048e1c3	cmp dword ptr [rip + 0x404627e], 1
+WriteChatLog	0x0EE28	0x1444D4318	0	0	no-reader		
+WriteCommandLog	0x0EE2C	0x1444D431C	0	0	no-reader		
+WriteTradeLog	0x0EE30	0x1444D4320	0	0	no-reader		
+WriteConnectLog	0x0EE34	0x1444D4324	0	0	no-reader		
+WriteHackLog	0x0EE38	0x1444D4328	0	0	no-reader		
+WriteCashShopLog	0x0EE3C	0x1444D432C	0	0	no-reader		
+WriteChaosMixLog	0x0EE40	0x1444D4330	0	0	no-reader		
+WriteAntiHackLog	0x0EE44	0x1444D4334	6	0	conditional	0x14018c207	cmp dword ptr [rip + 0x4348126], 1
+WriteItemOptionLog	0x0EE48	0x1444D4338	0	0	no-reader		
+WriteProtocolDebug	0x0EE4C	0x1444D433C	1	0	conditional	0x1404162fe	cmp dword ptr [rip + 0x40be037], 0
+UseControlIP	0x0EE8C	0x1444D437C	1	1	entry-gate	0x14048ef44	cmp dword ptr [rip + 0x4045431], 1
+AutoBanCheat	0x0EE90	0x1444D4380	1	0	conditional	0x1402bc2ac	cmp dword ptr [rip + 0x42180cd], 1
+SendGlobalPostInCheatDetection	0x0EE94	0x1444D4384	3	0	conditional	0x1402bc118	cmp dword ptr [rip + 0x4218265], 1
+SpecialAntihackEnabled	0x0EE98	0x1444D4388	3	0	conditional	0x1402bc0ba	cmp dword ptr [rip + 0x42182c7], 1
+ToleranceValueChainDriver	0x0EE9C	0x1444D438C	1	0	conditional	0x1402bc0c7	mov eax, dword ptr [rip + 0x42182bf]
+ToleranceValueBeastUppercut	0x0EEA0	0x1444D4390	1	0	conditional	0x1402bc177	mov eax, dword ptr [rip + 0x4218213]
+ToleranceValueDragonSlayer	0x0EEA4	0x1444D4394	1	0	conditional	0x1402bc226	mov eax, dword ptr [rip + 0x4218168]
+ToleranceValueDarkSide	0x0EEA8	0x1444D4398	0	0	no-reader		
+AntihackGlobalAnnounceCheater	0x0EEAC	0x1444D439C	1	0	conditional	0x1404b055b	cmp dword ptr [rip + 0x4023e3a], 1
+AntihackDisconnectCharacter	0x0EEB0	0x1444D43A0	1	0	conditional	0x1404b0613	cmp dword ptr [rip + 0x4023d86], 1
+AntihackBanCharacter	0x0EEB4	0x1444D43A4	1	0	conditional	0x1404b05d8	cmp dword ptr [rip + 0x4023dc5], 1
+AntihackBanHardwareId	0x0EEB8	0x1444D43A8	1	0	conditional	0x1404b05f8	cmp dword ptr [rip + 0x4023da9], 1
+AntihackOnMoveDistanceX	0x0EEBC	0x1444D43AC	2	0	conditional	0x14041d0a3	mov r8d, dword ptr [rip + 0x40b7302]
+AntihackOnMoveDistanceY	0x0EEC0	0x1444D43B0	1	0	conditional	0x14041d302	mov r8d, dword ptr [rip + 0x40b70a7]
+AntihackMoveDistanceOnWalk	0x0EEC4	0x1444D43B4	1	0	conditional	0x1402bd2ad	mov r15d, dword ptr [rip + 0x4217100]
+AntihackMoveDistanceOnWalkTolerance	0x0EEC8	0x1444D43B8	1	0	conditional	0x1402bd378	cmp ebp, dword ptr [rip + 0x421703a]
+AntihackOnTeleportDistanceX	0x0EECC	0x1444D43BC	1	0	conditional	0x14041c218	mov r9d, dword ptr [rip + 0x40b819d]
+AntihackOnTeleportDistanceY	0x0EED0	0x1444D43C0	1	0	conditional	0x14041c246	mov r9d, dword ptr [rip + 0x40b8173]
+MonitorRunTimeStatus	0x0EE24	0x1444D4314	0	0	no-reader		
+SetItemAcceptHarmonySwitch	0x0EF68	0x1444D4458	1	0	conditional	0x14024ad59	cmp dword ptr [rip + 0x42896f8], r14d
+GameMasterAnnouncementSwitch	0x0EF6C	0x1444D445C	1	0	conditional	0x14034a509	cmp dword ptr [rip + 0x4189f4c], 1
+GameMasterAnnouncementLevel	0x0EF70	0x1444D4460	1	0	conditional	0x14034a516	mov r8d, dword ptr [rip + 0x4189f43]
+UserAnnouncementSwitch	0x0EF74	0x1444D4464	1	0	conditional	0x14034a628	cmp dword ptr [rip + 0x4189e35], 1
+HappyNewYears	0x0EF78	0x1444D4468	1	0	conditional	0x1403ee15c	cmp dword ptr [rip + 0x40e6305], 1
+MerryChristmas	0x0EF7C	0x1444D446C	1	0	conditional	0x1403ee10b	cmp dword ptr [rip + 0x40e635a], 1
+ConvertsSimpleModeStatus	0x0EF80	0x1444D4470	1	0	conditional	0x140349e99	movzx eax, byte ptr [rip + 0x418a5d0]
+AccountLockoutSwitch	0x0EF84	0x1444D4474	23	1	entry-gate	0x140010174	cmp dword ptr [rip + 0x44c42f9], 0
+ChatWaitTime	0x0EF88	0x1444D4478	1	0	conditional	0x14041af78	cmp eax, dword ptr [rip + 0x40b94fa]
+MonsterLifeRate	0x0EF8C	0x1444D447C	1	0	conditional	0x1403d66a7	movsxd rax, dword ptr [rip + 0x40fddce]
+MonsterReturnTime	0x0EF94	0x1444D4484	1	0	conditional	0x1403c8dd1	imul ecx, dword ptr [rip + 0x410b6a9], 0x3e8
+NonPK	0x0EF98	0x1444D4488	4	0	conditional	0x1402c3c91	mov edi, dword ptr [rip + 0x42107f1]
+PKLimitFree	0x0EF9C	0x1444D448C	21	0	conditional	0x1401b44a5	cmp dword ptr [rip + 0x431ffe0], 0
+PKDisableMove	0x0EFA0	0x1444D4490	3	0	conditional	0x140225388	cmp dword ptr [rip + 0x42af101], 1
+PKDownTime1	0x0EFA4	0x1444D4494	1	0	conditional	0x1404abac3	cmp eax, dword ptr [rip + 0x40289cb]
+PKDownTime2	0x0EFA8	0x1444D4498	3	0	conditional	0x14031acbf	imul r8d, dword ptr [rip + 0x41b97d1]
+PKOpenStores	0x0EFAC	0x1444D449C	1	0	conditional	0x1403ee040	cmp dword ptr [rip + 0x40e6455], 1
+PkPartyOpenStores	0x0EFB0	0x1444D44A0	1	0	conditional	0x1403ee083	cmp dword ptr [rip + 0x40e6416], 0
+PKMinPkOpenStores	0x0EFB8	0x1444D44A8	2	0	conditional	0x1403ee0b9	mov ecx, dword ptr [rip + 0x40e63e9]
+PkLimitSwitch	0x0EFBC	0x1444D44AC	9	0	conditional	0x1402bd7c0	cmp dword ptr [rip + 0x4216ce5], r14d
+PkLimitMaxCount	0x0EFC0	0x1444D44B0	4	0	conditional	0x1402bd826	mov ebx, dword ptr [rip + 0x4216c84]
+PkLimitAnnouncementSwitch	0x0EFC4	0x1444D44B4	1	0	conditional	0x140414a8e	cmp dword ptr [rip + 0x40bfa1f], 0
+PkLimitAnnouncementOnlyGS	0x0EFC8	0x1444D44B8	2	0	conditional	0x140414996	cmp dword ptr [rip + 0x40bfb1b], 0
+PKMoveLorencia	0x0EFB4	0x1444D44A4	1	0	conditional	0x140348214	cmp dword ptr [rip + 0x418c289], 1
+PKPartyBlock	0x0EFCC	0x1444D44BC	4	0	conditional	0x14026799b	cmp dword ptr [rip + 0x426cb1a], 1
+TradeSwitch	0x0EFD0	0x1444D44C0	1	0	conditional	0x1404e8d16	cmp dword ptr [rip + 0x3feb7a3], 0
+PersonalShopSwitch	0x0EFD4	0x1444D44C4	4	0	conditional	0x140279937	cmp dword ptr [rip + 0x425ab86], 0
+PersonalShopMoneyCommisionRate	0x0EFD8	0x1444D44C8	1	0	conditional	0x14027c2c8	sub eax, dword ptr [rip + 0x42581fa]
+PersonalShopJewelCommisionRate	0x0EFDC	0x1444D44CC	2	0	conditional	0x140278dc4	sub eax, dword ptr [rip + 0x425b702]
+AllowUseMasterLevelInMoveAfterReset	0x0FDBC	0x1444D52AC	6	0	conditional	0x14001dce6	cmp dword ptr [rip + 0x44b75bf], 1
+PersonalShopMuunTaxSwitch	0x0EFE0	0x1444D44D0	0	0	no-reader		
+PersonalShopMuunTaxValue	0x0EFE4	0x1444D44D4	0	0	no-reader		
+PersonalShopMuunTaxType	0x0EFE8	0x1444D44D8	0	0	no-reader		
+DuelSwitch	0x0EFEC	0x1444D44DC	1	1	entry-gate	0x140350c18	cmp dword ptr [rip + 0x41838bd], 0
+DuelScoreRequiredToWin	0x11F10	0x1444D7400	1	0	conditional	0x14035041f	cmp eax, dword ptr [rip + 0x4186fdb]
+GuildWarMaxScore	0x11F18	0x1444D7408	1	0	conditional	0x1404b2572	mov eax, dword ptr [rip + 0x4024e90]
+DisableMinLevelToCanAttack	0x11F14	0x1444D7404	1	0	conditional	0x1402c4080	cmp dword ptr [rip + 0x421337d], 0
+AttackInTeleport	0x0EFF0	0x1444D44E0	4	0	conditional	0x1402bd64a	cmp dword ptr [rip + 0x4216e8f], 0
+AttackInTeleportKM	0x0EFF4	0x1444D44E4	1	0	conditional	0x1402bd666	cmp dword ptr [rip + 0x4216e77], 0
+AttackInTeleportDW	0x0EFF8	0x1444D44E8	1	0	conditional	0x1402bd66f	cmp dword ptr [rip + 0x4216e72], 0
+DuelArenaAnnounceSwitch	0x0EFFC	0x1444D44EC	2	0	conditional	0x14034fa2e	cmp dword ptr [rip + 0x4184ab7], 0
+GuildCreateSwitch	0x0F000	0x1444D44F0	1	0	conditional	0x14045c7dd	cmp dword ptr [rip + 0x4077d0c], 0
+GuildDeleteSwitch	0x0F004	0x1444D44F4	1	0	conditional	0x14036541a	cmp dword ptr [rip + 0x416f0d3], 0
+GuildCreateMinLevel	0x0F008	0x1444D44F8	2	0	conditional	0x140365f2f	cmp eax, dword ptr [rip + 0x416e5c3]
+GuildCreateMinReset	0x0F00C	0x1444D44FC	2	0	conditional	0x140365f3b	mov eax, dword ptr [rip + 0x416e5bb]
+GuildInsertMaxUser1	0x0F088	0x1444D4578	2	0	conditional	0x1403338ca	mov esi, dword ptr [rip + 0x41a0ca8]
+GuildInsertMaxUser2	0x0F08C	0x1444D457C	2	0	conditional	0x1403338be	mov edi, dword ptr [rip + 0x41a0cb8]
+GuildAllianceMinUser	0x0F090	0x1444D4580	1	0	conditional	0x140367296	cmp eax, dword ptr [rip + 0x416d2e4]
+GuildAllianceMaxCount	0x0F094	0x1444D4584	1	0	conditional	0x140367305	mov eax, dword ptr [rip + 0x416d279]
+GuildOwnerDestroyLimit	0x0F098	0x1444D4588	1	0	conditional	0x14036577f	cmp dword ptr [rip + 0x416ee02], 0
+GuildMinLevelToJoin	0x0F09C	0x1444D458C	3	0	conditional	0x140364909	cmp eax, dword ptr [rip + 0x416fc7d]
+ElfBufferMaxLevel_AL0	0x0F0C8	0x1444D45B8	0	0	no-reader		
+ElfBufferMaxLevel_AL1	0x0F0CC	0x1444D45BC	0	0	no-reader		
+ElfBufferMaxLevel_AL2	0x0F0D0	0x1444D45C0	0	0	no-reader		
+ElfBufferMaxLevel_AL3	0x0F0D4	0x1444D45C4	0	0	no-reader		
+ElfBufferMaxReset_AL0	0x0F0D8	0x1444D45C8	0	0	no-reader		
+ElfBufferMaxReset_AL1	0x0F0DC	0x1444D45CC	0	0	no-reader		
+ElfBufferMaxReset_AL2	0x0F0E0	0x1444D45D0	0	0	no-reader		
+ElfBufferMaxReset_AL3	0x0F0E4	0x1444D45D4	0	0	no-reader		
+ElfBufferDamageConstA	0x0F0E8	0x1444D45D8	1	0	conditional	0x1404310cb	add ax, word ptr [rip + 0x40a3506]
+ElfBufferDamageConstB	0x0F0EC	0x1444D45DC	1	0	conditional	0x1404310bc	idiv dword ptr [rip + 0x40a351a]
+ElfBufferDefenseConstA	0x0F0F0	0x1444D45E0	1	0	conditional	0x1404310ac	add cx, word ptr [rip + 0x40a352d]
+ElfBufferDefenseConstB	0x0F0F4	0x1444D45E4	1	0	conditional	0x140431096	idiv dword ptr [rip + 0x40a3548]
+ElfBufferTime	0x0F0F8	0x1444D45E8	1	0	conditional	0x1404310fb	mov eax, dword ptr [rip + 0x40a34e7]
+ChristmasBufferMaxLevel_AL0	0x0F0FC	0x1444D45EC	0	0	no-reader		
+ChristmasBufferMaxLevel_AL1	0x0F100	0x1444D45F0	0	0	no-reader		
+ChristmasBufferMaxLevel_AL2	0x0F104	0x1444D45F4	0	0	no-reader		
+ChristmasBufferMaxLevel_AL3	0x0F108	0x1444D45F8	0	0	no-reader		
+ChristmasBufferMaxReset_AL0	0x0F10C	0x1444D45FC	0	0	no-reader		
+ChristmasBufferMaxReset_AL1	0x0F110	0x1444D4600	0	0	no-reader		
+ChristmasBufferMaxReset_AL2	0x0F114	0x1444D4604	0	0	no-reader		
+ChristmasBufferMaxReset_AL3	0x0F118	0x1444D4608	0	0	no-reader		
+AddExperienceRate_AL0	0x0F11C	0x1444D460C	0	0	no-reader		
+AddExperienceRate_AL1	0x0F120	0x1444D4610	0	0	no-reader		
+AddExperienceRate_AL2	0x0F124	0x1444D4614	0	0	no-reader		
+AddExperienceRate_AL3	0x0F128	0x1444D4618	0	0	no-reader		
+AddMasterExperienceRate_AL0	0x0F12C	0x1444D461C	0	0	no-reader		
+AddMasterExperienceRate_AL1	0x0F130	0x1444D4620	0	0	no-reader		
+AddMasterExperienceRate_AL2	0x0F134	0x1444D4624	0	0	no-reader		
+AddMasterExperienceRate_AL3	0x0F138	0x1444D4628	0	0	no-reader		
+MinMasterExperienceMonsterLevel_AL0	0x0F13C	0x1444D462C	0	0	no-reader		
+MinMasterExperienceMonsterLevel_AL1	0x0F140	0x1444D4630	0	0	no-reader		
+MinMasterExperienceMonsterLevel_AL2	0x0F144	0x1444D4634	0	0	no-reader		
+MinMasterExperienceMonsterLevel_AL3	0x0F148	0x1444D4638	0	0	no-reader		
+MinMasterExperienceExtMonsterLevel_AL0	0x0F14C	0x1444D463C	0	0	no-reader		
+MinMasterExperienceExtMonsterLevel_AL1	0x0F150	0x1444D4640	0	0	no-reader		
+MinMasterExperienceExtMonsterLevel_AL2	0x0F154	0x1444D4644	0	0	no-reader		
+MinMasterExperienceExtMonsterLevel_AL3	0x0F158	0x1444D4648	0	0	no-reader		
+AddEventExperienceRate_AL0	0x0F15C	0x1444D464C	1	0	conditional	0x1404dad90	lea rcx, [rip + 0x3ff98b5]
+AddEventExperienceRate_AL1	0x0F160	0x1444D4650	0	0	no-reader		
+AddEventExperienceRate_AL2	0x0F164	0x1444D4654	0	0	no-reader		
+AddEventExperienceRate_AL3	0x0F168	0x1444D4658	0	0	no-reader		
+AddQuestExperienceRate_AL0	0x0F16C	0x1444D465C	0	0	no-reader		
+AddQuestExperienceRate_AL1	0x0F170	0x1444D4660	0	0	no-reader		
+AddQuestExperienceRate_AL2	0x0F174	0x1444D4664	0	0	no-reader		
+AddQuestExperienceRate_AL3	0x0F178	0x1444D4668	0	0	no-reader		
+ItemDropTime	0x0F17C	0x1444D466C	4	0	conditional	0x14034bd35	imul ebx, dword ptr [rip + 0x418892d], 0x3e8
+ItemDropRate_AL0	0x0F180	0x1444D4670	0	0	no-reader		
+ItemDropRate_AL1	0x0F184	0x1444D4674	0	0	no-reader		
+ItemDropRate_AL2	0x0F188	0x1444D4678	0	0	no-reader		
+ItemDropRate_AL3	0x0F18C	0x1444D467C	0	0	no-reader		
+MoneyDropTime	0x0F190	0x1444D4680	1	0	conditional	0x1403aefab	imul ebx, dword ptr [rip + 0x41256cb], 0x3e8
+MoneyAmountDropRate_AL0	0x0F194	0x1444D4684	0	0	no-reader		
+MoneyAmountDropRate_AL1	0x0F198	0x1444D4688	0	0	no-reader		
+MoneyAmountDropRate_AL2	0x0F19C	0x1444D468C	0	0	no-reader		
+MoneyAmountDropRate_AL3	0x0F1A0	0x1444D4690	0	0	no-reader		
+WeaponDurabilityRate	0x0F1A4	0x1444D4694	3	0	conditional	0x14037e727	imul ecx, dword ptr [rip + 0x4155f63], 0x41a
+ArmorDurabilityRate	0x0F1A8	0x1444D4698	1	0	conditional	0x14037e8e4	imul ecx, dword ptr [rip + 0x4155dad], 0x45
+WingDurabilityRate	0x0F1AC	0x1444D469C	1	0	conditional	0x14037eb3a	imul ecx, dword ptr [rip + 0x4155b58], 0x234
+GuardianDurabilityRate	0x0F1B0	0x1444D46A0	2	0	conditional	0x1402c31f9	movd xmm0, dword ptr [rip + 0x421149f]
+PendantDurabilityRate	0x0F1B4	0x1444D46A4	1	0	conditional	0x14037ec4a	imul ecx, dword ptr [rip + 0x4155a50], 0x234
+RingDurabilityRate	0x0F1B8	0x1444D46A8	1	0	conditional	0x14037ed5a	imul ecx, dword ptr [rip + 0x4155944], 0x234
+PetDurabilityRate_Horse	0x0F1BC	0x1444D46AC	1	0	conditional	0x1402c3732	imul ecx, dword ptr [rip + 0x4210f73]
+PetDurabilityRate_Spirit	0x0F1C0	0x1444D46B0	1	0	conditional	0x14033ae6e	imul ecx, dword ptr [rip + 0x419983b]
+FernirDurabilityRate	0x0F1C4	0x1444D46B4	1	0	conditional	0x1402c3809	imul ecx, dword ptr [rip + 0x4210ea1], 0xc8
+MuunDurabilityRate	0x0F1C8	0x1444D46B8	3	0	conditional	0x1403e8d5f	cvtsi2ss xmm0, dword ptr [rip + 0x40eb951]
+GuardianMountDurabilityRate	0x0F1CC	0x1444D46BC	1	0	conditional	0x1402c39c8	imul ecx, dword ptr [rip + 0x4210cea], 0xc8
+UseRestoreItemFeature	0x0F1D0	0x1444D46C0	5	2	entry-gate	0x140349812	mov r8d, dword ptr [rip + 0x418aea7]
+TradeItemBlock	0x0F1D4	0x1444D46C4	1	1	entry-gate	0x140390d4a	cmp dword ptr [rip + 0x4143973], 0
+TradeItemBlockExc	0x0F1D8	0x1444D46C8	2	0	conditional	0x140390d67	cmp dword ptr [rip + 0x414395a], 0
+TradeItemBlockSet	0x0F1DC	0x1444D46CC	1	0	conditional	0x140390e1f	cmp dword ptr [rip + 0x41438a6], 0
+TradeItemBlockHarmony	0x0F1E0	0x1444D46D0	0	0	no-reader		
+TradeItemBlockSell	0x0F1E4	0x1444D46D4	1	0	conditional	0x14039b60b	cmp dword ptr [rip + 0x41390c2], 0
+MaxLevelUp	0x0F1E8	0x1444D46D8	7	0	conditional	0x140286519	mov r9d, dword ptr [rip + 0x424e1b8]
+MaxLevelUpEvent	0x0F1EC	0x1444D46DC	8	0	conditional	0x140193dcf	mov r9d, dword ptr [rip + 0x4340906]
+MaxLevelUpQuest	0x0F1F0	0x1444D46E0	0	0	no-reader		
+MaxStatPoint_AL0	0x0F1F4	0x1444D46E4	1	0	conditional	0x1403fccd6	lea rdi, [rip + 0x40d7a07]
+MaxStatPoint_AL1	0x0F1F8	0x1444D46E8	0	0	no-reader		
+MaxStatPoint_AL2	0x0F1FC	0x1444D46EC	0	0	no-reader		
+MaxStatPoint_AL3	0x0F200	0x1444D46F0	0	0	no-reader		
+PlusStatPoint	0x0F244	0x1444D4734	5	0	conditional	0x140325953	imul edi, dword ptr [rip + 0x41aedda]
+CharacterCreateSwitch	0x0F248	0x1444D4738	1	0	conditional	0x14041dcea	cmp dword ptr [rip + 0x40b6a47], 0
+MGCreateType	0x0F24C	0x1444D473C	1	0	conditional	0x140347753	cmp dword ptr [rip + 0x418cfe2], 0
+DLCreateType	0x0F250	0x1444D4740	1	0	conditional	0x140347776	cmp dword ptr [rip + 0x418cfc3], 0
+SUCreateType	0x0F254	0x1444D4744	1	0	conditional	0x140347799	cmp dword ptr [rip + 0x418cfa4], 0
+RFCreateType	0x0F258	0x1444D4748	1	0	conditional	0x1403477bc	cmp dword ptr [rip + 0x418cf85], 0
+GLCreateType	0x0F25C	0x1444D474C	1	0	conditional	0x1403477df	cmp dword ptr [rip + 0x418cf66], 0
+RWCreateType	0x0F260	0x1444D4750	1	0	conditional	0x140347802	cmp dword ptr [rip + 0x418cf47], 0
+SLCreateType	0x0F264	0x1444D4754	1	0	conditional	0x140347825	cmp dword ptr [rip + 0x418cf28], 0
+GCCreateType	0x0F268	0x1444D4758	1	0	conditional	0x140347848	cmp dword ptr [rip + 0x418cf09], 0
+LMCreateType	0x0F26C	0x1444D475C	1	0	conditional	0x14034786c	cmp dword ptr [rip + 0x418cee9], 0
+KMCreateType	0x0F270	0x1444D4760	1	0	conditional	0x14034788e	cmp dword ptr [rip + 0x418cecb], 0
+IKCreateType	0x0F274	0x1444D4764	1	0	conditional	0x1403478b2	cmp dword ptr [rip + 0x418ceab], 0
+ALCreateType	0x0F278	0x1444D4768	1	0	conditional	0x1403478d6	cmp dword ptr [rip + 0x418ce8b], 0
+CSCreateType	0x0F27C	0x1444D476C	1	0	conditional	0x1403478fa	cmp dword ptr [rip + 0x418ce6b], 0
+MGCreateLevel_AL0	0x0F288	0x1444D4778	0	0	no-reader		
+MGCreateLevel_AL1	0x0F28C	0x1444D477C	0	0	no-reader		
+MGCreateLevel_AL2	0x0F290	0x1444D4780	0	0	no-reader		
+MGCreateLevel_AL3	0x0F294	0x1444D4784	0	0	no-reader		
+DLCreateLevel_AL0	0x0F298	0x1444D4788	0	0	no-reader		
+DLCreateLevel_AL1	0x0F29C	0x1444D478C	0	0	no-reader		
+DLCreateLevel_AL2	0x0F2A0	0x1444D4790	0	0	no-reader		
+DLCreateLevel_AL3	0x0F2A4	0x1444D4794	0	0	no-reader		
+SUCreateLevel_AL0	0x0F2A8	0x1444D4798	0	0	no-reader		
+SUCreateLevel_AL1	0x0F2AC	0x1444D479C	0	0	no-reader		
+SUCreateLevel_AL2	0x0F2B0	0x1444D47A0	0	0	no-reader		
+SUCreateLevel_AL3	0x0F2B4	0x1444D47A4	0	0	no-reader		
+RFCreateLevel_AL0	0x0F2B8	0x1444D47A8	0	0	no-reader		
+RFCreateLevel_AL1	0x0F2BC	0x1444D47AC	0	0	no-reader		
+RFCreateLevel_AL2	0x0F2C0	0x1444D47B0	0	0	no-reader		
+RFCreateLevel_AL3	0x0F2C4	0x1444D47B4	0	0	no-reader		
+GLCreateLevel_AL0	0x0F2C8	0x1444D47B8	0	0	no-reader		
+GLCreateLevel_AL1	0x0F2CC	0x1444D47BC	0	0	no-reader		
+GLCreateLevel_AL2	0x0F2D0	0x1444D47C0	0	0	no-reader		
+GLCreateLevel_AL3	0x0F2D4	0x1444D47C4	0	0	no-reader		
+RWCreateLevel_AL0	0x0F2D8	0x1444D47C8	0	0	no-reader		
+RWCreateLevel_AL1	0x0F2DC	0x1444D47CC	0	0	no-reader		
+RWCreateLevel_AL2	0x0F2E0	0x1444D47D0	0	0	no-reader		
+RWCreateLevel_AL3	0x0F2E4	0x1444D47D4	0	0	no-reader		
+SLCreateLevel_AL0	0x0F2E8	0x1444D47D8	0	0	no-reader		
+SLCreateLevel_AL1	0x0F2EC	0x1444D47DC	0	0	no-reader		
+SLCreateLevel_AL2	0x0F2F0	0x1444D47E0	0	0	no-reader		
+SLCreateLevel_AL3	0x0F2F4	0x1444D47E4	0	0	no-reader		
+GCCreateLevel_AL0	0x0F2F8	0x1444D47E8	0	0	no-reader		
+GCCreateLevel_AL1	0x0F2FC	0x1444D47EC	0	0	no-reader		
+GCCreateLevel_AL2	0x0F300	0x1444D47F0	0	0	no-reader		
+GCCreateLevel_AL3	0x0F304	0x1444D47F4	0	0	no-reader		
+LMCreateLevel_AL0	0x0F308	0x1444D47F8	0	0	no-reader		
+LMCreateLevel_AL1	0x0F30C	0x1444D47FC	0	0	no-reader		
+LMCreateLevel_AL2	0x0F310	0x1444D4800	0	0	no-reader		
+LMCreateLevel_AL3	0x0F314	0x1444D4804	0	0	no-reader		
+KMCreateLevel_AL0	0x0F318	0x1444D4808	0	0	no-reader		
+KMCreateLevel_AL1	0x0F31C	0x1444D480C	0	0	no-reader		
+KMCreateLevel_AL2	0x0F320	0x1444D4810	0	0	no-reader		
+KMCreateLevel_AL3	0x0F324	0x1444D4814	0	0	no-reader		
+IKCreateLevel_AL0	0x0F328	0x1444D4818	0	0	no-reader		
+IKCreateLevel_AL1	0x0F32C	0x1444D481C	0	0	no-reader		
+IKCreateLevel_AL2	0x0F330	0x1444D4820	0	0	no-reader		
+IKCreateLevel_AL3	0x0F334	0x1444D4824	0	0	no-reader		
+ALCreateLevel_AL0	0x0F338	0x1444D4828	0	0	no-reader		
+ALCreateLevel_AL1	0x0F33C	0x1444D482C	0	0	no-reader		
+ALCreateLevel_AL2	0x0F340	0x1444D4830	0	0	no-reader		
+ALCreateLevel_AL3	0x0F344	0x1444D4834	0	0	no-reader		
+CSCreateLevel_AL0	0x0F348	0x1444D4838	0	0	no-reader		
+CSCreateLevel_AL1	0x0F34C	0x1444D483C	0	0	no-reader		
+CSCreateLevel_AL2	0x0F350	0x1444D4840	0	0	no-reader		
+CSCreateLevel_AL3	0x0F354	0x1444D4844	0	0	no-reader		
+EarringFullDisableBlockSell	0x0F3A8	0x1444D4898	1	0	conditional	0x1403335c5	mov r15d, dword ptr [rip + 0x41a12cc]
+DisableAttackSpeedLimit	0x10AC8	0x1444D5FB8	1	0	conditional	0x140333595	mov edi, dword ptr [rip + 0x41a2a1d]
+ShieldGaugeConstB	0x0F430	0x1444D4920	0	0	no-reader		
+ShieldGaugeAttackRate	0x0F434	0x1444D4924	1	0	conditional	0x1402c46d0	cvtsi2ss xmm0, dword ptr [rip + 0x421024c]
+ShieldGaugeAttackComboMiss	0x0F438	0x1444D4928	1	0	conditional	0x1402c4889	cmp dword ptr [rip + 0x4210098], 0
+ShieldGaugeElementalRate	0x0F43C	0x1444D492C	1	0	conditional	0x1402c269f	imul ecx, dword ptr [rip + 0x4212286]
+MasterSkillTree	0x0F480	0x1444D4970	68	2	entry-gate	0x14000ff79	cmp dword ptr [rip + 0x44c49f0], 0
+MasterSkillTreePoint	0x0F48C	0x1444D497C	3	0	conditional	0x14031d785	imul r8d, dword ptr [rip + 0x41b71ef]
+MasterSkillTreeMaxLevel	0x0F490	0x1444D4980	32	3	entry-gate	0x14000ffaf	cmp r8d, dword ptr [rip + 0x44c49ca]
+EnableMasterInLevel1	0x0F484	0x1444D4974	5	2	entry-gate	0x1403b3a36	cmp dword ptr [rip + 0x4120f37], 0
+EnableSleepForAll	0x0F488	0x1444D4978	1	0	conditional	0x140463cf3	cmp dword ptr [rip + 0x4070c7e], 1
+EnhanceSkillTree	0x0F494	0x1444D4984	20	2	entry-gate	0x14000ff9f	cmp dword ptr [rip + 0x44c49de], 0
+EnhanceSkillTreePoint	0x0F498	0x1444D4988	1	0	conditional	0x1403fc6e0	mov eax, dword ptr [rip + 0x40d82a2]
+EnhanceSkillTreeMaxLevel	0x0F49C	0x1444D498C	4	0	conditional	0x14031d769	mov edx, dword ptr [rip + 0x41b721d]
+AbilityEnhacementCore	0x0F4A0	0x1444D4990	1	1	entry-gate	0x14000ff70	cmp dword ptr [rip + 0x44c4a19], 0
+AbilityEnhacementMinLevel	0x0F4A4	0x1444D4994	1	0	conditional	0x14000ffc0	cmp eax, dword ptr [rip + 0x44c49ce]
+AbilityEnhacementDamageRate_Nuke	0x0F4A8	0x1444D4998	1	0	conditional	0x140019d73	mov eax, dword ptr [rip + 0x44bac1f]
+AbilityEnhacementDamageRate_Bolt	0x0F4AC	0x1444D499C	1	0	conditional	0x140019d3a	mov eax, dword ptr [rip + 0x44bac5c]
+AbilityEnhacementDamageRate_AoE	0x0F4B0	0x1444D49A0	1	0	conditional	0x140019d01	mov eax, dword ptr [rip + 0x44bac99]
+AbilityEnhacementDamagePercent_Nuke	0x0F4B4	0x1444D49A4	1	0	conditional	0x140019d5b	mov eax, dword ptr [rip + 0x44bac43]
+AbilityEnhacementDamagePercent_Bolt	0x0F4B8	0x1444D49A8	1	0	conditional	0x140019d22	mov eax, dword ptr [rip + 0x44bac80]
+AbilityEnhacementDamagePercent_AoE	0x0F4BC	0x1444D49AC	1	0	conditional	0x140019ce9	mov eax, dword ptr [rip + 0x44bacbd]
+AbilityEnhacementTargetCount_Nuke	0x0F4C0	0x1444D49B0	1	0	conditional	0x140019d67	mov eax, dword ptr [rip + 0x44bac43]
+AbilityEnhacementTargetCount_Bolt	0x0F4C4	0x1444D49B4	1	0	conditional	0x140019d2e	mov eax, dword ptr [rip + 0x44bac80]
+AbilityEnhacementTargetCount_AoE	0x0F4C8	0x1444D49B8	1	0	conditional	0x140019cf5	mov eax, dword ptr [rip + 0x44bacbd]
+GensSystemSwitch	0x0F518	0x1444D4A08	4	1	entry-gate	0x140362410	cmp dword ptr [rip + 0x41725f1], 0
+GensSystemGuildLock	0x0F51C	0x1444D4A0C	8	0	conditional	0x1403624c3	mov eax, dword ptr [rip + 0x4172543]
+GensSystemPartyLock	0x0F520	0x1444D4A10	8	0	conditional	0x140264daa	cmp dword ptr [rip + 0x426fc60], ecx
+GensSystemInsertMinLevel	0x0F528	0x1444D4A18	1	0	conditional	0x1403624b3	cmp eax, dword ptr [rip + 0x417255f]
+GensSystemContributionFloodTime	0x0F52C	0x1444D4A1C	2	0	conditional	0x14036214a	imul ecx, dword ptr [rip + 0x41728c8], 0x3e8
+GensSystemVictimContributionDecrease	0x0F530	0x1444D4A20	1	0	conditional	0x1403621f2	mov r8d, dword ptr [rip + 0x4172827]
+GensSystemKillerContributionIncrease	0x0F534	0x1444D4A24	1	0	conditional	0x1403621e9	mov ebx, dword ptr [rip + 0x4172835]
+GensSystemVictimMinContributionDecrease	0x0F538	0x1444D4A28	2	0	conditional	0x1403622c8	cmp r8d, dword ptr [rip + 0x4172759]
+GensSystemVictimMaxContributionDecrease	0x0F53C	0x1444D4A2C	2	0	conditional	0x1403622df	cmp r8d, dword ptr [rip + 0x4172746]
+GensSystemKillerMinContributionIncrease	0x0F540	0x1444D4A30	2	0	conditional	0x140362309	cmp ebx, dword ptr [rip + 0x4172721]
+GensSystemKillerMaxContributionIncrease	0x0F544	0x1444D4A34	2	0	conditional	0x140362319	cmp ebx, dword ptr [rip + 0x4172715]
+GensSystemStartRewardDay	0x0F548	0x1444D4A38	1	0	conditional	0x140362932	cmp ecx, dword ptr [rip + 0x4172100]
+GensSystemFinalRewardDay	0x0F54C	0x1444D4A3C	1	0	conditional	0x14036293e	cmp ecx, dword ptr [rip + 0x41720f8]
+HelperSwitch	0x0F550	0x1444D4A40	2	0	conditional	0x140333633	cmp dword ptr [rip + 0x41a1406], 0
+HelperActiveLevel	0x0F560	0x1444D4A50	2	0	conditional	0x1403335bf	mov ebx, dword ptr [rip + 0x41a148b]
+HelperActiveMessageBox	0x0F564	0x1444D4A54	1	0	conditional	0x1403335b8	mov r11d, dword ptr [rip + 0x41a1495]
+HelperRunWithOpenInventory	0x0F568	0x1444D4A58	1	0	conditional	0x1403335b1	mov r10d, dword ptr [rip + 0x41a14a0]
+HelperActiveDelay	0x0F56C	0x1444D4A5C	1	0	conditional	0x140371dd8	imul eax, dword ptr [rip + 0x4162c7a], 0xea60
+HelperActiveMoney1	0x0F570	0x1444D4A60	1	0	conditional	0x1402595ff	imul eax, dword ptr [rip + 0x427b45a]
+HelperActiveMoney2	0x0F574	0x1444D4A64	0	0	no-reader		
+HelperActiveMoney3	0x0F578	0x1444D4A68	0	0	no-reader		
+HelperActiveMoney4	0x0F57C	0x1444D4A6C	0	0	no-reader		
+HelperActiveMoney5	0x0F580	0x1444D4A70	0	0	no-reader		
+DisableCustomPartyExtended	0x0F524	0x1444D4A14	1	0	conditional	0x1404e2ccd	cmp dword ptr [rip + 0x3ff1d40], 1
+HelperControlMandateSwitch	0x0F584	0x1444D4A74	3	0	conditional	0x140225576	cmp dword ptr [rip + 0x42af4f7], 0
+EventInventorySwitch	0x0F58C	0x1444D4A7C	22	0	conditional	0x14025dbc3	cmp dword ptr [rip + 0x4276eb2], 0
+EventInventoryExpireYear	0x0F590	0x1444D4A80	3	0	conditional	0x1401af88c	mov ecx, dword ptr [rip + 0x43251ee]
+EventInventoryExpireMonth	0x0F594	0x1444D4A84	3	0	conditional	0x1401af8a5	mov edx, dword ptr [rip + 0x43251d9]
+EventInventoryExpireDay	0x0F598	0x1444D4A88	3	0	conditional	0x1401af8b6	mov r8d, dword ptr [rip + 0x43251cb]
+MuRummySwitch	0x0F59C	0x1444D4A8C	6	0	conditional	0x14025a839	cmp dword ptr [rip + 0x427a24c], 0
+MuRummySpecialSwitch	0x0F5A0	0x1444D4A90	0	0	no-reader		
+MuRummyRewardScore1	0x0F5A4	0x1444D4A94	2	0	conditional	0x14025d211	cmp eax, dword ptr [rip + 0x427787d]
+MuRummyRewardScore2	0x0F5A8	0x1444D4A98	1	0	conditional	0x14025d328	cmp eax, dword ptr [rip + 0x427776a]
+MuRummyRewardScore3	0x0F5AC	0x1444D4A9C	1	0	conditional	0x14025d33b	cmp eax, dword ptr [rip + 0x427775b]
+MuRummyRewardScore4	0x0F5B0	0x1444D4AA0	1	0	conditional	0x14025d34e	cmp eax, dword ptr [rip + 0x427774c]
+MuRummyRewardMoneyAmount	0x0F5B4	0x1444D4AA4	2	0	conditional	0x14025d2bf	mov edx, dword ptr [rip + 0x42777df]
+BombHuntSwitch	0x0F5BC	0x1444D4AAC	3	0	conditional	0x1401af589	cmp dword ptr [rip + 0x432551c], 0
+JewelBingoSwitch	0x0F5B8	0x1444D4AA8	2	0	conditional	0x1403142ec	cmp dword ptr [rip + 0x41c07b5], 0
+BallsAndCowsSwitch	0x0F5C0	0x1444D4AB0	2	0	conditional	0x14028519b	cmp dword ptr [rip + 0x424f90e], 0
+BallsAndCowsStrike	0x0F5C4	0x1444D4AB4	1	0	conditional	0x1402858b3	movzx ecx, word ptr [rip + 0x424f1fa]
+BallsAndCowsBalls	0x0F5C8	0x1444D4AB8	1	0	conditional	0x1402858cb	movzx ecx, word ptr [rip + 0x424f1e6]
+BallsAndCowsScoreA	0x0F5E0	0x1444D4AD0	1	0	conditional	0x1402859fb	cmp ecx, dword ptr [rip + 0x424f0cf]
+BallsAndCowsScoreB	0x0F5E4	0x1444D4AD4	1	0	conditional	0x140285a01	mov eax, dword ptr [rip + 0x424f0cd]
+BallsAndCowsHomeRunA	0x0F5CC	0x1444D4ABC	0	0	no-reader		
+BallsAndCowsHomeRunB	0x0F5D0	0x1444D4AC0	0	0	no-reader		
+BallsAndCowsHomeRunC	0x0F5D4	0x1444D4AC4	0	0	no-reader		
+BallsAndCowsHomeRunD	0x0F5D8	0x1444D4AC8	0	0	no-reader		
+BallsAndCowsHomeRunE	0x0F5DC	0x1444D4ACC	0	0	no-reader		
+PartyReconnectTime	0x0F624	0x1444D4B14	1	0	conditional	0x1404a371f	imul eax, dword ptr [rip + 0x40313eb], 0x3e8
+PartyGeneralExperience1	0x0F628	0x1444D4B18	0	0	no-reader		
+PartyGeneralExperience2	0x0F62C	0x1444D4B1C	0	0	no-reader		
+PartyGeneralExperience3	0x0F630	0x1444D4B20	0	0	no-reader		
+PartyGeneralExperience4	0x0F634	0x1444D4B24	0	0	no-reader		
+PartyGeneralExperience5	0x0F638	0x1444D4B28	0	0	no-reader		
+MasterPartyGeneralExperience1	0x0F67C	0x1444D4B6C	0	0	no-reader		
+MasterPartyGeneralExperience2	0x0F680	0x1444D4B70	0	0	no-reader		
+MasterPartyGeneralExperience3	0x0F684	0x1444D4B74	0	0	no-reader		
+MasterPartyGeneralExperience4	0x0F688	0x1444D4B78	0	0	no-reader		
+MasterPartyGeneralExperience5	0x0F68C	0x1444D4B7C	0	0	no-reader		
+PartySpecialExperience1	0x0F63C	0x1444D4B2C	0	0	no-reader		
+PartySpecialExperience2	0x0F640	0x1444D4B30	0	0	no-reader		
+PartySpecialExperience3	0x0F644	0x1444D4B34	0	0	no-reader		
+PartySpecialExperience4	0x0F648	0x1444D4B38	0	0	no-reader		
+PartySpecialExperience5	0x0F64C	0x1444D4B3C	0	0	no-reader		
+MasterPartySpecialExperience1	0x0F690	0x1444D4B80	0	0	no-reader		
+MasterPartySpecialExperience2	0x0F694	0x1444D4B84	0	0	no-reader		
+MasterPartySpecialExperience3	0x0F698	0x1444D4B88	0	0	no-reader		
+MasterPartySpecialExperience4	0x0F69C	0x1444D4B8C	0	0	no-reader		
+MasterPartySpecialExperience5	0x0F6A0	0x1444D4B90	0	0	no-reader		
+PartyMaxLevelDiference	0x0F6A4	0x1444D4B94	4	0	conditional	0x140265345	mov ecx, dword ptr [rip + 0x426f849]
+PartyCalcExpByTopLevel	0x0F6A8	0x1444D4B98	1	0	conditional	0x1403fb845	cmp dword ptr [rip + 0x40d934c], 1
+PartyRenewelExpBonus	0x0F650	0x1444D4B40	1	0	conditional	0x1403fb5b7	mov rsi, qword ptr [rip + 0x40d9582]
+ApplePotionRate	0x0F6AC	0x1444D4B9C	1	0	conditional	0x1403fdae2	movd xmm0, dword ptr [rip + 0x40d70b2]
+SmallLifePotionRate	0x0F6B0	0x1444D4BA0	1	0	conditional	0x1403fdb0d	movd xmm0, dword ptr [rip + 0x40d708b]
+MidleLifePotionRate	0x0F6B4	0x1444D4BA4	1	0	conditional	0x1403fdb43	movd xmm0, dword ptr [rip + 0x40d7059]
+LargeLifePotionRate	0x0F6B8	0x1444D4BA8	1	0	conditional	0x1403fdb4d	movd xmm0, dword ptr [rip + 0x40d7053]
+SmallManaPotionRate	0x0F6BC	0x1444D4BAC	1	0	conditional	0x1403fdb57	movd xmm0, dword ptr [rip + 0x40d704d]
+MidleManaPotionRate	0x0F6C0	0x1444D4BB0	1	0	conditional	0x1403fdb90	movd xmm0, dword ptr [rip + 0x40d7018]
+LargeManaPotionRate	0x0F6C4	0x1444D4BB4	1	0	conditional	0x1403fdb9a	movd xmm0, dword ptr [rip + 0x40d7012]
+SmallShieldPotionRate	0x0F6C8	0x1444D4BB8	1	0	conditional	0x1403fdbb0	imul ecx, dword ptr [rip + 0x40d7001]
+MidleShieldPotionRate	0x0F6CC	0x1444D4BBC	1	0	conditional	0x1403fdbc8	imul ecx, dword ptr [rip + 0x40d6fed]
+LargeShieldPotionRate	0x0F6D0	0x1444D4BC0	1	0	conditional	0x1403fdbe0	imul ecx, dword ptr [rip + 0x40d6fd9]
+SmallCompoundPotionRate1	0x0F6D4	0x1444D4BC4	1	0	conditional	0x1403fdbf4	movd xmm0, dword ptr [rip + 0x40d6fc8]
+SmallCompoundPotionRate2	0x0F6D8	0x1444D4BC8	1	0	conditional	0x1403fdc08	imul ecx, dword ptr [rip + 0x40d6fb9]
+MidleCompoundPotionRate1	0x0F6DC	0x1444D4BCC	1	0	conditional	0x1403fdc3a	movd xmm0, dword ptr [rip + 0x40d6f8a]
+MidleCompoundPotionRate2	0x0F6E0	0x1444D4BD0	1	0	conditional	0x1403fdc4e	imul ecx, dword ptr [rip + 0x40d6f7b]
+LargeCompoundPotionRate1	0x0F6E4	0x1444D4BD4	1	0	conditional	0x1403fdc7d	movd xmm0, dword ptr [rip + 0x40d6f4f]
+LargeCompoundPotionRate2	0x0F6E8	0x1444D4BD8	1	0	conditional	0x1403fdc91	imul ecx, dword ptr [rip + 0x40d6f40]
+EliteLifePotionRate	0x0F6EC	0x1444D4BDC	1	0	conditional	0x1403fdcb8	movd xmm0, dword ptr [rip + 0x40d6f1c]
+EliteMediumLifePotionRate	0x0F6F0	0x1444D4BE0	1	0	conditional	0x1403fdcd2	movd xmm0, dword ptr [rip + 0x40d6f06]
+EliteManaPotionRate	0x0F6F4	0x1444D4BE4	1	0	conditional	0x1403fdcc5	movd xmm0, dword ptr [rip + 0x40d6f17]
+EliteShieldPotionRate	0x0F6F8	0x1444D4BE8	1	0	conditional	0x1403fdceb	imul ecx, dword ptr [rip + 0x40d6ef6]
+TransformationRing1	0x0F6FC	0x1444D4BEC	2	0	conditional	0x140469c54	mov edx, dword ptr [rip + 0x406af92]
+TransformationRing2	0x0F700	0x1444D4BF0	2	0	conditional	0x140469c5c	mov edx, dword ptr [rip + 0x406af8e]
+TransformationRing3	0x0F704	0x1444D4BF4	2	0	conditional	0x140469c64	mov edx, dword ptr [rip + 0x406af8a]
+TransformationRing4	0x0F708	0x1444D4BF8	2	0	conditional	0x140469c6c	mov edx, dword ptr [rip + 0x406af86]
+TransformationRing5	0x0F70C	0x1444D4BFC	2	0	conditional	0x140469c74	mov edx, dword ptr [rip + 0x406af82]
+TransformationRing6	0x0F710	0x1444D4C00	2	0	conditional	0x140469c7c	mov edx, dword ptr [rip + 0x406af7e]
+SoulSuccessRate_AL0	0x0F714	0x1444D4C04	2	0	conditional	0x14021172d	lea rcx, [rip + 0x42c34d0]
+SoulSuccessRate_AL1	0x0F718	0x1444D4C08	0	0	no-reader		
+SoulSuccessRate_AL2	0x0F71C	0x1444D4C0C	0	0	no-reader		
+SoulSuccessRate_AL3	0x0F720	0x1444D4C10	0	0	no-reader		
+LegendarySoulSuccessRate_AL0	0x0F724	0x1444D4C14	2	0	conditional	0x140211726	lea rdx, [rip + 0x42c34e7]
+LegendarySoulSuccessRate_AL1	0x0F728	0x1444D4C18	0	0	no-reader		
+LegendarySoulSuccessRate_AL2	0x0F72C	0x1444D4C1C	0	0	no-reader		
+LegendarySoulSuccessRate_AL3	0x0F730	0x1444D4C20	0	0	no-reader		
+LifeSuccessRate_AL0	0x0F734	0x1444D4C24	0	0	no-reader		
+LifeSuccessRate_AL1	0x0F738	0x1444D4C28	0	0	no-reader		
+LifeSuccessRate_AL2	0x0F73C	0x1444D4C2C	0	0	no-reader		
+LifeSuccessRate_AL3	0x0F740	0x1444D4C30	0	0	no-reader		
+HarmonySuccessRate_AL0	0x0F744	0x1444D4C34	0	0	no-reader		
+HarmonySuccessRate_AL1	0x0F748	0x1444D4C38	0	0	no-reader		
+HarmonySuccessRate_AL2	0x0F74C	0x1444D4C3C	0	0	no-reader		
+HarmonySuccessRate_AL3	0x0F750	0x1444D4C40	0	0	no-reader		
+SmeltStoneSuccessRate1_AL0	0x0F754	0x1444D4C44	1	0	conditional	0x14024a2ac	lea rax, [rip + 0x428a991]
+SmeltStoneSuccessRate1_AL1	0x0F758	0x1444D4C48	0	0	no-reader		
+SmeltStoneSuccessRate1_AL2	0x0F75C	0x1444D4C4C	0	0	no-reader		
+SmeltStoneSuccessRate1_AL3	0x0F760	0x1444D4C50	0	0	no-reader		
+SmeltStoneSuccessRate2_AL0	0x0F764	0x1444D4C54	1	0	conditional	0x14024a2b7	lea rcx, [rip + 0x428a996]
+SmeltStoneSuccessRate2_AL1	0x0F768	0x1444D4C58	0	0	no-reader		
+SmeltStoneSuccessRate2_AL2	0x0F76C	0x1444D4C5C	0	0	no-reader		
+SmeltStoneSuccessRate2_AL3	0x0F770	0x1444D4C60	0	0	no-reader		
+AddLuckSuccessRate1_AL0	0x0F774	0x1444D4C64	1	0	conditional	0x1403fece6	lea rax, [rip + 0x40d5f77]
+AddLuckSuccessRate1_AL1	0x0F778	0x1444D4C68	0	0	no-reader		
+AddLuckSuccessRate1_AL2	0x0F77C	0x1444D4C6C	0	0	no-reader		
+AddLuckSuccessRate1_AL3	0x0F780	0x1444D4C70	0	0	no-reader		
+AddLuckSuccessRate2_AL0	0x0F784	0x1444D4C74	0	0	no-reader		
+AddLuckSuccessRate2_AL1	0x0F788	0x1444D4C78	0	0	no-reader		
+AddLuckSuccessRate2_AL2	0x0F78C	0x1444D4C7C	0	0	no-reader		
+AddLuckSuccessRate2_AL3	0x0F790	0x1444D4C80	0	0	no-reader		
+FruitAddPointMin	0x0F794	0x1444D4C84	2	0	conditional	0x14035d770	sub ebx, dword ptr [rip + 0x417750e]
+FruitAddPointMax	0x0F798	0x1444D4C88	1	0	conditional	0x14035d76a	mov ebx, dword ptr [rip + 0x4177518]
+FruitAddPointSuccessRate_AL0	0x0F79C	0x1444D4C8C	0	0	no-reader		
+FruitAddPointSuccessRate_AL1	0x0F7A0	0x1444D4C90	0	0	no-reader		
+FruitAddPointSuccessRate_AL2	0x0F7A4	0x1444D4C94	0	0	no-reader		
+FruitAddPointSuccessRate_AL3	0x0F7A8	0x1444D4C98	0	0	no-reader		
+FruitSubPointMin	0x0F7AC	0x1444D4C9C	2	0	conditional	0x14035db41	sub ebx, dword ptr [rip + 0x4177155]
+FruitSubPointMax	0x0F7B0	0x1444D4CA0	1	0	conditional	0x14035db3b	mov ebx, dword ptr [rip + 0x417715f]
+FruitSubPointSuccessRate_AL0	0x0F7B4	0x1444D4CA4	1	0	conditional	0x14035db01	lea rbx, [rip + 0x417719c]
+FruitSubPointSuccessRate_AL1	0x0F7B8	0x1444D4CA8	0	0	no-reader		
+FruitSubPointSuccessRate_AL2	0x0F7BC	0x1444D4CAC	0	0	no-reader		
+FruitSubPointSuccessRate_AL3	0x0F7C0	0x1444D4CB0	0	0	no-reader		
+AllowSellQuestItem	0x0F554	0x1444D4A44	0	0	no-reader		
+MaxExtendedInventory	0x0F558	0x1444D4A48	2	0	conditional	0x1402e16a4	cmp eax, dword ptr [rip + 0x41f339e]
+MuunPremiumDoubleEquip	0x0F55C	0x1444D4A4C	1	0	conditional	0x1403e7e43	cmp dword ptr [rip + 0x40ecc02], 0
+EnablePVPInSelupan	0x11F08	0x1444D73F8	1	0	conditional	0x1402c401d	cmp dword ptr [rip + 0x42133d4], 0
+DisableAdvantageLevelBonusForMove	0x11F0C	0x1444D73FC	0	0	no-reader		
+DeathPenaltyEXPRecoverySwitch	0x11F1C	0x1444D740C	1	0	conditional	0x140022409	cmp dword ptr [rip + 0x44b4ffc], 0
+DeathPenaltyEXPRecoveryFreeCount	0x11F20	0x1444D7410	3	0	conditional	0x140021f18	movzx r8d, byte ptr [rip + 0x44b54f0]
+AnnounceChaosMix	0x11EB8	0x1444D73A8	2	0	conditional	0x1404b36e4	cmp dword ptr [rip + 0x4023cbd], 0
+ConnectResetLimit	0x0EF64	0x1444D4454	1	0	conditional	0x14034a888	mov ebx, dword ptr [rip + 0x4189bc6]
+MaxPkLevelRequiredToLogin	0x0F280	0x1444D4770	1	0	conditional	0x14034a907	cmp dword ptr [rip + 0x4189e62], 1
+CustomDebuffInRelog	0x11EC0	0x1444D73B0	1	0	conditional	0x14034a6f4	cmp dword ptr [rip + 0x418ccb5], 1
+CustomNoTwistingInPvP	0x11EC4	0x1444D73B4	1	0	conditional	0x14034a738	cmp dword ptr [rip + 0x418cc75], 1
+CustomKeepBuffOnDie	0x11EC8	0x1444D73B8	1	0	conditional	0x1402bd78a	cmp dword ptr [rip + 0x4219c27], 1
+ControlPartyAllowMoveSafeZoneOffattack	0x11ECC	0x1444D73BC	1	0	conditional	0x1403f0383	cmp dword ptr [rip + 0x40e7032], 0
+Plus15BonusPercent	0x11ED0	0x1444D73C0	0	0	no-reader		
+Plus14BonusPercent	0x11EE8	0x1444D73D8	1	0	conditional	0x140403236	imul ecx, dword ptr [rip + 0x40d419b]
+Plus13BonusPercent	0x11EEC	0x1444D73DC	1	0	conditional	0x140403431	imul ecx, dword ptr [rip + 0x40d3fa4]
+Plus12BonusPercent	0x11EF0	0x1444D73E0	1	0	conditional	0x1404033e9	imul ecx, dword ptr [rip + 0x40d3ff0]
+Plus11BonusPercent	0x11EF4	0x1444D73E4	1	0	conditional	0x14040339e	imul ecx, dword ptr [rip + 0x40d403f]
+Plus10BonusPercent	0x11EF8	0x1444D73E8	1	0	conditional	0x140403350	imul ecx, dword ptr [rip + 0x40d4091]
+DisableRFWingMix	0x11EFC	0x1444D73EC	1	0	conditional	0x140403302	imul ecx, dword ptr [rip + 0x40d40e3]
+DisableSUMWingMix	0x11F00	0x1444D73F0	1	0	conditional	0x1402e5807	cmp dword ptr [rip + 0x41f1be2], 0
+CustomSummonCanMovePk	0x0F854	0x1444D4D44	1	0	conditional	0x1403e47df	cmp dword ptr [rip + 0x40f055e], 0
+GoldenCherryBlossomRequired	0x0F858	0x1444D4D48	1	0	conditional	0x1402ed819	mov eax, dword ptr [rip + 0x41e7529]
+ItemCointValueEnabledSell	0x0F85C	0x1444D4D4C	5	0	conditional	0x14031409d	mov eax, dword ptr [rip + 0x41c0ca9]
+ItemCointValueEnabledCreate	0x0F860	0x1444D4D50	1	0	conditional	0x14039b6a4	cmp dword ptr [rip + 0x41396a5], 0
+ItemCointValueMaxCoint	0x0F864	0x1444D4D54	1	0	conditional	0x140313d3c	cmp dword ptr [rip + 0x41c1011], 0
+ItemCointValueEnableLog	0x0F868	0x1444D4D58	1	0	conditional	0x140313ddc	mov edi, dword ptr [rip + 0x41c0f76]
+BloodCastleMaxUser	0x0F7C4	0x1444D4CB4	5	1	entry-gate	0x1402cf6ed	cmp dword ptr [rip + 0x42055c0], 0
+CustomMinRemainingTimeToGetReward	0x0F7C8	0x1444D4CB8	1	0	conditional	0x1402d399b	cmp eax, dword ptr [rip + 0x4201317]
+BloodCastleNeedCloakToOpenInterface	0x0F7CC	0x1444D4CBC	1	0	conditional	0x1402d2513	mov ebx, dword ptr [rip + 0x42027a3]
+BonusManagerSwitch	0x0F7D0	0x1444D4CC0	1	0	conditional	0x1402d27b6	cmp dword ptr [rip + 0x4202503], 1
+BloodCastleDeleteClassAdvantage	0x0F7D4	0x1444D4CC4	1	0	conditional	0x14043c898	cmp dword ptr [rip + 0x4098426], ebp
+DevilSquareDeleteClassAdvantage	0x0F7D8	0x1444D4CC8	0	0	no-reader		
+CastleDeepEvent	0x0F7DC	0x1444D4CCC	0	0	no-reader		
+CastleDeepEventTime	0x0F7E0	0x1444D4CD0	1	0	conditional	0x1403d8d58	cmp dword ptr [rip + 0x40fbf71], r14d
+CastleSiegeEvent	0x0F7E4	0x1444D4CD4	2	0	conditional	0x1402e2be9	mov r14d, dword ptr [rip + 0x41f20e4]
+CastleSiegeCycleStartYear	0x0F7E8	0x1444D4CD8	0	0	no-reader		
+CastleSiegeCycleStartMonth	0x0F7EC	0x1444D4CDC	0	0	no-reader		
+CastleSiegeCycleStartDay	0x0F7F0	0x1444D4CE0	0	0	no-reader		
+CastleSiegeStateStartYear	0x0F7F8	0x1444D4CE8	0	0	no-reader		
+CastleSiegeStateStartMonth	0x0F7FC	0x1444D4CEC	0	0	no-reader		
+CastleSiegeStateStartDay	0x0F800	0x1444D4CF0	0	0	no-reader		
+CastleSiegeStateStartHour	0x0F804	0x1444D4CF4	0	0	no-reader		
+CastleSiegeStateStartMinute	0x0F808	0x1444D4CF8	0	0	no-reader		
+CastleSiegeOffensiveWeaponDamage	0x0F80C	0x1444D4CFC	0	0	no-reader		
+CastleSiegeDefensiveWeaponDamage	0x0F810	0x1444D4D00	1	0	conditional	0x1401b5714	mov r9d, dword ptr [rip + 0x431f5e5]
+CastleSiegeDecayAccumulatedTimeValue	0x0F814	0x1444D4D04	1	0	conditional	0x1401b5728	cmove r9d, dword ptr [rip + 0x431f5d4]
+DisableHelperInCrownRoom	0x0F818	0x1444D4D08	0	0	no-reader		
+MaxDistanceToGetSwitch	0x0F81C	0x1444D4D0C	0	0	no-reader		
+CastleSiegeLowerAccumulatedTimeValue	0x0F820	0x1444D4D10	0	0	no-reader		
+CastleSiegeMoveDarkHorseinCrown	0x0F824	0x1444D4D14	0	0	no-reader		
+CastleSiegeEnableCrownAssistantGuild	0x0F828	0x1444D4D18	0	0	no-reader		
+CastleSiegeMinMemberToReg	0x0F830	0x1444D4D20	0	0	no-reader		
+CastleSiegeRequireAlliance	0x0F834	0x1444D4D24	0	0	no-reader		
+BloodCastlePkCanEnter	0x0F838	0x1444D4D28	0	0	no-reader		
+DevilSquarePkCanEnter	0x0F83C	0x1444D4D2C	3	0	conditional	0x1401b449c	cmp dword ptr [rip + 0x4320889], 0
+ChaosCastlePkCanEnter	0x0F840	0x1444D4D30	2	0	conditional	0x1401c4dea	cmp dword ptr [rip + 0x430ff40], edi
+DoubleGoerPkCanEnter	0x0F844	0x1444D4D34	3	0	conditional	0x1401e0c05	cmp dword ptr [rip + 0x42f4128], 0
+IllusionTemplePkCanEnter	0x0F848	0x1444D4D38	0	0	no-reader		
+ImperialGuardianPkCanEnter	0x0F84C	0x1444D4D3C	0	0	no-reader		
+ChaosCastleEvent	0x0F850	0x1444D4D40	0	0	no-reader		
+ChaosCastleMinUser	0x0F870	0x1444D4D60	3	0	conditional	0x1404d9322	cmp dword ptr [rip + 0x3ffba37], 0
+ChaosCastleBlowUserRate	0x0F874	0x1444D4D64	1	0	conditional	0x1404dc49c	cmp eax, dword ptr [rip + 0x3ff88c2]
+ChaosCastleSurvivalEvent	0x0F878	0x1444D4D68	1	0	conditional	0x1404dbb84	cmp eax, dword ptr [rip + 0x3ff91de]
+ChaosCastleSurvivalMinUser	0x0F884	0x1444D4D74	1	0	conditional	0x1401b9d25	cmp dword ptr [rip + 0x431b049], eax
+ChaosCastleSurvivalBlowUserRate	0x0F880	0x1444D4D70	1	0	conditional	0x1401b63b6	cmp eax, dword ptr [rip + 0x431e9b4]
+ArcaBattleEvent	0x0F888	0x1444D4D78	1	0	conditional	0x1401b92e6	cmp r8d, dword ptr [rip + 0x431ba8b]
+ArcaBattleGuildMinUser	0x0F88C	0x1444D4D7C	0	0	no-reader		
+CrywolfEvent	0x0F890	0x1444D4D80	0	0	no-reader		
+CrywolfBenefitSwitch	0x0F898	0x1444D4D88	0	0	no-reader		
+CrywolfBenefitChaosRate	0x0F89C	0x1444D4D8C	0	0	no-reader		
+CrywolfBenefitMonsterLife	0x0F8A0	0x1444D4D90	0	0	no-reader		
+CrywolfPenaltySwitch	0x0F8A4	0x1444D4D94	0	0	no-reader		
+CrywolfPenaltyJewelDrop	0x0F8A8	0x1444D4D98	0	0	no-reader		
+CrywolfPenaltyExperience	0x0F8AC	0x1444D4D9C	0	0	no-reader		
+DevilSquareMaxUser	0x0F8B0	0x1444D4DA0	4	1	entry-gate	0x14033b910	cmp dword ptr [rip + 0x4199489], 0
+DoubleGoerEvent	0x0F8B4	0x1444D4DA4	1	0	conditional	0x14033d9d8	cmp eax, dword ptr [rip + 0x41973c6]
+DoubleGoerDifficultRate	0x0F8B8	0x1444D4DA8	5	0	conditional	0x14033e0e4	cmp dword ptr [rip + 0x4196cbd], 0
+DoubleGoerReqLevel	0x0F8BC	0x1444D4DAC	24	0	conditional	0x14033f59a	movd xmm0, dword ptr [rip + 0x419580a]
+DoubleGoerReqReset	0x0F8C0	0x1444D4DB0	0	0	no-reader		
+DoubleGoerContribute	0x0F8C4	0x1444D4DB4	0	0	no-reader		
+DoubleGoerLevelCaclValue	0x0F8C8	0x1444D4DB8	1	0	conditional	0x1401facbd	add ecx, dword ptr [rip + 0x42da0f5]
+IllusionTempleEvent	0x0F8CC	0x1444D4DBC	1	0	conditional	0x1401facb0	idiv dword ptr [rip + 0x42da106]
+IllusionTempleMinUser	0x0F8D0	0x1444D4DC0	3	0	conditional	0x1402287d2	cmp dword ptr [rip + 0x42ac5e7], 0
+IllusionTempleMinPartyUser	0x0F8D4	0x1444D4DC4	4	0	conditional	0x1402371f1	mov eax, dword ptr [rip + 0x429dbcd]
+IllusionTempleRewardFenrirRate	0x0F8D8	0x1444D4DC8	3	0	conditional	0x140227fda	cmp eax, dword ptr [rip + 0x42acde8]
+IllusionTempleLeagueEvent	0x0F8DC	0x1444D4DCC	0	0	no-reader		
+IllusionTempleLeagueMinUser	0x0F8E0	0x1444D4DD0	10	0	conditional	0x14022d44b	cmp dword ptr [rip + 0x42a797e], 0
+ImperialGuardianEvent	0x0F8E8	0x1444D4DD8	3	0	conditional	0x14022c338	cmp eax, dword ptr [rip + 0x42a8a9a]
+ImperialGuardianDifficultRate	0x0F8EC	0x1444D4DDC	4	2	entry-gate	0x14023b884	cmp dword ptr [rip + 0x4299551], 0
+ImperialGuardianReqLevel	0x0F8F0	0x1444D4DE0	11	0	conditional	0x14023f3ea	movd xmm0, dword ptr [rip + 0x42959ee]
+ImperialGuardianReqReset	0x0F8F4	0x1444D4DE4	1	0	conditional	0x140240365	mov esi, dword ptr [rip + 0x4294a79]
+InvasionManagerSwitch	0x0F8F8	0x1444D4DE8	0	0	no-reader		
+KanturuEvent	0x0F8FC	0x1444D4DEC	2	0	conditional	0x140373880	cmp dword ptr [rip + 0x4161566], edi
+MossMerchantEvent	0x0F900	0x1444D4DF0	5	0	conditional	0x1403a4f96	cmp dword ptr [rip + 0x412fe53], 0
+MossMerchantEventTime	0x0F904	0x1444D4DF4	0	0	no-reader		
+RaklionEvent	0x0F908	0x1444D4DF8	0	0	no-reader		
+TormentedSquareSwitch	0x0F90C	0x1444D4DFC	2	0	conditional	0x140431d93	cmp dword ptr [rip + 0x40a3062], 0
+TormentedSquareBattleSwitch	0x0F918	0x1444D4E08	5	1	entry-gate	0x1401d7a08	cmp dword ptr [rip + 0x42fd3f9], 0
+TormentedSquareBattleMinUser	0x0F910	0x1444D4E00	5	1	entry-gate	0x1401e7e39	cmp dword ptr [rip + 0x42ecfc0], 0
+LabyrinthLeagueSwitch	0x0F91C	0x1444D4E0C	8	2	entry-gate	0x14024fde9	cmp dword ptr [rip + 0x428501c], 0
+MapleLeafSwitch	0x0F920	0x1444D4E10	3	1	entry-gate	0x14024fde0	cmp dword ptr [rip + 0x4285029], 0
+20THAnniversarySwitch	0x0F5E8	0x1444D4AD8	1	0	conditional	0x14035c753	cmp dword ptr [rip + 0x417837e], 0
+MonsterEggSwitch	0x0F5EC	0x1444D4ADC	5	1	entry-gate	0x14000cd29	cmp dword ptr [rip + 0x44c7dac], 0
+LunarNewYearSwitch	0x0F5F0	0x1444D4AE0	1	0	conditional	0x14035c7bd	cmp dword ptr [rip + 0x417831c], 0
+MerryChristmasSwitch	0x0F5F4	0x1444D4AE4	1	0	conditional	0x14035c7f2	cmp dword ptr [rip + 0x41782eb], 0
+NewYearSwitch	0x0F5F8	0x1444D4AE8	1	0	conditional	0x14035c827	cmp dword ptr [rip + 0x41782ba], 0
+CherryBlossomSwitch	0x0F5FC	0x1444D4AEC	1	0	conditional	0x14035c85c	cmp dword ptr [rip + 0x4178289], 0
+ChickenSwitch	0x0F600	0x1444D4AF0	1	0	conditional	0x14035c891	cmp dword ptr [rip + 0x4178258], 0
+BlessingBoxSwitch	0x0F604	0x1444D4AF4	1	0	conditional	0x14035c8c6	cmp dword ptr [rip + 0x4178227], 0
+PlayTimeEventSwitch	0x0F608	0x1444D4AF8	1	0	conditional	0x14035c8fb	cmp dword ptr [rip + 0x41781f6], 0
+PlayTimeEventMaxRound	0x0F60C	0x1444D4AFC	7	2	entry-gate	0x14027e95b	cmp dword ptr [rip + 0x425619a], 0
+PlayTimeEventMinLevel	0x0F610	0x1444D4B00	6	0	conditional	0x14027ebde	cmp edx, dword ptr [rip + 0x4255f1c]
+PlayTimeEventPlayMulHour	0x0F618	0x1444D4B08	1	0	conditional	0x14027ebaa	imul eax, dword ptr [rip + 0x4255f57]
+PlayTimeEventRewardType	0x0F61C	0x1444D4B0C	1	0	conditional	0x14027eba3	imul eax, dword ptr [rip + 0x4255f62]
+BossBattleEventSwitch	0x0F620	0x1444D4B10	1	0	conditional	0x14027f319	mov eax, dword ptr [rip + 0x42557f1]
+BossBattleEventMinLevel	0x0F924	0x1444D4E14	2	0	conditional	0x1401b424e	cmp dword ptr [rip + 0x4320bbf], 0
+BossBattleMaxUser	0x0F928	0x1444D4E18	0	0	no-reader		
+ManaShieldConstA	0x11AB0	0x1444D6FA0	0	0	no-reader		
+ManaShieldConstB	0x11AB4	0x1444D6FA4	0	0	no-reader		
+ManaShieldConstC	0x11AB8	0x1444D6FA8	0	0	no-reader		
+ManaShieldTimeConstA	0x11AFC	0x1444D6FEC	0	0	no-reader		
+ManaShieldTimeConstB	0x11B00	0x1444D6FF0	0	0	no-reader		
+ManaShieldMaxRate	0x11B04	0x1444D6FF4	0	0	no-reader		
+DefenseConstA	0x11B08	0x1444D6FF8	1	0	conditional	0x1404a7ad0	mov eax, dword ptr [rip + 0x402f522]
+DefenseTimeConstA	0x11B0C	0x1444D6FFC	3	0	conditional	0x1402be918	imul ecx, dword ptr [rip + 0x42186da], 0x3e8
+HealConstA	0x11B10	0x1444D7000	0	0	no-reader		
+HealConstB	0x11B14	0x1444D7004	0	0	no-reader		
+GreaterDefenseConstA	0x11B18	0x1444D7008	0	0	no-reader		
+GreaterDefenseConstB	0x11B1C	0x1444D700C	0	0	no-reader		

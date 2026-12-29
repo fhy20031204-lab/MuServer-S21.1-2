@@ -1,0 +1,299 @@
+{
+ "batch": "DSM04",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/DataServerOptions.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\DataServerOptions.cs",
+   "lines": 231,
+   "heads_locate_only": [],
+   "sp": [],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbUseDsn@19",
+     "line": 19,
+     "end_line": 19,
+     "owner": "DataServerOptions",
+     "func": "DbUseDsn",
+     "kind": "def",
+     "sig": "public bool DbUseDsn { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DsnDatabaseOverride@22",
+     "line": 22,
+     "end_line": 22,
+     "owner": "DataServerOptions",
+     "func": "DsnDatabaseOverride",
+     "kind": "def",
+     "sig": "public bool DsnDatabaseOverride { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbDriver@54",
+     "line": 54,
+     "end_line": 54,
+     "owner": "DataServerOptions",
+     "func": "DbDriver",
+     "kind": "def",
+     "sig": "public string DbDriver { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MaxConnections@65",
+     "line": 65,
+     "end_line": 65,
+     "owner": "DataServerOptions",
+     "func": "MaxConnections",
+     "kind": "def",
+     "sig": "public int MaxConnections { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RegistrationTimeoutSeconds@66",
+     "line": 66,
+     "end_line": 66,
+     "owner": "DataServerOptions",
+     "func": "RegistrationTimeoutSeconds",
+     "kind": "def",
+     "sig": "public int RegistrationTimeoutSeconds { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::IdleTimeoutSeconds@68",
+     "line": 68,
+     "end_line": 68,
+     "owner": "DataServerOptions",
+     "func": "IdleTimeoutSeconds",
+     "kind": "def",
+     "sig": "public int IdleTimeoutSeconds { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbConnectionTimeoutSeconds@69",
+     "line": 69,
+     "end_line": 69,
+     "owner": "DataServerOptions",
+     "func": "DbConnectionTimeoutSeconds",
+     "kind": "def",
+     "sig": "public int DbConnectionTimeoutSeconds { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::DbConnectRetryCount@71",
+     "line": 71,
+     "end_line": 71,
+     "owner": "DataServerOptions",
+     "func": "DbConnectRetryCount",
+     "kind": "def",
+     "sig": "public int DbConnectRetryCount { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ItemSerialLegacyZeroReply@96",
+     "line": 96,
+     "end_line": 96,
+     "owner": "DataServerOptions",
+     "func": "ItemSerialLegacyZeroReply",
+     "kind": "def",
+     "sig": "public bool ItemSerialLegacyZeroReply { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreDay@102",
+     "line": 102,
+     "end_line": 102,
+     "owner": "DataServerOptions",
+     "func": "RestoreDay",
+     "kind": "def",
+     "sig": "public int RestoreDay { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreHour@104",
+     "line": 104,
+     "end_line": 104,
+     "owner": "DataServerOptions",
+     "func": "RestoreHour",
+     "kind": "def",
+     "sig": "public int RestoreHour { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreMinute@106",
+     "line": 106,
+     "end_line": 106,
+     "owner": "DataServerOptions",
+     "func": "RestoreMinute",
+     "kind": "def",
+     "sig": "public int RestoreMinute { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::RestoreOfflineTimeoutSeconds@112",
+     "line": 112,
+     "end_line": 113,
+     "owner": "DataServerOptions",
+     "func": "RestoreOfflineTimeoutSeconds",
+     "kind": "def",
+     "sig": "public int RestoreOfflineTimeoutSeconds",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterPath@120",
+     "line": 120,
+     "end_line": 120,
+     "owner": "DataServerOptions",
+     "func": "MonsterSoulConverterPath",
+     "kind": "def",
+     "sig": "public string MonsterSoulConverterPath { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterDayOfWeekly@123",
+     "line": 123,
+     "end_line": 123,
+     "owner": "DataServerOptions",
+     "func": "MonsterSoulConverterDayOfWeekly",
+     "kind": "def",
+     "sig": "public int MonsterSoulConverterDayOfWeekly { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterHour@125",
+     "line": 125,
+     "end_line": 125,
+     "owner": "DataServerOptions",
+     "func": "MonsterSoulConverterHour",
+     "kind": "def",
+     "sig": "public int MonsterSoulConverterHour { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::MonsterSoulConverterMinute@127",
+     "line": 127,
+     "end_line": 127,
+     "owner": "DataServerOptions",
+     "func": "MonsterSoulConverterMinute",
+     "kind": "def",
+     "sig": "public int MonsterSoulConverterMinute { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalDayOfWeekly@130",
+     "line": 130,
+     "end_line": 130,
+     "owner": "DataServerOptions",
+     "func": "ImperialGuardianRenewalDayOfWeekly",
+     "kind": "def",
+     "sig": "public int ImperialGuardianRenewalDayOfWeekly { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalHour@132",
+     "line": 132,
+     "end_line": 132,
+     "owner": "DataServerOptions",
+     "func": "ImperialGuardianRenewalHour",
+     "kind": "def",
+     "sig": "public int ImperialGuardianRenewalHour { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::ImperialGuardianRenewalMinute@134",
+     "line": 134,
+     "end_line": 134,
+     "owner": "DataServerOptions",
+     "func": "ImperialGuardianRenewalMinute",
+     "kind": "def",
+     "sig": "public int ImperialGuardianRenewalMinute { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions::BattlePassPath@141",
+     "line": 141,
+     "end_line": 141,
+     "owner": "DataServerOptions",
+     "func": "BattlePassPath",
+     "kind": "def",
+     "sig": "public string BattlePassPath { get; init; }",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Path@155",
+     "line": 155,
+     "end_line": 155,
+     "owner": "DataServerOptions.Load()",
+     "func": "Path",
+     "kind": "def",
+     "sig": "static string Path(string raw)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::NonEmpty@156",
+     "line": 156,
+     "end_line": 156,
+     "owner": "DataServerOptions.Load()",
+     "func": "NonEmpty",
+     "kind": "def",
+     "sig": "static string NonEmpty(string raw, string fallback)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Bounded@157",
+     "line": 157,
+     "end_line": 163,
+     "owner": "DataServerOptions.Load()",
+     "func": "Bounded",
+     "kind": "def",
+     "sig": "int Bounded(string key, int fallback, int minimum, int maximum)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/DataServerOptions.cs::DataServerOptions.Load()::Env@183",
+     "line": 183,
+     "end_line": 183,
+     "owner": "DataServerOptions.Load()",
+     "func": "Env",
+     "kind": "def",
+     "sig": "static string Env(string name)",
+     "body_lines": 1,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 25
+}

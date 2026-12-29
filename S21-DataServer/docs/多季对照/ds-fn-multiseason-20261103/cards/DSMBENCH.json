@@ -1,0 +1,2471 @@
+{
+ "batch": "DSMBENCH",
+ "rule": "台架/自检/.NET 设施类批量归类；判据=四季源码与原版二进制均无该职责，非按码值判定",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/CrossServerSelfTest.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\CrossServerSelfTest.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/CrossServerSelfTest.cs::CrossServerSelfTest::RunAsync@5"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/CrossServerTestDb.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\CrossServerTestDb.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Call::Call@12"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::Cancel@72"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::CommandText@64"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::CommandTimeout@65"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::CommandType@66"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::CreateDbParameter@74"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::DbConnection@69"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::DbParameterCollection@71"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::DbTransaction@70"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::DesignTimeVisible@67"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::ExecuteDbDataReader@77"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::ExecuteNonQuery@76"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::ExecuteScalar@75"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::Prepare@73"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Command::UpdatedRowSource@68"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::BeginDbTransaction@43"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::ChangeDatabase@40"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::Close@41"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::ConnectionString@35"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::CreateDbCommand@48"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::DataSource@37"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::Database@36"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::Open@42"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::ServerVersion@38"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Connection::State@39"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Add@90"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::AddRange@91"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Clear@92"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Contains@93"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Contains@94"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::CopyTo@95"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Count@88"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::GetEnumerator@96"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::GetParameter@103"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::GetParameter@104"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::IndexOf@97"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::IndexOf@98"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Insert@99"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::Remove@100"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::RemoveAt@101"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::RemoveAt@102"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::SetParameter@105"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::SetParameter@106"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Parameters::SyncRoot@89"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Transaction::Commit@56"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Transaction::DbConnection@55"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Transaction::Dispose@58"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Transaction::IsolationLevel@54"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb.Transaction::Rollback@57"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::Calls@14"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::ConnectionString@19"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::Create@23"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::CrossServerTestDb@22"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::Execute@25"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::IsAvailable@20"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::OpenCount@15"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::TransactionsBegun@16"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::TransactionsCommitted@17"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestDb.cs::CrossServerTestDb::TransactionsRolledBack@18"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/CrossServerTestPeer.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\CrossServerTestPeer.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::Client@9"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::Connection@10"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::CrossServerTestPeer@11"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::Dispose@41"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::OpenAsync@17"
+    },
+    {
+     "key": "S21-DataServer/src/CrossServerTestPeer.cs::CrossServerTestPeer::ReadAsync@32"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/IntegrationSelfTest.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\IntegrationSelfTest.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::AssertDevsPushPathAsync@197"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::AssertFrameShape@265"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::BuildDevsRegistration@240"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::ReadExactlyAsync@277"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::StatusMatches@167"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::TakeFrame@254"
+    },
+    {
+     "key": "S21-DataServer/src/IntegrationSelfTest.cs::IntegrationSelfTest::WaitUntilAsync@156"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/LiveSqlSchemaClone.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\LiveSqlSchemaClone.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "clone",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.CheckMetadata::CheckMetadata@549"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Collation@528"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::ColumnSet@531"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Computed@530"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::ComputedDefinition@530"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::DefaultDefinition@534"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::DefaultName@533"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::EncryptionType@533"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::FileStream@531"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::GeneratedAlwaysType@532"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Hidden@532"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Id@525"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Identity@529"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::IdentityIncrement@529"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::IdentitySeed@529"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::IsAssemblyType@527"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::IsUserDefined@526"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Masked@533"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::MaxLength@527"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Name@525"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Nullable@528"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Persisted@530"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Precision@527"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::RowGuid@532"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Scale@528"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Sparse@531"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::SystemTypeId@526"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::Type@525"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.ColumnMetadata::UserTypeId@526"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexColumn::IndexColumn@548"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::AllowPageLocks@543"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::AllowRowLocks@542"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Compressed@544"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::DataSpace@544"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::DataSpaceType@544"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Disabled@541"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::FillFactor@542"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Filter@543"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::HasFilter@543"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Hypothetical@541"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Id@539"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::IgnoreDupKey@542"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Includes@545"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Keys@545"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Name@539"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Padded@541"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Primary@540"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Type@539"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::Unique@540"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.IndexMetadata::UniqueConstraint@540"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Checks@517"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Columns@515"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::CompatibilityNotes@520"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Database@513"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::ForeignKeys@519"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Indexes@516"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Table@514"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone.TableMetadata::Triggers@518"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ApplyDeathExpRecoveryAsync@49"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::B@508"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::BuildColumn@457"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::BuildDdl@425"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::CloneAsync@76"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::EnsureTargetTableAbsentAsync@125"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::FormatIndexKey@491"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::I@507"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::OptionalCatalogColumnAsync@222"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::QuoteIdentifier@501"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadCatalogCountsAsync@147"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadChecksAsync@404"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadColumnsAsync@254"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadDatabaseNameAsync@117"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadIndexesAsync@322"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadNamesAsync@242"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ReadTableMetadataAsync@174"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::S@509"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::SqlCollation@494"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::SqlType@472"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ValidateColumn@305"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::ValidateIndex@387"
+    },
+    {
+     "key": "S21-DataServer/src/LiveSqlSchemaClone.cs::LiveSqlSchemaClone::VerifyCatalogCountsAsync@135"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.AmsData.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.AmsData.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.AmsData.cs::SelfTestAmsData::Check@77"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.AmsData.cs::SelfTestAmsData::Frame@70"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.AmsData.cs::SelfTestAmsData::RunAsync@10"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchA.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchA.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchA.cs::SelfTestBatchA::Assert@76"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchA.cs::SelfTestBatchA::Run@12"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchA.cs::SelfTestBatchA::VerifyPetSerialCriterion@23"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchA.cs::SelfTestBatchA::VerifyQuestKillCountSaveOffsets@41"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchA.cs::SelfTestBatchA::VerifyQuestKillCountSubHeads@67"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchB.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchB.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchB.cs::SelfTestBatchB::Assert@81"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchB.cs::SelfTestBatchB::Request@78"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchB.cs::SelfTestBatchB::Run@14"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchB.cs::SelfTestBatchB::VerifyClaimFrame@37"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchB.cs::SelfTestBatchB::VerifyShouldStopAfterReset@24"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchC.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchC.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchC.cs::SelfTestBatchC::Assert@122"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchC.cs::SelfTestBatchC::Run@12"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchC.cs::SelfTestBatchC::VerifyAddMemberFrame@25"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchC.cs::SelfTestBatchC::VerifyRegistryMemberWiring@60"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchC.cs::SelfTestBatchC::VerifyRegistrySnapshotSemantics@88"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchD.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchD.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchD.cs::SelfTestBatchD::Assert@141"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchD.cs::SelfTestBatchD::Run@11"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchD.cs::SelfTestBatchD::VerifyDuplicateDropTypeIsSingleNode@86"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchD.cs::SelfTestBatchD::VerifyOptionalAttributeDefaults@22"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchD.cs::SelfTestBatchD::VerifyReadStrTruncation@117"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchE.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchE.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchE.cs::SelfTestBatchE::Assert@65"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchE.cs::SelfTestBatchE::Run@13"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchE.cs::SelfTestBatchE::VerifyWarehouseSaveRequestOffsets@19"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchE.cs::SelfTestBatchE::VerifyWarehouseSubHeads@51"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchF.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchF.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::Assert@219"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::Run@15"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::VerifyBattlePassReadFrame@45"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::VerifyExactSubHeads@24"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::VerifyWingExchangeReadFrame@111"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchF.cs::SelfTestBatchF::VerifyWriteParsers@147"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchG.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchG.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::Assert@179"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::Run@16"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::VerifyPentagramDeletePlan@44"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::VerifyPentagramMultiSaveRows@144"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::VerifyPentagramReadFrame@83"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::VerifyPentagramSubHeads@28"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchG.cs::SelfTestBatchG::WriteAscii@174"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchH.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchH.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::Assert@195"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::Run@17"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyBlockChatDeleteParse@165"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyBlockChatInsertParse@148"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyBlockChatSubHeads@43"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyPersonalShopDeleteParseAndFrame@86"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyPersonalShopEraseShape@118"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyPersonalShopSaveParse@61"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyPersonalShopSubHeads@29"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchH.cs::SelfTestBatchH::VerifyReadFrameBuildersIntact@178"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchI.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchI.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::Assert@191"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::AssertDevsHeader@179"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::AssertEcho@170"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::Run@14"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyEventEntryLimitReadFrame@123"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyEventEntryLimitSaveRequest@148"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyEventEntryLimitSubHeads@113"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyLuckyCoinReadFrames@36"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyLuckyCoinSubHeads@24"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchI.cs::SelfTestBatchI::VerifyLuckyCoinWriteRequest@90"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchJ.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchJ.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::Assert@191"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::CreateHostQuietly@177"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::Run@13"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::VerifyDispatcherRegistration@139"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::VerifyRestoreOfflineKeysAndFrame@67"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::VerifyRestoreOfflineTimeoutFormula@25"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchJ.cs::SelfTestBatchJ::VerifySerialDbFailurePolicy@110"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchK.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchK.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::Ascii@67"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::Assert@69"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::Run@14"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::VerifyMaskBitSet@52"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::VerifyMaskCases@22"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchK.cs::SelfTestBatchK::VerifyNulTruncationAndLengthCap@43"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchL.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchL.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::Arg@423"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::Assert@426"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::LeaveUnionRequest@403"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::PutName@417"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::RelationRequest@387"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::Run@23"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyOpMappingAndNote@36"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyPlanClearRelation@165"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyPlanLeaveUnion@222"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyPlanRelationWrite@86"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyRegistryRelationState@264"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyRelationFrames@314"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchL.cs::SelfTestBatchL::VerifyRequestOffsetParsing@66"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchM.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchM.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::Assert@284"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::Rule@267"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::Run@16"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyDuplicateDropTypeFirstWins@108"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyGateBranchDecisions@233"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyNoRowFrameShape@84"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyOneResetUpdatePerDropType@162"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyPetRowDecision@60"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifyResetRetryDecision@198"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchM.cs::SelfTestBatchM::VerifySerialTakenDecision@32"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchN.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchN.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::Assert@222"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::Fill@203"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::GsMirrorCounters@214"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::MakeRequest@195"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::Run@24"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::SequenceEqual@220"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifyEntryNormalisationChoice@130"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifyGsSideConsumptionEquivalence@150"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifyOutcomeGuardsAgainstBogusInputs@174"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifyReadFrameMissingAndErrorMerge@110"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifyReadFrameRowPath@86"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifySlotWriteDecisionSize@37"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifySlotWriteParityOnMissingIndex@52"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchN.cs::SelfTestBatchN::VerifySlotWriteSkippedOnSpFailure@71"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchO.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchO.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::Assert@158"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::Run@22"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::VerifyActiveWindowStrictness@45"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::VerifyOverlapTakesFirst@123"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::VerifyScheduleRowEncoding@145"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::VerifyStickyResolveUnaffected@110"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchO.cs::SelfTestBatchO::VerifyTransitions@70"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchP.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchP.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchP.cs::SelfTestBatchP::Assert@119"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchP.cs::SelfTestBatchP::FindSourceRoot@95"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchP.cs::SelfTestBatchP::Run@38"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchQ.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchQ.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchQ.cs::SelfTestBatchQ::Assert@42"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchQ.cs::SelfTestBatchQ::Run@9"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchR.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchR.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR.VerifyCreateGuildSendCount()::Run@413"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::Assert@464"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::Pattern@448"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::Run@20"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::Same@455"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyBroadcast31Frame@334"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyCreateBroadcastCopy@358"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyCreateGuildSendCount@394"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyDeleteMemberFrame@79"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyGuildTypeFrame@185"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyMemberGuildFrame@247"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyMemberStatusFrame@152"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyOpcodeCoverage@43"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyRelay88Frames@214"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyUnionInfoFrame@277"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyUpdateNoticeFrame@130"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchR.cs::SelfTestBatchR::VerifyUpdateScoreFrame@108"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchS.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchS.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::Assert@532"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::CountChar@522"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::Run@28"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyAssemblyFromRequestAndRow@202"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyAtoiAtof@409"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyBlobBindingOrder@137"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyColumnList@60"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyHexDecode@387"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyKindAndBlobTables@98"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyMissingColumnSentinels@319"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyNullCellSemantics@369"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyOdbcTypeMapping@453"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyReaderPath@479"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifyRequestOffsets@168"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::VerifySqlShape@427"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchS.cs::SelfTestBatchS::WriteAscii@511"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchT.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchT.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::Assert@419"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::Run@27"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyAccountLockoutFrame@115"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCashShop85EchoOffset@299"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCashShopDeductGuards@263"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCashShopInventoryEcho@382"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCashShopPeriodicFrame@343"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCharacterListCoreItemIndex@186"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyCharacterSaveLengthGate@50"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifyGremoryCaseBindings@229"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchT.cs::SelfTestBatchT::VerifySqlRealIsNumericConversion@88"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchU.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchU.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchU.cs::SelfTestBatchU::Assert@213"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchU.cs::SelfTestBatchU::Run@12"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchV.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchV.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchV.cs::SelfTestBatchV::Assert@58"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchV.cs::SelfTestBatchV::Run@18"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchW.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchW.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::Assert@506"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::MakeRecC@492"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::PutName@499"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::Run@24"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyB710NotifyShape@140"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyBrowseSubstringFilter@379"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyBrowseTailDword@175"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyDirectoryFrames@279"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyFeStubEquivalence@473"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyFindRowFromMapB@452"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyGuildAverageLevel@226"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyMapUpsertSemantics@421"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyNameCacheSessionLifetime@77"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyPatch30ZeroExtend@336"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchW.cs::SelfTestBatchW::VerifyRecAScatterLanding@47"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.BatchX.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.BatchX.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.ThrowingArgsHandler::BuildArguments@2045"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.ThrowingArgsHandler::FrameSize@2043"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.ThrowingArgsHandler::ProcName@2044"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.ThrowingArgsHandler::SubCode@2042"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.ThrowingArgsHandler::ThrowingArgsHandler@2040"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.VerifyEventChipsAndEntryLimit()::Read@1549"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.VerifyForbiddenCharBitmap()::Slot@181"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.VerifyLegacyRegistrationFrame()::Legacy@1164"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX.VerifyPartyMatchingFlags()::Flag@218"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::ArtifactSaveRequest@1026"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::Assert@256"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::BanChatRequest@653"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::CashShop0FRequest@1715"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::DeathRecordRequest@1500"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::EventChipsIncrementRequest@1573"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::FavoriteWarpRequest@723"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::GateHandler@366"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::GateOptions@344"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::GateRequest@354"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::GateScript@350"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::MonsterSoulSaveRequest@805"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::NewGateLog@346"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::PeriodicItemRequest@1088"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::PersonalShopReadRequest@1146"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::RenamePointsRequest@1695"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::RenameRequest@1395"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::Run@26"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::SiegeRequest@955"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::SiegeRow@946"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::TripleRequest@1408"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyAccountNameClampAndDevilEcho@1618"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyArcaAllMarkFailureFrame@1729"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyArcaGbkTruncation@1744"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyArcaWinBroadcastTarget@156"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyArtifactSaveGuardAndBinaryBlob@974"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyBanChatWriteLeg@588"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyBinarySlotBindingType@1812"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyCashShop0FDeductAndQuery@1651"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyCashShopPointUnsignedDeduct@72"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyCharacterSnapshotFailureCodes@395"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyDeathRecordsTransaction@1466"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyDevsHeaderOwnershipAndStampGuard@522"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyEventChipsAndEntryLimit@1523"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyFavoriteWarpSaveGuardAndTransaction@673"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyForbiddenCharBitmap@172"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyGensColIntTolerant@1198"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyHexDecodeByteArray@1947"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyIniBooleanAndFamilyGbk@1586"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyLegacyC1RegistrationReply@1906"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyLegacyRegistrationFrame@1162"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyLowBatch2@1765"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyMonsterSoulSaveEntryGuard@747"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyNativeSubGateSilence@276"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyOfflineMapRemoval@1246"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyOfflineQueryFrameOrder@424"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyPartyMatchingFlags@216"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyPeriodicItemPerEntryIsolation@1055"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyPersonalShopItemsRawBlob@1111"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyPlayTime52Frame@113"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyRenameQueryResultColumn@1351"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyRenameResultIsFirstColumn@1222"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyScalarTolerance@1752"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySelectProcTolerance@1428"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyShopAndArcaTransactions@1296"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySiege81ReadIntTolerance@1450"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySiegeGuildSetResponse@98"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySiegeStaleRowGates@838"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySnsDataHeadWildcard@208"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifySqlTemplateProbeFallbackAndBanMacBindings@1855"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyUnifiedWriteLegBinding@1983"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.BatchX.cs::SelfTestBatchX::VerifyUnionInfoRow@139"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.CrossServerGuild.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.CrossServerGuild.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.NoDbFactory::ConnectionString@473"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.NoDbFactory::Create@475"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.NoDbFactory::CreateCount@472"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.NoDbFactory::IsAvailable@474"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.VerifyOp53SnapshotSequenceAsync()::AddGuild@344"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild.VerifyRelationCaseAsync()::AddGuild@66"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::Check@543"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::NoticeRequest@315"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::RelayRequest@305"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::Run@16"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyBroadcast@487"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyChatHandlerWireAsync@228"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyCreateGuildPostSnapshotAsync@125"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyDirectOnly@514"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyNoticeHandlerWireAsync@267"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyOp53SnapshotSequenceAsync@326"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyOriginAwareBroadcast@478"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyRelationCaseAsync@54"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifyRelationWriteFanoutAsync@47"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerGuild.cs::SelfTestCrossServerGuild::VerifySnapshotFallbackAsync@180"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.CrossServerHost.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.CrossServerHost.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::Chat@119"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::Check@137"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::ConnectAsync@99"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::ReadAsync@128"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::RegisterAsync@106"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerHost.cs::SelfTestCrossServerHost::RunAsync@10"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.CrossServerQuest.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.CrossServerQuest.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest.QuestKillCountState::Execute@307"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::BuildQuestRow@257"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::BuildQuestTable@273"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::BuildReadRequest@247"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::BuildSaveRequest@232"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::Check@294"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::EmptyQuestRow@256"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::EmptyTable@255"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::NewLog@293"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::OneNameRow@284"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::ReadI32@292"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::RunAsync@10"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyCancellationPropagatesAsync@165"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyInsertAndUpdateAsync@84"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyReadFallbacksAsync@22"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyReadRoundTripAsync@47"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyRowCountSemanticsAsync@199"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifySaveThenReadBackAsync@137"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifySelectFailureStopsSaveAsync@126"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerQuest.cs::SelfTestCrossServerQuest::VerifyWriteFailureIsNotAcknowledgedAsync@183"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.CrossServerSerial.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.CrossServerSerial.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerSerial.cs::SelfTestCrossServerSerial::Assert@175"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerSerial.cs::SelfTestCrossServerSerial::Request@165"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerSerial.cs::SelfTestCrossServerSerial::RunAsync@9"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.CrossServerStorage.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.CrossServerStorage.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "cross",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::BuildReadRequest@269"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::BuildSaveRequest@279"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::Check@300"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::EmptyAccountTable@291"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::NewLog@298"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::RunAsync@10"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyExistingWarehouseReadEchoesRequestIdentityAsync@26"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyExtensionReadUsesOneTransactionAsync@57"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyInitializationFailureRollsBackAsync@92"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyMissingPasswordRowRollsBackStorageAsync@230"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyMissingSaveRowDoesNotUpdatePasswordAsync@214"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyMissingWarehouseInitializationAsync@136"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyPreCanceledRequestDoesNotTouchDbAsync@249"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifySaveFailureRollsBackAsync@192"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifySaveIsAtomicAsync@167"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.CrossServerStorage.cs::SelfTestCrossServerStorage::VerifyZeroRowInitializationDoesNotAcknowledgeAsync@115"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.Gap26Requests.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.Gap26Requests.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Call::Call@364"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::Cancel@429"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::CommandText@421"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::CommandTimeout@422"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::CommandType@423"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::CreateDbParameter@431"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::DbConnection@426"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::DbParameterCollection@428"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::DbTransaction@427"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::DesignTimeVisible@424"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::ExecuteDbDataReader@439"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::ExecuteNonQuery@433"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::ExecuteNonQueryAsync@434"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::ExecuteScalar@432"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::Prepare@430"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Command::UpdatedRowSource@425"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::BeginDbTransaction@396"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::ChangeDatabase@393"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::Close@394"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::ConnectionString@388"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::CreateDbCommand@401"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::DataSource@390"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::Database@389"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::Open@395"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::ServerVersion@391"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Connection::State@392"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::DbType@449"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::Direction@450"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::IsNullable@451"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::ParameterName@453"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::ResetDbType@459"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::Size@458"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::SourceColumn@455"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::SourceColumnNullMapping@457"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameter::Value@456"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Add@467"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::AddRange@468"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Clear@469"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Contains@470"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Contains@471"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::CopyTo@472"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Count@465"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::GetEnumerator@473"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::GetParameter@480"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::GetParameter@481"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::IndexOf@474"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::IndexOf@475"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Insert@476"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::Remove@477"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::RemoveAt@478"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::RemoveAt@479"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::SetParameter@482"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::SetParameter@483"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Parameters::SyncRoot@466"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Tx::Commit@408"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Tx::DbConnection@407"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Tx::Dispose@410"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Tx::IsolationLevel@406"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb.Tx::Rollback@409"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::BeginTransactionCount@369"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::Calls@366"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::CommitCount@370"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::ConnectionString@372"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::Create@375"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::Execute@376"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::Gap26ScriptDb@374"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::IsAvailable@373"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::NonQueryTokens@367"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::OpenCount@368"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::Gap26ScriptDb::TransactionDisposeCount@371"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::AssertNoFrameAsync@345"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::CashRequest@282"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::Check@354"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::MuRummyRequest@327"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::NewLog@352"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::RelayRequest@338"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::RunAsync@17"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::UnknownHeadFrame@316"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::VerifyCashShopQueryAsync@27"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::VerifyDirectedRelayAsync@220"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::VerifyMuRummyWritesAsync@153"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Gap26Requests.cs::SelfTestGap26Requests::VerifyUnknownHeadCounterAsync@293"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.GuildSlots.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.GuildSlots.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots.FailNthCreateDb::ConnectionString@320"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots.FailNthCreateDb::Create@323"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots.FailNthCreateDb::FailNthCreateDb@318"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots.FailNthCreateDb::IsAvailable@321"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::AddMemberRequest@167"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::Check@330"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::GuildScript@115"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::Run@26"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::VerifyAddMemberSurvivesLevelQueryFailureAsync@47"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::VerifyLoadDropsMemberWhenSlotsFullAsync@249"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.GuildSlots.cs::SelfTestGuildSlots::VerifyMemberSlotModelAsync@190"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.LiveSqlGap26.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.CreateFailConnectionFactory::ConnectionString@939"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.CreateFailConnectionFactory::Create@941"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.CreateFailConnectionFactory::IsAvailable@940"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.LockTimeoutConnectionFactory::ConnectionString@969"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.LockTimeoutConnectionFactory::Create@971"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.LockTimeoutConnectionFactory::IsAvailable@970"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.ScratchDbConnectionFactory::ConnectionString@1541"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.ScratchDbConnectionFactory::Create@1544"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.ScratchDbConnectionFactory::IsAvailable@1542"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyDeathExpRecoveryAsync()::BuildRead@313"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyDeathExpRecoveryAsync()::BuildWrite@299"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyGuildMemberLevelFreshnessAsync()::Exec@1224"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyGuildMemberLevelFreshnessAsync()::JoinAndReadTailAsync@1264"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyGuildMemberLevelFreshnessAsync()::SetLevelAsync@1249"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyGuildTailDwordAsync()::Exec@1147"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyQuestKillCountSaveRollbackAsync()::BuildRequest@207"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyQuestKillCountSaveRollbackAsync()::ReadAsync@248"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifyQuestKillCountSaveRollbackAsync()::SeedAsync@223"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26.VerifySerialThroughputAsync()::Pick@853"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::ArtifactFrame@1101"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::AssertBlockedFrame@870"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::BanFrame@1508"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::BuildBanRequest@558"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::BuildSerialRequest@991"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::CheckBanRow@1518"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::CheckBytes@1301"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::CloneItemSerialProcAsync@879"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::CreateRealOdbcFailure@951"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::EnhanceReadFrame@1353"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::EnhanceWriteFrame@1342"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::EnsureCurrentDatabase@1005"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::Exec@1424"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::ExpectBanFrame@570"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::Frame@1075"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::HelperFrame@1092"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::InvokeWarehouseSaveAsync@444"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::MasterReadFrame@1372"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::MasterWriteFrame@1360"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::OwnFailureDetail@151"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::Pattern@1067"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::ReadBlobAsync@1112"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::ReadSerialCounterAsync@924"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::ReadWarehouseAsync@450"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::RunAsync@13"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::SeedAsync@344"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::SeedSerialCounterAsync@912"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::SetBanChatTableHiddenAsync@586"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::SnsFrame@1084"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::SoulRollbackFrame@1445"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyBanPushAsync@485"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyBanTableAsync@1493"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyBanTablesOnReconstructedSchemaAsync@1476"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyCurrencyQueryAsync@162"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyDeathExpRecoveryAsync@295"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyGuildMemberLevelFreshnessAsync@1215"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyGuildTailDwordAsync@1139"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyPBlobHandlersAsync@1307"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyQuestKillCountSaveRollbackAsync@202"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyRollback@378"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyRollbackInjectionAsync@1379"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyRummyUpdateAsync@180"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifySerialAllocationAsync@607"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifySerialPressureAsync@685"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifySerialThroughputAsync@796"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifySqlTemplateBlobBranchesAsync@1019"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::VerifyWarehouseSaveRollbackAsync@392"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.LiveSqlGap26.cs::SelfTestLiveSqlGap26::WarpRollbackFrame@1432"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.Runtime27.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.Runtime27.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::Check@112"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::ExpectClosedAsync@103"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::RunAsync@9"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::VerifyConfigBounds@19"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::VerifyConnectionLifetimeAsync@56"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.Runtime27.cs::SelfTestRuntime27::VerifyLogBounds@37"
+    }
+   ]
+  },
+  {
+   "path": "S21-DataServer/src/SelfTest.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\SelfTest.cs",
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "classification": "bench",
+   "functions": [
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::RankTable@385"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::StateRow@506"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::VerifyBlockChatHandlerAsync@460"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::VerifyCharacterDeleteCompaction@157"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::VerifyGbkWireText@356"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::VerifyLabyrinthRankingHandlerAsync@398"
+    },
+    {
+     "key": "S21-DataServer/src/SelfTest.cs::SelfTest::VerifyLabyrinthRankingRows@305"
+    }
+   ]
+  }
+ ],
+ "function_count": 648
+}

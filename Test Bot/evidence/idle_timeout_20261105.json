@@ -1,0 +1,57 @@
+{
+ "probe": "静默踢线阈值 + 心跳保活",
+ "when": "2026-11-05T10:32:13+0800",
+ "endpoint": "127.0.0.1:55901",
+ "account": "robot",
+ "params": {
+  "idle_max": 70.0,
+  "keepalive": 60.0,
+  "hb": 20.0
+ },
+ "phase_idle": {
+  "closed": true,
+  "elapsed": 57.7,
+  "error": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+  "frames": [
+   {
+    "head": "0F",
+    "sub": "21",
+    "len": 4
+   },
+   {
+    "head": "0D",
+    "sub": "00",
+    "len": 31
+   },
+   {
+    "head": "0F",
+    "sub": "03",
+    "len": 4
+   },
+   {
+    "head": "0F",
+    "sub": "07",
+    "len": 4
+   },
+   {
+    "head": "0F",
+    "sub": "22",
+    "len": 4
+   }
+  ],
+  "frame_count": 5
+ },
+ "phase_heartbeat": {
+  "closed": false,
+  "elapsed": 60.3,
+  "beats": 3,
+  "acks": 3
+ },
+ "verdict": {
+  "idle_tolerated": 57.7,
+  "idle_closed_by_server": true,
+  "keepalive_survived": true,
+  "keepalive_ack_seen": true,
+  "heartbeat_suggested": 20.0
+ }
+}

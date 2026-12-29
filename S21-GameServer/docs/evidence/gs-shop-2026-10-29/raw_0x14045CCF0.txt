@@ -1,0 +1,158 @@
+============================================================================
+### 0x14045ccf0   (shard: shard_017.json)   长度 4384
+============================================================================
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall sub_14045CCF0(__int64 a1, char *Destination)
+{
+  __int64 v3; // rax
+  __int64 v4; // rdi
+  _QWORD *i; // rbx
+  __int64 n4; // rcx
+  char v7; // al
+  void *i_1; // r15
+  _QWORD *i_3; // rax
+  _BYTE *i_2; // r8
+  _QWORD *i_4; // r14
+  bool v13; // sf
+  bool v14; // of
+  BOOL v15; // esi
+  __int64 v16; // rbx
+  void *v17; // rcx
+  const char *v18; // rax
+  const char *v19; // rax
+  _QWORD *i_5; // [rsp+30h] [rbp-88h] BYREF
+  BOOL v21; // [rsp+38h] [rbp-80h]
+  int v22; // [rsp+50h] [rbp-68h]
+  int v23; // [rsp+58h] [rbp-60h]
+  int v24; // [rsp+5Ch] [rbp-5Ch]
+  int v25; // [rsp+60h] [rbp-58h]
+  __int64 v26; // [rsp+64h] [rbp-54h]
+  void **p_??_7CShop@@6B@; // [rsp+70h] [rbp-48h] BYREF
+  _QWORD v28[3]; // [rsp+78h] [rbp-40h] BYREF
+  __int64 v29; // [rsp+C0h] [rbp+8h]
+  __int64 v30; // [rsp+C0h] [rbp+8h]
+
+  v29 = sub_1404FFDD8(0x320u);
+  v3 = sub_1403B9AF0(v29);
+  try
+  {
+    v4 = v3;
+    if ( !v3 )
+    {
+      sub_1404B4820("[%s] Could not alloc memory for MemScript", Destination);
+      __debugbreak();
+    }
+    v30 = v3;
+    if ( !sub_1403B9BB0(v3, Destination) )
+    {
+      v18 = (const char *)sub_1403BA090(v4);
+      sub_1404B4820(v18);
+LABEL_30:
+      std::_Xlength_error();
+    }
+    i = i_72;
+    sub_14045D6B0(&i_72, &i_72, *((_QWORD *)i_72 + 1));
+    i[1] = i;
+    *i = i;
+    i[2] = i;
+    qword_1445525F0 = 0;
+    while ( (unsigned int)sub_1403B9CE0(v4) != 2 )
+    {
+      n4 = 0;
+      while ( 1 )
+      {
+        v7 = aEnd_118[n4++];                    // "end"
+        if ( v7 != *(_BYTE *)(v4 + n4 + 283) )
+          break;
+        if ( n4 == 4 )
+          return (**(__int64 (__fastcall ***)(__int64, __int64))v4)(v4, 1);
+      }
+      if ( dword_14A2A7E80 > *(_DWORD *)(*(_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + 16LL) )
+      {
+        sub_1404FFB1C(&dword_14A2A7E80);
+        if ( dword_14A2A7E80 == -1 )
+        {
+          sub_140459F30(&p____7CShop__6B_);
+          sub_1404FFDC0(sub_140513B90);
+          sub_1404FFAB0(&dword_14A2A7E80);
+        }
+      }
+      dword_14A2A7E88 = (int)*(float *)(v4 + 280);
+      sub_1403B9CE0(v4);
+      dword_14A2A7E8C = (int)*(float *)(v4 + 280);
+      sub_1403B9CE0(v4);
+      dword_14A2A7E90 = (int)*(float *)(v4 + 280);
+      sub_1403B9CE0(v4);
+      LODWORD(qword_14A2A7E94) = (int)*(float *)(v4 + 280);
+      sub_1403B9CE0(v4);
+      HIDWORD(qword_14A2A7E94) = (int)*(float *)(v4 + 280);
+      v22 = dword_14A2A7E88;
+      v23 = dword_14A2A7E88;
+      v24 = dword_14A2A7E8C;
+      v25 = dword_14A2A7E90;
+      v26 = qword_14A2A7E94;
+      sub_14045D590(&p_??_7CShop@@6B@, &p____7CShop__6B_);
+      i_1 = i_72;
+      i_3 = *((_QWORD **)i_72 + 1);
+      i_2 = i_72;
+      if ( *((_BYTE *)i_3 + 25) )
+      {
+        v15 = 0;
+        i_4 = *((_QWORD **)i_72 + 1);
+      }
+      else
+      {
+        do
+        {
+          i_4 = i_3;
+          v14 = __OFSUB__(*((_DWORD *)i_3 + 8), v22);
+          v13 = *((_DWORD *)i_3 + 8) - v22 < 0;
+          if ( *((_DWORD *)i_3 + 8) >= v22 )
+          {
+            i_2 = i_3;
+            i_3 = (_QWORD *)*i_3;
+          }
+          else
+          {
+            i_3 = (_QWORD *)i_3[2];
+          }
+          v15 = v13 == v14;
+        }
+        while ( !*((_BYTE *)i_3 + 25) );
+      }
+      if ( i_2[25] || v22 < *((_DWORD *)i_2 + 8) )
+      {
+        if ( qword_1445525F0 == 0x2E8BA2E8BA2E8BALL )
+          goto LABEL_30;
+        v16 = sub_1404FFDD8(0x58u);
+        *(_DWORD *)(v16 + 32) = v22;
+        *(_DWORD *)(v16 + 40) = v23;
+        *(_DWORD *)(v16 + 44) = v24;
+        *(_DWORD *)(v16 + 48) = v25;
+        *(_QWORD *)(v16 + 52) = v26;
+        sub_14045D590(v16 + 64, &p_??_7CShop@@6B@);
+        *(_QWORD *)v16 = i_1;
+        *(_QWORD *)(v16 + 8) = i_1;
+        *(_QWORD *)(v16 + 16) = i_1;
+        *(_WORD *)(v16 + 24) = 0;
+        i_5 = i_4;
+        v21 = v15;
+        sub_140018250(&i_72, (__int64)&i_5, v16);
+      }
+      p_??_7CShop@@6B@ = &CShop::`vftable';
+      sub_14045C510((__int64)v28, (__int64)v28, *(char **)(v28[0] + 8LL));
+      v17 = *(void **)(v28[0] - 8LL);
+      if ( (unsigned __int64)(v28[0] - (_QWORD)v17 - 8LL) > 0x1F )
+        __fastfail(5u);
+      j_j_j_free_0(v17);
+    }
+  }
+  catch ( ... )
+  {
+    v19 = (const char *)sub_1403BA090(v30);
+    sub_1404B4820(v19);
+    JUMPOUT(0x14050C2B2LL);
+  }
+  return (**(__int64 (__fastcall ***)(__int64, __int64))v4)(v4, 1);
+}
+

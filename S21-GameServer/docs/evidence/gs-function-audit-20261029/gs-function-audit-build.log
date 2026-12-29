@@ -1,0 +1,14 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  MuServer.Protocol -> E:\MU单机\S20S21服务端逆向\build\gs-function-audit-20261029\bin\MuServer.Protocol.dll
+E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.GuildDataServer.cs(44,16): error CS1929: “Span<byte>”不包含“SequenceEqual”的定义，并且最佳扩展方法重载“MemoryExtensions.SequenceEqual<int>(ReadOnlySpan<int>, ReadOnlySpan<int>)”需要类型为“System.ReadOnlySpan<int>”的接收器 [E:\MU单机\S20S21服务端逆向\S21-GameServer\src\MuServer.GameServer.csproj]
+E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.GuildDataServer.cs(45,20): error CS1929: “Span<byte>”不包含“SequenceEqual”的定义，并且最佳扩展方法重载“MemoryExtensions.SequenceEqual<int>(ReadOnlySpan<int>, ReadOnlySpan<int>)”需要类型为“System.ReadOnlySpan<int>”的接收器 [E:\MU单机\S20S21服务端逆向\S21-GameServer\src\MuServer.GameServer.csproj]
+
+生成失败。
+
+E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.GuildDataServer.cs(44,16): error CS1929: “Span<byte>”不包含“SequenceEqual”的定义，并且最佳扩展方法重载“MemoryExtensions.SequenceEqual<int>(ReadOnlySpan<int>, ReadOnlySpan<int>)”需要类型为“System.ReadOnlySpan<int>”的接收器 [E:\MU单机\S20S21服务端逆向\S21-GameServer\src\MuServer.GameServer.csproj]
+E:\MU单机\S20S21服务端逆向\S21-GameServer\src\IntegrationSelfTest.GuildDataServer.cs(45,20): error CS1929: “Span<byte>”不包含“SequenceEqual”的定义，并且最佳扩展方法重载“MemoryExtensions.SequenceEqual<int>(ReadOnlySpan<int>, ReadOnlySpan<int>)”需要类型为“System.ReadOnlySpan<int>”的接收器 [E:\MU单机\S20S21服务端逆向\S21-GameServer\src\MuServer.GameServer.csproj]
+    0 个警告
+    2 个错误
+
+已用时间 00:00:06.25

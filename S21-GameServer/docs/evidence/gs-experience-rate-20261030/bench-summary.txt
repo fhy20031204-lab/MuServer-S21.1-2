@@ -1,0 +1,6 @@
+--self-test EXIT:0
+--numeric-consumer-test EXIT:0
+--monster-reward-gap-test EXIT:0
+--party-test EXIT:0
+--movement-test EXIT:0
+--lock-order-test EXIT:0

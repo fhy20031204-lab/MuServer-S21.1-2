@@ -1,0 +1,481 @@
+{
+ "batch": "DSM01",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\CQueryManagerHandler.cs",
+   "lines": 838,
+   "heads_locate_only": [
+    "28"
+   ],
+   "sp": [],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [
+    {
+     "head": "0x28",
+     "sub": "0x00",
+     "calls": [
+      "sub_14004B7F0",
+      "sub_14007F8A4"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x01",
+     "calls": [
+      "sub_14004BB30",
+      "sub_14007F8A4"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x02",
+     "calls": [
+      "sub_14004A7C0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x03",
+     "calls": [
+      "sub_14004A7C0",
+      "sub_14004AEB0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x04",
+     "calls": [
+      "sub_14004BE90"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x05",
+     "calls": [
+      "sub_14004B090",
+      "sub_14004B530",
+      "sub_1400772F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x06",
+     "calls": [
+      "sub_14001B2C0",
+      "sub_14004A7C0",
+      "sub_14004B090",
+      "sub_14004C0D0",
+      "sub_1400772F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x07",
+     "calls": [
+      "sub_14007F8A4"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x08",
+     "calls": [
+      "sub_14004B090",
+      "sub_1400772F0"
+     ],
+     "sql": []
+    },
+    {
+     "head": "0x28",
+     "sub": "0x30",
+     "calls": [
+      "sub_14004A7C0",
+      "sub_14004AA20"
+     ],
+     "sql": []
+    }
+   ],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Get@206",
+     "line": 206,
+     "end_line": 206,
+     "owner": "CQueryManagerHandler",
+     "func": "Get",
+     "kind": "def",
+     "sig": "private static byte Get(byte[] b, int i)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU16@208",
+     "line": 208,
+     "end_line": 208,
+     "owner": "CQueryManagerHandler",
+     "func": "GetU16",
+     "kind": "def",
+     "sig": "private static ushort GetU16(byte[] b, int i)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU32@210",
+     "line": 210,
+     "end_line": 211,
+     "owner": "CQueryManagerHandler",
+     "func": "GetU32",
+     "kind": "def",
+     "sig": "private static uint GetU32(byte[] b, int i)",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Put@214",
+     "line": 214,
+     "end_line": 217,
+     "owner": "CQueryManagerHandler",
+     "func": "Put",
+     "kind": "def",
+     "sig": "private static void Put(byte[] dst, int dstOff, byte[] src, int srcOff, int len)",
+     "body_lines": 3,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::StrAt@220",
+     "line": 220,
+     "end_line": 220,
+     "owner": "CQueryManagerHandler",
+     "func": "StrAt",
+     "kind": "def",
+     "sig": "private static string StrAt(byte[] b, int off, int maxLen)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::EchoHeader@229",
+     "line": 229,
+     "end_line": 233,
+     "owner": "CQueryManagerHandler",
+     "func": "EchoHeader",
+     "kind": "def",
+     "sig": "private static void EchoHeader(byte[] frame, byte[] req)",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterResultCode@241",
+     "line": 241,
+     "end_line": 241,
+     "owner": "CQueryManagerHandler",
+     "func": "RegisterResultCode",
+     "kind": "def",
+     "sig": "internal static int RegisterResultCode(bool name3Exists)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::Upsert@247",
+     "line": 247,
+     "end_line": 247,
+     "owner": "CQueryManagerHandler",
+     "func": "Upsert",
+     "kind": "def",
+     "sig": "internal static void Upsert(ConcurrentDictionary<string, byte[]> map, string key, byte[] value)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UpsertOwned@267",
+     "line": 267,
+     "end_line": 272,
+     "owner": "CQueryManagerHandler",
+     "func": "UpsertOwned",
+     "kind": "def",
+     "sig": "internal static void UpsertOwned(ConcurrentDictionary<string, byte[]> map, ConcurrentDictionary<string, int> owner, string key, byte[] value, int connectionId)",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::TryAddOwned@278",
+     "line": 278,
+     "end_line": 285,
+     "owner": "CQueryManagerHandler",
+     "func": "TryAddOwned",
+     "kind": "def",
+     "sig": "internal static bool TryAddOwned(ConcurrentDictionary<string, byte[]> map, ConcurrentDictionary<string, int> owner, string key, byte[] value, int connectionId)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RemoveOwned@288",
+     "line": 288,
+     "end_line": 294,
+     "owner": "CQueryManagerHandler",
+     "func": "RemoveOwned",
+     "kind": "def",
+     "sig": "internal static bool RemoveOwned(ConcurrentDictionary<string, byte[]> map, ConcurrentDictionary<string, int> owner, string key)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::DropSession@300",
+     "line": 300,
+     "end_line": 319,
+     "owner": "CQueryManagerHandler",
+     "func": "DropSession",
+     "kind": "def",
+     "sig": "internal static int DropSession(int connectionId)",
+     "body_lines": 19,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::LookupBrowseTailDword@325",
+     "line": 325,
+     "end_line": 329,
+     "owner": "CQueryManagerHandler",
+     "func": "LookupBrowseTailDword",
+     "kind": "def",
+     "sig": "internal static uint LookupBrowseTailDword(string name3, IReadOnlyDictionary<string, uint> guildTable)",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::ResolveBrowseTailDword@332",
+     "line": 332,
+     "end_line": 333,
+     "owner": "CQueryManagerHandler",
+     "func": "ResolveBrowseTailDword",
+     "kind": "def",
+     "sig": "internal static uint ResolveBrowseTailDword(byte[] recA)",
+     "body_lines": 2,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::PutDirectoryPayload@342",
+     "line": 342,
+     "end_line": 350,
+     "owner": "CQueryManagerHandler",
+     "func": "PutDirectoryPayload",
+     "kind": "def",
+     "sig": "private static void PutDirectoryPayload(byte[] frame, byte[] recC)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFrame280009@353",
+     "line": 353,
+     "end_line": 361,
+     "owner": "CQueryManagerHandler",
+     "func": "BuildFrame280009",
+     "kind": "def",
+     "sig": "internal static void BuildFrame280009(byte[] frame, byte[] recC, int notifyType, byte[] src, int srcOff)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFrame28000A@367",
+     "line": 367,
+     "end_line": 372,
+     "owner": "CQueryManagerHandler",
+     "func": "BuildFrame28000A",
+     "kind": "def",
+     "sig": "internal static void BuildFrame28000A(byte[] frame, byte[] recC)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::ApplyPatch30@382",
+     "line": 382,
+     "end_line": 392,
+     "owner": "CQueryManagerHandler",
+     "func": "ApplyPatch30",
+     "kind": "def",
+     "sig": "internal static void ApplyPatch30(byte[] recA, byte[] req)",
+     "body_lines": 10,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildFindRow@395",
+     "line": 395,
+     "end_line": 402,
+     "owner": "CQueryManagerHandler",
+     "func": "BuildFindRow",
+     "kind": "def",
+     "sig": "internal static byte[] BuildFindRow(byte[] recB)",
+     "body_lines": 7,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BrowsePageAsync@415",
+     "line": 415,
+     "end_line": 461,
+     "owner": "CQueryManagerHandler",
+     "func": "BrowsePageAsync",
+     "kind": "def",
+     "sig": "private async Task BrowsePageAsync(byte[] req, byte sub, int pageOff, bool excludeName2, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 46,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BrowseFilterMatches@470",
+     "line": 470,
+     "end_line": 471,
+     "owner": "CQueryManagerHandler",
+     "func": "BrowseFilterMatches",
+     "kind": "def",
+     "sig": "internal static bool BrowseFilterMatches(byte[] recA, byte[] needle)",
+     "body_lines": 1,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RawCString@474",
+     "line": 474,
+     "end_line": 479,
+     "owner": "CQueryManagerHandler",
+     "func": "RawCString",
+     "kind": "def",
+     "sig": "internal static byte[] RawCString(byte[] b, int off)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildBrowseRow@488",
+     "line": 488,
+     "end_line": 496,
+     "owner": "CQueryManagerHandler",
+     "func": "BuildBrowseRow",
+     "kind": "def",
+     "sig": "internal static byte[] BuildBrowseRow(byte[] recA)",
+     "body_lines": 9,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterAsync@505",
+     "line": 505,
+     "end_line": 520,
+     "owner": "CQueryManagerHandler",
+     "func": "RegisterAsync",
+     "kind": "def",
+     "sig": "private async Task RegisterAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 15,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::BuildRecAFromReq02@533",
+     "line": 533,
+     "end_line": 559,
+     "owner": "CQueryManagerHandler",
+     "func": "BuildRecAFromReq02",
+     "kind": "def",
+     "sig": "internal static void BuildRecAFromReq02(byte[] req, byte[] rec)",
+     "body_lines": 26,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UnregisterCharAsync@570",
+     "line": 570,
+     "end_line": 603,
+     "owner": "CQueryManagerHandler",
+     "func": "UnregisterCharAsync",
+     "kind": "def",
+     "sig": "private async Task UnregisterCharAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 33,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::EraseKickAsync@616",
+     "line": 616,
+     "end_line": 669,
+     "owner": "CQueryManagerHandler",
+     "func": "EraseKickAsync",
+     "kind": "def",
+     "sig": "private async Task EraseKickAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 53,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::UnregisterEntryAsync@678",
+     "line": 678,
+     "end_line": 688,
+     "owner": "CQueryManagerHandler",
+     "func": "UnregisterEntryAsync",
+     "kind": "def",
+     "sig": "private async Task UnregisterEntryAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 10,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::VerifyEntryAsync@700",
+     "line": 700,
+     "end_line": 736,
+     "owner": "CQueryManagerHandler",
+     "func": "VerifyEntryAsync",
+     "kind": "def",
+     "sig": "private async Task VerifyEntryAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 36,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::NotifyViaDirectoryAsync@743",
+     "line": 743,
+     "end_line": 756,
+     "owner": "CQueryManagerHandler",
+     "func": "NotifyViaDirectoryAsync",
+     "kind": "def",
+     "sig": "private async Task NotifyViaDirectoryAsync(string name1, int notifyType, byte[] src, int srcOff, CancellationToken ct)",
+     "body_lines": 13,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::FindEntryByName3Async@768",
+     "line": 768,
+     "end_line": 791,
+     "owner": "CQueryManagerHandler",
+     "func": "FindEntryByName3Async",
+     "kind": "def",
+     "sig": "private async Task FindEntryByName3Async(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 23,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::QueryEntryAsync@800",
+     "line": 800,
+     "end_line": 815,
+     "owner": "CQueryManagerHandler",
+     "func": "QueryEntryAsync",
+     "kind": "def",
+     "sig": "private async Task QueryEntryAsync(byte[] req, byte sub, ServerConnection connection, CancellationToken ct)",
+     "body_lines": 15,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::PatchRecord@825",
+     "line": 825,
+     "end_line": 837,
+     "owner": "CQueryManagerHandler",
+     "func": "PatchRecord",
+     "kind": "def",
+     "sig": "private void PatchRecord(byte[] req, byte sub)",
+     "body_lines": 12,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 33
+}

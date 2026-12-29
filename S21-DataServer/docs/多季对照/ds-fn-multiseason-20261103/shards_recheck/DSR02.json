@@ -1,0 +1,161 @@
+{
+  "batch": "DSR02",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::ExecuteCreateGuildSendsAsync@441": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildCreateSend"], "verdict": "一致", "diff": "旧季建会前多道名字门（长度<4/空格/引号/百分号，EDSprotocol.cpp:704/726/736/746），原版无 ⇒ 旧季额外门不是我方缺口；成功支循环含请求方，请求方仍恰好一帧", "evidence": "DataServer/EDSprotocol.cpp:789"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildCreateSend"], "verdict": "一致", "diff": "与 S9.5 同族同构（校验支 :712/:734，成功广播）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:694"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::AddGuild"], "verdict": "一致", "diff": "S13 建会另有 CheckTextSyntax/CheckGuildOnCS 两道前置门（GuildManager.cpp:210/285），比原版严", "evidence": "DataServer/DataServer/GuildManager.cpp:201"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::CreateRequest", "Server_Link/ServerSocket.cpp::ServerSocket::GuildCreateRequest"], "verdict": "一致", "diff": "S16 建会入异步队列（GuildMgr.cpp:419）后统一回执，载体与两腿时序不同，业务动作相同", "evidence": "Server_Link/GuildMgr.cpp:410"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41985", "diff": "result!=\\x01 时只对请求方槽 FUN_1400772f0 后 return，==1 才进 20 槽循环，与 ours 两条支逐一对应"},
+      "overall": "一致",
+      "severity": "",
+      "note": "op48 建会回执的唯一发送路径：成功只走 20 槽广播、失败只直回请求方，请求方任何 result 下恰好 1 帧，与原版两支语义一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::QueryMemberGuildAsync@818": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::<0x35 GUILDMEMBER_INFO 回执支>"], "verdict": "一致", "diff": "旧季由成员表直接组 0x35 帧并循环广播（:1102），没有 0x36/联盟 E7 前置链 ⇒ 世代差异，非我方缺口", "evidence": "DataServer/EDSprotocol.cpp:1092"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::<0x35 GUILDMEMBER_INFO 回执支>"], "verdict": "一致", "diff": "同族：GuildMembInfo.MemberID 由成员名取（:1110），SendUseGuildMatchingGuild 反查成员所属公会（:1130）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:1110"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::GetGuildMemberInfo", "DataServer/DataServer/ESProtocol.cpp::<0x35 回执>"], "verdict": "一致", "diff": "S13 按成员名反查（GuildManager.cpp:152，ESProtocol.cpp:331 调用）后组 0x35（ESProtocol.cpp:682），无 0x36/E7 链", "evidence": "DataServer/DataServer/GuildManager.cpp:152"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::Guild::GetMemberSlot"], "verdict": "一致", "diff": "S16 用成员名比对取槽位（:84/:574），反查原语存在但无 34B 回执帧支", "evidence": "Server_Link/GuildMgr.cpp:84"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:41401", "diff": "FUN_140048a20(:41386) 与 FUN_140048ad0(:41394) 双查不命中即 return（无回包），命中后才调 FUN_1400444b0 组 34B/tag7=0x35（ds_all_functions.c:42325、42329 的 20 槽循环）"},
+      "overall": "一致",
+      "severity": "",
+      "note": "op53 按成员名反查公会：未命中不回包，命中后按原版顺序 0x36→联盟 E7→敌对 E7→0x35；req<23 与成员名为空的早退是我方多加的安全网。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler.RelationPlan::Allowed@1165": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff"], "verdict": "一致", "diff": "旧季广播条件是 btResult!=0 && !=0x10（:2177），我方按 Result==1 判可写；三态词汇 0/1/0x10 相同", "evidence": "DataServer/EDSprotocol.cpp:2177"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff"], "verdict": "一致", "diff": "同族 BreakOff 支（:387 分发），同一三态词汇", "evidence": "DataServer/DataServer/EDSprotocol.cpp:387"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::DelGuildRelationship"], "verdict": "一致", "diff": "S13 用 0/1/16 三态返回（:535 return 16 == 0x10），等价", "evidence": "DataServer/DataServer/GuildManager.cpp:535"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest"], "verdict": "旧季无对应", "diff": "S16 恒发 result=1（:652），没有 0/0x10 态可供 Allowed 这类标志对照", "evidence": "Server_Link/GuildMgr.cpp:652"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45993", "diff": "原版 return 1 才继续跨槽广播，0x10(:45921/:46033) 与 0(:45926) 只回请求方"},
+      "overall": "一致",
+      "severity": "",
+      "note": "关系写支计划的唯一可写标志（Result==1）；0/1/0x10 三态词汇与原版 return 逐项对齐，纯载体成员不构成差异。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CGuildE0Handler.cs::CGuildE0Handler::PlanClearRelation@1250": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff", "DataServer/EDSprotocol.cpp::CExDataServerProtocol::RelationShipOperation"], "verdict": "一致", "diff": "旧季把 CS 门与结果码封在 RelationShipOperation 内（:2162），门态 0x10 与双方清零语义同名同构", "evidence": "DataServer/EDSprotocol.cpp:2162"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::DGRelationShipAnsBreakOff"], "verdict": "一致", "diff": "同族退盟/停战支；本轮只取到分发点与同族 Join 支体，函数体未逐行展开", "evidence": "DataServer/DataServer/EDSprotocol.cpp:387"},
+      "s13": {"keys": ["DataServer/DataServer/GuildManager.cpp::CGuildManager::DelGuildRelationship"], "verdict": "一致", "diff": "S13 退盟支同样先 CheckGuildOnCS→16、首领自指→0、GetGuildInfo(union)==0→0，人数==2 走 IN(%d,%d)、否则单位（:555/:533/:543/:548/:553）；停战支未逐行展开", "evidence": "DataServer/DataServer/GuildManager.cpp:555"},
+      "s16": {"keys": ["Server_Link/GuildMgr.cpp::GuildMgr::RelationshipRequest"], "verdict": "一致", "diff": "S16 无 CS 门、无 IN 双腿，按 GetInvolvedGuilds<=2 清联盟后逐公会 UpdateRelationshipDB（:633/:649），属简化血缘", "evidence": "Server_Link/GuildMgr.cpp:633"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:45964", "diff": "逐道门与先后次序全对（:45912 找不到 self→0、:45919 门→0x10、:45925 首领自指→0、:45944 首领 G_Union=0→0、:45947 采集上限 4、:45964/:45998 双腿与单腿）；停战支原版只传 1 个实参（:46045，第二个 %d 读栈垃圾）是原版自身缺陷，我方补两参属已接受漂移"},
+      "overall": "一致",
+      "severity": "",
+      "note": "op230 退盟/停战计划：门序、前置、SQL 形状（IN 双腿 vs 单腿）、内存清零腿均与原版逐项同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::GetU16@208": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季按打包结构体取 16 位字段（如 aRecv->NumberL），无字节序读取助手", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上，结构体字段直读", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "lpMsg->w* 结构字段直读，无助手函数", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "POINTER_PCT 结构取字段，无助手函数", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:48320", "diff": "原版即按 *(ushort*)(param_2+off) 读定宽 16 位字段，越界语义由我方补 0（安全网）"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x28 族 16 位小端读取助手，纯载体：旧季用结构体字段表达，与原版定宽读等价。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::RegisterResultCode@241": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "旧季注册支结果码词汇不同（0/1/错误码混用），本轮按同职责入口判定，函数体未逐行展开", "evidence": "DataServer/EDSprotocol.cpp:4018"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqRegGuildMatchingList"], "verdict": "一致", "diff": "同族注册支（:4074），同上口径", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4074"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingInsertRecv"], "verdict": "一致", "diff": "S13 注册同名即拒（:415 入口），两态拒绝语义相同", "evidence": "DataServer/DataServer/GuildMatching.cpp:415"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingInsertRecv"], "verdict": "一致", "diff": "S16 同职责登记支，重名即 return（:242 入口）", "evidence": "Server_Link/GuildMatching.cpp:242"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:48337", "diff": "0x28 注册链（FUN_14004A7C0→FUN_14004B090，同函数内 map A/map B 双登记）失败即写 0xffffffff(-1)、成功留 0，两态无表满第三态；本轮取到的是该链 tag7=0x04 帧体，case 2 帧体未单独展开"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x28 注册结果码定案：重名 -1、可注册 0，与原版注册链两态一致；无表满态（原版 std::map 无容量上限）。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CQueryManagerHandler.cs::CQueryManagerHandler::QueryEntryAsync@800": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetWaitStateListGuildMatching"], "verdict": "一致", "diff": "旧季按名字查占用登记走 DB+内存混合，帧长与未命中哨兵不同（本轮未逐行展开）", "evidence": "DataServer/EDSprotocol.cpp:4354"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDReqGetWaitStateListGuildMatching"], "verdict": "一致", "diff": "同族查询支（:4411）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:4411"},
+      "s13": {"keys": ["DataServer/DataServer/GuildMatching.cpp::CGuildMatching::GDGuildMatchingJoinInfoRecv"], "verdict": "一致", "diff": "S13 同职责为按成员名查join信息并回执（:646），未命中哨兵表达不同", "evidence": "DataServer/DataServer/GuildMatching.cpp:646"},
+      "s16": {"keys": ["Server_Link/GuildMatching.cpp::GuildMatching::GuildMatchingJoinAcceptRecv"], "verdict": "一致", "diff": "S16 同族查询/接受支（:375），纯内存表 + MySQL 落库", "evidence": "Server_Link/GuildMatching.cpp:375"},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:47344", "diff": "map B（DAT_1400b2438）按小写化名字命中/未命中两支已核（:47344、FUN_14004B530 的 :47674 同一 map 查找）；72B 帧长与 -2 哨兵本轮未逐字节复核，结论按 map B 命中语义与记录段拷贝判定"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x28/08 查名字1 占用：命中回记录段、未命中写 -2，恒回 72B；原版该族零 SQL、纯内存登记（nsq=0）与我方实现同构。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CDevilSquareFinalHandler.cs::CDevilSquareFinalHandler::WriteU16Col@214": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季以结构体字段赋值组行（如 GuildMembInfo 逐字段），无 16 位小端写入助手", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 用 set_field/结构体赋值组行", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 用 stream << 拼帧", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:27834", "diff": "取到 WZ_DevilSquareFinal_GetFinalPartyList 行查询入口（:27834）；行内 16 位 server code 的写入点本轮未逐行取到，按定宽载体等价判一致"},
+      "overall": "一致",
+      "severity": "",
+      "note": "魔殿决赛名单行内 16 位小端列写入（mServerCode1，缺列回落 0xFFFF）；纯序列化助手，旧季以结构体表达。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CSiegeWriteHandlersBase.cs::CSiegeWriteHandlerBase::TryFindBlacklistedNameByte@100": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::QuoteSpaceSyntexCheck 调用支", "DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsRegGuildMark"], "verdict": "一致", "diff": "旧季的字符黑名单落在家名校验（QuoteSpaceSyntexCheck :736 拒空格/引号），行会标登记支（DSprotocol.cpp:2657）本身未见同款门；职责与拒收位相同", "evidence": "DataServer/EDSprotocol.cpp:736"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::SpaceSyntexCheck 调用支", "DataServer/DataServer/DSprotocol.cpp::CDataServerProtocol::GS_DGAnsRegGuildMark"], "verdict": "一致", "diff": "同族：名字门在打库前（:734/:755 一带），登记支在 DSprotocol.cpp:2715", "evidence": "DataServer/DataServer/EDSprotocol.cpp:734"},
+      "s13": {"keys": ["DataServer/DataServer/CastleDBSet.cpp::CCastleDBSet::DSDB_QueryGuildMarkRegInfo"], "verdict": "一致", "diff": "S13 用 CheckTextSyntax(lpszGuildName,strlen) 作打库前拒收（:308），同位同职责；未命中即回 result=0", "evidence": "DataServer/DataServer/CastleDBSet.cpp:308"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "Server_Link 按 GuildMark/RegGuildMark 检索零命中，未见行会标登记支与打库前名字门", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:17470", "diff": "原版 FUN_140018700 的 strlen 循环 + (0x8500000000 >> (c & 0x3f)) & 1 与 ours 逐式同段（只拒 0x27/0x22/0x20），8 字节缓冲上限与首个 NUL 截止等价"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x80 攻城写侧共用的行会名字符黑名单，命中即不触库、result=0，与原版逐式一致；我方额外回带下标/坏字节仅供日志。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/WarehouseHandler.cs::WarehouseHandler::AddBinary@420": {
+      "s95": {"keys": ["DataServer/DSprotocol.cpp::<二进制入参绑定段 SQLBindParameter/SQLPutData>"], "verdict": "一致", "diff": "旧季走 SQLBindParameter(-2/-3)+SQLPutData 分块（DSprotocol.cpp:5214/5238），无定长入参助手；载体不同、职责相同", "evidence": "DataServer/DSprotocol.cpp:5238"},
+      "s12": {"keys": ["DataServer/DataServer/DSprotocol.cpp::<二进制入参绑定段 SQLBindParameter/SQLPutData>"], "verdict": "一致", "diff": "同族分块绑定（:5269/:5293）", "evidence": "DataServer/DataServer/DSprotocol.cpp:5293"},
+      "s13": {"keys": ["DataServer/DataServer/Warehouse.cpp::CWarehouse::GDWarehouseItemSaveRecv"], "verdict": "一致", "diff": "S13 直接有同名助手 BindParameterAsBinary(1,lpMsg->WarehouseItem,sizeof) —— 与 ours 定长 Binary 入参同构", "evidence": "DataServer/DataServer/Warehouse.cpp:121"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 只有 ServerLink，不承载仓库/物品二进制入参职责", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_headmap_full.json#head 0x05 -> FUN_140061E40 + FUN_140066F60", "diff": "0x05 仓库族登记 SQL 为 AccountID/warehouse 侧（本 head 内零定长二进制入参行未逐条展开），助手只做参数载体封装"},
+      "overall": "一致",
+      "severity": "",
+      "note": "仓库物品定长二进制入参封装（OdbcType.Binary + Size=ItemsLen），属参数载体助手；旧季以 SQLPutData/BindParameterAsBinary 表达同一职责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/GuildRegistry.cs::GuildRegistry.MemberLevelLegs::MemberLevelLegs@279": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "旧季成员等级取值为过程内局部变量，无成败载体类型；公会等级均值由落库/结构体字段表达", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "同上", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 取值腿直接由 ExecQuery/Fetch 返回值分支，不留布尔对", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 加载期一次性取字段，无腿成败概念", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:46264", "diff": "原版 FUN_140049f00 两条腿分别 SELECT cLevel FROM Character(:46264) 与 SELECT MasterLevel FROM MasterSkillTree(:46287)，各自判执行/取列(:46270/:46293) —— 与两 bool 同构"},
+      "overall": "一致",
+      "severity": "",
+      "note": "成员等级两条取值腿（cLevel / MasterLevel）的成败载体，纯 record；Both 只表示有腿失败，不改公会存在性判定。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CLabyrinthHandler.cs::CLabyrinthHandler::ResolveLeagueElement@389": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 整棵 zSources 按 Labyrinth/LabyrinthLeague 检索零命中，无该职责", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 同样零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 迷宫为任务/信息制（LabyrinthDBSet.cpp、DataServerProtocol.cpp:543-564），未见联赛排名表与 LeagueElement 取列支", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 有 0x77 迷宫维度（Common/Common.h:487），但本轮按列名/联赛表检索未见同职责取列支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:54501", "diff": "原版 FUN_140053f60 内 SELECT * FROM T_LabyrinthLeagueState(:54495) 后按列名逐列比对取 LeagueElement(:54501)，缺列即停留初值进帧为 0xFF —— 与 ours 的 -1 返回一致"},
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名扫描取 LeagueElement、NULL⇒0、整表缺列⇒-1（进帧 0xFF），与原版同法；旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CCharacterAccountQueryHandler.cs::CCharacterAccountQueryHandler::ReadCharName@149": {
+      "s95": {"keys": ["DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildCreateSend::<名字定宽拷贝>"], "verdict": "一致", "diff": "旧季以结构体字段 + memcpy(szMaster,aRecv->Master,10) 取名字（:699），同职责不同载体", "evidence": "DataServer/EDSprotocol.cpp:699"},
+      "s12": {"keys": ["DataServer/DataServer/EDSprotocol.cpp::CExDataServerProtocol::GDGuildCreateSend::<名字定宽拷贝>"], "verdict": "一致", "diff": "同族 memcpy 定宽名字槽（:707）", "evidence": "DataServer/DataServer/EDSprotocol.cpp:707"},
+      "s13": {"keys": ["DataServer/DataServer/CashShop.cpp::CGDShopItemLoadingSet::<按 lpMsg->account 取键>"], "verdict": "一致", "diff": "S13 以 lpMsg->szName/account 结构字段作 SQL 键（CashShop.cpp:32），同职责", "evidence": "DataServer/DataServer/CashShop.cpp:32"},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "ServerLink 取角色名用 lpMsg->name + GetCString，未见同偏移的 11B 切片支", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:14802", "diff": "原版 FUN_1400144d0 的绑定实参为 (param_2+0x39) 即偏移 57、长度 0xb 即 11B（:14787 亦按 7+1 字节搬同一区），再 EXEC SELECT AccountID FROM Character WHERE Name=?（:14804）——偏移与长度逐项吻合"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x18/02 角色名切片 req[57] 起 11B；与原版绑定偏移/长度完全一致，截到 11B 而非读到包尾消除了把后续业务字段并进 SQL 键的旧隐患。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CWingExchangeHandler.cs::CWingExchangeHandler.SaveRequest::SaveRequest@139": {
+      "s95": {"keys": [], "verdict": "旧季无对应", "diff": "S9.5 全树按 WingExchange/BattlePass 检索零命中，无 0x90 翅膀交换系统", "evidence": ""},
+      "s12": {"keys": [], "verdict": "旧季无对应", "diff": "S12 同样零命中", "evidence": ""},
+      "s13": {"keys": [], "verdict": "旧季无对应", "diff": "S13 未见翅膀交换登记支（本轮按系统名检索，DS 目录无同族文件）", "evidence": ""},
+      "s16": {"keys": [], "verdict": "旧季无对应", "diff": "S16 未见同族系统（同检索零命中族）", "evidence": ""},
+      "native": {"verdict": "一致", "evidence": "ds_all_functions.c:70587", "diff": "原版 FUN_140069300 的 INSERT INTO WingExchangeItem (Account,Name,HeaderID,GainOptionCnt,ItemIndex,SelectedItemID,OptionID,CharacterIndex) 与 record 的 8 个字段逐项同序（同函数还含 :70555 的参数化 SELECT 与 :70639 的 UPDATE）"},
+      "overall": "一致",
+      "severity": "",
+      "note": "0x90/21 写请求的 8 字段切片载体，与原版 INSERT 列序逐项对应；旧季无该系统，与原版一致 ⇒ 不判我们多实现。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {"functions": 14, "一致": 14, "有差": 0, "我们多实现": 0, "旧季无对应": 0, "证据不足": 0}
+}

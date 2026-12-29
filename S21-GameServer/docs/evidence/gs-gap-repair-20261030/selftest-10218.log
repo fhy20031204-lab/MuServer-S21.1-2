@@ -1,0 +1,280 @@
+09:39:52.086 [INFO] [Lua/CommandManager] session=25001 tag=21 word='/setmoney' args='HERO 500' ⇒ Lua 返回 1（拦截）⇒ 不执行原命令
+09:39:52.130 [INFO] [Lua] script root = C:\Users\apple\AppData\Local\Temp\gs-lua-loading-0ec372ab8d3e4884a81c0f66d9c92c42\Data\CustomScripts
+09:39:52.131 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:52.132 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:52.157 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> Events/Start.lua
+09:39:52.255 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:52.255 [INFO] [Lua/murequire] loading [4] RootValue -> RootValue.lua
+09:39:52.256 [INFO] [Lua] load complete: 3 script(s), 4 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:52.257 [INFO] [Lua/murequire] loading [4] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-0ec372ab8d3e4884a81c0f66d9c92c42\Data\Episodes\Quest_Main.lua -> ../Episodes/Quest_Main.lua
+09:39:52.257 [INFO] [Lua/murequire] loading [5] Quest_Ep1.lua -> ../Episodes/Quest_Ep1.lua
+09:39:52.259 [INFO] [Lua/murequire] loading [5] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-0ec372ab8d3e4884a81c0f66d9c92c42\Data\Formula\Skill.lua -> ../Formula/Skill.lua
+09:39:52.260 [INFO] [Lua/murequire] loading [5] C:\Users\apple\AppData\Local\Temp\gs-lua-loading-0ec372ab8d3e4884a81c0f66d9c92c42\Data\Formula\Character.lua -> ../Formula/Character.lua
+09:39:52.261 [WARN] [Lua/murequire] ⚠ murequire('../CustomScripts-outside/Escape.lua') escapes script root: C:\Users\apple\AppData\Local\Temp\gs-lua-loading-0ec372ab8d3e4884a81c0f66d9c92c42\Data\CustomScripts-outside\Escape.lua
+LUA LOADING GAP SELF-TEST PASSED: 20 assertions
+09:39:52.274 [INFO] [Lua/murequire] loading [1] LuaCalc.Skill.SkillDamageCalc -> LuaCalc/Skill/SkillDamageCalc.lua
+09:39:52.289 [INFO] [Lua/murequire] loading [2] Define.lua -> Define.lua
+09:39:52.323 [WARN] [Lua/object] ⚠ read of UNMODELLED property 'RFDamageMultiplierRate' on obj#1 ⇒ Lua nil
+SKILL LUA GAP: RFDamageMultiplierRate computed property currently resolves nil; see RF handler probe below
+09:39:52.339 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.339 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.340 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+09:39:52.341 [WARN] [Lua] CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+SKILL LUA GAP: RF computed multiplier failures: 260: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 261: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 270: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 262: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 263: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 264: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 265: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 269: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value | 282: CallGlobal('SkillDamageProc') failed: ScriptRuntimeException: attempt to index a nil value
+SKILL LUA GAP SELF-TEST PASSED: 20 assertions
+09:39:52.359 [INFO] [Lua/murequire] loading [0] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+09:39:52.361 [INFO] [Lua/murequire] loading [1] Quest_Define.lua -> Quest/Quest_Define.lua
+09:39:52.371 [INFO] [Lua/murequire] loading [2] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+09:39:52.374 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.374 [INFO] [Lua/murequire] loading [4] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+09:39:52.378 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.378 [INFO] [Lua/murequire] loading [6] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+09:39:52.382 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.382 [INFO] [Lua/murequire] loading [8] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+09:39:52.391 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.391 [INFO] [Lua/murequire] loading [10] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+09:39:52.395 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.395 [INFO] [Lua/murequire] loading [12] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+09:39:52.400 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.400 [INFO] [Lua/murequire] loading [14] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+09:39:52.432 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.432 [INFO] [Lua/murequire] loading [16] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+09:39:52.437 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.437 [INFO] [Lua/murequire] loading [18] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+09:39:52.451 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.451 [INFO] [Lua/murequire] loading [20] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+09:39:52.455 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.456 [INFO] [Lua/murequire] loading [22] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+09:39:52.460 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.460 [INFO] [Lua/murequire] loading [24] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+09:39:52.476 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.476 [INFO] [Lua/murequire] loading [26] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+09:39:52.486 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.486 [INFO] [Lua/murequire] loading [28] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+09:39:52.501 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.501 [INFO] [Lua/murequire] loading [30] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+09:39:52.507 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.507 [INFO] [Lua/murequire] loading [32] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+09:39:52.544 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.544 [INFO] [Lua/murequire] loading [34] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+09:39:52.571 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.571 [INFO] [Lua/murequire] loading [36] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+09:39:52.596 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.597 [INFO] [Lua/murequire] loading [38] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+09:39:52.610 [INFO] [Lua/murequire] loading [39] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+09:39:52.640 [INFO] [Lua/murequire] loading [40] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+09:39:52.669 [INFO] [Lua/murequire] loading [41] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+09:39:52.715 [INFO] [Lua/murequire] loading [41] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+09:39:52.757 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:52.757 [INFO] [Lua/murequire] loading [43] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+09:39:52.792 [INFO] [Lua/murequire] loading [44] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+09:39:52.829 [INFO] [Lua/murequire] loading [45] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+09:39:52.860 [INFO] [Lua/murequire] loading [46] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+09:39:52.921 [INFO] [Lua/murequire] loading [47] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+09:39:52.958 [INFO] [Lua/murequire] loading [48] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+09:39:52.991 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+09:39:53.052 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+09:39:53.092 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+09:39:53.118 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+09:39:53.155 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+09:39:53.190 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+09:39:53.214 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+09:39:53.250 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+09:39:53.289 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+09:39:53.316 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+09:39:53.367 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+09:39:53.405 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+QUEST LUA SELF-TEST PASSED: 13 assertions
+09:39:53.470 [INFO] [Lua/0xFE] session 23001: headField=0x1234 payload=2B accumulated=2B ⇒ Lua verdict=0
+09:39:53.472 [INFO] [Client:23001] tx 8B hex=C20008FE1234A55A…
+09:39:53.473 [INFO] [Client:23001] tx 30B hex=C11E0D01000000000000000000736F636B6574206E6F7469…
+09:39:53.474 [INFO] [ClientListener] session 23001 slot released (total 0)
+09:39:53.984 [INFO] [KillPlayer] user 23102 ← killer 23101: 被 Lua OnCheckUserKiller 否决 ⇒ 死亡链整条不执行（原版裸 return 同形）
+NUMERIC CONSUMERS SELF-TEST PASSED (158 assertions)
+09:39:53.992 [INFO] [ClientListener] session 23000 slot released (total 0)
+09:39:54.304 [WARN] [Lua/object] ⚠ read of UNMODELLED property 'GameItem.m_SocketOption' on obj#1 ⇒ Lua nil
+09:39:54.737 [INFO] [Client:23001] tx 18B hex=C1127E050400640000000000000000000000…
+09:39:54.738 [INFO] [Client:23001] tx 18B hex=C1127E050400000000000000000000000000…
+09:39:54.739 [INFO] [Client:23001] tx 18B hex=C1127E050400640000000000000000000000…
+09:39:54.739 [INFO] [Client:23001] tx 18B hex=C1127E050400000000000000000000000000…
+09:39:54.739 [INFO] [ClientListener] session 23001 slot released (total 0)
+09:39:54.935 [WARN] [LuaBridge] attach ignored: unknown event 'NoSuchEvent'
+09:39:54.936 [INFO] [Lua/0xFE] session 7: headField=0x0011 payload=5B accumulated=5B ⇒ Lua verdict=0
+09:39:54.936 [INFO] [Lua/0xFE] session 7: headField=0x0011 payload=3B accumulated=8B ⇒ Lua verdict=0
+09:39:54.936 [INFO] [Lua/0xFE] session 9: headField=0x0011 payload=5B accumulated=5B ⇒ Lua verdict=1
+09:39:54.937 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=null ⇒ verdict=0
+09:39:54.937 [INFO] [Lua/ItemDrop] index=5 帧[4]=10 帧[3]=67 itemObj=null ⇒ verdict=0
+09:39:54.937 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=obj ⇒ verdict=0
+09:39:54.937 [INFO] [Lua/ItemGet] index=5 arg2=7 itemObj=obj ⇒ verdict=1
+09:39:54.937 [INFO] [Lua/ItemDrop] index=9 帧[4]=10 帧[3]=67 itemObj=null ⇒ verdict=0
+09:39:54.937 [INFO] [Lua/ItemDrop] index=1 帧[4]=2 帧[3]=3 itemObj=null ⇒ verdict=0
+09:39:54.939 [INFO] [lua-interp] 原版脚本根 = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts（代别：S21.1-2 主线包）
+09:39:54.942 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:54.942 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:54.942 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:54.945 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:54.949 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:54.951 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:54.955 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:54.955 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:54.955 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:54.957 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:54.977 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:54.977 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:54.977 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:54.981 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:54.982 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:54.984 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:54.985 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:54.986 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:54.986 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:54.998 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:54.999 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:55.000 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:55.000 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:55.003 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:55.005 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:55.006 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:55.011 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:55.011 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:55.011 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:55.013 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:55.017 [INFO] [ClientListener] session 1 slot released (total 0)
+  ✓ GameObject model: 693 typed bindings (310 i32 / 96 u32 / 76 u8 / 71 bool / 51 f32 / 29 u16 / 29 i16 / 18 char / 12 i64 / 1 subobject); ★ width corrections LOCKED (Life+Mana=f32, Experience+Money=i64, Level+Map+Class=u16, CloseCount+CloseType=1B char@30/31)
+09:39:58.214 [WARN] [Lua/TimerThread] ⏱ Script execution timed out (Infinite loop detected) (3016 ms > 3000 ms) — 已中止 ⇒ 放行
+09:39:58.223 [INFO] [luacalc] 原版脚本根 = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts（代别：S21.1-2 主线包）
+09:39:58.224 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:58.224 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:58.224 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:58.227 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:58.228 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:58.229 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:58.230 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:58.231 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:58.231 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:58.236 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:58.236 [INFO] [Lua/murequire] loading [6] LuaCalc.Character.CharacterCalc -> LuaCalc/Character/CharacterCalc.lua
+09:39:58.237 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:58.237 [INFO] [Lua/murequire] loading [8] LuaCalc.Character.Calculations.Damage -> LuaCalc/Character/Calculations/Damage.lua
+09:39:58.239 [INFO] [Lua/murequire] loading [9] LuaCalc.Character.Calculations.AttackRate -> LuaCalc/Character/Calculations/AttackRate.lua
+09:39:58.244 [INFO] [Lua/murequire] loading [10] LuaCalc.Character.Calculations.AttackSpeed -> LuaCalc/Character/Calculations/AttackSpeed.lua
+09:39:58.247 [INFO] [Lua/murequire] loading [11] LuaCalc.Character.Calculations.DefenseRate -> LuaCalc/Character/Calculations/DefenseRate.lua
+09:39:58.249 [INFO] [Lua/murequire] loading [12] LuaCalc.Character.Calculations.Defense -> LuaCalc/Character/Calculations/Defense.lua
+09:39:58.251 [INFO] [Lua/murequire] loading [13] LuaCalc.Character.Calculations.Elemental -> LuaCalc/Character/Calculations/Elemental.lua
+09:39:58.259 [INFO] [Lua/murequire] loading [14] LuaCalc.Character.Calculations.BP -> LuaCalc/Character/Calculations/BP.lua
+09:39:58.262 [INFO] [Lua/murequire] loading [15] LuaCalc.Character.Calculations.SD -> LuaCalc/Character/Calculations/SD.lua
+09:39:58.289 [INFO] [Lua/murequire] loading [16] LuaCalc.Character.Calculations.PetDefense -> LuaCalc/Character/Calculations/PetDefense.lua
+09:39:58.291 [INFO] [Lua/murequire] loading [17] LuaCalc.Character.Calculations.DamagePenalty -> LuaCalc/Character/Calculations/DamagePenalty.lua
+09:39:58.294 [INFO] [Lua/murequire] loading [18] LuaCalc.Character.Calculations.AutoRecuperation -> LuaCalc/Character/Calculations/AutoRecuperation.lua
+09:39:58.301 [INFO] [Lua/murequire] loading [19] LuaCalc.Character.Calculations.ExperienciePenalty -> LuaCalc/Character/Calculations/ExperienciePenalty.lua
+09:39:58.304 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:58.304 [INFO] [Lua/murequire] loading [21] LuaCalc.Character.Calculations.DeathPenalty -> LuaCalc/Character/Calculations/DeathPenalty.lua
+09:39:58.316 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:58.321 [WARN] [Lua] CallGlobal('CalcDamagePenalty') failed: ScriptRuntimeException: attempt to perform arithmetic on a nil value
+09:39:58.344 [WARN] [Lua] CallGlobal('gObjCalcDistance') failed: ScriptRuntimeException: sol: no matching function call takes this number of arguments and the specified types
+09:39:58.384 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:58.384 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:58.384 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:58.387 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:58.389 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:58.398 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:58.399 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:58.400 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:58.400 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:58.401 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:58.402 [INFO] [Lua/murequire] loading [6] LuaCalc.Skill.SkillDamageCalc -> LuaCalc/Skill/SkillDamageCalc.lua
+09:39:58.410 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:58.415 [INFO] [Lua] script root = E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts
+09:39:58.415 [INFO] [Lua] moonSharp = 2.0.0.0 (Lua 5.2 dialect)
+09:39:58.415 [INFO] [Lua/murequire] loading [1] Define.lua -> Define.lua
+09:39:58.418 [INFO] [Lua/murequire] loading [2] LuaScript/ScriptMain.lua -> LuaScript/ScriptMain.lua
+09:39:58.419 [INFO] [Lua/murequire] loading [3] LuaScript.System.ScriptCore -> LuaScript/System/ScriptCore.lua
+09:39:58.420 [INFO] [Lua/murequire] loading [4] LuaScript.Welcome -> LuaScript/Welcome.lua
+09:39:58.425 [INFO] [Lua/print] ADVERTENCIA: Intento de registrar un handler para un evento desconocido o con un handler no válido: 'OnCharacterEntry'
+09:39:58.426 [INFO] [Lua] SYSTEM SCRIPTS WELCOME - OK - By RafaelxD
+09:39:58.426 [INFO] [Lua/murequire] loading [5] LuaScript.Routes -> LuaScript/Routes.lua
+09:39:58.427 [INFO] [Lua] load complete: 5 script(s), 5 murequire call(s), 0 attach call(s), 0 error(s)
+09:39:58.427 [INFO] [Lua] ★ interpreter attached: root=E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts scripts=5 murequire=5 attach=0 notices=0 errors=0
+09:39:58.428 [INFO] [Lua/murequire] loading [5] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\LuaCalc\Skill\SkillDamageCalc.lua -> LuaCalc/Skill/SkillDamageCalc.lua
+09:39:58.442 [INFO] [Lua/murequire] skip (already loaded): Define.lua
+09:39:58.444 [INFO] [Lua/SkillDamage] LuaCalc.Skill.SkillDamageCalc loaded; SkillDamageProc 可调用；支持型公式 存在 6/6 · 可调用 6/6（只探能力，不代应用）
+09:39:58.444 [INFO] [Lua/murequire] loading [6] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Main.lua -> Quest/Quest_Main.lua
+09:39:58.463 [INFO] [Lua/murequire] loading [7] Quest_Define.lua -> Quest/Quest_Define.lua
+09:39:58.466 [INFO] [Lua/murequire] loading [8] Quest_Ep1.lua -> Quest/Quest_Ep1.lua
+09:39:58.475 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.476 [INFO] [Lua/murequire] loading [10] Quest_Ep2.lua -> Quest/Quest_Ep2.lua
+09:39:58.491 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.492 [INFO] [Lua/murequire] loading [12] Quest_Ep3.lua -> Quest/Quest_Ep3.lua
+09:39:58.497 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.497 [INFO] [Lua/murequire] loading [14] Quest_Ep4.lua -> Quest/Quest_Ep4.lua
+09:39:58.510 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.510 [INFO] [Lua/murequire] loading [16] Quest_Ep5.lua -> Quest/Quest_Ep5.lua
+09:39:58.540 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.540 [INFO] [Lua/murequire] loading [18] Quest_Ep6.lua -> Quest/Quest_Ep6.lua
+09:39:58.545 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.545 [INFO] [Lua/murequire] loading [20] Quest_Ep7.lua -> Quest/Quest_Ep7.lua
+09:39:58.558 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.558 [INFO] [Lua/murequire] loading [22] Quest_Ep8.lua -> Quest/Quest_Ep8.lua
+09:39:58.576 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.576 [INFO] [Lua/murequire] loading [24] Quest_Ep9.lua -> Quest/Quest_Ep9.lua
+09:39:58.588 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.588 [INFO] [Lua/murequire] loading [26] Quest_Ep10.lua -> Quest/Quest_Ep10.lua
+09:39:58.594 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.594 [INFO] [Lua/murequire] loading [28] Quest_Ep11.lua -> Quest/Quest_Ep11.lua
+09:39:58.622 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.622 [INFO] [Lua/murequire] loading [30] Quest_Ep12.lua -> Quest/Quest_Ep12.lua
+09:39:58.639 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.639 [INFO] [Lua/murequire] loading [32] Quest_Ep15.lua -> Quest/Quest_Ep15.lua
+09:39:58.657 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.657 [INFO] [Lua/murequire] loading [34] Quest_Ep16.lua -> Quest/Quest_Ep16.lua
+09:39:58.672 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.672 [INFO] [Lua/murequire] loading [36] Quest_Ep17.lua -> Quest/Quest_Ep17.lua
+09:39:58.711 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.711 [INFO] [Lua/murequire] loading [38] Quest_Ep18.lua -> Quest/Quest_Ep18.lua
+09:39:58.727 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.727 [INFO] [Lua/murequire] loading [40] Quest_Ep19.lua -> Quest/Quest_Ep19.lua
+09:39:58.748 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.748 [INFO] [Lua/murequire] loading [42] Quest_Ep20.lua -> Quest/Quest_Ep20.lua
+09:39:58.766 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.766 [INFO] [Lua/murequire] loading [44] Quest_Main_NPC_List.lua -> Quest/Quest_Main_NPC_List.lua
+09:39:58.807 [INFO] [Lua/murequire] loading [45] Quest_Main_NPC_QuestList.lua -> Quest/Quest_Main_NPC_QuestList.lua
+09:39:58.821 [INFO] [Lua/murequire] loading [46] Quest_Main_NPC_TalkList.lua -> Quest/Quest_Main_NPC_TalkList.lua
+09:39:58.852 [INFO] [Lua/murequire] loading [47] Quest_Main_Quest_GiveUp.lua -> Quest/Quest_Main_Quest_GiveUp.lua
+09:39:58.894 [INFO] [Lua/murequire] loading [47] E:\MU单机\S20S21服务端逆向\S21-GameServer\src\bin\Debug\net8.0\Data\Scripts\Quest\Quest_Info.lua -> Quest/Quest_Info.lua
+09:39:58.913 [INFO] [Lua/murequire] skip (already loaded): Quest/Quest_Define.lua
+09:39:58.913 [INFO] [Lua/murequire] loading [49] Quest_Reward_Ep1.lua -> Quest/Quest_Reward_Ep1.lua
+09:39:58.940 [INFO] [Lua/murequire] loading [50] Quest_Reward_Ep2.lua -> Quest/Quest_Reward_Ep2.lua
+09:39:58.958 [INFO] [Lua/murequire] loading [51] Quest_Reward_Ep3.lua -> Quest/Quest_Reward_Ep3.lua
+09:39:59.007 [INFO] [Lua/murequire] loading [52] Quest_Reward_Ep4.lua -> Quest/Quest_Reward_Ep4.lua
+09:39:59.027 [INFO] [Lua/murequire] loading [53] Quest_Reward_Ep5.lua -> Quest/Quest_Reward_Ep5.lua
+09:39:59.072 [INFO] [Lua/murequire] loading [54] Quest_Reward_Ep6.lua -> Quest/Quest_Reward_Ep6.lua
+09:39:59.101 [INFO] [Lua/murequire] loading [55] Quest_Reward_Ep7.lua -> Quest/Quest_Reward_Ep7.lua
+09:39:59.118 [INFO] [Lua/murequire] loading [56] Quest_Reward_Ep8.lua -> Quest/Quest_Reward_Ep8.lua
+09:39:59.147 [INFO] [Lua/murequire] loading [57] Quest_Reward_Ep9.lua -> Quest/Quest_Reward_Ep9.lua
+09:39:59.192 [INFO] [Lua/murequire] loading [58] Quest_Reward_Ep10.lua -> Quest/Quest_Reward_Ep10.lua
+09:39:59.213 [INFO] [Lua/murequire] loading [59] Quest_Reward_Ep11.lua -> Quest/Quest_Reward_Ep11.lua
+09:39:59.255 [INFO] [Lua/murequire] loading [60] Quest_Reward_Ep12.lua -> Quest/Quest_Reward_Ep12.lua
+09:39:59.282 [INFO] [Lua/murequire] loading [61] Quest_Reward_Ep15.lua -> Quest/Quest_Reward_Ep15.lua
+09:39:59.314 [INFO] [Lua/murequire] loading [62] Quest_Reward_Ep16.lua -> Quest/Quest_Reward_Ep16.lua
+09:39:59.350 [INFO] [Lua/murequire] loading [63] Quest_Reward_Ep17.lua -> Quest/Quest_Reward_Ep17.lua
+09:39:59.379 [INFO] [Lua/murequire] loading [64] Quest_Reward_Ep18.lua -> Quest/Quest_Reward_Ep18.lua
+09:39:59.414 [INFO] [Lua/murequire] loading [65] Quest_Reward_Ep19.lua -> Quest/Quest_Reward_Ep19.lua
+09:39:59.452 [INFO] [Lua/murequire] loading [66] Quest_Reward_Ep20.lua -> Quest/Quest_Reward_Ep20.lua
+09:39:59.517 [INFO] [Lua/Quest] script trees read: QuestMain=True QuestInfo=True errors=0; SetQuestInfo/NpcTalkClick not executed; task reward/state flows remain unavailable
+[TransportCipher] 仿射 / DESX / XOR32 三层金标与往返全部通过
+  [PASS] ConnectServer UDP heartbeat C1 10 01 (16B: load% @6 / users @8 / max @14; [3][7] = reused-buffer residue)
+09:40:11.993 [INFO] [ClientListener] session 1 slot released (total 0)
+09:40:18.258 [WARN] [ProbeLoop] tick failed, this tick discarded (loop stays alive): InvalidOperationException: boom
+09:40:18.259 [INFO] [ClientListener] session 5 dropped by auth result
+09:40:18.259 [INFO] [ClientListener] session 5 slot released (total 0)
+09:40:18.259 [INFO] [ClientListener] session 5 dropped by auth result
+09:40:18.260 [INFO] [ClientListener] session 5 dropped by auth result
+09:40:18.261 [INFO] [ClientListener] session 23001 slot released (total 2999)
+SELF-TEST PASSED: upstream registration builder (C1 3A 00), head/sub observation law, census counting/snapshot/describe, Common.dat config parsing, join auth round-trip frames (C1 78 01 / C1 50 01 / C1 05 22 FE), CG dispatch law, DEVS framing + character-list CG/DG frames, character ops frames (F3 01/02/03 → DG 0x02/0x03/0x04; CG C1 2E A0 34 / C1 05 A0 23 / C3 8C A0 07), command-reset chain (★ DG 方向订正：DEVS head 0x0F / sub 0x00 → budget gate 0x81/0x82/0x83; 回帧为 6B/12B 且载荷未取证 ⇒ 不回帧), add-point chain (F3/06 → sess guard → stat ceiling 65000 → 52B C1 34 A0 11), equipment appearance (12×5B slot decode → CG record [15..33]), session state machine (Connected→LoggedIn→InGame transitions + sub_1404A8D10 five-gate CanActInGame), item family frame layer (8 codes; reply length-field==wire-length invariant 10/10; C3 16 95 ⟨3⟩ 22B ([3]=0xFF full / 0xFE 金币袋 / 0xFD 特殊容器 / 背包槽号) / C1 05 CB xx 5B / C1 18 37 FD 24B / C1 05 28 xx 01 5B / C1 0C D2 12 12B; drop slot reject region [0xCC,0xEB] ∪ [0xEF,0xFF]), inventory ledger (312B slot clear semantics; 25B record bit-unpacked item index; empty sentinel leaves the slot untouched; 239-slot load from the DS select reply; ★ +230 = a3[9] bit1 = the guard field used by 0x22/0x23), custom-jewel fallback chain (0x26 Use 兜底链：CustomJewel.txt 三段式解析（6 宝石 7671..7676 一手值）; slot domain [0,0xCB]∪[0xEC,0xEE]; jewel 0/1/2 槽内字段运算 + 兼容性上下限; consume = 耐久≤1 清槽+5B C1 05 28 / 否则扣 1+8B C1 08 2A; 失败分支 section2 空 ⇒ 无惩罚), ★ 四件前置①② (2026-09-20 实装): dup-guard (sub_1404AED80 = 防复制门, 同 Serial 第 2 处 ⇒ 裸 return 不回帧; 门 = WORD(槽+6)<=0x2BFF ∧ DWORD(槽)!=0 ∧ ==serial; 背包与本人交易箱共享命中计数，6 段未建模容器如实登记) + summon-refs (sess+1348..1363 三组 itemID+来源槽+组号; 扣背包第一件事三组比对; ★ 四件前置③ (2026-09-20 实装): MapGroundItems — CMapClass 地面面 300×344B(=312 背包整拷+32 元数据); 位图环形分配器(游标前 mask/绕回收位/全满-1); 状态机 tick 1→2/3..7/8(墓碑≠memset, 释放唯一入口=case7); CheckItemGive 门序(State==2/±2 距离/Loot 半程锁/+225 豁免旗 ★ 视角换算订正); 0x23 成功路径已接线(落地→清源槽→三元组联动→5B 成功帧; 落地失败回拒帧); ★ 0x22 成功路径已接线(2026-09-20): CheckItemGive→Lua→544B 表宽高→TryAllocate→312B 落槽→墓碑→22B 回帧 ([7..21]=EncodeAppearance15=392DA0; ★ 106 轮 rec[260] 五触发已建模(MuunInfoTable: 带选项/IG25/IG26/IG8∧KindA44/{6288,6289}/6649..6652/muun命中 ⇒ rec[260], 否则 LABEL_7 取 rec[248]; 值域变体 %5/位扩展/rand 仍登记))+230 通知帧; ★ 装载期网格重建=重写版内部一致性维护(原版显式重建静态排除:3911A0 xref 全查无装载调用者; 原版如何保证静态未闭环, live RPM 挂账 read_grid_live.ps1), 通知子码 254/255 ★ 订正总账「slot=-1」; 激活未接线——500 项表未取证), lua bridge skeleton (★ 20-hook set = binary string table = ScriptCore.lua; doc omits 2 incl. OnValidateSkillUse + OnCheckUserKiller; murequire dotted+backslash; BridgeFunctionAttach fan-out + last-loaded-wins override; 5 return-semantics tiers incl. ItemGet 0=consumes + ValidateSkillUse bool-veto; Packet write/read cursor + SendPacket outbound), ★ Slice-L1 0xFE channel wired into GameServerHost (sub_14005CF70 frame layer; ::Src append accumulator per session; BridgeFunction_OnPacketRecv dispatch; ★★ 订正：capture 实为逐字节裸流（8993/9043 条 1B，frame_size 未覆盖真客户端帧格式）⇒ 那条 100B 的『0xFE 帧』是密文里误命中 C2 64 切出来的，FE43 在连续流偏移 26 ⇒ 0xFE 无 live-original 证据，字段基准改由 ParseWithBasis 显式注入), ★ Slice-L3 item hooks wired into HandleItemGet/HandleItemDrop (OnItemGet 3 args; ★ OnItemDrop arity=3 by 伪码 FUN_14037d3a0 实参向量 — 官方文档写 5 是错的; 逐槽实参对齐 + 反直觉 0=消费/1=放行 + 反向断言 Count!=5; itemObj 暂传 null), ★★ Slice-L4 REAL Lua interpreter connected (MoonSharp 2.0.0, Lua 5.2 dialect; original stack = sol2 + Lua 5.4 per binary strings — dialect gap recorded; ★ PROVEN by running the ORIGINAL Data/Scripts: Define.lua preloaded by host (Welcome.lua uses LOG_BLUE without requiring it; else ScriptMain throws 'cannot convert a nil to a clr type System.Int32'), then ScriptMain.lua → ScriptCore.lua + Welcome.lua (+ Routes.lua on S21) — 装载数与 murequire 数**按代别分档**（S20.2-3 = 4/4，S21.1-2 = 5/5，见 §四十二.3；本串原写死 '4 scripts / 4 murequire / 0 errors' 系只量过 S20 一代）; hook implementations on the script side are ALSO generation-scoped: S20.2-3 ScriptCore.lua implements all 20, S21.1-2 implements 16 (no MapChange/TradeStart/TradeConfirm/ValidateSkillUse) while its S21-only Routes.lua redefines 5 incl. OnPacketRecv ⇒ the 20 hook *names* stay binary-proven, only the vendor-side coverage differs; OnReadScript/ShutScript/TimerThread/ConnectDataBase callable; ★★ OnCharacterEntry really fires and emits exactly 3 GCNoticeSend (Welcome.lua's 3 lines) ⇒ last-loaded-wins is now MEASURED, not inferred; ★★ BridgeFunctionAttach: Welcome.lua:1 passes a STRING literal, not a function ⇒ ScriptCore.lua's type(handlerFunction)=='function' gate rejects it (script-side defect, fails in the original too) + ScriptCore's own definition overrides the host global ⇒ override holds at BOTH function and API granularity; ★ env facts: dofile/loadfile/io remain nil; debug exposes traceback only ⇒ murequire must be host-provided (matches original); UserData.Create on unregistered type throws NRE; Packet userdata path live; timeout protection LIVE (LuaTimeoutGuard: hook 3000ms / load 10000ms / clock-check 1000; deadloop self-killed in VerifyLuaTimeoutGuard) — ★ 2026-09-19 深夜对照代码订正:本汇总串原印 'no-timeout-protection still OPEN',与已实装的 LuaTimeoutGuard 自相矛盾,系文本未随代码更新; combat pipeline P1 (★ 第九十四轮: explosion family ×2 (SpinStep/Gladiator) re-expressed from sub_14003E3A0/sub_140479820 full text + HitJudge sub_1404629E0 + TargetFilter sub_140463AD0 with class-exclusion bitmap; mitigation/death-frame/tier-bonus honestly stubbed with counters; evidence .ida-mcp/_r94_p1_forensics.py), conditional packet family (R-05: D1/00,/01 and EB/01 have dedicated native branches; unknown subcodes keep their individual PacketUnk gates; 2 Disabled features verbatim ([Protocol][GCGetMutoNumRecv]/[Protocol][GCUseRenaChangeZenRecv] 'Disabled, Contact the provider.'), 6 silent swallows whose original case bodies are empty; no five-gate on purpose; evidence docs/R-05-D1-EB-subcode-evidence.md), ★ 0x22 S21 新增三道业务门批 A (DieRegen(+562) / Interface(+1164) / DuelSpectator(sub_14034FC50)，三关都发 22B 拒帧；S20 同函数零 reject 串 ⇒ 该链为 S21 新增；evidence _diff_s20_s21/0x22_S21守卫链_取证_2026-10-17.md).
+ASSERTIONS EXECUTED: 10218 (runtime counter — 数字要数不要记)
+SELF-TEST PASSED: character-save fields, shared live state, and DB25 inventory codec

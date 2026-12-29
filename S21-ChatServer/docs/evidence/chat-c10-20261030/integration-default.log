@@ -1,0 +1,213 @@
+00:16:08.221 [WARN] [SocketManager] WSASend() failed with error: 10054
+00:16:08 legacy-test
+00:16:08 raw=ÖÐ
+00:16:08.722 [INFO] [Join observed] client=0 room=0 auth=(redacted, len=6)
+00:16:08.730 [INFO] [IP control] manual allow 127.0.0.1
+00:16:08.735 [WARN] [IP control] manual allow ignored, no record for 203.0.113.77
+00:16:08.736 [INFO] [IP control] manual clear 127.0.0.1
+00:16:08.737 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+00:16:08.738 [WARN] [IP control] `clear` needs an address (clear <ip>); use `clear-all` to wipe the table
+00:16:08.739 [INFO] [IP control] manual clear-all removed 1 record(s)
+00:16:08.740 [WARN] [IP control] request failed: ip-control-fault-test
+00:16:08.741 [WARN] [IP control] unprocessed request restored for the next tick
+00:16:08.742 [INFO] [IP control] manual allow 198.51.100.9
+00:16:09.089 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+00:16:09.089 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:65536000][bAuthIndex:102170625]
+00:16:09.090 [WARN] [CreateRoom client] response send failed: DataServer connection is not configured.
+00:16:09.090 [WARN] [CreateRoom friend] response send failed: DataServer connection is not configured.
+00:16:09.094 [WARN] [Invitation] response send failed: DataServer connection is not configured.
+00:16:09.095 [INFO] [Name:Carol] Room : 0 time Room Invitation Req (Ticket:77725698)
+00:16:10.110 [WARN] [IdleLoop] tick failed (state=degraded): pump-fault-test
+00:16:13.102 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+00:16:13.102 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:66977792][bAuthIndex:97058817]
+00:16:13.102 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:66977792][Name:Alice]
+00:16:13.102 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:66977792][Name:Alice][Slot:41][UserCount:0]
+00:16:13.102 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:97058817][Name:Bob]
+00:16:13.102 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:97058817][Name:Bob][Slot:42][UserCount:1]
+00:16:13.107 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+00:16:13.108 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:118685696][bAuthIndex:125763585]
+00:16:13.109 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1]
+00:16:13.109 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1] Successfully [aAuthIndex:113901570][bAuthIndex:102891523]
+00:16:14.803 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+00:16:14.804 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:113246208][bAuthIndex:126418945]
+00:16:14.805 [INFO] [CSRoomJoinUser] Req Join AuthIndex:113246208
+00:16:14.805 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:113246208][Name:Alice]
+00:16:14.805 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:113246208][Name:Alice][Slot:41][UserCount:0]
+00:16:14.806 [INFO] [CSRoomUserStateSend][Name:Alice] State [Room:0][Type:0]
+00:16:14.806 [INFO] [Name:Alice] [ListName:Alice] [0] UserList 
+00:16:14.808 [INFO] [CSRoomJoinUser] Req Join AuthIndex:95682562
+00:16:14.809 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:95682562][Name:Eve]
+00:16:14.809 [WARN] [CSRoomJoinUser][RoomIndex:-1] room out of range.
+00:16:14.810 [INFO] [CSRoomJoinUser] Req Join AuthIndex:83886157
+00:16:14.810 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:83886157][Name:Zoe]
+00:16:14.810 [WARN] [CSRoomJoinUser][RoomIndex:1] room out of range.
+00:16:14.811 [INFO] [CSRoomJoinUser] Req Join AuthIndex:83886158
+00:16:14.811 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:83886158][Name:Yan]
+00:16:14.811 [WARN] [CSRoomJoinUser][RoomIndex:-1] room out of range.
+00:16:15 [Connection] ChatServerPort 70000 outside unsigned short range; truncating like the native (0x1170).
+00:16:15 [Connection] ChatServerPort -1 outside unsigned short range; truncating like the native (0xFFFF).
+00:16:15 [Connection] ChatServerPortTCP 70000 outside unsigned short range; truncating like the native (0x1170).
+00:16:15.366 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:4999] Room Not Created 
+00:16:15.367 [WARN] [DCRoomInvitationReq] Max Invitation req  [RoomUserCount:-1][RoomNumber:4999] 
+00:16:15.367 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:5000] room out of range.
+00:16:15.367 [WARN] [AuthManager][AddUser] Name -> Invalid Format 
+00:16:15.367 [WARN] [DCRoomInvitationReq] Room Invitation req [RoomNumber:0] D:\GitHub\MuOnline-MultiVersion\SourceCode\eMU\ChatServer\ChatServer\DSProtocol.cpp 157
+00:16:15 plain ascii line
+00:16:15 degraded -> admit (该地址未收到)
+00:16:15.377 [WARN] degraded -> admit (该地址)
+00:16:15.379 [INFO] [IP control] manual revoke 10.9.9.9
+00:16:15.379 [WARN] [IP control] invalid command: allow not-an-address
+00:16:15.379 [WARN] [IP control] manual allow ignored, no record for 10.8.8.8
+GAP-REGRESSION PASSED: service defaults, capture keepalive/token redaction, strict headers, short-size wait, undersized-chat drop, A0 failure fields/dual sends, invite send failure, one-shot A2, 150B pending, primary slot snapshot, case-sensitive names, over-long chat length clamp, C4 authentication leg, C2/C4 chat header tolerance, monitor pump survival with degraded marker, per-pump degraded synthesis, status room view + snapshot throttle, native table log lines, CSRoomJoinUser log family, [30,40)s ticket window, A2 slot-one spent no fall-through, 0..9999 client slot pool, ordered per-session send queue with native Type 2/4 overflow, packet-directory set, one-record clear, admission counters, ini encodings + native prefix semantics + range warnings, DESX 0xFF placeholder, scan-memory dump type, filter return codes, crash-dump dedup latch, long-head size-error head byte (+3), native registration port truncation, ControlIPActive=0 native deny-all gate, consumed out-of-range ticket replay, invitation branch values (-1/out-of-range), A0 create-line order, ASCII-only legacy LOG literals, decoder backlog-overflow record, per-line ip-control isolation, long-header 0x50 authorization, shipped ini/template parity + license keys + wrap warning, ControlIPActive exact-1 gate matrix (C9-01), ChatServerPortTCP WORD truncation (C9-02), --port argument strictness (C9-04), standalone-delivery ini key fixture (C9-03).
+00:16:15.414 [INFO] [SlowDataServer] connected to 127.0.0.1:54134
+00:16:15.416 [INFO] [SlowDataServer] registration sent (id=1, chat-port=55980)
+00:16:21.171 [WARN] [Connection] Max msg size (Type: 2, Size: 524289)
+00:16:21.172 [WARN] [Connection] recv() failed with error: 10054
+00:16:21.173 [INFO] [SlowDataServer] link to 127.0.0.1:54134 is down; retrying every 10 seconds
+00:16:21.173 [WARN] [SlowDataServer] Unable to read data from the transport connection: 由于线程退出或应用程序请求，已中止 I/O 操作。.; reconnecting in 10 seconds
+00:16:21.205 [INFO] [FakeDataServer] connected to 127.0.0.1:58485
+00:16:21.206 [INFO] [FakeDataServer] registration sent (id=1, chat-port=55980)
+00:16:21.212 [INFO] [SocketManager] Server started at port [58487]
+00:16:21.218 [INFO] mode=service max-ip=20 max-pps=2
+00:16:21.219 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:21.219 [WARN] [IP control] ControlIPActive=1 with ControlIpDisabledAllowsAll=1: admission gate OFF, every address is admitted (non-native)
+00:16:21.220 [INFO] upstream connections disabled by configuration
+00:16:21.223 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+00:16:21.227 [WARN] [PacketPerSecond] Max Packet Rechazed PacketCount[2/2][AuthIndex:-1][Name:]
+00:16:21.227 [WARN] [Connection] client=0 Packet rate limit reached (2/2).
+00:16:21.229 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+00:16:21.230 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+00:16:21.544 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+00:16:21.545 [INFO] ChatServer stopped.
+00:16:21.548 [INFO] [SocketManager] Server started at port [58491]
+00:16:21.549 [INFO] mode=service max-ip=20 max-pps=5
+00:16:21.549 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:21.549 [INFO] upstream connections disabled by configuration
+00:16:21.549 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+00:16:21.551 [INFO] ChatServer stopped.
+00:16:21.552 [INFO] [SocketManager] Server started at port [58493]
+00:16:21.553 [INFO] mode=service max-ip=20 max-pps=5
+00:16:21.553 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:21.553 [INFO] upstream connections disabled by configuration
+00:16:21.554 [WARN] [IP control] ControlIPFallbackAllow=1 -> degraded admission for unauthorized address 127.0.0.1 (no 0x50 admission record)
+00:16:21.554 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+00:16:23.563 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+00:16:23.564 [INFO] ChatServer stopped.
+00:16:23.567 [INFO] [SocketManager] Server started at port [58499]
+00:16:23.568 [INFO] mode=service max-ip=20 max-pps=5
+00:16:23.568 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:23.569 [WARN] [IP control] ControlIPActive=1 is not the native gate value 1: the native admission gate denies EVERY connection; set ControlIPActive=1 to admit 0x50-authorized addresses
+00:16:23.569 [INFO] upstream connections disabled by configuration
+00:16:23.570 [INFO] ChatServer stopped.
+00:16:23.572 [INFO] [SocketManager] Server started at port [58501]
+00:16:23.572 [INFO] mode=service max-ip=20 max-pps=5
+00:16:23.572 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:23.572 [WARN] [IP control] ControlIPActive=1 with ControlIpDisabledAllowsAll=1: admission gate OFF, every address is admitted (non-native)
+00:16:23.572 [INFO] upstream connections disabled by configuration
+00:16:23.573 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+00:16:25.587 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+00:16:25.588 [INFO] ChatServer stopped.
+00:16:25.590 [WARN] [Connection] ChatServerPortTCP 70000 outside unsigned short range; truncating like the native (0x1170).
+00:16:25.590 [INFO] [SocketManager] Server started at port [4464]
+00:16:25.591 [INFO] mode=service max-ip=20 max-pps=5
+00:16:25.591 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:25.591 [INFO] upstream connections disabled by configuration
+00:16:25.593 [INFO] ChatServer stopped.
+00:16:25.595 [INFO] [SocketManager] Server started at port [58503]
+00:16:25.595 [INFO] mode=service max-ip=20 max-pps=5
+00:16:25.595 [INFO] discovered dependencies: DataServer=127.0.0.1:55960, JoinServer=127.0.0.1:55970, internal-port=55906
+00:16:25.595 [WARN] [IP control] ControlIPActive=1 with ControlIpDisabledAllowsAll=1: admission gate OFF, every address is admitted (non-native)
+00:16:25.596 [INFO] upstream connections disabled by configuration
+00:16:25.596 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+00:16:25.696 [WARN] [SocketManager] [2] Protocol size error (Index: 0, Header: c1, Size: 21, Head: 0)
+00:16:25.696 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+00:16:25.850 [INFO] ChatServer stopped.
+00:16:25.877 [INFO] [SocketManager] Server started at port [58507]
+00:16:25.878 [INFO] mode=service max-ip=20 max-pps=100
+00:16:25.878 [INFO] discovered dependencies: DataServer=127.0.0.1:58505, JoinServer=127.0.0.1:58506, internal-port=55906
+00:16:25.879 [INFO] [DataServer] connected to 127.0.0.1:58505
+00:16:25.879 [INFO] [DataServer] registration sent (id=1, chat-port=55906)
+00:16:25.879 [INFO] [JoinServer] connected to 127.0.0.1:58506
+00:16:25.879 [INFO] [JoinServer] registration sent (id=1, chat-port=55906)
+00:16:25.880 [INFO] [DataServer] IP re-allowed: 127.0.0.1 source=E2E-Test
+00:16:25.880 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:4999] Room Not Created 
+00:16:25.880 [WARN] error-L1 : [  ][ Bob ] RoomCreate fail
+00:16:25.880 [WARN] [DCRoomInvitationReq] Max Invitation req  [RoomUserCount:-1][RoomNumber:4999] 
+00:16:25.880 [INFO] [Create Room][Name:][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:0][bAuthIndex:0]
+00:16:25.880 [WARN] [RoomManager][GetRoomUserCount][RoomIndex:5000] room out of range.
+00:16:25.880 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0]
+00:16:25.881 [INFO] [Create Room][Name:Alice][Friend:Bob][RoomIndex:0] Successfully [aAuthIndex:83558400][bAuthIndex:80871425]
+00:16:25.882 [INFO] [ObjectManager][0] AddClient (127.0.0.1)
+00:16:25.883 [INFO] [CSRoomJoinUser] Req Join AuthIndex:83558400
+00:16:25.883 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:83558400][Name:Alice]
+00:16:25.883 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:83558400][Name:Alice][Slot:0][UserCount:0]
+00:16:25.884 [INFO] [CSRoomUserStateSend][Name:Alice] State [Room:0][Type:0]
+00:16:25.884 [INFO] [Name:Alice] [ListName:Alice] [0] UserList 
+00:16:25.884 [INFO] [ObjectManager][1] AddClient (127.0.0.1)
+00:16:25.885 [INFO] [CSRoomJoinUser] Req Join AuthIndex:80871425
+00:16:25.885 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:80871425][Name:Bob]
+00:16:25.885 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:80871425][Name:Bob][Slot:1][UserCount:1]
+00:16:25.886 [INFO] [CSRoomUserStateSend][Name:Bob] State [Room:0][Type:0]
+00:16:25.886 [INFO] [Name:Bob] [ListName:Alice] [0] UserList 
+00:16:25.886 [INFO] [Name:Bob] [ListName:Bob] [1] UserList 
+00:16:25.992 [WARN] [PacketNormalUnk][Head:63]
+00:16:25.993 [WARN] [PacketInfo][0:C1][1:4][2:63][3:0]
+00:16:25.994 [INFO] [Leave] room=0 name=Bob
+00:16:25.994 [INFO] [ObjectManager][1] DelAccountInfo [AuthIndex:80871425][Name:Bob]
+00:16:25.994 [INFO] [ObjectManager][1] DelClient (127.0.0.1)
+00:16:26.101 [INFO] [:FriendName:Bob][AuthIndex:73728001] issue a ticket #4
+00:16:26.102 [INFO] [ObjectManager][2] AddClient (127.0.0.1)
+00:16:26.103 [INFO] [CSRoomJoinUser] Req Join AuthIndex:73728001
+00:16:26.103 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:73728001][Name:Bob]
+00:16:26.103 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:73728001][Name:Bob][Slot:2][UserCount:1]
+00:16:26.103 [INFO] [CSRoomUserStateSend][Name:Bob] State [Room:0][Type:0]
+00:16:26.103 [INFO] [Name:Bob] [ListName:Alice] [0] UserList 
+00:16:26.104 [INFO] [Name:Bob] [ListName:Bob] [1] UserList 
+00:16:26.882 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1]
+00:16:26.883 [INFO] [Create Room][Name:Carol][Friend:Dave][RoomIndex:1] Successfully [aAuthIndex:99876866][bAuthIndex:103284739]
+00:16:26.883 [INFO] [ObjectManager][3] AddClient (127.0.0.1)
+00:16:26.884 [INFO] [CSRoomJoinUser] Req Join AuthIndex:99942397
+00:16:26.884 [WARN] [CSRoomJoinUser][Error] GetAuthIndex == false [sAuthIndex:99942397][RoomNumber:1]
+00:16:27.100 [INFO] [CSRoomJoinUser] Req Join AuthIndex:99876866
+00:16:27.100 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:99876866][Name:Carol]
+00:16:27.100 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:99876866][Name:Carol][Slot:3][UserCount:0]
+00:16:27.101 [INFO] [CSRoomUserStateSend][Name:Carol] State [Room:1][Type:0]
+00:16:27.102 [INFO] [Name:Carol] [ListName:Carol] [0] UserList 
+00:16:27.102 [INFO] [Leave] room=1 name=Carol
+00:16:27.102 [INFO] [Create Room][Name:Erin][Friend:Frank][RoomIndex:2]
+00:16:27.102 [INFO] [ObjectManager][3] DelAccountInfo [AuthIndex:99876866][Name:Carol]
+00:16:27.102 [INFO] [Create Room][Name:Erin][Friend:Frank][RoomIndex:2] Successfully [aAuthIndex:127533058][bAuthIndex:68812804]
+00:16:27.102 [INFO] [ObjectManager][3] DelClient (127.0.0.1)
+00:16:27.102 [WARN] [Join][Error] session already authenticated [RoomNumber:0] client=0
+00:16:27.208 [INFO] [Create Room][Name:Grace][Friend:Heidi][RoomIndex:3]
+00:16:27.208 [INFO] [Create Room][Name:Grace][Friend:Heidi][RoomIndex:3] Successfully [aAuthIndex:94306309][bAuthIndex:78905350]
+00:16:27.208 [INFO] [ObjectManager][4] AddClient (127.0.0.1)
+00:16:27.209 [INFO] [CSRoomJoinUser] Req Join AuthIndex:94306309
+00:16:27.209 [INFO] [CSRoomJoinUser] Join Successfully [AuthIndex:94306309][Name:Grace]
+00:16:27.209 [INFO] [RoomInfo][AddUser] Join Successfully [AuthIndex:94306309][Name:Grace][Slot:4][UserCount:0]
+00:16:27.210 [INFO] [CSRoomUserStateSend][Name:Grace] State [Room:3][Type:0]
+00:16:27.210 [INFO] [Name:Grace] [ListName:Grace] [0] UserList 
+00:16:27.210 [INFO] [Leave] room=3 name=Grace
+00:16:27.210 [INFO] [ObjectManager][4] DelAccountInfo [AuthIndex:94306309][Name:Grace]
+00:16:27.210 [INFO] [ObjectManager][4] DelClient (127.0.0.1)
+00:16:27.210 [INFO] [ObjectManager][5] AddClient (127.0.0.1)
+00:16:27.211 [WARN] [SocketManager] [1] Protocol size error (Index: 5, Header: c1, Size: 2, Head: 0)
+00:16:27.364 [INFO] [ObjectManager][5] DelClient (127.0.0.1)
+00:16:27.364 [INFO] [ObjectManager][6] AddClient (127.0.0.1)
+00:16:27.366 [WARN] [SocketManager] [2] Protocol size error (Index: 6, Header: c2, Size: 9217, Head: 0)
+00:16:27.366 [INFO] [ObjectManager][6] DelClient (127.0.0.1)
+00:16:27.366 [WARN] [SocketManager] Protocol header error (Index: 2, Header: 99)
+00:16:27.366 [INFO] [Leave] room=0 name=Bob
+00:16:27.366 [INFO] [ObjectManager][2] DelAccountInfo [AuthIndex:73728001][Name:Bob]
+00:16:27.367 [INFO] [ObjectManager][2] DelClient (127.0.0.1)
+00:16:27.367 [INFO] [ObjectManager][7] AddClient (127.0.0.1)
+00:16:27.368 [WARN] [IP control] revoked 127.0.0.1 after unauthenticated invalid header
+00:16:27.368 [INFO] [ObjectManager][7] DelClient (127.0.0.1)
+00:16:27.472 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+00:16:27.473 [WARN] [DataServer] IP re-allow ignored (revoked): 127.0.0.1 source=Reallow
+00:16:27.582 [WARN] [IP control] rejected unauthorized address 127.0.0.1
+00:16:27.582 [INFO] [Leave] room=0 name=Alice
+00:16:27.582 [INFO] [ObjectManager][0] DelAccountInfo [AuthIndex:83558400][Name:Alice]
+00:16:27.582 [INFO] [ObjectManager][0] DelClient (127.0.0.1)
+00:16:27.583 [INFO] ChatServer stopped.
+INTEGRATION-TEST PASSED: native client XOR32, DESX C3 ingress, auth-retry session retention, zero-based sessions, join-order slots, room, XOR3 chat, empty-message broadcast, native disconnect semantics, A2 reinvitation, pending-message delivery, MESSAGE_LOG daily file, upstream registration, upstream backpressure queue and half-write continuation, two-client end-to-end flow, join-failure ticket consumption, recoverable IP revocation, rate-limit non-ban, 10s room-sweep grant release, second-auth session retention, over-long chat length forwarded without dropping the sender, C4 authentication leg, native [1]/[2] size-error log lines, address-carrying DelClient/DelAccountInfo lines, first-packet hex kept off the main LOG, ControlIPActive=0 native deny-all gate (P1-05), receive-backlog overflow line (N-09), ControlIPActive exact-1 matrix (C9-01), listen-port WORD truncation (C9-02).

@@ -1,0 +1,980 @@
+{
+  "batch": "DSM03",
+  "verdicts": {
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::CEventInventoryHandler::MigrateAsync@99": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFCopyCharacter"
+        ],
+        "verdict": "一致",
+        "diff": "同一业务动作（把角色数据迁入 BattleCore 库并回结果码）；旧季把逐表复制压进 IGC_BattleCore_CopyCharacter_Normal/_Promotion 存储过程，DS 侧只见调用与 Result 回帧，且有 Promotion 分支、本代原版已无",
+        "evidence": "DataServer/DSprotocol.cpp:6217"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp:6311"
+        ],
+        "verdict": "一致",
+        "diff": "同族：一次 SP 调用完成复制，DS 侧无逐表迁移可见；列级细节在 SP 内不可取证，不据此判差",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6318"
+      },
+      "s13": {
+        "keys": [
+          "DataServer/DataServer/EventInventory.cpp::CEventInventory::GDEventInventorySaveRecv"
+        ],
+        "verdict": "旧季无对应",
+        "diff": "S13 的 EventInventory 只是本库 Items 二进制读写，无跨库迁移/改名/槽位职责",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:53"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 全仓无 BattleCore/EventInventory 迁移职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000D580",
+        "diff": "结构逐步对齐：e8e0 槽位探测→eb70 复制→EventInventory/Muun/Pentagram/Option/SkillTree 六表 INSERT SELECT+UPDATE 改名→AccountCharacter GameID{slot} 落名→恒发 20B 回帧（[12..15] 回显、[16] 结果码），逐表失败码 6/7/8/9/11/12 与 PentagramJewel 的 SQLFetch==100 复核均还原。两处仅码值分叉不作判据：主侧把探测 SQL 失败落 1（原版 uVar7=1 后被列计数 0 支覆写为 2），以及原版用全局 DAT_1401b63eb 传槽位（并发互踩）主侧改局部"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "0xE7/02 角色迁库编排：空槽探测→BattleCore 复制→六表迁移→落名→20B 结果帧。旧季无对应处（逐表编排）与原版 sub_14000D580 一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::CEventInventoryHandler::Atoi@237": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无 atoi(GameIDx)==0 判空槽这一步；CancelUser 只按列名读 GameID1..5 字符串后按索引 NULL 化",
+        "evidence": "DataServer/DSprotocol.cpp:6273"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同 S9.5，旧季槽位判定不在 DS 代码里",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6367"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattleCore 槽位概念",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无 BattleCore 槽位概念",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000E8E0",
+        "diff": "原版正是对列文本调 atoi，非数字/NULL 亦判 0（已占名被误判空闲的怪癖一并照抄）；NULL 走空缓冲→0"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "把结果集列文本按原版 atoi 语义转 int（NULL/非数字→0）供空槽判定。旧季无对应，与原版 sub_14000E8E0 一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy.RequestContext::RequestContext@428": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季以 PMSG_UBF_ACCOUNT_USER_COPY 报文结构体裸传，无独立参数载体类型",
+        "evidence": "DataServer/DSprotocol.cpp:6217"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6311"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同族裸结构传参",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "按 Packet 偏移就地取用，无载体类型",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应原版 eb70 的 (a2,a3,a4) 三实参；a5 原版是连接索引（主侧注释误记为槽位），已被 IDbConnection 吸收，无可观测差异"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "承载 AccountID/Name/ServerCode 三要素的请求值对象。旧季无对应，与原版入参集一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy.CopyOutcome::CopyOutcome@431": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季直接把 SP 的 Result 列塞回帧，无结果+改名目标二元返回",
+        "evidence": "DataServer/DSprotocol.cpp:6235"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6329"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应 uVar16 返回码(0/4/5) + 全局 DAT_1401b63e0 改名目标值，主侧改为显式二元返回，语义等价"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "eb70 的返回码与新名二元载体。旧季无对应，与原版返回语义一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::ReadRequestContext@434": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFCopyCharacter"
+        ],
+        "verdict": "一致",
+        "diff": "旧季按结构成员 aRecv->szAccountID/szName/ServerCode 取同三要素，仅取法不同",
+        "evidence": "DataServer/DSprotocol.cpp:6225"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp:6311"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6319"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无迁库报文，EventInventory 只有 account/name 两要素",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:31"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该报文",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000D580",
+        "diff": "取证偏移 @16/@27/u16@38 与原版 lea r13,[rdx+0x10]、lea rsi,[rdi+0x1b]、movzx r9d,word[rdi+0x26] 逐一对上；短帧补 0 比原版越界读更稳"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "从请求绝对偏移取 AccountID/Name/ServerCode。偏移经反汇编取证，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::Assemble@449": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "整行装配在 SP 内完成，旧季 DS 侧无按列装配角色行的代码",
+        "evidence": "DataServer/DSprotocol.cpp:6224"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6318"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 走 EXEC WZ_CW_INFOSAVE 列绑定保存，无跨库整行装配",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:59"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "34 列名与列序同原版 INSERT 逐字一致；缺列哨兵 -1/0xFFFF/0xFF/-1.0f、blob 先清零均还原；旧季读的 4 个弃用列不读，无写侧可观测差异"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "请求三要素+源行文本→34 列装配（纯函数）。旧季无对应，与原版整行装配一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::ExecuteAsync@474": {
+      "s95": {
+        "keys": [
+          "DataServer/DSprotocol.cpp::CDataServerProtocol::GDReqUBFCopyCharacter"
+        ],
+        "verdict": "一致",
+        "diff": "同业务动作（BattleCoreInfo 定位→角色整行进 BattleCore→改名→回结果）；旧季一次 SP 完成且无 DS 侧列级可见性，另有 Promotion 分支为本代原版所无",
+        "evidence": "DataServer/DSprotocol.cpp:6217"
+      },
+      "s12": {
+        "keys": [
+          "DataServer/DataServer/DSprotocol.cpp:6311"
+        ],
+        "verdict": "一致",
+        "diff": "同 S9.5，SP 内完成",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6318"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 无迁库/改名职责",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:53"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "2a SELECT BattleCoreInfo.Name(AccountID/UBFName/ServerCode)→无行 4；2b SELECT * FROM Character→无行 5、装配后 INSERT 34 列(4 个 ? 位次 12/13/30/31)；2c UPDATE Name WHERE AccountID AND Name；INSERT/UPDATE 执行结果不判只记日志——全部照抄原版。差异仅在把 '%s' 拼接改为参数绑定（同数据，更安全）"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "eb70 全支：取改名目标→源行整行 INSERT→UPDATE 改名。旧季走 SP，与原版逐步一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::CellText@549": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::GetAsString",
+          "DataServer/Query.cpp::CQuery::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "同职责：按列名 FindIndex 取文本，列缺失给空/负一哨兵；本侧把缺失与 NULL 分 null/\"\" 两态交上层，与原版 stricmp 未命中→哨兵支等价",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族按列名取值访问器",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6329"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族 QueryManager 按列名取值",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:45"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "ServerLink 用 MySQL 预处理语句按列索引绑定，无按列名取文本",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应原版逐列 stricmp 列名比对取缓冲区文本；异常兜住列缺失，无静默错列"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "按列名取原始文本，缺失→null、NULL→空串。与旧季访问器族及原版列名比对一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::OdbcTypeOf@564": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S9.5 DS 目录无 EventInventory.cpp（该文件属 S13），且旧季在各调用点写死 SQL_C_*/SQL_VARBINARY，无集中的列种类→绑定类型映射",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 用 EXEC WZ_* 列绑定宏，类型在绑定处定死",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:58"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "PrepareStatement 里按 SQL 文本定类型",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "还原原版 VALUES 的 %d/%f/4 个 SQL_VARBINARY 参数种类划分；Int 同时覆盖 int 与 u16 截断列"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "列种类→ODBC 绑定类型映射。旧季无对应，与原版参数类型划分一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::IntCol@578": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季 GetAsInteger 同为 atoi(列文本)、列缺失/NULL 回 -1；本侧 NULL 交 atoi 得 0（随原版文本缓冲语义）",
+        "evidence": "DataServer/Query.cpp:231"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族访问器",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6329"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族按名取整访问器",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:45"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "按索引绑定整型列，无文本→int 解析原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "列缺失→0xffffffff（即 -1）与原版 LAB 兜底赋值逐列一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "atoi 路径取整列，缺列 -1。与旧季 GetAsInteger 及原版哨兵一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::U16Col@582": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无 atoi→short→ushort 截断的列原语（其整型访问器直接返回 DWORD）",
+        "evidence": "DataServer/Query.cpp:231"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "还原原版 cLevel/MapNumber/Fruit* 的 (unsigned __int16) 截断与缺失 0xffff 哨兵（ds_all_functions.c:10766-10779 可见 uVar6=0xffff 兜底）"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "atoi 后按 u16 截断、缺列 0xFFFF。旧季无对应，与原版截断语义一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::U8Col@586": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无 atoi→sbyte→byte 列原语",
+        "evidence": "DataServer/Query.cpp:231"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "Class/MapPos*/MapDir/ExtInventory 的 (unsigned __int8) 截断与缺失 0xff 兜底一致（ds_all_functions.c:10783-10794 bVar4=0xff）"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "atoi 后按 u8 截断、缺列 0xFF。旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::FloatCol@590": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无文本→atof 的浮点列访问器（GetAsFloat 不存在），浮点走 SQL_C_FLOAT 绑定",
+        "evidence": "DataServer/Query.cpp:219"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "原版 (float)(int)atof 先取整再转 float 的怪癖照抄，缺列用 dword_1400A1C9C=-1.0f；INSERT 再以 %f 传 double"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "atof→(int)→float，缺列 -1.0f。旧季无对应，与原版怪癖一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::BlobCol@594": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季用 GetAsBinary/BindParameter 直取二进制列，不做 hex 文本→定长缓冲",
+        "evidence": "DataServer/Query.cpp:344"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "S13 用 GetAsBinary 直取二进制",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:45"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "MySQL 二进制按参绑定",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "定长缓冲先清零再 hex 解码，长度 5975/246/50/1008 与原版 ColumnSize 一致；缺列/NULL 得全 0"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "blob 列定长缓冲装配（缺列全 0）。旧季无对应，与原版绑定尺寸一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::Atoi@608": {
+      "s95": {
+        "keys": [
+          "DataServer/Query.cpp::CQuery::GetAsInteger"
+        ],
+        "verdict": "一致",
+        "diff": "旧季直接调 CRT atoi（Query.cpp:245），职责相同；本侧自建以钉死前导空白/符号/截断行为",
+        "evidence": "DataServer/Query.cpp:245"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族 atoi(列文本)",
+        "evidence": "DataServer/DataServer/DSprotocol.cpp:6329"
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "一致",
+        "diff": "同族 atoi 取值",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:37"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "该季无此原语",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "等价原版导入的 atoi（ds_all_functions.c 里 0x7ffaf7391d30 调用点）：无数字→0，32 位回绕，非数字名判 0 的副作用照抄"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "复刻 CRT atoi 语义的文本→int。与旧季 atoi 用法及原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::Atof@636": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无文本→浮点解析访问器，浮点走列绑定",
+        "evidence": "DataServer/Query.cpp:219"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "原版 Life/Mana 等列走 atof；指数非法时回退指针的写法与 CRT 一致，最终被 (int) 截断故小数精度不入库"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "复刻 CRT atof（含小数与指数）。旧季无对应，与原版一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::DecodeHex@703": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季二进制列用 GetAsBinary 直取，不存在 hex 文本解码",
+        "evidence": "DataServer/Query.cpp:344"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": "DataServer/DataServer/EventInventory.cpp:45"
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_1400621D0",
+        "diff": "nibble 公式照抄（c<'A' 减 '0' 否则减 '7'，小写 a-f 产 42..47 错值）、NUL 终止、越界即停、目标缓冲先清零，与 ds_all_functions.c:65197-65218 逐条对应"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "sub_1400621D0 等价 hex 解码。旧季无对应，与原版含小写错值怪癖一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterCopy::ReadName10@727": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季改名目标由 SP 决定，DS 侧不取 BattleCoreInfo.Name；GetAsString 只是通用定长拷贝",
+        "evidence": "DataServer/Query.cpp:186"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "无该职责",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应 strncpy_s(&DAT_1401b63e0,0xB,列缓冲,10)（ds_all_functions.c:10735），列缺失时原版清零全局、主侧回空串后继续，落库同为空名"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "10 字节封顶取改名目标名。旧季无对应，与原版 strncpy_s 语义一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::BattleCoreCharacterRow@760": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无行值对象，printf 实参散落局部变量",
+        "evidence": "DataServer/DSprotocol.cpp:6224"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "即原版 INSERT 的 34 个实参向量（v12x/bVar/uVar/rgbValue*），列序与原版逐字相同"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "34 列装配结果载体。旧季无对应，与原版 INSERT 参数向量一致。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::AccountId@768": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季用 aRecv->szAccountID 裸字段",
+        "evidence": "DataServer/DSprotocol.cpp:6225"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应 eb70 的 param_2（pkt+16），INSERT 第 1 列实参"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "行内 AccountID 只读属性，对应原版 a2 实参。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Name@771": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季用 aRecv->szName 裸字段",
+        "evidence": "DataServer/DSprotocol.cpp:6225"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "对应 param_3（pkt+27）作 INSERT 的 Name 值，随后被 2c 的 UPDATE 改成 BattleCoreInfo.Name——与原版顺序一致"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "行内旧名只读属性，对应原版 a3 实参与 INSERT Name 列。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Values@774": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季无值数组抽象",
+        "evidence": "DataServer/DSprotocol.cpp:6224"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "一致",
+        "evidence": "ds_decomp.json#sub_14000EB70",
+        "diff": "顺序即原版 VALUES 的 34 个实参序，4 个 ? 落在 12/13/30/31 位与原版绑定序 1..4 对应"
+      },
+      "overall": "一致",
+      "severity": "",
+      "note": "34 个列值数组，列序=原版 VALUES 实参序。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::IndexOf@777": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "旧季靠 CQuery::FindIndex 在驱动侧按列名找序，与本侧按列名找 INSERT 位次不同物",
+        "evidence": "DataServer/Query.cpp:188"
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "",
+        "diff": "原版按 printf 位次硬排，无按名取位次逻辑；本成员属自测台架"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "本仓自测用的列名→位次访问器，越界即抛不静默。旧季与原版均无此职责。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Value@784": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "自测访问器",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "",
+        "diff": "原版无按名取值访问器"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "按列名取原始值，自检台架设施，不参与落库路径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Int@786": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "自测访问器",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "",
+        "diff": "原版无此访问器"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "按列名取 int 的自检访问器，非落库路径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Float@788": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "自测访问器",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "",
+        "diff": "原版无此访问器"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "按列名取 float 的自检访问器，非落库路径。",
+      "todo": ""
+    },
+    "S21-DataServer/src/Handlers/CEventInventoryHandler.cs::BattleCoreCharacterRow::Blob@790": {
+      "s95": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "自测访问器",
+        "evidence": ""
+      },
+      "s12": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s13": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "s16": {
+        "keys": [],
+        "verdict": "旧季无对应",
+        "diff": "同上",
+        "evidence": ""
+      },
+      "native": {
+        "verdict": "旧季无对应",
+        "evidence": "",
+        "diff": "原版无此访问器"
+      },
+      "overall": "旧季无对应",
+      "severity": "",
+      "note": "按列名取 byte[] 的自检访问器，用于钉死 blob 位次 12/13/30/31。",
+      "todo": ""
+    }
+  },
+  "defects": [],
+  "stats": {
+    "functions": 27,
+    "一致": 22,
+    "有差": 0,
+    "我们多实现": 0,
+    "旧季无对应": 5,
+    "证据不足": 0
+  }
+}

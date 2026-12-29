@@ -1,0 +1,13 @@
+image base = 0x140000000
+sections scanned = ['.text', '        ', '        ', '        ', '        ', '        ', '.debug', '.idata', '.tls', '.rsrc', '.themida', '.boot', '.reloc', '.SCY']
+pseudo snapshot functions = 19496
+
+### target 0x1444D439C  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D4398 [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D43A0  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D439C [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D43A4  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D43A0 [        ] rip-ref    pre=00000000  in <not in snapshot>
+

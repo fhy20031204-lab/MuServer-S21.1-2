@@ -1,0 +1,5 @@
+needle = b'PersonalShopMuunTaxValue'
+raw hits = 1
+  str @ 0x1407EE718  (PersonalShopMuunTaxValue)
+### refs to 0x1407EE718 = 1
+   0x0000001404506DF [.text] pre=488d15 in 0x14044FB10 

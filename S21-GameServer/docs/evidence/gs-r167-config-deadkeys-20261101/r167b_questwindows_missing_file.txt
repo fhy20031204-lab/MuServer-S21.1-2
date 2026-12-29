@@ -1,0 +1,30 @@
+# QuestWindows 部署件缺失取证（2026-11-01 R167b）
+## Path.dat 键（本仓 Data\GameServerInfo - Path.dat）
+CustomQuestWindows=Custom\\QuestWindows.xml
+## 本仓 Data\Custom\ 内容
+CustomJewel.txt
+## 一键端 Data\Custom\ 内容（24 件，无 QuestWindows.xml）
+Bots
+CustomArena.txt
+CustomCharacterIcon.xml
+CustomEventDrop.txt
+CustomItemOptionSystem.xml
+CustomItemSellSystem.xml
+CustomJewel.txt
+CustomMap.txt
+CustomMix.xml
+CustomMonster.txt
+CustomMonsterKillSpeck.txt
+CustomMonsterReward.txt
+CustomMount.txt
+CustomPet.txt
+CustomPvPZone.txt
+CustomRewardCashShopPoint.txt
+CustomRingTransformation.xml
+CustomSellItem.xml
+CustomWing.txt
+DropLevelControl.xml
+MonsterKillCount.xml
+NoticeSystem.xml
+ProtocolDebug.xml
+RestoreOffline.xml

@@ -1,0 +1,13 @@
+============================================================================
+### 0x14045cc80   (shard: shard_017.json)   长度 289
+============================================================================
+char *__fastcall sub_14045CC80(char *Block, char a2)
+{
+  *(_QWORD *)Block = &CShopManager::`vftable';
+  sub_14045D6B0(Block + 8, Block + 8, *(_QWORD *)(*((_QWORD *)Block + 1) + 8LL));
+  j_j_j_free_0(*((void **)Block + 1));
+  if ( (a2 & 1) != 0 )
+    j_j_j_free_0(Block);
+  return Block;
+}
+

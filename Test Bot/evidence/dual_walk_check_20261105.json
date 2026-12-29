@@ -1,0 +1,96 @@
+{
+ "probe": "双 bot：A 走一步、B 用 wire 世界模型观测",
+ "when": "2026-11-05T11:24:34+0800",
+ "walker": "robot",
+ "watcher": "1111",
+ "dir": 5,
+ "steps": 3,
+ "samples": [
+  {
+   "step": 0,
+   "walk": {
+    "from": [
+     95,
+     138
+    ],
+    "to": [
+     95,
+     139
+    ],
+    "moved": true
+   },
+   "watcher_saw": {
+    "slot": 23000,
+    "x": 95,
+    "y": 139,
+    "name": "bot1",
+    "kind": "player"
+   },
+   "walker_mem": [
+    95,
+    139
+   ],
+   "slot": 23000,
+   "match": true
+  },
+  {
+   "step": 1,
+   "walk": {
+    "from": [
+     95,
+     139
+    ],
+    "to": [
+     95,
+     140
+    ],
+    "moved": true
+   },
+   "watcher_saw": {
+    "slot": 23000,
+    "x": 95,
+    "y": 140,
+    "name": "bot1",
+    "kind": "player"
+   },
+   "walker_mem": [
+    95,
+    140
+   ],
+   "slot": 23000,
+   "match": true
+  },
+  {
+   "step": 2,
+   "walk": {
+    "from": [
+     95,
+     140
+    ],
+    "to": [
+     95,
+     141
+    ],
+    "moved": true
+   },
+   "watcher_saw": {
+    "slot": 23000,
+    "x": 95,
+    "y": 141,
+    "name": "bot1",
+    "kind": "player"
+   },
+   "walker_mem": [
+    95,
+    141
+   ],
+   "slot": 23000,
+   "match": true
+  }
+ ],
+ "verdict": {
+  "steps": 3,
+  "match": 3,
+  "all_match": true
+ }
+}

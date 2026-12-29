@@ -1,0 +1,286 @@
+# R160 核对：GS 缺口总账 §一「已实现」+ §二 开放缺口 × 现码
+
+- 被核对象：`S21-GameServer/docs/GS缺口总账_2026-10-25.md`（178 行 / 65,778 B；§一 = L15..L135，§二 = L139..L157）
+- 核对范围：`S21-GameServer/src/*.cs`（377 文件）+ `S21-GameServer/src/GameServer.ini` + `S21-GameServer/Data/`
+- 方式：全部行号为**本轮现跑 grep**所得（`Select-String` / 自写 `grep` 脚本），不抄文档、不抄矩阵。
+- 产物：本文件 + `dead_table.md`（死接线 84 行明细）+ `dead_wiring.txt`（原始命中）
+- 时间：2026-11-01（Asia/Shanghai）
+
+---
+
+## A. 结论摘要（只列判得了的）
+
+1. **用户点名的 8 个点全部可判**：结论 = 8/8 与现码对得上「事实」，但其中 **4 个的行号已漂移**（0x19 战斗支、宿主 `MitigationEnabled=false`、G-41 三处视口锚、§二 G-42 接入点）。
+2. **`CombatPipeline.cs:162` vs `GameServerHost.cs:1416` vs `:1391` 谁对**：**都不完全对**。`:162` 命中但语义是 `ResetCounters()` 里的复位语句（属性本身在 `:144`，`bool` 缺省即 false）；宿主显式 false 现在在 **`GameServerHost.cs:1473`**（1416/1391 都已漂走 57/82 行）。
+3. **活动在交付态一个 tick 都不跑**：`GameServer.ini` 全文只有 `[GameServerInfo]` 一个段（无 `[EventLoop]`、无 `[EventActivity]`）⇒ `EventLoopOptions.Enabled=false`（`EventLoop.cs:571` 缺省 false）+ `[EventActivity] Enabled=0 ⇒ 不建控制器`（`GameServerHost.EventActivity.cs:413`）。**而 §一 1.3 把 EventLoop 列为「已实现」却没记这条交付态事实**，与 §〇「实装 ≠ 可达」自相矛盾。
+4. **`EvaluateEntry` 的键已经不是 `session.Id`**：两条腿都走 `TryGetSelectedCharacterIndex`（`GameServerHost.EventActivity.cs:906` / `:917`，定义 `GameServerHost.ChatDataServer.cs:71`）。矩阵钉的「限次键不同源」**已闭**（G-40），文档 `:899` 应为 `:906`。
+5. **`DuplicateItemGuard` 未建模段 = 5**（`DuplicateItemGuard.cs:58-65`：vault32 / gremoryCase / misc5x336 / slot32 / muun103）；`personalShop@sess+5192` **已建模**（`ModelledExtraSegments`，`:68-71`，扫描体 `PersonalShopShelfCache.cs:36`）⇒ **总账 G-42 的「5 段」对，矩阵的「6 段 + personalShop」过期**。新发现：仓库存入/取回/整理三条腿（`WarehouseMoveExecutor.cs:68/116/165`）调用 `HasDuplicate` 时**不传 `extraDupHits`** ⇒ 摊位段在仓库路径不参与查重。
+6. **死码复核**：`TradeRollback` 零生产调用（全库仅 `TradeRollback.cs:55` 自身 + `GameServerHost.Trade.cs:25` 一句注释引用）；`QuestWindowsManager.cs` / `InventoryCointManager.cs` 各只有自身 2 处命中（类声明+构造器），**整文件死码成立**。
+7. **0x61 公会战零业务 handler 成立**（`HandleGuildFamily` 的 switch 到 `:4366` 结束都没有 `CgGuildWar` 分支；`:4487` 只是日志描述）；`GuildProtocol.BuildDataServerFrame`（`:486`）**零生产调用**，`BuildGuildWarStart`（`:468`）**连台架都没有**。
+8. **`PeriodExtendFlow` / `ItemWearFlow` 都真在生产链**：前者在 0x24 执行器的门 4½（`ItemMoveExecutor.cs:169`），后者挂在 `GroundTickLoop` 的 1 s 拍（`GameServerHost.cs:7371 → TickItemWear() → :321 ItemWearFlow.TickPlayer`），配置倍率在构造器 `:354` 灌入。
+9. **死接线标记扫描**：7 个标记在 `src` 共 **84 处**（生产 60 / 台架 24），27 个文件；明细见 §D 与 `dead_table.md`。
+10. **另有 1 处纯行数类过期**：1.4 写 `ItemWearFlow.cs` **159 行**，实测 **332 行**（`PeriodExtendFlow.cs` 的 188 行则精确命中 ⇒ 不是统计口径差异，是 R146/R148 扩写后未回填）。
+
+---
+
+## B. §一 逐节断言核对（每节 3~6 条可判真假）
+
+判定口径：**属实** = 现码可逐字对上；**过期** = 事实在但行号/函数名/计数漂移；**不成立** = 代码里查不到该接线或该枚举。
+
+### B.1 §1.1 世界 / 移动 / 视口
+
+| # | 文档断言（摘） | 判定 | 现值证据（本轮现跑） |
+|---|---|---|---|
+| 1 | 非玩家 20,000 独立槽 | 属实 | `GameObjectTable.cs:40` `NonPlayerSlotCount = 20_000`；分区注释 `:13`（Monster 0..19999 / Summon 20000..22999 / User 23000..25999） |
+| 2 | `Data/Monster/MonsterSetBase/` **151 图 XML** 随构建进 `bin` | **不成立（计数构成错）** | 目录实测 **151 件 = 150 XML + 1 TXT**（`KanturuMonsterSetBase.txt`）；`bin\Release\net8.0` 同为 150 XML；csproj `:42` 注释亦写「KanturuMonsterSetBase.txt 走 txt 通配」 |
+| 3 | 死亡结算生产链 `MonsterCombat` → `MonsterRewards.SettleMonsterDeath` | 属实 | 调用 `GameServerHost.MonsterCombat.cs:249`；定义 `GameServerHost.MonsterRewards.cs:15` |
+| 4 | `InventoryLedger.RebuildEquipmentOccupiedFlags` 接进 `CharacterRecalc.Recalculate` **入口**（全部 pass 之前） | 属实 | `CharacterRecalc.cs:381`（紧接 `:382 AggregateEquipment`，位于所有 pass 之前）；定义 `InventoryLedger.cs:126` |
+| 5 | 地图移动 `MapMoveEngine.MoveGate` 生产在链 | 属实 | 定义 `MapMoveEngine.cs:321`；生产调用 `GameServerHost.EventActivity.cs:1039`、`TeleportProtocol.cs:628/701`、`LuaCalcHostApi.cs:1600` |
+| 6 | 100 ms 怪物 tick 环 | 属实 | `GameServerHost.Monsters.cs:117` `new PeriodicTimer(TimeSpan.FromMilliseconds(100))`；宿主起环 `GameServerHost.cs:662` |
+
+### B.2 §1.2 战斗 / 技能 / 反作弊
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 0x19 单体技能：战斗支 `GameServerHost.cs:3745 → SkillCalc.cs:108` | **过期** | 0x19 入口 `HandleSkillAttack` `GameServerHost.cs:3720`；战斗支调用 `:3884 ExecuteSkillAttack(...)`；执行体 `GameServerHost.SkillCalc.cs:90 ExecuteSkillAttack` / `:108 ExecuteSkillAttackCore`。文档 `:3745` 现为 `if (caster is null)` 的 null 检查行 |
+| 2 | `MitigationEnabled` 缺省关（`CombatPipeline.cs:162`）+ 宿主显式 false（`GameServerHost.cs:1416`） | **过期（两处都漂）** | 属性 `CombatPipeline.cs:144`（`bool` 缺省 false）；`:162` 是 `ResetCounters()` 内的 `MitigationEnabled = false;`（复位，不是缺省声明）；宿主显式 false = **`GameServerHost.cs:1473`**（注释 `:1471-1472`） |
+| 3 | 反作弊四门全接（穿戴/跳跃/技能 CD/走路） | 属实（四处逐一命中） | 穿戴：`ItemMoveExecutor.cs:385` 定义、`:198`（0x24 背包：`GameServerHost.cs:5328 → 5358 → 5412`）、`GameServerHost.Trade.cs:1199`（交易窗）、`WarehouseMoveExecutor.cs:128`（仓库）；跳跃：`GameServerHost.cs:2122` `_antiHack.CheckJuper`（0x10 `HandlePosition`，`:1992`）；技能 CD：`CombatPipeline.cs:526 CheckSkillDelay` ← `:765` ← `GameServerHost.cs:3775 ValidateSkillUse`，另 `GameServerHost.cs:3825 CheckAllowSendSkill`（BasicDelay 门）；走路：`GameServerHost.cs:2219 CheckMapMoveDistance`（`HandleWalkInsideActionGate`，`:2190`） |
+| 4 | 经验倍率四条支消费 `GameServerHost.RewardPlan.cs:92/115/155/171` | 属实（4 个行号逐一命中） | 四条都是 `raw = MonsterRewards.ScaleExperience(raw, 1, …ExpRatePercent)`：`:92`（旧队伍支）/`:115`（renewal 单人支）/`:155`（renewal 队伍支）/`:171`（legacy 支）；表读取 `:41-45`（`ForMasterLevel`/`ForLevel`） |
+| 5 | 380 物品 PvP 选项：`CombatPipeline.cs:1230` 消费 `+3216 DamagePvP` | 属实 | `CombatPipeline.cs:1230` `damage += TryGetInt(caster, "DamagePvP");`（`:1228` 双方皆玩家门）；施加点 `CharacterRecalc.cs:458 Item380OptionApply.Apply`（定义 `Item380OptionApply.cs:38`） |
+| 6 | 技能 CD `CheckSkillDelay` 落位 `CombatPipeline.cs:526` | 属实 | `CombatPipeline.cs:526` 方法声明，`:765` 在 `ValidateSkillUse` 门链内 |
+
+### B.3 §1.3 活动 / 事件 / 入场
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | EventLoop / EventSchedule / EventActivityController / EventEnableGate / EventSwitchListProtocol 已实现（「已实现」节内） | **属实但漏了交付态**：类在，**交付态零 tick** | 类文件齐（`EventLoop.cs` / `EventSchedule.cs` / `EventEnableGate.cs` / `EventSwitchListProtocol.cs`）；`EventLoopOptions.Enabled` 缺省 false `EventLoop.cs:511` + ini 读取默认 false `:571`；`Start` 未启用即 `return false`（`:680-688`）；**`GameServer.ini` 仅 1 个段 `[GameServerInfo]`，无 `[EventLoop]`/`[EventActivity]`** ⇒ `GameServerHost.EventActivity.cs:413` 直接 `return`，`StartEventLoop` 里注册的两项（`:539-542`）永不跑 |
+| 2 | 入场限次链同源：入场腿走选角回帧 `CharacterIndex`（文档 `:899`） | **属实；行号过期** | `GameServerHost.EventActivity.cs:906`（实例服腿）/`:917`（装配腿）`TryGetSelectedCharacterIndex`；定义 `GameServerHost.ChatDataServer.cs:71`；文档 `:899` 现为 `CountClientEntryLimitGateSkipped()` |
+| 3 | 实例服血堡入场腿 `HandleInstanceEventEntry` = `EvaluateEntry` → 档位 → 扣券 → 成功帧 → `MoveGate` → `CommitEntry` + DS `0xEC/01` | 属实（骨架逐段在） | `EventActivity.cs:903-911`（`IsInstanceServer==1` 门）→ `:953 HandleInstanceEventEntry` → `:957 EvaluateEntry` → `:993 EventMapEntryInfoTable.ResolveEntryLevel` → `:1039 MapMoveEngine.MoveGate`；`[EventActivity] Enabled=0 ⇒ 不建控制器`（`:413`）⇒ 交付态不可达 |
+| 4 | 人数门读 `EventInfoTable.BloodCastleMaxUser`（缺键恒拒） | 属实 | `EventActivity.cs:974` `int nativeMaxUsers = EventInfoTable.Current.BloodCastleMaxUser;` → `:975` `<= 0` 即回 code 5 |
+| 5 | BossBattle 0x8B/08 部分拒绝支 | 属实 | `BossBattleProtocol.cs:42 CgBossBattle = 0x8B`；`GameServerHost.BossBattle.cs:31 HandleBossBattleEntry`、`:37` 子码≠08 拒 |
+
+### B.4 §1.4 经济 / 物品 / 容器
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 仓库 LuckyItem 禁存门：`LuckyItemTable` 装载 **143 项**，`WarehouseMoveExecutor.TryStore` 命中即拒 | 属实 | `Data/Item/Lucky Item - Settings/LuckySystem.xml` 实测 `//Item` = **143**；`WarehouseMoveExecutor.cs:60` `LuckyItemTable.IsLuckyItem(...) ⇒ return false`（在 `:67` 的 `+230` 门之前，与原生 `sub_140395740:66..78` 序一致）；定义 `LuckyItemTable.cs:59` |
+| 2 | 装备自然衰减 `ItemWearFlow.cs` **159 行**、在 1 s 地拍上跑 | **过期（行数）**：接线属实，**文件已 332 行** | 行数实测 `(Get-Content ItemWearFlow.cs).Count = 332`；接线：宿主 `GameServerHost.cs:7371 TickItemWear()` 位于 `GroundTickLoop`（`:7354`，`PeriodicTimer(1000)`）→ `:321 ItemWearFlow.TickPlayer`；倍率 `:354 ItemWearFlow.InstallRates`（构造器内） |
+| 3 | 时效续期合并 `PeriodExtendFlow.cs` **188 行**、挂在 0x24 | 属实（行数也精确） | 行数实测 `= 188`；调用 `ItemMoveExecutor.cs:169`（门 4½，`:165 record.Flag230 == 1`）← `MoveInventoryToInventory` ← 0x24 `GameServerHost.cs:5412`；位图门 `PeriodExtendFlow.cs:75 PeriodExtendableItemTable.IsExtendableByCode` |
+| 4 | 防复制扫描已接三段，`PersonalShopShelfCache.cs:36` 扫 D8 快照 Open 摊位 20 架 × 5 | 属实 | `PersonalShopShelfCache.cs:36 CountSerial`（门 `shelf.Open`，`:45`）；接 `DuplicateItemGuard.cs:68-71 ModelledExtraSegments`，调用 `GameServerHost.cs:5179`（0x23）、`Trade.cs:1089/1171/1280`、`ItemMoveExecutor.cs:151` |
+| 5 | 交易/组队五码状态机 `GameServerHost.cs:3128..3141` 五支专用 handler | **过期** | 族入口 `HandleTradePartyFamily` `GameServerHost.cs:3176`；五支 switch **`:3207-3225`**（`CgTradeRequest/Response/Money/OkButton/CancelButton` → `HandleTradeRequest` `Trade.cs:171`、`HandleTradeResponse :235`、`HandleTradeMoney :342`、`HandleTradeOkButton :402`、`HandleTradeCancel :478`） |
+| 6 | 金币单源：`ClientSession.Money` setter 同步 `Attributes.Money` | 属实（类型名对，缺行号） | `ClientSession` 声明 `ClientListener.cs:567`；setter `:779`，同步写 `Attributes.Money` `:787`（注释 `:776` 记「2026-10-31 修 A16」）。**无 `ClientSession.cs` 文件** |
+| 7 | 存档往返：选角腿 `GameServerHost.cs:6266 → InventoryLedger.DeriveAllSlots` | **过期** | 实点 `GameServerHost.cs:6331` `InventoryLedger.DeriveAllSlots(session.Inventory, _itemTable);`；`:6266` 现为其他语句 |
+
+### B.5 §1.5 社交 / 公会 / 聊天
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 好友/邮件/黑名单：EXDS `FrameReceived` 回程已挂 | 属实 | `GameServerHost.cs:1623 upstream.FrameReceived += OnEXDataServerFrame;`（另 DS `:1613`、JS `:1609`） |
+| 2 | 聊天：**9 频道** / whisper / 公告 0x0D | **不成立（9 频道）** | `GameServerHost.Chat.cs:78-94` 只有 4 路：`/` 命令（`:78`）、`~` 队伍（`:83-87`）、`@`/`$` 公会（`:88-92`）、默认视口广播（`:93-94`）；全库 `src` 无「频道」字样、无 9 值频道枚举。whisper 属实（派发 `GameServerHost.cs:1692` → `GameServerHost.Whisper.cs:30`）；公告 0x0D 属实（见 #3） |
+| 3 | 公告 0x0D：`GmCommandProtocol.BuildNoticeFrame` 有逐字节断言 | 属实 | 生产调用 **11 处**：`GameServerHost.Chat.cs:33/44`、`GameServerHost.EXDataServer.cs:931`、`GameServerHost.GuildChat.cs:159`、`GameServerHost.MonsterRewards.cs:95`、`GameServerHost.Notices.cs:11/62`、`GmCommandContext.cs:190`、`GmCommandHandlers.cs:292/353`、`LuaBridgeHost.cs:470` |
+| 4 | 公会 0x53 回帧 + DS `0x33` 解除链 | 属实 | DS 标签门 `GameServerHost.GuildDataServer.cs:21`（含 `0x33`）、`:27 case 0x33`、`:205` 起 0x53 深支；回帧 `GuildProtocol.cs:95 BuildGuildDeleteResult` |
+| 5 | `C1 05 5D` 离队视口通知 | 属实 | 构造 `GuildProtocol.cs:113`（`:102` 逐字段注），生产发送 `GameServerHost.GuildDataServer.cs:192` |
+| 6 | 公会状态字写点（0x100/0x140/0x380 三状态） | 属实（口径） | `GuildProtocol.cs:41`「高位 = 状态类（0x100 入会待定 · 0x140 会长提问 · 0x380 联盟战）」；`0x100` 的消费/前置 `GuildProjection.cs:432-433` |
+
+### B.6 §1.6 接入主链与跨服
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 21B 票据四段比对，不符回 `C1 05 22 FE 06`（不转发不计次） | 属实 | 协议注 `JoinAuthProtocol.cs:159`；发送点 `GameServerHost.cs:5988`（注释 `:5983`） |
+| 2 | 跨服换服鉴权内部真身码 `0xB1`（wire `0x96`，双向已接） | 属实 | 重映射 `ClientCodeRemap.cs:39` 行内 `Map[0x96] = 0xB1`（第 0x90 行第 7 字节 → `0xB1`，已逐下标核对）；接收腿 `GameServerHost.cs:1769-1782`；发送/接管腿 `:6669-6693`；台架 `IntegrationSelfTest.JoinLink.cs:343/472` |
+| 3 | `CharacterAttributes.Clamp` 只钳上限（负值 u16 回绕） | 属实 | `CharacterAttributes.cs:213-216`：`return value > ClampCeiling ? ClampCeiling : unchecked((ushort)value);` |
+| 4 | 断线 `ClosingGuard` + `DropSession` 摘除 | 属实 | `ClientListener.cs:226 DropSession`；会话标志 `ClientSession` 侧 `ClosingGuard`（`GameServerHost.cs:3185/3251` 五重门读它） |
+
+### B.7 §1.7 高级 AI
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 20 槽 `MonsterAiAutomata.State.Observed` | 属实 | `MonsterAiAutomata.cs:126` `new (int, int)[20]`；清槽 `:132`、按 Index 命中 `:227` |
+| 2 | 度量只到播种 1000（效果累加腿缺，如实登记） | 属实 | `MonsterAiAutomata.cs:137 ObservationSeedMetric = 1000`，播种点 `:214`；累加腿确未实装（同文件无第二写点） |
+| 3 | 出战怪 AI 就绪 settle `AiReadyDelayMs` 2000 ms（`MonsterWorld.Tick`） | 属实 | `MonsterWorld.cs:26 AiReadyDelayMs = 2000`，门 `:115`（`nowMs - SpawnedAt >= AiReadyDelayMs`） |
+| 4 | `MonsterSimulation.cs:CaptureAiAllies` 生产在链 | 属实 | 定义 `MonsterSimulation.cs:281`，调用 `:117`（`Ai is { HasData: true }` 门） |
+
+### B.8 §1.8 Lua 与数据面
+
+| # | 文档断言（摘） | 判定 | 现值证据 |
+|---|---|---|---|
+| 1 | 20 个 Lua 钩子均有生产派发点（**21 处**） | **属实（实测对得上）** | 生产派发点 21 = `DispatchLuaHook(`/`_lua.Dispatch(` 18 处（`GameServerHost.cs:452/474/488/510/588/1551/1618/3812/7549`、`MonsterCombat.cs:289/347/375`、`MonsterRewards.cs:57`、`NpcShop.cs:160`、`Respawn.cs:75`、`Trade.cs:231/474`、`Warehouse.cs:57`）+ `LuaBridgeHost.cs:528/579/633` 三处桥内派发；distinct 20 个钩子（`ItemGet/ItemDrop/PacketRecv` 由桥补足）。`:401` 是包装器定义行，未计入 |
+| 2 | `GameServerHost.LoadDataPlaneB1..B6` 六刀装载在启动链上 | 属实 | 定义 `GameServerHost.DataPlaneB1.cs:10` … `B6.cs:9`；调用 `GameServerHost.cs:839-845`（B1/B2/B3/B3b/B4/B5/B6 七行连续） |
+| 3 | `ItemOption` 已接生产消费（装载派生 + 重算两相位） | 属实 | `CharacterRecalc.cs:412 ItemOptionApply.ApplyFirstPhase`、`:457 ApplySecondPhase`；装载派生 `ItemDurability.cs:288 ItemOptionApply.ExpandSlotOptions` |
+| 4 | `SocketItemOption` 两相位已接 | 属实 | `CharacterRecalc.cs:411 ApplyFirstPhase`、`:460 ApplySecondPhase` |
+| 5 | `PeriodExtendableItem` 已由 `PeriodExtendFlow` 接上 | 属实 | `PeriodExtendFlow.cs:75`（见 B.4 #3） |
+
+---
+
+## C. §二 开放缺口逐行判定
+
+判定口径：**仍开** = 缺口主体在现码里仍成立；**已闭但文档未摘** = 文档列的行为已在现码闭合而表里没删；**部分闭** = 已闭的那段已在文档就地登记，剩余仍开。
+
+| 行 | 编号/面 | 判定 | 判据（现码） |
+|---|---|---|---|
+| L141 | G-29 活动闭环 | **仍开** | 装配腿仍停在原地：`GameServerHost.EventActivity.cs:913-932`（`CountClientEntryStoppedAtAssembly()` + 「不落账、不发帧」）；`byte_148AADB60/61` 限次门只计数不判（`:896-898`）；交付态 `[EventActivity] Enabled=0` ⇒ 控制器不建（`:413`）。文档对「实例服入场腿已接」的描述与 `:903-911` 一致 |
+| L142 | G-07/08/21 战斗数值 | **仍开** | `MitigationEnabled` 仍 false（`CombatPipeline.cs:144` 缺省 + `GameServerHost.cs:1473` 显式）；TargetFilter 尾段仍「未建模」注释 `CombatPipeline.cs:383`；两处行号需订正（见 §E） |
+| L143 | G-41① 地面物撤销 | **仍开（代码腿真在，锚点全漂）** | 撤销帧构造 `Viewport.cs:880 BuildItemRemovalFrame`（`C2 <len:2BE> 21 <count> <slot:2BE>`，`:106` 注）、刷出 `:1941 FlushItemRemovals`、宿主生产调用 `GameServerHost.cs:7506`（在 `TickViewports` 内）。文档 `Viewport.cs:859/1915/636` + 宿主 `:7208` 四处**全部非目标行** |
+| L144 | G-42 防复制扫描 | **仍开（5 段已对）** | `DuplicateItemGuard.cs:58-65` 未建模 5 段（vault32/gremoryCase/misc5x336/slot32/muun103）；`SelfTest.cs:3613` 断言 `Count == 5`。接入点行号漂移（5038→5179、1273→1280、150→151）；仓库三腿不传摊位段（`WarehouseMoveExecutor.cs:68/116/165`） |
+| L145 | G-06/20/26 技能与成长 | **仍开** | `EnhancePassivePoints` 只有属性（`ClientListener.cs:1000`），无 DS 生产者写点 ⇒ 门恒「不足」成立；0x1E 查表 handler 现为 `GameServerHost.cs:3492 HandleDurationSkillAttack`（分派 `:3340`），文档 `:3488` 漂 4 行；`ClientListener.cs:979` 现为 `BuildUseAccept` 注 |
+| L146 | G-02 掉落与物品 | **仍开** | ItemDrop 仍不落码：`GameServerHost.ItemSerial.cs` 只有普通掉落段（文档自述一致）；`sub_1402D49C0` 仅在属性/奖励注释里被引（`CharacterAttributes.cs:497/565/688`、`MonsterRewards.cs:174-175`），无装载器代码 |
+| L147 | G-22/27/38 容器 | **仍开** | 容器执行器未建模（`ItemMoveExecutor.cs:210-215` 仍拒 special/equipment-pair 源）；`0x24` 的容器余支无新代码 |
+| L148 | G-43 属性聚合深水区 | **部分闭** | 文档就地登记的 R143/R144 两项可在码里对上：金币写回走 `session.Money`（`ClientListener.cs:779-787`）、经验曲线 `LevelExpCurve`/`Formula.txt` 型 17（`MonsterRewards` 侧）；`TryGetMasterGate` **确已实装**（`CharacterRecalc.cs:623` 定义、`:633 def.Type is <3 or >4` 拒）但文档写 `:619`（漂 4 行）。仍开项 = 请求缓冲三预算槽 `+=`、`obj+4136..` 清 0（码内无对应写点） |
+| L149 | GS-EX-09～13 个人商店 | **仍开** | `ShopRecoveryLoopAsync` 在宿主起（`GameServerHost.cs:663` ← `GameServerHost.ShopRecovery.cs:54`）；Muun/type32、真实 Bot 状态源、非零佣金、DS `0x7C/00-02` 消费腿均无代码 |
+| L150 | G-15 公会 | **仍开** | 0x61 零业务 handler 复核成立（`HandleGuildFamily` `:4188-4366` 无 `CgGuildWar` 分支）；联盟/攻城/`0xED` 匹配无收发；`BuildGuildWarStart`（`GuildProtocol.cs:468`）零调用（连台架都没有） |
+| L151 | G-33/39 校验与 API | **仍开** | 普通走路 CheckJuper 仍跳过（`MovementProtocol.cs:25` 注 + `GameServerHost.cs:2087` 门只在 `+5040 != 0` 走）；跳跃支已接（`:2122`）。PersonalCode Lua 生产者缺位、特性表静态全 `0xFFFFFFFF` 无新代码 |
+| L152 | G-10/11 跨服移动 | **仍开** | `GameServer.ini` 的 `MoveTargetServers` / `JoinMoveAuthTicket` 确为空缺省（ini 正文 `MoveTargetServers =`、`JoinMoveAuthTicket =`）⇒ 目标服表/票据缺省成立 |
+| L153 | G-30 聊天互通 | **仍开** | 私有扩展帧/索引公告/BattleCore 路由无新增代码；`AntihackMoveDistance` 回退支仍未建模（`AntiHackManager.cs:230` 只有正向判） |
+| L154 | P1 NPC 商店 | **仍开** | `dword_1444D42BC`（职业 92/96 三倍价）**只出现在注释**（`GameServerHost.NpcShop.cs:15`「全量 xref 全读无写者 ⇒ 按未激活」、`CombatPipeline.cs:315`）；`sess+1288` vault 售卖未建模（`DuplicateItemGuard.cs:60` 同段仍未建模） |
+| L155 | P1 数据消费（Event.dat 数值族） | **部分闭** | 文档自述的「已接生产」四项逐一复核为真：`380ItemOption`（`CharacterRecalc.cs:458`）、`SocketItemOption`（`:411/:460`）、`ItemOption`（`:412/:457`）、`PeriodExtendableItem`（`PeriodExtendFlow.cs:75`）。其余表族仍「装载就绪、消费缺位」；ItemDrop 仍开 |
+| L156 | P2 运营/新季 | **仍开** | `GmCommandHandlers.cs:89-109` 的 tag switch 与文档 `:93-107` **逐行吻合**（14 个 tag + `_ => NotImplemented` 兜底）；商城写链、Muun/Artifact 离线 tick、召唤物生命周期无新代码 |
+| L157 | R-A02 余项 / P1 锁序 | **仍开** | 注入腿在：`LuaCalcHostApi.InjectItemDrop` 由宿主装配 `GameServerHost.cs:1380`（锁序注 `:465/:1410`）；预算时序债与三条路径的 ActionSync 覆盖无新增证据 |
+
+---
+
+## D. 死接线标记扫描（7 标记 / `S21-GameServer/src` 全量）
+
+命中 **84 处**（生产 60 / 台架 24），27 个文件。完整表见 `dead_table.md`（file:line + 该行上下文 + 生产/台架列）。生产侧分布：
+
+| 文件 | 处数 | 代表行（上下文） |
+|---|---|---|
+| `CombatPipeline.cs` | 11 | `:33` 「`MitigationEnabled` 默认 false（未接线不改变运行期行为）」；`:693` 「扫描器未接线 ⇒ 宽容放行计 `WeaponScanSkipped`」；`:720` 「已学技能探针…未接线宽容放行」 |
+| `GameServerHost.cs` | 13 | `:371` 「四个『已实现但生产零派发』钩子的接线面」；`:3230` 「帧层已实装、业务分支未接线 ⇒ 不回帧」；`:4889` 「子路成功支未接线…⇒ 不发帧」；`:5322` 「成功钩子 `sub_14024CC00`…未接线」 |
+| `GmCommandHandlers.cs` | 6 | `:196` 「本仓无该上游 ⇒ 未接线」；`:429` 「封禁表回写…未接线」；`:588` 「背包整体同步…未接线」；`:790/:824` 「DS 通知包（72B）本仓未接线」 |
+| `TeleportProtocol.cs` | 5 | `:58/:120/:334/:337/:340` 传送族未接段 |
+| `GameServerHost.MonsterCombat.cs` | 4 | `:12/:15` 「零派发钩子接线：OnCheckUserTarget / OnCheckUserKiller」；`:283/:388` 同名钩子接线段 |
+| `GuildProjection.cs` | 3 | `:66/:588/:653` 公会投影未接段 |
+| `LuaBridgeHost.cs` | 3 | `:571/:593/:625` 桥内钩子「未接线」注 |
+| `TradeRollback.cs` | 2 | `:7/:52` 文件自述未接宿主（与「零生产调用」互证） |
+| 其他 14 文件 | 各 1 | `ActiveSummonSlots.cs:104`、`DuplicateItemGuard.cs:80`、`EquipmentAggregator.cs:563`、`EventLoop.cs:288`、`GameObject.cs:472`、`GameServerHost.GuildDataServer.cs:154`、`GmCommandContext.cs:109`、`GmCommandProtocol.cs:797`、`ItemMoveExecutor.cs:61`、`LuaInterpreter.cs:462`、`MapMoveEngine.cs:222`、`MonsterSkillCasting.cs:59`、`Viewport.cs:348` |
+
+台架侧 24 处集中在 `SelfTest.cs`(8) / `IntegrationSelfTest*.cs`(8) / `SelfTestNumericConsumers.cs`(6) / 另 2 文件，属「用标记自证台架覆盖面」的写法，不计入生产死接线。
+
+---
+
+## E. 订正清单（文档原文 → 现值 → 证据 → 建议）
+
+| # | 文档原文（引用片段） | 现值 | 证据 file:line | 建议 |
+|---|---|---|---|---|
+| E1 | 1.2「战斗支 `GameServerHost.cs:3745 → SkillCalc.cs:108`」 | 0x19 入口 `:3720`；战斗支调用 `:3884`；执行体 `SkillCalc.cs:90/108` | `GameServerHost.cs:3720/3884`、`GameServerHost.SkillCalc.cs:90/108` | **改**：`GameServerHost.cs:3884 → GameServerHost.SkillCalc.cs:108` |
+| E2 | 1.2 + G-07「`MitigationEnabled` 缺省关（`CombatPipeline.cs:162`）+ 宿主显式置 false（`GameServerHost.cs:1416`）」 | 属性 `:144`（bool 缺省 false）；`:162` 是 `ResetCounters()` 复位；宿主显式 false `:1473` | `CombatPipeline.cs:144/162`、`GameServerHost.cs:1473` | **改**：`CombatPipeline.cs:144`（缺省）+ `GameServerHost.cs:1473`（显式 false）；矩阵的 `:1391` 一并作废 |
+| E3 | 1.3「入场腿走 `GameServerHost.EventActivity.cs:899 → TryGetSelectedCharacterIndex`」 | `:906`（实例服）/`:917`（装配） | `GameServerHost.EventActivity.cs:906/917`、`ChatDataServer.cs:71` | **改**：`:899` → `:906`（可并列 `:917`） |
+| E4 | 1.3「EventLoop … 已实现」（全节未提交付态） | ini 只有 `[GameServerInfo]`；无 `[EventLoop]`/`[EventActivity]` ⇒ Enabled=false + 不建控制器 ⇒ **零 tick** | `GameServer.ini`（段仅 1 个）、`EventLoop.cs:571/676`、`GameServerHost.EventActivity.cs:413` | **改（补一句）**：在 1.3 末加「交付态 `GameServer.ini` 无 `[EventLoop]`/`[EventActivity]` ⇒ 活动层零 tick，与 §〇『实装≠可达』同口径」，并在 G-29 行首标注 |
+| E5 | 1.1「`MonsterSetBase/` **151 图 XML**」 | 151 件 = **150 XML + 1 TXT**（`KanturuMonsterSetBase.txt`） | `S21-GameServer/Data/Monster/MonsterSetBase/` 实测；csproj `:42` | **改**：「151 件（150 XML + 1 TXT）」 |
+| E6 | 1.4「五码状态机（`GameServerHost.cs:3128..3141` 五支专用 handler）」 | 族入口 `:3176`；五支 switch `:3207-3225` | `GameServerHost.cs:3176/3207-3225`、`Trade.cs:171/235/342/402/478` | **改**：`:3207..3225`（注：handler 实体在 `GameServerHost.Trade.cs`） |
+| E7 | 1.4「选角腿 `GameServerHost.cs:6266 → InventoryLedger.DeriveAllSlots`」 | `:6331` | `GameServerHost.cs:6331`、`InventoryLedger.cs:96` | **改**：`:6266` → `:6331` |
+| E8 | 1.4「金币单源：`ClientSession.Money` setter 同步 `Attributes.Money`」 | 类型名对（`ClientSession` 声明在 `ClientListener.cs:567`），但缺行号；setter `:779` / 同步 `:787` | `ClientListener.cs:567/779/787` | **改（补行号）**：`ClientSession.Money`（`ClientListener.cs:779`，`:787` 同步 `Attributes.Money`） |
+| E9 | 1.5「聊天：**9 频道**」 | 现码 4 路分发（`/`、`~`、`@`/`$`、默认视口）；无 9 值枚举 | `GameServerHost.Chat.cs:78-94` | **改/压缩**：写成「4 路路由（命令/队伍/公会/视口）」；「9 频道」若指客户端前置字节，须注明「服务端无分支」 |
+| E10 | G-42「接入点 `GameServerHost.cs:5038` · `Trade.cs:1090/1171/1273` · `ItemMoveExecutor.cs:150`」 | `:5179` · `:1089/1171/1280` · `:151` | 同名行实测 | **改**：五个行号逐个替换；另加一句「仓库三腿 `WarehouseMoveExecutor.cs:68/116/165` 未传 `extraDupHits` ⇒ 摊位段不参与」 |
+| E11 | 矩阵口径「未建模 **6 段**，含 `personalShop@sess+5192`」 | 未建模 **5 段**；`personalShop` 已建模 | `DuplicateItemGuard.cs:58-65`（5 条）、`:68-71`（已接）、`SelfTest.cs:3613`（断言 5） | **矩阵作废，以总账 5 段为准**；文档 G-42 的「5 段」**保留不改** |
+| E12 | G-41①「`Viewport.cs:859/1915/636` + 宿主 `:7208`」 | 构造 `Viewport.cs:880`、刷出 `:1941`、宿主 `:7506` | `Viewport.cs:880/1941`、`GameServerHost.cs:7506` | **改**：三处视口锚 + 宿主锚全部替换（`:636` 可改指 `:629-633` 的语义注） |
+| E13 | G-06/20/26「`EnhancePassivePoints` 无 DS 点数生产者（`ClientListener.cs:979`）」 | 属性在 `:1000`；`:979` 现为 `BuildUseAccept` 注 | `ClientListener.cs:1000` | **改**：`:979` → `:1000` |
+| E14 | G-06/20/26「`GameServerHost.cs:3488` 0x1E 查表」 | `HandleDurationSkillAttack` `:3492`，分派 `:3340-3341` | `GameServerHost.cs:3340/3492` | **改**：`:3488` → `:3492`（或直接写 `:3340 → :3492`） |
+| E15 | G-43「`TryGetMasterGate` 已实装（`CharacterRecalc.cs:619` 取 `Type∈{3,4}`）」 | 定义 `:623`；门 `:633` | `CharacterRecalc.cs:623/633` | **改**：`:619` → `:623`（门在 `:633`） |
+| E16 | 1.8「20 个 Lua 钩子均有生产派发点（21 处）」 | 实测 21 处 / 20 钩子（18 + 桥 3） | `GameServerHost*.cs` 18 处 + `LuaBridgeHost.cs:528/579/633` | **保留**；建议补「其中 3 处在 `LuaBridgeHost`（0xFE/0x22/0x23 桥）」以免下次被误判为超计 |
+| E17 | 1.4 交易段列 `TradeRollback` 为组成件（未说死活） | **零生产调用**（仅 `TradeRollback.cs:55` 自身 + `Trade.cs:25` 注释） | `TradeRollback.cs:55`、`GameServerHost.Trade.cs:25` | **改（补一句）**：「`TradeRollback` 当前零生产调用（进程内一次成交，回滚走 `UndoPlacements`）」 |
+| E18 | 1.4 未提 `QuestWindowsManager.cs` / `InventoryCointManager.cs` | 两文件各仅 2 处命中（自声明+构造器）⇒ 整文件死码 | `QuestWindowsManager.cs:8/12`、`InventoryCointManager.cs:4/8` | **增/删**：在 1.4 或 §四 加一行「两个整文件死码（零 `new`、零引用）」，或直接从 §一 代码入口移除 |
+| E19 | §四 无死接线索引 | 7 标记 84 处（生产 60） | 见 `dead_table.md` | **增**：§四 加一节「死接线标记索引（84 处，生产 60）」并链 `dead_table.md` |
+| E20 | 1.4「`ItemWearFlow.cs` **159 行**」 | 实测 **332 行**（R146/R148 扩写后未回填） | `ItemWearFlow.cs`（332 行）；对照 `PeriodExtendFlow.cs` = 188 行与文档一致 ⇒ 不是统计口径问题 | **改**：`159 行` → `332 行`（或删掉行数，只留「新腿」） |
+
+---
+
+## F. 未主张（本轮没判的）
+
+- 视口四类条目的帧形/时序（`Viewport.cs` 94706 B，未逐函数读）——文档 1.1 该条**未判**，不写「属实」。
+- `Gate.xml` 1000×14 字段表、≤50 次随机重试的逐字段落地（只验了 `MoveGate` 在链）。
+- 仓内 `Data/` 缺 B3/B3b/B4/B5/B6 共 25 件的逐件清点。
+- 原版伪码侧（`.ida-mcp/`）未参与本轮；本文件只做「文档 ↔ 托管现码」一致性。
+
+---
+
+## D-appendix 死接线 84 处全表（ile:line + 该行上下文）
+
+说明：域 列区分生产码与台架码；台架码属自证覆盖，不计入生产死接线。
+
+| # | file:line | 域 | 该行上下文 |
+|---|---|---|---|
+| 1 | `ActiveSummonSlots.cs:104` | 生产 | /// 召唤类(表 20/79)⇒ 0,其余 ⇒ 1)。⚠ <b>生产未接线</b>:入口依赖的 500 项全局表 |
+| 2 | `CombatPipeline.cs:33` | 生产 | /// <see cref="MitigationEnabled"/> <b>默认 false</b>（未接线不改变运行期行为，P1 契约原样）。 |
+| 3 | `CombatPipeline.cs:60` | 生产 | /// <see cref="ApplyDamage"/> 不再本地直减。未接线（<c>null</c>）⇒ 保持 P1 契约原样。 |
+| 4 | `CombatPipeline.cs:75` | 生产 | /// 武器槽物品读取器：<c>(objIdx, weaponSlot 0..2) → itemId</c>；空/未接线 ⇒ <c>-1</c>。 |
+| 5 | `CombatPipeline.cs:84` | 生产 | /// null = 未接线 ⇒ 宽容放行并计 <see cref="LearnedCheckSkipped"/>（登记）。 |
+| 6 | `CombatPipeline.cs:140` | 生产 | /// 减伤管线开关 —— <b>默认 false</b>（仓库惯例：改变运行期行为的新子系统未接线前恒关， |
+| 7 | `CombatPipeline.cs:281` | 生产 | // ⑥ 三元组武器 +2：未接线（三元组在 ClientSession， CombatPipeline 尚无会话反查）⇒ P1 半径不含武器加成，登记。 |
+| 8 | `CombatPipeline.cs:423` | 生产 | /// （sub_14003DBA0 逐字）。字段读取器未接线 = 表未装载 ⇒ 恒拒（同 GameObjectSkillTable 未装载恒 -1 口径）。</summary> |
+| 9 | `CombatPipeline.cs:523` | 生产 | /// <see cref="DelayMasterBonusSkipped"/>；③ 字段读取器未接线 ⇒ 宽容放行计 <see cref="DelayGateSkipped"/> |
+| 10 | `CombatPipeline.cs:693` | 生产 | /// <para><b>诚实桩（计数登记）</b>：① 扫描器未接线 ⇒ 宽容放行计 <see cref="WeaponScanSkipped"/>； |
+| 11 | `CombatPipeline.cs:720` | 生产 | /// 前置的「已学技能」探针属分发层职责（非 CheckSkill* 家族成员），未接线宽容放行。</para> |
+| 12 | `CombatPipeline.cs:1261` | 生产 | /// 见 <see cref="ComputeSkillDamage"/> 的 Wizard 支。表未接线或职业号越界 ⇒ 0， |
+| 13 | `DuplicateItemGuard.cs:80` | 生产 | /// 返回该段内同 Serial 的命中数；<c>null</c> = 该段未接线。</param> |
+| 14 | `EquipmentAggregator.cs:563` | 生产 | //   **第一实参值敏感**）⇒ 未接线时先记账，接线前必修（同 §四-23 那条红线）。 |
+| 15 | `EventLoop.cs:288` | 生产 | /// 若在骨架阶段就默认全开，会把"未取证/未接线"的分支变成运行期行为（仓库最贵的错法）。</para> |
+| 16 | `GameObject.cs:472` | 生产 | /// 该偏移<b>没有</b> Lua 属性绑定（不在 691 表里）⇒ 属影子缓冲直读，生产写者未接线前恒 0。 |
+| 17 | `GameServerHost.GuildDataServer.cs:154` | 生产 | /// ★ G-15 余支结案：<c>C1 05 5D ⟨离队者 idx⟩</c> 视口广播 —— 旧账写「本仓视口邻居广播未接线 |
+| 18 | `GameServerHost.MonsterCombat.cs:12` | 生产 | /// <summary>★ 零派发钩子接线：被 Lua <c>OnCheckUserTarget</c> 整击作废的「怪→玩家」攻击次数。</summary> |
+| 19 | `GameServerHost.MonsterCombat.cs:15` | 生产 | /// <summary>★ 零派发钩子接线：被 Lua <c>OnCheckUserKiller</c> 否决的死亡链次数（五连写 + OnUserDie 全不执行）。</summary> |
+| 20 | `GameServerHost.MonsterCombat.cs:283` | 生产 | // ★ 零派发钩子接线（`OnCheckUserTarget`）：引擎 `sub_1402BD460:826` 在**落伤害之前**判 |
+| 21 | `GameServerHost.MonsterCombat.cs:388` | 生产 | /// <para>★ 零派发钩子接线（<c>OnCheckUserKiller</c>）：原生死亡支 |
+| 22 | `GameServerHost.cs:367` | 生产 | /// <summary>★ Slice-L4：真实 Lua 解释器（未接线时为 null）。</summary> |
+| 23 | `GameServerHost.cs:371` | 生产 | //  ★ F-4（2026-10-26）：四个「已实现但生产零派发」钩子的接线面 |
+| 24 | `GameServerHost.cs:1463` | 生产 | // （CombatPipeline 各门对 null 自带「未接线 ⇒ 宽容放行 + 计数」或「表未装载 ⇒ 恒拒 + 计数」 |
+| 25 | `GameServerHost.cs:1472` | 生产 | // 翻开即改第九十四轮爆炸族「HP 直减」既有语义 ⇒ 本轮保持 false（仓库惯例：未接线恒关）。 |
+| 26 | `GameServerHost.cs:3230` | 生产 | $"[TradeParty] session {session.Id}: code 0x{code:X2} 帧层已实装、业务分支未接线 ⇒ 不回帧" + |
+| 27 | `GameServerHost.cs:3353` | 生产 | "过门 ⇒ 帧层就位、战斗分支未接线（伤害/命中/死亡帧仍由 CombatPipeline 的桩承担）"); |
+| 28 | `GameServerHost.cs:4370` | 生产 | $"[Guild] session {session.Id}: code 0x{code:X2} 帧层已实装、业务分支未接线 ⇒ 不回帧" + |
+| 29 | `GameServerHost.cs:4497` | 生产 | /// **不产生行为**（★ 2026-10-27 交易轮订正旧注「业务分支未接线」：交易五码的业务分支已在 |
+| 30 | `GameServerHost.cs:4627` | 生产 | /// <para><b>⚠ 未接线登记（本刀只到决策骨架，宁缺勿伪）</b>： |
+| 31 | `GameServerHost.cs:4854` | 生产 | /// ⇒ 调用方<b>不得</b>再发兜底帧。⚠ 接管不等于成功：成功支未接线（见 |
+| 32 | `GameServerHost.cs:4855` | 生产 | /// <see cref="HandleItemEffectToggle"/> 的「未接线登记」），故本方接管时不发任何帧。</returns> |
+| 33 | `GameServerHost.cs:4889` | 生产 | "子路成功支未接线（需求属性门 / 消息表 902..905 / effect 实例数组未建模）⇒ 不发帧"); |
+| 34 | `GameServerHost.cs:5322` | 生产 | /// ③ 成功钩子 <c>sub_14024CC00</c>（容器映射 0/1/2/3）与 <c>+659</c> 脏标子系统未接线； |
+| 35 | `GmCommandContext.cs:109` | 生产 | /// 一律拒 ⇒ <b>默认关闭</b>；未接线 <see cref="ResolveTarget"/> ⇒ 目标类命令一律 |
+| 36 | `GmCommandHandlers.cs:196` | 生产 | //       "[RuudShop] Saving Ruud Money Account[%s] Name[%s] RuudMoney[%d]"。本仓无该上游 ⇒ 未接线 |
+| 37 | `GmCommandHandlers.cs:429` | 生产 | //    封禁表回写（dword_146DA3340）★ 本仓未接线 |
+| 38 | `GmCommandHandlers.cs:588` | 生产 | //    sub_1402AF530(obj)                  ← 背包整体同步，★ 本仓未接线 |
+| 39 | `GmCommandHandlers.cs:790` | 生产 | //  ★ DS 通知包（72B）本仓**未接线**（原版走 sub_1404CA2E0 发往 DS）⇒ 只做断连。 |
+| 40 | `GmCommandHandlers.cs:824` | 生产 | // 原版：先发 DS 通知包（72B，★ 本仓未接线），再断连。 |
+| 41 | `GmCommandHandlers.cs:873` | 生产 | // 原版 sub_14032F8A0(obj, 1) —— 自定义攻击态下的踢人分支，★ 本仓未接线。 |
+| 42 | `GmCommandProtocol.cs:797` | 生产 | /// <summary>依赖的模型本仓尚未接线（原版无此态）—— <b>不回帧</b>，只记账。</summary> |
+| 43 | `GuildProjection.cs:66` | 生产 | /// <summary>★ 默认 <c>false</c>：投影未接线时一切求值返回 <see cref="GuildOpOutcome.NotProjected"/>， |
+| 44 | `GuildProjection.cs:588` | 生产 | /// 命中 ⇒ true（调用方发 60B 帧）；未命中/未接线 ⇒ false（调用方保持既有支）。 |
+| 45 | `GuildProjection.cs:653` | 生产 | /// <summary>投影未接线（<see cref="GuildProjection.Enabled"/>==false）⇒ 调用方保持既有失败支。</summary> |
+| 46 | `IntegrationSelfTest.GuildDataServer.cs:342` | 台架 | //   再沿他的 75 格视口表发给 type==1\|\|6 的邻居（旧账写「视口邻居广播未接线」⇒ 该帧暂不发， |
+| 47 | `IntegrationSelfTest.LockOrder.cs:177` | 台架 | throw new InvalidOperationException("lock-order: LuaCalcHostApi.InjectItemDrop 未接线"); |
+| 48 | `IntegrationSelfTest.MonsterRewardGaps.cs:112` | 台架 | "reward-gaps: 倍率表 100 ⇒ 与未接线时的基线逐位相等（恒等支，无副作用）"); |
+| 49 | `IntegrationSelfTest.MonsterRewardGaps.cs:523` | 台架 | "0x1E 此前根本没有 case ⇒ 这一条就是对『未接线』的反证"); |
+| 50 | `IntegrationSelfTest.cs:139` | 台架 | /// <item><b>0x40 未接线</b>：InGame 后发 0x40（邀请会话 1）⇒ **静默**（帧层就位、业务分支未接线， |
+| 51 | `IntegrationSelfTest.cs:241` | 台架 | // ---- ③ 0x40 InGame：帧层已实装、业务分支未接线 ⇒ 静默（探针证明）---- |
+| 52 | `IntegrationSelfTest.cs:2760` | 台架 | // 原版 [5] 只被「三元组激活成功」与「10 件开关成功」两处改写，二者本方均未接线。 |
+| 53 | `IntegrationSelfTest.cs:2849` | 台架 | /// <b>周围玩家广播</b>未接线，登记在 <c>ApplyEffectToggle</c> 文档与总账 §三十三。</para> |
+| 54 | `IntegrationSelfTest.cs:4063` | 台架 | //   再按「B 先 A 后」读两帧。此前钩子零派发，这段线序里没有通知帧。 |
+| 55 | `IntegrationSelfTest.cs:4628` | 台架 | /// <para>⚠ 不断言「回帧」：原版 GS 侧不回帧（业务在 EXDS），回程未接线。</para> |
+| 56 | `ItemMoveExecutor.cs:61` | 生产 | /// <c>sub_140393B50</c>（移动后重算链）—— 审计降级为日志行，后两者未接线。</item> |
+| 57 | `LuaBridgeHost.cs:571` | 生产 | /// 仍允许 null —— <c>Interpreter</c> 未接线时 <see cref="WrapItem"/> 就返回 null，钩子退化为原骨架行为。 |
+| 58 | `LuaBridgeHost.cs:593` | 生产 | /// <para><b>返回 null 的唯一情形 = <see cref="Interpreter"/> 未接线</b>（自检的多数场景）⇒ |
+| 59 | `LuaBridgeHost.cs:625` | 生产 | /// <see cref="WrapItem"/> 的返回值</b>，不再传 <c>null</c>；仍允许 null（<c>Interpreter</c> 未接线时）。 |
+| 60 | `LuaInterpreter.cs:462` | 生产 | /// <summary>当前对象表（未接线时为 null）。</summary> |
+| 61 | `MapMoveEngine.cs:222` | 生产 | /// <summary>回帧出口未接线导致扣发的次数。</summary> |
+| 62 | `MonsterSkillCasting.cs:59` | 生产 | /// <summary>MonsterSkill 表是否接线（未接线 ⇒ 决策恒不成立，AI 退回纯近战，行为与接这刀之前一致）。</summary> |
+| 63 | `SelfTest.cs:15` | 台架 | // ★ F-4：四个已实现却零派发的钩子接线（CharacterEntry/Close/Timer/CommandManager）。 |
+| 64 | `SelfTest.cs:179` | 台架 | "通知子码 254/255 ★ 订正总账「slot=-1」; 激活未接线——500 项表未取证), " + |
+| 65 | `SelfTest.cs:4980` | 台架 | "viewport: 出口未接线 ⇒ 不发并计数（只对 Type ∈ {1,6} 的两条计数，不假装发过）"); |
+| 66 | `SelfTest.cs:7058` | 台架 | // ★ 下面这条「半径 5 + 加成 2 = 7 ≥ 6」在**未接线时必红**（半径停在 5 ⇒ 拒）， |
+| 67 | `SelfTest.cs:7076` | 台架 | "luacalc-skill: ★ 1009 加成 ⇒ 半径 5+2=7 ≥ 6（未接线时必红）"); |
+| 68 | `SelfTest.cs:7504` | 台架 | "addeffect: ★ 定义表未装载（本台架未接线；生产接线见 SelfTestEffectParameter）⇒ 走已登记的「无表」路径"); |
+| 69 | `SelfTest.cs:11753` | 台架 | /// 三条都是**尚未接线的潜伏件** —— 但字节序/偏移错了就是留雷，故锁死在自检里。 |
+| 70 | `SelfTest.cs:12080` | 台架 | // ── 回程契约（sub_14020D460，已取证未接线）── |
+| 71 | `SelfTestNumericConsumers.cs:439` | 台架 | //   且显式写 0 也不会落进槽 ⇒ 「除数为 0」只能由**表未接线**打开；原生那条本来就是裸 return 0。 |
+| 72 | `SelfTestNumericConsumers.cs:446` | 台架 | "诺娃支：除数 C 取不到（表未接线）⇒ 与原生「Nova Damage Const C is 0 ⇒ return 0」同形，" |
+| 73 | `SelfTestNumericConsumers.cs:530` | 台架 | "A-N2：未接线时保持 P1 契约（HP 直减）"); |
+| 74 | `SelfTestNumericConsumers.cs:1149` | 台架 | /// ★ 零派发 Lua 钩子接线（<c>OnCheckUserTarget</c> / <c>OnCheckUserKiller</c>）。 |
+| 75 | `SelfTestNumericConsumers.cs:1150` | 台架 | /// <para>两支在桥接层里注册多年但生产链一次都没派过发（对比册 §八-2「三个零派发钩子」的剩余两支； |
+| 76 | `SelfTestNumericConsumers.cs:1156` | 台架 | /// <b>默认放行</b>（接上钩子不改变现网行为）；② 派发口计数确实前进（= 从「零派发」变成「有派发」）； |
+| 77 | `TeleportProtocol.cs:58` | 生产 | /// 未接线 = null ⇒ 恒 Empty ⇒ result 3，运行期稳态与旧行为逐字一致），开启 Boss 战事件的 |
+| 78 | `TeleportProtocol.cs:120` | 生产 | /// <summary>0x86 执行按零像（<see cref="TargetSlotProvider"/> 未接线）回 result 3 的计数。</summary> |
+| 79 | `TeleportProtocol.cs:334` | 生产 | /// <summary>组队同行 11B 广播因回帧出口（<see cref="MapMoveEngine.SendFrame"/>）未接线而扣发的次数。</summary> |
+| 80 | `TeleportProtocol.cs:337` | 生产 | /// <summary>消耗回帧（5B/8B）因回帧出口未接线而扣发的次数。</summary> |
+| 81 | `TeleportProtocol.cs:340` | 生产 | /// <summary>组队同行分支因对象解析器未接线而整支跳过的次数。</summary> |
+| 82 | `TradeRollback.cs:7` | 生产 | /// 回滚走同文件的 <c>ReturnBox</c>（来源槽 → 网格空位 → 地面兜底），本类<b>仍零派发</b> —— |
+| 83 | `TradeRollback.cs:52` | 生产 | /// 交易窗「摘走」这一步<b>尚未接线</b>（无写者）⇒ 网格里那片占区<b>一直还在</b>， |
+| 84 | `Viewport.cs:348` | 生产 | /// <summary>广播因回帧出口未接线而扣发的次数。</summary> |

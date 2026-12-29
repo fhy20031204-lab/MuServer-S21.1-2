@@ -1,0 +1,434 @@
+# 协议单元账（刀3 · 2026-10-18 立；刀5 加终态档 U-T；刀11 加中间档 U-L2f；刀20 加终态档 U-T2）—— 一行 = 一个 (code, sub) 或一个单码
+# 口径见 S21-GameServer/tools/gs_unit_ledger.py 头注；U-L4 = 源码（排除台架）出现该 0xNN/0xNN 对，U-L5 = 台架点名该对（2026-10-27 起自动判，字符串级证据）；
+#   U-L2f = 只解出通用帧/只有帧头没有字段（**不算 U-L3**）；U-T = 「原版空实现」终态；U-T2 = 「原版不回帧」终态（都是出口不是台阶，且互斥）
+unit	code	sub	kind	name	name_src	family	handler	stage	evidence	note
+0x00	0x00	-	单码	CGChatRecv	A-厂商	-	sub_14041aed0	L2 有handler	-	
+0x02	0x02	-	单码	CGChatWhisperRecv	A-厂商	-	sub_14041b9e0	L2 有handler	-	
+0x03	0x03	-	单码	CGMainCheckRecv	A-厂商	-	sub_14041be60	L5 实装	-	
+0x0E	0x0E	-	单码	CGLiveClientRecv	A-厂商	-	sub_14041bf40	L5 实装	-	
+0x10	0x10	-	单码	CGPositionRecv	A-厂商	-	sub_14041c0e0	L5 实装	-	
+0x18	0x18	-	单码	CGActionRecv	A-厂商	-	sub_14041c490	L2 有handler	-	
+0x19	0x19	-	单码	CGSkillAttackRecv	A-厂商	-	sub_140483370	L3 帧取证	-	
+0x1B	0x1B	-	单码	CGSkillCancelRecv	A-厂商	-	sub_140483c60	L3 帧取证	-	
+0x1C	0x1C	-	单码	CGTeleportRecv	A-厂商	-	sub_1403e3610	L2 有handler	-	
+0x1E	0x1E	-	单码	CGDurationSkillAttackRecv	A-厂商	-	sub_140483860	L3 帧取证	-	
+0x22	0x22	-	单码	CGItemGetRecv	A-厂商	-	sub_140395e60	L5 实装	-	
+0x23	0x23	-	单码	CGItemDropRecv	A-厂商	-	sub_140396e60	L5 实装	-	
+0x24	0x24	-	单码	CGItemMoveRecv	A-厂商	-	sub_140397580	L5 实装	-	
+0x26	0x26	-	单码	CGItemUseRecv	A-厂商	-	sub_1403995a0	L5 实装	-	
+0x29	0x29	-	单码	CGNpcTalkTabChangeRecv	A-厂商	-	sub_1403ee300	L2 有handler	-	
+0x30	0x30	-	单码	CGNpcTalkRecv	A-厂商	-	sub_1403edc30	L2 有handler	-	
+0x31	0x31	-	单码	CGNpcTalkCloseRecv	A-厂商	-	sub_1403ee6c0	L2 有handler	-	
+0x32	0x32	-	单码	CGItemBuyRecv	A-厂商	-	sub_14039a780	L5 实装	-	
+0x33	0x33	-	单码	CGItemSellRecv	A-厂商	-	sub_14039b160	L5 实装	-	
+0x34	0x34	-	单码	CGItemRepairRecv	A-厂商	-	sub_14039b930	L5 实装	-	
+0x35	0x35	-	单码	CGDisassembleSystemDisassemblingRecv	A-厂商	-	sub_1402448d0	L2 有handler	-	
+0x36	0x36	-	单码	CGTradeRequestRecv	A-厂商	-	sub_1404e8d00	L3 帧取证	-	
+0x37	0x37	-	单码	CGTradeResponseRecv	A-厂商	-	sub_1404e9b10	L3 帧取证	-	
+0x3A	0x3A	-	单码	CGTradeMoneyRecv	A-厂商	-	sub_1404e77a0	L3 帧取证	-	
+0x3C	0x3C	-	单码	CGTradeOkButtonRecv	A-厂商	-	sub_1404e7c40	L3 帧取证	-	
+0x3D	0x3D	-	单码	CGTradeCancelButtonRecv	A-厂商	-	sub_1404e72c0	L3 帧取证	-	
+0x3E/08	0x3E	0x08	码族	CGReqSelectRewardBoxRecv	A-厂商	-	sub_140293550	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x140293550 只转调业务函数 sub_140295410（其 callees=2：业务助手+日志器，无发送器）；子树 13 函数、18 个间接站点**全为 IAT 外部导入**（0x140515xxx）
+0x3E/09	0x3E	0x09	码族	CGReqCloseRewardBox	A-厂商	-	sub_140293440	U-L2 有专属handler	-	
+0x3E/20	0x3E	0x20	码族	CGQuest4ThMoveQuestZoneRecv	A-厂商	-	sub_140427d40	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 10 len=5`；回帧码 0x10；handler 名串 `CQuestInstanceManager::CGQuestIntanceManagerReqMoveQuestInstanceZoneRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x3E/21	0x3E	0x21	码族	CGQuest4ThStartMissionRecv	A-厂商	QuestInstanceManager	sub_140428910	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 10 A5 len=16；字段 8 个；未初始化 [6-7,13-15]（无写入点，结构性）；⚠尾部越出缓冲变量（16>13）⇒ 尾部字节可能由 callee 填，不主张
+0x3E/22	0x3E	0x22	码族	CGQuest4ThMoveInstanceZoneRecv	A-厂商	-	sub_140427b70	U-L2 有专属handler	-	
+0x3E/23	0x3E	0x23	码族	-	-	-	sub_140427b70	U-L2 有专属handler	-	
+0x3E/24	0x3E	0x24	码族	-	-	-	sub_140427d40	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 10 len=5`；回帧码 0x10；handler 名串 `CQuestInstanceManager::CGQuestIntanceManagerReqMoveQuestInstanceZoneRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x3E/25	0x3E	0x25	码族	-	-	QuestInstanceManager	sub_140428910	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 10 A5 len=16；字段 8 个；未初始化 [6-7,13-15]（无写入点，结构性）；⚠尾部越出缓冲变量（16>13）⇒ 尾部字节可能由 callee 填，不主张
+0x3E/31	0x3E	0x31	码族	CGHarmonyRefinementRefineRecv	A-厂商	-	sub_14024bfd0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 09 10 len=9` · `C1 05 28 len=5`；回帧码 0x10 0x28；包体读点 a2+4；handler 名串 `[CGHarmonyRefinementRefineRecv][Account:%s][Name:%s] Can not CloseType %d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x3E/32	0x3E	0x32	码族	CGElpisMixRefineGemStoneRecv	A-厂商	-	sub_1402074a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：3 条去重帧 = `C1 14 C1 len=20` · `C1 05 28 len=5` · `C1 05 10 len=5`；回帧码 0x10 0x28 0xC1；包体读点 a2+4；handler 名串 `CElpisMix::CGElpisMixRefineGemStoneRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x3E/34	0x3E	0x34	码族	CGHarmonyRefinementGiveOptionRecv	A-厂商	-	sub_14024a710	U-L2 有专属handler	-	
+0x3E/35	0x3E	0x35	码族	CGHarmonyRefinementConfirmOptionRecv	A-厂商	HarmonyRefinement	sub_14024b3b0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 09 10 len=9；C1 10 A7 len=16；字段 10 个；未初始化 [5-7]（无写入点，结构性）
+0x3E/3A	0x3E	0x3A	码族	CGHarmonyRefinementSelectItemRecv	A-厂商	-	sub_14024a3a0	U-L2 有专属handler	-	
+0x3E/3C	0x3E	0x3C	码族	GCHarmonyRefinementRestoreRecv	A-厂商	-	sub_14024b9b0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 10 len=5`；回帧码 0x10；包体读点 a2+4 / a2+5；handler 名串 `CHarmonyRefinement::GCHarmonyRefinementRestoreRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x3E/A7	0x3E	0xA7	码族	Req Harmony Item Option List	A-厂商	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0xA7/0xA9/0xAF（3 个）；空标签，body 与同族后续子码共用
+0x3E/A9	0x3E	0xA9	码族	Req Harmony Item Options Personal s	A-厂商	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0xA7/0xA9/0xAF（3 个）；空标签，body 与同族后续子码共用
+0x3E/AF	0x3E	0xAF	码族	Req View Harmony Perosnal	A-厂商	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0xA7/0xA9/0xAF（3 个）；裸 return;
+0x3F	0x3F	-	单码	-	-	-	-	L4 注册	-	
+0x40	0x40	-	单码	CGPartyRequestRecv	A-厂商	-	sub_1404e4860	L3 帧取证	-	
+0x41	0x41	-	单码	CGPartyRequestResultRecv	A-厂商	-	sub_1404e51f0	L3 帧取证	-	
+0x42	0x42	-	单码	CGPartyListRecv	A-厂商	-	sub_1404e44f0	L3 帧取证	-	
+0x43	0x43	-	单码	CGPartyDelMemberRecv	A-厂商	-	sub_14000b120	L1 有名	-	
+0x4A	0x4A	-	单码	CGRageFighterSkillAttackRecv	A-厂商	-	sub_140483cf0	L3 帧取证	-	
+0x4B	0x4B	-	单码	CGSkillDarkSideRecv	A-厂商	-	-	L1 有名	-	
+0x4C/00	0x4C	0x00	码族	CGMiningStartRecv	A-厂商	-	sub_1403bd4d0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 14 24 len=20` · `C1 08 2A len=8`；回帧码 0x24 0x2A；包体读点 a2+4 / a2+6 / a2+8 / a2+10 / a2+11；handler 名串 `CMiningSystem::CGMiningStartRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/01	0x4C	0x01	码族	CGMiningSuccessRecv	A-厂商	MiningSystem	sub_1403bdc10	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0E 24 len=14；字段 10 个；未初始化 [13]（无写入点，结构性）；⚠尾部越出缓冲变量（14>13）⇒ 尾部字节可能由 callee 填，不主张
+0x4C/03	0x4C	0x03	码族	CGMiningFailureRecv	A-厂商	-	sub_1403be2c0	U-L2 有专属handler	-	
+0x4C/10	0x4C	0x10	码族	CGGuardianSystemResurrectionRecv	A-厂商	-	sub_1402229f0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 24 len=6`；回帧码 0x24；handler 名串 `[CGGuardianSystemResurrectionRecv][Account:%s][Name:%s] Can not CloseType %d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/11	0x4C	0x11	码族	CGGuardianSystemChangeOptionRecv	A-厂商	-	sub_140224120	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 24 len=5`；回帧码 0x24；handler 名串 `[CGGuardianSystemChangeOptionRecv][Account:%s][Name:%s] Can not CloseType %d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/20	0x4C	0x20	码族	CGChangeCharacterOrderListChangeRecv	A-厂商	-	sub_1401b5ca0	U-L2 有专属handler	-	
+0x4C/21	0x4C	0x21	码族	CGGuardianSystemRepairRecv	A-厂商	-	sub_140224920	U-L2 有专属handler	-	
+0x4C/26	0x4C	0x26	码族	-	-	-	sub_1401a91a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 24 len=8`；回帧码 0x24。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/30	0x4C	0x30	码族	-	-	-	sub_1401a9560	U-L2 有专属handler	-	
+0x4C/34	0x4C	0x34	码族	-	-	-	sub_1401a9310	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 10 24 len=16`；回帧码 0x24；包体读点 a2+8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/38	0x4C	0x38	码族	-	-	-	sub_1401a95b0	U-L2 有专属handler	-	
+0x4C/41	0x4C	0x41	码族	-	-	-	sub_1404c4270	U-L2 有专属handler	-	
+0x4C/42	0x4C	0x42	码族	-	-	WingExchange	sub_1404c4580	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 07 24 len=7；字段 3 个；未初始化 [4]（无写入点，结构性）
+0x4C/43	0x4C	0x43	码族	-	-	-	sub_1404c49b0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 05 28 len=5` · `C1 05 24 len=5`；回帧码 0x24 0x28；handler 名串 `CWingExchange::CGWingExchangeExtractItemRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/44	0x4C	0x44	码族	-	-	-	sub_1404c5080	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 24 len=5`；回帧码 0x24；handler 名串 `CWingExchange::CGWingExchangeCloseInterfaceRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4C/46	0x4C	0x46	码族	-	-	-	sub_140021ce0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C2 ?? ?? 24 len=变量；字段 4 个；变长表帧（长度运行期写，码字节已解）
+0x4C/47	0x4C	0x47	码族	-	-	-	sub_140021fc0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 24 len=5`；回帧码 0x24；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/00	0x4D	0x00	码族	CGEventItemGetRecv	A-厂商	-	sub_14035bb10	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C3 18 A7 len=24；C3 18 A7 len=变量；字段 19 个；未初始化 [4,7]（无写入点，结构性）
+0x4D/01	0x4D	0x01	码族	CGEventItemDropRecv	A-厂商	-	sub_14035bde0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C3 06 A7 len=6`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/0F	0x4D	0x0F	码族	CGEventInventoryOpenRecv	A-厂商	-	sub_14035c0f0	U-L2 有专属handler	-	
+0x4D/10	0x4D	0x10	码族	CGReqMuRummyStart	A-厂商	-	sub_14025a9b0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 06 A7 len=6；C1 10 A7 len=16；C1 26 A7 len=变量；…共 4 个发送点；字段 13 个；残留 [5-7]（值来自请求缓冲）
+0x4D/11	0x4D	0x11	码族	CGReqCardReveal	A-厂商	-	sub_14025b670	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 A7 len=7` · `C1 18 A7 len=24`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/12	0x4D	0x12	码族	CGReqCardMove	A-厂商	-	sub_14025bdd0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 A7 len=8`；回帧码 0xA7；包体读点 a2+4 / a2+5。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/13	0x4D	0x13	码族	CGReqCardReMove	A-厂商	-	sub_14025c320	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 05 A7 len=5；C1 07 A7 len=7；C1 07 A7 len=5(头述7≠实发)；字段 4 个
+0x4D/14	0x4D	0x14	码族	CGReqCardMatch	A-厂商	-	sub_14025c8b0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 A7 len=7` · `C1 09 A7 len=9`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/15	0x4D	0x15	码族	CGReqMuRummyEnd	A-厂商	-	sub_14025d070	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 A7 len=7` · `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/19	0x4D	0x19	码族	CGReqCardMatch4Slot	A-厂商	-	sub_1402601e0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 07 A7 len=7；C1 09 A7 len=9；C1 09 A7 len=变量；…共 4 个发送点；字段 6 个
+0x4D/23	0x4D	0x23	码族	CGReqBombHuntStartRecv	A-厂商	-	sub_1401ae650	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 05 A7 len=5` · `C1 06 A7 len=6`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/24	0x4D	0x24	码族	CGReqLBClickRecv	A-厂商	-	sub_1401ae8e0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 08 A7 len=8；C1 ?? A7 len=变量；字段 5 个
+0x4D/25	0x4D	0x25	码族	CGReqRBClickRecv	A-厂商	-	sub_1401aed60	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 A7 len=7`；回帧码 0xA7；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/27	0x4D	0x27	码族	CGReqBombHuntBannerRecv	A-厂商	-	sub_1401ae100	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0A A7 len=10；…共 4 个发送点；字段 6 个；未初始化 [7]（无写入点，结构性）
+0x4D/28	0x4D	0x28	码族	CGReqRewardRecv	A-厂商	-	sub_1401aeef0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/2A	0x4D	0x2A	码族	CGJewelBingoGameStateRecv	A-厂商	-	sub_1403153f0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 06 A7 len=6` · `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/2B	0x4D	0x2B	码族	CGJewelBingoGameInfoRecv	A-厂商	-	sub_140315670	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 04 A7 len=4` · `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/2C	0x4D	0x2C	码族	CGJewelBingoSelectGameBoxRecv	A-厂商	-	sub_140315a40	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 2D A7 len=45` · `C1 05 A7 len=5`；回帧码 0xA7；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/2D	0x4D	0x2D	码族	CGJewelBingoGamePlayRecv	A-厂商	-	sub_140315c80	U-L2 有专属handler	-	
+0x4D/2E	0x4D	0x2E	码族	CGJewelBingoGamePlaySocreRecv	A-厂商	-	sub_140315df0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/30	0x4D	0x30	码族	CGBallsAndCowsGameStartRecv	A-厂商	-	sub_140285330	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 06 A7 len=6` · `C1 05 A7 len=5`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/31	0x4D	0x31	码族	CGBallsAndCowsPlayBallNumberRecv	A-厂商	-	sub_140285580	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 22 A7 len=34；C1 16 A7 len=22；…共 4 个发送点；字段 31 个
+0x4D/4B	0x4D	0x4B	码族	CGQuestReqRewardStatusRecv	A-厂商	-	sub_14000d310	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 04 A7 len=4`；回帧码 0xA7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/4C	0x4D	0x4C	码族	CGQuestReqGetReward	A-厂商	-	sub_14000d400	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 04 A7 len=4`；回帧码 0xA7；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4D/50	0x4D	0x50	码族	CGBlessingBoxBannerOpenRecv	A-厂商	-	sub_1401afe30	U-L2 有专属handler	-	
+0x4D/52	0x4D	0x52	码族	CGBlessingBoxSkillUseRecv	A-厂商	-	sub_1401b0050	U-L2 有专属handler	-	
+0x4E/00	0x4E	0x00	码族	CGMuunItemGetRecv	A-厂商	-	sub_1403e9800	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C3 16 4E len=22；C3 16 4E len=变量；字段 17 个；未初始化 [4,6]（无写入点，结构性）
+0x4E/01	0x4E	0x01	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x01（1 个）；裸 return;
+0x4E/08	0x4E	0x08	码族	CGMuunItemUseRecv	A-厂商	-	sub_1403e9a70	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 06 4E len=6；…共 4 个发送点；字段 3 个
+0x4E/09	0x4E	0x09	码族	CGMuunItemSellRecv	A-厂商	-	sub_1403e9f90	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C3 0C 4E len=12；C1 06 4E len=6；字段 6 个；未初始化 [5-7]（无写入点，结构性）
+0x4E/11	0x4E	0x11	码族	CGReqRideSelectRecv	A-厂商	-	sub_1403ea210	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C2 00 0C 4E len=12`；回帧码 0x4E；包体读点 a2+4 / a2+6。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4E/13	0x4E	0x13	码族	CGMuunExchangeRecv	A-厂商	-	sub_1403ea480	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 4E len=5`；回帧码 0x4E；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x4E/23	0x4E	0x23	码族	CGMuunViewSlotRecv	A-厂商	-	sub_1403ea5f0	U-L2 有专属handler	-	
+0x4F	0x4F	-	单码	CGGremoryCaseReqGetItemRecv	A-厂商	-	sub_14030b1a0	L3 帧取证	-	
+0x50	0x50	-	单码	CGGuildRequestRecv	A-厂商	-	sub_140364770	L5 实装	-	
+0x51	0x51	-	单码	CGGuildResultRecv	A-厂商	-	sub_140364a40	L3 帧取证	-	
+0x52	0x52	-	单码	CGGuildListRecv	A-厂商	-	sub_140364d80	L3 帧取证	-	
+0x53	0x53	-	单码	CGGuildDeleteRecv	A-厂商	-	sub_140365390	L5 实装	-	
+0x54	0x54	-	单码	CGGuildMasterAnswerRecv	A-厂商	-	sub_140365f00	L3 帧取证	-	
+0x55	0x55	-	单码	CGGuildMasterInfoSave	A-厂商	-	sub_140366060	L3 帧取证	-	
+0x57	0x57	-	单码	CGGuildMasterCreateCancel	A-厂商	-	sub_1403661e0	L3 帧取证	-	
+0x59/01	0x59	0x01	码族	GCSkillActionRecv	A-厂商	-	sub_140483f40	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 14 len=6`；回帧码 0x14。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x59/03	0x59	0x03	码族	CGPlayGuideActiveRecv	A-厂商	-	sub_1404160f0	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x1404160F0 体内只有一条状态写 *(v4+4066)=1；子树=1（零调用）、零间接站点
+0x59/04	0x59	0x04	码族	CGFavoriteWarpListRecv	A-厂商	-	sub_1403041c0	U-L2 有专属handler	-	
+0x61	0x61	-	单码	GCGuildWarRequestSendRecv	A-厂商	-	sub_140366650	L3 帧取证	-	
+0x66	0x66	-	单码	GCGuildViewportInfo	A-厂商	-	sub_140366d70	L3 帧取证	-	
+0x6E	0x6E	-	单码	CGBlockChatRegisterUser	A-厂商	-	sub_1402cea40	L1 有名	-	
+0x6F	0x6F	-	单码	CGReqQuitRestoreItemInterfaceRecv	A-厂商	-	sub_140435a10	L1 有名	-	
+0x70	0x70	-	单码	CGLuckyItemRefineRecv	A-厂商	-	sub_1403ad470	L1 有名	-	
+0x76/01	0x76	0x01	码族	RecvReqChkEnterBossZone	A-厂商	-	sub_1402b51a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 76 len=5`；回帧码 0x76。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x76/02	0x76	0x02	码族	RecvReqEnterBossZone	A-厂商	-	sub_1402b52b0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 04 76 len=4` · `C1 05 76 len=5`；回帧码 0x76。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x76/03	0x76	0x03	码族	RecvReqEnterBossZoneByInvite	A-厂商	-	sub_1402b5510	U-L2 有专属handler	-	
+0x76/10	0x76	0x10	码族	RecvSendIceBreathAttack	A-厂商	-	sub_1402b3380	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0A 76 len=10；字段 6 个；未初始化 [5]（无写入点，结构性）
+0x76/21	0x76	0x21	码族	CGSwampOfDarknessMoveToBossZoneRecv	A-厂商	-	sub_1404a0680	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 76 len=5`；回帧码 0x76。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x77/00	0x77	0x00	码族	CGReqCheckLabyrinthEntering	A-厂商	Labyrinth	sub_14029b740	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C 77 len=12；字段 7 个；未初始化 [6-7]（无写入点，结构性）
+0x77/01	0x77	0x01	码族	CGReqEnterLabyrinth	A-厂商	Labyrinth	sub_14029bdd0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C 77 len=12；字段 7 个；未初始化 [6-7]（无写入点，结构性）
+0x77/05	0x77	0x05	码族	CGReqMoveLabyrinthZone	A-厂商	-	sub_14029c3d0	U-L2 有专属handler	-	
+0x77/11	0x77	0x11	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x11（1 个）；裸 return;
+0x77/18	0x77	0x18	码族	CGReqLeagueInfoRecv	A-厂商	-	sub_14029c8e0	U-L2 有专属handler	-	
+0x77/20	0x77	0x20	码族	CGReqLabyrinthLeaveRecv	A-厂商	-	sub_14029ca80	U-L2 有专属handler	-	
+0x78/01	0x78	0x01	码族	CGSocketSystemCombinationItemUpgradeRecv	A-厂商	-	sub_140493f00	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 78 len=7`；回帧码 0x78；handler 名串 `[CGSocketSystemCombinationItemUpgradeRecv][Failure][%s][%s] - (MixRate: %d, `。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/02	0x78	0x02	码族	CGSocketSystemCombinationExtractSeedRecv	A-厂商	-	sub_1404953b0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 78 len=7`；回帧码 0x78；handler 名串 `CSocketSystemCombination::CGSocketSystemCombinationExtractSeedRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/03	0x78	0x03	码族	CGSocketSystemCombinationSetSeedSphearRecv	A-厂商	-	sub_1404960f0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 78 len=7` · `C1 05 28 len=5`；回帧码 0x28 0x78；handler 名串 `CSocketSystemCombination::CGSocketSystemCombinationSetSeedSphearRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/04	0x78	0x04	码族	CGSocketSystemCombinationRemoveSeedSphearRecv	A-厂商	-	sub_140498790	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 78 len=7`；回帧码 0x78；handler 名串 `[CGSocketSystemCombinationRemoveSeedSphearRecv][Failure][%s][%s] - (MixRate:`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/05	0x78	0x05	码族	CGSocketSystemCombinationCompositeSeedSphearRecv	A-厂商	-	sub_1404975d0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 78 len=7` · `C1 05 28 len=5`；回帧码 0x28 0x78；handler 名串 `[CGSocketSystemCombinationSetSeedSphearRecv][Success][%s][%s] - (MixRate: %d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/06	0x78	0x06	码族	CGSocketSystemCombinationUpgradeSeedSphearRecv	A-厂商	-	sub_140499780	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 78 len=7` · `C1 05 28 len=5`；回帧码 0x28 0x78；handler 名串 `[CGSocketSystemCombinationUpgradeSeedSphearRecv][Success][%s][%s] - (MixRate`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x78/07	0x78	0x07	码族	CGSocketSystemCombinationDeleteSocketRecv	A-厂商	-	sub_14049ac80	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 07 78 len=7` · `C1 05 28 len=5`；回帧码 0x28 0x78；handler 名串 `[CGSocketSystemCombinationDeleteSocketRecv][Success][%s][%s] - (MixRate: %d,`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x79	0x79	-	单码	GCPlayTimeEventReq*	A-二进制前缀	-	sub_14027ec60	L1 有名	-	
+0x7C/00	0x7C	0x00	码族	CGPersonalShopRenewalShopListRecv	A-厂商	-	sub_140275f50	U-L2 有专属handler	-	
+0x7C/01	0x7C	0x01	码族	CGPersonalShopRenewalShopListByItemRecv	A-厂商	-	sub_140276420	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 0F 7C len=15；C4 ?? ?? 7C len=变量；字段 6 个；未初始化 [5-8,13]（无写入点，结构性）
+0x7C/02	0x7C	0x02	码族	CGPersonalShopRenewalShopItemListRecv	A-厂商	-	sub_140276c60	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 46 7C len=70；C4 ?? ?? 7C len=70；字段 6 个；未初始化 [5-64]（无写入点，结构性）
+0x7C/03	0x7C	0x03	码族	CGPersonalShopRenewalShopListByNameRecv	A-厂商	-	sub_1402774e0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 0F 7C len=15；C4 ?? ?? 7C len=变量；字段 6 个；未初始化 [5-8,13]（无写入点，结构性）
+0x7C/04	0x7C	0x04	码族	CGPersonalShopRenewalShopBuyBundledItemInfoRecv	A-厂商	-	sub_140277dc0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 71 7C len=113；字段 30 个；未初始化 [5-8,38-112]（无写入点，结构性）
+0x7C/05	0x7C	0x05	码族	CGPersonalShopRenewalShopBuyItemRecv	A-厂商	-	sub_1402787c0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 16 7C len=22；C2 00 D0 7C len=208；…共 4 个发送点；字段 198 个；未初始化 [4,27,204-207]（无写入点，结构性）
+0x7C/06	0x7C	0x06	码族	CGPersonalShopRenewalStoreSalesItemListRecv	A-厂商	-	sub_140279300	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 ?? ?? 7C len=变量；字段 4 个；变长表帧（长度运行期写，码字节已解）
+0x7C/07	0x7C	0x07	码族	CGPersonalShopRenewalShopBundledItemInfoRecv	A-厂商	-	sub_140279580	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 62 7C len=98；字段 19 个；未初始化 [23-97]（无写入点，结构性）
+0x7C/08	0x7C	0x08	码族	CGPersonalShopRenewalRegisterItemRecv	A-厂商	-	sub_1402798d0	U-L2 有专属handler	-	
+0x7C/09	0x7C	0x09	码族	CGPersonalShopRenewalWithdrawalItemRecv	A-厂商	-	sub_140279de0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 0B 7C len=11；C2 00 30 7C len=48；字段 37 个；未初始化 [35,38-39,44-47]（无写入点，结构性）；⚠尾部越出缓冲变量（48>44）⇒ 尾部字节可能由 callee 填，不主张
+0x7C/0A	0x7C	0x0A	码族	CGPersonalShopRenewalInterfaceOpenRecv	A-厂商	-	sub_14027a210	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C4 00 0B 7C len=11；字段 3 个；未初始化 [5-8]（无写入点，结构性）
+0x7E/01	0x7E	0x01	码族	CGEnhanceSkillTreeRecv	A-厂商	-	sub_14028dd50	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 13 7E len=19；C2 00 0B A0 len=11；字段 7 个
+0x7E/05	0x7E	0x05	码族	CGEnhanceSkillTreePassiveRecv	A-厂商	-	sub_14028e230	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 12 7E len=18；字段 15 个
+0x7E/07	0x7E	0x07	码族	CGEnhanceSkillTreePassiveStatsRecv	A-厂商	-	sub_14028e880	U-L2 有专属handler	-	
+0x81	0x81	-	单码	Kin:Warehouse	B-结构	-	sub_1404b9e60	L1 有名	-	
+0x82	0x82	-	单码	CGWarehouseClose	A-二进制	-	sub_1404ba090	L1 有名	-	
+0x83	0x83	-	单码	Kin:Warehouse	B-结构	-	sub_1404ba3e0	L1 有名	-	
+0x86	0x86	-	单码	CGChaosMixRecv	A-二进制	-	sub_1402f4730	L1 有名	-	
+0x87	0x87	-	单码	CGChaosMixCloseRecv	A-二进制	-	sub_1402f50e0	L1 有名	-	
+0x88	0x88	-	单码	CGChaosCheckEmptySpaceMultiMixRecv	A-二进制	-	sub_1402f5440	L1 有名	-	
+0x89	0x89	-	单码	-	-	-	-	L5 实装	-	
+0x8B/00	0x8B	0x00	码族	-	-	-	sub_140356e50	U-L2 有专属handler	-	
+0x8B/01	0x8B	0x01	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x01（1 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0x8B/02	0x8B	0x02	码族	-	-	-	sub_14019fa30	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 06 32 len=6；C1 05 28 len=变量；字段 5 个；变长表帧（长度运行期写，码字节已解）；残留 [6-7]（值来自请求缓冲）
+0x8B/03	0x8B	0x03	码族	-	-	-	sub_14019fc20	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 32 len=5`；回帧码 0x32；包体读点 a2+4 / a2+5 / a2+6。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x8B/04	0x8B	0x04	码族	-	-	-	sub_14019fd00	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 32 len=6`；回帧码 0x32。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x8B/05	0x8B	0x05	码族	-	-	-	sub_14019fde0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 32 len=6`；回帧码 0x32；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x8B/06	0x8B	0x06	码族	-	-	-	sub_14019fe90	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C2 00 06 32 len=6`；回帧码 0x32；包体读点 a2+4；handler 名串 `[CGArtifactSystemArtifactLevelUpRecv][Failure][%s][%s] - (MixRate: %d, MixMo`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x8B/08	0x8B	0x08	码族	-	-	-	sub_1401b4240	U-L5 实装	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 08 32 len=8` · `C1 06 22 len=6`；回帧码 0x22 0x32。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据） | 台架点名（0x8B/0x08）
+0x8B/20	0x8B	0x20	码族	-	-	AbilityEnhancementCore	sub_140010670	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C 32 len=12；C1 0C 32 len=变量；字段 9 个
+0x8B/21	0x8B	0x21	码族	-	-	AbilityEnhancementCore	sub_140010de0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C 32 len=12；C1 0C 32 len=变量；字段 9 个
+0x8B/23	0x8B	0x23	码族	-	-	AbilityEnhancementCore	sub_140011640	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C 32 len=12；字段 5 个；未初始化 [8-11]（无写入点，结构性）
+0x8B/25	0x8B	0x25	码族	-	-	-	sub_1401a0790	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C2 00 06 32 len=6`；回帧码 0x32；包体读点 a2+4；handler 名串 `[CGArtifactSystemArtifactGradeUpRecv][Failure][%s][%s] - (MixRate: %d, MixMo`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0x8E	0x8E	-	单码	Kin:TeleportMove	B-结构	-	sub_1403e3c20	L1 有名	-	
+0x90	0x90	-	单码	Kin:DevilSquare	B-结构	-	sub_14033d5d0	L1 有名	-	
+0x91	0x91	-	单码	EventRequireInformation	C-构造	-	sub_14041c5f0	L1 有名	-	
+0x95	0x95	-	单码	GoldenArcher	A-二进制	-	sub_14030a3e0	L3 帧取证	-	
+0x96	0x96	-	单码	GCGetMutoNumRecv	A-二进制	-	-	L4 注册	-	
+0x97	0x97	-	单码	Kin:EndEventChip	B-结构	-	sub_14030a640	L3 帧取证	-	
+0x98	0x98	-	单码	GCUseRenaChangeZenRecv	A-二进制	-	-	L5 实装	-	
+0x9A	0x9A	-	单码	Kin:BloodCastle	B-结构	-	sub_1402d35c0	L1 有名	-	
+0x9D	0x9D	-	单码	CGRequestLottoRegister	A-二进制	-	sub_14030a6d0	L3 帧取证	-	
+0xA0	0xA0	-	单码	Kin:QuestInfo	B-结构	-	sub_1404227b0	L5 实装	-	
+0xA2	0xA2	-	单码	Kin:QuestState	B-结构	-	sub_140422860	L5 实装	-	
+0xA7	0xA7	-	单码	-	-	-	sub_14041c970	L2 有handler	-	
+0xA9	0xA9	-	单码	-	-	-	sub_14041c9e0	L2 有handler	-	
+0xAA/01	0xAA	0x01	码族	-	-	-	sub_140350c10	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 10 AA len=16`；回帧码 0xAA；包体读点 a2+4 / a2+5 / a2+6 / a2+14。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xAA/02	0xAA	0x02	码族	-	-	-	sub_1403511d0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 11 AA len=17`；回帧码 0xAA；包体读点 a2+4 / a2+5 / a2+6 / a2+7 / a2+15。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xAA/03	0xAA	0x03	码族	-	-	-	sub_140351960	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 11 AA len=17` · `C1 05 AA len=5`；回帧码 0xAA。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xAA/07	0xAA	0x07	码族	-	-	-	sub_140351ba0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 05 A0 len=5；C1 1E AA len=30；C1 0E AA len=变量；字段 27 个
+0xAA/09	0xAA	0x09	码族	-	-	-	sub_140351f70	U-L2 有专属handler	-	
+0xAB	0xAB	-	单码	-	-	-	-	L5 实装	-	
+0xAC	0xAC	-	单码	-	-	-	-	L5 实装	-	
+0xAE	0xAE	-	单码	Kin:Helper	B-结构	-	sub_140371f30	L1 有名	-	
+0xAF/01	0xAF	0x01	码族	-	-	-	sub_1404d6b30	U-L2 有专属handler	-	
+0xAF/02	0xAF	0x02	码族	-	-	-	sub_1404d79f0	U-L2 有专属handler	-	
+0xAF/03	0xAF	0x03	码族	-	-	-	sub_1401b9700	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C2 ?? ?? AF len=变量；字段 4 个；变长表帧（长度运行期写，码字节已解）
+0xAF/05	0xAF	0x05	码族	-	-	-	sub_1401b9920	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 AF len=7`；回帧码 0xAF。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xAF/06	0xAF	0x06	码族	-	-	-	sub_1401ba130	U-L2 有专属handler	-	
+0xAF/07	0xAF	0x07	码族	-	-	-	sub_1401ba1f0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C2 00 07 AF len=7`；回帧码 0xAF；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xAF/08	0xAF	0x08	码族	-	-	-	sub_1401ba0d0	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x1401BA0D0 只有 *(v2+2432)=0；子树=1、零间接站点
+0xB0	0xB0	-	单码	-	-	-	sub_140484450	L4 注册	-	
+0xB1	0xB1	-	单码	CGMapServerMoveAuthRecv	A-二进制	-	sub_14041cc00	L3 帧取证	-	
+0xB2/00	0xB2	0x00	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/01	0xB2	0x01	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/02	0xB2	0x02	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/03	0xB2	0x03	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/04	0xB2	0x04	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/05	0xB2	0x05	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/06	0xB2	0x06	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/07	0xB2	0x07	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/08	0xB2	0x08	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/09	0xB2	0x09	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/10	0xB2	0x10	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/12	0xB2	0x12	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/1B	0xB2	0x1B	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/1C	0xB2	0x1C	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/1D	0xB2	0x1D	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；空标签，body 与同族后续子码共用
+0xB2/1F	0xB2	0x1F	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x01/0x02/0x03/0x04/0x05/0x06/0x07/0x08/0x09/0x10/0x12/0x1B/0x1C/0x1D/0x1F（16 个）；裸 return;
+0xB3	0xB3	-	单码	-	-	-	-	L5 实装	-	
+0xB4	0xB4	-	单码	-	-	-	-	L5 实装	-	
+0xB5	0xB5	-	单码	-	-	-	-	L5 实装	-	
+0xB7	0xB7	-	单码	-	-	-	sub_1401b5790	L2 有handler	-	
+0xB9	0xB9	-	单码	-	-	-	sub_140421850	L2 有handler	-	
+0xBC	0xBC	-	单码	-	-	-	sub_1403a1f90	L3 帧取证	-	
+0xBD	0xBD	-	单码	-	-	-	-	L3 帧取证	-	
+0xBE	0xBE	-	单码	-	-	-	sub_1402591b0	L2 有handler	-	
+0xBF/00	0xBF	0x00	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；空标签，body 与同族后续子码共用
+0xBF/02	0xBF	0x02	码族	-	-	-	sub_1403732a0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取（下一层 `sub_140373400`）：请求 `[4..5]`u16 **BE** 选择码（<0xBB8）/`[6..7]`u16 **BE** 目标会话（<0x6590）；回帧 12B `C1 0C BF 02`：[4]=目标会话低字节、[5..6]=成败位（BE）、[7] **未初始化**、[8..9]=会话、[10..11]=选择码
+0xBF/05	0xBF	0x05	码族	-	-	-	sub_140227dd0	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	调用图 3 层内**无发送调用**（`sub_140227DD0` 只有 2 个出边）⇒ 纯状态/日志，不回帧；与「未实装」不同
+0xBF/0B	0xBF	0x0B	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；空标签，body 与同族后续子码共用
+0xBF/0C	0xBF	0x0C	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；裸 return;
+0xBF/0D	0xBF	0x0D	码族	-	-	幸运币	sub_1403aa9e0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求仅 `[4..7]`dword==10（a2 全函数只出现 2 次）；回帧 A 5B `C1 05 BF 0D <status 0/1/2/4>`；B 6B `C1 06 A7 01|14`；C 16B `C1 10 A7 2A`（A7 是下行帧头，域待判）
+0xBF/0E	0xBF	0x0E	码族	-	-	Doppelganger	sub_140341200	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求仅 `pkt[4]`=ItemSlot；错误帧 16B `C1 10 BF 0E`+errcode(6/7/8/11)；跨服 64B `C1 40 03…` 直发（末 7B 未证）；19 闸门中 4 条静默 return
+0xBF/17	0xBF	0x17	码族	-	-	-	sub_1403ef030	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	唯一下一层 = `sub_1404AD190`（大分发器，其下 6 条路径汇到 SendFrame）⇒ **帧不在本族层**；要定案须先给它划边界
+0xBF/20	0xBF	0x20	码族	-	-	-	sub_140378a80	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `a2[4]`（回显）；回帧 6B `C1 06 BF 20 <echo> FF`（常量 549390017）
+0xBF/51	0xBF	0x51	码族	-	-	-	sub_140372070	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求仅 `[4]`u8（0=开启 / 非 0=关闭）；回帧 16B `C1 10 BF 51`：[4..11]=0、**[12]=状态位（1=关闭 / 0=开启）**、[13..15] 未初始化。族属无串证据（原填 ITL 属猜测，已摘）
+0xBF/52	0xBF	0x52	码族	-	-	-	sub_140225560	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `[4]`u8（与 `obj+1` 比对后回显）；回帧 18B **内部帧（非 C1）**：[0..3]=`01 12 17 00`、[4..5]=会话、[6..16]=**11B 名字**（8B+dword@name+7 重叠）、[17]=请求字节；由 `sub_1404DF4C0` 投递
+0xBF/54	0xBF	0x54	码族	-	-	-	sub_140225690	U-L4 注册	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `[4..5]`u16 X / `[6..7]`u16 Y（网格坐标，按 `y*宽+x` 索引，`&4`=阻挡）；回帧 11B `C1 0B BF 54`：[4..5]=obj+352、[6..7]=obj+354、[8]=obj+358、[9..10]=0。族属无串证据（原填 ITL 已摘） | 源码登记（0xBF/0x54）
+0xBF/56	0xBF	0x56	码族	-	-	-	sub_140225d00	U-L4 注册	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求仅 `[4]`u8 槽位（<5，按 `obj+18+2*i` 查表）；回帧 10B `C1 0A BF 56`：[4..5]=obj+352、[6..7]=obj+354、[8..9]=obj+358。族属无串证据（原填 ITL 已摘） | 源码登记（0xBF/0x56）
+0xBF/5A	0xBF	0x5A	码族	-	-	ITL	sub_14022c240	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**无请求帧**（分发器调用不含包指针，handler 对 a1 零解引用）；回帧 16B `C1 10 BF 5A <code> <8B名><2B><1B>`；成功广播最多 5 帧；写槽在 sub_14022C040
+0xBF/5B	0xBF	0x5B	码族	-	-	ITL	sub_14022cf60	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求仅 `[4]`u8（0=接受路径）；回帧 16B `C1 10 BF 5B`：[4]=0xFF、**[5..15]=11B 名字**（源码按 `8B name + dword@name+7` 重叠写出 ⇒ 实为 name[0..10]）
+0xBF/5C	0xBF	0x5C	码族	-	-	-	sub_14022d640	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**C2 变长表帧** —— [0]=`C2`、[1..2]=len16 **BE**、[3]=`BF`、[4]=`5C`、[5]=条目数、[6..9]=4 个全局字节、[10..15]=6B、[16..]=**3B×N 条目**（`i[16]/i[17]/i[18]`）；发送长度 = `16+3N`
+0xBF/5D	0xBF	0x5D	码族	-	-	-	sub_14022d8e0	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	下一层 `sub_14022B370` 确有发送，但**长度是变量**且缓冲按 `memset`+逐条记录写（8B 名+4B+1B 循环）⇒ 变长记录表，不是定长帧
+0xBF/5E	0xBF	0x5E	码族	-	-	-	sub_14022d950	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	下一层 `sub_14022B8C0` 同 `0x5D`：变长记录表（长度变量），非定长帧
+0xBF/5F	0xBF	0x5F	码族	-	-	ITL	sub_14022d9d0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**不读包体**；回帧 5B `C1 05 BF 5B <code>`（常量 1539245505）——注意 **sub 字节是 0x5B 不是 0x5F**
+0xBF/67	0xBF	0x67	码族	-	-	-	sub_14022dcf0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取（下一层 `sub_1403734C0`，与 `0x02` 同构 twin）：请求 `[4..5]`u16 **BE** 选择码（<0xBB8，基 618）/`[6..7]`u16 **BE** 目标会话；回帧 12B `C1 0C BF 67`：[4]=目标会话低字节、[5..6]=成败位（BE）、[7] **未初始化**、[8..9]=会话、[10..11]=选择码
+0xBF/68	0xBF	0x68	码族	-	-	-	sub_14022de50	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	下一层 `sub_14022BCC0` 同 `0x5D/0x5E`：变长记录表，非定长帧
+0xBF/69	0xBF	0x69	码族	-	-	ITL	sub_14022ded0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**不读包体**；回帧 5B `C1 05 BF 69 <code>`（常量 1774126529）
+0xBF/6A	0xBF	0x6A	码族	-	-	ITR	sub_1402278f0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 [4..5]NpcIndex(**大端**)/[6]wNpcType/[8]byPre/[9]byAct；回帧 12B `C1 0C BF 6A`+NpcNumber+NpcIdx2B+Class+byAct+Error；次级 5B `C1 05 28`；广播 `C1 10 BF 6C`（0x6C 仅下行、不在 136 CG 内）
+0xBF/6B	0xBF	0x6B	码族	-	-	-	sub_14022e120	U-L2 有专属handler	docs/BF族_35子码取证_2026-10-18.md	调用图 3 层内**无发送调用**（`sub_14022E120` 仅 1 个出边）⇒ 纯状态，不回帧
+0xBF/70	0xBF	0x70	码族	-	-	幻影寺院	sub_140227e40	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**请求帧为空**（handler 内 a2 只出现在签名）；回帧 16B `C1 10 BF 70 <rc> 8B名 2B 1B`；与 0x0E 同一 16B 结果帧模板；15 闸门
+0xBF/71	0xBF	0x71	码族	-	-	ITR	sub_140228310	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：16B `C1 10 BF 71` —— [4]=**结果码**（0=成功 / 0xFF=拒绝 / 其它=AllAgree 返回值）、[5..15]=**11B 名字**（`obj+142` 8B + `obj+150` 2B + `obj+152` 1B，连成 name[0..10]）；发送长度实参 = `HIBYTE(v60)` = [1] = 0x10 = 16；7 处发送共用该缓冲
+0xBF/81	0xBF	0x81	码族	-	-	MuHelperPlus	sub_140259570	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `a2+8`(dword)+`a2+12`(byte)；回帧 5B `C1 05 BF 81 <1|2>`（常量 -2118187583）
+0xBF/82	0xBF	0x82	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xBF/83	0xBF	0x83	码族	-	-	MuHelperPlus	sub_140259460	U-L5 实装	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `a2+4` C 串(strlen≥4)；回帧 32B `C1 20 BF 00`+objIdx+11B名+11B请求回显；末 2 字节来源未证；错误帧 5B `C1 05 BF 83 00` | 台架点名（0xBF/0x83）
+0xBF/84	0xBF	0x84	码族	-	-	MuHelperPlus	sub_1402596b0	U-L5 实装	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 [4..7]开关/[8]状态/4×11B槽@9,20,31,42；回帧 68B `C1 44 BF 01`+索引+11B名+状态+`4×11B`；错误帧 5B `C1 05 BF 83 00`；1s 频率闸 | 台架点名（0xBF/0x84）
+0xBF/85	0xBF	0x85	码族	-	-	-	sub_140259860	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：请求 `[4..7]`dword + `[8]` + `[9]` + `[10]==1`（三项分别与状态块 `+8/+12/+16` 比对）；回帧 20B `C1 14 BF 80`：[4]=100、[5..7] **未初始化**、[8..11]=FF、[12..15]=0、[16]=0、[17..19] **未初始化**。族属=结构同簇（共用 obj+5208），无串证据
+0xBF/86	0xBF	0x86	码族	-	-	MuHelperPlus	sub_1402599d0	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**不读包体**；回帧 4B `C1 04 BF 86`（常量 -2034301759）入队
+0xBF/87	0xBF	0x87	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xBF/88	0xBF	0x88	码族	-	-	MuHelperPlus	sub_140259a10	U-L3 帧取证	docs/BF族_35子码取证_2026-10-18.md	★帧已取：**不读包体**；回帧 5B `C1 05 BF 88`+成败位(成功 00/失败 01)
+0xBF/89	0xBF	0x89	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x00/0x0B/0x0C/0x82/0x87/0x89（6 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xC0	0xC0	-	单码	CGFriendListRecv	D-不可查	-	sub_14020c520	L3 帧取证	-	
+0xC1	0xC1	-	单码	CGFriendAddRequestRecv	D-不可查	-	sub_14020c7e0	L3 帧取证	-	
+0xC2	0xC2	-	单码	CGFriendAddWaitingRecv	D-不可查	-	sub_14020cbd0	L5 实装	-	
+0xC3	0xC3	-	单码	CGFriendAddAnswerRecv	D-不可查	-	sub_14020cdb0	L3 帧取证	-	
+0xC4	0xC4	-	单码	CGFriendDelRequestRecv	D-不可查	-	sub_14020c680	L3 帧取证	-	
+0xC5	0xC5	-	单码	CGFriendMailSendRecv	D-不可查	-	sub_14020d130	L3 帧取证	-	
+0xC7	0xC7	-	单码	CGFriendMailReadRecv	D-不可查	-	sub_14020d7a0	L3 帧取证	-	
+0xC8	0xC8	-	单码	CGFriendMailEraseRecv	D-不可查	-	sub_14020d920	L3 帧取证	-	
+0xC9	0xC9	-	单码	CGFriendMailListRecv	D-不可查	-	sub_14020d650	L3 帧取证	-	
+0xCA	0xCA	-	单码	CGFriendOptionRecv	D-不可查	-	sub_14020cf70	L3 帧取证	-	
+0xCB	0xCB	-	单码	CGFriendChatRecv	D-不可查	-	sub_14020daa0	L3 帧取证	-	
+0xCD/01	0xCD	0x01	码族	-	-	-	sub_1402cd650	U-L2 有专属handler	-	
+0xCD/02	0xCD	0x02	码族	-	-	-	sub_1402cd720	U-L2 有专属handler	-	
+0xCD/06	0xCD	0x06	码族	-	-	-	sub_1402cd750	U-L2 有专属handler	-	
+0xCD/07	0xCD	0x07	码族	-	-	-	sub_1402cd850	U-L2 有专属handler	-	
+0xCD/08	0xCD	0x08	码族	-	-	-	sub_1402cd9e0	U-L2 有专属handler	-	
+0xD0/05	0xD0	0x05	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x05/0x06（2 个）；空标签，body 与同族后续子码共用
+0xD0/06	0xD0	0x06	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x05/0x06（2 个）；裸 return;
+0xD0/07	0xD0	0x07	码族	-	-	-	sub_140422b80	U-L2 有专属handler	-	
+0xD0/08	0xD0	0x08	码族	-	-	-	sub_140422ed0	U-L2 有专属handler	-	
+0xD0/09	0xD0	0x09	码族	-	-	-	sub_1403eeae0	U-L2 有专属handler	-	
+0xD0/0A	0xD0	0x0A	码族	-	-	-	sub_1403eece0	U-L2 有专属handler	-	
+0xD0/10	0xD0	0x10	码族	-	-	-	sub_1403eee30	U-L2 有专属handler	-	
+0xD0/F0	0xD0	0xF0	码族	-	-	RuudSystem	sub_140438050	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 05 D0 len=5；…共 6 个发送点；字段 10 个；未初始化 [13-15]（无写入点，结构性）；⚠尾部越出缓冲变量（16>13）⇒ 尾部字节可能由 callee 填，不主张
+0xD0/F2	0xD0	0xF2	码族	-	-	-	sub_14039bcd0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C D0 len=12；C1 10 A7 len=16；…共 6 个发送点；字段 10 个；未初始化 [5-7]（无写入点，结构性）
+0xD2/01	0xD2	0x01	码族	-	-	-	sub_1402de100	U-L2 有专属handler	-	
+0xD2/02	0xD2	0x02	码族	-	-	-	sub_1402de1e0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 D2 len=6`；回帧码 0xD2；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xD2/03	0xD2	0x03	码族	-	-	-	sub_1402de380	U-L2 有专属handler	-	
+0xD2/04	0xD2	0x04	码族	-	-	-	sub_1402de500	U-L2 有专属handler	-	
+0xD2/05	0xD2	0x05	码族	-	-	-	sub_1402de6c0	U-L2 有专属handler	-	
+0xD2/0B	0xD2	0x0B	码族	-	-	-	sub_1402de830	U-L2 有专属handler	-	
+0xD2/0F	0xD2	0x0F	码族	-	-	-	sub_1402dea20	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 08 D2 len=8；字段 5 个；残留 [7]（值来自请求缓冲）
+0xD2/10	0xD2	0x10	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x10（1 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xD3	0xD3	-	单码	Kin:Beattack	B-结构	-	sub_140482d60	L3 帧取证	-	
+0xD7	0xD7	-	单码	AntiHack::MapMoveDistance	D-不可查	-	sub_14041ced0	L5 实装	-	
+0xDB/01	0xDB	0x01	码族	-	-	-	sub_1401df170	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 11 DB len=17；…共 4 个发送点；字段 13 个；未初始化 [16]（无写入点，结构性）；⚠尾部越出缓冲变量（17>16）⇒ 尾部字节可能由 callee 填，不主张
+0xDB/02	0xDB	0x02	码族	-	-	-	sub_1401df3e0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 10 DB len=变量；C1 10 DB len=16；…共 4 个发送点；字段 13 个
+0xDB/03	0xDB	0x03	码族	-	-	-	sub_1401dfad0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C2 ?? ?? DB len=变量；字段 4 个；变长表帧（长度运行期写，码字节已解）
+0xDB/09	0xDB	0x09	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x09（1 个）；分发树实测：跳公共尾声（静默 return），非日志分支 —— 见文档 §五
+0xDD	0xDD	-	单码	CGReqDSNEnter	A-二进制	-	sub_1401ed0a0	L1 有名	-	
+0xDF	0xDF	-	单码	-	-	-	sub_1402cace0	L2 有handler	-	
+0xE1	0xE1	-	单码	Kin:GuildAssignStatus	B-结构	-	sub_140365be0	L5 实装	-	
+0xE2	0xE2	-	单码	Kin:GuildAssignType	B-结构	-	sub_140366e90	L5 实装	-	
+0xE5	0xE5	-	单码	Kin:RelationShipReq	B-结构	-	sub_140366fb0	L3 帧取证	-	
+0xE6	0xE6	-	单码	Kin:RelationShipAns	B-结构	-	sub_140367600	L5 实装	-	
+0xE7/01	0xE7	0x01	码族	-	-	-	sub_1403bc830	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 29 E7 len=41`；回帧码 0xE7。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xE7/02	0xE7	0x02	码族	-	-	-	sub_1403bc970	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x1403BC970 只有 *(v2+2116)=0；子树=1、零间接站点
+0xE7/03	0xE7	0x03	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x03（1 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xE8/01	0xE8	0x01	码族	-	-	-	sub_14020df30	U-L2 有专属handler	-	
+0xE8/02	0xE8	0x02	码族	-	-	-	sub_1403c0200	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 08 2A len=8` · `C1 05 E8 len=5`；回帧码 0x2A 0xE8；包体读点 a2+4 / a2+8；handler 名串 `[CGOverlapItembundledRecv][Error] AuthKey1:%d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xE8/03	0xE8	0x03	码族	-	-	-	sub_14020e320	U-L2 有专属handler	-	
+0xE8/04	0xE8	0x04	码族	-	-	-	sub_14020e730	U-L2 有专属handler	-	
+0xE9	0xE9	-	单码	Kin:UnionList	B-结构	-	sub_140367880	L5 实装	-	
+0xEC/00	0xEC	0x00	码族	-	-	-	sub_140411830	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（两条路径）：成功 23B `C1 17 55 07` —— [4]=1 结果码、[5..20]=`*(_OWORD*)v20` 16B 整块（**内含 10 个半字节拆分位**：源字节高低 nibble 各占一位，按整字节搬会得到完全不同的帧）、[21..22]=i16；失败早退同帧头 [4]=0 且 **[5..22] 18B 未初始化**；次级 5B `C1 05 28 <req[8]> 00`（宏拼装 `LOWORD=1473`+`BYTE2=40`）；结果帧 5B `C1 05 55 03 01`。读点 a2+4/a2+8
+0xEC/01	0xEC	0x01	码族	-	-	-	sub_140411ca0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：7B `C1 07 55 11` —— [4]=结果码（实测四支 0/100/1/2）、[5]=`*(_BYTE*)v15`（**仅 [4]=1 与 [4]=2 两支写**；[4]=100 那支的 [5] 沿用更早 `v42=0` 的高字节=0）、[6]=`*(_BYTE*)(v15+1)` 或 0；另 5B `C1 05 55 03 64`。⚠ v42 的 6 处写入与 6 个发送点**交错**，须按发送点时刻取值，不能把 6 处写入当一个字段的候选值
+0xEC/02	0xEC	0x02	码族	-	-	Pentagram	sub_1402ff210	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11）：6B `C1 06 55 60 <u16>` —— [0..3]=`LODWORD(v11)=1616185025`、[4..5]=`WORD2(v11)`=**253(0x00FD) 或 0**（两分支）。★ **这是入口守卫帧不是业务结果帧**：写在 @651、发在 @688 就 `return`，业务分发在其后。★★ **全族唯一的第三层分发**：`switch(a2[4])` case 1/2/3 → `sub_1402FCDD0`/`sub_1402FD5B0`/`sub_1402FDDA0`（case 3 多读 `a2[33]`），default 落 **PacketUnk 日志器 `sub_1404B48B0`** ⇒ 真实协议单元是三元组 `(0xEC,0x02,a2[4])`；⚠ 分母未改（见档 §十·2）。读点 a2+6。串证据 `[Pentagram Mix] Default [Type = %d] [ChangeMainAttribute %d]`
+0xEC/03	0xEC	0x03	码族	-	-	Pentagram	sub_1402ff430	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11，**两条**；刀10 扫描层只见到一条）：① 7B `C1 07 55 75 <u16> 00` @741 —— [4..5]=`WORD2(v13)`=253、[6]=`BYTE6(v13)`=0；② 6B `C1 06 55 60 <u16>` @981 —— [4..5]=`WORD2(v13)`=**0**，与 `0xEC/02` **共用同一帧头常量**。两发送点都在函数前 1000 字符内 ⇒ **同为守卫帧**。读点 a2+8。串证据 `[ElementalItemRefinemen][JewelUpgrade] Default [Type = %d]`
+0xEC/05	0xEC	0x05	码族	-	-	-	sub_1404122a0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：23B `C1 17 55 02` —— [4]=结果码 0/1/2/3（分支已定位：`2`←物品表 544B 步长校验失败或 `n0x2BFF_1 != 7484`；`3`←背包槽 312B 记录 +259 != 0xFF），**[5..22] 18B 在两个发送点都从未写入**；次级 5B `C1 05 28 <req[8]>`。读点 a2+4/a2+8
+0xEC/06	0xEC	0x06	码族	-	-	Wing	sub_1404bbbb0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11）：5B `C1 05 55 06 01` —— ★ **全 5 字节皆常量**（`LODWORD=106235329` + `BYTE4=1`），本族**唯一零运行期字段**的帧；3 个发送点复现同一条。零 a2 读点。串证据 `[Wing4H][AttributeAdditional][Success][%s][%s] - (ChaosSuccessRate: %d, ChaosMon…)`
+0xEC/07	0xEC	0x07	码族	-	-	Wing	sub_1404bc460	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11）：6B `C1 06 55 91 <u16>` —— [0..3]=`LODWORD(v47)=-1856698687`、[4..5]=`WORD2(v47)`=**767(0x02FF ⇒ FF 02)**。零 a2 读点。串证据 `[WingAttribute][CGWingAttributeLevelUpRecv][Account:%s][Name:%s] Can not CloseTy…`
+0xEC/08	0xEC	0x08	码族	-	-	Earring	sub_140287b20	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11，**三条** · 13 个发送点本族最多）：① 6B `C1 06 55 53 <r> 01`（[5]=`BYTE5`=1）；② 5B `C1 05 28 <v73> 01` = T3 通用帧（[3]=`BYTE3`=v73）；③ ★★ **16B `C1 10 A7 2A`** —— **把此前悬空的回帧码 `0xA7` 定位到了本子码**：[4..7]=`9 * n3`(i32) · [8..11]=`*v84`(i32) · [12..15]=`v87`(i32)，**三个 i32 字段全落位、无一未初始化**。handler 21,140 字符。串证据 ★ `CEarringSystem::CGEnhanceEarringsRecv`（全族唯一带 C++ 类名）
+0xEC/27	0xEC	0x27	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x27（1 个）；裸 return;
+0xEC/28	0xEC	0x28	码族	-	-	-	sub_14045c790	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（3 条 · 同一缓冲 `v28` 复用 · 4 个发送点）：① **12B `C3 0C B2 00` = 全族唯一 C3 加密帧**，`n11668675` 声明为 int 只占 [0..3]、[11]=`v26=v17`（char @ rsp+5Bh = 基址+11 ✓），**[4..10] 7B 从未写入且该区间连栈变量都没有**；② 6B `C1 06 53 07 02 <r>` @3427（[4]=`BYTE4`=2、[5]=`BYTE5`=`sub_1401B5070(...)` 返回值）；③ 7B `C1 07 55 80` **两个发送点载荷不同 ⇒ 是两条帧**：@3607 = [4..5]`WORD2`=`p_n5057[4]`(运行期 u16)、[6]=`BYTE6`=`v18`；@4530 = [4..5]`WORD2`=0、[6]=0 ⇒ `C1 07 55 80 00 00 00` 全零载荷且 target=65531（疑广播/无效目标支）。★★ **刀11 订正已入库错账**：刀10 记 ③「[4]=2」**错** —— `BYTE4=2`(@3328) 被 `WORD2=p_n5057[4]`(@3481) 覆盖，病根是工具段宏表漏 `WORDn`。★ 长度自洽已核（`LODWORD` 在发送间整体重写：`C1 06 53 07` 配 6、`C1 07 55 80` 配 7）。⚠ 零 a2 读点；`[AntiDup]` 与 `Guild creation is not possible` 两串并存 ⇒ 族属不填
+0xEC/31	0xEC	0x31	码族	-	-	-	sub_1404139d0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀12）：★ **全族唯一的 C2 变长表帧** `C2 <len_hi> <len_lo> 55 94 …` —— [0]=`v24[0]=-62`(0xC2)、[1]=`BYTE1(n10)` 长度高字节、[2]=`n10` 长度低字节（**均运行期**，发送长度实参就是 `n10`）、[3]=0x55 [4]=0x94（同出 `v25=-27563`=0x9455）、[5..]=记录区。★ 记录结构已定两件事：**每条 58 字节**（循环内 `n10 += 58`）、**最多 50 条**（`v8 - v17 >= 0x32` 则 break）；记录内含 **11 字节名**（源偏移 `v11+142` 8B + `v11+149` 4B 重叠，与 `0xBF/71`、`0xEC/00` 同一约定）。⚠ 逐记录 58B 字段**未完全展开**。⚠ **帧型 C2 的长度是 16 位在 [1..2]**，不是 C1 的 8 位在 [1] —— 刀12 之前一律按 `[2]=码` 读，把它误读成「码 0x0A」（`0x0A` 其实只是长度低字节），**回帧码集合里那个 0x0A 是工具造的假码**。读点 a2+4/a2+8；零串
+0xEC/33	0xEC	0x33	码族	-	-	-	sub_140413c70	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x140413C70 只调日志器 sub_1403AA500（5 个 callee，无发送器）；子树 8 函数、11 个间接站点**全为 IAT 外部导入**；原记（EC族_29子码取证_2026-10-18.md）：调用图 3 层内**无发送调用** ⇒ 纯状态/只写日志，不回帧；读点 a2+4/a2+8。串证据 `[ContactPesonalShopOwner][%s][%s] - (Account: %s, Name: %s, Type: %d)`。⚠ 调用图**只覆盖直接调用**、函数指针分发抓不到 ⇒ 这是**下界**不是确证
+0xEC/50	0xEC	0x50	码族	-	-	-	sub_140310d70	U-L2 有专属handler	docs/EC族_29子码取证_2026-10-18.md	3 层内零发送 ⇒ 不回帧（判据与 ⚠ 同 `0xEC/33`）；读点 a2+4/a2+5；零串
+0xEC/51	0xEC	0x51	码族	-	-	-	sub_140310e30	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x140310E30 只清两字段 +4321/+4324；子树=1、零间接站点；原记（EC族_29子码取证_2026-10-18.md）：3 层内零发送 ⇒ 不回帧（同上）；handler 仅 379 字符、**零 a2 读点**；零串
+0xEC/52	0xEC	0x52	码族	-	-	-	sub_140310e60	U-L2 有专属handler	docs/EC族_29子码取证_2026-10-18.md	3 层内零发送 ⇒ 不回帧（同上）；读点 a2+4；handler 仅 377 字符；零串
+0xEC/54	0xEC	0x54	码族	-	-	-	sub_140310ea0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11）：5B `C1 05 55 72 <b>` —— [4]=`BYTE4`=`*(_BYTE *)(v4 + 4320)`。读点 a2+4；零串 ⇒ 族属不填。handler 仅 620 字符，与 `0x50/51/52` 同处地址簇 `0x140310D70..0x140310EA0`（旁证，不作族属判据）
+0xEC/56	0xEC	0x56	码族	-	-	-	sub_140309cc0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11 解出、刀12 订正）：8B `C1 08 55 95 …` —— [0..3]=`LODWORD(v16)=-1789589311`、[4]=`BYTE4(v16)`=5、**[5]=指针残留**、[6..7]=`HIWORD(v16)`=`n0x12B`(=299 ⇒ 2B 01)。★★ **刀12 订正刀11 的「[5] 是 1 字节未初始化」——错**：`[5]` 有写入点（`v16 = a1` 整体赋值），只是没人覆盖它 ⇒ 值是**对象指针 a1 的第 6 个字节**，属「指针残留」不属「未初始化」（两类机制不同、实装取舍也不同，见档 §五·2）。⚠ 本条已被改过三次（3B 未初始化 → 1B 未初始化 → 指针残留），每次都是工具缺陷而非原版行为变化 ⇒ 引用「未初始化字节数」前必须核 ① 字段声明宽度 ② 是否有整体赋值被部分覆盖。读点 a2+4；零串
+0xEC/57	0xEC	0x57	码族	-	-	-	sub_140309f10	U-L2 有专属handler	docs/EC族_29子码取证_2026-10-18.md	**本层无发送调用**（handler 仅 407 字符）：尾调 `sub_140309F40(a1, v4, a3)`，调前先 `LOBYTE(a3) = 1` ⇒ 帧在 callee，需「跟一层」。⚠ 该 handler 签名与同族其余**不同**（`(__int64 a1, unsigned int n0x658F, __int64 a3)`，第 2、3 参不是包体指针）⇒ 跟层时参数对位要单独核。零串
+0xEC/61	0xEC	0x61	码族	-	-	-	sub_1404b6520	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀12）：12B `C1 0C 55 00 …` —— [0..3]=`v9[0]=5573825`（`_DWORD v9[2]`，**元素宽 4**）、[4..7]=`v9[1]=n0x658F` ⚠ **运行期会话号，不是常量 25999**（`n0x658F` 是函数**参数**，IDA 按边界检查里的常量给它起的名）、[8]=`v10=v4`=`p_n5057[4]` 请求字节回显、**[9..11] 3 字节从未写入**（`_DWORD v9[2]` 8B + `v10` 1B 只覆盖 [0..8]，帧长却是 12）。★ **唯一一处循环群发**：发送在 `do{…}while(n75 != 75)` 内，对 **75 个槽位逐个发** —— 槽位表在 `*(v5+1120)`、每项 6B（[0] 启用标志 · [1] 类型限 1 或 6 · [2..5] 会话号），target=`3*n75`、sess=`*(_DWORD*)(v7+6*n75+2)` ⇒ **一条上行最多触发 75 条下行**，实装不能按「一问一答」写。零串
+0xEC/71	0xEC	0x71	码族	-	-	Errtel	sub_140204500	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：5B `C1 05 55 05 <rc>`，[4]=v74=0 失败/1 成功；次级 5B `C1 05 28 <b> 01`。⚠ 未解：`buf=v78` len=20（**PTR-BUF**，缓冲区是指针变量非栈缓冲，栈偏移法定位不到）。串证据 `ErrtelMasteryLevelUp`
+0xEC/72	0xEC	0x72	码族	-	-	Pentagram	sub_140204f00	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（8 个发送点）：5B `C1 05 55 05 00` —— ★ **v75 两处写入都是 0、未见写 1 的分支** ⇒ 本子码 T1 帧目前只观测到「失败」一种取值；20B `C1 14 C1 07`：[4..11]i64=-1 · [12..15]i32=-1 · [16..19]=0xFFFFFF（**全 -1 = 清空/失效槽位**）；变体 20B `C1 14 C1 02`（常量 46208193，载荷同上）；次级 `C1 05 28`。串证据 `CreatePentagramElementalOption`
+0xEC/73	0xEC	0x73	码族	-	-	Pentagram	sub_140205880	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：6B `C1 06 55 30 <x> 02` —— [4]=`*(_BYTE*)(v4+4)` 运行期、**[5]=n2 全 8 处写入都是 2**；20B `C1 14 C1 07` 与变体 `C1 14 C1 02`（清空载荷同 0x72）；5B `C1 05 55 05 00`；次级 `C1 05 28`。串证据 `ElementalOptionLevelUP` / `[PentagramElementalOptionLevelUP]`
+0xEC/74	0xEC	0x74	码族	-	-	Pentagram	sub_140206460	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：5B `C1 05 55 05 <rc>`（[4]=v51，7 处写入 = 0×5 / 1×2）；20B `C1 14 C1 07` + 变体 `C1 14 C1 02`（清空载荷）；次级 `C1 05 28 <b> 01`。读点 a2+4/a2+5。串证据 `DeletePentagramElementalOption`
+0xEC/75	0xEC	0x75	码族	-	-	Pentagram	sub_140202a00	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀11，9 个发送点）：5B `C1 05 55 05 00`（[4]=0）+ 5B `C1 05 28 <b> 01`（T3 通用帧）。⚠ 未解：`buf=v105` len=20 = **PTR-BUF**（缓冲区是指针变量、实参无 `&` ⇒ 栈偏移法失效），疑为 T4 清空帧但未证。读点 a2+4；handler 18,286 字符。串证据 ★ `[CGElementalUpgradeMasteryPentagramUpgradeRecv][Failure/Success][%s][%s] - (MixRate: %d, MixMoney: %d)`
+0xEC/76	0xEC	0x76	码族	-	-	Errtel	sub_140203840	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：5B `C1 05 55 05 <rc>` —— [4]=`BYTE4(v104)`，实测 11 处写入取值 **0×6 / 1×2 / 2 / 0xFF / `n0xFE_4 & 0xF`**（有一支直接把某字节的低半字节当结果码发）；20B `C1 14 C1 07` ★ **target=-1 ⇒ 广播**；变体 `C1 14 C1 02`；次级 `C1 05 28`。⚠ 未解 `buf=v107` len=20（PTR-BUF）；⚠ `v104` 曾被 `v104 = a2` 整体赋值（**既当帧缓冲又当临时指针**），本轮只采 `LODWORD(v104)=89458113` 之后的状态，逐发送点先后未逐一核。串证据 `UpgradeErrtelMasteryUpgrade` / `[MasteryErrtelUpgradeRecv]`
+0xEC/80	0xEC	0x80	码族	-	-	WingCore	sub_1404c00c0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀12，**由 U-L2f 升回 U-L3**）：16B `C1 10 55 04 …`，**两个载荷变体**（发送点 @6655 / @7359）—— [0..3]=`*(_DWORD*)v42 = 72683713`（`_BYTE v42[15]` 数组）；变体A：[4..5]=`*(_WORD*)&v42[4]`=-256(0xFF00⇒00 FF)、[6]=`v42[6]`=-1、[7..14]=`*(_QWORD*)&v42[7]`=-1、[15]=-1；变体B：[4..5]=1、[6]=`n0x12C_4`、[7..10]=`*(_DWORD*)&v42[7]`=-1、[11..12]=`*(_WORD*)(v41+6)`、[13]=`*(_BYTE*)(v41+8)`、[14]=-1 或 `*v34`。另发 T3 通用 ack `C1 05 28 <b> 01`。⚠ 帧长 16 > 数组 15 ⇒ [15] 来自相邻栈变量；变体B 的 [11..14] 取自相邻 `v41` ⇒ 疑为**穿上的那件 WingCore 的属性**，但逐字段语义命名**未做**，引用时别把来源当语义。★ 刀11 曾把本行判为 U-L2f（「只解出通用 ack 帧」）并**证伪**了 `C1 10 55 04` —— 两者都因工具看不见数组声明，已翻案。串证据 `WingCoreEquipament`
+0xEC/81	0xEC	0x81	码族	-	-	WingCore	sub_1404c0620	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取（刀12）：7B `C1 07 55 28 …` —— [0..3]=`LODWORD(v42)=676661185`、[4..5]=`WORD2(v42)`=0/2/1（三个分支）、[6]=`BYTE6(v42)`=-1(0xFF) 或 `n0x12C_2`。★ `v42` 的声明是 **`_BYTE *v42; // [rsp+1A0h]`（指针变量）**，而代码把它的 **8 字节指针槽直接当帧缓冲**用（先 `v42 = a1` 塞指针，再用 `LODWORD`/`WORD2`/`BYTE6` 逐段覆盖成帧）⇒ **「实参无 `&`」与「声明是数组」都不是判 PTR-BUF 的充分条件，真判据是声明处有没有 `[N]` 或 `*`**。★ 刀11 曾把 `C1 07 55 28` 判为假候选，已翻案（病根 = 指针型声明 `_BYTE *v42` 匹配不上）。串证据 `WingCoreDisequipment`
+0xEC/85	0xEC	0x85	码族	-	-	-	sub_14001d860	U-L2 有专属handler	docs/EC族_29子码取证_2026-10-18.md	帧头变量 `v10`（`int` @ rsp+60h）**本层从未写入**；帧区间 rsp+60h..7Bh（28B）由 callee **`sub_14001D510` 的 11 个指针实参**逐个填入（`&n2` `&v14` `(_BYTE*)v16+1` `&v13` `(_WORD*)&v13+1` `&v15` `(int*)&v15+1` `v16`）⇒ 需「跟一层」，且是**干净的断点**（本层只准备了 n9=`a2+4` 且限 <9、n2=2、v13=-1、v14=-1、v15=0、v16[0]=0）。读点 a2+4；零串。⚠ handler 地址 `0x14001D860` 明显低于同族其余（`0x1402 04`+），与 `0x86`（`0x14001D9A0`）同段 ⇒ **是否属另一节区待核**
+0xEC/86	0xEC	0x86	码族	-	-	-	sub_14001d9a0	U-L3 帧取证	docs/EC族_29子码取证_2026-10-18.md	★帧已取：6B `C1 06 55 55 <req[4]> <rc>` —— [4]=`*(_BYTE*)(a2+4)` **请求回显**（全函数只此一处写入 ⇒ 各分支同值）、[5]=n5（5 处写入取值**并集** 0/5/1/4/2，⚠ 逐发送点对应关系本轮未做，勿把并集当单帧取值域）；★ **11B `C1 0B BF 54` = 跨到 0xBF 族回帧**：[4..5]i16=v41 · [6..7]i16=v48 · [8]=`*(_BYTE*)(v44+358)` · [9..10]i16=1；次级 `C1 05 28`。零串 ⇒ 族属不填
+0xED/00	0xED	0x00	码族	-	-	-	sub_140367cd0	U-L2 有专属handler	-	
+0xED/01	0xED	0x01	码族	-	-	-	sub_140367df0	U-L2 有专属handler	-	
+0xED/02	0xED	0x02	码族	-	-	-	sub_140367f30	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 ED len=8`；回帧码 0xED；包体读点 a2+4 / a2+20 / a2+29 / a2+45 / a2+61 / a2+77 / a2+93 / a2+109。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xED/03	0xED	0x03	码族	-	-	-	sub_1403682a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 ED len=8`；回帧码 0xED。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xED/04	0xED	0x04	码族	-	-	-	sub_1403683a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 ED len=8`；回帧码 0xED；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xED/05	0xED	0x05	码族	-	-	-	sub_1403685b0	U-L2 有专属handler	-	
+0xED/06	0xED	0x06	码族	-	-	-	sub_140368600	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 04 E2 len=4；C1 18 ED len=24；字段 20 个；未初始化 [15]（无写入点，结构性）
+0xED/07	0xED	0x07	码族	-	-	-	sub_1403687e0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C2 00 10 ED len=16；字段 5 个；未初始化 [5-11]（无写入点，结构性）
+0xED/08	0xED	0x08	码族	-	-	-	sub_1403689e0	U-L2 有专属handler	-	
+0xEF/00	0xEF	0x00	码族	-	-	-	sub_140264ca0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 直出 · 刀14 修 #20 后**多出第 2 条**）：**2 条帧头级去重帧** = ① `C1 08 EF len=8`（回帧码 0xEF；★ **抬档依据就是这一条** —— 定长 + 自洽 + 每字节有来源、零未初始化零残留）② `C1 50 A4 len=80`（★ **回帧码 0xA4 = 本族真身**，见 `0xEF` 全族 10 个子码都用 0xA4；**这条有 5 字节未初始化 `[18] [59] [64] [65] [77]`**）。⚠ **「零未初始化」只适用于第 ① 条，不是整个单元** —— 刀13 那版注记写成整单元级，是措辞越界（本子码确有脏字节）。包体读点 a2+4 / 20 / 36 / 45 / 50 / 52 / 54 / 55。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json` 的 `detail`；族属未判（名字串≠族属证据）
+0xEF/01	0xEF	0x01	码族	-	-	-	sub_140265010	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 24 A4 len=36；字段 28 个；未初始化 [20,32-35]（无写入点，结构性）；⚠尾部越出缓冲变量（36>32）⇒ 尾部字节可能由 callee 填，不主张
+0xEF/02	0xEF	0x02	码族	-	-	-	sub_140265170	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 40 EF len=64；C1 38 A4 len=56；字段 46 个；未初始化 [14,25,30-31,49-51]（无写入点，结构性）
+0xEF/03	0xEF	0x03	码族	-	-	-	sub_1402653a0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 14 A4 len=20；字段 15 个；未初始化 [18-19]（无写入点，结构性）；⚠尾部越出缓冲变量（20>18）⇒ 尾部字节可能由 callee 填，不主张
+0xEF/04	0xEF	0x04	码族	-	-	-	sub_140265430	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 14 A4 len=20；字段 15 个；未初始化 [18-19]（无写入点，结构性）；⚠尾部越出缓冲变量（20>18）⇒ 尾部字节可能由 callee 填，不主张
+0xEF/05	0xEF	0x05	码族	-	-	-	sub_1402654c0	U-L2 有专属handler	-	
+0xEF/06	0xEF	0x06	码族	-	-	-	sub_140265560	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 14 A4 len=20；字段 16 个；未初始化 [15]（无写入点，结构性）
+0xEF/07	0xEF	0x07	码族	-	-	-	sub_140265600	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 直出 · 刀14 修 #20 后**多出第 2 条**）：**2 条帧头级去重帧** = ① `C1 06 EF len=6`（回帧码 0xEF；★ **抬档依据就是这一条** —— 定长 + 自洽 + 每字节有来源、零未初始化零残留）② `C1 20 A4 len=32`（★ **回帧码 0xA4 = 本族真身**；**这条 `[30] [31]` 2 字节未初始化**，且属 `tail_past_buf`：帧长 32 > 缓冲区已声明 30 ⇒ 尾部**可能由 callee 填**，不可直接当脏栈采信）。⚠ **「零未初始化」只适用于第 ① 条，不是整个单元**。包体读点 a2+4 / a2+12。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json` 的 `detail`；族属未判（名字串≠族属证据）
+0xEF/25	0xEF	0x25	码族	-	-	-	sub_140265c50	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 34 A4 len=52；字段 42 个；未初始化 [14,25-27,37-39]（无写入点，结构性）
+0xEF/26	0xEF	0x26	码族	-	-	-	sub_140265e50	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 2C A4 len=44；字段 33 个；未初始化 [22,33-35,40-43]（无写入点，结构性）；⚠尾部越出缓冲变量（44>41）⇒ 尾部字节可能由 callee 填，不主张
+0xF1/01	0xF1	0x01	码族	-	-	-	sub_14041d6a0	U-L4 注册	docs/gs_frame_sweep.tsv	★帧已取（刀13 直出 · 刀14 修 #20 后**多出第 2 条**）：**2 条帧头级去重帧** = ① `C1 05 22 len=5`（回帧码 0x22；★ **抬档依据就是这一条** —— 定长 + 自洽 + 每字节有来源、零未初始化零残留）② `C1 78 01 len=120`（★ **回帧码 0x01、120B —— 本族目前最大的一条帧**；`[3]` 与 `[119]` **2 字节无写入点**，且属 `tail_past_buf`：帧长 120 > 缓冲区已声明 119 ⇒ `[119]` **可能由 callee 填**，不可直接当脏栈采信）。⚠ **「零未初始化」只适用于第 ① 条，不是整个单元**。handler 名串 `CGConnectAccountRecv`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json` 的 `detail`；族属未判（名字串≠族属证据） | 源码登记（0xF1/0x01）
+0xF1/02	0xF1	0x02	码族	-	-	-	sub_14041dbb0	U-L2 有专属handler	-	
+0xF1/03	0xF1	0x03	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x03（1 个）；分发树实测：跳公共尾声（静默 return），非日志分支 —— 见文档 §五
+0xF3/00	0xF3	0x00	码族	-	-	-	sub_14041dbe0	U-L2 有专属handler	-	
+0xF3/01	0xF3	0x01	码族	-	-	-	sub_14041dca0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 2E A0 len=46；字段 12 个；未初始化 [15-45]（无写入点，结构性）；⚠尾部越出缓冲变量（46>44）⇒ 尾部字节可能由 callee 填，不主张
+0xF3/02	0xF3	0x02	码族	-	-	-	sub_14041e180	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 A0 len=5`；回帧码 0xA0；handler 名串 `[CGCharacterDeleteRecv][Account:%s] Delete - [Name:%s]`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/03	0xF3	0x03	码族	-	-	-	sub_14041e360	U-L2 有专属handler	-	
+0xF3/06	0xF3	0x06	码族	-	-	-	sub_14041e6c0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 34 A0 len=52；字段 48 个；未初始化 [5]（无写入点，结构性）
+0xF3/12	0xF3	0x12	码族	-	-	-	sub_14041e8c0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 22 len=6`；回帧码 0x22。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/15	0xF3	0x15	码族	-	-	-	sub_14041e9c0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 0F A0 len=15`；回帧码 0xA0。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/16	0xF3	0x16	码族	-	-	-	sub_14041ea60	U-L2 有专属handler	-	
+0xF3/21	0xF3	0x21	码族	-	-	-	sub_14041eb90	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 D1 len=6`；回帧码 0xD1。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/26	0xF3	0x26	码族	-	-	-	sub_14041ec20	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 08 A0 len=8`；回帧码 0xA0。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/30	0xF3	0x30	码族	-	-	-	sub_14041ec70	U-L2 有专属handler	-	
+0xF3/31	0xF3	0x31	码族	-	-	-	sub_14041eda0	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x14041EDA0 只记 [ClientSecurityBreach] 日志；子树 8 函数、11 个间接站点**全为 IAT 外部导入**
+0xF3/32	0xF3	0x32	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空桩）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x32（1 个）；直调空桩（retn 0），函数本体与调用点见文档 §三
+0xF3/52	0xF3	0x52	码族	-	-	-	sub_1403b6b30	U-L2 有专属handler	-	
+0xF3/60	0xF3	0x60	码族	-	-	-	sub_14041ee20	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 A0 len=5`；回帧码 0xA0。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/E3	0xF3	0xE3	码族	-	-	-	sub_14041eea0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 0C 55 len=12`；回帧码 0x55。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF3/E6	0xF3	0xE6	码族	-	-	-	sub_14041efd0	U-T2 原版不回帧（终态）	docs/U-T2_原版不回帧_2026-10-19.md	★终态（原版不回帧）：handler 0x14041EFD0 只有 *(v4+3776)=n9（带 3 条边界判断）；子树=1、零间接站点
+0xF4/16	0xF4	0x16	码族	-	-	-	sub_1402b82f0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 0F F4 len=15`；回帧码 0xF4；包体读点 a2+4 / a2+20 / a2+21 / a2+29。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF4/17	0xF4	0x17	码族	-	-	-	sub_1402fab70	U-L2 有专属handler	-	
+0xF4/20	0xF4	0x20	码族	-	-	-	sub_14024df30	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C2 00 B8 F4 len=184；字段 164 个；未初始化 [5-19,31]（无写入点，结构性）
+0xF4/28	0xF4	0x28	码族	-	-	-	sub_14042ffa0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 F4 len=6`；回帧码 0xF4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF4/30	0xF4	0x30	码族	-	-	-	sub_140022d60	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 18 F4 len=24；C1 18 F4 len=变量；字段 19 个；未初始化 [6-7]（无写入点，结构性）
+0xF6/0A	0xF6	0x0A	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/0B	0xF6	0x0B	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/0D	0xF6	0x0D	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/0F	0xF6	0x0F	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/10	0xF6	0x10	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/1B	0xF6	0x1B	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/1C	0xF6	0x1C	码族	-	-	-	sub_140430f30	U-L2 有专属handler	-	
+0xF6/30	0xF6	0x30	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；空标签，body 与同族后续子码共用
+0xF6/31	0xF6	0x31	码族	-	-	-	sub_140430f80	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 07 A0 len=7`；回帧码 0xA0。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF6/51	0xF6	0x51	码族	-	-	-	sub_140424310	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 08 F6 len=8；字段 5 个；残留 [4-5,7]（值来自请求缓冲）
+0xF6/52	0xF6	0x52	码族	-	-	-	sub_140424770	U-L2 有专属handler	-	
+0xF6/53	0xF6	0x53	码族	-	-	-	sub_140424840	U-L2 有专属handler	-	
+0xF6/54	0xF6	0x54	码族	-	-	-	sub_140424930	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 04 F6 len=4`；回帧码 0xF6。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF6/55	0xF6	0x55	码族	-	-	-	sub_140424a60	U-L2 有专属handler	-	
+0xF6/71	0xF6	0x71	码族	-	-	-	sub_1402b0100	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C F6 len=12；C1 ?? F6 len=变量；字段 7 个；未初始化 [8,11]（无写入点，结构性）；⚠尾部越出缓冲变量（12>11）⇒ 尾部字节可能由 callee 填，不主张
+0xF6/72	0xF6	0x72	码族	-	-	-	sub_1402b0350	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0A F6 len=10；字段 6 个；未初始化 [9]（无写入点，结构性）；⚠尾部越出缓冲变量（10>9）⇒ 尾部字节可能由 callee 填，不主张
+0xF6/73	0xF6	0x73	码族	-	-	-	sub_1402b0740	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 09 F6 len=9`；回帧码 0xF6；包体读点 a2+4 / a2+6；handler 名串 `[CGMuQuestReqGiveUpQuestRecv][error] Quest dont have info [QuestChapter:%d] `。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF6/74	0xF6	0x74	码族	-	-	-	sub_1402b0930	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0A F6 len=10；字段 6 个；未初始化 [9]（无写入点，结构性）；⚠尾部越出缓冲变量（10>9）⇒ 尾部字节可能由 callee 填，不主张
+0xF6/76	0xF6	0x76	码族	-	-	-	sub_1402b1200	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C F6 len=12；字段 7 个；未初始化 [8,11]（无写入点，结构性）；⚠尾部越出缓冲变量（12>11）⇒ 尾部字节可能由 callee 填，不主张
+0xF6/77	0xF6	0x77	码族	-	-	-	sub_1402b14a0	U-L3 帧取证	docs/gs_unit_ledger.tsv	★回帧已取（刀15 横扫 · 逐字节来源 = .ida-mcp/_frame_sweep.json）；C1 0C F6 len=12；字段 7 个；未初始化 [8,11]（无写入点，结构性）；⚠尾部越出缓冲变量（12>11）⇒ 尾部字节可能由 callee 填，不主张
+0xF6/7A	0xF6	0x7A	码族	-	-	-	sub_1402b1620	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：2 条去重帧 = `C1 04 F6 len=4` · `C1 06 F6 len=6`；回帧码 0xF6；包体读点 a2+4 / a2+6。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF6/7D	0xF6	0x7D	码族	-	-	-	sub_1402b1880	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 F6 len=6`；回帧码 0xF6；包体读点 a2+4 / a2+6；handler 名串 `[CGMuQuestReqTeleportToNpcRecv][error] Quest dont have info [QuestChapter:%d`。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF6/80	0xF6	0x80	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x0A/0x0B/0x0D/0x0F/0x10/0x1B/0x30/0x80（8 个）；裸 return;
+0xF7	0xF7	-	单码	CGImperialGuardianRenewalReqEnterRecv	D-不可查	-	sub_140240400	L2 有handler	-	
+0xF8/01	0xF8	0x01	码族	-	-	-	sub_140362400	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 F8 len=6`；回帧码 0xF8；包体读点 a2+4。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/03	0xF8	0x03	码族	-	-	-	sub_140362620	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 F8 len=5`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/09	0xF8	0x09	码族	-	-	-	sub_140362860	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 F8 len=5`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/0B	0xF8	0x0B	码族	-	-	-	sub_140362a90	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 18 F8 len=24`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/20	0xF8	0x20	码族	-	-	-	sub_14041f030	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 F8 len=5`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/30	0xF8	0x30	码族	-	-	-	sub_140196aa0	U-L2 有专属handler	-	
+0xF8/32	0xF8	0x32	码族	-	-	-	sub_140196b90	U-L2 有专属handler	-	
+0xF8/34	0xF8	0x34	码族	-	-	-	sub_140196cb0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀14 `gs_frame_sweep.py` 直出 · **最严档**：定长 8B + 长度与帧头自洽 + 每字节有来源、零未初始化零残留）：1 条帧 `C1 08 EF …` —— ★ **回帧码 0xEF 不是 0xF8**（跨码回帧，与 `0xEC` 族同病）；包体读点 a2+4；handler `sub_140196CB0` 零串 ⇒ 族属不填。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`；本行只承载帧头与长度
+0xF8/36	0xF8	0x36	码族	-	-	-	sub_140196ee0	U-L2 有专属handler	-	
+0xF8/3C	0xF8	0x3C	码族	-	-	-	-	U-T 原版空实现（终态）	docs/L0_空实现终态_2026-10-18.md	原版空实现（空实现·return）⇒ 我方正确行为 = 吞包不回帧 | 同族终态：0x3C（1 个）；裸 return;
+0xF8/41	0xF8	0x41	码族	-	-	-	sub_140196e40	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 06 F8 len=6`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/43	0xF8	0x43	码族	-	-	-	sub_1401952a0	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 `gs_frame_sweep.py` 直出 · **最严档**：定长 + 长度与帧头自洽 + 每字节有来源，零未初始化零残留）：1 条去重帧 = `C1 05 F8 len=5`；回帧码 0xF8。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json`，本行只承载帧头与长度；族属未判（名字串≠族属证据）
+0xF8/45	0xF8	0x45	码族	-	-	-	sub_1401959d0	U-L2 有专属handler	-	
+0xF8/4B	0xF8	0x4B	码族	-	-	-	sub_1402b9590	U-L3 帧取证	docs/gs_frame_sweep.tsv	★帧已取（刀13 直出 · 刀14 修 #20「3 参发送器被整条跳过」后**多出第 2 条**）：**2 条帧头级去重帧** = ① `C1 05 F8 len=5`（回帧码 0xF8）② `C1 08 EF len=8`（★ **回帧码 0xEF 跨码**，与 `0xF8/34` 同一条帧、同为 `-4128307007LL` 整体赋值）；**两条各自**定长 + 长度与帧头自洽 + 每字节有来源、零未初始化零残留。⚠ 逐字节来源在 `.ida-mcp/_frame_sweep.json` 的 `detail`；族属未判（名字串≠族属证据）
+0xFB	0xFB	-	单码	-	-	-	sub_14041f320	L2 有handler	-	
+0xFC	0xFC	-	单码	-	-	-	sub_14041f460	L2 有handler	-	
+0xFD	0xFD	-	单码	-	-	-	sub_14041f4f0	L2 有handler	-	
+0xFE	0xFE	-	单码	-	-	-	sub_14005cf70	L4 注册	-	
+0xD1/00	0xD1	0x00	码族	-	-	-	sub_1403A8800	U-L3 帧取证	docs/R-05-D1-EB-subcode-evidence.md	D1/00 Kanturu状态查询：封闭默认态准确回复12B，C1 0C D1 00 后续8字节全0；开服/活动状态模型未完成，当前固定closed，不代表有效活动态已实现。
+0xD1/01	0xD1	0x01	码族	-	-	-	sub_1403A88D0	U-L2 有专属handler	docs/R-05-D1-EB-subcode-evidence.md	D1/01 Kanturu Battle User入场登记：原版state=0只记closed日志，不回帧、不登记成员；重写按默认closed复刻此分支。state非0的有效入场、15人表及5/6B响应未实现。
+0xD1/02	0xD1	0x02	码族	-	-	-	-	U-L3 帧取证	docs/R-05-D1-EB-subcode-evidence.md	代表未知子码回退：分发器PacketUnk日志/dump后吞包，TCP已验。无独立handler可供U-T2子树判据机检，故保留U-L3，不冒记终态或外推未知子码全集。
+0xEB/00	0xEB	0x00	码族	-	-	-	-	U-L3 帧取证	docs/R-05-D1-EB-subcode-evidence.md	代表未知子码回退：分发器PacketUnk日志/dump后吞包，TCP已验。无独立handler可供U-T2子树判据机检，故保留U-L3，不冒记终态或外推未知子码全集。
+0xEB/01	0xEB	0x01	码族	-	-	-	sub_140367960	U-L3 帧取证	docs/R-05-D1-EB-subcode-evidence.md	EB/01 公会联盟关系解除：仅无公会对象时准确回原版4B拒绝 C1 04 E1 03；公会存在时会长/联盟校验和EXDS F9/E0事务未实现。

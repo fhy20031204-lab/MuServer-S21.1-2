@@ -1,0 +1,261 @@
+Path.dat keys: 231
+Effect                           Effect.txt                                             ORIG=Y OUR=Y SRC=10 DataAudit.cs,EffectInstances.cs,EffectTable.cs,GameObjectEffectTable.cs,GameServerConfig.cs,GameServerHost.cs,
+MapManager                       MapManager.txt                                         ORIG=Y OUR=Y SRC=4 GameServerConfig.cs,MonsterRewardMapRates.cs,MuServer.GameServer.csproj,SelfTestPartyExperience.cs
+MapServerInfo                    MapServerInfo.dat                                      ORIG=Y OUR=- SRC=0 
+MiniMap                          MiniMap.txt                                            ORIG=Y OUR=- SRC=0 
+Mining                           Mining.txt                                             ORIG=Y OUR=- SRC=0 
+HuntingRecord                    HuntingRecord.txt                                      ORIG=Y OUR=- SRC=0 
+ScoreBoard                       ScoreRanking.txt                                       ORIG=Y OUR=- SRC=0 
+InstanceSystemInfo               InstanceSystem.txt                                     ORIG=Y OUR=- SRC=0 
+ExportMix                        Mix.bmd                                                ORIG=- OUR=- SRC=1 <binary/other>
+ExportMix_Text                   Text(kor).xml                                          ORIG=- OUR=- SRC=0 
+CashShopPackage                  CashShop//CashShopPackage.txt                          ORIG=Y OUR=- SRC=0 
+CashShopProduct                  CashShop//CashShopProduct.txt                          ORIG=Y OUR=- SRC=0 
+DefaultClassInfo                 Character//DefaultClassInfo.txt                        ORIG=Y OUR=- SRC=0 
+Player                           Character//Player.bmd                                  ORIG=Y OUR=- SRC=1 <binary/other>
+AnimationInfo                    Character//AnimationInfo.txt                           ORIG=Y OUR=- SRC=0 
+GiftNewbies                      Character//GiftNewbies.txt                             ORIG=Y OUR=- SRC=0 
+PkSystem                         Character//PkSystem.txt                                ORIG=Y OUR=- SRC=0 
+StatsSpecialize                  Character//StatsSpecialize.txt                         ORIG=Y OUR=- SRC=0 
+PlayGuide                        Character//PlayGuide.xml                               ORIG=Y OUR=- SRC=0 
+MuHelperPlus                     Character//MuHelperPlus.xml                            ORIG=Y OUR=- SRC=0 
+ItemCompensationLevel            Character//ItemCompensationLevel.xml                   ORIG=Y OUR=- SRC=0 
+CharacterSkillInit               Character//CharacterSkillInit.xml                      ORIG=Y OUR=- SRC=0 
+CharacterCreationLimit           Character//CharacterCreationLimit.xml                  ORIG=Y OUR=Y SRC=7 CharacterCreationLimitTable.cs,DataAudit.cs,FrameGolden.cs,GameServerConfig.cs,GameServerHost.cs,MuServer.Game
+CustomArena                      Custom//CustomArena.txt                                ORIG=Y OUR=- SRC=0 
+CustomEventDrop                  Custom//CustomEventDrop.txt                            ORIG=Y OUR=- SRC=0 
+CustomJewel                      Custom//CustomJewel.txt                                ORIG=Y OUR=Y SRC=6 CustomJewelTable.cs,DataAudit.cs,GameServerConfig.cs,ItemTable.cs,MuServer.GameServer.csproj,SelfTest.cs
+CustomMonster                    Custom//CustomMonster.txt                              ORIG=Y OUR=- SRC=0 
+CustomWing                       Custom//CustomWing.txt                                 ORIG=Y OUR=- SRC=0 
+CustomPvPZone                    Custom//CustomPvPZone.txt                              ORIG=Y OUR=- SRC=0 
+CustomMonsterKillSpeck           Custom//CustomMonsterKillSpeck.txt                     ORIG=Y OUR=- SRC=0 
+CustomRewardCashShopPoint        Custom//CustomRewardCashShopPoint.txt                  ORIG=Y OUR=- SRC=0 
+CustomMuAds                      Custom//CustomMuAds.txt                                ORIG=- OUR=- SRC=0 
+CustomRing                       Custom//CustomRing.txt                                 ORIG=- OUR=- SRC=0 
+CustomMap                        Custom//CustomMap.txt                                  ORIG=Y OUR=- SRC=0 
+CustomMonsterReward              Custom//CustomMonsterReward.txt                        ORIG=Y OUR=- SRC=0 
+BotBuffer                        Custom//Bots//BotBuffer.txt                            ORIG=Y OUR=- SRC=0 
+BotStore                         Custom//Bots//BotStore.xml                             ORIG=Y OUR=- SRC=0 
+BotHide                          Custom//Bots//BotHide.xml                              ORIG=Y OUR=- SRC=0 
+CustomNpc                        Custom//CustomNpc.txt                                  ORIG=- OUR=- SRC=0 
+GainGPOnline                     Custom//GainGPOnline.txt                               ORIG=- OUR=- SRC=0 
+CustomPet                        Custom//CustomPet.txt                                  ORIG=Y OUR=- SRC=0 
+CustomMount                      Custom//CustomMount.txt                                ORIG=Y OUR=- SRC=0 
+CustomMix                        Custom//CustomMix.xml                                  ORIG=Y OUR=- SRC=0 
+RestoreOffline                   Custom//RestoreOffline.xml                             ORIG=Y OUR=- SRC=0 
+NoticeSystem                     Custom//NoticeSystem.xml                               ORIG=Y OUR=- SRC=0 
+CustomSellItem                   Custom//CustomSellItem.xml                             ORIG=Y OUR=- SRC=0 
+CustomMonsterResistance          Custom//CustomMonsterResistance.xml                    ORIG=- OUR=- SRC=0 
+CustomJewelUpgradeSystem         Custom//CustomJewelUpgradeSystem.xml                   ORIG=- OUR=- SRC=0 
+CustomItemSellSystem             Custom//CustomItemSellSystem.xml                       ORIG=Y OUR=- SRC=0 
+CustomItemOptionSystem           Custom//CustomItemOptionSystem.xml                     ORIG=Y OUR=- SRC=0 
+CustomReward                     Custom//CustomRewards.xml                              ORIG=- OUR=- SRC=0 
+CustomCharacterIcon              Custom//CustomCharacterIcon.xml                        ORIG=Y OUR=- SRC=0 
+ProtocolDebug                    Custom//ProtocolDebug.xml                              ORIG=Y OUR=- SRC=0 
+MonsterReturnExeptionList        Monster//MonsterReturnExeptionList.txt                 ORIG=- OUR=- SRC=0 
+CustomRingTransformation         Custom//CustomRingTransformation.xml                   ORIG=Y OUR=- SRC=0 
+CustomSetItemDropException       Custom//CustomSetItemDropException.xml                 ORIG=- OUR=- SRC=0 
+CustomQuestWindows               Custom//QuestWindows.xml                               ORIG=- OUR=- SRC=2 GameServerConfig.cs,QuestWindowsManager.cs
+BloodCastle                      Event//BloodCastle.dat                                 ORIG=Y OUR=- SRC=0 
+BonusManager                     Event//BonusManager.dat                                ORIG=Y OUR=- SRC=0 
+CastleDeepEvent                  Event//CastleDeepEvent.dat                             ORIG=Y OUR=- SRC=0 
+ChaosCastle                      Event//ChaosCastle.dat                                 ORIG=Y OUR=- SRC=0 
+ChaosCastleSurvival              Event//ChaosCastleSurvival.dat                         ORIG=Y OUR=- SRC=0 
+GoldenArcher                     Event//GoldenArcher.dat                                ORIG=Y OUR=- SRC=0 
+Crywolf                          Event//Crywolf.dat                                     ORIG=Y OUR=- SRC=0 
+DevilSquare                      Event//DevilSquare.dat                                 ORIG=Y OUR=- SRC=0 
+DevilSquareFinalSchedule         Event//TormentedSquare//TormentedSquare.xml            ORIG=Y OUR=- SRC=0 
+DevilSquareFinalMonsters         Event//TormentedSquare//TormentedSquare_Monsters.xml   ORIG=Y OUR=- SRC=0 
+DevilSquareBattleSchedule        Event//TormentedSquareBattle//DevilSquareBattle.xml    ORIG=Y OUR=- SRC=0 
+DevilSquareBattleMonsters        Event//TormentedSquareBattle//DevilSquareBattleMonster.xml ORIG=Y OUR=- SRC=0 
+DoubleGoer                       Event//DoubleGoerRenewal//DoppelGanger_EventInfo.xml   ORIG=Y OUR=- SRC=0 
+DoubleGoerMonsterPos             Event//DoubleGoerRenewal//DoppelGanger_PositionInfo.xml ORIG=Y OUR=- SRC=0 
+IllusionTemple                   Event//IllusionTemple.dat                              ORIG=Y OUR=- SRC=0 
+ImperialGuardian                 Event//ImperialGuardian//ImperialGuardian.dat          ORIG=Y OUR=- SRC=0 
+ImperialGuardianRenewal          Event//ImperialGuardian//ImperialGuardianRenewal.xml   ORIG=Y OUR=- SRC=0 
+InvasionManager                  Event//InvasionManager.xml                             ORIG=Y OUR=- SRC=0 
+Kanturu                          Event//Kanturu.dat                                     ORIG=Y OUR=- SRC=0 
+MossMerchant                     Event//MossMerchant.dat                                ORIG=Y OUR=- SRC=0 
+Raklion                          Event//Raklion.dat                                     ORIG=Y OUR=- SRC=0 
+SummonScroll                     Event//SummonScroll.dat                                ORIG=Y OUR=- SRC=0 
+AcheronGuardian                  Event//AcheronGuardian.dat                             ORIG=Y OUR=- SRC=0 
+MuCastleData                     Event//MuCastleData.dat                                ORIG=Y OUR=- SRC=0 
+BattleCore                       Event//BattleCore.dat                                  ORIG=Y OUR=- SRC=0 
+EventMapPointIntegration         Event//EventMapPointIntegration.xml                    ORIG=Y OUR=- SRC=0 
+DngPvp                           Event//DngPvp.dat                                      ORIG=- OUR=- SRC=0 
+EventEntryLimit                  Event//EventEntryLimit.dat                             ORIG=Y OUR=- SRC=0 
+EventTimmer                      Event//EventTimmer.dat                                 ORIG=- OUR=- SRC=0 
+FereaBoss                        Event//WorldBoss//FereaBoss.xml                        ORIG=Y OUR=- SRC=0 
+NixiesLakeBoss                   Event//WorldBoss//NixiesLakeBoss.xml                   ORIG=Y OUR=- SRC=0 
+EvolutionMonsterEvent            Event//EvolutionMonster//EvolutionMonsterEvent.txt     ORIG=Y OUR=- SRC=0 
+EvolutionMonsterMapLevel         Event//EvolutionMonster//EvolutionMonsterMapLevel.txt  ORIG=Y OUR=- SRC=0 
+EvolutionMonsterBox              Event//EvolutionMonster//EvolutionMonsterBox.txt       ORIG=Y OUR=- SRC=0 
+Labyrinth                        Event//LabyrinthOfDimension//LabyrinthOfDimension.xml  ORIG=Y OUR=- SRC=0 
+LabyrinthPath                    Event//LabyrinthOfDimension//LabyrinthOfDimension_Path.xml ORIG=Y OUR=- SRC=0 
+LabyrinthLeague                  Event//LabyrinthOfDimension//LabyrinthOfDimension_League.xml ORIG=Y OUR=- SRC=0 
+ArcaBattle                       Event//ArcaBattle.xml                                  ORIG=Y OUR=- SRC=0 
+SwampOfDarknessBoss              Event//WorldBoss//SwampOfDarknessBoss.xml              ORIG=Y OUR=- SRC=0 
+20thAnniversary                  Event//20thAnniversary//20thAnniversary.xml            ORIG=Y OUR=- SRC=0 
+DungeonLeague                    Event//CustomDungeonLeagueEvent.xml                    ORIG=- OUR=- SRC=0 
+IllusionTempleRenewal            Event//IllusionTempleRenewal//IllusionTempleRenewal.xml ORIG=Y OUR=- SRC=0 
+IllusionTempleRenewalNPC         Event//IllusionTempleRenewal//IllusionTemple_Renewal_NPC.xml ORIG=Y OUR=- SRC=0 
+IllusionTempleLeague             Event//IlusionTempleLeague//IllusionTempleLeague.xml   ORIG=Y OUR=- SRC=0 
+IllusionTempleLeagueNPC          Event//IlusionTempleLeague//IllusionTemple_League_NPC.xml ORIG=Y OUR=- SRC=0 
+EventMapEntryInfoManager         Event//EventMapEntryInfoManager.xml                    ORIG=Y OUR=- SRC=0 
+BossBattleEvent                  Event//BossBattleEvent.xml                             ORIG=Y OUR=- SRC=0 
+BattlePassEvent                  Event//BattlePass//BattlePass.xml                      ORIG=Y OUR=- SRC=0 
+BossFightSystem                  Event//BossFightSystem.xml                             ORIG=Y OUR=- SRC=0 
+EventItemBagManager              EventItemBagManager.txt                                ORIG=Y OUR=- SRC=0 
+EventItemBag                     EventItemBag//                                         ORIG=Y OUR=- SRC=1 <binary/other>
+380ItemOption                    Item//380 Items - Setting//380ItemOption.txt           ORIG=Y OUR=- SRC=0 
+380ItemType                      Item//380 Items - Setting//380ItemType.txt             ORIG=Y OUR=- SRC=0 
+Item                             Item//item.xml                                         ORIG=Y OUR=Y SRC=19 DataAudit.cs,GameServerConfig.cs,GameServerHost.cs,IntegrationSelfTest.MonsterRewardGaps.cs,IntegrationSelfTes
+ItemToolTipLevel                 Item//ItemToolTipLevel.xml                             ORIG=Y OUR=- SRC=0 
+ItemDrop                         Item//ItemDrop.xml                                     ORIG=Y OUR=- SRC=0 
+ItemMove                         Item//ItemMove.txt                                     ORIG=Y OUR=- SRC=0 
+ItemOption                       Item//ItemOption - Settings//ItemOption.xml            ORIG=Y OUR=- SRC=0 
+ItemOptionWing                   Item//ItemOptionWing.txt                               ORIG=Y OUR=- SRC=0 
+ItemOptionRate                   Item//ItemOptionRate.txt                               ORIG=Y OUR=Y SRC=7 GameServerConfig.cs,GameServerHost.ItemSerial.cs,GameServerHost.cs,IntegrationSelfTest.MonsterRewardGaps.cs,It
+ItemStack                        Item//ItemStack.xml                                    ORIG=Y OUR=- SRC=0 
+ItemValue                        Item//ItemValue.txt                                    ORIG=Y OUR=Y SRC=8 DataAudit.cs,GameServerConfig.cs,GameServerHost.cs,IntegrationSelfTest.cs,ItemRepairFlow.cs,ItemValueTable.cs,
+JewelOfHarmonyOption             Item//JewelOfHarmony - Settings//JewelOfHarmonyOption.txt ORIG=Y OUR=- SRC=0 
+JewelOfHarmonyType               Item//JewelOfHarmony - Settings//JewelOfHarmonyType.txt ORIG=Y OUR=- SRC=0 
+HarmonyRefinement                Item//JewelOfHarmony - Settings//HarmonyRefinementOption.xml ORIG=Y OUR=- SRC=0 
+LuckyItem                        Item//Lucky Item - Settings//LuckySystem.xml           ORIG=Y OUR=- SRC=0 
+MuunOption                       Item//Muun - Settings//MuunOption.xml                  ORIG=Y OUR=- SRC=0 
+MuunInfo                         Item//Muun - Settings//MuunInfo.xml                    ORIG=Y OUR=Y SRC=7 DataAudit.cs,GameServerConfig.cs,GameServerHost.cs,InventoryLedger.cs,MuServer.GameServer.csproj,MuunInfoTable
+MuunAddOption                    Item//Muun - Settings//MuunAddOption.xml               ORIG=Y OUR=- SRC=0 
+MuunExchange                     Item//Muun - Settings//MuunExchange.txt                ORIG=Y OUR=- SRC=0 
+PentagramOption                  Item//Pentagram - Settings//PentagramOption.xml        ORIG=Y OUR=- SRC=0 
+PentagramJewelOption             Item//Pentagram - Settings//PentagramJewelOption.xml   ORIG=Y OUR=- SRC=0 
+PentagramJewelMixRate            Item//Pentagram - Settings//PentagramJewelMixRate.txt  ORIG=Y OUR=- SRC=0 
+SetItemOption                    Item//SetItem - Settings//SetItemOption.xml            ORIG=Y OUR=- SRC=0 
+SetItemType                      Item//SetItem - Settings//SetItemType.xml              ORIG=Y OUR=Y SRC=6 DataAudit.cs,GameServerConfig.cs,ItemDurability.cs,ItemSetTypeTable.cs,MuServer.GameServer.csproj,SelfTest.cs
+SocketItemOption                 Item//Socket - Settings//SocketItemOption.xml          ORIG=Y OUR=- SRC=0 
+SocketItemType                   Item//Socket - Settings//SocketItemType.xml            ORIG=Y OUR=- SRC=0 
+ElementalItemRefinemenMixRate    Item//ElementalItemRefinemen - Settings//ElementalItemRefinemenMixRate.xml ORIG=Y OUR=- SRC=0 
+ItemDecomposition                Item//ItemDecomposition - Settings//ItemDecomposition.xml ORIG=Y OUR=- SRC=0 
+MasteryItem                      Item//Mastery - Settings//MasteryItem.txt              ORIG=Y OUR=- SRC=0 
+MasteryItemOption                Item//Mastery - Settings//MasteryOption.xml            ORIG=Y OUR=- SRC=0 
+MasteryItemOptionRate            Item//Mastery - Settings//MasteryOptionRate.xml        ORIG=Y OUR=- SRC=0 
+MasteryChangeItemOption          Item//Mastery - Settings//MasteryChangeOption.xml      ORIG=Y OUR=- SRC=0 
+MasteryItemMix                   Item//Mastery - Settings//MasteryItemMix.xml           ORIG=Y OUR=- SRC=0 
+SocketSystemCombinationMix       Item//SocketSystemCombination - Settings//SocketSystemCombinationMix.xml ORIG=Y OUR=- SRC=0 
+SocketSystemCombinationUpgrade   Item//SocketSystemCombination - Settings//SocketSystemCombinationMixUpgrade.xml ORIG=Y OUR=- SRC=0 
+MagicStone                       Item//MagicStone.txt                                   ORIG=Y OUR=- SRC=0 
+WingAttribute                    Item//WingAttribute.txt                                ORIG=Y OUR=- SRC=0 
+MonsterSoulConverter             Item//MonsterSoulConverter//MonsterSoulConversion.txt  ORIG=Y OUR=- SRC=0 
+MonsterSoulConverterMission      Item//MonsterSoulConverter//MonsterSoulConversionMissionInfo.txt ORIG=Y OUR=- SRC=0 
+EarringSystem                    Item//EarringItemOption.txt                            ORIG=Y OUR=- SRC=0 
+PeriodExtendableItem             Item//PeriodExtendableItem.txt                         ORIG=Y OUR=- SRC=0 
+ItemGradeOption                  Item//ItemGradeOption.xml                              ORIG=Y OUR=- SRC=0 
+GuardianMix                      Item//Guardian - Settings//GuardianMix.txt             ORIG=Y OUR=- SRC=0 
+GuardianOption                   Item//Guardian - Settings//GuardianOption.txt          ORIG=Y OUR=- SRC=0 
+ElementalUpdrade                 Item//ElementalItemRefinemen - Settings//ElementalUpgrade.xml ORIG=Y OUR=- SRC=0 
+ErrtelMastery                    Item//Pentagram - Settings//ErrtelMastery.xml          ORIG=Y OUR=- SRC=0 
+MonsterDropManager               Item//MonsterDropManager//                             ORIG=Y OUR=- SRC=1 <binary/other>
+ItemEquipment                    Item//ItemEquipment.xml                                ORIG=Y OUR=- SRC=0 
+RingDurabilityDecrease           Item//RingDurabilityDecrease.xml                       ORIG=Y OUR=- SRC=0 
+ArchangelUpgrade                 Item//ArchangelUpgrade - Setting//ArchangelUpgradeMix.xml ORIG=Y OUR=- SRC=0 
+ArtifactSystem                   Item//ArtifactSystem - Settings//ArtifactSystem.xml    ORIG=Y OUR=- SRC=0 
+ArtifactSystemFiles              Item//ArtifactSystem - Settings//Files//               ORIG=Y OUR=- SRC=1 <binary/other>
+CollectItemCount                 Item//CollectItemCount.xml                             ORIG=Y OUR=- SRC=0 
+WingExchange                     Item//WingExchange.xml                                 ORIG=Y OUR=- SRC=0 
+GoblinCombination                Item//GoblinCombination - Settings//GoblinCombination.xml ORIG=Y OUR=- SRC=0 
+WingCore                         Item//WingCore.xml                                     ORIG=Y OUR=- SRC=0 
+LegendaryItem                    Item//LegendaryItem.xml                                ORIG=Y OUR=- SRC=0 
+LangManager                      LangManager.xml                                        ORIG=Y OUR=- SRC=0 
+LangManagerParce                 Lang//                                                 ORIG=Y OUR=Y SRC=1 <binary/other>
+MonsterAIAutomata                Monster//AI//MonsterAIAutomata.txt                     ORIG=Y OUR=- SRC=0 
+MonsterAIElement                 Monster//AI//MonsterAIElement.txt                      ORIG=Y OUR=- SRC=0 
+MonsterAIGroup                   Monster//AI//MonsterAIGroup.txt                        ORIG=Y OUR=- SRC=0 
+MonsterAIRule                    Monster//AI//MonsterAIRule.txt                         ORIG=Y OUR=- SRC=0 
+MonsterAIUnit                    Monster//AI//MonsterAIUnit.txt                         ORIG=Y OUR=- SRC=0 
+Monster                          Monster//Monster.xml                                   ORIG=Y OUR=Y SRC=5 DataAudit.cs,GameServerConfig.cs,GameServerInfo - Common.dat.example,IntegrationSelfTest.PartyExperience.cs,Se
+MonsterManager                   Monster//MonsterManager.txt                            ORIG=Y OUR=- SRC=0 
+KanturuMonsterSetBase            Monster//MonsterSetBase//KanturuMonsterSetBase.txt     ORIG=Y OUR=- SRC=0 
+MonsterSetBaseParce              Monster//MonsterSetBase//                              ORIG=Y OUR=Y SRC=1 <binary/other>
+MonsterSetBase                   Monster//MonsterSetBase.txt                            ORIG=- OUR=- SRC=0 
+MonsterSetBaseCS                 Monster//MonsterSetBaseCS.txt                          ORIG=- OUR=- SRC=0 
+MonsterSkillElement              Monster//Skill//MonsterSkillElement.txt                ORIG=Y OUR=- SRC=0 
+MonsterSkillUnit                 Monster//Skill//MonsterSkillUnit.txt                   ORIG=Y OUR=- SRC=0 
+MonsterSkill                     Monster//Skill//MonsterSkill.txt                       ORIG=Y OUR=- SRC=0 
+BackSpining                      Monster//BackSpining.txt                               ORIG=Y OUR=- SRC=0 
+EliteMonster                     Monster//EliteMonster.txt                              ORIG=Y OUR=- SRC=0 
+Gate                             Move//Gate.xml                                         ORIG=Y OUR=Y SRC=5 DataAudit.cs,GameServerConfig.cs,MuServer.GameServer.csproj,SelfTest.cs,TeleportTables.cs
+Move                             Move//Move.txt                                         ORIG=Y OUR=Y SRC=5 DataAudit.cs,GameServerConfig.cs,MuServer.GameServer.csproj,SelfTest.cs,TeleportTables.cs
+MoveSummon                       Move//MoveSummon.txt                                   ORIG=Y OUR=- SRC=0 
+FreeChannelSwitch                Move//FreeChannelSwitch.xml                            ORIG=Y OUR=- SRC=0 
+MapAttribute                     Move//MapAttribute.xml                                 ORIG=Y OUR=Y SRC=7 DataAudit.cs,GameServerConfig.cs,GameServerHost.cs,IntegrationSelfTest.PartyExperience.cs,MapCollisionTables.c
+Quest                            Quest//Quest.xml                                       ORIG=Y OUR=Y SRC=6 GameServerConfig.cs,IntegrationSelfTest.cs,MuServer.GameServer.csproj,QuestProtocol.cs,QuestTable.cs,SelfTest.
+QuestObjective                   Quest//QuestObjective.txt                              ORIG=Y OUR=Y SRC=7 GameServerConfig.cs,IntegrationSelfTest.cs,MuServer.GameServer.csproj,QuestObjectiveTable.cs,QuestProgressTabl
+QuestReward                      Quest//QuestReward.xml                                 ORIG=Y OUR=Y SRC=5 GameServerConfig.cs,GameServerHost.cs,MuServer.GameServer.csproj,QuestRewardTable.cs,SelfTest.cs
+QuestWorld                       QuestWorld//QuestWorld.txt                             ORIG=- OUR=- SRC=0 
+QuestWorldObjective              QuestWorld//QuestWorldObjective.txt                    ORIG=- OUR=- SRC=0 
+QuestWorldReward                 QuestWorld//QuestWorldReward.txt                       ORIG=- OUR=- SRC=0 
+QuestGuide                       QuestGuide//QuestGuide.txt                             ORIG=Y OUR=- SRC=0 
+Quest4Th                         Quest//Quest4Th.xml                                    ORIG=Y OUR=- SRC=0 
+MUQuest                          MuQuest//MuQuest.xml                                   ORIG=Y OUR=- SRC=0 
+QuestInstanceManager             Quest//QuestInstanceManager.xml                        ORIG=Y OUR=- SRC=0 
+PcPoint                          PcPoint.txt                                            ORIG=- OUR=- SRC=0 
+ShopManager                      ShopManager.txt                                        ORIG=Y OUR=- SRC=0 
+ShopManagerParce                 Shop//                                                 ORIG=Y OUR=- SRC=1 <binary/other>
+RuudShop                         ShopRuud//RuudShop.txt                                 ORIG=Y OUR=- SRC=0 
+SkillElect                       Skill//SkillElect.hit                                  ORIG=Y OUR=- SRC=1 <binary/other>
+Skill                            Skill//Skill.xml                                       ORIG=Y OUR=Y SRC=9 DataAudit.cs,GameObjectSkillRecordTable.cs,GameObjectSkillTables.cs,GameServerConfig.cs,GameServerHost.cs,MuSe
+Formula                          Skill//Formula.txt                                     ORIG=Y OUR=Y SRC=12 DataAudit.cs,EnhanceSkillPassiveProtocol.cs,EnhanceSkillTreePassiveXmlLoader.cs,EnhanceSkillTreeXmlLoader.cs,E
+MasterSkillTree                  Skill//MasterSkillTree.xml                             ORIG=Y OUR=Y SRC=6 DataAudit.cs,GameServerConfig.cs,GameServerHost.cs,MuServer.GameServer.csproj,SelfTest.cs,SkillTableXmlLoader.
+SkillRequiere                    Skill//SkillRequire.txt                                ORIG=Y OUR=- SRC=0 
+EnhanceSkillTree                 Skill//EnhanceSkillTree//EnhanceSkillTree.xml          ORIG=Y OUR=- SRC=5 DataAudit.cs,EnhanceSkillTreeXmlLoader.cs,GameServerConfig.cs,MuServer.GameServer.csproj,SelfTest.cs
+EnhanceSkillTreePassive          Skill//EnhanceSkillTree//EnhanceSkillTreePassive.xml   ORIG=Y OUR=Y SRC=5 DataAudit.cs,EnhanceSkillTreePassiveXmlLoader.cs,GameServerConfig.cs,MuServer.GameServer.csproj,SelfTest.cs
+EnhanceSkillTreeMagicField       Skill//EnhanceSkillTree//EnhanceSkillTreeMagicField.xml ORIG=Y OUR=Y SRC=5 DataAudit.cs,GameServerConfig.cs,MagicFieldXmlLoader.cs,MuServer.GameServer.csproj,SelfTest.cs
+SkillDamageReduction             Skill//SkillDamageReduction.xml                        ORIG=Y OUR=- SRC=0 
+AbilityEnhancementBook           Skill//AbilityEnhancementCore//AbilityParticleBook.xml ORIG=Y OUR=- SRC=0 
+AbilityEnhancementLevelUP        Skill//AbilityEnhancementCore//AbilityLevelUP.xml      ORIG=Y OUR=- SRC=0 
+AbilityEnhancementLevelReduction Skill//AbilityEnhancementCore//AbilityReduction.xml    ORIG=Y OUR=- SRC=0 
+AbilityEnhancementOption         Skill//AbilityEnhancementCore//AbilityOption.xml       ORIG=Y OUR=- SRC=0 
+AbilityEnhancementAddOption      Skill//AbilityEnhancementCore//AbilityAddOption.xml    ORIG=Y OUR=- SRC=0 
+AbilityEnhancementSkill          Skill//AbilityEnhancementCore//AbilityParticleSkill.xml ORIG=Y OUR=- SRC=0 
+AbilityEnhancementCore           Skill//AbilityEnhancementCore//AbilityEnhancementCore.xml ORIG=- OUR=- SRC=0 
+ConfusionStone                   Skill//ConfusionStone.xml                              ORIG=Y OUR=- SRC=0 
+SkillAttackPattern               Skill//SkillAttackPattern.xml                          ORIG=Y OUR=- SRC=0 
+ExperienceTable                  Util//ExperienceTable.txt                              ORIG=Y OUR=- SRC=0 
+Filter                           Util//Filter.txt                                       ORIG=Y OUR=- SRC=0 
+GameMaster                       Util//GameMaster.txt                                   ORIG=Y OUR=Y SRC=7 ChatProtocol.cs,GameServerConfig.cs,IntegrationSelfTest.Chat.cs,IntegrationSelfTest.ChatDataServer.cs,Integrat
+Notice                           Util//Notice.txt                                       ORIG=Y OUR=- SRC=0 
+ResetTable                       Util//ResetTable.txt                                   ORIG=Y OUR=- SRC=0 
+LuaDefine                        Scripts//%s                                            ORIG=- OUR=- SRC=1 <binary/other>
+LuaDefineQuest                   //Scripts//Quest//%s                                   ORIG=- OUR=- SRC=1 <binary/other>
+LuaSkill                         Scripts//LuaCalc//Skill//SkillDamageCalc.lua           ORIG=Y OUR=Y SRC=1 <binary/other>
+LuaCharacter                     Scripts//LuaCalc//Character//CharacterCalc.lua         ORIG=Y OUR=Y SRC=1 <binary/other>
+LuaScript                        Scripts//LuaScript//ScriptMain.lua                     ORIG=Y OUR=Y SRC=1 <binary/other>
+LuaScriptParce                   Scripts//%s                                            ORIG=- OUR=- SRC=1 <binary/other>
+
+== keys whose file is absent in ORIGINAL Data (path relative/other root) == 25
+    Mix.bmd
+    Text(kor).xml
+    Custom//CustomMuAds.txt
+    Custom//CustomRing.txt
+    Custom//CustomNpc.txt
+    Custom//GainGPOnline.txt
+    Custom//CustomMonsterResistance.xml
+    Custom//CustomJewelUpgradeSystem.xml
+    Custom//CustomRewards.xml
+    Monster//MonsterReturnExeptionList.txt
+    Custom//CustomSetItemDropException.xml
+    Custom//QuestWindows.xml
+    Event//DngPvp.dat
+    Event//EventTimmer.dat
+    Event//CustomDungeonLeagueEvent.xml
+    Monster//MonsterSetBase.txt
+    Monster//MonsterSetBaseCS.txt
+    QuestWorld//QuestWorld.txt
+    QuestWorld//QuestWorldObjective.txt
+    QuestWorld//QuestWorldReward.txt
+    PcPoint.txt
+    Skill//AbilityEnhancementCore//AbilityEnhancementCore.xml
+    Scripts//%s
+    //Scripts//Quest//%s
+    Scripts//%s
+== keys whose file is absent in OUR Data == 204
+== keys with NO source reference == 192

@@ -1,0 +1,52 @@
+============================================================================
+### 0x1401b5070   (shard: shard_010.json)   长度 1098
+============================================================================
+__int64 __fastcall sub_1401B5070(__int64 a1, unsigned int n0x6590)
+{
+  __int64 n0x6590_1; // rdi
+  unsigned int v3; // ebx
+  __int64 v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rax
+
+  n0x6590_1 = (int)n0x6590;
+  if ( n0x6590 <= 0x658F && (a1 = (__int64)*(&qword_14A0FAE30 + (int)n0x6590 + 1), *(_DWORD *)(a1 + 24) == 3) )
+  {
+    if ( Str2[0] )
+    {
+      if ( !j_strcmp((const char *)(a1 + 712), Str2) )
+        return 0;
+      v3 = dword_14089D450;
+      v4 = (__int64)*(&qword_14A0FAE30 + n0x6590_1 + 1);
+    }
+    else
+    {
+      v3 = dword_14089D450;
+      v4 = (__int64)*(&qword_14A0FAE30 + (int)n0x6590 + 1);
+    }
+  }
+  else
+  {
+    v3 = dword_14089D450;
+    if ( n0x6590 >= 0x6590 )
+      return v3;
+    v4 = (__int64)*(&qword_14A0FAE30 + (int)n0x6590 + 1);
+    if ( *(_DWORD *)(v4 + 24) != 3 )
+      return v3;
+  }
+  if ( Str2[0] )
+  {
+    v5 = *(_QWORD *)(v4 + 704);
+    if ( v5 )
+    {
+      v6 = sub_1404A2330(a1, *(unsigned int *)(v5 + 1832));
+      if ( v6 )
+      {
+        if ( !j_strcmp((const char *)(v6 + 20), Str2) )
+          return 0;
+      }
+    }
+  }
+  return v3;
+}
+

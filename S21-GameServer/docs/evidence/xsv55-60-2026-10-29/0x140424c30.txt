@@ -1,0 +1,124 @@
+__int64 __fastcall sub_140424C30(__int64 ***a1, unsigned int *a2)
+{
+  __int64 v2; // rbx
+  bool v5; // zf
+  unsigned __int16 n0xB_1; // r9
+  __int64 **i_3; // r11
+  __int64 *i_1; // rax
+  __int128 v9; // xmm1
+  __int128 n0xB; // xmm2
+  __m128i v11; // xmm3
+  __int128 v12; // xmm0
+  __int128 v13; // xmm1
+  __int128 v14; // xmm0
+  __int128 v15; // xmm1
+  __int128 v16; // xmm0
+  __int128 v17; // xmm1
+  __int128 v18; // xmm0
+  __int128 v19; // xmm1
+  __int128 v20; // xmm0
+  __int128 v21; // xmm1
+  int v22; // xmm3_4^4
+  __int64 *i; // rcx
+  __int64 *i_2; // rdx
+  __int16 *v25; // rcx
+  __int64 v26; // rdx
+  _OWORD v27[11]; // [rsp+50h] [rbp-B0h]
+  __int64 v28; // [rsp+100h] [rbp+0h]
+  int n1358301377; // [rsp+128h] [rbp+28h] BYREF
+  __int16 v30; // [rsp+12Ch] [rbp+2Ch]
+  char v31; // [rsp+12Eh] [rbp+2Eh]
+  char v32; // [rsp+12Fh] [rbp+2Fh]
+
+  v2 = *((_QWORD *)a2 + 293);
+  if ( !v2 )
+    // "[GCQuestGuideActiveQuestStatusSend] lpObj->m_QuestGuideInfo == NULL"
+    return sub_1404B48B0(1, aGcquestguideac);
+  v5 = *((_BYTE *)a2 + 2352) == 0;
+  n1358301377 = 1358301377;
+  if ( !v5 )
+  {
+    n0xB_1 = *(_WORD *)v2;
+    if ( (*(_WORD *)v2 == 0xFFFF || *(_BYTE *)(v2 + 4) != 1) && *(_BYTE *)(v2 + 4) != 2 )
+    {
+      i_3 = *a1;
+      i_1 = **a1;
+      if ( i_1 != (__int64 *)*a1 )
+      {
+        do
+        {
+          v9 = *((_OWORD *)i_1 + 5);
+          v28 = i_1[32];
+          n0xB = *((_OWORD *)i_1 + 2);
+          v11 = *((__m128i *)i_1 + 3);
+          v12 = *((_OWORD *)i_1 + 6);
+          v27[0] = v9;
+          v13 = *((_OWORD *)i_1 + 7);
+          v27[1] = v12;
+          v14 = *((_OWORD *)i_1 + 8);
+          v27[2] = v13;
+          v15 = *((_OWORD *)i_1 + 9);
+          v27[3] = v14;
+          v16 = *((_OWORD *)i_1 + 10);
+          v27[4] = v15;
+          v17 = *((_OWORD *)i_1 + 11);
+          v27[5] = v16;
+          v18 = *((_OWORD *)i_1 + 12);
+          v27[6] = v17;
+          v19 = *((_OWORD *)i_1 + 13);
+          v27[7] = v18;
+          v20 = *((_OWORD *)i_1 + 14);
+          v27[8] = v19;
+          v21 = *((_OWORD *)i_1 + 15);
+          v27[9] = v20;
+          v27[10] = v21;
+          if ( (unsigned __int16)n0xB >= 0xBu )
+          {
+            v22 = _mm_srli_si128(v11, 8).m128i_i32[1];
+            if ( (v22 == -1 || v22 <= (int)(a2[481] + *((__int16 *)a2 + 92)))
+              && *((_DWORD *)v27 + *((unsigned __int16 *)a2 + 90) + 1)
+              && (n0xB_1 == 0xFFFF || n0xB_1 < (unsigned __int16)n0xB) )
+            {
+              *(_WORD *)v2 = n0xB;
+              *(_WORD *)(*((_QWORD *)a2 + 293) + 2LL) = 0;
+              *(_BYTE *)(*((_QWORD *)a2 + 293) + 4LL) = 1;
+              break;
+            }
+          }
+          i = (__int64 *)i_1[2];
+          if ( *((_BYTE *)i + 25) )
+          {
+            for ( i = (__int64 *)i_1[1]; !*((_BYTE *)i + 25); i = (__int64 *)i[1] )
+            {
+              if ( i_1 != (__int64 *)i[2] )
+                break;
+              i_1 = i;
+            }
+          }
+          else
+          {
+            i_2 = (__int64 *)*i;
+            if ( !*(_BYTE *)(*i + 25) )
+            {
+              do
+              {
+                i_1 = i_2;
+                i_2 = (__int64 *)*i_2;
+              }
+              while ( !*((_BYTE *)i_2 + 25) );
+              continue;
+            }
+          }
+          i_1 = i;
+        }
+        while ( i_1 != (__int64 *)i_3 );
+      }
+    }
+  }
+  v25 = *((__int16 **)a2 + 293);
+  v26 = *a2;
+  v30 = *v25;
+  v31 = *((_BYTE *)v25 + 2);
+  v32 = *((_BYTE *)v25 + 4);
+  return sub_14048E280(v25, v26, &n1358301377, 8);
+}

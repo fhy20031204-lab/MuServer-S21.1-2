@@ -1,0 +1,40 @@
+0x140450670  or       eax, 0x3906e3
+0x140450675  call     qword ptr [rip + 0xc4b95]
+0x14045067B  mov      dword ptr [rdi + 0xefdc], eax
+0x140450681  mov      r9, r14
+0x140450684  xor      r8d, r8d
+0x140450687  lea      rdx, [rip + 0x39e042]
+0x14045068E  lea      rcx, [rip + 0x3906c3]
+0x140450695  call     qword ptr [rip + 0xc4b75]
+0x14045069B  mov      dword ptr [rdi + 0xfdbc], eax
+0x1404506A1  mov      edx, 0x99
+0x1404506A6  lea      rcx, [rip + 0x423b593]
+0x1404506AD  call     0x1404e2140
+0x1404506B2  cmp      al, 1
+0x1404506B4  jne      0x140450716
+0x1404506B6  mov      r9, r14
+0x1404506B9  xor      r8d, r8d
+0x1404506BC  lea      rdx, [rip + 0x39e075]
+0x1404506C3  lea      rcx, [rip + 0x39068e]
+0x1404506CA  call     qword ptr [rip + 0xc4b40]
+0x1404506D0  mov      dword ptr [rdi + 0xefe0], eax
+0x1404506D6  mov      r9, r14
+0x1404506D9  xor      r8d, r8d
+0x1404506DC  lea      rdx, [rip + 0x39e035]
+0x1404506E3  lea      rcx, [rip + 0x39066e]
+0x1404506EA  call     qword ptr [rip + 0xc4b20]
+0x1404506F0  mov      dword ptr [rdi + 0xefe4], eax
+0x1404506F6  mov      r9, r14
+0x1404506F9  xor      r8d, r8d
+0x1404506FC  lea      rdx, [rip + 0x39e065]
+0x140450703  lea      rcx, [rip + 0x39064e]
+0x14045070A  call     qword ptr [rip + 0xc4b00]
+0x140450710  mov      dword ptr [rdi + 0xefe8], eax
+0x140450716  mov      r9, r14
+0x140450719  xor      r8d, r8d
+0x14045071C  lea      rdx, [rip + 0x39e035]
+0x140450723  lea      rcx, [rip + 0x39062e]
+0x14045072A  call     qword ptr [rip + 0xc4ae0]
+0x140450730  mov      dword ptr [rdi + 0xefec], eax
+0x140450736  mov      r9, r14
+0x140450739  mov      r8d, 0xa

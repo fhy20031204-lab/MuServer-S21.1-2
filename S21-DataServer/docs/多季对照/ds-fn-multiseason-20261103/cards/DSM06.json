@@ -1,0 +1,266 @@
+{
+ "batch": "DSM06",
+ "our_files": [
+  {
+   "path": "S21-DataServer/src/Handlers/GuildFrames.cs",
+   "abs": "E:\\MU单机\\S20S21服务端逆向\\S21-DataServer\\src\\Handlers\\GuildFrames.cs",
+   "lines": 625,
+   "heads_locate_only": [],
+   "sp": [],
+   "tables": [],
+   "candidates": {
+    "s95": [],
+    "s12": [],
+    "s13": [],
+    "s16": []
+   },
+   "native_refs": [],
+   "functions": [
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildBroadcast31@44",
+     "line": 44,
+     "end_line": 51,
+     "owner": "GuildFrames",
+     "func": "BuildBroadcast31",
+     "kind": "def",
+     "sig": "internal static byte[] BuildBroadcast31(ReadOnlySpan<byte> req)",
+     "body_lines": 7,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildAddMemberFrame@138",
+     "line": 138,
+     "end_line": 160,
+     "owner": "GuildFrames",
+     "func": "BuildAddMemberFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildAddMemberFrame(ReadOnlySpan<byte> req, byte result, ushort recordCode, bool origin = true)",
+     "body_lines": 21,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildSnapshotFrame@163",
+     "line": 163,
+     "end_line": 189,
+     "owner": "GuildFrames",
+     "func": "BuildGuildSnapshotFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildGuildSnapshotFrame(GuildRecord guild, string rivalName, IReadOnlyList<(string Name, byte Status, ushort ServerCode)> members)",
+     "body_lines": 25,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildRelationSnapshotFrame@192",
+     "line": 192,
+     "end_line": 206,
+     "owner": "GuildFrames",
+     "func": "BuildGuildRelationSnapshotFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildGuildRelationSnapshotFrame(GuildRecord guild, byte type, IReadOnlyList<int> numbers, bool origin)",
+     "body_lines": 13,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::WriteHeader@208",
+     "line": 208,
+     "end_line": 213,
+     "owner": "GuildFrames",
+     "func": "WriteHeader",
+     "kind": "def",
+     "sig": "private static void WriteHeader(Span<byte> f, byte opcode)",
+     "body_lines": 5,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::WriteFixed@215",
+     "line": 215,
+     "end_line": 221,
+     "owner": "GuildFrames",
+     "func": "WriteFixed",
+     "kind": "def",
+     "sig": "private static void WriteFixed(Span<byte> dst, int offset, string value, int length)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildRelationWriteFrame@245",
+     "line": 245,
+     "end_line": 268,
+     "owner": "GuildFrames",
+     "func": "BuildRelationWriteFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildRelationWriteFrame(ReadOnlySpan<byte> req, byte result, string? guildNameA = null, string? guildNameB = null, bool origin = true)",
+     "body_lines": 21,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildClearRelationFrame@275",
+     "line": 275,
+     "end_line": 294,
+     "owner": "GuildFrames",
+     "func": "BuildClearRelationFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildClearRelationFrame(ReadOnlySpan<byte> req, byte result, bool origin = true)",
+     "body_lines": 19,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildLeaveUnionFrame@303",
+     "line": 303,
+     "end_line": 323,
+     "owner": "GuildFrames",
+     "func": "BuildLeaveUnionFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildLeaveUnionFrame(ReadOnlySpan<byte> req, byte result, bool origin = true)",
+     "body_lines": 20,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildDeleteMemberFrame@365",
+     "line": 365,
+     "end_line": 377,
+     "owner": "GuildFrames",
+     "func": "BuildDeleteMemberFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildDeleteMemberFrame(ReadOnlySpan<byte> req, byte result, bool origin = true)",
+     "body_lines": 12,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateScoreFrame@385",
+     "line": 385,
+     "end_line": 394,
+     "owner": "GuildFrames",
+     "func": "BuildUpdateScoreFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildUpdateScoreFrame(ReadOnlySpan<byte> req)",
+     "body_lines": 9,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUpdateNoticeFrame@405",
+     "line": 405,
+     "end_line": 411,
+     "owner": "GuildFrames",
+     "func": "BuildUpdateNoticeFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildUpdateNoticeFrame(ReadOnlySpan<byte> req)",
+     "body_lines": 6,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberStatusFrame@421",
+     "line": 421,
+     "end_line": 437,
+     "owner": "GuildFrames",
+     "func": "BuildMemberStatusFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildMemberStatusFrame(ReadOnlySpan<byte> req, byte result, bool origin = true)",
+     "body_lines": 16,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildGuildTypeFrame@446",
+     "line": 446,
+     "end_line": 459,
+     "owner": "GuildFrames",
+     "func": "BuildGuildTypeFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildGuildTypeFrame(ReadOnlySpan<byte> req, byte result, bool origin = true)",
+     "body_lines": 13,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildRelay88Frame@470",
+     "line": 470,
+     "end_line": 478,
+     "owner": "GuildFrames",
+     "func": "BuildRelay88Frame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildRelay88Frame(ReadOnlySpan<byte> req, byte tag7)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberGuildFrame@492",
+     "line": 492,
+     "end_line": 501,
+     "owner": "GuildFrames",
+     "func": "BuildMemberGuildFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildMemberGuildFrame(string guildName, ReadOnlySpan<byte> req, byte memberStatus, byte guildType, byte nameCode)",
+     "body_lines": 8,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildMemberGuildFrame@504",
+     "line": 504,
+     "end_line": 516,
+     "owner": "GuildFrames",
+     "func": "BuildMemberGuildFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildMemberGuildFrame(string guildName, string memberName, byte memberStatus, byte guildType, byte nameCode)",
+     "body_lines": 11,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames.UnionInfoRow::UnionInfoRow@522",
+     "line": 522,
+     "end_line": 522,
+     "owner": "GuildFrames.UnionInfoRow",
+     "func": "UnionInfoRow",
+     "kind": "decl",
+     "sig": "internal readonly UnionInfoRow(byte MemberCount, ReadOnlyMemory<byte> Mark, string Name)",
+     "body_lines": 0,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::BuildUnionInfoFrame@547",
+     "line": 547,
+     "end_line": 571,
+     "owner": "GuildFrames",
+     "func": "BuildUnionInfoFrame",
+     "kind": "def",
+     "sig": "internal static byte[] BuildUnionInfoFrame(ReadOnlySpan<byte> req, bool found, bool rivalBackRef, IReadOnlyList<UnionInfoRow> rows, int collected)",
+     "body_lines": 23,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::NewFrame@593",
+     "line": 593,
+     "end_line": 604,
+     "owner": "GuildFrames",
+     "func": "NewFrame",
+     "kind": "def",
+     "sig": "private static byte[] NewFrame(int length, byte tag7, byte sub = 0x00)",
+     "body_lines": 11,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyMark@607",
+     "line": 607,
+     "end_line": 611,
+     "owner": "GuildFrames",
+     "func": "CopyMark",
+     "kind": "def",
+     "sig": "private static void CopyMark(ReadOnlyMemory<byte> mark, byte[] dst, int dstOff, int len)",
+     "body_lines": 4,
+     "note": ""
+    },
+    {
+     "key": "S21-DataServer/src/Handlers/GuildFrames.cs::GuildFrames::CopyName@614",
+     "line": 614,
+     "end_line": 619,
+     "owner": "GuildFrames",
+     "func": "CopyName",
+     "kind": "def",
+     "sig": "private static void CopyName(string text, byte[] dst, int dstOff, int len)",
+     "body_lines": 5,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "rule": "判据=功能与结构；内码/寄存器值不作对应依据（head 仅为定位提示）",
+ "function_count": 22
+}

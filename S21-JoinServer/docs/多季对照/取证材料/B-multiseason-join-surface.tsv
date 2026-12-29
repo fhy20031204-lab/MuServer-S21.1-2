@@ -1,0 +1,86 @@
+﻿赛季	功能域	子项	证据(file:line)	职责一句话	关键细节	独立源计数
+S16	链路握手	GS→JS 上线注册（带端口/IP/类型）	参考-S16-Legend/LoginServer/AuthSocket.cpp:93	GS 连上 JS 后第一包上报自身监听端口、IP、flag、type	head=HEADCODE_LOGIN_SERVER_CONNECT(枚举值0)，结构 GAMESERVER_CONNECT{CUSTOM_PACKET_HEAD h; uint16 port; char ip[16]; uint8 flag; uint8 type}（Common/LoginServerPacket.h:37）；JS 收到后 ServerOpen 并原包回送 ack	3
+S16	链路握手	上线注册应答/就绪	参考-S16-Legend/LoginServer/AuthSocket.cpp:101	JS 把 CONNECT 原样回发，GS 收到即认为 JS 就绪	GS 侧处理 参考-S16-Legend/Game/AuthServer.cpp:5，收到后 HandleHeadcodeOnConnect 补报本机在线账号	3
+S16	链路握手	负载上报（在线人数百分比）	参考-S16-Legend/LoginServer/AuthSocket.cpp:105	GS 周期上报负载百分比与 flag/type	head=HEADCODE_LOGIN_SERVER_PERCENT(枚举值1)，GAMESERVER_USER_PERCENT{head; uint8 percent; uint8 flag; uint8 type}（Common/LoginServerPacket.h:56）；服务端 ServerSetInfo 写 server_map	3
+S16	链路握手	网络监听端口配置	参考-S16-Legend/LoginServer/Main.cpp:73	JS 自己监听 LoginNetwork.Port，只接受 GS 连接	StartNetwork 读 LoginNetwork.BindIP/Port；无面向玩家的服务器列表应答，故不是 ConnectServer	-
+S16	账号登录	账号密码校验请求	参考-S16-Legend/LoginServer/AuthSocket.cpp:119	GS 把账号/密码/IP/MAC/磁盘序列号交给 JS 校验	head=HEADCODE_LOGIN_SERVER_ACCOUNT_LOGIN(枚举值3)，ACCOUNT_LOGIN_REQUEST{head;uint16 entry;uint32 ms_time;char account[11];char password[21];char ip[16];char mac[13];uint32 disk_serial;uint32 account_id;uint8 autologin}（Common/LoginServerPacket.h:72）；入队 sLoginQueue->Queue	3
+S16	账号登录	登录结果回执	参考-S16-Legend/LoginServer/LoginQueue.cpp:90	JS 用同一 head 回 ACCOUNT_LOGIN_RESULT	结果码枚举 Common/Common.h:267..274：SUCCESS/WRONG_ACCOUNT/ONLINE/MAX_USER/BANNED/WRONG_SERIAL/ERROR/THREE_TIMES；发送点 LoginQueue.cpp:297	3
+S16	账号登录	三重失败封号	参考-S16-Legend/LoginServer/LoginQueue.cpp:206	同账号连续错密码达阈值返回 LOGIN_RESULT_THREE_TIMES	超限后 GS 侧 IOCP.CloseClient；S9.5 对应实现见 SProtocol.cpp:223-226（LoginMsgCount>3 → result=8）	3
+S16	账号登录	在线互斥（重复登录拦截）	参考-S16-Legend/LoginServer/LoginQueue.cpp:183	已在线的账号再登录返回 LOGIN_RESULT_ONLINE，并向同组 GS 广播 ACCOUNT_KICK type=1	踢人广播 LoginQueue.cpp:253-256；GS 侧处理 参考-S16-Legend/Game/AuthServer.cpp:9	3
+S16	账号登录	断线重连批量恢复	参考-S16-Legend/LoginServer/AuthSocket.cpp:112	GS 重连 JS 后把本机所有已登录账号批量重报给 JS	head=HEADCODE_LOGIN_SERVER_ACCOUNT_RECONNECT(枚举值2)，ACCOUNT_RECONNECT{head;account_id;account;ip;mac;security_code;facebook_status;start_server;golden_channel;disk_serial;authorized}（Common/LoginServerPacket.h:270）；GS 侧构造 Game/AuthServer.cpp:74-101	1
+S16	账号登录	账号下线通知	参考-S16-Legend/LoginServer/AuthSocket.cpp:136	GS 通知 JS 某账号已下线，JS 从 account_logged_map 移除	head=HEADCODE_LOGIN_SERVER_ACCOUNT_LOGOUT(枚举值4)，ACCOUNT_LOGOUT{head;uint32 account_id}（Common/LoginServerPacket.h:129）；调用 sLoginQueue->DisconnectAccount	3
+S16	换服/跨服	换服请求（目标服/世界/坐标）	参考-S16-Legend/LoginServer/AuthSocket.cpp:143	JS 校验账号当前服、目标服在线且未满后签发 4 段随机 auth code	head=HEADCODE_LOGIN_SERVER_ACCOUNT_SERVER_MOVE(枚举值5)，ACCOUNT_SERVER_MOVE_REQUEST{head; ACCOUNT_SERVER_MOVE_DATA data; uint8 channel_change}；失败码 2=目标离线 3=数据不符 4=已在移动 5=目标满员（AuthSocket.cpp:159/166/173/188/195）	3
+S16	换服/跨服	换服应答（目标 IP:Port + 4 段 auth）	参考-S16-Legend/LoginServer/AuthSocket.cpp:200	把目标服务器实际 IP/端口与 4 段授权码回给源 GS	ACCOUNT_SERVER_MOVE_RESULT{head;data;uint8 result;int32 auth[4];uint16 dest_port;char dest_ip[17]}（Common/LoginServerPacket.h:173）；auth 三段区间随机生成 AuthSocket.cpp:150-153	3
+S16	换服/跨服	目标服鉴权请求（4 段 auth 回传）	参考-S16-Legend/LoginServer/AuthSocket.cpp:222	目标 GS 带 4 段 auth 回来换取账号资料	head=HEADCODE_LOGIN_SERVER_ACCOUNT_SERVER_AUTH(枚举值6)，ACCOUNT_SERVER_MOVE_AUTH{head;uint16 index;char account[11];char name[11];int32 auth[4]}（Common/LoginServerPacket.h:195）	3
+S16	换服/跨服	目标服鉴权应答（返回账号资料）	参考-S16-Legend/LoginServer/AuthSocket.cpp:248	逐段比对 auth 后回 start_server/world/x/y/security_code/mac/disk_serial	失败码 1=账号不存在 2=离线或未在移动 3=服务器不符 4=auth 不匹配（AuthSocket.cpp:236/243/253/263）；成功分支 268-293	3
+S16	换服/跨服	目标服可用性/满载判定（实现侧）	参考-S16-Legend/LoginServer/ServerList.cpp:95	按 world 归属与在线人数挑目标服	IsServerOnlineAndFree（percent<100 且非 SERVER_FLAG_DISABLED）；CheckDestServer 在 ServerList.cpp:128 做世界归属回退	1
+S16	踢人/封禁	踢人/强制下线下发	参考-S16-Legend/LoginServer/AuthSocket.cpp:296	清本组在线表并向同组所有 GS 广播	head=HEADCODE_LOGIN_SERVER_ACCOUNT_KICK(枚举值7)，ACCOUNT_KICK{head;uint32 account_id;uint8 type}（Common/LoginServerPacket.h:256）；广播 sAuthSocketMgr.SendPacketAll(AuthSocket.cpp:302)	3
+S16	踢人/封禁	封禁 IP/MAC/序列号并全网广播	参考-S16-Legend/LoginServer/AuthSocket.cpp:305	把 IP/MAC/磁盘序列号加入封禁并向同组 GS 广播	head=HEADCODE_LOGIN_SERVER_COMPLETE_BAN(枚举值9)，ACCOUNT_COMPLETE_BAN{head;char ip[16];char mac[13];uint32 disk_serial;uint8 type}（Common/LoginServerPacket.h:314）	3
+S16	安全校验	HWID/磁盘序列号授权校验	参考-S16-Legend/LoginServer/AuthSocket.cpp:314	GS 上报授权成功/失败，失败累计达阈值则踢人并写库	warning=0 写 QUERY_LOGIN_ACCOUNTS_VALIDATION_INSERT 且 SetAuthorized(true)；warning=1 走 IncreaseWrongAccountAuthorization 超限回 ACCOUNT_KICK（AuthSocket.cpp:327-342）	3
+S16	运维推送	连接类型落库	参考-S16-Legend/LoginServer/AuthSocket.cpp:364	把账号本次连接类型写回 login 库	head=HEADCODE_LOGIN_SERVER_ACCOUNT_TYPE(枚举值11)，SL_ACCOUNT_CONNECT_TYPE{head;uint8 type;uint32 account_id}；SQL QUERY_LOGIN_ACCOUNT_TYPE_UPDATE	1
+S16	排队/负载	登录排队器	参考-S16-Legend/LoginServer/LoginQueue.h:103	独立队列 + 100ms 定时器驱动的登录请求串行化	Main.cpp:64 设 WUPDATE_QUEUE=100，Main.cpp:100-105 调 sLoginQueue->Update；队列 LockedQueue<LoginDataPtr>（LoginQueue.h:134）	1
+S9.5	链路握手	GS→JS 上线注册	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:103	connect 成功后立即发 0x00 上报监听端口/类型/服名/ServerCode	C1 帧 head=0x00，SDHP_SERVERINFO{head;WORD Port;BYTE Type;char ServerName[];WORD ServerCode;BYTE ServerVIP;BYTE MaxHWIDUseCount}；发送点 SProtocol.cpp:117（函数 GJServerLogin）	3
+S9.5	链路握手	上线注册应答/就绪	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:122	收到 0x00 且 Result!=false 才 JoinServerConnected=TRUE 并放行开服	JGServerLoginResult 内 JoinServerConnected=TRUE; gServerReady++（SProtocol.cpp:130-132）	3
+S9.5	链路握手	负载上报（最大/当前在线人数）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:947	GS 周期上报 iMaxUserCount/iCurUserCount	head=0x7C，PMSG_NOTIFY_MAXUSER{head;int iSvrCode;int iMaxUserCount;int iCurUserCount}（SProtocol.cpp:939-945）；发送点 956	3
+S9.5	账号登录	账号密码校验请求（含 HWID/IP）	IGCN-S9.5-完整版/zSources/GameServer/protocol.cpp:2539	玩家点登录后 GS 把 id/pass/HWID/ip 发给 JS	head=0x01，SDHP_IDPASS{head;char Id[10];char Pass[20];short Number;char HWID[100];char IpAddress[17]}（protocol.h:279）；发送点 protocol.cpp:2667（函数 CSPJoinIdPassRequest）	3
+S9.5	账号登录	登录结果回执	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:164	JS 用 0x01 回 SDHP_IDPASSRESULT，GS 据此走 result 分支	SDHP_IDPASSRESULT{head;uint8 result;short Number;char Id[10];int UserNumber;int DBNumber;char JoominNumber[20]}（SProtocol.h:63）；result=3 允许离线挂机顶号（SProtocol.cpp:176-194）、15=物品封禁（215-219）	3
+S9.5	账号登录	三重失败封号	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:223	LoginMsgCount>3 时把 result 改成 8 并强制断连	GS 侧实现：lpMsg->result=8（SProtocol.cpp:225）+ IOCP.CloseClient（235）	3
+S9.5	账号登录	在线互斥（重复登录拦截）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:176	result=3 分支查找同账号在线对象，若处于离线挂机则顶号	gObj[i].m_bOff 为真则 GJSetCharacterInfo + gObjDel 后把 result 改写为 1（SProtocol.cpp:182-190）	3
+S9.5	账号登录	异地/二次登录通知（JS→GS）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:52	JS 主动告知某账号在别处登录	head=0x08，SDHP_OTHERJOINMSG{head;char AccountID[10]}（SProtocol.h:160），处理函数 JGOtherJoin	3
+S9.5	账号登录	登录失败回报（失败原因回抛）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:243	GS 把失败原因回抛给 JS 记账	head=0x02，SDHP_JOINFAIL{head;short Number;char Id[11];int UserNumber;int DBNumber}（SProtocol.h:83）；发送点 SProtocol.cpp:258	2*
+S9.5	账号登录	账号下线通知	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:137	客户端断开时 GS 通知 JS 释放在线占位	head=0x05，SDHP_USERCLOSE_ID{head;char szId[10];char szName[10];unsigned short Level;uint8 DbClass}（SProtocol.h:44）；两处发送 146（仅 Id）与 161（带 Name/Level/DbClass）	3
+S9.5	换服/跨服	换服请求	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:634	GS 请求 JS 帮玩家迁移到另一台 GS	head=0x7A，PMSG_REQ_MAPSVRMOVE{head;int iIndex;char szAccountID[11];char szCharName[11];char szPassword[20];uint8 btSecurityLock;uint32 dwSecurityCode;uint16 wCurMapSvrCode;uint16 wDstMapSvrCode;uint16 wMapNumber;uint8 btX;uint8 btY}（SProtocol.h:316）；发送点 SProtocol.cpp:675	3
+S9.5	换服/跨服	换服应答（4 段 auth + 目标地址）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:693	JS 回 0x7A，iResult==0 时给出目标服地址与 4 段 iJoinAuthCode	PMSG_ANS_MAPSVRMOVE{head;iIndex;szAccountID[11];szCharName[11];wCurMapSvrCode;wDstMapSvrCode;wMapNumber;btX;btY;int iResult;int iJoinAuthCode1..4}（SProtocol.h:340）；GS 用 g_MapServerManager.GetSvrCodeData 换 IP:Port（SProtocol.cpp:733）	3
+S9.5	换服/跨服	目标服鉴权请求（4 段 auth 回传）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:796	目标 GS 带 4 段 auth 回来换取账号资料	head=0x7B，PMSG_REQ_MAPSVRAUTH{head;int iIndex;szAccountID[11];szCharName[11];uint16 wDstMapSvrCode;int iJoinAuthCode1..4}（SProtocol.cpp:783-794）；发送点 SProtocol.cpp:818	3
+S9.5	换服/跨服	目标服鉴权应答	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:821	JS 回 0x7B 带 iResult/iUserNumber/iDBNumber/btBlockCode	case 0 通过并调 gObjSetAccountLogin（SProtocol.cpp:857-871），失败回 0x02 GJPAccountFail（863）	3
+S9.5	踢人/封禁	踢人/强制下线下发（JS→GS）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:48	JS 主动踢某账号，两套 head 复用同一结构	head=0x07 与 0x09 共用 SDHP_BILLKILLUSER{head;char Id[10];short Number;bool ForceDisconnect}（SProtocol.h:140）；处理 GJPUserKillRecv / GJPUserDisconnectRecv	3
+S9.5	踢人/封禁	封禁下发（BlockCode）	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:262	GS 把封号原因回报 JS	head=0x04，SDHP_COMMAND_BLOCK{head;short Number;char Id[11];int UserNumber;int DBNumber;uint8 BlockCode}（SProtocol.h:102）；发送点 SProtocol.cpp:278	3
+S9.5	安全校验	HWID/磁盘序列号校验	IGCN-S9.5-完整版/zSources/GameServer/protocol.h:285	登录请求里带 100 字节 HWID，由 JS 侧做机器码校验	SDHP_IDPASS 的 HWID[100] 字段（protocol.h:285）；GS 侧从客户端 0xF1/0x01 包取出后 memcpy（protocol.cpp:2649）	3
+S9.5	在线状态	匹配库角色信息同步	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:975	角色等级/职业变化时同步给 JS 侧匹配库	head=0x16，SDHP_REQ_UPDATE_MATCHDB_USERCHARACTERS{head;char szId[10];char szName[10];WORD Level;BYTE DbClass}（SProtocol.cpp:966-973）；发送点 985	2*
+S9.5	计费/VIP	点数/计费查询请求	IGCN-S9.5-完整版/zSources/GameServer/protocol.cpp:2684	选角完成后 GS 向 JS 查计费信息	head=0x06，SDHP_BILLSEARCH{head;char Id[10];short Number}（protocol.cpp:2677 附近）；发送点 protocol.cpp:2692（函数 GCJoinBillCheckSend）	2*
+S9.5	计费/VIP	计费结果回执	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:282	JS 回 0x06 给认证类型/剩余天数/VIP 类型	SDHP_BILLSEARCH_RESULT{head;char Id[10];short Number;uint8 cCertifyType;uint8 PayCode;char EndsDays[12];int EndTime;uint8 cVipType}（SProtocol.h:120）；GS 侧 SetBill + SetVipForUser（SProtocol.cpp:300-305）	2*
+S9.5	计费/VIP	VIP 购买记账	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:1000	商城买 VIP 时通知 JS 记账	head=0xD3，ISHOP_VIP_BUY{head;char AccountID[11];uint8 Type;int Days}；发送点 SProtocol.cpp:1011	2*
+S9.5	运维推送	全服公告	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:84	运营工具通过 JS 把公告推给所有 GS	head=0x40，SDHP_NOTICE{head;char Notice[61]}（SProtocol.h:285）；处理 AllNoticeRecv（SProtocol.cpp:573）	2*
+S9.5	运维推送	指定用户公告	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:88	按账号推送单条公告	head=0x41，SDHP_USER_NOTICE{head;char szId[10];char Notice[61]}（SProtocol.h:300），处理 UserNoticeRecv	2*
+S9.5	运维推送	事件开始/事件控制	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:64	JS 作为运营总线控制 GS 事件开关	head=0x60 SDHP_EVENTSTART{head;uint8 Event}、0x61 SDHP_EVENTCONTROL{head;uint8 Event;uint8 Stat}（分发分支 64/68，结构 SProtocol.h:188/201）	2*
+S9.5	运维推送	选项开关	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:72	JS 下发单字节功能开关	head=0x62 SDHP_OPTIONCONTROL{head;uint8 Option}（SProtocol.h:215）	2*
+S9.5	运维推送	好友邮件中继	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:76	JS 转投好友留言到目标 GS	head=0x63，PMSG_JG_MEMO_SEND（结构在 SProtocol.h:409 被注释掉，只剩分发分支）；处理 JGPSendMail→MngFriendMemoSend（SProtocol.cpp:959-962）	2*
+S9.5	运维推送	爱心活动双向	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:495	GS 上报名单，JS 回中奖结果	发 0x30 SDHP_LOVEHEARTEVENT{head;char Account[10];char Name[10]}（495-507）、0x31 SDHP_LOVEHEARTCREATE{head;x;y;MapNumber}（560-569）；收 0x30 SDHP_LOVEHEARTEVENT_RESULT{head;uint8 Result;char Name[10];int Number}（511）	2*
+S9.5	运维推送	退出码下发	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:60	JS 通知 GS 带退出码关闭	head=0x20，SDHP_EXITMSG{head;uint8 ExitCode[3]}（SProtocol.h:174）	2*
+S9.5	运维推送	挂机摆摊状态上报	IGCN-S9.5-完整版/zSources/GameServer/SProtocol.cpp:988	玩家开摆摊时通知 JS	head=0x80，PMSG_SET_OFFTRADE{head;char szAccountID[11];char szName[11];bool m_bState}（SProtocol.h:389）；发送点 997	2*
+S9.5	链路/传输	客户端 socket 封装（C1/C2 分帧）	IGCN-S9.5-完整版/zSources/GameServer/wsJoinServerCli.cpp:236	同步阻塞 recv + C1(1 字节 len)/C2(2 字节 len) 分帧后回调 wsProtocolCore	DataRecv 在 288-300 解析 C1/C2 头；Connect 32-88；无 RSA 分支（279-285 为空壳），与 S12 的差异点	-
+S12	链路握手	GS→JS 上线注册	Sources S12/GameServer/GameServer/SProtocol.cpp:104	与 S9.5 同函数同 head	C1 head=0x00 SDHP_SERVERINFO，发送点 SProtocol.cpp:118；与 S9.5 SProtocol.cpp:103-118 逐行等价	3
+S12	链路握手	上线注册应答/就绪	Sources S12/GameServer/GameServer/SProtocol.cpp:125	收到 0x00 且 Result!=false 才放行开服	JoinServerConnected=TRUE; gServerReady++（125-140）	3
+S12	链路握手	负载上报（最大/当前在线人数）	Sources S12/GameServer/GameServer/SProtocol.cpp:976	head=0x7C PMSG_NOTIFY_MAXUSER，发送点 985	与 S9.5 逐行等价	3
+S12	账号登录	账号密码校验请求（含 HWID/IP）	Sources S12/GameServer/GameServer/protocol.cpp:2689	玩家点登录后 GS 发 0x01 校验	head=0x01 SDHP_IDPASS（protocol.h:279），发送点 protocol.cpp:2825；函数 CSPJoinIdPassRequest	3
+S12	账号登录	登录结果回执	Sources S12/GameServer/GameServer/SProtocol.cpp:170	JS 用 0x01 回 SDHP_IDPASSRESULT	结构同 S9.5（SProtocol.h:63）；result=3 离线挂机顶号分支 176-194	3
+S12	账号登录	三重失败封号	Sources S12/GameServer/GameServer/SProtocol.cpp:229	LoginMsgCount>3 时 result 改 8 并断连	GS 侧实现 lpMsg->result=8（229 附近）+ IOCP.CloseClient	3
+S12	账号登录	在线互斥（重复登录拦截）	Sources S12/GameServer/GameServer/SProtocol.cpp:182	result=3 分支顶号离线挂机对象	与 S9.5 逐行等价	3
+S12	账号登录	异地/二次登录通知（JS→GS）	Sources S12/GameServer/GameServer/SProtocol.cpp:52	head=0x08 SDHP_OTHERJOINMSG	与 S9.5 逐行等价	3
+S12	账号登录	登录失败回报	Sources S12/GameServer/GameServer/SProtocol.cpp:250	head=0x02 SDHP_JOINFAIL，发送点 265	与 S9.5 逐行等价	2*
+S12	账号登录	账号下线通知	Sources S12/GameServer/GameServer/SProtocol.cpp:141	head=0x05 SDHP_USERCLOSE_ID，两处发送 150/166	与 S9.5 逐行等价	3
+S12	换服/跨服	换服请求	Sources S12/GameServer/GameServer/SProtocol.cpp:656	head=0x7A PMSG_REQ_MAPSVRMOVE，发送点 697	与 S9.5 逐行等价	3
+S12	换服/跨服	换服应答	Sources S12/GameServer/GameServer/SProtocol.cpp:718	head=0x7A PMSG_ANS_MAPSVRMOVE，iResult==0 才迁移	与 S9.5 逐行等价	3
+S12	换服/跨服	目标服鉴权请求	Sources S12/GameServer/GameServer/SProtocol.cpp:825	head=0x7B PMSG_REQ_MAPSVRAUTH，发送点 846	与 S9.5 逐行等价	3
+S12	换服/跨服	目标服鉴权应答	Sources S12/GameServer/GameServer/SProtocol.cpp:849	head=0x7B PMSG_ANS_MAPSVRAUTH，case 0 通过	与 S9.5 逐行等价	3
+S12	踢人/封禁	踢人/强制下线下发	Sources S12/GameServer/GameServer/SProtocol.cpp:48	0x07 与 0x09 共用 SDHP_BILLKILLUSER	与 S9.5 逐行等价	3
+S12	踢人/封禁	封禁下发（BlockCode）	Sources S12/GameServer/GameServer/SProtocol.cpp:270	head=0x04 SDHP_COMMAND_BLOCK，发送点 286	与 S9.5 逐行等价	3
+S12	安全校验	HWID/磁盘序列号校验	Sources S12/GameServer/GameServer/protocol.h:285	登录包带 HWID[100]，提交 JS 侧校验	与 S9.5 同结构同字段	3
+S12	在线状态	匹配库角色信息同步	Sources S12/GameServer/GameServer/SProtocol.cpp:1006	head=0x16，发送点 1016	与 S9.5 逐行等价	2*
+S12	计费/VIP	点数/计费查询请求	Sources S12/GameServer/GameServer/protocol.cpp:2842	head=0x06 SDHP_BILLSEARCH，发送点 2850	与 S9.5 逐行等价	2*
+S12	计费/VIP	计费结果回执	Sources S12/GameServer/GameServer/SProtocol.cpp:291	head=0x06 SDHP_BILLSEARCH_RESULT，SetBill + SetVipForUser	与 S9.5 逐行等价	2*
+S12	计费/VIP	VIP 购买记账	Sources S12/GameServer/GameServer/SProtocol.cpp:1031	head=0xD3 ISHOP_VIP_BUY，发送点 1042	与 S9.5 逐行等价	2*
+S12	运维推送	全服公告	Sources S12/GameServer/GameServer/SProtocol.cpp:84	head=0x40 SDHP_NOTICE	与 S9.5 逐行等价	2*
+S12	运维推送	指定用户公告	Sources S12/GameServer/GameServer/SProtocol.cpp:88	head=0x41 SDHP_USER_NOTICE	与 S9.5 逐行等价	2*
+S12	运维推送	事件开始/事件控制	Sources S12/GameServer/GameServer/SProtocol.cpp:64	head=0x60/0x61	与 S9.5 逐行等价	2*
+S12	运维推送	选项开关	Sources S12/GameServer/GameServer/SProtocol.cpp:72	head=0x62	与 S9.5 逐行等价	2*
+S12	运维推送	好友邮件中继	Sources S12/GameServer/GameServer/SProtocol.cpp:76	head=0x63	与 S9.5 逐行等价	2*
+S12	运维推送	爱心活动双向	Sources S12/GameServer/GameServer/SProtocol.cpp:515	发 0x30（515-521）/0x31（584-587），收 0x30（80）	与 S9.5 逐行等价	2*
+S12	运维推送	退出码下发	Sources S12/GameServer/GameServer/SProtocol.cpp:60	head=0x20 SDHP_EXITMSG	与 S9.5 逐行等价	2*
+S12	运维推送	挂机摆摊状态上报	Sources S12/GameServer/GameServer/SProtocol.cpp:1019	head=0x80 PMSG_SET_OFFTRADE，发送点 1028	与 S9.5 逐行等价	2*
+S12	链路/传输	客户端 socket 封装（C1/C2 + 可选 RSA 解密）	Sources S12/GameServer/GameServer/wsJoinServerCli.cpp:244	S12 在 S9.5 基础上增加 m_UseAuthProtocol/m_bUseRSA 分支，用 CMuRSA::DecPacket 解密非 0xF0 帧	新增成员与 setter 见 wsJoinServerCli.h:29-31/45-46；RSA 分支 wsJoinServerCli.cpp:287-353；S9.5 对应位置（279-285）为空壳	-
+OpenMU	账号登录	客户端直连 GS 的登录包（0xF1 子码 0x01）	参考-OpenMU/src/GameServer/MessageHandler/Login/LogInHandlerPlugIn.cs:36	OpenMU 没有 GS↔JS 链路，登录包由客户端直接发给 GameServer	Key = LoginLongPassword.SubCode；按包长 42 / (28+3) 分长/短密码，Xor3 解密；不经过任何 JoinServer 进程	0
+OpenMU	账号登录	登录结果码枚举	参考-OpenMU/src/GameLogic/Views/Login/LoginResult.cs:10	InvalidPassword=0,Ok=1,AccountInvalid=2,AccountAlreadyConnected=3,ServerIsFull=4,AccountBlocked=5,WrongVersion=6,ConnectionError=7,ConnectionClosed3Fails=8,NoChargeInfo=9,SubscriptionTermOver=10,SubscriptionTimeOver=11,TemporaryBlocked=0x0E,OnlyPlayersOver15Yrs=0x11,BadCountry=0xD2	数值口径与 S16 的 LOGIN_RESULT_* / 经典系 result 完全不同，仅语义可对照	0
+OpenMU	账号登录	账号状态校验	参考-OpenMU/src/GameLogic/PlayerActions/LoginAction.cs:79	Banned→AccountBlocked、TemporarilyBanned→TemporaryBlocked	AuthenticateAsync（LoginAction.cs:58）失败→InvalidPassword	0
+OpenMU	在线状态	在线账号表（TryLogin/LogOff）	参考-OpenMU/src/LoginServer/LoginServer.cs:27	进程内 Dictionary<string,byte> 记 account→serverId，重复登录返回 false	接口定义 参考-OpenMU/src/Interfaces/ILoginServer.cs:12；玩家已在别处登录→AccountAlreadyConnected（LoginAction.cs:116-121）	0
+OpenMU	链路握手	无 GS↔JS socket 协议	参考-OpenMU/src/LoginServer/LoginServer.cs:13	全仓 grep "JoinServer" 命中 0 次；LoginServer 只是内存接口实现，不监听端口	OpenMU 的 ConnectServer 仅处理 0x05（补丁/FTP，ClientPacketHandler.cs:35）与 0xF4（服务器列表，:36）	0

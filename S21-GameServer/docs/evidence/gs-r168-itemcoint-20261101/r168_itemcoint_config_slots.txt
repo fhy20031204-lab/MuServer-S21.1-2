@@ -1,0 +1,25 @@
+image base = 0x140000000
+sections scanned = ['.text', '        ', '        ', '        ', '        ', '        ', '.debug', '.idata', '.tls', '.rsrc', '.themida', '.boot', '.reloc', '.SCY']
+pseudo snapshot functions = 19496
+
+### target 0x1444D4D4C  direct calls/jmps = 0   rip refs = 6
+   ref  0x00000014031409F [.text] load       pre=00008b05  in 0x140313F60 sub_140313F60
+   ref  0x00000014034DB37 [.text] load       pre=c9448b1d  in 0x14034D990 sub_14034D990
+   ref  0x00000014034EF68 [.text] load       pre=c9448b15  in 0x14034EEA0 sub_14034EEA0
+   ref  0x00000014039B69A [.text] op3B       pre=47063b05  in 0x14039B160 sub_14039B160
+   ref  0x000000140408A57 [.text] op3B       pre=11063b05  in 0x140405210 
+   ref  0x0000001444D4D48 [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D4D50  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D4D4C [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D4D54  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D4D50 [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D4D58  direct calls/jmps = 0   rip refs = 2
+   ref  0x000000140313DDE [.text] load       pre=eb7a8b3d  in 0x140313D10 sub_140313D10
+   ref  0x0000001444D4D54 [        ] rip-ref    pre=00000000  in <not in snapshot>
+
+### target 0x1444D4D5C  direct calls/jmps = 0   rip refs = 1
+   ref  0x0000001444D4D58 [        ] rip-ref    pre=00000000  in <not in snapshot>
+

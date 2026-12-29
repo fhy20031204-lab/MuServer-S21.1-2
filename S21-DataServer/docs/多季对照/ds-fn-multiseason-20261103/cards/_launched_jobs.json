@@ -1,0 +1,109 @@
+[
+ {
+  "job": "A",
+  "batches": [
+   "DSM03"
+  ]
+ },
+ {
+  "job": "B",
+  "batches": [
+   "DSM04"
+  ]
+ },
+ {
+  "job": "C",
+  "batches": [
+   "DSM05"
+  ]
+ },
+ {
+  "job": "D",
+  "batches": [
+   "DSM06"
+  ]
+ },
+ {
+  "job": "E",
+  "batches": [
+   "DSM07"
+  ]
+ },
+ {
+  "job": "F",
+  "batches": [
+   "DSM08",
+   "DSM22"
+  ]
+ },
+ {
+  "job": "G",
+  "batches": [
+   "DSM09"
+  ]
+ },
+ {
+  "job": "H",
+  "batches": [
+   "DSM10",
+   "DSM20"
+  ]
+ },
+ {
+  "job": "I",
+  "batches": [
+   "DSM11"
+  ]
+ },
+ {
+  "job": "J",
+  "batches": [
+   "DSM12"
+  ]
+ },
+ {
+  "job": "K",
+  "batches": [
+   "DSM13",
+   "DSM19"
+  ]
+ },
+ {
+  "job": "L",
+  "batches": [
+   "DSM14",
+   "DSM17"
+  ]
+ },
+ {
+  "job": "M",
+  "batches": [
+   "DSM15",
+   "DSM16"
+  ]
+ },
+ {
+  "job": "N",
+  "batches": [
+   "DSR01"
+  ]
+ },
+ {
+  "job": "O",
+  "batches": [
+   "DSR02"
+  ]
+ },
+ {
+  "job": "P",
+  "batches": [
+   "DSR03"
+  ]
+ },
+ {
+  "job": "Q",
+  "batches": [
+   "DSR04"
+  ]
+ }
+]

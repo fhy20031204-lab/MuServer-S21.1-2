@@ -1,0 +1,86 @@
+# 零派发 Lua 钩子接线 —— 一手证据清单（2026-10-29 · §八-2 的第三支 · G-?/N-? 收口）
+
+伪码源：`ida_pseudo/GameServer_pseudo/shard_003.json`（`sub_14005CD90` / `sub_14005CE80`）、
+`shard_012.json`（引擎 `sub_1402BD460`）、`shard_018.json`（死亡支 `sub_1404AC880`）
+复现：`python S21-GameServer/tools/gs_fn.py 0x14005CD90` 等。
+
+## 1. 为什么是「两支」而不是「三支」
+
+台账 §八-2 写「3 个零派发钩子」。实测进度：`OnValidateSkillUse` 已在**同日第三刀**接上
+（见对比册 §〇ter 与 `GameServerHost.cs` 的 `SkillAttackLuaVetoes` 支），本轮收口剩余两支：
+`OnCheckUserTarget` 与 `OnCheckUserKiller`。二者在桥接层注册多年
+（`LuaHook.cs:197-198`：arity 2、`LuaHookReturn.OneBlocks`），生产链一次都没派过发。
+
+## 2. 包装器（两支持同一形状）
+
+```c
+__int64 __fastcall sub_14005CE80(__int64 a1, int a2, int a3)   // BridgeFunction_OnCheckUserKiller
+{
+  v6 = 1;                     // 默认结果 1（但随后由 sol2 以 &v8 出参覆写；见 §5 的 EVIDENCE GAP）
+  v8 = &v6;
+  v7[0] = a3;  v7[1] = a2;    // ★ 向量把两参**倒序**装填
+  strcpy(Block[0], "BridgeFunction_OnCheckUserKiller");
+  sub_140081DD0(v3, Block, v7, &v8);
+```
+`sub_14005CD90` = `BridgeFunction_OnCheckUserTarget`，逐句同形（只换名字）。
+部署脚本侧（`Data/Scripts/LuaScript/System/ScriptCore.lua:84-96`）：
+
+```lua
+function BridgeFunction_OnCheckUserTarget(aIndex, bIndex)
+    for _, func in ipairs(EventHandlers.OnCheckUserTarget) do
+        if func(aIndex, bIndex) ~= 0 then return 1 end
+    end
+    return 0
+end
+```
+⇒ **空 handler 列表 ⇒ 恒 0 ⇒ 放行**，且 `EventHandlers.OnCheckUserTarget/OnCheckUserKiller`
+在现网 `Welcome.lua`/`Routes.lua` 里没有任何 `BridgeFunctionAttach` ⇒ 本刀接通的是「可派发」这条腿，
+**不改变现网行为**（自检第 ① 条正是钉这一点）。
+
+## 3. 派发点（原生 → 本仓）
+
+| 原生 | 门 | 本仓接线点 |
+|---|---|---|
+| `sub_1402BD460:826` | `*((_WORD*)attacker + 64) == 2 && sub_14005CD90(v71, *target, *attacker)` ⇒ **整个伤害函数 `return 0`**（不是「造成 0 伤害」—— 无伤害帧、无落血、不进死亡链） | `GameServerHost.MonsterCombat.cs` 的「怪→玩家」单体攻击支，位置与原生一致：可见性门之后、`PvePhysicalDamage.Roll` **之前**；否决 ⇒ `return` + `_monsterTargetLuaVetoes` |
+| `sub_1404AC880:114` | 双方皆玩家（`*(WORD*)(obj+128) == 1`）+ 工会/决斗豁免两支之后：`if (sub_140362360(..) \|\| sub_14005CE80(n40, killerIdx, victimIdx) \|\| sub_140337220(..)) return;` ⇒ **死亡链整条不执行** | `GameServerHost.MonsterCombat.cs` `KillPlayer` 的第一道门（改为返回 `bool`；否决 ⇒ 五连写 `Live/State/RegenTime/DieRegen/PathCount` 一个都不写、会话 `DieRegen` 不置、`OnUserDie` 不发）；两条调用方（怪物攻击 / 技能击杀）都按返回值决定要不要发死亡帧 |
+
+## 4. 为什么 `CheckUserTarget` 只在怪物攻击支接
+
+原生门条件是 `attacker.Type(+128 word) == 2`（攻击者是**怪**）⇒ 玩家→玩家的技能链上
+该门**本就不成立**（那里派的是 `OnValidateSkillUse`，已接）。本仓该函数的调用方
+（`ApplyMonsterAttack`）只在怪物世界结算里被调，攻击者恒为怪 ⇒ 不需再写一次类型判定，
+写了反而是把原生没有的第二道门造出来。**普通物理攻击（0x19 之外的普攻）是否另有派发点未取证**
+（`sub_1402BD460` 的其它 caller 未逐个过）⇒ 登记为 GAP，不猜。
+
+## 5. EVIDENCE GAP（如实登记，不伪造）
+
+1. **两参谁先**：包装器把向量装成 `v7[0]=a3 · v7[1]=a2`，静态读无法确定 sol2 交给 Lua 的是
+   `(a2, a3)` 还是 `(a3, a2)`。本仓按官方 Lua API 文档的签名序
+   （`OnCheckUserTarget(index, targetIndex)`、`OnCheckUserKiller(aIndex, bIndex)`）传
+   **(施动者, 受动者)**；死亡支另有同函数紧邻的既成约定 `_lua.Dispatch(OnUserDie, session.Id, killerIndex)`。
+   现网无 handler ⇒ 该不确定性**今天没有可观察面**；要钉死需 L6 采集或一份真脚本。
+2. `v6 = 1` 是**入参出参槽的初值**，不是「未注册时返回 1」的证据：`sub_140081DD0` 以 `&v8` 回收
+   脚本返回值。未注册时脚本侧根本不会被调起（`EventHandlers.*` 为空表 ⇒ `return 0`）⇒ 放行。
+   本仓桥接层 `LuaBridgeHost.Dispatch` 的「无 handler ⇒ 0」与该读法一致，自检第 ① 条锁住。
+3. `sub_140362360` / `sub_140337220`（同一 `||` 链上的另两支否决）**未取证** ⇒ 不实现、不猜语义。
+4. 死亡支上原生还有 `+1433`（工会/队伍同标 ⇒ 不杀）与 `+1248/+4` 名字比较等豁免，
+   本仓这些字段未建模 ⇒ 未接（属 G-15/公会投影与 P2-20 PvP 状态机那两片，不在此刀）。
+
+## 6. 验收锚点
+
+`--numeric-consumer-test` 的 `RunLuaUserGateChecks`（128 → **134** 条）：
+
+1. 默认两支都 `HasHandler == false`（现网行为不变）；
+2. `DispatchLuaHook(CheckUserTarget, …) == 0` **且** `LuaHookDispatchCount` 前进
+   ⇒ 「零派发」变成「有派发」；
+3. 注册返回 1 的 handler ⇒ 派发口非 0（= 原生 `return 0` 那一支的判据）；
+4. 无否决时 `KillPlayer` 返回 `true` 且会话 `DieRegen` 置 1（既有契约不回退）；
+5. 否决时 `KillPlayer` 返回 `false` 且 `State != 4`、`Life` 原值、会话 `DieRegen` 仍 0、
+   `KillLuaVetoes` +1 ⇒ 「五连写一个都不落」；
+6. 注册表两钩子的 `Arity == 2` 且 `Return == OneBlocks` ⇒ 派发实参不会错位。
+
+⚠ **覆盖边界（如实说明）**：第 2 条走的是**生产派发口**（`DispatchLuaHook`），而
+`CheckUserTarget` 的那一行**调用点本身**在怪物攻击支里 —— 本仓目前没有「怪→玩家」的
+socket 台架（怪物 AI 行为面 = P0-2 未落地），故该调用点由**代码位置 + 类型条件**保证，
+未被端到端跑过。`KillPlayer` 的否决腿则是**直接调生产函数**验证的（已 internal 化供自检）。
+⇒ 待 P0-2 落地时把 `CheckUserTarget` 的 socket 断言补上（已回写台账）。

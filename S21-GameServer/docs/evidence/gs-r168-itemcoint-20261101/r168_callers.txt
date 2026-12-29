@@ -1,0 +1,32 @@
+image base = 0x140000000
+sections scanned = ['.text', '        ', '        ', '        ', '        ', '        ', '.debug', '.idata', '.tls', '.rsrc', '.themida', '.boot', '.reloc', '.SCY']
+pseudo snapshot functions = 19496
+
+### target 0x140313D10  direct calls/jmps = 1   rip refs = 1
+   call  0x00000014031AAC1 [.text]  in 0x140319C30 
+   ref  0x00000014031AAC2 [.text] rip-ref    pre=488bd6e8  in 0x140319C30 
+
+### target 0x140313F60  direct calls/jmps = 1   rip refs = 1
+   call  0x000000140342BBF [.text]  in 0x1403423F0 
+   ref  0x000000140342BC0 [.text] rip-ref    pre=488bd3e8  in 0x1403423F0 
+
+0x140342BB0  mov      edx, ebx
+0x140342BB2  call     0x140328340
+0x140342BB7  jmp      0x1403462fb
+0x140342BBC  mov      rdx, rbx
+0x140342BBF  call     0x140313f60
+0x140342BC4  jmp      0x1403462fb
+0x140342BC9  mov      rdx, rbx
+0x140342BCC  lea      rcx, [rip + 0x82c3a5]
+0x140342BD3  call     0x140327140
+0x140342BD8  jmp      0x1403462fb
+0x14031AAB4  mov      al, 1
+0x14031AAB6  jmp      0x14031afc1
+0x14031AABB  mov      r8, rdi
+0x14031AABE  mov      rdx, rsi
+0x14031AAC1  call     0x140313d10
+0x14031AAC6  mov      al, 1
+0x14031AAC8  jmp      0x14031afc1
+0x14031AACD  mov      r8, rdi
+0x14031AAD0  mov      rdx, rsi
+0x14031AAD3  call     0x140323320

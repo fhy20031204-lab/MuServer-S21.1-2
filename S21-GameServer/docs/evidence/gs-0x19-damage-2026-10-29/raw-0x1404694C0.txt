@@ -1,0 +1,42 @@
+============================================================================
+### 0x1404694c0   (shard: shard_017.json)   长度 1092
+============================================================================
+bool __fastcall sub_1404694C0(unsigned int *p_n0x658F, __int64 n0x6590, __int64 n0x658F, __int64 a4)
+{
+  bool result; // al
+  __int64 p_n0x658F_1; // rbx
+  __int64 v7; // rdi
+  int v8; // [rsp+28h] [rbp-40h]
+
+  if ( (unsigned int)n0x658F > 0x658F )
+    return 1;
+  p_n0x658F_1 = (__int64)*(&qword_14A0FAE30 + (int)n0x6590 + 1);
+  v7 = 8LL * (int)n0x658F;
+  if ( *(_WORD *)(p_n0x658F_1 + 128) != 1
+    || (result = sub_1404629E0(
+                   (__int64)p_n0x658F,
+                   p_n0x658F_1,
+                   *(unsigned __int16 *)(a4 + 12),
+                   *(__int16 *)(p_n0x658F_1 + 352),
+                   *(__int16 *)(p_n0x658F_1 + 354),
+                   (*(__int16 **)((char *)&qword_14A0FAE30 + v7 + 8))[176],
+                   (*(__int16 **)((char *)&qword_14A0FAE30 + v7 + 8))[177])) )
+  {
+    LOBYTE(v8) = 0;
+    sub_1402BD460(
+      (__int64)off_140AD7FE8,
+      (unsigned int *)p_n0x658F_1,
+      *(unsigned int **)((char *)&qword_14A0FAE30 + v7 + 8),
+      a4,
+      1u,
+      v8,
+      0,
+      0,
+      0,
+      0,
+      0);
+    return 1;
+  }
+  return result;
+}
+

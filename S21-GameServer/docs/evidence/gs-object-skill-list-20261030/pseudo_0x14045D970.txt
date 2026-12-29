@@ -1,0 +1,77 @@
+============================================================================
+### 0x14045d970   (shard: shard_017.json)   ���� 1845
+============================================================================
+char __fastcall sub_14045D970(
+        __int64 a1,
+        int n300,
+        unsigned __int16 n0x10,
+        char a4,
+        unsigned __int8 a5,
+        unsigned __int16 n0xBB7)
+{
+  int *n0xBB8; // rax
+  unsigned __int16 n0x10_1; // r8
+  __int64 v11; // r11
+  __int64 v12; // rcx
+  __int64 v13; // rcx
+  int *v14; // rax
+  unsigned __int16 n0x10_2; // r8
+  __int64 v16; // r11
+
+  if ( *(_WORD *)(a1 + 12) != 0xFFFF && n300 < 300 )
+    return 0;
+  *(_BYTE *)(a1 + 8) = a4;
+  n0xBB8 = sub_1403B39C0(a1, n300, n0x10);
+  if ( n0xBB8 )
+    LODWORD(n0xBB8) = n0xBB8[29];
+  *(_WORD *)(v11 + 10) = (_WORD)n0xBB8;
+  if ( !(_WORD)n0xBB8 )
+  {
+    if ( n0x10 < 0x10u )
+    {
+      n0xBB8 = (int *)sub_14028B6F0((__int64)qword_147122940, n300, n0x10_1, a5);
+      if ( n0xBB8 )
+        LODWORD(n0xBB8) = n0xBB8[49];
+    }
+    else
+    {
+      LOWORD(n0xBB8) = 0;
+    }
+    if ( !(_WORD)n0xBB8 )
+      LOWORD(n0xBB8) = n300;
+  }
+  *(_WORD *)(v11 + 10) = (_WORD)n0xBB8;
+  *(_WORD *)(v11 + 12) = n300;
+  *(_BYTE *)(v11 + 14) = a5;
+  if ( (unsigned __int16)n0xBB8 >= 0xBB8u
+    || (v12 = 2584LL * (unsigned __int16)n0xBB8, *(_DWORD *)(v12 + n3000_0) > 0xBB7u) )
+  {
+    v13 = 0xFFFFFFFFLL;
+  }
+  else
+  {
+    v13 = *(unsigned int *)(v12 + n3000_0 + 260);
+  }
+  *(_DWORD *)(v11 + 20) = v13;
+  *(_WORD *)(v11 + 16) = n0xBB7;
+  *(_DWORD *)(v11 + 24) = v13 + (int)v13 / 2;
+  if ( n0xBB7 != 0xFFFF )
+  {
+    v14 = sub_1403B39C0(v13, n0xBB7, n0x10);
+    if ( v14 )
+      LODWORD(v14) = v14[29];
+    *(_WORD *)(v16 + 10) = (_WORD)v14;
+    if ( !(_WORD)v14 )
+    {
+      if ( n0x10 < 0x10u && (v14 = (int *)sub_14028B6F0((__int64)qword_147122940, n0xBB7, n0x10_2, a5)) != nullptr )
+        LODWORD(v14) = v14[49];
+      else
+        LOWORD(v14) = 0;
+      if ( !(_WORD)v14 )
+        LOWORD(v14) = n0xBB7;
+    }
+    *(_WORD *)(v16 + 10) = (_WORD)v14;
+  }
+  return 1;
+}
+

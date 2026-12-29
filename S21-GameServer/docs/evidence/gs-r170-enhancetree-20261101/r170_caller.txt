@@ -1,0 +1,10 @@
+image base = 0x140000000
+sections scanned = ['.text', '        ', '        ', '        ', '        ', '        ', '.debug', '.idata', '.tls', '.rsrc', '.themida', '.boot', '.reloc', '.SCY']
+pseudo snapshot functions = 19496
+
+### target 0x14028F1A0  direct calls/jmps = 1   rip refs = 2
+   call  0x000000140342976 [.text]  in 0x1403423F0 
+   ref  0x0000001402888E2 [.text] rip-ref    pre=00488bcb  in 0x1402888B0 sub_1402888B0
+   ref  0x000000140342977 [.text] rip-ref    pre=488bd3e8  in 0x1403423F0 
+
+0x1403423F0  push     rbp

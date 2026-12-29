@@ -1,0 +1,21 @@
+// sub_140319C30 case 61 = /coint -> sub_140313D10
+      LOBYTE(v15) = 2;
+      sub_1403239A0(v14, a2, String2, v15);
+      return 1;
+    case 59:
+      sub_140322A00(v14, a2, String2);
+      return 1;
+    case 60:
+      sub_140322E90(v14, a2, String2);
+      return 1;
+    case 61:
+      sub_140313D10(v14, (__int16 *)a2, String2);
+      return 1;
+    case 62:
+      sub_140323320(v14, a2, String2);
+      return 1;
+    case 63:
+      sub_140323720(v14, a2);
+      return 1;
+    case 64:
+      v51 = 4LL * (int)a2[503];

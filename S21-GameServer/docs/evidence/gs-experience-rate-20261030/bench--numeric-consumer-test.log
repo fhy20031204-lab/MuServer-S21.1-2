@@ -1,0 +1,2 @@
+20:54:27.103 [INFO] [KillPlayer] user 23102 ← killer 23101: 被 Lua OnCheckUserKiller 否决 ⇒ 死亡链整条不执行（原版裸 return 同形）
+NUMERIC CONSUMERS SELF-TEST PASSED (177 assertions)

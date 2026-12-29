@@ -1,0 +1,69 @@
+{
+ "sides": [
+  {
+   "side": "S13",
+   "files": 36,
+   "lines": 6314,
+   "funcs": 158,
+   "form": "独立 JoinServer.exe（GUI+ServerDisplayer，单 TCP 55970）",
+   "port": "JoinServerPort 缺省 55970（JoinServer.cpp:68）；UDP→CS ConnectServerPort 缺省 55557（:74）",
+   "evidence": "emulador-muemu-s13\\source-files\\JoinServer 36 文件"
+  },
+  {
+   "side": "S9.5(JS段)",
+   "files": 2,
+   "lines": 2154,
+   "funcs": 45,
+   "form": "DataServer.exe 一 exe 多角色，JS=CLoginServerProtocol 协议核（ServerEngine 绑定）",
+   "port": "IGCDS.ini SETTINGS/JoinServerPort 缺省 55970（DataServer.cpp:30）",
+   "evidence": "Sprotocol.cpp 1427 行 + .h 727 行"
+  },
+  {
+   "side": "S12(JS段)",
+   "files": 2,
+   "lines": 2185,
+   "funcs": 45,
+   "form": "DataServer.exe 一 exe 多角色，JS=CLoginServerProtocol::ProtocolCore 15 个启用 case",
+   "port": "DataServer.ini SETTINGS/JoinServerPort 缺省 55970（eDataServer.cpp:30）",
+   "evidence": "Sprotocol.cpp 1433 行 + .h 752 行"
+  },
+  {
+   "side": "S16",
+   "files": 12,
+   "lines": 1790,
+   "funcs": 59,
+   "form": "独立 LoginServer（Legend 自研，Boost.Asio，AuthSocketMgr）",
+   "port": "loginserver.conf LoginNetwork.Port = 44417（:9）",
+   "evidence": "参考-S16-Legend\\LoginServer 12 文件"
+  },
+  {
+   "side": "S20.2官服",
+   "files": 1,
+   "lines": 20911,
+   "funcs": 316,
+   "form": "独立 JoinServer.exe（Themida 加壳；eMU 谱系，PDB 串 D:\\GitHub\\...\\eMU\\JoinServer\\x64\\Release_EX2012）",
+   "port": "JoinServerPort=55970（VM 实测 JoinServer.ini）；ConnectServerPort/UDP=55557",
+   "evidence": "recovered.c 20,911 行；Ghidra 函数横幅计数"
+  },
+  {
+   "side": "S21原版",
+   "files": 9,
+   "lines": 71572,
+   "funcs": 4342,
+   "form": "独立 JoinServer.exe（双 TCP+UDP 心跳；Themida 发行，unpacked 取证）",
+   "port": "ini 键 JoinServerPort / ConnectServerPort / ConnectServerPortUdp（缺省未析出；实机日志 55970+55557，见 JoinServerOptions.cs:409-419 注 JS27-01）",
+   "evidence": "ida_pseudo\\JoinServer_pseudo shard_000..008；另有未析出区域（WinMain/INI reader）不计入"
+  },
+  {
+   "side": "S21重写",
+   "files": 28,
+   "lines": 17271,
+   "funcs": 419,
+   "form": ".NET 8 独立进程（双 TCP 共享准入 + UDP 心跳 + status.json 代原生窗口）",
+   "port": "JoinServerPort=55970 / ConnectServerPort=55557 / ConnectServerPortUDP=55557（JoinServerOptions.cs:174/419/180）",
+   "evidence": "S21-JoinServer\\src 28 个 .cs（排除 bin/obj/binx）"
+  }
+ ],
+ "measured_at": "2026-11-03",
+ "notes": "funcs 口径：C/C++=列0函数定义（去行尾注释后匹配签名）；S20.2=Ghidra 横幅；S21原版=伪码分片函数数；S21重写=C# 方法条目（正则计数，粗口径）"
+}

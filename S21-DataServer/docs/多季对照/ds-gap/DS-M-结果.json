@@ -1,0 +1,182 @@
+{
+  "lane": "M",
+  "generated": "2026-10-24",
+  "scope": "DS镜像面补判 + HexCodec合并建议 + 计数刷新 + S17/S18/S20部署面对照（只读对照，零源码改动）",
+  "mirror4": [
+    {
+      "file": "S20-DataServer/src/HeadCensus.cs",
+      "mirror_vs_main": "一致（diff 全等，46 行逐字节同 S21-DataServer/src/HeadCensus.cs）",
+      "verdict": "一致",
+      "inherited": "S21 侧台账 T0076 共 8 条判定全部『旧季无对应』（S12 分派区径直 switch，DSprotocol.cpp:641；S13 同族亦无 head 统计设施）",
+      "evidence": [
+        "S20-DataServer/src/HeadCensus.cs:23-27 == S21-DataServer/src/HeadCensus.cs:23-27（diff -q IDENTICAL）",
+        "_三季逐函数对比/build/verdicts.json T0076（S21-DataServer/src/HeadCensus.cs::HeadCensus::Record@23 等 8 键）",
+        "E:\\IGCN S21\\Sources S12\\DataServer\\DataServer\\DSprotocol.cpp:641"
+      ]
+    },
+    {
+      "file": "S20-DataServer/src/IniDocument.cs",
+      "mirror_vs_main": "一致（diff 全等，52 行）",
+      "verdict": "一致",
+      "inherited": "S21 侧台账 T0077 共 4 条『旧季无对应』：旧季无自研 ini 解析器，S12 走 GetPrivateProfileInt/String（eDataServer.cpp:30-46 共17处、:157-163），S13 同为 Win32 API 直读（DataServer.cpp:60/66）",
+      "evidence": [
+        "S20-DataServer/src/IniDocument.cs:44-51 == S21-DataServer/src/IniDocument.cs:44-51（diff -q IDENTICAL）",
+        "verdicts.json T0077（IniDocument::Load@7 等 4 键）",
+        "E:\\IGCN S21\\emulador-muemu-s13\\source-files\\DataServer\\DataServer\\DataServer.cpp:60,66"
+      ]
+    },
+    {
+      "file": "S20-DataServer/src/Program.cs",
+      "mirror_vs_main": "有差：唯一差异 = S21 侧多 2 行 E 轮 GBK 初始化（S21-DataServer/src/Program.cs:12-13 Handlers.GbkInit.Ensure()，P1-1 2026-10-24），其余 158 行逐字相同",
+      "verdict": "有差（差异为主侧 E 轮演进，非 S20 搬运错误；镜像落后 2 行）",
+      "inherited": "S21 侧台账 T0077 共 6 条『旧季无对应』（S12 入口 WinMain eDataServer.cpp:73，lpCmdLine 未解析；S13 为 GUI 消息循环同族）",
+      "evidence": [
+        "diff S20-DataServer/src/Program.cs S21-DataServer/src/Program.cs → 仅 10a11,12（GbkInit.Ensure 两行）",
+        "verdicts.json T0077（Program::Main@8 等 6 键）"
+      ],
+      "action": "镜像同步项：mirror_s20.py 下轮搬运时带上 GbkInit 两行即可闭合"
+    },
+    {
+      "file": "S20-DataServer/src/ServerLog.cs",
+      "mirror_vs_main": "一致（diff 全等，56 行）",
+      "verdict": "一致（镜像层）；对照层继承 S21 侧 T0082：一致 6 + 有差 1（Write@28 —— S12 告警经 AddC 着色进窗口视图，主侧 [WARN] 标签落文件）",
+      "inherited": "S12 对应物 TLog.cpp（LogInit@19/Add@325/AddC@371/AddHeadHex@479/~TLog@13）；S13 同族 TLog 结构",
+      "evidence": [
+        "S20-DataServer/src/ServerLog.cs:28-39 == S21-DataServer/src/ServerLog.cs:28-39（diff -q IDENTICAL）",
+        "verdicts.json T0082（ServerLog::Write@28 有差，其余 6 键一致）"
+      ]
+    }
+  ],
+  "hexcodec_advice": "不改 batches/shards（merge_verdicts --check 以批次函数清单为 key 母集，Decode@38/@47 是 Decode@27 函数体[27-62]内行锚、HexCodec@接线非函数键，新开键会破坏批次==分片==索引口径）。建议：把 DS-G1 4 条结论以 audit_c 备注挂到 verdicts.json 现有 T0072 键 HexCodec::Decode@27 上——audit_c={pack:'DS-G1-HexCodec', round:'C', verdict:'主判印证+两条P2补差', why:'①Decode 公式/终止/容量与 FUN_1400621d0 一致（与 T0072+audit_b B4-048 同判，印证）；②P2 非法字符白名单有差（原版 ds_all_functions.c:65228-65232 对非NUL硬算垃圾）；③P2 缓冲上界有差（:65201/:65213 计数==Size 仍先写=越界1字节UB，主侧收紧）；④接线一致（CLabyrinthHandler.cs:68、CPersonalShopHandler.cs:357/361/458）'}；两条 P2 若 defects 总账 495 未计入则补登 +2。备选（不推荐）：新开 mini 批次 GDH01 用 #sub 后缀键——会造成批次集≠索引函数集。",
+  "counts": {
+    "capture_only": {
+      "guard_statements_total": 195,
+      "g5_baseline": 194,
+      "delta": "E 轮新增 WeeklyRollLoops.cs:99 第 195 处（新文件自带循环守卫）",
+      "return_form": 192,
+      "return_form_detail": "191 处 `if (_options.CaptureOnly) return;` + 1 处 `return Task.CompletedTask;`（Handlers/CPentagramSystemHandler.cs:130）",
+      "loop_continue_guards": 3,
+      "loop_guards_detail": "DataServerHost.cs:850（ItemDropLimit 重置循环）、DataServerHost.cs:910（Restore 过期清扫循环）、WeeklyRollLoops.cs:99（E 轮周任务循环）",
+      "non_guard_refs": "DataServerHost.cs:187（NullDbConnectionFactory 选择）、:656/:719/:1030（日志与状态页）、RegistrationHandler.cs:75（三元 itemCount）",
+      "default_in_code": "DataServerOptions.cs:26 `public bool CaptureOnly { get; init; } = true;`",
+      "current_ini_value": "S21-DataServer/src/DataServer.ini:15 `CaptureOnly = 1`（P0-1 未解除）"
+    },
+    "registry": {
+      "register_calls_effective": 320,
+      "register_calls_with_comments": 323,
+      "commented_registrations": "DataServerHost.cs:373/:380/:381（0x18/0x30、0x18/0x31 旧 CCashShop0FHandler 注册已注释）",
+      "distinct_keys": 320,
+      "wildcard_keys_subhead_null": 59,
+      "wildcard_scan": "data/ds-gap/_M_registry_scan.json（含 59 键 head/handler/host_line 清单）",
+      "conflict_keys": 0,
+      "overwritten_events": 0,
+      "note": "对账所疑 0x18/0x30×2、0x18/0x31×3 冲突均为注释行误计；HeadDispatcher.ConflictCount 运行时=0（HeadDispatcher.cs:32-38 覆盖即 WARN）"
+    },
+    "options_zero_readers": [
+      {
+        "property": "BadSyntaxPath",
+        "decl": "DataServerOptions.cs:15",
+        "readers": 0,
+        "note": "能力存在：CRenameHandler.cs:44 硬编码候选 {'BadSyntax.txt','../dump/BadSyntax.txt'}，CDeepDiveHandlers.cs:207 同族注释；ini 键 BadSyntaxPath 本身无人读"
+      },
+      {
+        "property": "MaxServers",
+        "decl": "DataServerOptions.cs:17",
+        "readers": 0,
+        "note": "对账旧账维持；原版为硬编码 20 槽（P1-5），主侧 400 亦为空设"
+      },
+      {
+        "property": "DbServer",
+        "decl": "DataServerOptions.cs:28",
+        "readers": 0,
+        "note": "本轮新发现：连接串 IDbConnectionFactory.cs:30 实际只用 OdbcDsn/DbUser/DbPassword/Database，:22 注释宣称的『无 DSN 回退』未实现——注释与实现不符"
+      }
+    ],
+    "options_thin_readers": [
+      {"property": "EnableSymbolsOnName", "decl": "DataServerOptions.cs:9", "readers": 1, "note": "仅 DataServerHost.cs:719 日志读者（对账记法维持，功能门未接线）"},
+      {"property": "AllowableIpListPath", "decl": "DataServerOptions.cs:13", "readers": 1, "note": "DataServerHost.cs:178 使用属性默认值；Load() 并不从 ini 装该键——若 ini 写 AllowableIpListPath 会被静默忽略"}
+    ],
+    "ledger": {
+      "s21_ds_verdict_entries": 1822,
+      "repo_total": 4994,
+      "matches_reconciliation": true,
+      "not_in_ledger_files": 19,
+      "not_in_ledger_list": [
+        "S21-DataServer/src/GameServerSlotTable.cs",
+        "S21-DataServer/src/WeeklyRollLoops.cs",
+        "S21-DataServer/src/SelfTest.BatchA.cs", "S21-DataServer/src/SelfTest.BatchB.cs", "S21-DataServer/src/SelfTest.BatchC.cs",
+        "S21-DataServer/src/SelfTest.BatchD.cs", "S21-DataServer/src/SelfTest.BatchE.cs", "S21-DataServer/src/SelfTest.BatchF.cs",
+        "S21-DataServer/src/SelfTest.BatchG.cs", "S21-DataServer/src/SelfTest.BatchH.cs", "S21-DataServer/src/SelfTest.BatchI.cs",
+        "S21-DataServer/src/SelfTest.BatchJ.cs", "S21-DataServer/src/SelfTest.BatchK.cs", "S21-DataServer/src/SelfTest.BatchL.cs",
+        "S21-DataServer/src/SelfTest.BatchM.cs", "S21-DataServer/src/SelfTest.BatchN.cs", "S21-DataServer/src/SelfTest.BatchO.cs",
+        "S21-DataServer/src/SelfTest.BatchP.cs", "S21-DataServer/src/SelfTest.BatchQ.cs"
+      ],
+      "note": "对账 §2.1 口径：GameServerSlotTable.cs / WeeklyRollLoops.cs 为 E 轮业务面新文件应补批次（如 GDS02）；SelfTest.BatchA-Q 17 个为台架批（git 8d2a99c 2026-10-23 / 44354bb 2026-10-24 入库）"
+    }
+  },
+  "deploy_matrix": {
+    "seasons": {
+      "S17": "E:\\MU单机\\S17\\[MUDevs Emulator FREE] Season 17.2-2\\DataServer",
+      "S18": "E:\\MU单机\\S18\\MUDevs S18.2-2 FULL Base - Free Version\\DataServer",
+      "S20": "E:\\MU单机\\S20\\MU-S20.2-3\\DataServer"
+    },
+    "ini_key_matrix": {
+      "original_keys_15": ["DataServerODBC", "DataServerPort", "EnableSymbolsOnName", "RestoreDay", "RestoreHour", "RestoreMinute", "MonsterSoulConverterPath", "MonsterSoulConverterDayOfWeekly", "MonsterSoulConverterHour", "MonsterSoulConverterMinute", "ItemDropLimitPath", "BattlePassPath", "ImperialGuardianRenewalDayOfWeekly", "ImperialGuardianRenewalHour", "ImperialGuardianRenewalMinute"],
+      "rows": [
+        {"key": "DataServerODBC", "S17": "有", "S18": "有", "S20": "有", "exe18U": 1, "exe20U": 1, "main_load": "有", "main_ini": "有"},
+        {"key": "DataServerPort", "S17": "55960", "S18": "55960", "S20": "55960", "exe18U": 1, "exe20U": 1, "main_load": "有(缺省55960)", "main_ini": "55960"},
+        {"key": "EnableSymbolsOnName", "S17": "1", "S18": "1", "S20": "1", "exe18U": 1, "exe20U": 1, "main_load": "有(缺省true)", "main_ini": "1"},
+        {"key": "RestoreDay", "S17": "2", "S18": "1", "S20": "3", "exe18U": 1, "exe20U": 1, "main_load": "有(缺省0)", "main_ini": "注释"},
+        {"key": "RestoreHour", "S17": "0", "S18": "0", "S20": "0", "exe18U": 1, "exe20U": 1, "main_load": "有(缺省0)", "main_ini": "注释"},
+        {"key": "RestoreMinute", "S17": "无", "S18": "无", "S20": "无", "exe18U": 1, "exe20U": 1, "main_load": "有(缺省0)", "main_ini": "注释"},
+        {"key": "MonsterSoulConverterPath", "S17": "有", "S18": "有", "S20": "有", "exe18U": 1, "exe20U": 1, "main_load": "有", "main_ini": "有"},
+        {"key": "MonsterSoulConverterDayOfWeekly/Hour/Minute", "S17": "5/9/30", "S18": "5/9/30", "S20": "5/9/30", "exe18U": 3, "exe20U": 3, "main_load": "有(缺省0)", "main_ini": "5/9/30"},
+        {"key": "ItemDropLimitPath", "S17": "有", "S18": "有", "S20": "有", "exe18U": 1, "exe20U": 1, "main_load": "有", "main_ini": "有"},
+        {"key": "BattlePassPath", "S17": "无(代差)", "S18": "有", "S20": "有", "exe18U": 1, "exe20U": 1, "main_load": "有", "main_ini": "有"},
+        {"key": "ImperialGuardianRenewalDayOfWeekly/Hour/Minute", "S17": "无(代差)", "S18": "5/9/30", "S20": "5/9/30", "exe18U": 3, "exe20U": 3, "main_load": "有(缺省0)", "main_ini": "5/9/30"},
+        {"key": "UseControlIP", "S17": "无", "S18": "无", "S20": "无", "exe18U": 0, "exe20U": 0, "main_load": "有(主侧自创,缺省true)", "main_ini": "注释"},
+        {"key": "CaptureOnly", "S17": "无", "S18": "无", "S20": "无", "exe18U": 0, "exe20U": 0, "main_load": "有(主侧自创)", "main_ini": "1"},
+        {"key": "DbServer/DbDatabase/DbUser/DbPassword", "S17": "无", "S18": "无", "S20": "无", "exe18U": 0, "exe20U": 0, "main_load": "有(主侧自创)", "main_ini": "有"}
+      ],
+      "conclusion": "主侧缺的键 = 0：15 个原版键主侧 Load() 全部读取，无 ini 键面能力缺口候选；差异方向全为『主侧多』（UseControlIP、CaptureOnly、DbServer/DbDatabase/DbUser/DbPassword 6 个自创键）。原版 AllowableIpList.txt/BadSyntax.txt 为硬编码路径无 ini 键（S13 DataServer.cpp:80/82；S18-U/S20-U exe 无 UseControlIP 串）。S13 异名同能力：DataServerUSER/DataServerPASS（DataServer.cpp GetPrivateProfileString）≈ 主侧 DbUser/DbPassword。",
+      "s17_anomaly": "S17 的 DataServerU.exe 键串密文存贮（长度前缀+密文对，明文仅 .\\DataServer.ini/AllowableIpList.txt/BadSyntax.txt/ServerODBC/DayOfWeekly）且内嵌 C:\\Users\\marco\\...MuOnline-MultiVersion\\SourceCode\\eMU\\ 路径——疑为第三方 eMU 重编译而非 MUDevs 原链；S17 DataServer.exe（2022-09-15）全串 0 命中=加壳。S17 exe 键面证据=证据不足，ini 文件本身仍可用。"
+    },
+    "accompanying_files": {
+      "allowable_iplist": {
+        "S17": "有 19B", "S18": "有 19B", "S20": "有 19B", "main": "有（E轮已拷）",
+        "md5_all_equal": "1f36f790e2be6ec25b089169c6b305ef（四季逐字节同：0\\r\\n\"127.0.0.1\"\\r\\nend）"
+      },
+      "bad_syntax": {
+        "S17": "有 13B（//Syntax\\r\\nend 空表模板）", "S18": "有 13B", "S20": "有 13B", "main": "缺",
+        "action": "补清单第 1 项：主侧 src 补 BadSyntax.txt 空表模板（运行时 CRenameHandler.cs:44 按 'BadSyntax.txt' 查找，缺文件不致命但对齐三季部署形态应补）"
+      },
+      "data_tree": {
+        "main_files": ["Data/Event/BattlePass/BattlePass.xml", "Data/Item/ItemDropLimit.xml", "Data/Item/MonsterSoulConverter/MonsterSoulConversionMissionInfo.txt"],
+        "itemdroplimit": "主侧 == S18 同 md5(9c861be1...)；S17/S20 各异（季内数值差异，正常）",
+        "battlepass": "主侧(15bd0d76)/S18(ad0ef443)/S20(aae434a0) 三方互异——主侧版本来源既非 S18 也非 S20，需在 SQL/数据面注明来源",
+        "mission_txt": "S17==S18(md5 51f3ca72)；主侧(18807541)与 S20(4098ff70) 各异",
+        "S17": "无 Data\\Event\\BattlePass\\BattlePass.xml（与 S17 ini 无 BattlePassPath 一致=版本代差，非主侧缺口）"
+      },
+      "log_dir": "S20 有运行期 LOG\\YYYY-MM-DD.txt；主侧 ServerLog.cs 同构（LOG/ + PACKET_LOG/），无需随行"
+    },
+    "exe_strings_wz_procs": {
+      "distinct_counts": {"S17-U": 103, "S18-U": 116, "S20-U": 105},
+      "not_in_main_src": {
+        "S17-U": 12, "S18-U": 14, "S20-U": 3,
+        "S20-U_list": ["WZ_DevilSquareFinal_GetFinalPartyList", "WZ_SaveITLGuildPoint", "WZ_SaveITLUserPoint"],
+        "S18-U_extra": ["WZ_BattleCore_AccountUserAdd", "WZ_BattleCore_AccountUserDataCopy", "WZ_BattleCore_AccountUserInfoSelect", "WZ_BattleCore_All_GetAndUpdate_RewardInfo", "WZ_BattleCore_CancelToJoin", "WZ_BattleCore_DeleteCharacter", "WZ_BattleCore_GetRealName", "WZ_BattleCore_Set_RewardInfo", "WZ_GetLoadRestoreInventory", "WZ_SetSaveRestoreInventory"]
+      },
+      "evidence_level": "exe 串旁证（proc 名不在主侧 src 字面 ≠ 能力缺失：主侧多以内联 SQL/回显实现，对应 handler 均已注册；深挖归 SQL 面 lane）",
+      "detail_file": "data/ds-gap/_M_wz_procs.json"
+    }
+  },
+  "gaps": [
+    {"id": "M-1", "severity": "中", "area": "台账", "text": "19 个 S21-DataServer 新文件零判定：GameServerSlotTable.cs、WeeklyRollLoops.cs（E 轮业务面）+ SelfTest.BatchA-Q（17 个台架批）。按 GDS01 先例补批次（GDS02），业务两文件优先。"},
+    {"id": "M-2", "severity": "低/中", "area": "代码面", "text": "新发现 Options 零读者 DbServer（DataServerOptions.cs:28）：IDbConnectionFactory.cs:30 连接串未用且 :22 注释宣称的无 DSN 回退未实现——或删属性或补实现，二者择一。"},
+    {"id": "M-3", "severity": "低", "area": "部署随行", "text": "主侧 src 缺 BadSyntax.txt（S17/S18/S20 均随行 13B 空表模板）；补文件即可，BadSyntaxPath option 仍建议与 CRenameHandler 硬编码路径统一。"},
+    {"id": "M-4", "severity": "低", "area": "台账", "text": "HexCodec 4 条 G1 结论并入：以 audit_c 挂 T0072 键（详见 hexcodec_advice），不改批次/shard。"},
+    {"id": "M-5", "severity": "低", "area": "镜像面", "text": "S20 Program.cs 落后主侧 2 行（E 轮 GbkInit.Ensure，S21-DataServer/src/Program.cs:12-13）——mirror_s20.py 下轮同步即闭合；其余 3 文件与主侧逐字节一致。"},
+    {"id": "M-6", "severity": "证据登记", "area": "exe 串", "text": "WZ_ proc 名字面缺口：S20-U 3 / S18-U 14 / S17-U 12 条不在主侧 src 字面——主侧均以内联 SQL/回显实现对应功能，登记待 SQL 面复核，不判能力缺口。"},
+    {"id": "M-7", "severity": "注记", "area": "部署面", "text": "S17 版本代差：无 BattlePassPath/ImperialGuardianRenewal 键与 BattlePass.xml；其 DataServerU.exe 疑异源（eMU/Marco 路径+键串密文）。BattlePass.xml 主侧版与 S18/S20 互异，数据来源需注明。"}
+  ]
+}
